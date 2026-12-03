@@ -1,8 +1,17 @@
 # NyeStack
 
-**Logan Nye’s engineering stack for coding agents.** NyeStack is a collection of 25 portable skills for designing interfaces, coordinating parallel work, verifying behavior, and deciding what is ready to ship.
+Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-Start with `engineering-mode` when a change spans several of those jobs. Pick a specialist directly when you already know the question. For example, if an API worker and a UI worker both report green tests, `coordinate-workers` assigns someone to run the complete user journey on the combined change.
+NyeStack is a collection of 25 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+
+**Start with `engineering-mode`.** After installing NyeStack, open Codex in your project and type a request like the one below in the chat. Describe the feature and how you’ll know it works.
+
+```text
+$engineering-mode Add CSV export to the dashboard. Download the file
+from the page and check that it contains the rows shown by the current filter.
+```
+
+`engineering-mode` picks the skills that fit the job. When you already know what you need, you can go straight to a specialist. For example, ask `$verify-journey` to check an export someone has already built.
 
 ## Install
 
