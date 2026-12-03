@@ -1,0 +1,21 @@
+---
+name: audit-assessment-blueprints
+description: Audit coverage and sampling in exams, training assessments, and recurring evaluation benchmarks. Use when a bank, form generator, eligibility filter, or release run must represent specified topics, tasks, or case mixes.
+---
+
+# Audit the cases people and systems actually receive
+
+Start with the decision the assessment supports. Identify its blueprint, the versioned specification of what should be represented. Separate external requirements from internal targets. Record each relevant category or intersection, its counting unit and denominator, the target or allowed range, and where it applies. A no-repeat rule might hold on every form. A target for rare cases might apply across a month's forms. Preserve that distinction when reporting misses. If no target exists, report the observed mix and label any proposed target as a design decision.
+
+## Trace the population through delivery
+
+1. Freeze the bank, taxonomy, blueprint, generator configuration and input histories for the audit. Count eligible cases **after** retirement, filters, splits and exposure rules. Reconcile exclusions and unknown tags. For multilabel cases, specify whether one case contributes to several categories. Count distinct cases and families as well as slots when translations, near-duplicates or repeated attempts could conceal gaps or leak across train and evaluation splits.
+2. Exercise the real selection path for the supported sizes and relevant filters, or inspect recorded selections for a historical audit. Include fresh and previously exposed users, or clean and previously used evaluation splits, where these change eligibility. Keep the seed or selection trace and the ordered IDs. Check the delivered form or actual execution log against the selection. Report skips, retries, substitutions and missing evidence separately. Rerunning a generator can confirm what it selects. Use delivery or execution records to establish what that historical run exposed.
+3. Check each hard constraint on the scope where it must hold. For a hard fraction range `[low, high]` over `n` slots, allowed counts run from `ceil(n × low)` through `floor(n × high)`, inclusive. Use the specification's actual endpoint and rounding rules. If the interval is empty, that quota is impossible at this size. A nonempty interval alone cannot establish joint feasibility across overlapping categories, no-repeat rules and limited inventory. Exhibit a valid selection when claiming the planner missed a feasible target. To claim infeasibility, give a counting argument or a complete constraint check. If neither is available, record feasibility as unresolved.
+4. For targets across many forms, compare realized frequencies, item exposure, and critical intersections over a declared set of runs. Preserve denominators and ordinary runs alongside worst cases. Report sampling uncertainty where relevant. A passing seed sweep supports those runs. It cannot prove all future random draws conform. An adaptive path can deliberately produce different mixes for different histories. Audit each against its intended policy.
+
+## Challenge the audit
+
+Suppose a support benchmark requires an eight-ticket form with four Spanish tickets, four cancellation tickets, and at least one Spanish cancellation. A sampler returning four English cancellations and four Spanish billing tickets passes both marginal checks and misses the required intersection. If the eligible bank also contains an English billing ticket and a Spanish cancellation, swap one item from each original group for those two. The eight-item witness preserves both margins and satisfies the intersection. Exercise both forms through the audit, then separately test a selected Spanish cancellation skipped by the execution runner.
+
+Deliver a coverage table with the frozen target, eligible inventory, selected counts, delivered or executed counts, and verdict for each applicable rule. Include one replayable failing seed or concrete counterexample when available. Attribute a gap to the target, inventory, selection, delivery, or unresolved evidence. Recommend the smallest change at the stage responsible. Individual item validity and predictive value require their own evidence.

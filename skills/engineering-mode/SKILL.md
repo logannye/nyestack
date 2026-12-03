@@ -14,6 +14,9 @@ Identify the requested end state, the customer or caller who can observe it, and
 | What evidence should a TypeSafe Jev or System One judgment read, and which primitive fits? | `design-system-one-questions` |
 | How does the app call Jev, then use its answers safely across a workflow? | `integrate-jev-api` for transport and `compose-system-one-workflows` for decisions and effects |
 | Is a decision-model change accurate enough for this population and action? | `evaluate-system-one-decisions` |
+| Is an assessment or benchmark item fairly gradable from the evidence its respondent sees? | `validate-assessment-items` |
+| Do the assessment forms or benchmark runs actually cover the intended population and cases? | `audit-assessment-blueprints` |
+| Does a simulator reproduce the relevant behavior of an external system or procedure? | `test-simulation-fidelity` |
 | How should dependent changes land and who owns integration? | `plan-delivery`, then `coordinate-workers` if work is divided |
 | What does a caller actually receive? | `verify-journey` for execution, `test-contract` for test quality |
 | Which consumer could break or which assumption warrants a proof? | `assess-impact`, `challenge-change`, or `verify-contracts` |

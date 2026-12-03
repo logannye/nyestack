@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 39 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 42 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** After installing NyeStack, open Codex in your project and type a request like the one below in the chat. Describe the feature and how you’ll know it works.
 
@@ -15,7 +15,7 @@ from the page and check that it contains the rows shown by the current filter.
 
 ## Install
 
-Run the following in the **project where you want to use NyeStack**. The skills CLI requires Node.js 22.20 or later and Git. This command installs all 39 skills for Codex in the current project.
+Run the following in the **project where you want to use NyeStack**. The skills CLI requires Node.js 22.20 or later and Git. This command installs all 42 skills for Codex in the current project.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --agent codex --skill '*' --yes
@@ -64,6 +64,9 @@ still retry after the server has forgotten the idempotency key?
 $comment-code Walk through the shipped import code for a new maintainer.
 Explain each file and function in place, including private helpers and callbacks.
 Tell me which files or functions you couldn't document and why.
+
+$audit-assessment-blueprints Check our support-agent release benchmark.
+Do the cases we actually run cover multilingual cancellations as intended?
 
 $founder-brief Summarize the API and UI workstreams. Identify any decision
 they need from me, the options, and which releases those options affect.
@@ -123,6 +126,16 @@ Use this family when software needs a judgment about text or an image. The agent
 | [integrate-jev-api](skills/integrate-jev-api/SKILL.md) | Implement the native, Python, or JavaScript adapter and distinguish valid readings from failures. |
 | [compose-system-one-workflows](skills/compose-system-one-workflows/SKILL.md) | Batch independent judgments, stage dependent ones, and turn uncertain readings into explicit policy outcomes. |
 | [evaluate-system-one-decisions](skills/evaluate-system-one-decisions/SKILL.md) | Compare outcomes on held-out cases, measure wrong actions and review burden, and decide whether a change merits promotion. |
+
+### Build assessments, benchmarks, and simulations
+
+Use these when a product grades a response, samples cases for an assessment or benchmark, or simulates an external procedure. For a benchmark, first establish that each case can be scored fairly. Then check which cases the release actually exercised.
+
+| Skill | Use it to |
+|---|---|
+| [validate-assessment-items](skills/validate-assessment-items/SKILL.md) | Independently solve a learner- or model-facing item, challenge its key or rubric, and bind the review to the revision that will be graded. |
+| [audit-assessment-blueprints](skills/audit-assessment-blueprints/SKILL.md) | Compare intended coverage with the eligible bank and the assessment forms or benchmark cases actually delivered. |
+| [test-simulation-fidelity](skills/test-simulation-fidelity/SKILL.md) | Replay reference scenarios and find where the simulator's observable behavior diverges from the procedure it represents. |
 
 ### Verify and review
 
