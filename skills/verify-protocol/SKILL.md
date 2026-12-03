@@ -1,0 +1,18 @@
+---
+name: verify-protocol
+description: Verify safety and progress in a multi-step protocol under interleaving, message loss, retries, crashes, or recovery. Use for worker leases, coordination protocols, queues, and mixed-version participants.
+---
+
+# Verify a protocol under failure
+
+Choose a caller-visible forbidden outcome and, if callers depend on eventual completion, state that obligation separately. Name the participants, persistent and volatile state, observable outputs, and failure model. Specify the initial states, including recovery from an in-flight operation.
+
+## Model the events that matter
+
+1. Map each transition to an implementation site and its actual atomic boundary. Split a database commit from an acknowledgment, a read from a later conditional write, and a timeout from revocation unless the implementation really makes them indivisible. Include competing workers, delayed or duplicate messages, and old/new participant behavior where supported.
+2. Express safety as an invariant over reachable states or a restriction on observable histories. State progress with explicit assumptions about scheduling, delivery, recovery and resource availability. Give a reachable successful trace as well as a contested or failing trace. Check that the assumptions permit the hazards under study.
+3. Run a suitable model checker or proof tool. For exhaustive exploration, record the bounds on participants, messages, versions and failures, reductions, and whether the search completed. For a proof, identify the invariant or progress argument, theorem and trusted assumptions. Keep a replayable trace for a violation and classify whether it is feasible in the implementation.
+
+For a worker lease, require that a stale holder cannot commit after a newer lease is granted. Model A pausing, B acquiring a newer token, and A resuming before B writes. Removing the token check on an isolated model should admit A's stale commit. Replay that schedule through the actual storage adapter where possible. The protection depends on validating against the current grant and committing atomically. Checking only the token of the last completed write can let this particular schedule through.
+
+Hand off the properties, assumption list, model and source revisions, command, result and uncovered schedules. Describe how implementation correspondence was proved, exercised, or reviewed. Keep model and implementation outcomes separate. A passing source-level replay covers the schedule it ran. A progress claim remains conditional on its stated fairness and recovery assumptions.

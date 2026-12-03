@@ -13,10 +13,16 @@ Identify the requested end state, the customer or caller who can observe it, and
 | How should dependent changes land and who owns integration? | `plan-delivery`, then `coordinate-workers` if work is divided |
 | What does a caller actually receive? | `verify-journey` for execution, `test-contract` for test quality |
 | Which consumer could break or which assumption warrants a proof? | `assess-impact`, `challenge-change`, or `verify-contracts` |
+| Which paths can break a critical promise, and can its decision logic be isolated? | `map-guarantees`, then `design-verified-core` where useful |
+| Can we check a solver's answer or a protocol's behavior under failure? | `certify-results` for an individual answer or `verify-protocol` for a sequence of events |
+| Do the agents' changes preserve each other's contracts on the merge candidate? | `check-refinement` for compatibility and `gate-integration` for required checks |
+| Will the evidence apply to the released package and the environment where it runs? | `qualify-release`, then `monitor-assumptions` for premises that can drift |
 | Does the change meet the service objective? | `measure-performance` |
 | What does the founder need to decide? | `founder-brief` |
 
 Use the host's skill loader or read the chosen skill's `SKILL.md` from the installed collection. If a companion is unavailable, carry out the applicable repository workflow and state any missing evidence.
+
+When writing code that will ship, apply `comment-code` to each touched source file and its functions while the design decisions are fresh. If several agents divide the work, each documents its changes and the integration owner reconciles overlapping explanations. Check the full shipped source inventory before claiming release-wide comment coverage.
 
 For multi-contributor changes, name one integration owner and exercise the critical journey on the actual combined revision or build. A passing API branch and a passing UI branch can still disagree on a field name. Recheck affected behavior after changes to the base, dependencies, or runtime configuration.
 

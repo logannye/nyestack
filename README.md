@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 25 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 34 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** After installing NyeStack, open Codex in your project and type a request like the one below in the chat. Describe the feature and how you’ll know it works.
 
@@ -15,7 +15,7 @@ from the page and check that it contains the rows shown by the current filter.
 
 ## Install
 
-Run the following in the **project where you want to use NyeStack**. The skills CLI requires Node.js 22.20 or later and Git. This command installs all 25 skills for Codex in the current project.
+Run the following in the **project where you want to use NyeStack**. The skills CLI requires Node.js 22.20 or later and Git. This command installs all 34 skills for Codex in the current project.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --agent codex --skill '*' --yes
@@ -50,11 +50,20 @@ Give one worker ownership of the integrated acceptance run.
 $verify-contracts Verify that retrying a completed import with the same key
 cannot create another batch. Distinguish proved behavior from test coverage.
 
+$gate-integration Check the combined client and server changes. Can a client
+still retry after the server has forgotten the idempotency key?
+
+$comment-code Walk through the shipped import code for a new maintainer.
+Explain each file and function in place, including private helpers and callbacks.
+Tell me which files or functions you couldn't document and why.
+
 $founder-brief Summarize the API and UI workstreams. Identify any decision
 they need from me, the options, and which releases those options affect.
 ```
 
 Each skill is a Markdown instruction file. Your agent supplies the execution tools and uses the target repository’s commands and permissions. A proof needs a stated property, an appropriate verifier, and evidence linking it to the code. A release needs evidence for the integration revision and the release stage you asked about.
+
+If you're starting a high-stakes feature, try `map-guarantees` first. Say what a customer should always be able to count on and find the code paths that could break that promise. When two agents change those paths, use `check-refinement` to see whether their versions still work together. At release time, `qualify-release` helps you answer a different question. Does the evidence still apply to the exact package and configuration you're about to ship?
 
 ## Skill directory
 
@@ -80,6 +89,20 @@ Each skill is a Markdown instruction file. Your agent supplies the execution too
 | [assess-impact](skills/assess-impact/SKILL.md) | Trace compatibility across clients, stored data, deployment, and rollback. |
 | [migrate-interface](skills/migrate-interface/SKILL.md) | Move consumers safely and establish when the legacy path can be retired. |
 | [automate-change](skills/automate-change/SKILL.md) | Turn a mechanical sweep into a previewable, repeatable, resumable operation. |
+| [comment-code](skills/comment-code/SKILL.md) | Explain the purpose and workings of every shipped source file and function, then check coverage and accuracy. |
+
+### Carry a guarantee from design into production
+
+| Skill | Use it to |
+|---|---|
+| [map-guarantees](skills/map-guarantees/SKILL.md) | Find every route that can affect a promised behavior and record its evidence or open obligations. |
+| [design-verified-core](skills/design-verified-core/SKILL.md) | Isolate a critical decision so its implementation can be verified and its assumptions identified. |
+| [certify-results](skills/certify-results/SKILL.md) | Design a small checker for a witness supplied by a solver, optimizer, or other result producer. |
+| [verify-protocol](skills/verify-protocol/SKILL.md) | Check what can go wrong across retries, crashes, and conflicting operations, and what progress requires. |
+| [check-refinement](skills/check-refinement/SKILL.md) | Determine whether a replacement preserves the contract that other components rely on. |
+| [gate-integration](skills/gate-integration/SKILL.md) | Require interpretable results for all expected checks on the actual combined candidate. |
+| [qualify-release](skills/qualify-release/SKILL.md) | Establish which claims apply to the packaged artifact and the configuration about to run. |
+| [monitor-assumptions](skills/monitor-assumptions/SKILL.md) | Detect changes to a proof's operating assumptions and identify which decisions are affected. |
 
 ### Verify and review
 
