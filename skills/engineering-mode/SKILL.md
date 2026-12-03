@@ -11,6 +11,9 @@ Identify the requested end state, the customer or caller who can observe it, and
 |---|---|
 | What interface or state model allows the parties to work independently? | `design-interface` or `model-domain` |
 | Does a low-level component warrant Rust, and what would show it meets its production constraints? | `design-rust-systems` |
+| What evidence should a TypeSafe Jev or System One judgment read, and which primitive fits? | `design-system-one-questions` |
+| How does the app call Jev, then use its answers safely across a workflow? | `integrate-jev-api` for transport and `compose-system-one-workflows` for decisions and effects |
+| Is a decision-model change accurate enough for this population and action? | `evaluate-system-one-decisions` |
 | How should dependent changes land and who owns integration? | `plan-delivery`, then `coordinate-workers` if work is divided |
 | What does a caller actually receive? | `verify-journey` for execution, `test-contract` for test quality |
 | Which consumer could break or which assumption warrants a proof? | `assess-impact`, `challenge-change`, or `verify-contracts` |

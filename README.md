@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 35 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 39 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** After installing NyeStack, open Codex in your project and type a request like the one below in the chat. Describe the feature and how you’ll know it works.
 
@@ -15,7 +15,7 @@ from the page and check that it contains the rows shown by the current filter.
 
 ## Install
 
-Run the following in the **project where you want to use NyeStack**. The skills CLI requires Node.js 22.20 or later and Git. This command installs all 35 skills for Codex in the current project.
+Run the following in the **project where you want to use NyeStack**. The skills CLI requires Node.js 22.20 or later and Git. This command installs all 39 skills for Codex in the current project.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --agent codex --skill '*' --yes
@@ -50,6 +50,10 @@ Give one worker ownership of the integrated acceptance run.
 $design-rust-systems Should our import worker decode batches in Rust?
 Compare it with improving the current implementation. Estimate the CPU and
 memory budget, preserve error behavior, and propose a production acceptance test.
+
+$engineering-mode Design a Jev workflow that matches a library request to
+an archive entry. Allow an unmatched request, keep permissions in code,
+and show how we would evaluate costly misroutes before enabling it.
 
 $verify-contracts Verify that retrying a completed import with the same key
 cannot create another batch. Distinguish proved behavior from test coverage.
@@ -108,6 +112,17 @@ If you're starting a high-stakes feature, try `map-guarantees` first. Say what a
 | [gate-integration](skills/gate-integration/SKILL.md) | Require interpretable results for all expected checks on the actual combined candidate. |
 | [qualify-release](skills/qualify-release/SKILL.md) | Establish which claims apply to the packaged artifact and the configuration about to run. |
 | [monitor-assumptions](skills/monitor-assumptions/SKILL.md) | Detect changes to a proof's operating assumptions and identify which decisions are affected. |
+
+### Build with System One models
+
+Use this family when software needs a judgment about text or an image. The agent writes the code that calls the model and decides what happens next. The four skills cover question design, service integration, workflow logic, and release evidence. The [Jev documentation review](docs/jev-documentation-review.md) explains the design choices and links to the source inventory.
+
+| Skill | Use it to |
+|---|---|
+| [design-system-one-questions](skills/design-system-one-questions/SKILL.md) | Select Noul, Choice, Score, or experimental Box and give each question the evidence it needs. |
+| [integrate-jev-api](skills/integrate-jev-api/SKILL.md) | Implement the native, Python, or JavaScript adapter and distinguish valid readings from failures. |
+| [compose-system-one-workflows](skills/compose-system-one-workflows/SKILL.md) | Batch independent judgments, stage dependent ones, and turn uncertain readings into explicit policy outcomes. |
+| [evaluate-system-one-decisions](skills/evaluate-system-one-decisions/SKILL.md) | Compare outcomes on held-out cases, measure wrong actions and review burden, and decide whether a change merits promotion. |
 
 ### Verify and review
 

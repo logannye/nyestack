@@ -1,0 +1,32 @@
+# What to carry from Jev’s documentation into production code
+
+Reviewed December 3, 2026. The [documentation index](https://docs.typesafe.ai/llms.txt) and [sitemap](https://docs.typesafe.ai/sitemap.xml) identified the same 145 documentation pages. We retrieved them all, including generated SDK references, and checked the separate [native OpenAPI document](https://api.typesafe.ai/openapi.json). The [source inventory](jev-source-inventory.csv) records the URL and SHA-256 of all 146 fetched documents. The date and hashes identify what we reviewed. Before changing an adapter, check the current specification and the SDK in the target project's lockfile.
+
+We also compared [TypeSafe’s own coding-agent skill at the reviewed revision](https://github.com/typesafe-ai/skills/blob/302eea662c54bca6730873fe245bec1d69ebc23d/skills/typesafe-ai/SKILL.md) and its [explanation of Jev’s role in a system](https://typesafe.ai/blog/dont-call-it-a-decision-model). NyeStack's four workflows add separate deliverables for authoring, integration, composition, and evaluation. They work without installing the vendor’s skill.
+
+## What the sources change about the design
+
+| Sources reviewed | Engineering consequence |
+|---|---|
+| Getting started and design (8 pages), model, agent and policy references (5) | Begin with the decision table and evidence a human could inspect. Verify that each judgment changes some downstream outcome. Apply dates, policy, identity, authorization and exact lookups in code. Minimize sensitive state and consult the applicable account agreement before transmitting it. [Architecture](https://docs.typesafe.ai/concepts/how-to-build-with-system-one) · [Known limitations](https://docs.typesafe.ai/model-jaggedness) · [Data policies](https://docs.typesafe.ai/legal) |
+| Primitives, images and confidence (8) | Choose the output by what the caller needs. Distinguish the probability of a predicate, a choice conditional on the candidates offered, an ordered distribution, and a location in a particular image. Validate the answer before interpreting it. [Primitive guide](https://docs.typesafe.ai/primitives) · [Confidence](https://docs.typesafe.ai/confidence) |
+| Patterns (7), cookbooks and integrations (31), demos (4) | Batch independent questions on common evidence. Stage calls when a later question depends on a result. Measure candidate recall before ranking quality. Keep reviewer capacity, fallback behavior and duplicate effects in the decision design. The [recipe guide](../skills/compose-system-one-workflows/references/recipes.md) maps the six patterns, 29 cookbook pages, integrations and three demos to practical decisions. |
+| API and SDK guides (4), Python (14), JavaScript (64), plus the wire schema | Bind answers to request IDs, declared options, state and model revision. Test missing answers, schema changes, timeouts and retry exhaustion through the actual adapter. Validate media and context at admission. [Native contract](https://docs.typesafe.ai/api/system-one) · [SDK guide](https://docs.typesafe.ai/sdk) · [Request rules](https://docs.typesafe.ai/api/errors) |
+
+## Three details worth testing explicitly
+
+1. **A forced selection can be very confident.** A catalog can omit the right record. A Choice over the available records can still assign almost all its mass to one of them. Use an explicit outside-set outcome or ask separately whether any supplied record fits. Evaluate the shortlist and the final route separately. [Companion Noul](https://docs.typesafe.ai/patterns/companion-noul)
+2. **Equal scores can demand different actions.** On three levels, probabilities of `[0, 1, 0]` and `[0.5, 0, 0.5]` both average to level 1. If a human needs to review a plausible level 2 case, the relevant probabilities are 0 and 0.5. Freeze and test the review boundary with labeled examples. [Score](https://docs.typesafe.ai/primitives/score) · [Confidence routing](https://docs.typesafe.ai/patterns/confidence-routing)
+3. **A schema-valid response can be unusable.** Box is experimental in the reviewed release. It can return a rectangle for an absent target. Its confidence can be null under the wire schema. Collect evidence for presence separately, preserve the image transform, and handle unavailable confidence. The OpenAPI example image also falls below the image guide’s minimum dimensions. Use a legal-size fixture when testing actual uploads. [Box](https://docs.typesafe.ai/primitives/box) · [Image requirements](https://docs.typesafe.ai/images) · [Wire schema](https://api.typesafe.ai/openapi.json)
+
+## What remains specific to each product
+
+Question wording, the evidence available at decision time, the prevalence and cost of mistakes, and the review budget all affect whether automation is useful. Retain both the exact model version and the policy revision. Check policy behavior using replay, then evaluate model quality on an independent labeled cohort. Include failures, abstentions and unknown truth in the population report. Repeated answers measure consistency. They cannot substitute for adjudicated outcomes. [Model versions](https://docs.typesafe.ai/models) · [Consistency cookbook](https://docs.typesafe.ai/cookbooks/consistency_noul_cookbook) · [Held-out feature evaluation](https://docs.typesafe.ai/cookbooks/autoresearch_feature_discovery)
+
+This review covers publicly indexed documentation, the public schema and selected first-party companion material. No authenticated account behavior, real inference, customer data, or product-specific performance was tested as part of the documentation review.
+
+## Offline checks for this edition
+
+A small archive router sent synthetic requests to a mock transport. Nine tests exercised both catalog orders, an out-of-catalog request with a confident Choice, differing highest-level probabilities at the same average Score, unavailable evidence, a retry, duplicate delivery, and revoked permission. The response schema alone accepted a missing answer ID. Comparing the reply with the submitted question set caught it. The trial used a sequential in-memory store, so it supplies no evidence for the durability of deduplication across process crashes.
+
+The evaluation skill also ships an offline binary scorer. From a NyeStack checkout, run `python3 -B -m unittest discover -s tests -v` to check threshold equality, unavailable forecasts, calibration denominators, and rejection of malformed cohorts. These fixtures exercise the code around the model. Establish Jev's accuracy for a particular product with that product's labeled evidence.
