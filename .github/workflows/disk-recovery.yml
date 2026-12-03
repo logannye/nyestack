@@ -1,0 +1,47 @@
+name: Test disk recovery
+on:
+  push:
+    paths:
+      - 'skills/recover-disk-space/**'
+      - 'tests/test_disk_recovery.py'
+      - '.github/workflows/disk-recovery.yml'
+  pull_request:
+    paths:
+      - 'skills/recover-disk-space/**'
+      - 'tests/test_disk_recovery.py'
+      - '.github/workflows/disk-recovery.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  fixtures:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      # The collector refuses to delete if it cannot inspect visible open handles.
+      # Check this dependency explicitly so its absence cannot produce a green run via skipped tests.
+      - name: Check fixture dependencies
+        run: command -v lsof && command -v git
+      - name: Run fixtures with disposable homes and queues
+        run: python3 -B -m unittest discover -s tests -p test_disk_recovery.py -v
+      # Exercise a real same-device bind mount in an isolated hosted fixture.
+      # Only the mount setup uses sudo. The helper runs with the ordinary runner's permissions.
+      - name: Check that a mounted directory is preserved
+        shell: bash
+        run: |
+          set -eu
+          fixture=$(mktemp -d)
+          mkdir -p "$fixture/source/nested" "$fixture/keep"
+          printf 'preserve\n' > "$fixture/keep/canary"
+          sudo mount --bind "$fixture/keep" "$fixture/source/nested"
+          trap 'sudo umount "$fixture/source/nested"' EXIT
+          if python3 -B skills/recover-disk-space/scripts/reclaim.py --store "$fixture/queue" \
+              stage "$fixture/source" --reason "disposable hosted test fixture" > "$fixture/result.json"; then
+            echo "Unexpectedly accepted a nested mount"; exit 1
+          fi
+          python3 -c 'import json, sys; r=json.load(open(sys.argv[1])); assert r["status"] == "refused" and "mount" in r["error"]' "$fixture/result.json"
+          test "$(cat "$fixture/keep/canary")" = preserve

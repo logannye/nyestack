@@ -25,6 +25,7 @@ Identify the requested end state, the customer or caller who can observe it, and
 | Do the agents' changes preserve each other's contracts on the merge candidate? | `check-refinement` for compatibility and `gate-integration` for required checks |
 | Will the evidence apply to the released package and the environment where it runs? | `qualify-release`, then `monitor-assumptions` for premises that can drift |
 | Does the change meet the service objective? | `measure-performance` |
+| Did a local build or download stop because its volume is low on space? | `recover-disk-space` to find the likely producer and reclaim released outputs on the affected volume |
 | What does the founder need to decide? | `founder-brief` |
 
 Use the host's skill loader or read the chosen skill's `SKILL.md` from the installed collection. If a companion is unavailable, carry out the applicable repository workflow and state any missing evidence.

@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 42 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 43 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** After installing NyeStack, open Codex in your project and type a request like the one below in the chat. Describe the feature and how you’ll know it works.
 
@@ -15,7 +15,7 @@ from the page and check that it contains the rows shown by the current filter.
 
 ## Install
 
-Run the following in the **project where you want to use NyeStack**. The skills CLI requires Node.js 22.20 or later and Git. This command installs all 42 skills for Codex in the current project.
+Run the following in the **project where you want to use NyeStack**. The skills CLI requires Node.js 22.20 or later and Git. This command installs all 43 skills for Codex in the current project.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --agent codex --skill '*' --yes
@@ -67,6 +67,10 @@ Tell me which files or functions you couldn't document and why.
 
 $audit-assessment-blueprints Check our support-agent release benchmark.
 Do the cases we actually run cover multilingual cancellations as intended?
+
+$recover-disk-space The build reported “No space left on device.” Check whether
+recent Cargo outputs or downloads account for it, reclaim released artifacts
+on the affected volume, and tell me how much space the next attempt will have.
 
 $founder-brief Summarize the API and UI workstreams. Identify any decision
 they need from me, the options, and which releases those options affect.
@@ -155,6 +159,7 @@ Use these when a product grades a response, samples cases for an assessment or b
 |---|---|
 | [diagnose-defect](skills/diagnose-defect/SKILL.md) | Distinguish competing causes and locate the first violated invariant. |
 | [prevent-recurrence](skills/prevent-recurrence/SKILL.md) | Turn repeated failures into safeguards that still allow legitimate neighboring behavior. |
+| [recover-disk-space](skills/recover-disk-space/SKILL.md) | Respond to a low-space warning, identify recent growth in builds and downloads, and automatically reclaim finished artifacts released by their owners. |
 | [record-decisions](skills/record-decisions/SKILL.md) | Preserve consequential choices, supporting evidence, and corrections across workers. |
 | [verify-developer-docs](skills/verify-developer-docs/SKILL.md) | Run first-use and recovery guides against the documented release. |
 | [founder-brief](skills/founder-brief/SKILL.md) | Turn updates from selected workstreams into a concise set of founder decisions. |
