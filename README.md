@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 34 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 35 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** After installing NyeStack, open Codex in your project and type a request like the one below in the chat. Describe the feature and how you’ll know it works.
 
@@ -15,7 +15,7 @@ from the page and check that it contains the rows shown by the current filter.
 
 ## Install
 
-Run the following in the **project where you want to use NyeStack**. The skills CLI requires Node.js 22.20 or later and Git. This command installs all 34 skills for Codex in the current project.
+Run the following in the **project where you want to use NyeStack**. The skills CLI requires Node.js 22.20 or later and Git. This command installs all 35 skills for Codex in the current project.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --agent codex --skill '*' --yes
@@ -47,6 +47,10 @@ implement it, and verify a complete import through the public API.
 $coordinate-workers Split the export change across the API and UI.
 Give one worker ownership of the integrated acceptance run.
 
+$design-rust-systems Should our import worker decode batches in Rust?
+Compare it with improving the current implementation. Estimate the CPU and
+memory budget, preserve error behavior, and propose a production acceptance test.
+
 $verify-contracts Verify that retrying a completed import with the same key
 cannot create another batch. Distinguish proved behavior from test coverage.
 
@@ -77,6 +81,7 @@ If you're starting a high-stakes feature, try `map-guarantees` first. Say what a
 | [validate-boundaries](skills/validate-boundaries/SKILL.md) | Give adapters consistent semantics for missing values, units, and versions. |
 | [validate-workflow](skills/validate-workflow/SKILL.md) | Observe whether a new user can succeed and recover from a common error. |
 | [compare-designs](skills/compare-designs/SKILL.md) | Compare candidates with the incumbent under the same rubric and budget. |
+| [design-rust-systems](skills/design-rust-systems/SKILL.md) | Decide where Rust belongs, define ownership and resource bounds, and check the component under production load. |
 
 ### Build and integrate
 
