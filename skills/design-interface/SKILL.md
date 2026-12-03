@@ -1,0 +1,16 @@
+---
+name: design-interface
+description: Design or revise an API, service boundary, or shared module by working from its callers, state ownership, and promised recovery behavior. Use before parallel implementations depend on the same interface.
+---
+
+# Design from the caller's side
+
+Trace a current or intended caller from the action it wants to perform to the outcome it needs to distinguish. Find the owner of each durable fact. Note existing compatibility commitments and where independently deployed callers might learn about errors late.
+
+For a consequential boundary, sketch two credible interfaces. Compare the code a caller writes, the knowledge it must possess, and the recovery choices it can make. Select a shape with a clear state owner and defined outcomes. For a reversible local helper, one usage sketch may settle the question.
+
+Write a short caller example for normal use and another for the hardest promised recovery case. Use only the proposed public surface. Identify who creates the request identity, who records the outcome, what the caller can read, and which party may retry. If the implementation cannot distinguish two outcomes, expose that uncertainty in the contract.
+
+For example, after an export submission times out, the caller may already have created a job. A recovery example that looks up the submission by its durable client key makes the required ownership visible. A recovery example that queries a private jobs table exposes an unfinished interface.
+
+Deliver the chosen signatures or wire shapes, both caller examples when warranted, the failure semantics, and one sentence explaining the tradeoff that decided the design. Identify any behavior the producer and consumer still need to agree on.

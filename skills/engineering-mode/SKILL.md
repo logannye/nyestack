@@ -1,0 +1,25 @@
+---
+name: engineering-mode
+description: Route a multi-stage engineering task through the relevant NyeStack skills and verify its requested delivery outcome. Use to coordinate a feature, integration, or release when the next engineering step depends on risk and scope.
+---
+
+# Route engineering work through delivery
+
+Identify the requested end state, the customer or caller who can observe it, and the actions already authorized. Inspect current ownership and the project's build, test, and release conventions. A small reversible edit usually needs only the normal repository checks. Choose additional skills where their evidence could change the decision.
+
+| Decision | NyeStack skill to use |
+|---|---|
+| What interface or state model allows the parties to work independently? | `design-interface` or `model-domain` |
+| How should dependent changes land and who owns integration? | `plan-delivery`, then `coordinate-workers` if work is divided |
+| What does a caller actually receive? | `verify-journey` for execution, `test-contract` for test quality |
+| Which consumer could break or which assumption warrants a proof? | `assess-impact`, `challenge-change`, or `verify-contracts` |
+| Does the change meet the service objective? | `measure-performance` |
+| What does the founder need to decide? | `founder-brief` |
+
+Use the host's skill loader or read the chosen skill's `SKILL.md` from the installed collection. If a companion is unavailable, carry out the applicable repository workflow and state any missing evidence.
+
+For multi-contributor changes, name one integration owner and exercise the critical journey on the actual combined revision or build. A passing API branch and a passing UI branch can still disagree on a field name. Recheck affected behavior after changes to the base, dependencies, or runtime configuration.
+
+Stop at the stage the user requested. Distinguish checks passed, merged, deployed, and observed healthy. For an authorized rollout, identify the health signal, observation window, stop condition, and available rollback or forward recovery. Record the deployed artifact and environment before attributing a health observation to this release.
+
+Return the reached stage, revision or artifact, decisive evidence, and the next unresolved dependency. A request for design or review ends with that deliverable.
