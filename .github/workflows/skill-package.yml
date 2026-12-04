@@ -1,0 +1,54 @@
+# Check the catalog and both global install layouts against the checkout that triggered this run.
+name: Check skill package
+on:
+  pull_request:
+    paths:
+      - 'README.md'
+      - 'skills/**'
+      - 'tests/**'
+      - '.github/workflows/skill-package.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'README.md'
+      - 'skills/**'
+      - 'tests/**'
+      - '.github/workflows/skill-package.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22.20.0
+      - name: Run the repository unit tests
+        run: |
+          command -v lsof
+          command -v git
+          python3 -B -m unittest discover -s tests -v
+      - name: Check global installations in a disposable home
+        shell: bash
+        env:
+          DO_NOT_TRACK: '1'
+          DISABLE_TELEMETRY: '1'
+        run: |
+          set -euo pipefail
+          arena=$(mktemp -d "$RUNNER_TEMP/skill-package.XXXXXX")
+          export HOME="$arena/home"
+          export CODEX_HOME="$HOME/.codex" CLAUDE_CONFIG_DIR="$HOME/.claude"
+          export XDG_CONFIG_HOME="$HOME/.config" XDG_STATE_HOME="$HOME/.local/state"
+          mkdir -p "$HOME" "$arena/consumer"
+          cd "$arena/consumer"
+          npx --yes skills@1.10.0 add "$GITHUB_WORKSPACE" --global --agent codex claude-code --skill '*' --yes
+          for agent in codex claude-code; do
+            npx --yes skills@1.10.0 list --global --agent "$agent" --json > "$arena/$agent.json"
+          done
+          python3 -B "$GITHUB_WORKSPACE/tests/check_skill_package.py" "$arena"

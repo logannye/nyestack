@@ -10,6 +10,7 @@ Identify the requested end state, the customer or caller who can observe it, and
 | Decision | NyeStack skill to use |
 |---|---|
 | What interface or state model allows the parties to work independently? | `design-interface` or `model-domain` |
+| How can CI forbid a dependency, cycle, or cross-layer write? | `enforce-architecture` |
 | Does a low-level component warrant Rust, and what would show it meets its production constraints? | `design-rust-systems` |
 | What evidence should a TypeSafe Jev or System One judgment read, and which primitive fits? | `design-system-one-questions` |
 | How does the app call Jev, then use its answers safely across a workflow? | `integrate-jev-api` for transport and `compose-system-one-workflows` for decisions and effects |
@@ -18,6 +19,8 @@ Identify the requested end state, the customer or caller who can observe it, and
 | Do the assessment forms or benchmark runs actually cover the intended population and cases? | `audit-assessment-blueprints` |
 | Does a simulator reproduce the relevant behavior of an external system or procedure? | `test-simulation-fidelity` |
 | How should dependent changes land and who owns integration? | `plan-delivery`, then `coordinate-workers` if work is divided |
+| How many agents can this repo integrate without growing the queue or sacrificing quality? | `coordinate-workers` for its capacity experiment |
+| Does an invariant hold as a user repeats, interrupts, or reorders actions? | `test-stateful-features` for generated sequences on a running product |
 | What does a caller actually receive? | `verify-journey` for execution, `test-contract` for test quality |
 | Which consumer could break or which assumption warrants a proof? | `assess-impact`, `challenge-change`, or `verify-contracts` |
 | Which paths can break a critical promise, and can its decision logic be isolated? | `map-guarantees`, then `design-verified-core` where useful |
@@ -29,6 +32,8 @@ Identify the requested end state, the customer or caller who can observe it, and
 | What does the founder need to decide? | `founder-brief` |
 
 Use the host's skill loader or read the chosen skill's `SKILL.md` from the installed collection. If a companion is unavailable, carry out the applicable repository workflow and state any missing evidence.
+
+For recurring work, give authors the fast acceptance checks before opening the PR. Reserve combined-candidate checks for the point where their inputs exist. Reuse evidence only when its inputs still match.
 
 When writing code that will ship, apply `comment-code` to each touched source file and its functions while the design decisions are fresh. If several agents divide the work, each documents its changes and the integration owner reconciles overlapping explanations. Check the full shipped source inventory before claiming release-wide comment coverage.
 

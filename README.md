@@ -2,9 +2,9 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 43 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 45 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
-**Start with `engineering-mode`.** After installing NyeStack, open Codex in your project and type a request like the one below in the chat. Describe the feature and how you’ll know it works.
+**Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
 
 ```text
 $engineering-mode Add CSV export to the dashboard. Download the file
@@ -15,30 +15,46 @@ from the page and check that it contains the rows shown by the current filter.
 
 ## Install
 
-Run the following in the **project where you want to use NyeStack**. The skills CLI requires Node.js 22.20 or later and Git. This command installs all 43 skills for Codex in the current project.
+The skills CLI requires Node.js 22.20 or later and Git. Choose a personal install to use NyeStack across projects, or a project install to share a reproducible selection with a team.
+
+### Install globally for Codex and Claude Code
+
+Run this once to install all 45 skills for both agents. Rerun it to update the collection from GitHub.
 
 ```sh
-npx --yes skills@1.10.0 add logannye/nyestack --agent codex --skill '*' --yes
+npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
 ```
 
-To install only the skills you need, name them explicitly. For another supported agent, replace `codex` with its identifier, such as `claude-code` or `cursor`.
+List each global installation with the same CLI. Other personal skills can also appear in these lists.
 
 ```sh
-npx --yes skills@1.10.0 add logannye/nyestack --agent codex --skill verify-journey verify-contracts --yes
+npx --yes skills@1.10.0 list --global --agent codex
+npx --yes skills@1.10.0 list --global --agent claude-code
 ```
 
-Add `--global` to the install command for a personal installation across projects. To preview the skills before installing, run `npx --yes skills@1.10.0 add logannye/nyestack --list`. The files also follow the Agent Skills format, so you can copy an individual directory from `skills/` into a skill directory your agent recognizes. [Skills CLI documentation](https://github.com/vercel-labs/skills) · [Agent Skills specification](https://agentskills.io/specification)
+Start a **new chat** to load the updated catalog. In Codex, type `$` and search for `enforce-architecture`. In Claude Code, type `/test-stateful-features` to find the new command. If a client shows an older version, check for a project-local or manually installed copy with the same name before replacing it.
 
-After a project installation, list the discovered skills. To reproduce it elsewhere, commit the generated `skills-lock.json` to your project and restore it with the same CLI.
+### Install in one project
+
+From the project root, install for the agents your team uses. To install fewer skills, replace `'*'` with names such as `verify-journey verify-contracts`. To use just one agent, pass only its identifier after `--agent`.
 
 ```sh
+npx --yes skills@1.10.0 add logannye/nyestack --agent codex claude-code --skill '*' --yes
 npx --yes skills@1.10.0 list --agent codex
-npx --yes skills@1.10.0 install --agent codex --frozen-lockfile
+npx --yes skills@1.10.0 list --agent claude-code
 ```
+
+For a reproducible project install, commit the generated `skills-lock.json`. In a fresh checkout, restore the locked versions with the same CLI.
+
+```sh
+npx --yes skills@1.10.0 install --agent codex claude-code --frozen-lockfile
+```
+
+To preview the repository before installing, run `npx --yes skills@1.10.0 add logannye/nyestack --list`. Each skill is also available as a standalone directory under `skills/`. [Skills CLI documentation](https://github.com/vercel-labs/skills) · [Agent Skills specification](https://agentskills.io/specification)
 
 ## Use
 
-Open the target project in your agent. In Codex, select a skill by typing `$` and its name. Include the outcome you want and any boundary that matters, such as “review only” or “stop before deployment.”
+Open the target project in your agent. The examples below use Codex’s `$skill-name` syntax. In Claude Code, invoke the same skills as `/skill-name`. Include the outcome you want and any boundary that matters, such as “review only” or “stop before deployment.”
 
 ```text
 $engineering-mode Add CSV import to the admin API. Design the interface,
@@ -80,6 +96,8 @@ Each skill is a Markdown instruction file. Your agent supplies the execution too
 
 If you're starting a high-stakes feature, try `map-guarantees` first. Say what a customer should always be able to count on and find the code paths that could break that promise. When two agents change those paths, use `check-refinement` to see whether their versions still work together. At release time, `qualify-release` helps you answer a different question. Does the evidence still apply to the exact package and configuration you're about to ship?
 
+For teams increasing agent concurrency, the [agent throughput guide](docs/agent-throughput.md) explains the Grok Bot practices, shows how to apply them to one feature, and gives a pilot for measuring first-pass acceptance and escaped defects.
+
 ## Skill directory
 
 ### Design the change
@@ -88,6 +106,7 @@ If you're starting a high-stakes feature, try `map-guarantees` first. Say what a
 |---|---|
 | [engineering-mode](skills/engineering-mode/SKILL.md) | Route an engineering request and verify that it reached the requested delivery stage. |
 | [design-interface](skills/design-interface/SKILL.md) | Compare interfaces from a caller’s perspective, including ownership and recovery. |
+| [enforce-architecture](skills/enforce-architecture/SKILL.md) | Make a dependency or ownership boundary executable and test that legitimate paths still work. |
 | [model-domain](skills/model-domain/SKILL.md) | Represent valid states and transitions while preserving unusual legal cases. |
 | [validate-boundaries](skills/validate-boundaries/SKILL.md) | Give adapters consistent semantics for missing values, units, and versions. |
 | [validate-workflow](skills/validate-workflow/SKILL.md) | Observe whether a new user can succeed and recover from a common error. |
@@ -99,7 +118,7 @@ If you're starting a high-stakes feature, try `map-guarantees` first. Say what a
 | Skill | Use it to |
 |---|---|
 | [plan-delivery](skills/plan-delivery/SKILL.md) | Break work into independently checkable units and expose dependencies. |
-| [coordinate-workers](skills/coordinate-workers/SKILL.md) | Allocate ownership, combine parallel work, and verify the integrated result. |
+| [coordinate-workers](skills/coordinate-workers/SKILL.md) | Allocate ownership, verify integrated changes, and measure how many workers the queue can sustain. |
 | [design-retries](skills/design-retries/SKILL.md) | Handle duplicate requests and lost acknowledgments across external effects. |
 | [design-concurrency](skills/design-concurrency/SKILL.md) | Protect a genuinely shared invariant under conflicting operations. |
 | [assess-impact](skills/assess-impact/SKILL.md) | Trace compatibility across clients, stored data, deployment, and rollback. |
@@ -146,6 +165,7 @@ Use these when a product grades a response, samples cases for an assessment or b
 | Skill | Use it to |
 |---|---|
 | [verify-journey](skills/verify-journey/SKILL.md) | Run a real product journey and read back its observable effects. |
+| [test-stateful-features](skills/test-stateful-features/SKILL.md) | Generate and replay sequences against a running product and check independent, user-visible properties. |
 | [test-contract](skills/test-contract/SKILL.md) | Check that a behavioral test catches a defect and survives a valid refactor. |
 | [verify-contracts](skills/verify-contracts/SKILL.md) | Design or prove a caller-visible guarantee and state what remains assumed. |
 | [maintain-proofs](skills/maintain-proofs/SKILL.md) | Determine whether an earlier proof still applies after code or environment changes. |

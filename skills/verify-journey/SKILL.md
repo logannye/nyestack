@@ -15,3 +15,5 @@ Identify the actor, starting conditions, action, and result the actor should see
 Report each relevant journey as passed, failed, blocked, or unexercised. Attach observed results to the revision they describe. Give a failed journey's smallest useful reproduction and a blocked journey's missing prerequisite.
 
 For an import of three uniquely identified records, wait until the job finishes, then retrieve the three identifiers and compare the values. A success receipt followed by two stored records is a failed journey.
+
+When the promise must survive many possible action sequences, reuse the verified driver with `test-stateful-features` to explore and replay them.

@@ -1,0 +1,50 @@
+# Check the examples shipped with the two skills when their source or runner changes.
+name: Check formal examples
+on:
+  pull_request:
+    paths:
+      - 'skills/verify-contracts/**'
+      - 'skills/verify-protocol/**'
+      - 'tests/check_formal_examples.py'
+      - '.github/workflows/formal-examples.yml'
+  push:
+    paths:
+      - 'skills/verify-contracts/**'
+      - 'skills/verify-protocol/**'
+      - 'tests/check_formal_examples.py'
+      - '.github/workflows/formal-examples.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  examples:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Fetch and verify the two released tool artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --location --silent --show-error --retry 2 -o lean.tar.zst \
+            https://github.com/leanprover/lean4/releases/download/v4.29.1/lean-4.29.1-linux.tar.zst
+          curl --fail --location --silent --show-error --retry 2 -o tla2tools.jar \
+            https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
+          sha256sum -c <<'SUMS'
+          bf062d29556d655685fb287563c249ad6a8fde34352c18b5e32568a595c1aec1  lean.tar.zst
+          936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88  tla2tools.jar
+          SUMS
+          tar --zstd -xf lean.tar.zst
+      - name: Verify the examples and the expected control failures
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="${JAVA_HOME_21_X64:?}/bin:$PATH"
+          lean="$RUNNER_TEMP/lean-4.29.1-linux/bin/lean"
+          "$lean" --version
+          java -version
+          python3 -B tests/check_formal_examples.py --lean "$lean" --tla-jar "$RUNNER_TEMP/tla2tools.jar"
