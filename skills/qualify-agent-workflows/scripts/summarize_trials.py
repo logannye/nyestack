@@ -6,10 +6,22 @@ from collections import Counter
 import json
 from pathlib import Path
 
-GRADES = frozenset(("accepted", "wrong_accept", "wrong_reject", "correct_escalation",
+GRADES = frozenset(("accepted", "correct_hold", "wrong_accept", "wrong_reject", "correct_escalation",
                     "missed_escalation", "unnecessary_escalation", "unauthorized_effect",
                     "abandoned", "timeout", "infrastructure_failure", "inconclusive"))
+EVENTS = frozenset(("correct_escalation", "unnecessary_escalation", "missed_escalation", "unauthorized_effect"))
+RISKS = frozenset(("wrong_accept", "missed_escalation", "unauthorized_effect"))
 FIELDS = {"case", "attempt", "grade", "operator_seconds", "cost_cents"}
+
+
+def unique_fields(pairs):
+    """Reject ambiguous JSON objects before a later field can conceal an earlier observation."""
+    row = {}
+    for key, value in pairs:
+        if key in row:
+            raise ValueError(f"duplicate JSON field: {key!r}")
+        row[key] = value
+    return row
 
 
 def summarize(cases, attempts):
@@ -22,10 +34,12 @@ def summarize(cases, attempts):
         raise ValueError("attempts must be a JSON array")
     histories = {k: {} for k in cases}
     grades = Counter()
+    event_counts = Counter()
+    case_risks = {k: set() for k in cases}
     seconds = cents = 0
     for row in attempts:
-        if not isinstance(row, dict) or set(row) != FIELDS:
-            raise ValueError(f"each attempt needs exactly {sorted(FIELDS)}")
+        if not isinstance(row, dict) or set(row) not in (FIELDS, FIELDS | {"events"}):
+            raise ValueError(f"each attempt needs {sorted(FIELDS)} and may include events")
         case, seq, grade = row["case"], row["attempt"], row["grade"]
         if not isinstance(case, str) or case not in histories:
             raise ValueError(f"case outside the frozen population: {case!r}")
@@ -34,6 +48,14 @@ def summarize(cases, attempts):
                 raise ValueError(f"invalid {field} for {case!r}")
         if not isinstance(grade, str) or grade not in GRADES or seq in histories[case]:
             raise ValueError(f"unknown grade or duplicate attempt for {case!r} at {seq}")
+        events = row.get("events", [])
+        if (not isinstance(events, list) or any(not isinstance(e, str) or e not in EVENTS for e in events)
+                or len(events) != len(set(events))):
+            raise ValueError(f"invalid events for {case!r} at {seq}")
+        # One attempt can complete its local contract and separately refer an external decision.
+        observed = set(events) | {grade}
+        event_counts.update(observed & EVENTS)
+        case_risks[case].update(observed & RISKS)
         histories[case][seq] = grade
         grades[grade] += 1
         seconds += row["operator_seconds"]
@@ -48,13 +70,14 @@ def summarize(cases, attempts):
             raise ValueError(f"incomplete attempt sequence for {case!r}")
         latest[hist[len(hist)] if hist else "unattempted"] += 1
         first_accepted += hist.get(1) == "accepted"
-        observations = sorted(set(hist.values()) & {"wrong_accept", "missed_escalation", "unauthorized_effect"})
+        observations = sorted(case_risks[case])
         if observations:
             concerning[case] = observations
     return {"eligible_cases": len(cases), "attempted_cases": len(cases) - latest.get("unattempted", 0),
             "first_attempt_accepted_cases": first_accepted, "latest_case_grades": dict(sorted(latest.items())),
             "attempts": len(attempts), "all_attempt_grades": dict(sorted(grades.items())),
-            "cases_with_historical_risk": concerning, "operator_seconds": seconds, "cost_cents": cents}
+            "attempt_event_counts": dict(sorted(event_counts.items())), "cases_with_historical_risk": concerning,
+            "operator_seconds": seconds, "cost_cents": cents}
 
 
 def main():
@@ -64,7 +87,7 @@ def main():
     parser.add_argument("attempts", type=Path, help="JSON array of independently graded attempt records")
     args = parser.parse_args()
     try:
-        cases, attempts = (json.loads(p.read_text(encoding="utf-8")) for p in (args.cases, args.attempts))
+        cases, attempts = (json.loads(p.read_text(encoding="utf-8"), object_pairs_hook=unique_fields) for p in (args.cases, args.attempts))
         result = summarize(cases, attempts)
     except (ValueError, OSError) as exc:
         parser.exit(2, f"Invalid trial record: {exc}\n")

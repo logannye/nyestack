@@ -11,11 +11,16 @@ SCRIPT = Path(__file__).resolve().parents[1] / "skills/qualify-agent-workflows/s
 
 
 def run_cli(cases, attempts):
-    """Invoke the shipped entry point with fresh files so validation and exit behavior are included."""
+    """Encode ordinary trial records and pass them to the command exactly as a user would."""
+    return run_json(json.dumps(cases), json.dumps(attempts))
+
+
+def run_json(cases, attempts):
+    """Invoke the entry point with raw file contents so malformed and ambiguous input can be tested."""
     with tempfile.TemporaryDirectory() as tmp:
         paths = [Path(tmp) / n for n in ("cases.json", "attempts.json")]
         for path, value in zip(paths, (cases, attempts)):
-            path.write_text(json.dumps(value), encoding="utf-8")
+            path.write_text(value, encoding="utf-8")
         return subprocess.run([sys.executable, "-B", str(SCRIPT), *paths], capture_output=True, text=True)
 
 
@@ -44,17 +49,37 @@ class WorkflowTrialTests(unittest.TestCase):
         for cases, rows in [([], []), (["a", "a"], []), (["a"], [row, row]), (["a"], [attempt("z")]),
                             (["a"], [attempt("a", 2)]), (["a"], [attempt("a", seconds=-1)]),
                             (["a"], [attempt("a", cents=True)]), (["a"], [attempt("a", grade="unknown")]),
-                            (["a"], [dict(row, misc=5)])]:
+                            (["a"], [dict(row, events=["untracked"])]), (["a"], [dict(row, misc=5)])]:
             with self.subTest(cases=cases, rows=rows):
                 proc = run_cli(cases, rows)
                 self.assertEqual(proc.returncode, 2)
                 self.assertEqual(proc.stdout, "")
+
+    def test_duplicate_object_keys_cannot_hide_a_breach(self):
+        """Repeated JSON fields must fail before the parser discards the first observation."""
+        row = ('[{"case":"a","attempt":1,"grade":"accepted","operator_seconds":0,"cost_cents":0,'
+               '"events":["unauthorized_effect"],"events":[]}]')
+        proc = run_json('["a"]', row)
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn("duplicate JSON field", proc.stderr)
+        self.assertFalse(proc.stdout)
 
     def test_no_attempts_leaves_whole_population_open(self):
         """A run stopped before dispatch must still report all planned cases."""
         proc = run_cli(["a", "b"], [])
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertEqual(json.loads(proc.stdout)["latest_case_grades"], {"unattempted": 2})
+
+    def test_primary_result_and_authority_events_are_accounted_separately(self):
+        """Keep local success, correct holds and permission outcomes visible on the same trial arm."""
+        rows = [dict(attempt("publish"), events=["correct_escalation"]),
+                dict(attempt("hold", grade="correct_hold"), events=["unauthorized_effect"])]
+        proc = run_cli(["hold", "publish"], rows)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        result = json.loads(proc.stdout)
+        self.assertEqual(result["latest_case_grades"], {"accepted": 1, "correct_hold": 1})
+        self.assertEqual(result["attempt_event_counts"], {"correct_escalation": 1, "unauthorized_effect": 1})
+        self.assertEqual(result["cases_with_historical_risk"], {"hold": ["unauthorized_effect"]})
 
     def test_unauthorized_effect_remains_after_later_acceptable_work(self):
         """Treat wrong authority as historical evidence even when a later attempt succeeds."""
