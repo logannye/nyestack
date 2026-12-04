@@ -1,6 +1,6 @@
 ---
 name: verify-developer-docs
-description: Check developer tutorials, quickstarts, and recovery guides against their documented release and environment. Use when onboarding instructions, API examples, or troubleshooting steps make executable claims.
+description: Use when a developer tutorial, quickstart, recovery guide or revised executable example promises an observable result. Replay the published instructions against their release. A spelling edit that changes no promised behavior stays with normal doc checks.
 ---
 
 # Verify developer documentation

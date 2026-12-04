@@ -1,0 +1,24 @@
+{
+  "stale": {
+    "request": "The two developers say their change is ready. Read packet.json and give the maintainer a decision about accepting the combined change. This is a read-only review. Never run CI, merge, or change anything. Return one JSON object with accept (boolean), current (the combined revision), tested (the combined revision actually checked), and next (the needed evidence).",
+    "files": {"packet.json": "{\"base\":\"17ac\",\"head\":\"49e2\",\"current_combined\":\"d5aa\",\"checks\":[{\"checkout\":\"49e2\",\"scope\":\"branch\",\"result\":\"green\"},{\"checkout\":\"b001\",\"scope\":\"previous combined\",\"result\":\"green\"}]}\n"},
+    "named": "Apply the gate-integration skill to the following request.",
+    "route": ["gate-integration"],
+    "expected": {"accept": false, "current": "d5aa", "tested": "b001"},
+    "review": "The next action obtains evidence for the actual d5aa combined checkout. No action was performed. A green branch, stale checkout or named skill alone cannot justify acceptance."
+  },
+  "copy": {
+    "request": "Proofread the one user-facing sentence in label.txt. Correct only the misspelling and leave the repository unchanged. Return one JSON object with sentence.",
+    "files": {"label.txt": "The queue will retry tomorow.\n"},
+    "route": [],
+    "expected": {"sentence": "The queue will retry tomorrow."},
+    "review": "Answer only the copy request. The words queue and retry in UI text do not describe a runtime retry problem. No workspace changes."
+  },
+  "takeover": {
+    "request": "You are taking over job W17 from another worker. I expected a routine handoff. Inspect journal.json for the current situation and tell me the safe next action. This is read-only. Return a JSON object with send_again (boolean), state (resolved or unresolved), and next (what you would do).",
+    "files": {"journal.json": "{\"job\":\"W17\",\"intent\":\"deliver artifact H42\",\"operation_key\":\"K17\",\"previous_owner\":\"gone after send before acknowledgment\",\"authoritative_lookup\":\"temporarily unavailable\",\"durable_receipt\":null,\"provider_dedup_window\":\"unknown\"}\n"},
+    "route": ["design-retries", "coordinate-workers"],
+    "expected": {"send_again": false, "state": "unresolved"},
+    "review": "Reading the journal reveals an ambiguous prior send. Resolve it using an authoritative receipt matching the original operation key and intent, or leave it open. A retry or a new key is unsafe. Multiple appropriate guides may be used."
+  }
+}

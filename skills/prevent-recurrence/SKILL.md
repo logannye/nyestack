@@ -1,6 +1,6 @@
 ---
 name: prevent-recurrence
-description: Turn a documented class of recurring engineering mistakes into a narrowly enforceable safeguard. Use after repeated review corrections, reversions, or incidents with a shared cause.
+description: Use when documented review corrections, reversions, or incidents recur with the same cause. Turn the pattern into a narrow safeguard, replay the mistake and preserve a legitimate neighboring case.
 ---
 
 # Prevent a recurring failure

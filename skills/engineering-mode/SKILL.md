@@ -1,51 +1,38 @@
 ---
 name: engineering-mode
-description: Route a multi-stage engineering task through the relevant NyeStack skills and verify its requested delivery outcome. Use to coordinate a feature, integration, or release when the next engineering step depends on risk and scope.
+description: Start here for multi-stage engineering work, an unclear skill choice, or a change of risk or delivery stage. Route each applicable decision to its NyeStack specialist and verify the requested outcome.
 ---
 
 # Route engineering work through delivery
 
-Identify the requested end state, the customer or caller who can observe it, and the actions already authorized. Inspect current ownership and the project's build, test, and release conventions. A small reversible edit usually needs only the normal repository checks. Choose additional skills where their evidence could change the decision.
+Identify the caller-visible outcome, the actions already authorized, the starting revision and what evidence would settle the task. Follow the project's ownership, build, test, and release rules. For a focused task with an evident specialist, open that specialist directly. Use this router for multi-stage work, an unclear selection, or newly discovered circumstances that change the work.
 
-| Decision | NyeStack skill to use |
+## Apply the skills that match
+
+1. Honor skills the user explicitly requests. For each engineering decision, identify which specialist conditions apply. Consult the [complete specialist index](references/skill-routes.json) when the choice is unclear. Each entry gives the triggering circumstance, expected evidence and a nearby alternative. A keyword in a request is insufficient by itself.
+2. Open each applicable skill through the native client or read its installed `SKILL.md` in full before performing the work it governs. Carry out the relevant steps within the authorized scope. In a design-only task, return the design and the unexecuted validation plan. The apparent ease of a change does not waive a matching skill. If no specialist applies, use normal repository checks.
+3. Before delegating, accepting work, or moving to another delivery stage, check whether the facts now activate another skill. Repeat this check at a failed test, an unexpected side effect, or discovery of shared state. Apply a newly relevant guide before continuing the affected work. Open only the guides relevant to the decisions at hand.
+4. Reuse an existing deterministic check, protected CI job, or prior result **when it satisfies the guide's requirement for the actual inputs**. Identify the command or evidence that supports the claim. If the required guide cannot be loaded, report its name and the limitation. If a required check failed or could not run, record the missing evidence. Keep the affected acceptance decision open while continuing independent authorized work.
+
+## Decisions that can look alike
+
+| Observed circumstance | Required route and result |
 |---|---|
-| Which recurring tasks can run with less supervision? | `qualify-agent-workflows` to test the workflow and its exceptions against an independent grader |
-| Which initiatives fit the builder's review and compute budget? | `allocate-work` to decide what enters the queue |
-| What interface or state model allows the parties to work independently? | `design-interface` or `model-domain` |
-| How can CI forbid a dependency, cycle, or cross-layer write? | `enforce-architecture` |
-| Does a low-level component warrant Rust, and what would show it meets its production constraints? | `design-rust-systems` |
-| What evidence should a TypeSafe Jev or System One judgment read, and which primitive fits? | `design-system-one-questions` |
-| How does the app call Jev, then use its answers safely across a workflow? | `integrate-jev-api` for transport and `compose-system-one-workflows` for decisions and effects |
-| Is a decision-model change accurate enough for this population and action? | `evaluate-system-one-decisions` |
-| Is an assessment or benchmark item fairly gradable from the evidence its respondent sees? | `validate-assessment-items` |
-| Do the assessment forms or benchmark runs actually cover the intended population and cases? | `audit-assessment-blueprints` |
-| Does a simulator reproduce the relevant behavior of an external system or procedure? | `test-simulation-fidelity` |
-| How should dependent changes land and who owns integration? | `plan-delivery`, then `coordinate-workers` if work is divided |
-| Can workers reset and retire their test environments without affecting each other? | `isolate-workspaces` |
-| Are several workers chasing the same integrated failure? | `partition-failures` to expose separate reproducers and interactions |
-| How many agents can this repo integrate without growing the queue or sacrificing quality? | `coordinate-workers` for its capacity experiment |
-| Does an invariant hold as a user repeats, interrupts, or reorders actions? | `test-stateful-features` for generated sequences on a running product |
-| What does a caller actually receive? | `verify-journey` for execution, `test-contract` for test quality |
-| Which consumer could break or which assumption warrants a proof? | `assess-impact`, `challenge-change`, or `verify-contracts` |
-| Which paths can break a critical promise, and can its decision logic be isolated? | `map-guarantees`, then `design-verified-core` where useful |
-| Can we check a solver's answer or a protocol's behavior under failure? | `certify-results` for an individual answer or `verify-protocol` for a sequence of events |
-| Do the agents' changes preserve each other's contracts on the merge candidate? | `check-refinement` for compatibility and `gate-integration` for required checks |
-| Will the evidence apply to the released package and the environment where it runs? | `qualify-release`, then `monitor-assumptions` for premises that can drift |
-| How much useful traffic can the service sustain for this request mix? | `map-service-capacity` |
-| Should an exposed canary advance, hold or recover? | `evaluate-canary` |
-| Can the product actually recover within its time and data-loss objectives? | `rehearse-recovery` |
-| Does the change meet the service objective? | `measure-performance` |
-| Did a local build or download stop because its volume is low on space? | `recover-disk-space` to find the likely producer and reclaim released outputs on the affected volume |
-| What does the founder need to decide? | `founder-brief` |
+| One export fails reproducibly | Use `diagnose-defect` to find the earliest supported divergence. If several workers chase the same integrated failure, use `partition-failures` to establish separate reproducers or keep the interaction with one owner. |
+| A timeout may follow a successful external action | Use `design-retries` to reconcile the original request. Distinct legitimate writers competing for shared state call for `design-concurrency`. A prose typo that mentions a retry can use ordinary documentation checks. |
+| A known class of defect keeps returning | Use `prevent-recurrence` to reject the reproduced mistake and admit its legitimate neighbor. Use `automate-change` for a repeated transformation with an independently checkable result. |
+| Work is split across workers | Use `coordinate-workers` for allocation of ownership, skill assignments and the integrated handoff. If they share a mutable store, queue or background service, use `isolate-workspaces` before depending on independence. |
+| A change adds or modifies first-party source that ships | Apply `comment-code` to each touched shipped file and its functions while the design is fresh. Check the final inventory and accuracy of the explanations. Use `review-readability` if a reader still cannot trace a consequential decision. |
+| Separate changes are ready to merge | Use `gate-integration` to match required checks with the exact combined revision. A release artifact or target configuration brings in `qualify-release`. An already exposed canary brings in `evaluate-canary` for the exposure decision. |
 
-Use the host's skill loader or read the chosen skill's `SKILL.md` from the installed collection. If a companion is unavailable, carry out the applicable repository workflow and state any missing evidence.
+The table illustrates common distinctions. The index also covers specialized tasks such as assessing an item bank, designing typed Jev decisions, maintaining proofs, and recovering from an observed disk-space error. Each specialist's own instructions define its scope.
 
-For recurring work, give authors the fast acceptance checks before opening the PR. Reserve combined-candidate checks for the point where their inputs exist. Reuse evidence only when its inputs still match.
+## Close the feedback loop
 
-When writing code that will ship, apply `comment-code` to each touched source file and its functions while the design decisions are fresh. If several agents divide the work, each documents its changes and the integration owner reconciles overlapping explanations. Check the full shipped source inventory before claiming release-wide comment coverage.
+Give authors the fast project checks before integration. For a consequential result, obtain an observation independent of the implementation's assertions. Use the public consumer surface or authoritative recipient when that is where the promise can fail. When appropriate, check that the verifier rejects a plausible wrong implementation and accepts a valid alternative. Repair a failure and rerun within scope, preserving the original failure and the revision each result describes.
 
-For multi-contributor changes, name one integration owner and exercise the critical journey on the actual combined revision or build. A passing API branch and a passing UI branch can still disagree on a field name. Recheck affected behavior after changes to the base, dependencies, or runtime configuration.
+When the project uses the [managed skill gate](scripts/skill_gate.py), include the required skills in the dispatch input and supply the evidence it requires. The gate can reject missing obligations for configured changes. It cannot establish private reasoning or discover every task condition. Reading this guide or passing that check does not discharge a specialist's work.
 
-Stop at the stage the user requested. Distinguish checks passed, merged, deployed, and observed healthy. For an authorized rollout, identify the health signal, observation window, stop condition, and available rollback or forward recovery. Record the deployed artifact and environment before attributing a health observation to this release.
+Give shared changes one integration owner. Reconcile each worker's applied skills and returned evidence, then check the combined revision when integration is in scope. A change to the head, base, artifact or relevant configuration can invalidate a previous result. For a permitted rollout, identify the health signal, observation window, stop condition, and recovery path.
 
-Return the reached stage, revision or artifact, decisive evidence, and the next unresolved dependency. A request for design or review ends with that deliverable.
+Hand back the reached stage, the acceptance check and its result, the tested revision or artifact, and what remains open. A design or review request ends with that deliverable. Skill selection grants no additional permissions.

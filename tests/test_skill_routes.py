@@ -1,0 +1,99 @@
+"""Keep the deployed decision index consistent with the specialists that a client can load."""
+
+import json
+from pathlib import Path
+import re
+import unittest
+
+
+SKILLS = Path(__file__).resolve().parents[1] / "skills"
+ROUTER = SKILLS / "engineering-mode"
+INDEX = ROUTER / "references" / "skill-routes.json"
+NAME = re.compile(r"\A[a-z][a-z0-9]*(?:-[a-z0-9]+)*\Z")
+
+
+def unique_object(pairs):
+    """Reject duplicate metadata keys before JSON decoding can erase a route or obligation."""
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate routing key {key!r}")
+        result[key] = value
+    return result
+
+
+def route_errors(index, specialists):
+    """Name missing routes, unresolved neighbors and fields that cannot guide a worker."""
+    if not isinstance(index, dict):
+        return ["route index must be a JSON object"]
+    issues = []
+    if set(index) != specialists:
+        issues.append(f"missing {sorted(specialists - set(index))}; unknown {sorted(set(index) - specialists)}")
+    for name, entry in index.items():
+        if not NAME.fullmatch(name):
+            issues.append(f"invalid specialist name {name!r}")
+        if not isinstance(entry, dict) or set(entry) != {"when", "evidence", "distinguish"}:
+            issues.append(f"{name}: need when, evidence and distinguish")
+            continue
+        for field, value in entry.items():
+            if not isinstance(value, str) or not value.strip():
+                issues.append(f"{name}: empty {field}")
+                continue
+            for neighbor in re.findall(r"`([^`]+)`", value):
+                if neighbor not in specialists:
+                    issues.append(f"{name}: unknown specialist reference {neighbor}")
+    return issues
+
+
+class SkillRoutesTests(unittest.TestCase):
+    """Check discoverable metadata and the names that workers receive in routing decisions."""
+
+    def test_index_identifies_every_installed_specialist(self):
+        """The set of shipped guides, including a newly added specialist, defines completeness."""
+        files = list(SKILLS.glob("*/SKILL.md"))
+        specialists = {p.parent.name for p in files if p.parent != ROUTER}
+        idx = json.loads(INDEX.read_text(), object_pairs_hook=unique_object)
+        self.assertTrue(specialists)
+        self.assertEqual(route_errors(idx, specialists), [])
+        for file in files:
+            with self.subTest(skill=file.parent.name):
+                lines = file.read_text().splitlines()
+                self.assertEqual(lines[0], "---")
+                front = lines[1:lines.index("---", 1)]
+                self.assertEqual([line for line in front if line.startswith("name:")], ["name: " + file.parent.name])
+                descriptions = [line.removeprefix("description:").strip() for line in front if line.startswith("description:")]
+                self.assertEqual(len(descriptions), 1)
+                self.assertTrue(descriptions[0])
+        self.assertIn("(references/skill-routes.json)", (ROUTER / "SKILL.md").read_text())
+
+    def test_close_routes_remain_distinguishable_in_the_index(self):
+        """An agent comparing these common cases can find the neighboring guide by exact name."""
+        idx = json.loads(INDEX.read_text(), object_pairs_hook=unique_object)
+        pairs = [
+            ("diagnose-defect", "partition-failures"),
+            ("diagnose-defect", "prevent-recurrence"),
+            ("design-retries", "design-concurrency"),
+            ("gate-integration", "qualify-release"),
+            ("qualify-release", "evaluate-canary"),
+            ("comment-code", "review-readability"),
+        ]
+        for source, neighbor in pairs:
+            with self.subTest(source=source, neighbor=neighbor):
+                self.assertIn(f"`{neighbor}`", idx[source]["distinguish"])
+
+    def test_malformed_metadata_fails_and_ordinary_wording_can_change(self):
+        """Missing evidence, stale references and silent overwrites break the public contract."""
+        names = {"example"}
+        route = {"when": "A caller requests an example.", "evidence": "Observed output.", "distinguish": "Unique case."}
+        self.assertEqual(route_errors({"example": route}, names), [])
+        self.assertEqual(route_errors({"example": dict(route, evidence="An independently replayed example.")}, names), [])
+        for bad in [{}, {"unknown": route}, {"example": dict(route, evidence=" ")},
+                    {"example": dict(route, distinguish="See `retired-guide`.")}]:
+            with self.subTest(case=bad):
+                self.assertTrue(route_errors(bad, names))
+        with self.assertRaisesRegex(ValueError, "duplicate routing key"):
+            json.loads('{"example": {}, "example": {}}', object_pairs_hook=unique_object)
+
+
+if __name__ == "__main__":
+    unittest.main()

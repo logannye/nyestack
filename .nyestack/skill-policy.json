@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "skill": "comment-code",
+      "paths": [
+        "skills/*.py",
+        "examples/*.py"
+      ],
+      "check": "python-comments"
+    },
+    {
+      "skill": "comment-code",
+      "paths": [
+        "skills/*.sh",
+        "skills/*.lean",
+        "skills/*.tla",
+        "skills/*.rs",
+        "skills/*.js",
+        "skills/*.ts",
+        "examples/*.sh",
+        "examples/*.lean",
+        "examples/*.tla",
+        "examples/*.rs",
+        "examples/*.js",
+        "examples/*.ts"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "qualify-release",
+      "paths": [
+        "skills/*",
+        "README.md",
+        ".github/workflows/skill-package.yml"
+      ],
+      "check": "skill-catalog"
+    },
+    {
+      "skill": "test-contract",
+      "paths": [
+        "skills/engineering-mode/references/skill-routes.json",
+        "skills/engineering-mode/scripts/*",
+        ".nyestack/*",
+        ".github/workflows/skill-evidence.yml",
+        ".github/nyestack-main-ruleset.json"
+      ],
+      "check": "route-index"
+    }
+  ]
+}

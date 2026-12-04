@@ -1,17 +1,14 @@
 # Check the catalog and both global install layouts against the checkout that triggered this run.
 name: Check skill package
 on:
+  # Required checks must be emitted even for ordinary edits with no skill obligation.
   pull_request:
-    paths:
-      - 'README.md'
-      - 'docs/fleet-guide.md'
-      - 'examples/fleet/**'
-      - 'skills/**'
-      - 'tests/**'
-      - '.github/workflows/skill-package.yml'
   push:
     branches: [main]
     paths:
+      - '.nyestack/**'
+      - 'AGENTS.md'
+      - 'CLAUDE.md'
       - 'README.md'
       - 'docs/fleet-guide.md'
       - 'examples/fleet/**'
@@ -38,6 +35,8 @@ jobs:
           command -v lsof
           command -v git
           python3 -B -m unittest discover -s tests -v
+      - name: Check project instructions in a clean checkout
+        run: python3 -B skills/engineering-mode/scripts/adopt.py check --root .
       - name: Replay the public fleet exercises
         run: python3 -B examples/fleet/check.py
       - name: Check global installations in a disposable home

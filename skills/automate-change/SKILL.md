@@ -1,6 +1,6 @@
 ---
 name: automate-change
-description: Turn a mechanical edit, codemod, migration, or repeated engineering check into a small reproducible tool. Use when coverage, interruption recovery, or future replay justifies automation.
+description: Use when a mechanical edit or derivation recurs across many targets and can be reproduced from an authoritative rule. Validate the repeated transformation independently, including exceptions, restart and rerun behavior.
 ---
 
 # Automate a repeatable change

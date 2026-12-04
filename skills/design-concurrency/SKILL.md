@@ -1,6 +1,6 @@
 ---
 name: design-concurrency
-description: Design or verify a shared invariant when distinct workers, processes, or requests can update overlapping state. Use for concurrent allocation, competing writers, and lost-update risks.
+description: Use when distinct legitimate requests, workers, or processes compete to update overlapping state. Test the shared invariant under a conflicting schedule. Duplicate delivery of a single logical request also calls for design-retries when present.
 ---
 
 # Protect a shared invariant

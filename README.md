@@ -13,6 +13,10 @@ from the page and check that it contains the rows shown by the current filter.
 
 `engineering-mode` picks the skills that fit the job. When you already know what you need, you can go straight to a specialist. For example, ask `$verify-journey` to check an export someone has already built.
 
+## Require applicable skills
+
+Adopt the [shared project or personal instructions](docs/required-skills.md) so agents open each applicable guide, pass it to their workers, and reconsider their choice as the work changes. The [specialist index](skills/engineering-mode/references/skill-routes.json) pairs each circumstance with its expected evidence. Use the documented launcher when you control dispatch. NyeStack's merge workflow separately validates required evidence against the actual combined candidate. An installed skill catalog alone does not enforce either behavior.
+
 ## Install
 
 The skills CLI requires Node.js 22.20 or later and Git. Choose a personal install to use NyeStack across projects, or a project install to share a reproducible selection with a team.

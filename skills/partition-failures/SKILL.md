@@ -1,6 +1,6 @@
 ---
 name: partition-failures
-description: Separate a shared end-to-end failure into independently reproducible faults and component interactions. Use when multiple investigators reproduce the same failure and controlled substitution could give each a distinct assignment.
+description: Use when multiple investigators reproduce the same integrated failure and controlled substitution could separate distinct faults from interactions. Produce a reproducer per assignment and retain the full-case check.
 ---
 
 # Partition a failing workload

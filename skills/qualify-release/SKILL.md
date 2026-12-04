@@ -1,6 +1,6 @@
 ---
 name: qualify-release
-description: Decide which contract claims carry over to a specific release candidate. Use before promotion or when auditing an artifact whose build inputs, configuration, migrations, or deployment platform may differ from those checked.
+description: Use when deciding whether checks apply to the release artifact and deployment configuration. Bind each supported claim to its build, migration state and target. Use gate-integration for the preceding combined-source check.
 ---
 
 # Qualify a release
