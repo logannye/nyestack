@@ -1,12 +1,7 @@
-# Check the examples shipped with the two skills when their source or runner changes.
+# Report a required PR check on the merged candidate, including when formal inputs are unchanged.
 name: Check formal examples
 on:
   pull_request:
-    paths:
-      - 'skills/verify-contracts/**'
-      - 'skills/verify-protocol/**'
-      - 'tests/check_formal_examples.py'
-      - '.github/workflows/formal-examples.yml'
   push:
     paths:
       - 'skills/verify-contracts/**'
@@ -19,13 +14,44 @@ permissions:
 
 jobs:
   examples:
+    # A check on a branch push must not satisfy the check reserved for a combined PR candidate.
+    name: ${{ github.event_name == 'pull_request' && 'NyeStack / formal examples' || 'examples' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
           persist-credentials: false
+      - name: Check the candidate and decide whether formal inputs changed
+        id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          required=true
+          if [[ "$EVENT" == pull_request ]]; then
+            test "$(git rev-parse HEAD^1)" = "$BASE_SHA"
+            test "$(git rev-parse HEAD^2)" = "$HEAD_SHA"
+            # Include removals and both sides of moves. An error cannot certify an unchanged tree.
+            if git diff --quiet --no-ext-diff --no-renames "$BASE_SHA" "$GITHUB_SHA" -- \
+                skills/verify-contracts skills/verify-protocol tests/check_formal_examples.py \
+                .github/workflows/formal-examples.yml; then
+              required=false
+            else
+              code=$?
+              test "$code" = 1 || exit "$code"
+            fi
+          fi
+          echo "required=$required" >> "$GITHUB_OUTPUT"
+          echo "Checked $GITHUB_SHA on $EVENT. Run formal tools: $required"
       - name: Fetch and verify the two released tool artifacts
+        if: steps.scope.outputs.required == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -40,6 +66,7 @@ jobs:
           SUMS
           tar --zstd -xf lean.tar.zst
       - name: Verify the examples and the expected control failures
+        if: steps.scope.outputs.required == 'true'
         shell: bash
         run: |
           set -euo pipefail

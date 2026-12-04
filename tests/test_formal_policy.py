@@ -1,0 +1,98 @@
+"""Exercise the Actions checkout and scope decision on real local merge commits without downloading tools."""
+
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+import textwrap
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+WORKFLOW = (ROOT / ".github/workflows/formal-examples.yml").read_text()
+# Run the workflow's actual shell so a test double cannot drift away from the hosted decision.
+SCRIPT = textwrap.dedent(WORKFLOW.split("        id: scope\n", 1)[1]
+                        .split("        run: |\n", 1)[1].split("      - name: ", 1)[0])
+
+
+class FormalPolicyTests(unittest.TestCase):
+    """Bind skip decisions to the exact candidate and preserve the expensive proof checks on changes."""
+
+    def checkout(self, path, remove=False):
+        """Create a merge with one unrelated, changed or deleted formal input on the second parent."""
+        local = tempfile.TemporaryDirectory()
+        self.addCleanup(local.cleanup)
+        wd = Path(local.name)
+        env = {**os.environ, "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull}
+
+        def git(*args):
+            """Use a fixed local Git author and make no changes outside the disposable repository."""
+            return subprocess.check_output(["git", "-c", "user.name=fixture", "-c",
+                                            "user.email=fixture@localhost", *args], cwd=wd, env=env, text=True).strip()
+
+        git("init", "-q")
+        file = wd / path
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text("initial\n")
+        git("add", ".")
+        git("commit", "-qm", "base")
+        base = git("rev-parse", "HEAD")
+        if remove:
+            file.unlink()
+        else:
+            file.write_text("different\n")
+        git("commit", "-qam", "head")
+        head = git("rev-parse", "HEAD")
+        git("checkout", "-q", "--detach", base)
+        git("merge", "--no-ff", "-qm", "merge", head)
+        candidate = git("rev-parse", "HEAD")
+        return wd, {**env, "GITHUB_SHA": candidate, "HEAD_SHA": head, "BASE_SHA": base, "EVENT": "pull_request"}
+
+    def decide(self, wd, env):
+        """Capture the decision file as the workflow would and distinguish absence from a clean skip."""
+        receipt = wd / "scope.out"
+        if receipt.exists():
+            receipt.unlink()
+        result = subprocess.run(["bash", "-c", SCRIPT], cwd=wd, env={**env, "GITHUB_OUTPUT": str(receipt)},
+                                capture_output=True, text=True)
+        return result.returncode, receipt.read_text().strip() if receipt.exists() else ""
+
+    def test_scope_distinguishes_real_formal_inputs(self):
+        """Deleting or editing any published input selects the proofs; a near-match outside the skill does not."""
+        cases = [("skills/verify-contracts/examples/Proof.lean", False, True),
+                 ("skills/verify-protocol/examples/Fence.cfg", True, True),
+                 ("tests/check_formal_examples.py", False, True),
+                 (".github/workflows/formal-examples.yml", False, True),
+                 ("skills/verify-protocol-notes/SKILL.md", False, False)]
+        for path, remove, expected in cases:
+            with self.subTest(path=path):
+                wd, env = self.checkout(path, remove)
+                self.assertEqual(self.decide(wd, env), (0, f"required={str(expected).lower()}"))
+
+    def test_unrelated_skip_requires_all_three_exact_ids(self):
+        """A stale head, stale base or swapped checkout must fail before any skip receipt is emitted."""
+        wd, env = self.checkout("README.md")
+        self.assertEqual(self.decide(wd, env), (0, "required=false"))
+        for field in ("HEAD_SHA", "BASE_SHA", "GITHUB_SHA"):
+            with self.subTest(field=field):
+                status, receipt = self.decide(wd, {**env, field: "0" * 40})
+                self.assertNotEqual(status, 0)
+                self.assertEqual(receipt, "")
+        self.assertEqual(self.decide(wd, {**env, "EVENT": "push"}), (0, "required=true"))
+
+    def test_pr_has_a_required_always_reported_name(self):
+        """The protected PR context must run even on unrelated changes; both expensive steps share its result."""
+        self.assertRegex(WORKFLOW, r"(?m)^  pull_request:\s*\n  push:")
+        match = re.search(r"github.event_name == 'pull_request' && '([^']+)' \|\| 'examples'", WORKFLOW)
+        self.assertIsNotNone(match)
+        ruleset = json.loads((ROOT / ".github/nyestack-main-ruleset.json").read_text())
+        required = next(r["parameters"]["required_status_checks"] for r in ruleset["rules"]
+                        if r["type"] == "required_status_checks")
+        self.assertIn({"context": match[1], "integration_id": 15368}, required)
+        self.assertEqual(WORKFLOW.count("if: steps.scope.outputs.required == 'true'"), 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
