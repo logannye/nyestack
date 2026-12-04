@@ -1,11 +1,13 @@
 ---
 name: validate-workflow
-description: Evaluate whether a first-time customer or integrator can complete a core task and recover from a realistic interruption. Use for onboarding, product prototypes, SDK journeys, and usability decisions.
+description: Evaluate whether a first-time customer or integrator can complete a core task and recover from a realistic interruption. Use for onboarding, prototypes, SDK journeys, or checking whether a release improved an agreed user outcome.
 ---
 
 # Validate the first successful workflow
 
 Name the intended user, what they arrive with, and the first outcome they would recognize as useful. Define the end condition in the user's terms. A developer integrating an SDK might need to retrieve an object from a separate process after writing it. A successful build alone does not settle that question.
+
+If two plausible designs differ on what the user receives, find one task on which the difference is visible. Consult the product decision or user evidence, then test alternatives on comparable prototypes when that can resolve uncertainty. A simulated user can find a broken path. Their preference cannot establish customer demand. Return a consequential unresolved choice to its owner.
 
 ## Observe the attempt
 
@@ -15,3 +17,9 @@ Name the intended user, what they arrive with, and the first outcome they would 
 - When a change is in scope, improve the specific step where the user struggled. Rerun from a comparable starting point. A fresh participant gives stronger first-use evidence than someone who has learned the workaround.
 
 An agent walkthrough is useful when participants are unavailable. Identify it as a proxy and preserve the open question about human usability. Report the starting conditions, observed outcome, assistance given, recovery result, and the smallest product decision these observations support.
+
+## Check what happened after release
+
+When the question is whether shipping helped, recover the proposed user outcome, eligible cohort, baseline or comparison, observation window and decision threshold. Verify which release the cohort received. Use authorized outcome data and account for eligible users, exposure, adoption, attempts, successful completions, errors and incomplete observation. Keep user and attempt denominators distinct. A missing event may leave completion unknown. Compare like populations and check whether instrumentation or traffic changed. An uncontrolled trend alone cannot establish the release caused it.
+
+Report the observed change and uncertainty separately from deployment health. If the hypothesis failed, return the finding and its cost to whoever allocates work, with a discriminating follow-up or a reason to stop. If observation is immature or unavailable, give the missing evidence and avoid calling the hypothesis settled.
