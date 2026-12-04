@@ -30,6 +30,12 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22.20.0
+      - name: Lint the packaged Python sources and examples
+        shell: bash
+        run: |
+          set -euo pipefail
+          git ls-files -z -- 'skills/*.py' 'examples/*.py' |
+            xargs -0 python3 -B skills/engineering-mode/scripts/lint_source.py --
       - name: Run the repository unit tests
         run: |
           command -v lsof

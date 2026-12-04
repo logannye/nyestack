@@ -35,9 +35,9 @@
     "when": "A replacement or optimization must preserve an existing observable contract."
   },
   "comment-code": {
-    "distinguish": "Use `review-readability` to investigate where a maintainer loses track of behavior. A prose-only edit creates no shipped-source comment obligation.",
-    "evidence": "File and function explanations for the touched shipped scope, coverage and gaps, and consequential invariants explained in place.",
-    "when": "First-party source that ships is added or changed, or its explanations are being audited."
+    "distinguish": "Use `enforce-lint-rules` for new source work and `review-readability` for a confusing path.",
+    "evidence": "The worker opens the canonical source guide and records the applicable checks.",
+    "when": "An existing assignment or integration explicitly names the deprecated comment-code guide."
   },
   "compare-designs": {
     "distinguish": "Use `assess-impact` to identify downstream consequences of a particular change.",
@@ -93,6 +93,11 @@
     "distinguish": "Use `design-interface` when the shared boundary still needs to be defined.",
     "evidence": "An executable repository check that rejects the forbidden path and permits a legitimate neighbor, plus its enforcement status.",
     "when": "Independent changes must obey a dependency direction, designated write owner, or module boundary."
+  },
+  "enforce-lint-rules": {
+    "distinguish": "Use `enforce-architecture` for a graph or write-ownership boundary, `test-contract` for behavior, and `review-readability` when confusion needs a reader.",
+    "evidence": "A rerunnable source check with an actionable diagnostic; new rules reject the defect and admit its nearest legal neighbor.",
+    "when": "First-party shipped source changes, an author proposes a mechanically checkable instruction, or reviewers repeat the same source guidance."
   },
   "evaluate-canary": {
     "distinguish": "Use `qualify-release` for an artifact before exposure. A canary recommendation alone grants no rollout authority.",
@@ -200,7 +205,7 @@
     "when": "A restore or failover drill needs to establish how soon the user journey works and what acknowledged data survived."
   },
   "review-readability": {
-    "distinguish": "Use `comment-code` to document touched shipped source or audit file and function explanations.",
+    "distinguish": "Use `enforce-lint-rules` when repeated source guidance has a mechanically detectable cause.",
     "evidence": "A reader's concrete misunderstanding, the traced value and mutations, and the explanation or change that resolves it.",
     "when": "An engineer needs to understand a confusing code path, who owns a value, or how a simplification affects maintainability."
   },

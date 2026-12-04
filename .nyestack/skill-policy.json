@@ -2,15 +2,15 @@
   "version": 1,
   "rules": [
     {
-      "skill": "comment-code",
+      "skill": "enforce-lint-rules",
       "paths": [
         "skills/*.py",
         "examples/*.py"
       ],
-      "check": "python-comments"
+      "check": "python-lint"
     },
     {
-      "skill": "comment-code",
+      "skill": "enforce-lint-rules",
       "paths": [
         "skills/*.sh",
         "skills/*.lean",
