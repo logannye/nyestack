@@ -43,9 +43,28 @@
         "skills/engineering-mode/scripts/*",
         ".nyestack/*",
         ".github/workflows/skill-evidence.yml",
-        ".github/nyestack-main-ruleset.json"
+        ".github/nyestack-main-ruleset.json",
+        ".github/nyestack-skill-workflow-policy.json"
       ],
       "check": "route-index"
+    },
+    {
+      "skill": "verify-contracts",
+      "paths": [
+        "skills/verify-contracts/references/lean/*",
+        "tests/check_formal_examples.py",
+        ".github/workflows/formal-examples.yml"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "verify-protocol",
+      "paths": [
+        "skills/verify-protocol/references/tlc/*",
+        "tests/check_formal_examples.py",
+        ".github/workflows/formal-examples.yml"
+      ],
+      "check": "handoff"
     }
   ]
 }

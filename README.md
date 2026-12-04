@@ -15,7 +15,16 @@ from the page and check that it contains the rows shown by the current filter.
 
 ## Require applicable skills
 
-Adopt the [shared project or personal instructions](docs/required-skills.md) so agents open each applicable guide, pass it to their workers, and reconsider their choice as the work changes. The [specialist index](skills/engineering-mode/references/skill-routes.json) pairs each circumstance with its expected evidence. Use the documented launcher when you control dispatch. NyeStack's merge workflow separately validates required evidence against the actual combined candidate. An installed skill catalog alone does not enforce either behavior.
+Adopt the [shared project or personal instructions](docs/required-skills.md) so agents open each applicable guide, pass it to their workers, and reconsider their choice as the work changes. The [specialist index](skills/engineering-mode/references/skill-routes.json) pairs each circumstance with its expected evidence. For a managed fleet, dispatch through the launcher with the task, planned paths and any extra skills the coordinator requires. It supplies the full guides before work starts. For example, if the provider accepted a payment but the acknowledgment was lost, the launcher requires `design-retries`. Enable controller delivery records when acceptance must verify exactly which guides the worker received.
+
+NyeStack's protected `main` separately checks the required evidence on the actual combined revision. Other repositories need to adopt their own policy and merge checks. To enable the personal instructions after a global install, run:
+
+```sh
+adopt="$HOME/.agents/skills/engineering-mode/scripts/adopt.py"
+python3 "$adopt" preview --personal
+python3 "$adopt" apply --personal
+python3 "$adopt" check --personal
+```
 
 ## Install
 

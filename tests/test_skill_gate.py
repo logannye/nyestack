@@ -100,6 +100,17 @@ class SkillGateTests(unittest.TestCase):
         return self.call("dispatch", "--task", self.task, *selectors, "--", sys.executable,
                          "-B", "-c", worker, str(marker)), marker
 
+    def test_requirements_explain_why_the_worker_cannot_skip_a_skill(self):
+        """Let a contributor distinguish protected changed-path obligations from semantic assignments."""
+        self.file("src/status.py", GOOD_SOURCE + "\n# Updated status context.\n")
+        self.git("add", ".")
+        args = self.scope("requirements") + ["--require", "design-retries"]
+        result = json.loads(self.ok(*args))
+        self.assertEqual(result["required"], ["comment-code", "design-retries"])
+        self.assertEqual(result["reasons"]["comment-code"],
+                         {"assigned_by_operator": False, "matched_checks": {"python-comments": ["src/status.py"]}})
+        self.assertEqual(result["reasons"]["design-retries"], {"assigned_by_operator": True, "matched_checks": {}})
+
     def test_controller_record_must_cover_the_assignment_and_delivered_tree(self):
         """A protected job rejects missing or recycled delivery proof even when the author supplied good notes."""
         policy = json.loads(self.policy.read_text())
@@ -282,6 +293,10 @@ class SkillGateTests(unittest.TestCase):
             ("skills/engineering-mode/scripts/worker helper.py", ["comment-code", "qualify-release", "test-contract"]),
             ("examples/fleet/fixture.py", ["comment-code"]),
             ("README.md", ["qualify-release"]),
+            (".github/nyestack-skill-workflow-policy.json", ["test-contract"]),
+            ("skills/verify-contracts/references/lean/Reserve.lean", ["comment-code", "qualify-release", "verify-contracts"]),
+            ("skills/verify-protocol/references/tlc/Fenced.cfg", ["qualify-release", "verify-protocol"]),
+            (".github/workflows/formal-examples.yml", ["verify-contracts", "verify-protocol"]),
             ("docs/spelling.md", []),
         ]:
             with self.subTest(path=path):
@@ -290,6 +305,18 @@ class SkillGateTests(unittest.TestCase):
                 actual = json.loads(self.ok(*self.scope("requirements")))
                 self.assertEqual(actual["required"], names)
                 self.git("reset", "-q", "HEAD", "--", path)
+
+    def test_event_policy_allows_only_the_reviewed_workflow(self):
+        """The base verifier needs a privileged event. A wildcard would also permit future workflows."""
+        release = GATE.parents[3]
+        workflow = ".github/workflows/skill-evidence.yml"
+        policy = json.loads((release / ".github/nyestack-skill-workflow-policy.json").read_text())
+        self.assertTrue((release / workflow).is_file())
+        self.assertEqual(policy["enforcement"], "active")
+        self.assertEqual(policy["conditions"], {"workflow_path": {"include": [workflow], "exclude": []}})
+        self.assertEqual(policy["rules"], [{
+            "type": "restrict_action_events", "parameters": {"allowed_events": ["pull_request_target"]}
+        }])
 
     def test_protected_catalog_and_route_checks_independently_observe_candidate_blobs(self):
         """Complete trailers cannot cover for a missing README skill or a route index that drops it."""

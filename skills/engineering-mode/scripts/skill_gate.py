@@ -142,6 +142,163 @@ def required(spec, paths, extra):
     return selected
 
 
+# Each rule needs several facts from the same short passage. A subject word on its own
+# ("retry", "CI" or "disk") would enroll unrelated engineering and copy-editing tasks.
+TASK_FACTS = {
+    "design-retries": (
+        "an outbound operation with an uncertain result",
+        (
+            r"\b(?:payment|charge|webhook|callback|recipient|provider|external (?:request|call|effect)|"
+            r"(?:sent|submitted|sending|submitting) (?:the |a |an )?(?:request|message|artifact|operation))\b",
+            r"\b(?:sent|sending|submitted|submitting|accepted|processed|charged|delivered|committed|"
+            r"applied|succeeded|took effect)\b",
+            r"\b(?:timed out|timeout|unknown outcome|no (?:response|receipt|acknowledg(?:e)?ment)|"
+            r"(?:lost|missing) (?:the |its |an? )?(?:receipt|acknowledg(?:e)?ment)|"
+            r"(?:receipt|acknowledg(?:e)?ment) (?:was |is )?(?:lost|missing))\b",
+        ),
+    ),
+    "gate-integration": (
+        "a changed integration revision with prior check evidence",
+        (
+            r"\b(?:ci|checks?|test (?:runs?|results?)|build results?)\b",
+            r"\b(?:green|passed|passing|successful|stale|previous|old|older|prior)\b",
+            r"\b(?:(?:base|head|candidate|target branch|merge tree) (?:has |was |is |just )*"
+            r"(?:moved|changed|advanced|updated|rebased)|(?:rebased|updated|changed) (?:the |our )?"
+            r"(?:base|head|candidate)|(?:old|older|prior|previous) (?:combined |merge )?(?:candidate|checkout|tree))\b",
+        ),
+    ),
+    "recover-disk-space": (
+        "an observed disk-space failure or warning",
+        (
+            r"\b(?:enospc|no space left on device|low[- ]disk[- ]space warning|disk[- ]full error)\b",
+            r"\b(?:saw|observed|reported|logged|printed|emitted|got|encountered|hit|failed|stopped|aborted)\b"
+            r"|\b(?:error|errno)\s*:",
+        ),
+    ),
+}
+
+# Editorial requests and hypothetical warnings describe wording or a possible state.
+# Neither establishes that the operator has encountered the underlying incident.
+EDITORIAL = re.compile(
+    r"^(?:(?:please|only|just)\s+)*(?:proofread|copy[- ]?edit|translate|reword|rephrase|"
+    r"(?:correct|fix)\s+(?:(?:only|the|a|an)\s+)*(?:typo|spelling|misspelling|grammar)|"
+    r"(?:edit|update|change|correct|audit)\s+(?:only\s+)?(?:the\s+)?(?:wording|spelling|punctuation)|"
+    r"(?:add|write|update)\s+(?:an? |the )?(?:readme|documentation) (?:example|wording|text))\b"
+)
+UNOBSERVED_DISK = re.compile(
+    r"\b(?:if|suppose|hypothetical|hypothetically|never|without)\b"
+    r"|\b(?:no (?:enospc|disk[- ]full error|low[- ]disk[- ]space warning)|"
+    r"(?:not|didn't|hasn't|haven't|wasn't|weren't) (?:see|seen|observe[d]?|encounter(?:ed)?|"
+    r"report(?:ed)?|log(?:ged)?|fail(?:ed)?|get|got|hit))\b"
+)
+
+
+# Negation of a known effect or failure is stronger evidence than its isolated keywords.
+NO_ATTEMPT = re.compile(
+    r"\b(?:never|not|didn't|hadn't) (?:accept(?:ed)?|sen[dt]|submit(?:ted)?|charg(?:e|ed)|"
+    r"dispatch(?:ed)?|deliver(?:ed)?|process(?:ed)?)\b|\b(?:no (?:request|payment) was sent|"
+    r"before (?:we |the client )?(?:sen[dt]|sending|submitt(?:ed|ing))|there was no timeout)\b"
+)
+CLAUSE_BREAK = re.compile(
+    r'“[^”]*”|"[^"]*"|(?P<end>[.!?;]\s+|\bseparately,?\s+|\b(?:and (?:then )?|then )'
+    r"(?=(?:resolve|recover|diagnose|investigate|retry|repair|check|verify|apply|invoke|use)\s))"
+)
+SKILL_TOKEN = r"`?[$/]?(?P<name>[a-z0-9]+(?:-[a-z0-9]+)+)`?(?![\w/-]|\.\w)"
+NAMED_REQUEST = re.compile(
+    r"^(?:(?:please|also)\s+)*(?:(?:apply|use|invoke|load|follow|run) (?:the )?|(?=[$/]))"
+    + SKILL_TOKEN
+)
+ANOTHER_NAME = re.compile(r"(?:,\s*(?:and\s+)?|\s+and\s+)(?:the )?" + SKILL_TOKEN)
+MENTION = re.compile(
+    r"^(?: skills?)?\s+(?:names?|titles?|labels?|descriptions?|as (?:an? |the )?examples?)\b"
+)
+DUPLICATE_EFFECT = (
+    r"\b(?:retr(?:y|ies|ied|ying)|redeliver(?:y|ies|ed)|replay(?:s|ed)?)\b",
+    r"\b(?:charge[sd]?|charging|payment[s]?|transfer[s]?|message[s]?|webhook[s]?)\b",
+    r"\b(?:twice|duplicat(?:e|ed|ing|es)|a second time)\b",
+)
+
+
+def task_clauses(paragraph):
+    """Preserve quoted logs and examples as a unit when separating independent actions."""
+    start = 0
+    for match in CLAUSE_BREAK.finditer(paragraph):
+        if match.lastgroup == "end":
+            yield paragraph[start : match.start()]
+            start = match.end()
+    yield paragraph[start:]
+
+
+def requested_names(clause):
+    """Read only directive-position skill names, including comma or conjunction lists."""
+    match = NAMED_REQUEST.match(clause)
+    names = []
+    while match:
+        names.append(match["name"])
+        end = match.end()
+        match = ANOTHER_NAME.match(clause, end)
+    if not names or MENTION.match(clause[end:]):
+        return []
+    return names
+
+
+def task_requirements(task):
+    """Recognize catalogued directives and three incident descriptions in nearby English task clauses."""
+    found = {}
+    catalog = None
+    for paragraph in re.split(r"\n\s*\n", task.casefold().replace("’", "'")):
+        previous = ""
+        for clause in task_clauses(paragraph):
+            current = " ".join(clause.split())
+            if not current or EDITORIAL.search(current):
+                previous = ""
+                continue
+            for name in requested_names(current):
+                if catalog is None:
+                    index = (
+                        Path(__file__).resolve().parents[1]
+                        / "references"
+                        / "skill-routes.json"
+                    )
+                    catalog = {
+                        "engineering-mode",
+                        *json.loads(index.read_text(encoding="utf-8")),
+                    }
+                if name in catalog:
+                    found[name] = "an explicit request to apply this catalogued skill"
+            # Check the clause first, then its preceding context. Keeping the clause separate
+            # lets a real new observation follow a speculative or negated earlier sentence.
+            for passage in (current, previous[-220:] + " " + current):
+                for repeated in re.finditer(DUPLICATE_EFFECT[0], passage):
+                    nearby = passage[
+                        max(0, repeated.start() - 180) : repeated.end() + 180
+                    ]
+                    if not NO_ATTEMPT.search(nearby) and all(
+                        re.search(fact, nearby) for fact in DUPLICATE_EFFECT[1:]
+                    ):
+                        found.setdefault(
+                            "design-retries",
+                            "a repeated operation can duplicate an external effect",
+                        )
+                for name, (reason, facts) in TASK_FACTS.items():
+                    if name in found:
+                        continue
+                    for anchor in re.finditer(facts[0], passage):
+                        nearby = passage[
+                            max(0, anchor.start() - 180) : anchor.end() + 180
+                        ]
+                        if (
+                            name == "recover-disk-space"
+                            and UNOBSERVED_DISK.search(nearby)
+                        ) or (name == "design-retries" and NO_ATTEMPT.search(nearby)):
+                            continue
+                        if all(re.search(fact, nearby) for fact in facts[1:]):
+                            found[name] = reason
+                            break
+            previous = current
+    return found
+
+
 def guides(root, selected):
     """Load every assigned guide before a worker can launch, and validate its declared identity."""
     result = {}
@@ -362,19 +519,26 @@ def worker(args, spec):
             fail("planned paths must be relative to the repo root without traversal")
         paths.append(path.as_posix())
     selected = required(spec, paths, args.require)
-    loaded = guides(args.guides, selected)
     task = args.task.read_text(encoding="utf-8")
     if not task.strip():
         fail("worker task is empty")
-    if not args.path and not args.require and not args.ordinary:
+    identified = task_requirements(task)
+    if not args.path and not args.require and not args.ordinary and not identified:
         fail(
             "declare planned paths or required skills, or explicitly select ordinary project checks"
         )
     if args.ordinary and selected:
         fail("ordinary checks cannot waive a matching path or assigned skill")
-    sections = [
-        f"Required guide {k} (sha256 {v[0]})\n{v[1]}" for k, v in loaded.items()
-    ]
+    # --ordinary may permit a narrow assignment with no other selectors. It cannot
+    # suppress a guide when the task itself establishes one of the recognized conditions.
+    for name in identified:
+        selected.setdefault(name, {})
+    loaded = guides(args.guides, selected)
+    sections = []
+    for name, (digest, body) in loaded.items():
+        if name in identified:
+            sections.append(f"Task text requires {name}: {identified[name]}.")
+        sections.append(f"Required guide {name} (sha256 {digest})\n{body}")
     packet = "\n\n".join([*sections, "Assigned task\n" + task])
     if args.command == "brief":
         print(packet)
@@ -518,7 +682,22 @@ def main():
     loaded = guides(args.guides, selected)
     scope = handoff_digest(change, loaded)
     if args.command == "requirements":
-        print(json.dumps({"required": sorted(loaded), "scope": scope}, indent=2))
+        # Show the contributor which paths activated a check and which requirements came from dispatch.
+        reasons = {
+            name: {
+                "assigned_by_operator": name in args.require,
+                "matched_checks": {
+                    kind: sorted(paths) for kind, paths in sorted(checks.items())
+                },
+            }
+            for name, checks in sorted(selected.items())
+        }
+        print(
+            json.dumps(
+                {"required": sorted(loaded), "scope": scope, "reasons": reasons},
+                indent=2,
+            )
+        )
     elif args.command == "trailers":
         print("\n".join(notes(scope, loaded, args.evidence)))
     else:
@@ -534,17 +713,24 @@ def main():
                 fail(
                     "missing, stale or conflicting skill trailers; regenerate against the actual delta and trusted guides"
                 )
-        if (loaded and must_deliver) or args.delivery_log or args.assignment:
+        # Semantic conditions may leave no changed path. Strict checks still need the
+        # controller record, even when the worker supplied no evidence trailers at all.
+        if must_deliver or args.delivery_log or args.assignment:
             if not args.delivery_log or not args.assignment:
                 fail(
                     "trusted policy requires the controller's delivery record and assignment"
                 )
-            delivery_api()["verify_delivery"](
+            record = delivery_api()["verify_delivery"](
                 args.delivery_log,
                 args.assignment,
                 {k: v[0] for k, v in loaded.items()},
                 resolve(args.repo, head, "tree"),
             )
+            unreported = record["guide_sha256"].keys() - loaded.keys()
+            if unreported:
+                fail(
+                    f"missing final evidence for controller-delivered guides: {sorted(unreported)}"
+                )
         observed = static_checks(args.repo, tip, change, selected)
         print(
             json.dumps(
