@@ -41,7 +41,9 @@ jobs:
           merge=$(git rev-parse FETCH_HEAD)
           test "$(git rev-parse "$merge^1")" = "$BASE_SHA"
           test "$(git rev-parse "$merge^2")" = "$HEAD_SHA"
-          if python3 -E -s -B skills/engineering-mode/scripts/skill_gate.py --policy .nyestack/skill-policy.json \
+          if python3 -I -B skills/engineering-mode/scripts/verify_repository_lint.py \
+                --base "$BASE_SHA" --head "$HEAD_SHA" --candidate "$merge" --target "$GITHUB_REPOSITORY:main" && \
+             python3 -E -s -B skills/engineering-mode/scripts/skill_gate.py --policy .nyestack/skill-policy.json \
                 check --base "$BASE_SHA" --candidate "$merge" --head "$HEAD_SHA"; then
             state=success; message="Required guide evidence and protected static checks passed"
           else

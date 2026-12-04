@@ -64,6 +64,10 @@ class FormalPolicyTests(unittest.TestCase):
         cases = [("skills/verify-contracts/examples/Proof.lean", False, True),
                  ("skills/verify-protocol/examples/Fence.cfg", True, True),
                  ("tests/check_formal_examples.py", False, True),
+                 ("examples/verification/formal/Plan.cfg", True, True),
+                 ("examples/verification/model/plan_epoch.py", False, True),
+                 ("skills/engineering-mode/scripts/verification_gate.py", False, True),
+                 ("examples/verification/runtime/README.md", False, False),
                  (".github/workflows/formal-examples.yml", False, True),
                  ("skills/verify-protocol-notes/SKILL.md", False, False)]
         for path, remove, expected in cases:

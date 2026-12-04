@@ -30,7 +30,36 @@ python3 "$adopt" check --personal
 
 For changed shipped source, use [enforce-lint-rules](skills/enforce-lint-rules/SKILL.md) and run the repository's applicable checks as you edit. If every author needs the same warning, turn the checkable part into a rule. Its error should identify the rule and location, explain what could break, suggest a safe fix and show how to rerun it. Verify that it rejects the defect and permits a legitimate neighbor, then require it on the combined revision. Move longer design rationale to decision records or developer docs. Preserve legal notices, directives and required API documentation. See the [working command and migration instructions](docs/required-skills.md#run-actionable-source-checks-while-editing).
 
-For the proposed fleet design, see [verifying work from parallel agents](docs/guarantee-enforcement-design.md). It describes guarantee-based routing, evidence reuse and the limits of a head-only status.
+## Verify the code agents will ship
+
+Start with one promise a caller can observe. For a CSV export, drive the real Download command and independently compare the resulting rows with the selected filter. Challenge the observer with an empty file accompanied by a success message, and a correct export whose columns appear in another permitted order. [Verify a journey](skills/verify-journey/SKILL.md) shows how to record the entry point, expected effect, and ways the check can be fooled.
+
+| When the change affects | Required evidence to configure for that promise |
+|---|---|
+| Ownership, ordering or retries | A [protocol model](skills/verify-protocol/SKILL.md) for the forbidden history and a replay against the actual adapter. Record model bounds and fairness assumptions. |
+| A critical decision with a mathematical specification | A [checked theorem](skills/verify-contracts/SKILL.md), its assumptions, and evidence connecting the checked function to the one that ships. |
+| Two changes that can interact | A fresh [integration decision](skills/gate-integration/SKILL.md) on the combined code **and** current check list. Adding an obligation invalidates the old decision even on identical code. |
+| An artifact or live cohort | [Release qualification](skills/qualify-release/SKILL.md) for the exact bytes. Use authorized runtime observation for environmental assumptions, with a response when the signal is missing. |
+
+**Use the installed gate.** `engineering-mode` includes a [verification planner and receipt checker](skills/engineering-mode/references/verification-gate.md). An enrolled repository commits a trusted guarantee manifest. The controller supplies the exact base, head, candidate, target and current assignment. It can add an obligation even when the file paths did not change. The gate reports which skills and checks apply and holds missing, failed, unknown or stale evidence. The controller must independently obtain the observations. A worker's self-issued JSON cannot establish who ran a check. A global install makes the tool available. Each repository controls its merge and release enforcement.
+
+```sh
+gate="$HOME/.agents/skills/engineering-mode/scripts/verification_gate.py"
+python3 -I -B "$gate" plan --help
+python3 -I -B "$gate" verify --help
+```
+
+**Try it in this repository.** From a clean Git checkout of NyeStack, run the command below with Python 3.10+ and Git. It exercises the real CLI against a faulty committed change, a local repair, the submitted repair and stale evidence. The same suite runs the model, storage, scheduling and packaging exercises. Hosted Linux additionally runs the [pinned Lean and TLC checks](examples/verification/formal/README.md) and compares 104 cases from the actual Python decision with Lean. Duplicate and extra receipts are two documented cases where the production gate is stricter.
+
+```sh
+python3 -B examples/verification/verify.py
+```
+
+NyeStack's [enrolled rule](.nyestack/guarantees.json) checks tracked Python source in `skills/` and `examples/` when its selectors match. Its protected job inspects every in-scope Python blob from the combined tree using code from the trusted base. The package and formal jobs run candidate content with read-only permissions. Other repositories can use the same [adoption guide](docs/required-skills.md#enroll-a-verifiable-promise).
+
+The [verification design and runnable evidence](examples/verification/README.md) cover shared work, stale decisions, and capacity limits. The distributed scheduler and rollout service remain designs. The [Rosalind comparison](docs/rosalind-pilot.md) reports what two stack versions actually achieved on the same six handoffs.
+
+The design history includes [fleet skill selection](docs/history/fleet-strategy.md), [routing and adoption](docs/history/skill-routing-proposal.md), and the [initial verification proposal](docs/history/verification-design.md). Their observations apply to the linked historical revisions.
 
 ## Install
 

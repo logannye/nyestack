@@ -1,0 +1,751 @@
+{
+  "label": "deterministic queue simulation; no hardware timings or production forecasts",
+  "scenarios": {
+    "disjoint_with_churn": {
+      "baseline": {
+        "admitted": 188,
+        "backlog_at_window_end": 107,
+        "cache_hits": 0,
+        "coalesced": 0,
+        "drain_seconds_after_window": 76,
+        "held": 172,
+        "late": 169,
+        "offered": 360,
+        "offered_p95_seconds": null,
+        "peaks": {
+          "cache": 0,
+          "candidates": 108,
+          "jobs": 150,
+          "tenant_candidates": 32,
+          "workers": 16
+        },
+        "retry_jobs": 13,
+        "service_by_kind": {
+          "analysis": 752,
+          "candidate_binding": 376,
+          "protocol": 1848
+        },
+        "timely": 19,
+        "timely_offered_per_tenant": [
+          [
+            1,
+            225
+          ],
+          [
+            6,
+            45
+          ],
+          [
+            6,
+            45
+          ],
+          [
+            6,
+            45
+          ]
+        ],
+        "worker_seconds": 2976,
+        "worker_seconds_per_timely": 156.63
+      },
+      "optimized": {
+        "admitted": 190,
+        "backlog_at_window_end": 99,
+        "cache_hits": 0,
+        "coalesced": 0,
+        "drain_seconds_after_window": 87,
+        "held": 170,
+        "late": 169,
+        "offered": 360,
+        "offered_p95_seconds": null,
+        "peaks": {
+          "cache": 32,
+          "candidates": 107,
+          "jobs": 130,
+          "tenant_candidates": 32,
+          "workers": 16
+        },
+        "retry_jobs": 13,
+        "service_by_kind": {
+          "analysis": 760,
+          "candidate_binding": 380,
+          "optimized_planning": 190,
+          "protocol": 1860
+        },
+        "timely": 21,
+        "timely_offered_per_tenant": [
+          [
+            6,
+            225
+          ],
+          [
+            5,
+            45
+          ],
+          [
+            5,
+            45
+          ],
+          [
+            5,
+            45
+          ]
+        ],
+        "worker_seconds": 3190,
+        "worker_seconds_per_timely": 151.9
+      }
+    },
+    "hot_with_churn": {
+      "baseline": {
+        "admitted": 188,
+        "backlog_at_window_end": 107,
+        "cache_hits": 0,
+        "coalesced": 0,
+        "drain_seconds_after_window": 68,
+        "held": 172,
+        "late": 169,
+        "offered": 360,
+        "offered_p95_seconds": null,
+        "peaks": {
+          "cache": 0,
+          "candidates": 108,
+          "jobs": 150,
+          "tenant_candidates": 32,
+          "workers": 16
+        },
+        "retry_jobs": 4,
+        "service_by_kind": {
+          "analysis": 752,
+          "candidate_binding": 376,
+          "protocol": 1740
+        },
+        "timely": 19,
+        "timely_offered_per_tenant": [
+          [
+            1,
+            225
+          ],
+          [
+            6,
+            45
+          ],
+          [
+            6,
+            45
+          ],
+          [
+            6,
+            45
+          ]
+        ],
+        "worker_seconds": 2868,
+        "worker_seconds_per_timely": 150.95
+      },
+      "optimized": {
+        "admitted": 199,
+        "backlog_at_window_end": 104,
+        "cache_hits": 17,
+        "coalesced": 29,
+        "drain_seconds_after_window": 69,
+        "held": 161,
+        "late": 166,
+        "offered": 360,
+        "offered_p95_seconds": null,
+        "peaks": {
+          "cache": 32,
+          "candidates": 105,
+          "jobs": 126,
+          "tenant_candidates": 32,
+          "workers": 16
+        },
+        "retry_jobs": 5,
+        "service_by_kind": {
+          "analysis": 660,
+          "candidate_binding": 398,
+          "optimized_planning": 199,
+          "protocol": 1728
+        },
+        "timely": 33,
+        "timely_offered_per_tenant": [
+          [
+            13,
+            225
+          ],
+          [
+            7,
+            45
+          ],
+          [
+            7,
+            45
+          ],
+          [
+            6,
+            45
+          ]
+        ],
+        "worker_seconds": 2985,
+        "worker_seconds_per_timely": 90.45
+      }
+    },
+    "large_bursts": {
+      "baseline": {
+        "admitted": 184,
+        "backlog_at_window_end": 92,
+        "cache_hits": 0,
+        "coalesced": 0,
+        "drain_seconds_after_window": 60,
+        "held": 584,
+        "late": 184,
+        "offered": 768,
+        "offered_p95_seconds": null,
+        "peaks": {
+          "cache": 0,
+          "candidates": 128,
+          "jobs": 204,
+          "tenant_candidates": 32,
+          "workers": 16
+        },
+        "retry_jobs": 8,
+        "service_by_kind": {
+          "analysis": 736,
+          "candidate_binding": 368,
+          "protocol": 1776
+        },
+        "timely": 0,
+        "timely_offered_per_tenant": [
+          [
+            0,
+            192
+          ],
+          [
+            0,
+            192
+          ],
+          [
+            0,
+            192
+          ],
+          [
+            0,
+            192
+          ]
+        ],
+        "worker_seconds": 2880,
+        "worker_seconds_per_timely": null
+      },
+      "optimized": {
+        "admitted": 268,
+        "backlog_at_window_end": 124,
+        "cache_hits": 100,
+        "coalesced": 164,
+        "drain_seconds_after_window": 48,
+        "held": 500,
+        "late": 264,
+        "offered": 768,
+        "offered_p95_seconds": null,
+        "peaks": {
+          "cache": 32,
+          "candidates": 128,
+          "jobs": 136,
+          "tenant_candidates": 32,
+          "workers": 16
+        },
+        "retry_jobs": 8,
+        "service_by_kind": {
+          "analysis": 432,
+          "candidate_binding": 536,
+          "optimized_planning": 268,
+          "protocol": 1392
+        },
+        "timely": 4,
+        "timely_offered_per_tenant": [
+          [
+            1,
+            192
+          ],
+          [
+            1,
+            192
+          ],
+          [
+            1,
+            192
+          ],
+          [
+            1,
+            192
+          ]
+        ],
+        "worker_seconds": 2628,
+        "worker_seconds_per_timely": 657.0
+      }
+    },
+    "mixed_fast": {
+      "baseline": {
+        "admitted": 172,
+        "backlog_at_window_end": 128,
+        "cache_hits": 0,
+        "coalesced": 0,
+        "drain_seconds_after_window": 46,
+        "held": 188,
+        "late": 160,
+        "offered": 360,
+        "offered_p95_seconds": null,
+        "peaks": {
+          "cache": 0,
+          "candidates": 128,
+          "jobs": 196,
+          "tenant_candidates": 32,
+          "workers": 16
+        },
+        "retry_jobs": 4,
+        "service_by_kind": {
+          "analysis": 688,
+          "candidate_binding": 344,
+          "protocol": 1584
+        },
+        "timely": 12,
+        "timely_offered_per_tenant": [
+          [
+            3,
+            90
+          ],
+          [
+            3,
+            90
+          ],
+          [
+            3,
+            90
+          ],
+          [
+            3,
+            90
+          ]
+        ],
+        "worker_seconds": 2616,
+        "worker_seconds_per_timely": 218.0
+      },
+      "optimized": {
+        "admitted": 292,
+        "backlog_at_window_end": 116,
+        "cache_hits": 200,
+        "coalesced": 104,
+        "drain_seconds_after_window": 50,
+        "held": 68,
+        "late": 252,
+        "offered": 360,
+        "offered_p95_seconds": null,
+        "peaks": {
+          "cache": 32,
+          "candidates": 128,
+          "jobs": 136,
+          "tenant_candidates": 32,
+          "workers": 16
+        },
+        "retry_jobs": 4,
+        "service_by_kind": {
+          "analysis": 400,
+          "candidate_binding": 584,
+          "optimized_planning": 292,
+          "protocol": 1392
+        },
+        "timely": 40,
+        "timely_offered_per_tenant": [
+          [
+            10,
+            90
+          ],
+          [
+            10,
+            90
+          ],
+          [
+            10,
+            90
+          ],
+          [
+            10,
+            90
+          ]
+        ],
+        "worker_seconds": 2668,
+        "worker_seconds_per_timely": 66.7
+      }
+    },
+    "mixed_medium": {
+      "baseline": {
+        "admitted": 180,
+        "backlog_at_window_end": 96,
+        "cache_hits": 0,
+        "coalesced": 0,
+        "drain_seconds_after_window": 54,
+        "held": 0,
+        "late": 148,
+        "offered": 180,
+        "offered_p95_seconds": 84,
+        "peaks": {
+          "cache": 0,
+          "candidates": 98,
+          "jobs": 138,
+          "tenant_candidates": 25,
+          "workers": 16
+        },
+        "retry_jobs": 4,
+        "service_by_kind": {
+          "analysis": 720,
+          "candidate_binding": 360,
+          "protocol": 1680
+        },
+        "timely": 32,
+        "timely_offered_per_tenant": [
+          [
+            7,
+            45
+          ],
+          [
+            7,
+            45
+          ],
+          [
+            9,
+            45
+          ],
+          [
+            9,
+            45
+          ]
+        ],
+        "worker_seconds": 2760,
+        "worker_seconds_per_timely": 86.25
+      },
+      "optimized": {
+        "admitted": 180,
+        "backlog_at_window_end": 16,
+        "cache_hits": 145,
+        "coalesced": 0,
+        "drain_seconds_after_window": 15,
+        "held": 0,
+        "late": 7,
+        "offered": 180,
+        "offered_p95_seconds": 30,
+        "peaks": {
+          "cache": 32,
+          "candidates": 34,
+          "jobs": 36,
+          "tenant_candidates": 10,
+          "workers": 16
+        },
+        "retry_jobs": 4,
+        "service_by_kind": {
+          "analysis": 320,
+          "candidate_binding": 360,
+          "optimized_planning": 180,
+          "protocol": 1140
+        },
+        "timely": 173,
+        "timely_offered_per_tenant": [
+          [
+            42,
+            45
+          ],
+          [
+            43,
+            45
+          ],
+          [
+            44,
+            45
+          ],
+          [
+            44,
+            45
+          ]
+        ],
+        "worker_seconds": 2000,
+        "worker_seconds_per_timely": 11.56
+      }
+    },
+    "mixed_slow": {
+      "baseline": {
+        "admitted": 60,
+        "backlog_at_window_end": 6,
+        "cache_hits": 0,
+        "coalesced": 0,
+        "drain_seconds_after_window": 10,
+        "held": 0,
+        "late": 0,
+        "offered": 60,
+        "offered_p95_seconds": 26,
+        "peaks": {
+          "cache": 0,
+          "candidates": 10,
+          "jobs": 12,
+          "tenant_candidates": 3,
+          "workers": 12
+        },
+        "retry_jobs": 4,
+        "service_by_kind": {
+          "analysis": 240,
+          "candidate_binding": 120,
+          "protocol": 624
+        },
+        "timely": 60,
+        "timely_offered_per_tenant": [
+          [
+            15,
+            15
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            15,
+            15
+          ]
+        ],
+        "worker_seconds": 984,
+        "worker_seconds_per_timely": 16.4
+      },
+      "optimized": {
+        "admitted": 60,
+        "backlog_at_window_end": 6,
+        "cache_hits": 24,
+        "coalesced": 0,
+        "drain_seconds_after_window": 11,
+        "held": 0,
+        "late": 0,
+        "offered": 60,
+        "offered_p95_seconds": 27,
+        "peaks": {
+          "cache": 32,
+          "candidates": 10,
+          "jobs": 10,
+          "tenant_candidates": 3,
+          "workers": 10
+        },
+        "retry_jobs": 4,
+        "service_by_kind": {
+          "analysis": 144,
+          "candidate_binding": 120,
+          "optimized_planning": 60,
+          "protocol": 624
+        },
+        "timely": 60,
+        "timely_offered_per_tenant": [
+          [
+            15,
+            15
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            15,
+            15
+          ]
+        ],
+        "worker_seconds": 948,
+        "worker_seconds_per_timely": 15.8
+      }
+    },
+    "overload": {
+      "baseline": {
+        "admitted": 208,
+        "backlog_at_window_end": 104,
+        "cache_hits": 0,
+        "coalesced": 0,
+        "drain_seconds_after_window": 94,
+        "held": 1232,
+        "late": 208,
+        "offered": 1440,
+        "offered_p95_seconds": null,
+        "peaks": {
+          "cache": 0,
+          "candidates": 128,
+          "jobs": 212,
+          "tenant_candidates": 32,
+          "workers": 16
+        },
+        "retry_jobs": 8,
+        "service_by_kind": {
+          "analysis": 832,
+          "candidate_binding": 416,
+          "protocol": 2064
+        },
+        "timely": 0,
+        "timely_offered_per_tenant": [
+          [
+            0,
+            360
+          ],
+          [
+            0,
+            360
+          ],
+          [
+            0,
+            360
+          ],
+          [
+            0,
+            360
+          ]
+        ],
+        "worker_seconds": 3312,
+        "worker_seconds_per_timely": null
+      },
+      "optimized": {
+        "admitted": 280,
+        "backlog_at_window_end": 112,
+        "cache_hits": 168,
+        "coalesced": 136,
+        "drain_seconds_after_window": 47,
+        "held": 1160,
+        "late": 280,
+        "offered": 1440,
+        "offered_p95_seconds": null,
+        "peaks": {
+          "cache": 32,
+          "candidates": 128,
+          "jobs": 140,
+          "tenant_candidates": 32,
+          "workers": 16
+        },
+        "retry_jobs": 12,
+        "service_by_kind": {
+          "analysis": 416,
+          "candidate_binding": 560,
+          "optimized_planning": 280,
+          "protocol": 1344
+        },
+        "timely": 0,
+        "timely_offered_per_tenant": [
+          [
+            0,
+            360
+          ],
+          [
+            0,
+            360
+          ],
+          [
+            0,
+            360
+          ],
+          [
+            0,
+            360
+          ]
+        ],
+        "worker_seconds": 2600,
+        "worker_seconds_per_timely": null
+      }
+    },
+    "small_unique": {
+      "baseline": {
+        "admitted": 12,
+        "backlog_at_window_end": 1,
+        "cache_hits": 0,
+        "coalesced": 0,
+        "drain_seconds_after_window": 4,
+        "held": 0,
+        "late": 0,
+        "offered": 12,
+        "offered_p95_seconds": 14,
+        "peaks": {
+          "cache": 0,
+          "candidates": 2,
+          "jobs": 3,
+          "tenant_candidates": 1,
+          "workers": 3
+        },
+        "retry_jobs": 0,
+        "service_by_kind": {
+          "analysis": 48,
+          "candidate_binding": 24,
+          "protocol": 144
+        },
+        "timely": 12,
+        "timely_offered_per_tenant": [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "worker_seconds": 216,
+        "worker_seconds_per_timely": 18.0
+      },
+      "optimized": {
+        "admitted": 12,
+        "backlog_at_window_end": 1,
+        "cache_hits": 0,
+        "coalesced": 0,
+        "drain_seconds_after_window": 5,
+        "held": 0,
+        "late": 0,
+        "offered": 12,
+        "offered_p95_seconds": 15,
+        "peaks": {
+          "cache": 24,
+          "candidates": 2,
+          "jobs": 3,
+          "tenant_candidates": 1,
+          "workers": 3
+        },
+        "retry_jobs": 0,
+        "service_by_kind": {
+          "analysis": 48,
+          "candidate_binding": 24,
+          "optimized_planning": 12,
+          "protocol": 144
+        },
+        "timely": 12,
+        "timely_offered_per_tenant": [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "worker_seconds": 228,
+        "worker_seconds_per_timely": 19.0
+      }
+    }
+  },
+  "unit": "synthetic seconds",
+  "workload_sha256": "6cdfb0706b5f1c2d4a3dc82b5676277004789b0f9dbbf4be642cd685bd4cdcb0"
+}

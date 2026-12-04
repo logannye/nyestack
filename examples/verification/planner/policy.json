@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "LEASE-01",
+  "promise": "After reassignment, a worker with the old grant cannot publish.",
+  "owner": "storage-maintainers",
+  "sink": "store.publish",
+  "approved_direct_callers": ["entry_api.run", "helper.step"],
+  "approved_entrypoints": ["entry_api.run"],
+  "guide_ids": ["design-concurrency", "verify-protocol", "monitor-assumptions"],
+  "integration_checks": ["writer-inventory", "bounded-protocol", "real-adapter-stale-commit"],
+  "rollout_checks": ["fence-signal-and-coverage"]
+}

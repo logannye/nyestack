@@ -53,7 +53,11 @@
       "paths": [
         "skills/verify-contracts/references/lean/*",
         "tests/check_formal_examples.py",
-        ".github/workflows/formal-examples.yml"
+        ".github/workflows/formal-examples.yml",
+        "examples/verification/formal/Acceptance.lean",
+        "examples/verification/formal/replay.py",
+        "skills/engineering-mode/scripts/verification_gate.py",
+        "tests/check_gate_correspondence.py"
       ],
       "check": "handoff"
     },
@@ -62,7 +66,22 @@
       "paths": [
         "skills/verify-protocol/references/tlc/*",
         "tests/check_formal_examples.py",
-        ".github/workflows/formal-examples.yml"
+        ".github/workflows/formal-examples.yml",
+        "examples/verification/formal/Plan.tla",
+        "examples/verification/formal/Plan.cfg",
+        "examples/verification/formal/replay.py",
+        "examples/verification/model/*.py",
+        "skills/engineering-mode/scripts/verification_gate.py",
+        "tests/check_gate_correspondence.py"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "verify-journey",
+      "paths": [
+        "examples/verification/runtime/*",
+        "examples/verification/verify.py",
+        "examples/verification/test_observer.py"
       ],
       "check": "handoff"
     }

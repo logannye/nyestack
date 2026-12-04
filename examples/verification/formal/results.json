@@ -1,0 +1,91 @@
+{
+  "source_sha256": {
+    "Acceptance.lean": "c1437d0daffa1eb19eb8ae39dfa55e773bc72fb284a7dc73478edb3a0bbee602",
+    "Plan.tla": "7f599b870047a81098e1b57ae0269ff116d24970db4f9ce0a4a593258d37276f",
+    "Plan.cfg": "de204c9e6239de087bc49b6d38861bb5550d9a624797c6f834b6fc5fda2c645a",
+    "replay.py": "e08251c785b72ee86e8388b9d3c28568410f3f0bdcbabd3e97a83f66f5c30941"
+  },
+  "lean": {
+    "version": "4.29.1",
+    "commit": "f72c35b3f637c8c6571d353742168ab66cc22c00",
+    "theorem": "NyeStack.permits_exact",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "concrete_examples_passed": 4,
+    "controls_rejected_with_concrete_counterexample": [
+      "drop_generation",
+      "drop_digest",
+      "drop_coverage"
+    ]
+  },
+  "tlc": {
+    "release": "1.7.4",
+    "tlc_banner": "2.19",
+    "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "java_major": 21,
+    "runs": {
+      "reference": {
+        "generated": 74,
+        "distinct": 18,
+        "queue_remaining": 0,
+        "violations": 0
+      },
+      "stale_publication": {
+        "false_invariant": "CurrentAtPublish",
+        "trace": [
+          "Initial",
+          "Strengthen",
+          "Observe",
+          "Publish"
+        ],
+        "final_state_contains": [
+          "source |-> 1, at |-> 2"
+        ]
+      },
+      "stale_green": {
+        "false_invariant": "ViewOnlyCurrent",
+        "trace": [
+          "Initial",
+          "Observe",
+          "Publish",
+          "Strengthen"
+        ],
+        "final_state_contains": [
+          "source |-> 1, at |-> 1",
+          "epoch = 2"
+        ]
+      },
+      "partial_coverage": {
+        "false_invariant": "CoversDeclaredPlan",
+        "trace": [
+          "Initial",
+          "Strengthen",
+          "Observe",
+          "Publish"
+        ],
+        "final_state_contains": [
+          "source |-> 2, at |-> 2, seen |-> {\"baseline\"}"
+        ]
+      },
+      "positive_reachability": {
+        "false_invariant": "NotBothEarned",
+        "trace": [
+          "Initial",
+          "Observe",
+          "Publish",
+          "Strengthen",
+          "Observe",
+          "Observe",
+          "Publish"
+        ],
+        "final_state_contains": [
+          "source |-> 1, at |-> 1",
+          "source |-> 2, at |-> 2",
+          "{\"adapter\", \"baseline\"}"
+        ]
+      }
+    }
+  }
+}

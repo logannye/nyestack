@@ -1,0 +1,56 @@
+# Make agent changes independently verifiable
+
+**Recommendation.** Make a checkable claim the unit of acceptance. Before a consequential change can advance, the repository should be able to answer three questions. What promise changed? What observation would show it to be wrong? Who can reproduce that observation on the code or artifact being accepted?
+
+NyeStack has the core skills today. The gap is a trusted, executable connection between the change, the relevant guides, and a check on the real system. Strengthen the shared router, the existing skills and the repository gate before adding specialist names. A finite model, a theorem, an integration test and a live monitor establish different things. State which claim each one clears.
+
+## 1. Give the running product a verification interface
+
+Extend `verify-journey`, `test-stateful-features` and `map-guarantees` with a versioned feature map. Each record should identify the user or downstream actor, feature, entrypoint, prerequisite state, action, caller-visible promise, independent oracle, affected writers and a meaningful failure or recovery case. Map non-UI entrypoints too. A background retry, a repair command, a CLI and a public API can change the same result.
+
+A project supplies one supported driver contract for agents and CI. For a UI it might use accessible selectors and a fresh session. For a library it might install an exact wheel in an empty environment and call its public API. For a queue it might offer submit, wait-to-deadline, restart and readback operations. Keep the harness small, seed isolated data and preserve enough input, timings and artifacts to replay a failure. Treat a screenshot as evidence for a visual claim. An accepted request or screenshot of a success banner cannot establish durability, delivery or uniqueness.
+
+Require the author to run the relevant journey while editing. At integration, have an independent verifier rerun the protected oracle against the combined artifact. An oracle may compare to an invariant, a reference model or a separately obtained consumer result. It should not reproduce the same faulty implementation or trust its own success string. Test the verifier itself using a wrong result or no-op that appears successful and a valid alternative implementation. If discovery finds an unregistered route into a protected feature, report the route and hold that claim until it is accounted for.
+
+## 2. Make formal verification conditional and substantive
+
+| Trigger | Evidence to require |
+|---|---|
+| A change affects ordering, shared ownership, stale writes, retries, or recovery in a critical protocol | Use `verify-protocol`. State the forbidden history and, separately, any progress promise. Pin the TLA+ specification, TLC configuration, symmetry or other reductions, fairness assumptions, invariants and bounds. Show a reachable success and a plausible broken variant that produces the expected counterexample. Map each atomic transition to a specific production operation and replay the critical schedule against the actual adapter. |
+| A change affects a critical pure decision with a precise mathematical contract | Use `verify-contracts` and `design-verified-core`. Pin the named theorem, its exact statement, the checked definitions, numeric representation and permitted axioms. Refuse unapproved axioms, proof placeholders or a vacuous claim. Include a boundary input that distinguishes the promised behavior from a likely mistake. Connect the checked function to the shipped call graph; a port into a different language needs a separately qualified equivalence or refinement argument. |
+| The model or theorem stays unchanged but a writer, compiler, dependency, database isolation setting, external API, clock bound or rollout environment changes | Use `maintain-proofs` to reopen the affected premise. Run the correspondence or environment check again. A proof can remain mathematically true after the product stops satisfying its premises. |
+
+Make the receipt label explicit. For example, **bounded model checked**, **theorem checked for the named definition**, **adapter schedule observed**, or **deployed premise observed**. One label must never silently satisfy a different obligation. TLC checks properties of the configured transition system. Lean checks the stated proposition under its definitions and assumptions. Neither implies that every behavior of a production service is bug-free. [TLA+ tool documentation](https://lamport.azurewebsites.net/tla/tools.html) · [Lean language reference](https://lean-lang.org/doc/reference/latest/Introduction/)
+
+The [executable formal example](formal/README.md) takes a case that matters under parallel work. A reviewer adds an adapter check while the commit stays the same. TLC produced three counterexamples. One admits a late result from the old plan. Another keeps reporting the old plan as passed. The third accepts the new plan with a check missing. All 18 reachable states of the reference configuration satisfied its invariants, and a successful run under the stronger plan was reachable. Lean separately proved that the example acceptance function requires a matching generation, matching plan digest and every required check. The [SQLite replay](model/plan_epoch.py) exercises the storage operation. Correspondence is demonstrated for those schedules. A proof linking a deployed adapter to the model is still open.
+
+## 3. Put the right gate at each lifecycle stage
+
+| Decision | Example | When to hold |
+|---|---|---|
+| Pre-merge | Compiler/lint, contract and property tests, public journeys, relevant protocol or proof checks on the combined revision | A changed feature has no admissible oracle, a formal claim lacks required correspondence, a counterexample appears, or the result belongs to an older plan |
+| Deploy to an isolated or authorized environment | Install the exact artifact, check configuration/migrations, run the real adapter and read back its result | The observed bytes, configuration, data assumptions or external dependencies differ from the ones the claim names |
+| Expose to users | Compare an authorized canary to an appropriate control using a defined population, window, safety signal, and performance budget | Safety predicate breached, cohort insufficient, telemetry missing, or rollback incompatible with newly written data |
+| Post-release | Observe assumptions and user outcomes, use traces/profiles as warranted, convert a confirmed escape to a regression and invalidate stale evidence | Missing observation yields unknown. Escalate to the owner or stop expansion according to pre-authorized policy. Never let an agent initiate production experiments solely because a skill applies. |
+
+Release signals should separate genuine violations from correct defensive behavior and specify denominator, freshness and response. For example, an old worker *rejected* by the fence indicates a working guard. An old worker *successfully publishing* violates the invariant. Monitor each separately. Select monitoring that does not itself exhaust the latency or cost budget. [Google SRE's canarying guidance](https://sre.google/workbook/canarying-releases/) describes release evaluation against a control cohort.
+
+## 4. Force the evidence at the actual decision
+
+Expand `engineering-mode`, `coordinate-workers`, `gate-integration` and `qualify-release` together. A worker receives the required guide and exact verification command. The integrator derives the union of obligations on the final dependency graph and combined candidate. Receipts bind code, policy and plan, checker and oracle, artifact and configuration. An independent gate classifies each obligation as pass, fail, unknown, or a policy-derived non-applicable case with a reason. Only applicable passes advance a consequential decision. A protected owner can revise a mistaken requirement. The author cannot mark a check optional after it fails.
+
+Use separate lanes for routine checks, expensive models and noisy performance tests. Reuse a hermetic observation only when the verifier can establish complete input equivalence. The final decision is fresh for each target and plan. Hundreds of agents may share one valid proof run without sharing a stale merge authorization. Publish diagnostics on failures with property ID, subject, counterexample or minimized journey, affected path, likely repair and rerun command.
+
+## 5. Qualify one end-to-end slice first
+
+For NyeStack itself, observe a real user running the public lint CLI, repairing a file, and preparing a handoff. The fixed worktree should pass locally; the protected gate should still reject the stale committed version. A fresh committed repair and its scoped evidence should pass. A fake checker that simply exits successfully must fail the external oracle. The [driver and recorded observations](runtime/README.md) exercise this case against the published revision.
+
+For an adopting project, start with [Rosalind wheel provenance](rosalind/pilot.md). In parallel, use the [stale-worker model and storage replay](model/README.md) to qualify the formal-to-runtime pairing for one critical property before applying it to a production backend. For each promoted rule count affected features, observed unknowns, killed bad variants, false holds, escaped defects, verification time and cost per accepted change. Retain unobserved paths and bounds in the report. Code outside known promises still needs ordinary engineering judgment.
+
+### Order of implementation
+
+1. **Feature map and public driver.** Extend the existing skills with an opt-in feature record and a replay command. Pilot one consequential user journey, one no-op that returns a success status, and one legitimate alternative. Keep ordinary docs-only changes light. Exit when a second worker can run the journey from a clean state and the independent grader distinguishes all three.
+2. **Proof obligations and implementation correspondence.** Add a trusted registry for the high-risk triggers and their proof, model, adapter and runtime obligations. Require the named invariant or theorem to be present and exercised. Reject empty suites, disabled invariants, weakened bounds, unauthorized assumptions, vacuous input populations, and results from a different configuration. Publish the minimized counterexample on failure and the precise scope on success.
+3. **Protected integration and staged operation.** At first report the gate in shadow on hosted PRs. Compare with independent decisions, then prove the host blocks the bad case and accepts the good case on its actual combined revision. Introduce release and production requirements separately. Record which authority granted deployment, which evidence was current, and what would cause a hold. Reuse independently verified computations with identical inputs; bind each integration or rollout decision freshly.
+
+Use all affected consequential features and all in-scope paths to each protected effect as the dashboard denominators. Break them down into verified, failed, unknown and genuinely out-of-scope cases at each stage. Include golden no-op and counterexample controls, first-pass acceptance, cost, rework and time to feedback. Test counts and proof lines alone cannot reveal a missing user journey.

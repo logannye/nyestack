@@ -2,6 +2,8 @@
 
 **Status: design proposal.** NyeStack already routes skill guides and checks a protected policy on its own pull requests. The distributed workflow below is a proposed extension. It is not a deployed service, a merge authorization, or a claim about production throughput.
 
+The [installed verification gate](../skills/engineering-mode/references/verification-gate.md) now implements path selection, explicit assignments and checking independently supplied receipts against the current plan. The repository applies it to a [protected Python lint observation](../.nyestack/guarantees.json). The [full design and runnable studies](../examples/verification/README.md) separate these shipped capabilities from the proposed distributed service, graph discovery and live rollout controls.
+
 ## Give a critical property an owner and a check
 
 One useful property is that an old worker can never publish after another worker takes ownership. The repository should identify the protected publication operation, its direct callers, every supported entry that can reach it, the actual atomic grant check, and the owner who can change that contract. Include background and repair commands. Give static analysis a known view of supported source languages and storage credentials. An unrecognized writer reopens the property.

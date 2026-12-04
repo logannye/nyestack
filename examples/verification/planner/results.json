@@ -1,0 +1,114 @@
+{
+  "text": {
+    "status": "planned",
+    "holds": [],
+    "guides": [],
+    "integration": [
+      "baseline"
+    ],
+    "rollout": [],
+    "reasons": [],
+    "diagnostics": []
+  },
+  "A": {
+    "status": "planned",
+    "holds": [],
+    "guides": [],
+    "integration": [
+      "baseline"
+    ],
+    "rollout": [],
+    "reasons": [],
+    "diagnostics": []
+  },
+  "B": {
+    "status": "planned",
+    "holds": [],
+    "guides": [
+      "design-concurrency",
+      "monitor-assumptions",
+      "verify-protocol"
+    ],
+    "integration": [
+      "baseline",
+      "bounded-protocol",
+      "real-adapter-stale-commit",
+      "writer-inventory"
+    ],
+    "rollout": [
+      "fence-signal-and-coverage"
+    ],
+    "reasons": [
+      {
+        "tree": "candidate",
+        "changed_protected_paths": [
+          "src/helper.py"
+        ]
+      }
+    ],
+    "diagnostics": []
+  },
+  "combined": {
+    "status": "hold",
+    "holds": [
+      "unregistered entry: entry_repair.run"
+    ],
+    "guides": [
+      "design-concurrency",
+      "monitor-assumptions",
+      "verify-protocol"
+    ],
+    "integration": [
+      "baseline",
+      "bounded-protocol",
+      "real-adapter-stale-commit",
+      "writer-inventory"
+    ],
+    "rollout": [
+      "fence-signal-and-coverage"
+    ],
+    "reasons": [
+      {
+        "tree": "candidate",
+        "changed_protected_paths": [
+          "src/entry_repair.py",
+          "src/helper.py"
+        ]
+      }
+    ],
+    "diagnostics": [
+      {
+        "rule": "NYE-WRITER-001",
+        "path": "src/entry_repair.py",
+        "line": 2,
+        "column": 19,
+        "observed": "entry_repair.run -> helper.step -> store.publish",
+        "why": "Unregistered entry can reach protected publication.",
+        "repair": "Use the approved ownership-checking entrypoint or submit this writer and its contract for separate owner review.",
+        "recheck": "python3 -B planner/plan.py"
+      }
+    ]
+  },
+  "unknown": {
+    "status": "hold",
+    "holds": [
+      "candidate inventory unknown: unresolved or unsupported return expression"
+    ],
+    "guides": [
+      "design-concurrency",
+      "monitor-assumptions",
+      "verify-protocol"
+    ],
+    "integration": [
+      "baseline",
+      "bounded-protocol",
+      "real-adapter-stale-commit",
+      "writer-inventory"
+    ],
+    "rollout": [
+      "fence-signal-and-coverage"
+    ],
+    "reasons": [],
+    "diagnostics": []
+  }
+}
