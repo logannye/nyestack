@@ -43,6 +43,8 @@ policy="$TRUSTED/.nyestack/skill-policy.json"
 python3 "$gate" --policy "$policy" requirements --base origin/main --candidate INDEX
 ```
 
+The requirements output lists each matched path and protected check. A separately assigned skill appears with `assigned_by_operator` even when no path rule covers it.
+
 For each listed skill, supply a short, specific command, result or artifact from the actual work. Repeat `--require` when recording additional semantic obligations. For example, if the only matches are `comment-code` and `qualify-release`, create the message after staging the changes:
 
 ```sh

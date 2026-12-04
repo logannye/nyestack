@@ -518,7 +518,22 @@ def main():
     loaded = guides(args.guides, selected)
     scope = handoff_digest(change, loaded)
     if args.command == "requirements":
-        print(json.dumps({"required": sorted(loaded), "scope": scope}, indent=2))
+        # Show the contributor which paths activated a check and which requirements came from dispatch.
+        reasons = {
+            name: {
+                "assigned_by_operator": name in args.require,
+                "matched_checks": {
+                    kind: sorted(paths) for kind, paths in sorted(checks.items())
+                },
+            }
+            for name, checks in sorted(selected.items())
+        }
+        print(
+            json.dumps(
+                {"required": sorted(loaded), "scope": scope, "reasons": reasons},
+                indent=2,
+            )
+        )
     elif args.command == "trailers":
         print("\n".join(notes(scope, loaded, args.evidence)))
     else:

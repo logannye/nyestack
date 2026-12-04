@@ -100,6 +100,17 @@ class SkillGateTests(unittest.TestCase):
         return self.call("dispatch", "--task", self.task, *selectors, "--", sys.executable,
                          "-B", "-c", worker, str(marker)), marker
 
+    def test_requirements_explain_why_the_worker_cannot_skip_a_skill(self):
+        """Let a contributor distinguish protected changed-path obligations from semantic assignments."""
+        self.file("src/status.py", GOOD_SOURCE + "\n# Updated status context.\n")
+        self.git("add", ".")
+        args = self.scope("requirements") + ["--require", "design-retries"]
+        result = json.loads(self.ok(*args))
+        self.assertEqual(result["required"], ["comment-code", "design-retries"])
+        self.assertEqual(result["reasons"]["comment-code"],
+                         {"assigned_by_operator": False, "matched_checks": {"python-comments": ["src/status.py"]}})
+        self.assertEqual(result["reasons"]["design-retries"], {"assigned_by_operator": True, "matched_checks": {}})
+
     def test_controller_record_must_cover_the_assignment_and_delivered_tree(self):
         """A protected job rejects missing or recycled delivery proof even when the author supplied good notes."""
         policy = json.loads(self.policy.read_text())
