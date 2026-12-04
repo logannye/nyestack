@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 52 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 53 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
 
@@ -26,13 +26,19 @@ python3 "$adopt" apply --personal
 python3 "$adopt" check --personal
 ```
 
+## Give workers a fix at the point of failure
+
+For changed shipped source, use [enforce-lint-rules](skills/enforce-lint-rules/SKILL.md) and run the repository's applicable checks as you edit. If every author needs the same warning, turn the checkable part into a rule. Its error should identify the rule and location, explain what could break, suggest a safe fix and show how to rerun it. Verify that it rejects the defect and permits a legitimate neighbor, then require it on the combined revision. Move longer design rationale to decision records or developer docs. Preserve legal notices, directives and required API documentation. See the [working command and migration instructions](docs/required-skills.md#run-actionable-source-checks-while-editing).
+
+For the proposed fleet design, see [verifying work from parallel agents](docs/guarantee-enforcement-design.md). It describes guarantee-based routing, evidence reuse and the limits of a head-only status.
+
 ## Install
 
 The skills CLI requires Node.js 22.20 or later and Git. Choose a personal install to use NyeStack across projects, or a project install to share a reproducible selection with a team.
 
 ### Install globally for Codex and Claude Code
 
-Run this once to install all 52 skills for both agents. Rerun it to update the collection from GitHub.
+Run this once to install all 53 skills for both agents. Rerun it to update the collection from GitHub.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
@@ -90,9 +96,9 @@ cannot create another batch. Distinguish proved behavior from test coverage.
 $gate-integration Check the combined client and server changes. Can a client
 still retry after the server has forgotten the idempotency key?
 
-$comment-code Walk through the shipped import code for a new maintainer.
-Explain each file and function in place, including private helpers and callbacks.
-Tell me which files or functions you couldn't document and why.
+$enforce-lint-rules Review our import worker. We keep reminding authors
+that a bare exception handler can swallow an interruption. Show me the failing
+and allowed cases, the diagnostic a worker sees, and the command it can rerun.
 
 $audit-assessment-blueprints Check our support-agent release benchmark.
 Do the cases we actually run cover multilingual cancellations as intended?
@@ -169,7 +175,8 @@ The [fleet guide](docs/fleet-guide.md) follows a search service from a disputed 
 | [assess-impact](skills/assess-impact/SKILL.md) | Trace compatibility across clients, stored data, deployment, and rollback. |
 | [migrate-interface](skills/migrate-interface/SKILL.md) | Move consumers safely and establish when the legacy path can be retired. |
 | [automate-change](skills/automate-change/SKILL.md) | Turn a mechanical sweep into a previewable, repeatable, resumable operation. |
-| [comment-code](skills/comment-code/SKILL.md) | Explain the purpose and workings of every shipped source file and function, then check coverage and accuracy. |
+| [enforce-lint-rules](skills/enforce-lint-rules/SKILL.md) | Run applicable checks while editing and turn repeated source guidance into a precise lint diagnostic with a repair and recheck command. |
+| [comment-code](skills/comment-code/SKILL.md) | Deprecated name kept for old workflows. Follow `enforce-lint-rules` for current source guidance. |
 
 ### Carry a guarantee from design into production
 

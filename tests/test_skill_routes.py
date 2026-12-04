@@ -75,11 +75,26 @@ class SkillRoutesTests(unittest.TestCase):
             ("design-retries", "design-concurrency"),
             ("gate-integration", "qualify-release"),
             ("qualify-release", "evaluate-canary"),
-            ("comment-code", "review-readability"),
+            ("comment-code", "enforce-lint-rules"),
+            ("enforce-lint-rules", "enforce-architecture"),
+            ("review-readability", "enforce-lint-rules"),
         ]
         for source, neighbor in pairs:
             with self.subTest(source=source, neighbor=neighbor):
                 self.assertIn(f"`{neighbor}`", idx[source]["distinguish"])
+
+    def test_existing_name_hands_source_work_to_the_canonical_guide(self):
+        """Old assignments remain discoverable; ordinary source edits start at the actionable rule."""
+        legacy = SKILLS / "comment-code" / "SKILL.md"
+        link = "../enforce-lint-rules/SKILL.md"
+        self.assertIn(f"]({link})", legacy.read_text())
+        self.assertEqual((legacy.parent / link).resolve(), SKILLS / "enforce-lint-rules" / "SKILL.md")
+        self.assertTrue((legacy.parent / link).is_file())
+        template = (ROUTER / "references" / "required-instructions.md").read_text()
+        router = (ROUTER / "SKILL.md").read_text()
+        self.assertIn("`enforce-lint-rules`", template)
+        self.assertIn("`enforce-lint-rules`", router)
+        self.assertNotIn("`comment-code`", template)
 
     def test_malformed_metadata_fails_and_ordinary_wording_can_change(self):
         """Missing evidence, stale references and silent overwrites break the public contract."""

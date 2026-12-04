@@ -15,7 +15,7 @@ from runpy import run_path
 
 GUIDES = Path(__file__).resolve().parents[2]
 NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
-CHECKS = {"python-comments", "skill-catalog", "route-index", "handoff"}
+CHECKS = {"python-lint", "python-comments", "skill-catalog", "route-index", "handoff"}
 MAX_BLOB = 2 * 1024 * 1024
 
 
@@ -78,12 +78,17 @@ def changes(repo, base, tip):
     return records
 
 
-def blob(repo, object_id):
-    """Bound reads from the candidate tree and never execute or follow its files."""
+def blob_bytes(repo, object_id):
+    """Read bounded candidate bytes without importing code or following filesystem links."""
     size = int(git(repo, "cat-file", "-s", object_id))
     if size > MAX_BLOB:
         fail(f"candidate blob {object_id} exceeds the static review limit")
-    return git(repo, "cat-file", "blob", object_id).decode("utf-8")
+    return git(repo, "cat-file", "blob", object_id)
+
+
+def blob(repo, object_id):
+    """Decode a regular source or metadata blob for checks that consume project text."""
+    return blob_bytes(repo, object_id).decode("utf-8")
 
 
 def file_at(repo, tree, path):
@@ -142,8 +147,6 @@ def required(spec, paths, extra):
     return selected
 
 
-# Each rule needs several facts from the same short passage. A subject word on its own
-# ("retry", "CI" or "disk") would enroll unrelated engineering and copy-editing tasks.
 TASK_FACTS = {
     "design-retries": (
         "an outbound operation with an uncertain result",
@@ -177,8 +180,6 @@ TASK_FACTS = {
     ),
 }
 
-# Editorial requests and hypothetical warnings describe wording or a possible state.
-# Neither establishes that the operator has encountered the underlying incident.
 EDITORIAL = re.compile(
     r"^(?:(?:please|only|just)\s+)*(?:proofread|copy[- ]?edit|translate|reword|rephrase|"
     r"(?:correct|fix)\s+(?:(?:only|the|a|an)\s+)*(?:typo|spelling|misspelling|grammar)|"
@@ -193,7 +194,6 @@ UNOBSERVED_DISK = re.compile(
 )
 
 
-# Negation of a known effect or failure is stronger evidence than its isolated keywords.
 NO_ATTEMPT = re.compile(
     r"\b(?:never|not|didn't|hadn't) (?:accept(?:ed)?|sen[dt]|submit(?:ted)?|charg(?:e|ed)|"
     r"dispatch(?:ed)?|deliver(?:ed)?|process(?:ed)?)\b|\b(?:no (?:request|payment) was sent|"
@@ -266,8 +266,6 @@ def task_requirements(task):
                     }
                 if name in catalog:
                     found[name] = "an explicit request to apply this catalogued skill"
-            # Check the clause first, then its preceding context. Keeping the clause separate
-            # lets a real new observation follow a speculative or negated earlier sentence.
             for passage in (current, previous[-220:] + " " + current):
                 for repeated in re.finditer(DUPLICATE_EFFECT[0], passage):
                     nearby = passage[
@@ -297,6 +295,13 @@ def task_requirements(task):
                             break
             previous = current
     return found
+
+
+def with_compatibility_guides(root, selected):
+    """Send the current lint guide with older comment-code assignments when the catalog provides it."""
+    if "comment-code" in selected and (root / "enforce-lint-rules").exists():
+        return {"enforce-lint-rules": {}, **selected}
+    return selected
 
 
 def guides(root, selected):
@@ -379,6 +384,26 @@ def python_comments(repo, change, paths):
     return f"{checked} Python modules and named functions have explanations; meaning needs review"
 
 
+def python_lint(repo, change, paths):
+    """Apply the trusted linter to changed candidate blobs even if the author edited its working copy."""
+    api = run_path(str(Path(__file__).with_name("lint_source.py")))
+    count = 0
+    findings = []
+    for path in sorted(paths):
+        _, mode, _, oid, status = change[path]
+        if status == "D":
+            continue
+        if mode not in ("100644", "100755"):
+            fail(f"{path!r}: lint requires a regular Python source file")
+        name = api["check_path"](path)
+        for problem in api["diagnostics"](name, blob_bytes(repo, oid)):
+            findings.append(api["render"](name, problem, repo))
+        count += 1
+    if findings:
+        fail("\n" + "\n".join(findings))
+    return f"{count} changed Python file(s) passed NYE001 and NYE002"
+
+
 def catalog_names(repo, tree):
     """Enumerate actual candidate package entries for checking the README and route coverage."""
     items = git(repo, "ls-tree", "-z", f"{tree}:skills").split(b"\0")
@@ -407,6 +432,8 @@ def static_checks(repo, tree, changed, selected):
         if paths.keys() & {"skill-catalog", "route-index"}
         else set()
     )
+    if "python-lint" in paths:
+        observed["python-lint"] = python_lint(repo, changed, paths["python-lint"])
     if "python-comments" in paths:
         observed["python-comments"] = python_comments(
             repo, changed, paths["python-comments"]
@@ -529,10 +556,9 @@ def worker(args, spec):
         )
     if args.ordinary and selected:
         fail("ordinary checks cannot waive a matching path or assigned skill")
-    # --ordinary may permit a narrow assignment with no other selectors. It cannot
-    # suppress a guide when the task itself establishes one of the recognized conditions.
     for name in identified:
         selected.setdefault(name, {})
+    selected = with_compatibility_guides(args.guides, selected)
     loaded = guides(args.guides, selected)
     sections = []
     for name, (digest, body) in loaded.items():
@@ -674,15 +700,14 @@ def main():
         ).decode().split() != [base_commit, head]:
             fail("candidate is not the merge of this base and head")
         rows = trailers(args.repo, head)
-        # A worker may add semantic obligations, without removing protected path or operator rules.
         for row in rows:
             if row.startswith("NyeStack-Use: "):
                 name, _, _ = row.removeprefix("NyeStack-Use: ").split(" ", 2)
                 selected.setdefault(name, {})
+    selected = with_compatibility_guides(args.guides, selected)
     loaded = guides(args.guides, selected)
     scope = handoff_digest(change, loaded)
     if args.command == "requirements":
-        # Show the contributor which paths activated a check and which requirements came from dispatch.
         reasons = {
             name: {
                 "assigned_by_operator": name in args.require,
@@ -692,6 +717,8 @@ def main():
             }
             for name, checks in sorted(selected.items())
         }
+        if "comment-code" in loaded and "enforce-lint-rules" in loaded:
+            reasons["enforce-lint-rules"]["via_compatibility_guide"] = "comment-code"
         print(
             json.dumps(
                 {"required": sorted(loaded), "scope": scope, "reasons": reasons},
@@ -713,8 +740,6 @@ def main():
                 fail(
                     "missing, stale or conflicting skill trailers; regenerate against the actual delta and trusted guides"
                 )
-        # Semantic conditions may leave no changed path. Strict checks still need the
-        # controller record, even when the worker supplied no evidence trailers at all.
         if must_deliver or args.delivery_log or args.assignment:
             if not args.delivery_log or not args.assignment:
                 fail(

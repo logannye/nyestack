@@ -30,9 +30,31 @@ python3 "$gate" --policy .nyestack/skill-policy.json dispatch \
 
 For a worker created through an API, carry the generated brief into its input. On discovery of a new condition, deliver the additional guide before that portion proceeds. For example, an operation that may have succeeded before its acknowledgment was lost needs `design-retries`. Use a deterministic check when it satisfies the guide and report the evidence. No launcher can infer every undisclosed path, guarantee that a model understood the input, or grant authority to act outside the task.
 
+## Run actionable source checks while editing
+
+Use [enforce-lint-rules](../skills/enforce-lint-rules/SKILL.md) for first-party shipped source. Give workers the fast command for their repository and include it in corrective diagnostics. In a trusted NyeStack checkout, try the packaged checker on a working file:
+
+```sh
+python3 -B skills/engineering-mode/scripts/lint_source.py -- examples/fleet/check.py
+```
+
+For an untrusted checkout use the corresponding script from a trusted base or installation, with the working directory set to the candidate. The same Python checks run inside the protected skill-evidence verifier on matching changed files at integration. `NYE001` catches a bare exception handler that can swallow an interruption. `NYE002` catches mutable literal defaults shared across calls. Each finding identifies the location, consequence, a supported fix and how to recheck it. A syntax error is reported as `NYE000` and cannot yield a clean result. These rules do not assess every behavior or the quality of human explanations.
+
+For example, this is the diagnostic for a bare handler on line 3 in a trusted checkout. A worker can use it before pushing a commit:
+
+```text
+examples/worker.py:3:1: NYE001 Bare except catches cancellation and interpreter exit along with normal errors.
+  Fix: Catch the specific recoverable exception. Use finally for unconditional cleanup.
+  Recheck: python3 -B skills/engineering-mode/scripts/lint_source.py -- examples/worker.py
+```
+
+Use the consuming repository's native compiler, linter, dependency checks and tests for its own source and policies. When one recurring comment describes something the checker can observe, turn it into a tested rule and put the reason and repair in its diagnostic. Retire the redundant reminder once the check works. Preserve license notices, directives and public API documentation. Move long rationale to decision records or developer docs, retaining a short reference at the code when it matters to correct use.
+
+**Migrating older installs.** `comment-code` is retained for explicit invocations and points to `enforce-lint-rules`. Replace the old name in worker templates and source policy entries. Use `python-lint` for the new protected Python check. Re-run the preview, apply and drift check at the intended project or personal scope after installing the update. The adopter preserves text outside NyeStack's managed block; inspect any separately maintained instructions that still prescribe a comment on every function. A PR introducing the migration is evaluated by the existing target branch's rules until it merges.
+
 ## Handoff for a NyeStack PR
 
-The protected target's policy selects skills from the actual Git delta, including changes the worker did not predict. The final PR head needs a Git trailer for each required skill when a rule matched. Self-reported evidence is attributable to its author. The verifier independently reads candidate objects and executes its **own** checks. For this repository its checks include the candidate README catalog, full specialist index and explanations on touched shipped Python modules and named functions as applicable. Readability, truthful reasoning and unnamed callbacks still need review. Instructions on other shipped source formats are backed by a handoff requirement where configured.
+The protected target's policy selects skills from the actual Git delta, including changes the worker did not predict. The final PR head needs a Git trailer for each required skill when a rule matched. Self-reported evidence is attributable to its author. The verifier independently reads candidate objects and executes its **own** checks. For this repository its checks include the candidate README catalog, full specialist index and a bounded Python AST lint pass over changed files matched by the shipped source policy. The protected check reads the candidate as Git objects. It does not import or run candidate code. Other configured source formats require a handoff. Use their language-native linter or architecture check and describe remaining gaps.
 
 Use a trusted checkout of the target branch as the authority. If it differs from your working checkout, the commands below still inspect the working repository for its staged change. Update the trusted checkout to the actual target revision before use.
 
@@ -45,11 +67,11 @@ python3 "$gate" --policy "$policy" requirements --base origin/main --candidate I
 
 The requirements output lists each matched path and protected check. A separately assigned skill appears with `assigned_by_operator` even when no path rule covers it.
 
-For each listed skill, supply a short, specific command, result or artifact from the actual work. Repeat `--require` when recording additional semantic obligations. For example, if the only matches are `comment-code` and `qualify-release`, create the message after staging the changes:
+For each listed skill, supply a short, specific command, result or artifact from the actual work. Repeat `--require` when recording additional semantic obligations. For example, if the only matches are `enforce-lint-rules` and `qualify-release`, create the message after staging the changes:
 
 ```sh
 notes=$(python3 "$gate" --policy "$policy" trailers --base origin/main --candidate INDEX \
-  --evidence "comment-code=$COMMENT_EVIDENCE" --evidence "qualify-release=$PACKAGE_EVIDENCE") &&
+  --evidence "enforce-lint-rules=$LINT_EVIDENCE" --evidence "qualify-release=$PACKAGE_EVIDENCE") &&
 git commit -m "Explain the shipped change" -m "$notes"
 python3 "$gate" --policy "$policy" check --base origin/main --candidate HEAD --head HEAD
 ```

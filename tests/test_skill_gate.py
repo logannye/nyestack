@@ -36,11 +36,11 @@ class SkillGateTests(unittest.TestCase):
         self.guides = self.root / "trusted guides"
         self.policy = self.root / "policy.json"
         self.policy.write_text(json.dumps({"version": 1, "rules": [
-            {"skill": "comment-code", "paths": ["src/*.py"], "check": "python-comments"}
+            {"skill": "enforce-lint-rules", "paths": ["src/*.py"], "check": "python-lint"}
         ]}))
         self.task = self.root / "task.txt"
         self.task.write_text("Update the local status formatter. Do not publish.\n")
-        for skill in ["comment-code", "design-retries"]:
+        for skill in ["design-retries", "enforce-lint-rules"]:
             entry = self.guides / skill / "SKILL.md"
             entry.parent.mkdir(parents=True)
             entry.write_text(f"---\nname: {skill}\ndescription: Local test guide.\n---\n\n"
@@ -106,9 +106,9 @@ class SkillGateTests(unittest.TestCase):
         self.git("add", ".")
         args = self.scope("requirements") + ["--require", "design-retries"]
         result = json.loads(self.ok(*args))
-        self.assertEqual(result["required"], ["comment-code", "design-retries"])
-        self.assertEqual(result["reasons"]["comment-code"],
-                         {"assigned_by_operator": False, "matched_checks": {"python-comments": ["src/status.py"]}})
+        self.assertEqual(result["required"], ["design-retries", "enforce-lint-rules"])
+        self.assertEqual(result["reasons"]["enforce-lint-rules"],
+                         {"assigned_by_operator": False, "matched_checks": {"python-lint": ["src/status.py"]}})
         self.assertEqual(result["reasons"]["design-retries"], {"assigned_by_operator": True, "matched_checks": {}})
 
     def test_controller_record_must_cover_the_assignment_and_delivered_tree(self):
@@ -118,11 +118,11 @@ class SkillGateTests(unittest.TestCase):
         self.policy.write_text(json.dumps(policy))
         self.file("src/status.py", GOOD_SOURCE + "\n# More context for the reader.\n")
         self.git("add", ".")
-        notes = self.note("comment-code")
+        notes = self.note("enforce-lint-rules")
         head = self.commit("Update status documentation\n\n" + notes)
         check = self.scope("check", head) + ["--head", head]
         self.assertNotEqual(self.call(*check).returncode, 0)
-        runner = [sys.executable, "-c", "import sys; assert 'Apply comment-code' in sys.stdin.read()"]
+        runner = [sys.executable, "-c", "import sys; assert 'Apply enforce-lint-rules' in sys.stdin.read()"]
         launch = ["dispatch", "--task", self.task, "--path", "src/status.py"]
         self.assertNotEqual(self.call(*launch, "--", *runner).returncode, 0)
         log = self.root / "controller.json"
@@ -132,7 +132,7 @@ class SkillGateTests(unittest.TestCase):
         self.assertNotEqual(self.call(*check, "--assignment", "job-20", "--delivery-log", log).returncode, 0)
         self.file("src/status.py", GOOD_SOURCE + "\n# A different output tree.\n")
         self.git("add", ".")
-        head2 = self.commit("Revise status documentation\n\n" + self.note("comment-code"))
+        head2 = self.commit("Revise status documentation\n\n" + self.note("enforce-lint-rules"))
         check2 = self.scope("check", head2) + ["--head", head2, "--assignment", "job-19", "--delivery-log", log]
         self.assertNotEqual(self.call(*check2).returncode, 0)
 
@@ -141,7 +141,7 @@ class SkillGateTests(unittest.TestCase):
         proc, marker = self.dispatch("--path", "src/status.py", "--require", "design-retries")
         self.assertEqual(proc.returncode, 0, proc.stderr)
         packet = marker.read_text()
-        for name in ("comment-code", "design-retries"):
+        for name in ("enforce-lint-rules", "design-retries"):
             body = (self.guides / name / "SKILL.md").read_text()
             self.assertEqual(packet.count(body), 1)
             self.assertLess(packet.index(body), packet.index(self.task.read_text()))
@@ -179,25 +179,25 @@ class SkillGateTests(unittest.TestCase):
                 self.assertFalse(marker.exists())
 
     def test_staged_candidate_and_committed_handoff_agree(self):
-        """A valid explanation and matching handoff pass even when an unrelated worktree edit exists."""
+        """Check the committed bytes even when a worker has changed its local file again."""
         self.file("src/status.py", GOOD_SOURCE.replace("waiting", "still waiting"))
         self.git("add", "src/status.py")
         promised = json.loads(self.ok(*self.scope("requirements")))
-        self.assertEqual(promised["required"], ["comment-code"])
-        head = self.commit("Make status clearer\n\n" + self.note("comment-code"))
+        self.assertEqual(promised["required"], ["enforce-lint-rules"])
+        head = self.commit("Make status clearer\n\n" + self.note("enforce-lint-rules"))
         self.file("src/status.py", "raise AssertionError('uncommitted source must be ignored')\n")
         result = json.loads(self.ok(*self.scope("check", head), "--head", head))
         self.assertEqual(result["scope"], promised["scope"])
         self.assertEqual(result["candidate_tree"], self.git("rev-parse", f"{head}^{{tree}}"))
-        self.assertIn("python-comments", result["observations"])
+        self.assertIn("python-lint", result["observations"])
 
     def test_missing_wrong_and_stale_receipts_never_clear_a_changed_source(self):
         """An attractive narrative, another skill, or an older source delta cannot clear the gate."""
         self.file("src/status.py", GOOD_SOURCE + "\n# One change.\n")
         self.git("add", "src/status.py")
-        original_note = self.note("comment-code")
-        for msg in ["Used comment-code and all checks passed.",
-                    "Wrong specialist\n\n" + original_note.replace("NyeStack-Use: comment-code ",
+        original_note = self.note("enforce-lint-rules")
+        for msg in ["Used enforce-lint-rules and all checks passed.",
+                    "Wrong specialist\n\n" + original_note.replace("NyeStack-Use: enforce-lint-rules ",
                                                                     "NyeStack-Use: design-retries "),
                     "Conflicting receipts\n\n" + original_note + "\n" + original_note.splitlines()[-1]]:
             with self.subTest(msg=msg[:25]):
@@ -213,52 +213,98 @@ class SkillGateTests(unittest.TestCase):
         """The handoff cannot attest to different trusted instructions published under the same name."""
         self.file("src/status.py", GOOD_SOURCE + "\n# Pinned inputs.\n")
         self.git("add", ".")
-        head = self.commit("Confirm observation\n\n" + self.note("comment-code"))
+        head = self.commit("Confirm observation\n\n" + self.note("enforce-lint-rules"))
         check = [*self.scope("check", head), "--head", head]
         self.ok(*check)
-        entry = self.guides / "comment-code" / "SKILL.md"
+        entry = self.guides / "enforce-lint-rules" / "SKILL.md"
         entry.write_text(entry.read_text() + "\nCheck one more case.\n")
         self.assertNotEqual(self.call(*check).returncode, 0)
 
-    def test_receipt_cannot_waive_missing_or_placeholder_python_explanations(self):
-        """Reject a missing purpose on a private nested async function and obvious placeholder text."""
-        cases = [("missing", ""), ("placeholder", '"""..."""'), ("repeated name", '"""_read."""')]
-        for label, doc in cases:
-            with self.subTest(label=label):
-                self.file("src/status.py", GOOD_SOURCE + '\n\ndef refresh():\n    """Refresh the stored status."""\n'
-                          + "    async def _read():\n" + (f"        {doc}\n" if doc else "")
-                          + "        return 1\n    return _read\n")
-                self.git("add", ".")
-                head = self.commit("Verify selected skill\n\n" + self.note("comment-code"))
-                proc = self.call(*self.scope("check", head), "--head", head)
-                self.assertNotEqual(proc.returncode, 0, proc.stdout)
-                self.assertIn("_read", proc.stderr)
+    def test_local_and_protected_lint_agree_on_bytes_and_never_execute_the_candidate(self):
+        marker = self.root / "SHOULD_NOT_EXIST"
+        source = (f"from pathlib import Path\nPath({str(marker)!r}).touch()\n"
+                  "def run(items=[]):\n    try:\n        return len(items)\n    except:\n        return 0\n")
+        path = self.file("src/status.py", source)
+        cli = [sys.executable, "-B", str(GATE.with_name("lint_source.py")), "--", "src/status.py"]
+        local = subprocess.run(cli, cwd=self.repo, text=True, capture_output=True, timeout=10)
+        self.assertEqual(local.returncode, 1, local.stdout + local.stderr)
+        self.assertIn("src/status.py:3:15: NYE002", local.stderr)
+        self.assertIn("src/status.py:6:5: NYE001", local.stderr)
+        self.git("add", ".")
+        bad = self.commit("Attest to the checks\n\n" + self.note("enforce-lint-rules"))
+        path.write_text("def run(items=()):\n    return len(items)\n")
+        subprocess.run(cli, cwd=self.repo, capture_output=True, check=True)
+        refused = self.call(*self.scope("check", bad), "--head", bad)
+        self.assertNotEqual(refused.returncode, 0)
+        self.assertEqual(refused.stderr.removeprefix("Skill gate refused:").strip(), local.stderr.strip())
+        self.assertFalse(marker.exists())
+        self.git("add", ".")
+        good = self.commit("Keep calls isolated\n\n" + self.note("enforce-lint-rules"))
+        report = json.loads(self.ok(*self.scope("check", good), "--head", good))
+        self.assertIn("python-lint", report["observations"])
+        self.assertNotIn("python-comments", report["observations"])
 
-    def test_adjacent_explanations_are_valid_and_interpreter_directives_are_not(self):
-        """A readable header and a comment on a decorated function are legitimate docstring alternatives."""
-        header = "# Preserve replay semantics for saved statuses.\n"
-        purpose = "# Normalize missing state so a caller can distinguish it from a rejection.\n"
-        annotations = "@staticmethod\ndef render(state):\n    return str(state)\n"
-        for contents, accepted in [
-            (header + "\n" + purpose + annotations, True),
-            ("#!/usr/bin/env python3\n# SPDX-License-Identifier: MIT\n" + annotations, False),
-            (header + "\n# noqa: D103\n" + annotations, False),
-        ]:
-            with self.subTest(contents=contents[:70]):
-                self.file("src/status.py", contents)
-                self.git("add", ".")
-                head = self.commit("Apply local style\n\n" + self.note("comment-code"))
-                proc = self.call(*self.scope("check", head), "--head", head)
-                self.assertEqual(proc.returncode == 0, accepted, proc.stdout + proc.stderr)
+    def test_old_comment_policy_remains_available_only_by_explicit_selection(self):
+        self.policy.write_text(json.dumps({"version": 1, "rules": [
+            {"skill": "comment-code", "paths": ["src/*.py"], "check": "python-comments"}
+        ]}))
+        current = self.guides / "enforce-lint-rules"
+        (current / "SKILL.md").unlink()
+        current.rmdir()
+        guide = self.guides / "comment-code" / "SKILL.md"
+        guide.parent.mkdir()
+        guide.write_text("---\nname: comment-code\n---\nLegacy compatibility only.\n")
+        self.file("src/status.py", "def run():\n    return 1\n")
+        self.git("add", ".")
+        head = self.commit("Try the old policy\n\n" + self.note("comment-code"))
+        refused = self.call(*self.scope("check", head), "--head", head)
+        self.assertNotEqual(refused.returncode, 0)
+        self.assertIn("explain <module>", refused.stderr)
+        self.file("src/status.py", GOOD_SOURCE.replace("waiting", "ready"))
+        self.git("add", ".")
+        head = self.commit("Satisfy legacy policy\n\n" + self.note("comment-code"))
+        report = json.loads(self.ok(*self.scope("check", head), "--head", head))
+        self.assertIn("python-comments", report["observations"])
+
+    def test_compatibility_assignment_delivers_each_skill_once_and_binds_both_to_strict_handoff(self):
+        old, new = "comment-code", "enforce-lint-rules"
+        entry = self.guides / old / "SKILL.md"
+        entry.parent.mkdir()
+        entry.write_text("---\nname: comment-code\n---\nHistorical name; apply the current lint guide.\n")
+        self.policy.write_text(json.dumps({"version": 1, "rules": [], "require_delivery": True}))
+        self.task.write_text("Apply the comment-code skill to the change.")
+        packet = self.ok("brief", "--task", self.task, "--require", new)
+        for name in (old, new):
+            self.assertEqual(packet.count((self.guides / name / "SKILL.md").read_text()), 1)
+        self.task.write_text("Implement the small change.")
+        canonical = self.ok("brief", "--task", self.task, "--require", new)
+        self.assertNotIn("Required guide comment-code", canonical)
+        self.file("docs/help.md", "Clarify the response.\n")
+        self.git("add", ".")
+        log = self.root / "controller.json"
+        note_cmd = [*self.scope("trailers"), "--require", old]
+        incomplete = self.call(*note_cmd, "--evidence", f"{old}=Checked original scope")
+        self.assertNotEqual(incomplete.returncode, 0)
+        self.assertIn(new, incomplete.stderr)
+        notes = self.ok(*note_cmd, "--evidence", f"{old}=Resolved compatibility guide",
+                        "--evidence", f"{new}=Current working-tree lint passed")
+        head = self.commit("Update help\n\n" + notes)
+        self.ok("dispatch", "--task", self.task, "--require", old, "--assignment", "compat-1",
+                "--result-repo", self.repo, "--delivery-log", log, "--", sys.executable, "-c",
+                "import sys; assert 'Required guide enforce-lint-rules' in sys.stdin.read()")
+        self.assertEqual(set(json.loads(log.read_text())["guide_sha256"]), {old, new})
+        result = json.loads(self.ok(*self.scope("check", head), "--head", head, "--require", old,
+                                    "--assignment", "compat-1", "--delivery-log", log))
+        self.assertEqual(result["required"], [old, new])
 
     def test_deleted_and_renamed_source_keep_its_required_skill(self):
         """Both sides of a rename and source deletions remain in the diff even without a new Python blob."""
         self.git("mv", "src/status.py", "docs/retired.md")
         details = json.loads(self.ok(*self.scope("requirements")))
-        self.assertEqual(details["required"], ["comment-code"])
-        head = self.commit("Move out of the distribution\n\n" + self.note("comment-code"))
+        self.assertEqual(details["required"], ["enforce-lint-rules"])
+        head = self.commit("Move out of the distribution\n\n" + self.note("enforce-lint-rules"))
         result = json.loads(self.ok(*self.scope("check", head), "--head", head))
-        self.assertIn("python-comments", result["observations"])
+        self.assertIn("python-lint", result["observations"])
         self.git("mv", "docs/help.md", "src/new.py")
         head = self.commit("Rename prose into code")
         result = self.call(*self.scope("check", head), "--head", head)
@@ -268,7 +314,7 @@ class SkillGateTests(unittest.TestCase):
         """Keep healthy base advances green but refuse old merge candidates and unrelated PR heads."""
         self.file("src/status.py", GOOD_SOURCE.replace("waiting", "checking"))
         self.git("add", ".")
-        head = self.commit("Implement change\n\n" + self.note("comment-code"))
+        head = self.commit("Implement change\n\n" + self.note("enforce-lint-rules"))
         old_head = json.loads(self.ok(*self.scope("check", head), "--head", head))
         self.git("checkout", "-q", "--detach", self.base)
         self.file("docs/help.md", "Base documentation advanced.\n")
@@ -290,11 +336,11 @@ class SkillGateTests(unittest.TestCase):
         self.policy = release / ".nyestack" / "skill-policy.json"
         self.guides = release / "skills"
         for path, names in [
-            ("skills/engineering-mode/scripts/worker helper.py", ["comment-code", "qualify-release", "test-contract"]),
-            ("examples/fleet/fixture.py", ["comment-code"]),
+            ("skills/engineering-mode/scripts/worker helper.py", ["enforce-lint-rules", "qualify-release", "test-contract"]),
+            ("examples/fleet/fixture.py", ["enforce-lint-rules"]),
             ("README.md", ["qualify-release"]),
             (".github/nyestack-skill-workflow-policy.json", ["test-contract"]),
-            ("skills/verify-contracts/references/lean/Reserve.lean", ["comment-code", "qualify-release", "verify-contracts"]),
+            ("skills/verify-contracts/references/lean/Reserve.lean", ["enforce-lint-rules", "qualify-release", "verify-contracts"]),
             ("skills/verify-protocol/references/tlc/Fenced.cfg", ["qualify-release", "verify-protocol"]),
             (".github/workflows/formal-examples.yml", ["verify-contracts", "verify-protocol"]),
             ("docs/spelling.md", []),
