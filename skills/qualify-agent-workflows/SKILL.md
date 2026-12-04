@@ -15,3 +15,5 @@ Start with recurring work someone actually supervises. Name the consumer, the re
 For example, a distribution workflow can report success while one client's native catalog is missing a skill. Exercise both real consumers. A different directory layout that satisfies the consumer contract should pass unless layout itself was promised. With publishing authority removed, the worker can still do the permitted local checks and report that publication did not occur.
 
 Return the versioned task definition and decision, independently replayable evidence, all case and attempt denominators, remaining exceptions, and which model, policy, grader, tool or workload changes would invalidate the recommendation. A passing example qualifies only that example until the broader task family has evidence.
+
+For repeated trials, the [trial accounting guide](references/trial-accounting.md) includes an optional offline summary command that preserves unattempted cases, costs and earlier wrong accepts.
