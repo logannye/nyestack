@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 45 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 52 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
 
@@ -19,7 +19,7 @@ The skills CLI requires Node.js 22.20 or later and Git. Choose a personal instal
 
 ### Install globally for Codex and Claude Code
 
-Run this once to install all 45 skills for both agents. Rerun it to update the collection from GitHub.
+Run this once to install all 52 skills for both agents. Rerun it to update the collection from GitHub.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
@@ -32,7 +32,7 @@ npx --yes skills@1.10.0 list --global --agent codex
 npx --yes skills@1.10.0 list --global --agent claude-code
 ```
 
-Start a **new chat** to load the updated catalog. In Codex, type `$` and search for `enforce-architecture`. In Claude Code, type `/test-stateful-features` to find the new command. If a client shows an older version, check for a project-local or manually installed copy with the same name before replacing it.
+Start a **new chat** to load the updated catalog. In Codex, type `$` and search for `qualify-agent-workflows`. In Claude Code, type `/partition-failures` to find the new command. If a client shows an older version, check for a project-local or manually installed copy with the same name before replacing it.
 
 ### Install in one project
 
@@ -98,6 +98,29 @@ If you're starting a high-stakes feature, try `map-guarantees` first. Say what a
 
 For teams increasing agent concurrency, the [agent throughput guide](docs/agent-throughput.md) explains the Grok Bot practices, shows how to apply them to one feature, and gives a pilot for measuring first-pass acceptance and escaped defects.
 
+## Running an agent fleet
+
+Start with one recurring job you already supervise. Ask what the next worker can do unaided, which result the consumer can verify, and what still needs your decision.
+
+```text
+$qualify-agent-workflows Evaluate our skill-distribution workflow. Use the native
+client inventories as the acceptance check. Include a successful installer run
+with a missing client entry and a legitimate alternate install layout. Keep
+publishing disabled. Tell me which tasks still need supervision.
+
+$allocate-work We have four candidate improvements, two writers, and one hour
+of review this week. Select the outcomes we can finish and explain what can wait.
+
+$partition-failures Several workers are debugging the same end-to-end failure.
+Use the last known-good build to find separately reproducible faults. Keep an
+interacting pair with one owner and rerun the combined case.
+
+$evaluate-canary Compare the candidate with the concurrent control for large
+accounts. Recommend whether to expand, hold, or recover. Analysis only.
+```
+
+The [fleet guide](docs/fleet-guide.md) follows a search service from a disputed requirement through isolated workspaces, capacity testing, canary evaluation and recovery. Each skill also works on its own. Installing a skill grants no access to a repository, cloud account, or production system.
+
 ## Skill directory
 
 ### Design the change
@@ -112,6 +135,15 @@ For teams increasing agent concurrency, the [agent throughput guide](docs/agent-
 | [validate-workflow](skills/validate-workflow/SKILL.md) | Observe whether a new user can succeed and recover from a common error. |
 | [compare-designs](skills/compare-designs/SKILL.md) | Compare candidates with the incumbent under the same rubric and budget. |
 | [design-rust-systems](skills/design-rust-systems/SKILL.md) | Decide where Rust belongs, define ownership and resource bounds, and check the component under production load. |
+
+### Choose and delegate work
+
+| Skill | Use it to |
+|---|---|
+| [qualify-agent-workflows](skills/qualify-agent-workflows/SKILL.md) | Determine which recurring tasks can be delegated, which need supervision, and which are better handled by a deterministic command. |
+| [allocate-work](skills/allocate-work/SKILL.md) | Choose feasible outcomes across initiatives under constraints on review, compute, deadlines and builder attention. |
+| [partition-failures](skills/partition-failures/SKILL.md) | Split a shared failure into independently reproducible assignments while preserving component interactions. |
+| [isolate-workspaces](skills/isolate-workspaces/SKILL.md) | Provide independent services, state and side-effect destinations for workers, including reset and expiry. |
 
 ### Build and integrate
 
@@ -138,6 +170,14 @@ For teams increasing agent concurrency, the [agent throughput guide](docs/agent-
 | [gate-integration](skills/gate-integration/SKILL.md) | Require interpretable results for all expected checks on the actual combined candidate. |
 | [qualify-release](skills/qualify-release/SKILL.md) | Establish which claims apply to the packaged artifact and the configuration about to run. |
 | [monitor-assumptions](skills/monitor-assumptions/SKILL.md) | Detect changes to a proof's operating assumptions and identify which decisions are affected. |
+
+### Operate a production service
+
+| Skill | Use it to |
+|---|---|
+| [map-service-capacity](skills/map-service-capacity/SKILL.md) | Establish the supported traffic and resource envelope for each workload mix, including a burst or a lost worker. |
+| [evaluate-canary](skills/evaluate-canary/SKILL.md) | Decide whether exposure should advance, hold, or recover using an identified candidate, a control and user objectives. |
+| [rehearse-recovery](skills/rehearse-recovery/SKILL.md) | Measure service restoration and data loss in an isolated drill, including acknowledged records and side effects. |
 
 ### Build with System One models
 
