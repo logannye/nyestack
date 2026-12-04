@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "guarantees": [
+    {
+      "id": "shipped-python-lint",
+      "paths": [
+        "skills/*.py",
+        "examples/*.py",
+        ".nyestack/guarantees.json",
+        ".github/workflows/skill-evidence.yml"
+      ],
+      "skills": ["enforce-lint-rules"],
+      "stages": {
+        "merge": [{"id": "all-shipped-python", "issuer": "nyestack-base-verifier"}]
+      }
+    }
+  ]
+}

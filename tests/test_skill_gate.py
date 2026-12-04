@@ -343,6 +343,10 @@ class SkillGateTests(unittest.TestCase):
             ("skills/verify-contracts/references/lean/Reserve.lean", ["enforce-lint-rules", "qualify-release", "verify-contracts"]),
             ("skills/verify-protocol/references/tlc/Fenced.cfg", ["qualify-release", "verify-protocol"]),
             (".github/workflows/formal-examples.yml", ["verify-contracts", "verify-protocol"]),
+            ("examples/verification/formal/Plan.tla", ["enforce-lint-rules", "verify-protocol"]),
+            ("examples/verification/formal/Acceptance.lean", ["enforce-lint-rules", "verify-contracts"]),
+            ("examples/verification/runtime/replay.py", ["enforce-lint-rules", "verify-journey"]),
+            ("tests/check_gate_correspondence.py", ["verify-contracts", "verify-protocol"]),
             ("docs/spelling.md", []),
         ]:
             with self.subTest(path=path):

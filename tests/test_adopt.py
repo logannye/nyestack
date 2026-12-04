@@ -136,6 +136,30 @@ class AdoptionTests(unittest.TestCase):
             self.assertEqual(local.read_bytes(), b"# Run native compilation on hosted CI.\n")
             self.assertFalse((claude / "CLAUDE.md").exists())
 
+    def test_upgrade_both_personal_clients_and_active_override(self):
+        """Exercise an installed template update with different local instructions in all three files."""
+        codex, claude = self.home / ".codex", self.home / ".claude"
+        codex.mkdir()
+        claude.mkdir()
+        originals = {codex / "AGENTS.md": b"Use the pinned compiler.",
+                     codex / "AGENTS.override.md": b"Keep builds on hosted CI.\r\n",
+                     claude / "CLAUDE.md": b"Observe project access controls.\n"}
+        for path, content in originals.items():
+            path.write_bytes(content)
+        current = self.rule.read_bytes()
+        self.rule.write_bytes(b"Use the project's earlier verification policy.\n")
+        self.cli("apply", personal=True)
+        self.rule.write_bytes(current)
+        self.cli("check", code=1, personal=True)
+        self.cli("apply", personal=True)
+        for path, original in originals.items():
+            self.assertTrue(path.read_bytes().startswith(original))
+            self.assertIn(current, path.read_bytes().replace(b"\r\n", b"\n"))
+        self.assertEqual(self.cli("apply", personal=True).stdout, "")
+        self.cli("check", personal=True)
+        self.cli("remove", personal=True)
+        self.assertEqual({path: path.read_bytes() for path in originals}, originals)
+
     def test_second_file_io_failure_restores_original_first_file(self):
         """A write error after preflight must not leave one client adopted and the other untouched."""
         before = b"Locally owned policy without a final newline"

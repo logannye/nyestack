@@ -1,0 +1,92 @@
+{
+  "bound": {
+    "target_sequence": [
+      "A@base0",
+      "A@base1",
+      "(A+B)@base1"
+    ],
+    "maximum_monotonic_grants": 2,
+    "checks": [
+      "baseline",
+      "overlap when A+B"
+    ],
+    "acceptance_slot": 1
+  },
+  "reference": {
+    "result": "reachable graph exhausted",
+    "reachable_states": 631,
+    "enabled_transitions_checked": 2579,
+    "idempotent_redispatch_transitions": 964,
+    "subjects_with_successful_acceptance": [
+      "(A+B)@base1",
+      "A@base0",
+      "A@base1"
+    ],
+    "takeover_acceptance_witness": [
+      "advance target to A@base1",
+      "issue grant 1 for A@base1",
+      "deliver dispatch to worker 1",
+      "record baseline pass for worker 1's subject",
+      "precheck worker 1's acceptance proposal",
+      "advance target to (A+B)@base1",
+      "expire grant 1 in store",
+      "issue grant 2 for (A+B)@base1",
+      "deliver dispatch to worker 2",
+      "record baseline pass for worker 2's subject",
+      "record overlap pass for worker 2's subject",
+      "precheck worker 2's acceptance proposal",
+      "commit acceptance from worker 2 for (A+B)@base1"
+    ]
+  },
+  "mutation_controls": {
+    "split_fence_check_from_publish": {
+      "result": "counterexample",
+      "violation": "expired or superseded grant published",
+      "trace": [
+        "issue grant 1 for A@base0",
+        "deliver dispatch to worker 1",
+        "record baseline pass for worker 1's subject",
+        "precheck worker 1's acceptance proposal",
+        "expire grant 1 in store",
+        "commit acceptance from worker 1 for A@base0"
+      ]
+    },
+    "ignore_exact_subject": {
+      "result": "counterexample",
+      "violation": "evidence belongs to another combined revision",
+      "trace": [
+        "issue grant 1 for A@base0",
+        "advance target to A@base1",
+        "deliver dispatch to worker 1",
+        "record baseline pass for worker 1's subject",
+        "precheck worker 1's acceptance proposal",
+        "commit acceptance from worker 1 for A@base1"
+      ]
+    },
+    "omit_overlap_obligation": {
+      "result": "counterexample",
+      "violation": "overlap outcome was never checked",
+      "trace": [
+        "advance target to A@base1",
+        "advance target to (A+B)@base1",
+        "issue grant 1 for (A+B)@base1",
+        "deliver dispatch to worker 1",
+        "record baseline pass for worker 1's subject",
+        "precheck worker 1's acceptance proposal",
+        "commit acceptance from worker 1 for (A+B)@base1"
+      ]
+    },
+    "skip_effect_deduplication": {
+      "result": "counterexample",
+      "violation": "second acceptance effect for one revision",
+      "trace": [
+        "issue grant 1 for A@base0",
+        "deliver dispatch to worker 1",
+        "record baseline pass for worker 1's subject",
+        "precheck worker 1's acceptance proposal",
+        "commit acceptance from worker 1 for A@base0",
+        "commit acceptance from worker 1 for A@base0"
+      ]
+    }
+  }
+}

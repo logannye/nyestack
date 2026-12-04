@@ -7,10 +7,13 @@ description: Exercise a real user journey through a product's public interface, 
 
 Identify the actor, starting conditions, action, and result the actor should see. Read the shipped interface, existing test driver, and documented startup command. Choose the entry point that the intended user actually uses. Reuse the project's harness where it can drive that path.
 
+For repeatable verification, keep a versioned feature map small enough to maintain. For each promised effect record the actor, entry point, required state, driver action, observable result, and how an independent observer could tell that it went wrong. Include background and repair paths that affect the same result. If a writer is missing from the inventory, record the gap and use `map-guarantees` to trace it. A UI journey may need an accessible control and a new session, a package may need a clean install and a public import, and a queue may need a restart and an independent consumer.
+
 1. Record the tested revision or build, environment, and any substituted external dependency. Start from known, isolated state. Check that the instance is ready to perform the action.
 2. Drive the action and capture its receipt, identifier, exit status, or visible result. For asynchronous work, wait for the documented completion condition with a deadline. Acknowledgment establishes receipt.
 3. For a consequential write, read the result through an independent supported interface and compare it with an expectation derived from the input. Exercise a meaningful failure or recovery path where it affects the promise.
-4. Keep the command and necessary evidence outside disposable state. Clean up resources created by this run. When asked for a reusable driver, run the documented command from a fresh starting state before handoff.
+4. Check the observer against a plausible bad outcome and a nearby valid one. A command that exits successfully after doing nothing should fail a durability check. A successful write whose rows arrive in a different permitted order should pass. Keep the expected result outside the code that produces the value under test. A screenshot is useful when appearance itself is the claim.
+5. Keep the command and necessary evidence outside disposable state. Clean up resources created by this run. When asked for a reusable driver, run the documented command from a fresh starting state before handoff.
 
 Report each relevant journey as passed, failed, blocked, or unexercised. Attach observed results to the revision they describe. Give a failed journey's smallest useful reproduction and a blocked journey's missing prerequisite.
 

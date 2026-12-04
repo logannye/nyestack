@@ -1,0 +1,63 @@
+{
+  "base": "0d919f5ed985a11b6f90df1b0ea3d5c1bf98e103",
+  "controls": {
+    "empty_success_rejected_by_observer": true,
+    "identical_tree_new_head_rejected": "b5e03f7283ee0689c7166b2a0441e4ef78f4ee70",
+    "success_for_a_different_candidate_rejected": true
+  },
+  "faulty": {
+    "blob": "563b545412e3d92c771f4b71938b33849b3d5373",
+    "combined": "08cf983818b96cb15cb3408a8d22f745665aceea",
+    "head": "10d854bdc6db04ce0213a579cef62549ef487385",
+    "protected_gate_rejected": true,
+    "protected_gate_still_rejected_after_unstaged_fix": true,
+    "tree": "ca39b1f2ece430d5c0db177b24637ffa3a23b255"
+  },
+  "finding": {
+    "cause": "catches cancellation",
+    "column": 1,
+    "diagnostic_recheck_executed": true,
+    "line": 3,
+    "repair": "catch the specific recoverable exception",
+    "rule": "NYE001"
+  },
+  "fixed": {
+    "blob": "a5a955b12274f37d9dd2100eb5bdca7ed3238f09",
+    "combined": "cc8a5dfeeb471c4fdb7ec7fabf2278f96a17038b",
+    "head": "e64a2fd72cf72cbf5c4fc3f56c5c3d32d5cb3533",
+    "protected_receipt": {
+      "base_tree": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+      "candidate_tree": "4ee02cef8607560c7de060abf6b2074e53fe0fb5",
+      "head": "e64a2fd72cf72cbf5c4fc3f56c5c3d32d5cb3533",
+      "observations": {
+        "python-lint": "1 changed Python file(s) passed NYE001 and NYE002"
+      },
+      "required": [
+        "enforce-lint-rules"
+      ]
+    },
+    "tree": "4ee02cef8607560c7de060abf6b2074e53fe0fb5"
+  },
+  "limits": [
+    "Local CLI and synthetic repository using two genuine Git merge objects. No hosted CI, editor UI, model, rollout or customer application was exercised."
+  ],
+  "map_actions_observed": [
+    "discover",
+    "diagnose",
+    "refuse-faulty",
+    "repair-local",
+    "refuse-stale",
+    "accept-exact",
+    "challenge-observer"
+  ],
+  "producer_revision": "cd61f3377ea55f6cce6268ab88408a3489d4795d",
+  "status": "passed",
+  "subject": "examples/fleet/runtime_demo.py",
+  "trusted_sha256": {
+    ".nyestack/skill-policy.json": "23f379121d39ddf4ab8b1060f4830216d3c3d0a5857720658c0edc05cb7b720d",
+    "skills/enforce-lint-rules/SKILL.md": "b5d931cd342cef42d206b7e1c77bd04d941ae6e817c3052b6edac4d0fb1829c1",
+    "skills/engineering-mode/scripts/lint_source.py": "e8d52f6413f6f7c1e2e155cf53c888f12cc477e840d4509b847016abbc49c4c7",
+    "skills/engineering-mode/scripts/skill_gate.py": "30e2f92ed4cb646e9c66e68e61aabc8a5ca7d561649a34347e581ce2c845104d",
+    "skills/verify-journey/SKILL.md": "a9d9247e40d386989a4db3b319a78b85a27052604cefc758c4926e0813c7c82b"
+  }
+}

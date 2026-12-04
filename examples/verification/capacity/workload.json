@@ -1,0 +1,29 @@
+{
+  "version": "1",
+  "workload_kind": "Deterministic synthetic demand fixed before running the simulator",
+  "window_seconds": 120,
+  "deadline_seconds": 30,
+  "tenants": 4,
+  "worker_slots": 16,
+  "active_candidates_per_tenant": 32,
+  "cache_entries_global": 32,
+  "worker_seconds": {"analysis": 4, "protocol": 12, "candidate_binding": 2, "optimized_planning": 1},
+  "cold_start": true,
+  "retry_budget_per_logical_check": 1,
+  "retry_rule": "A protocol input with shard modulo 11 equal to 7 loses its initial attempt after full service; one repeat succeeds. Never store a failed receipt.",
+  "candidate_mix": "Three of each four sequential candidates per tenant require analysis, protocol and binding; the fourth requires analysis and binding. Every binding is unique. Profile assignments, trust namespaces and exact input keys are shared by the two arms.",
+  "scheduler": "Both arms bound admission per tenant; denied offers stay held outside the verifier, do not retry in this simulation, and remain in the denominator. Both share 16 nonpreemptive slots. At dispatch choose a tenant with work and the least virtual service, reset idle tenants to current virtual floor, then charge full job duration. Tenant-local queue is FIFO.",
+  "acceptance_metric": "A timely candidate completed all required checks by 30s from original open-loop arrival. Held candidates count as infinite latency in offered p95. Late candidates do not count as useful. The simulated checks always pass after at most the one prescribed retry.",
+  "scenarios": [
+    {"name":"small_unique","batch":1,"interval":10,"pattern":"rotating","inputs":"unique","epoch_period":120},
+    {"name":"mixed_slow","batch":2,"interval":4,"pattern":"rotating","inputs":"mixed","epoch_period":120},
+    {"name":"mixed_medium","batch":6,"interval":4,"pattern":"rotating","inputs":"mixed","epoch_period":120},
+    {"name":"mixed_fast","batch":12,"interval":4,"pattern":"rotating","inputs":"mixed","epoch_period":120},
+    {"name":"large_bursts","batch":96,"interval":16,"pattern":"rotating","inputs":"mixed","epoch_period":120},
+    {"name":"hot_with_churn","batch":12,"interval":4,"pattern":"skew","inputs":"mixed","epoch_period":12},
+    {"name":"disjoint_with_churn","batch":12,"interval":4,"pattern":"skew","inputs":"unique","epoch_period":12},
+    {"name":"overload","batch":48,"interval":4,"pattern":"rotating","inputs":"mixed","epoch_period":120}
+  ],
+  "generation": "Rotating assigns sequential offers modulo four to tenants. Skew repeats tenant schedule [0,0,0,0,0,1,2,3]. Tenant-local zero-based sequence n determines required checks. Mixed analysis shard is n modulo four, protocol shard is n modulo eight. Every fifth n uses a new private shard >=8 for both. Unique uses n+8. Epoch is floor(arrival / epoch_period), representing a change to shared trusted verifier inputs. Input digests and a result's eligibility are immutable for each offered candidate. This churn models invalidation across cohorts, not midflight revocation.",
+  "decision_criteria": "Compare useful counts, all-offer tail, per-tenant useful/offered, worker demand, retry consumption and outstanding bounds. Never infer a sustained rate from a finite burst/drain experiment. No operational thresholds or cost-to-dollars conversion are fitted."
+}
