@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - 'README.md'
+      - 'docs/fleet-guide.md'
+      - 'examples/fleet/**'
       - 'skills/**'
       - 'tests/**'
       - '.github/workflows/skill-package.yml'
@@ -11,6 +13,8 @@ on:
     branches: [main]
     paths:
       - 'README.md'
+      - 'docs/fleet-guide.md'
+      - 'examples/fleet/**'
       - 'skills/**'
       - 'tests/**'
       - '.github/workflows/skill-package.yml'
@@ -34,6 +38,8 @@ jobs:
           command -v lsof
           command -v git
           python3 -B -m unittest discover -s tests -v
+      - name: Replay the public fleet exercises
+        run: python3 -B examples/fleet/check.py
       - name: Check global installations in a disposable home
         shell: bash
         env:

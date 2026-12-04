@@ -9,6 +9,8 @@ Identify the requested end state, the customer or caller who can observe it, and
 
 | Decision | NyeStack skill to use |
 |---|---|
+| Which recurring tasks can run with less supervision? | `qualify-agent-workflows` to test the workflow and its exceptions against an independent grader |
+| Which initiatives fit the builder's review and compute budget? | `allocate-work` to decide what enters the queue |
 | What interface or state model allows the parties to work independently? | `design-interface` or `model-domain` |
 | How can CI forbid a dependency, cycle, or cross-layer write? | `enforce-architecture` |
 | Does a low-level component warrant Rust, and what would show it meets its production constraints? | `design-rust-systems` |
@@ -19,6 +21,8 @@ Identify the requested end state, the customer or caller who can observe it, and
 | Do the assessment forms or benchmark runs actually cover the intended population and cases? | `audit-assessment-blueprints` |
 | Does a simulator reproduce the relevant behavior of an external system or procedure? | `test-simulation-fidelity` |
 | How should dependent changes land and who owns integration? | `plan-delivery`, then `coordinate-workers` if work is divided |
+| Can workers reset and retire their test environments without affecting each other? | `isolate-workspaces` |
+| Are several workers chasing the same integrated failure? | `partition-failures` to expose separate reproducers and interactions |
 | How many agents can this repo integrate without growing the queue or sacrificing quality? | `coordinate-workers` for its capacity experiment |
 | Does an invariant hold as a user repeats, interrupts, or reorders actions? | `test-stateful-features` for generated sequences on a running product |
 | What does a caller actually receive? | `verify-journey` for execution, `test-contract` for test quality |
@@ -27,6 +31,9 @@ Identify the requested end state, the customer or caller who can observe it, and
 | Can we check a solver's answer or a protocol's behavior under failure? | `certify-results` for an individual answer or `verify-protocol` for a sequence of events |
 | Do the agents' changes preserve each other's contracts on the merge candidate? | `check-refinement` for compatibility and `gate-integration` for required checks |
 | Will the evidence apply to the released package and the environment where it runs? | `qualify-release`, then `monitor-assumptions` for premises that can drift |
+| How much useful traffic can the service sustain for this request mix? | `map-service-capacity` |
+| Should an exposed canary advance, hold or recover? | `evaluate-canary` |
+| Can the product actually recover within its time and data-loss objectives? | `rehearse-recovery` |
 | Does the change meet the service objective? | `measure-performance` |
 | Did a local build or download stop because its volume is low on space? | `recover-disk-space` to find the likely producer and reclaim released outputs on the affected volume |
 | What does the founder need to decide? | `founder-brief` |

@@ -11,6 +11,8 @@ Before seeing results, agree on the workload, resource budget, and interpretatio
 
 Give candidates the same input, constraints, and opportunity to tune. Isolate their changes. Use independent reviewers or anonymous labels when they can reduce bias. Record any missing candidate, environment difference, unsupported feature, or measurement uncertainty before ranking results.
 
+For parallel engineering experiments, assign each worker a distinct causal hypothesis, such as query plan, index layout or cache reuse. Ask what measurement would contradict it. Give each the same correct incumbent, workload, hardware and spending limit. Reserve an unseen request mix for confirmation. Do not pick a candidate on the workload used to tune it alone. Check the integrated winner against the incumbent for correctness, maintenance burden and end-to-end cost. If a simpler design has the same useful outcome within uncertainty, record that result.
+
 Choose a candidate, keep the incumbent, or report an inconclusive comparison. Tie the decision to the evidence and say what new observation would reverse it. If combining the best features of different candidates, run the synthesized artifact through the same acceptance checks.
 
 For example, compare three queue designs on crash recovery, sustained throughput, and operator effort. A candidate that loses an acknowledged job fails the recovery guarantee. If the remaining challenger has a throughput gain smaller than observed run-to-run variation, retaining the incumbent is a valid outcome. Report the per-candidate evidence and any remaining reason to repeat the experiment.

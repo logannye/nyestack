@@ -1,0 +1,8 @@
+id,description,review_minutes,runner_minutes,depends_on,evidence
+C1,Establish isolated partner compatibility fixture,6,10,,Required input to C2
+C2,Run compatibility certification and retain signed result,14,30,C1,Existing partner contract
+F1,Restore saved board filters after session restart,16,24,,Six paid accounts report previously saved filters disappearing after update
+F2,Remember filter selection when reopening saved boards,16,24,,Support verified same affected records and same required user outcome as F1
+W1,Rewrite search ranking storage engine,38,90,,Slow search incidents have two competing explanations and no trace distinguishes them
+P1,Replay existing slow searches against both query plans,6,12,,If query plan change resolves the incident without storage changes abandon W1. Otherwise W1 remains one candidate for deeper investigation
+R1,Change default retention period for all new customer searches,3,1,,Two distinct requested durations would affect current accounts differently. No agreed company policy
