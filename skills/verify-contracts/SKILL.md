@@ -38,6 +38,8 @@ Prefer a supported tool the project can rerun. Record both **what was checked** 
 | Separate model | Map its states, transitions, and atomicity to the implementation. State whether correspondence is proved by refinement, checked by conformance tests, or justified by review. Report the model result and the evidence for correspondence separately. |
 | Generated or example tests | Exercise the real entry point against an independent oracle or invariant. Record the cases, bounds or seed as applicable. A passing sample supplies test evidence. A reproducible violating input can refute the contract. |
 
+When the project uses Lean, follow [checking a Lean contract](references/lean-contract.md) for theorem selection, transitive axiom inspection and the link to production code. The worked example includes an independently checkable boundary failure.
+
 If the requested strength is unavailable, run the strongest useful authorized check and leave the stronger claim open. A timeout, incomplete search, or undischarged proof obligation is inconclusive. When a checker reports a violation, determine whether the trace or input is feasible in the real system. Preserve a genuine counterexample. If the abstraction admitted an impossible behavior, justify its correction from the code and rerun.
 
 ## Demonstrate that the check detects a relevant break
