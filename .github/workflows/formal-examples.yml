@@ -61,9 +61,9 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP"
-          curl --fail --location --silent --show-error --retry 2 -o lean.tar.zst \
+          curl --fail --location --silent --show-error --retry 2 --retry-all-errors --retry-max-time 150 --connect-timeout 15 --max-time 150 -o lean.tar.zst \
             https://github.com/leanprover/lean4/releases/download/v4.29.1/lean-4.29.1-linux.tar.zst
-          curl --fail --location --silent --show-error --retry 2 -o tla2tools.jar \
+          curl --fail --location --silent --show-error --retry 2 --retry-all-errors --retry-max-time 150 --connect-timeout 15 --max-time 150 -o tla2tools.jar \
             https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
           sha256sum -c <<'SUMS'
           bf062d29556d655685fb287563c249ad6a8fde34352c18b5e32568a595c1aec1  lean.tar.zst

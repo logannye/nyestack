@@ -89,6 +89,8 @@ python3 "$gate" verify --repo "$CHECKOUT" --base "$BASE" --head "$HEAD" \
 
 Use a trusted workflow and immutable action subject to enforce results. Reading a green response and later publishing a stale decision remains possible without an atomic target check at the actual action. Use a fresh host-enforced candidate or another authority that can compare the current target and plan when it acts. Keep any integration advisory until the host admits a valid candidate and blocks a stale or malformed one.
 
+Try the [installed settings example](verification-quickstart.md) to see an independent observation earn a pass.
+
 ## Scope and replay
 
 JSON inputs are limited to one MiB each. File names from Git and reported matching paths each have an eight MiB limit. There are limits of four million glob comparisons and 4,096 obligations per decision. A bound violation reports an error. The tool neither drops matches nor claims partial verification. These bounds do not establish distributed throughput, liveness, or correctness of a consuming service.
