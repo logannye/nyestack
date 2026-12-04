@@ -4,7 +4,7 @@ Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person
 
 NyeStack is a collection of 45 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
-**Start with `engineering-mode`.** After installing NyeStack, open Codex in your project and type a request like the one below in the chat. Describe the feature and how you’ll know it works.
+**Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
 
 ```text
 $engineering-mode Add CSV export to the dashboard. Download the file
@@ -15,30 +15,46 @@ from the page and check that it contains the rows shown by the current filter.
 
 ## Install
 
-Run the following in the **project where you want to use NyeStack**. The skills CLI requires Node.js 22.20 or later and Git. This command installs all 45 skills for Codex in the current project.
+The skills CLI requires Node.js 22.20 or later and Git. Choose a personal install to use NyeStack across projects, or a project install to share a reproducible selection with a team.
+
+### Install globally for Codex and Claude Code
+
+Run this once to install all 45 skills for both agents. Rerun it to update the collection from GitHub.
 
 ```sh
-npx --yes skills@1.10.0 add logannye/nyestack --agent codex --skill '*' --yes
+npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
 ```
 
-To install only the skills you need, name them explicitly. For another supported agent, replace `codex` with its identifier, such as `claude-code` or `cursor`.
+List each global installation with the same CLI. Other personal skills can also appear in these lists.
 
 ```sh
-npx --yes skills@1.10.0 add logannye/nyestack --agent codex --skill verify-journey verify-contracts --yes
+npx --yes skills@1.10.0 list --global --agent codex
+npx --yes skills@1.10.0 list --global --agent claude-code
 ```
 
-Add `--global` to the install command for a personal installation across projects. To preview the skills before installing, run `npx --yes skills@1.10.0 add logannye/nyestack --list`. The files also follow the Agent Skills format, so you can copy an individual directory from `skills/` into a skill directory your agent recognizes. [Skills CLI documentation](https://github.com/vercel-labs/skills) · [Agent Skills specification](https://agentskills.io/specification)
+Start a **new chat** to load the updated catalog. In Codex, type `$` and search for `enforce-architecture`. In Claude Code, type `/test-stateful-features` to find the new command. If a client shows an older version, check for a project-local or manually installed copy with the same name before replacing it.
 
-After a project installation, list the discovered skills. To reproduce it elsewhere, commit the generated `skills-lock.json` to your project and restore it with the same CLI.
+### Install in one project
+
+From the project root, install for the agents your team uses. To install fewer skills, replace `'*'` with names such as `verify-journey verify-contracts`. To use just one agent, pass only its identifier after `--agent`.
 
 ```sh
+npx --yes skills@1.10.0 add logannye/nyestack --agent codex claude-code --skill '*' --yes
 npx --yes skills@1.10.0 list --agent codex
-npx --yes skills@1.10.0 install --agent codex --frozen-lockfile
+npx --yes skills@1.10.0 list --agent claude-code
 ```
+
+For a reproducible project install, commit the generated `skills-lock.json`. In a fresh checkout, restore the locked versions with the same CLI.
+
+```sh
+npx --yes skills@1.10.0 install --agent codex claude-code --frozen-lockfile
+```
+
+To preview the repository before installing, run `npx --yes skills@1.10.0 add logannye/nyestack --list`. Each skill is also available as a standalone directory under `skills/`. [Skills CLI documentation](https://github.com/vercel-labs/skills) · [Agent Skills specification](https://agentskills.io/specification)
 
 ## Use
 
-Open the target project in your agent. In Codex, select a skill by typing `$` and its name. Include the outcome you want and any boundary that matters, such as “review only” or “stop before deployment.”
+Open the target project in your agent. The examples below use Codex’s `$skill-name` syntax. In Claude Code, invoke the same skills as `/skill-name`. Include the outcome you want and any boundary that matters, such as “review only” or “stop before deployment.”
 
 ```text
 $engineering-mode Add CSV import to the admin API. Design the interface,
