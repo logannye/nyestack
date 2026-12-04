@@ -1,6 +1,6 @@
 ---
 name: design-retries
-description: Design or review retry safety for a state-changing command, job, or external request across duplicate delivery, ambiguous acknowledgments, crashes, and restarts.
+description: Use when a timeout, lost acknowledgment, crash or restart can repeat a state-changing request that may already have succeeded. Define its operation identity and reconcile its effects before retrying.
 ---
 
 # Design retries around the logical request

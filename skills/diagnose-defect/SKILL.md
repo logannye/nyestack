@@ -1,6 +1,6 @@
 ---
 name: diagnose-defect
-description: Reproduce a specific software defect, discriminate between plausible causes, and locate the first violated invariant before repairing or explaining the behavior.
+description: Use when a specific observed failure needs a reproducible explanation or repair. Distinguish plausible causes and find the first broken invariant. Use partition-failures when several investigators need separable reproductions.
 ---
 
 # Diagnose a defect

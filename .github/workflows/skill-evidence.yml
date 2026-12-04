@@ -1,0 +1,52 @@
+# Run only base-owned Python against Git blobs. Never run PR code with the status-writing token.
+name: Verify mandatory skill evidence
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  statuses: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - name: Inspect the combined tree using the trusted base policy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ && "$BASE_SHA" =~ ^[0-9a-f]{40}$ && "$PR_NUMBER" =~ ^[0-9]+$ ]]
+          test "$(git rev-parse HEAD)" = "$BASE_SHA"
+          target="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          post() {
+            gh api --silent "repos/$GITHUB_REPOSITORY/statuses/$1" -f state="$2" \
+              -f context="NyeStack / skill evidence" -f target_url="$target" -f description="$3"
+          }
+          post "$HEAD_SHA" pending "Verifying the current combined candidate and skill obligations"
+          # Fetch objects only. Candidate content is never checked out, imported, or executed.
+          gh auth setup-git
+          git fetch --no-tags --depth=2 origin "refs/pull/$PR_NUMBER/merge"
+          merge=$(git rev-parse FETCH_HEAD)
+          test "$(git rev-parse "$merge^1")" = "$BASE_SHA"
+          test "$(git rev-parse "$merge^2")" = "$HEAD_SHA"
+          if python3 -E -s -B skills/engineering-mode/scripts/skill_gate.py --policy .nyestack/skill-policy.json \
+                check --base "$BASE_SHA" --candidate "$merge" --head "$HEAD_SHA"; then
+            state=success; message="Required guide evidence and protected static checks passed"
+          else
+            state=failure; message="Required skill evidence is missing, stale, or its check failed"
+          fi
+          post "$merge" "$state" "$message"
+          post "$HEAD_SHA" "$state" "$message"
+          test "$state" = success

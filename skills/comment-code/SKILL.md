@@ -1,6 +1,6 @@
 ---
 name: comment-code
-description: Write, refresh, and audit human-readable source comments for every shipped file and function. Use when implementing a change, documenting an existing codebase, or checking comment coverage before release.
+description: Use whenever a change adds or modifies first-party source that ships, even for a small edit. Also use for documenting code or auditing comment coverage. Explain every touched shipped file and its functions for the next human reader.
 ---
 
 # Comment code for the next reader

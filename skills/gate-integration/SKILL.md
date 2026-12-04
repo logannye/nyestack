@@ -1,6 +1,6 @@
 ---
 name: gate-integration
-description: Determine whether the exact combined change has fresh, passing evidence for every required integration check. Use before merging parallel changes, promoting a release candidate, or repairing a gate that can pass with missing checks.
+description: Use before accepting a combined change, or when a gate can pass without the required checks. Bind the evidence to the exact head, base and combined checkout. Separate branch checks cannot establish the integration result.
 ---
 
 # Gate integration

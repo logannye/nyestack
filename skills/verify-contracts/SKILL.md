@@ -1,6 +1,6 @@
 ---
 name: verify-contracts
-description: Design new software around provable contracts, verify a caller-visible guarantee in an existing codebase, or recheck one after a change. Use for contract-first design, invariant and protocol verification, proof maintenance, or building a repeatable project verification workflow.
+description: Use when a caller-visible guarantee requires explicit proof obligations, a formal check or a link from specification to implementation. Use maintain-proofs to check whether an existing proof survives a changed premise.
 ---
 
 # Design and verify software contracts
