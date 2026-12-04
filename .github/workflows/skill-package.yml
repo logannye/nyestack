@@ -66,3 +66,4 @@ jobs:
             npx --yes skills@1.10.0 list --global --agent "$agent" --json > "$arena/$agent.json"
           done
           python3 -B "$GITHUB_WORKSPACE/tests/check_skill_package.py" "$arena"
+          python3 -I -B "$HOME/.agents/skills/engineering-mode/scripts/try_gate.py"

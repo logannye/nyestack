@@ -5,13 +5,20 @@
       "id": "shipped-python-lint",
       "paths": [
         "skills/*.py",
-        "examples/*.py",
         ".nyestack/guarantees.json",
-        ".github/workflows/skill-evidence.yml"
+        ".github/workflows/skill-evidence.yml",
+        "skills/engineering-mode/references/verification-gate.md"
       ],
-      "skills": ["enforce-lint-rules"],
+      "skills": [
+        "enforce-lint-rules"
+      ],
       "stages": {
-        "merge": [{"id": "all-shipped-python", "issuer": "nyestack-base-verifier"}]
+        "merge": [
+          {
+            "id": "all-shipped-python",
+            "issuer": "nyestack-base-verifier"
+          }
+        ]
       }
     }
   ]

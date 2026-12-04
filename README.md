@@ -49,6 +49,12 @@ python3 -I -B "$gate" plan --help
 python3 -I -B "$gate" verify --help
 ```
 
+**Try it after installing.** The [settings quickstart](skills/engineering-mode/references/verification-quickstart.md) runs from any directory with Git and Python 3.10+. It creates a temporary repository and shows three decisions. Missing evidence holds the change. An independent readback earns a pass. Adding a required check on the same commit makes the old result stale.
+
+```sh
+python3 -I -B "$HOME/.agents/skills/engineering-mode/scripts/try_gate.py"
+```
+
 **Try it in this repository.** From a clean Git checkout of NyeStack, run the command below with Python 3.10+ and Git. It exercises the real CLI against a faulty committed change, a local repair, the submitted repair and stale evidence. The same suite runs the model, storage, scheduling and packaging exercises. Hosted Linux additionally runs the [pinned Lean and TLC checks](examples/verification/formal/README.md) and compares 104 cases from the actual Python decision with Lean. Duplicate and extra receipts are two documented cases where the production gate is stricter.
 
 ```sh
