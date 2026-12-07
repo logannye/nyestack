@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 53 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 54 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
 
@@ -73,7 +73,7 @@ The skills CLI requires Node.js 22.20 or later and Git. Choose a personal instal
 
 ### Install globally for Codex and Claude Code
 
-Run this once to install all 53 skills for both agents. Rerun it to update the collection from GitHub.
+Run this once to install all 54 skills for both agents. Rerun it to update the collection from GitHub.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
@@ -252,6 +252,7 @@ Use these when a product grades a response, samples cases for an assessment or b
 | Skill | Use it to |
 |---|---|
 | [validate-assessment-items](skills/validate-assessment-items/SKILL.md) | Independently solve a learner- or model-facing item, challenge its key or rubric, and bind the review to the revision that will be graded. |
+| [summit-training-data-test-questions](skills/summit-training-data-test-questions/SKILL.md) | Develop graduate biology and medicine question ideas for Summit, preserve contributor-written wording, and check LaTeX and submission fields. |
 | [audit-assessment-blueprints](skills/audit-assessment-blueprints/SKILL.md) | Compare intended coverage with the eligible bank and the assessment forms or benchmark cases actually delivered. |
 | [test-simulation-fidelity](skills/test-simulation-fidelity/SKILL.md) | Replay reference scenarios and find where the simulator's observable behavior diverges from the procedure it represents. |
 
