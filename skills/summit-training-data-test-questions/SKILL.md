@@ -1,11 +1,17 @@
 ---
 name: summit-training-data-test-questions
-description: Design difficult AfterQuery Summit biology and medicine questions using niche specialist knowledge and demanding inference. Create complete items or help with brainstorming, contributor-owned notation, difficulty returns and import checks.
+description: Design difficult AfterQuery Summit biology and medicine questions using specialist knowledge and demanding inference. Create complete items, refine contributor drafts for clarity and voice, or help with notation, difficulty returns and import checks.
 ---
 
 # Summit Training Data Test Questions
 
 Route by the requested deliverable. A request for a finished item, a full submission package, or the same completed format as last time calls for the complete item below, including when it follows brainstorming for Summit. When the contributor wants help authoring their own entry, use the contributor workflow. Check any supplied portal instructions against the [rules and review guide](references/summit-rules.md).
+
+## Refine an existing draft
+
+When asked to polish prose, return the edited passage. Fix wording that makes a reader work to identify what was measured, what was compared or what answer to give. Improve grammar, concision and flow in the author's voice. Preserve the observations, sequence of events, numerical precision, units, biological qualifiers, intended inference and grading criteria. If a phrase admits two scientific readings, edit the clear passages and flag that phrase for the author. Recheck the edited fields against the original for changes in meaning or clues to the answer.
+
+Use direct copyediting for working drafts and wherever the assignment permits it. For a live paid entry, use the editorial scope documented for that assignment. Where the contributor must write the final wording, give any permitted quality feedback as specific locations and issues the author can resolve in their own words. Honor restrictions on sharing drafts with a model. Apply the same scope across routine revisions without asking for confirmation again. Describe the actual contribution when authorship matters and preserve the origin of previously generated material.
 
 ## Choose for difficulty before drafting
 
@@ -25,7 +31,7 @@ Prefer the eligible angle with the strongest reason to expect a specific, defens
 
 1. For brainstorming, propose two or three angles using the [author workbench](references/author-workbench.md). Recommend the strongest eligible one and explain why it is more likely to challenge a frontier solver. Stay at the level of concepts and possible discriminating observations. The contributor develops the actual item.
 2. For coaching on a chosen angle, use the relevant workbench prompts. The contributor creates their measurements, wording, figure, key, solution and rubric, and independently verifies the answer. If they next ask you to create those deliverables, switch to the complete-item workflow and identify the generated material as AI-authored.
-3. For author-supplied equations or notation, use the [LaTeX conventions](references/latex.md). Preserve the prose and the mathematical content exactly. Resolve a genuinely ambiguous sign, exponent, unit, or position with the author. Deliver raw field text they can paste. The contributor checks the rendered result and rederives the answer independently. Do not solve, check the scientific answer with another model, or use an external service to score authorship.
+3. For notation-only requests, use the [LaTeX conventions](references/latex.md). Preserve the prose and the mathematical content exactly. If the user also asks for a prose edit, apply the draft-editing guidance to the requested passages. Resolve a genuinely ambiguous sign, exponent, unit, or position with the author. Deliver raw field text they can paste. The contributor checks the rendered result and rederives the answer independently. Do not solve, check the scientific answer with another model, or use an external service to score authorship.
 4. When the contributor supplies a completed Biology/Medicine import file, run the mechanical check from the skill directory: `python3 scripts/preflight.py /path/to/task.json`. It reads the file without changing or transmitting it. Report the affected field and repair needed. For multiple choice, confirm that the first option is the intended key on import. For an image item, inspect the actual uploaded image, its labels and its necessity. The checker reads JSON metadata only. A local check cannot establish scientific correctness, originality, eligibility, or how the portal will render an expression.
 5. For a return, start with the actual portal finding. Identify the specific assumption or check the contributor should revisit. Offer conceptual changes for a difficulty return, or mechanical repairs for formatting. Keep the previous revision and the observed disposition distinct from the new one. The contributor uses the live preview and submits through Summit.
 
@@ -35,7 +41,7 @@ For a complete item, privately consult relevant writing the user identifies as t
 
 Review every authored field against those observations, including the stem, figure labels and caption, solution, rubric, and explanatory metadata. Rewrite stock transitions, generic setup, and repeated explanations in terms of what actually happened in the experiment. Preserve bare keys, precise labels, source titles and the required schema. Avoid borrowing signature phrases or attributing simulated work or clinical experience to the user. Describe the choices you applied when requested. The user judges the fit. Keep personal samples and style notes out of shared artifacts and the public skill.
 
-Keep an untouched copy of the author's latest text. For a notation request, change only the designated math spans and compare the surrounding wording, numbers, units and order before returning it. Retain first person, chronology, favored technical terms and the author's own explanation of why a measurement matters. Do not impose these as a recurring template. If an editorial decision is needed, identify the passage and ask what the author means. Keep private samples, patient data, keys and unreleased items out of public repository changes.
+Use the author's latest text as the baseline for edits. For a notation-only request, change only the designated math spans and compare the surrounding wording, numbers, units and order before returning it. Retain first person, chronology, favored technical terms and the author's own explanation of why a measurement matters. Keep private samples, patient data, keys and unreleased items out of public repository changes.
 
 ## Report what was established
 
