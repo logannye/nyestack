@@ -2,6 +2,10 @@
 
 Snapshot of the contributor instructions supplied December 6, 2026 (Pacific). The current portal checklist governs an actual submission. Update changed limits, eligibility or evaluation bands before relying on this snapshot.
 
+## Editorial assistance in NyeStack
+
+NyeStack supports AI-assisted prose refinement of existing drafts. Use the [draft-editing workflow](../SKILL.md#refine-an-existing-draft) for a direct copyedit or for feedback within a paid assignment's editorial scope. The supplied instructions below name two uses of AI, topic brainstorming and transcription of existing equations. They do not document an exception for AI-written replacement prose in paid fields. If Summit issues different instructions for an assignment, apply them to that assignment and record their source with the applicable scope.
+
 ## What the contributor supplies
 
 - Use the assigned Biology/Medicine field: clinical diagnostics, molecular and cell biology/genomics, neuroscience, ecology/plant biology, or the domain's other field. Enter the specific raw subject and choose reasoning or knowledge.
