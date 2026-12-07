@@ -22,6 +22,12 @@ Use the prompts that fit the item. The contributor fills them privately. A singl
 - Search the core deduction and likely answer yourself. Compare with prior submissions for duplicate setups as well as wording. If an existing problem states the same deduction, choose a different inference.
 - Use synthetic, nonidentifying clinical cases. Choose safe research questions, such as human physiology, measurement error, benign cell biology or diagnostic interpretation. Exclude CBRN/weaponization content.
 
+### Blinded checks for an AI-authored item
+
+Freeze the learner-facing stem, figure, answer choices if any, grading key and accepted variants before a run. Identify the version by an archive or content hash. Set the number of attempts per condition before reading answers. Give each fresh solver only the stem and permitted exhibit or choices. For image ablation, give a separate set of fresh solvers the identical text and choices with the image withheld. Keep answer-bearing captions, sources, filenames, hints and prior responses out of both inputs unless they are part of the actual learner-facing question.
+
+Score the first answer from each attempt against the frozen accepted forms. Record the correct count, total attempts, incomplete responses or cutoffs, and the interpretation that led to representative successes and misses. A correct answer obtained by reading off a label or following instructions in the stem counts as correct and also identifies a difficulty defect. Check a recurring wrong answer against the actual markings and assumptions before treating the miss as evidence of specialist difficulty. Report each version and condition separately, identify the model or local proxy used, and reserve portal thresholds and verdicts for actual portal runs. Apply this procedure to AI-authored items. The contributor independently verifies a contributor-authored paid entry.
+
 ### Respond to the portal's evidence
 
 | Observed return | Author's next check |
