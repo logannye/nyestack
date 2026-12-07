@@ -1,11 +1,17 @@
 ---
 name: summit-training-data-test-questions
-description: Create complete Summit-format biology and medicine questions with figures, answer keys, worked solutions and rubrics. Also use for brainstorming, contributor-owned notation, difficulty returns and import checks.
+description: Design difficult AfterQuery Summit biology and medicine questions using niche specialist knowledge and demanding inference. Create complete items or help with brainstorming, contributor-owned notation, difficulty returns and import checks.
 ---
 
 # Summit Training Data Test Questions
 
 Route by the requested deliverable. A request for a finished item, a full submission package, or the same completed format as last time calls for the complete item below, including when it follows brainstorming for Summit. When the contributor wants help authoring their own entry, use the contributor workflow. Check any supplied portal instructions against the [rules and review guide](references/summit-rules.md).
+
+## Choose for difficulty before drafting
+
+For every new design and substantive redesign, including text-only items, image items and contributor brainstorming, make expected frontier difficulty the first selection criterion. Compare plausible angles within the assigned topic using the [candidate comparisons](references/author-workbench.md#compare-candidates-before-drafting). Advance an angle only when it needs **both** a documented specialist distinction that a broadly trained solver could plausibly miss **and** a demanding inference that still has to be made by someone who knows that distinction. Work on the concept before writing fields, building a figure or polishing prose. Apply this decision even when the request goes straight to a finished item.
+
+Prefer the eligible angle with the strongest reason to expect a specific, defensible-looking wrong answer on a first attempt. Explain briefly what a knowledgeable solver has to reconcile and where the tempting interpretation breaks. Treat predicted misses as hypotheses until tested under the applicable authorship rules. If no angle meets both conditions, change the underlying inference or choose another angle within scope. Target the portal's difficulty band while keeping a unique answer within reach of a specialist. For notation-only and import-only requests, preserve the contributor's content.
 
 ## Create a complete item
 
@@ -17,7 +23,7 @@ Route by the requested deliverable. A request for a finished item, a full submis
 
 ## Support a contributor-authored item
 
-1. For brainstorming, propose two or three angles using the [author workbench](references/author-workbench.md). For each, name the competing interpretations, an observation that could separate them, and why a specialist would care.
+1. For brainstorming, propose two or three angles using the [author workbench](references/author-workbench.md). Recommend the strongest eligible one and explain why it is more likely to challenge a frontier solver. Stay at the level of concepts and possible discriminating observations. The contributor develops the actual item.
 2. For coaching on a chosen angle, use the relevant workbench prompts. The contributor creates their measurements, wording, figure, key, solution and rubric, and independently verifies the answer. If they next ask you to create those deliverables, switch to the complete-item workflow and identify the generated material as AI-authored.
 3. For author-supplied equations or notation, use the [LaTeX conventions](references/latex.md). Preserve the prose and the mathematical content exactly. Resolve a genuinely ambiguous sign, exponent, unit, or position with the author. Deliver raw field text they can paste. The contributor checks the rendered result and rederives the answer independently. Do not solve, check the scientific answer with another model, or use an external service to score authorship.
 4. When the contributor supplies a completed Biology/Medicine import file, run the mechanical check from the skill directory: `python3 scripts/preflight.py /path/to/task.json`. It reads the file without changing or transmitting it. Report the affected field and repair needed. For multiple choice, confirm that the first option is the intended key on import. For an image item, inspect the actual uploaded image, its labels and its necessity. The checker reads JSON metadata only. A local check cannot establish scientific correctness, originality, eligibility, or how the portal will render an expression.
