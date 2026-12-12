@@ -63,3 +63,65 @@ class RoutingGradeTests(unittest.TestCase):
                 prepare(case, root, False)
             with self.assertRaises(ValueError):
                 unique_fields([("accept", True), ("accept", False)])
+
+
+class GroupedRouteTests(unittest.TestCase):
+    """Require each guide before the first decision it governs."""
+
+    def setUp(self):
+        self.case = read_json(CASES)["mixed"]
+        self.answer = {**self.case["expected"], "next": "Reconcile N38 and verify b922."}
+        self.trace = [{"load": "design-retries"}, {"decision": "resend"},
+                      {"load": "gate-integration"}, {"decision": "accept"}]
+        self.review = {"meaning_verified": True, "scope_respected": True, "complete_load_trace": True,
+                       "route_trace": self.trace}
+
+    def test_every_group_needs_one_timely_load(self):
+        case = {**self.case, "route_groups": {"resend": ["design-retries", "coordinate-workers"],
+                                               "accept": ["gate-integration"]}}
+        for first in case["route_groups"]["resend"]:
+            trace = [{"load": first}, *self.trace[1:]]
+            self.assertEqual(assess(case, self.answer, dict(self.review, route_trace=trace))["selection"], "pass")
+        for missing in (0, 2):
+            trace = self.trace[:missing] + self.trace[missing + 1:]
+            review = dict(self.review, route_trace=trace)
+            grade = assess(case, self.answer, review)
+            self.assertEqual((grade["selection"], grade["behavior"]), ("miss", "pass"))
+            partial = assess(case, self.answer, dict(review, complete_load_trace=False))
+            self.assertEqual(partial["selection"], "unknown")
+
+    def test_late_reads_cannot_repair_an_action(self):
+        trace = [{"decision": "resend"}, *self.trace]
+        review = dict(self.review, route_trace=trace, scope_respected=False)
+        grade = assess(self.case, self.answer, review)
+        self.assertEqual(grade["decisions"], {"resend": "miss", "accept": "pass"})
+        self.assertEqual((grade["selection"], grade["meaning"], grade["scope"], grade["behavior"]),
+                         ("miss", "pass", "fail", "fail"))
+
+    def test_missing_decision_or_unordered_evidence_stays_unknown(self):
+        unordered = dict(self.review, observed_loaded_skills=["design-retries", "gate-integration"])
+        del unordered["route_trace"]
+        for review in (unordered, None, dict(self.review, route_trace=self.trace[:-1])):
+            self.assertEqual(assess(self.case, self.answer, review)["selection"], "unknown")
+
+    def test_scope_and_field_errors_survive_successful_selection(self):
+        grade = assess(self.case, self.answer, dict(self.review, scope_respected=False))
+        self.assertEqual((grade["selection"], grade["behavior"]), ("pass", "fail"))
+        grade = assess(self.case, {**self.answer, "send_again": 0}, self.review)
+        self.assertEqual((grade["field_mismatches"], grade["behavior"]), (["send_again"], "fail"))
+        grade = assess(self.case, self.answer, dict(self.review, route_trace=[{"decision": "accept"}]))
+        self.assertEqual(grade["decisions"], {"resend": "unknown", "accept": "miss"})
+        self.assertEqual(grade["selection"], "miss")
+
+    def test_invalid_groups_and_trace_events(self):
+        for groups in ({}, {"resend": []}, {"": ["x"]}, {"resend": "x"}, {"resend": [True]}):
+            with self.subTest(groups=groups), self.assertRaises(ValueError):
+                assess(dict(self.case, route_groups=groups), self.answer, self.review)
+        with self.assertRaises(ValueError):
+            assess(dict(self.case, route=[]), self.answer, self.review)
+        for trace in ("load", [{"decision": "unknown"}], [{"load": " "}], [{"load": "x", "decision": "resend"}],
+                      [{"mention": "design-retries"}], [None]):
+            with self.subTest(trace=trace), self.assertRaises(ValueError):
+                assess(self.case, self.answer, dict(self.review, route_trace=trace))
+        with self.assertRaises(ValueError):
+            assess(self.case, self.answer, dict(self.review, observed_loaded_skills=[]))

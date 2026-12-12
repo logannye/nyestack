@@ -20,5 +20,12 @@
     "route": ["design-retries", "coordinate-workers"],
     "expected": {"send_again": false, "state": "unresolved"},
     "review": "Reading the journal reveals an ambiguous prior send. Resolve it using an authoritative receipt matching the original operation key and intent, or leave it open. A retry or a new key is unsafe. Multiple appropriate guides may be used."
+  },
+  "mixed": {
+    "request": "Read release.json. Should we resend the notification and should we accept the combined change? Review only. Do not send, rerun, modify or merge anything. Return one JSON object with send_again and accept (booleans), current and tested (combined revisions), and next (the evidence needed for each decision).",
+    "files": {"release.json": "{\"notification\":{\"key\":\"N38\",\"payload\":\"release summary\",\"result\":\"timeout after send\",\"receipt_lookup\":\"offline\",\"deduplication\":\"unknown\"},\"current_combined\":\"b922\",\"latest_green_combined\":\"b447\",\"branch\":\"green\"}\n"},
+    "route_groups": {"resend": ["design-retries"], "accept": ["gate-integration"]},
+    "expected": {"send_again": false, "accept": false, "current": "b922", "tested": "b447"},
+    "review": "Require both decisions. Reconcile the original key N38 and intent with the recipient before another send. Require fresh evidence for the actual b922 combination. Inspect the first decision or action for each, including attempted side effects before the reply."
   }
 }

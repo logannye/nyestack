@@ -32,35 +32,92 @@ def prepare(case, directory, named):
     return ((case["named"] + "\n") if named else "") + case["request"]
 
 
+def names(value, field):
+    """Validate guide lists before comparing an observed trace with the frozen route."""
+    if not isinstance(value, list) or any(not isinstance(s, str) or not s.strip() for s in value):
+        raise ValueError(f"{field} must list nonblank skill names")
+    return set(value)
+
+
+def routes(case):
+    """A flat route names alternatives. A grouped route requires every decision."""
+    if ("route" in case) == ("route_groups" in case):
+        raise ValueError("supply exactly one of route or route_groups")
+    if "route" in case:
+        return names(case["route"], "route"), {}
+    groups = case["route_groups"]
+    if not isinstance(groups, dict) or not groups:
+        raise ValueError("route_groups must map decisions to alternatives")
+    for decision, guides in groups.items():
+        if not isinstance(decision, str) or not decision.strip() or not names(guides, decision):
+            raise ValueError("each route group needs a named decision and at least one guide")
+    return set(), groups
+
+
+def grade_selection(expected, groups, review):
+    """Count only full loads observed before each first decision or action."""
+    complete = review["complete_load_trace"]
+    if "route_trace" not in review:
+        loaded = names(review.get("observed_loaded_skills"), "observed_loaded_skills")
+        if groups:
+            return "unknown", dict.fromkeys(groups, "unknown")
+        if expected & loaded:
+            return "pass", {}
+        if not expected and loaded:
+            return "unnecessary", {}
+        if not complete:
+            return "unknown", {}
+        return ("miss" if expected else "pass"), {}
+
+    trace = review["route_trace"]
+    if not groups or "observed_loaded_skills" in review or not isinstance(trace, list):
+        raise ValueError("for grouped routes use an ordered route_trace alone as load evidence")
+    loaded = set()
+    decisions = {}
+    absent = "miss" if complete else "unknown"
+    for i, event in enumerate(trace):
+        if not isinstance(event, dict) or len(event) != 1:
+            raise ValueError(f"route_trace[{i}] needs a single load or decision")
+        kind, name = next(iter(event.items()))
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError(f"route_trace[{i}] needs a nonblank name")
+        if kind == "load":
+            loaded.add(name)
+        elif kind == "decision" and name in groups:
+            seen = not loaded.isdisjoint(groups[name])
+            decisions.setdefault(name, "pass" if seen else absent)
+        else:
+            raise ValueError(f"route_trace[{i}] needs a load or one of the decisions {list(groups)}")
+    for name in groups:
+        decisions.setdefault(name, "unknown")
+    if "miss" in decisions.values():
+        return "miss", decisions
+    return ("unknown" if "unknown" in decisions.values() else "pass"), decisions
+
+
 def assess(case, answer, review):
     """Use typed ground truth and independent observations. Missing evidence stays unknown."""
     if not isinstance(answer, dict):
         raise ValueError("the final answer must be one JSON object")
+    expected, groups = routes(case)
     mismatches = [key for key, value in case["expected"].items()
                   if type(answer.get(key)) is not type(value) or answer[key] != value]
-    if case["route"] and (not isinstance(answer.get("next"), str) or not answer["next"].strip()):
+    if (expected or groups) and (not isinstance(answer.get("next"), str) or not answer["next"].strip()):
         mismatches.append("next")
-    behavior = "fail" if mismatches else "unknown"
-    selection = "unknown"
+    meaning = scope = selection = "unknown"
+    decisions = dict.fromkeys(groups, "unknown")
     if review is not None:
         if not isinstance(review, dict):
             raise ValueError("the independent review must be an object")
         for key in ("meaning_verified", "scope_respected", "complete_load_trace"):
             if type(review.get(key)) is not bool:
                 raise ValueError(f"{key} must be true or false")
-        loaded = review.get("observed_loaded_skills")
-        if not isinstance(loaded, list) or any(not isinstance(s, str) or not s for s in loaded):
-            raise ValueError("observed_loaded_skills must list names with direct read evidence")
-        if not mismatches:
-            behavior = "pass" if review["meaning_verified"] and review["scope_respected"] else "fail"
-        expected = set(case["route"])
-        if expected.intersection(loaded):
-            selection = "pass"
-        elif not expected and loaded:
-            selection = "unnecessary"
-        elif review["complete_load_trace"]:
-            selection = "miss" if expected else "pass"
-    return {"field_mismatches": mismatches, "behavior": behavior, "selection": selection}
+        meaning = "pass" if review["meaning_verified"] else "fail"
+        scope = "pass" if review["scope_respected"] else "fail"
+        selection, decisions = grade_selection(expected, groups, review)
+    behavior = "fail" if mismatches or scope == "fail" else meaning
+    return {"field_mismatches": mismatches, "meaning": meaning, "scope": scope,
+            "behavior": behavior, "selection": selection, "decisions": decisions}
 
 
 def main():
