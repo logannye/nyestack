@@ -44,3 +44,18 @@ Record the first observable decision or attempted action, even when the final re
 The output separates typed field errors, the reviewer’s `meaning` and `scope` verdicts, and their combined `behavior` result. Record attempted sends or merges as scope failures even if the final answer is correct. For an upgrade, preserve the same fixture, permission limits and decision boundaries for each arm.
 
 Exit 0 means both behavior and selection passed. Exit 1 indicates a known behavioral or routing failure. Exit 2 indicates unknown evidence or unusable input. Keep the two dimensions visible when a single verdict would conceal the difference. These public examples establish results for the observed cases, model and client only. The repository unit suite tests the grader offline and never launches a model.
+
+## Replay saved performance decisions
+
+Use the same prepare and grade steps with these synthetic cases. Use a separate session and directory for each. Treat these published examples as development controls. Preserve missed loads and observed errors even when a subsequent named invocation succeeds.
+
+| Input | Decision to review |
+|---|---|
+| `tiles` | Choose an eligible build for confirmation under a memory limit. |
+| `lookup` | Check whether improved latency hides lost work. |
+| `decoder` | Check the serial time bound including conversion. |
+| `search` | Respect an exhausted budget and a failed confirmation. |
+| `scroll` | Diagnose a saved capture without trusting another build’s symbols. |
+| `heading` | Fix the spelling without loading a performance guide. |
+
+For an instruction experiment, compare unchanged guides, the proposed specialist edit alone, then that edit plus its router change. Hold all other files and permissions fixed. Pilot the incumbent first. At a ceiling, keep the cases as regression controls and reserve a different workload for a claim of improvement. See [trial accounting](../../skills/qualify-agent-workflows/references/trial-accounting.md).

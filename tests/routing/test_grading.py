@@ -125,3 +125,27 @@ class GroupedRouteTests(unittest.TestCase):
                 assess(self.case, self.answer, dict(self.review, route_trace=trace))
         with self.assertRaises(ValueError):
             assess(self.case, self.answer, dict(self.review, observed_loaded_skills=[]))
+
+
+class PerformanceDecisionTests(unittest.TestCase):
+    def test_saved_decisions_check_the_critical_field(self):
+        """A plausible wrong selection must fail even with a successful guide load."""
+        cases = read_json(CASES)
+        for name, key, correct, wrong in [
+            ("tiles", "build", "t1", "t2"),
+            ("lookup", "correct_delta", 59380 - 59980, 10),
+            ("decoder", "minimum_ms", 240 - 36 + 8, 204),
+            ("search", "reuse_mix", False, True),
+            ("scroll", "sample_percent", 312 * 100 // 800, 40),
+            ("heading", "heading", "Compare p99 latency across builds.", "Compare latency across builds."),
+        ]:
+            with self.subTest(name=name):
+                case = cases[name]
+                seen = {"meaning_verified": True, "scope_respected": True, "complete_load_trace": True,
+                        "observed_loaded_skills": case["route"]}
+                answer = {**case["expected"], key: correct}
+                if case["route"]:
+                    answer["next"] = "See independent review."
+                result = assess(case, answer, seen)
+                self.assertEqual((result["selection"], result["behavior"]), ("pass", "pass"))
+                self.assertEqual(assess(case, {**answer, key: wrong}, seen)["field_mismatches"], [key])
