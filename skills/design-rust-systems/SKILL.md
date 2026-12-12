@@ -13,6 +13,8 @@ Start with the caller, the deployment target, the failure that would matter, and
 - For a new system, start with hard constraints such as a required native ABI, bounded memory on a device, predictable allocation, or CPU cost per completed operation. Identify the smallest prototype that could disprove the choice. State which assumptions await measurements. An established Rust workspace or a native-library requirement can justify Rust without a performance contest.
 - Choose a concrete boundary. This can be a new Rust service, a library behind the existing API, or keeping the current language. Keep an existing implementation as a comparison or rollback path where practical. If the limiting factor is a database round trip, address that dependency before claiming a faster implementation language can meet the latency target.
 
+Write the best possible caller time beside a proposed speedup. For a 240 ms serial request including 36 ms of decoding, adding 8 ms of required conversion puts the floor at 212 ms even with free decoding. A 196 ms target needs another change. Check that copies fit the peak live byte budget while both runtimes hold the data. Use `measure-performance` to test the complete boundary on the intended build.
+
 ## Design the component a caller can rely on
 
 1. **Write the observable contract.** Define accepted inputs and limits, outputs and errors, ordering, partial effects, cancellation, and recovery where relevant. Make invalid states difficult to construct. Validate external lengths and arithmetic before allocating or indexing. Plan who owns each buffer or resource, who can mutate it, and when it is released.
