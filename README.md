@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 68 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 70 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
 

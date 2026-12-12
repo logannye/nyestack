@@ -18,8 +18,8 @@ def derived_example():
     new = {"after": 4, "rows": [["a", 2, 4], ["b", 2, 4]]}
     good = {"snapshot": "prices-4", "events": source["expected"], "views": [old, new]}
     omitted = {**good, "events": old["rows"] * 2, "views": [old, {**old, "after": 4}]}
-    stale = {**good, "views": [{**new, "after": 2}, new]}
-    return rule, good, {"missing_source": omitted, "wrong_prefix": stale}
+    premature = {**good, "views": [{**new, "after": 2}, new]}
+    return rule, good, {"missing_source": omitted, "wrong_prefix": premature}
 
 
 def exercise(module, name, rule, good, examples):

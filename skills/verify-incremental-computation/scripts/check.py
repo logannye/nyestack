@@ -54,7 +54,7 @@ def _compare(events, rows, site):
         latest.setdefault(key, (revision, value))
     for i, (key, revision, value) in enumerate(rows):
         if latest.pop(key, None) != (revision, value):
-            raise ValueError(f"{site}.rows[{i}]: unexpected row or stale revision. "
+            raise ValueError(f"{site}.rows[{i}]: row differs from the required prefix. Check the cutoff. "
                              "Invalidate affected keys and retain the newest revision even after deletion")
     if any(value is not None for _, value in latest.values()):
         raise ValueError(f"{site}.rows: missing live key. Include newly eligible rows when refreshing the view")
