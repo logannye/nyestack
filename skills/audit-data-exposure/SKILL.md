@@ -5,7 +5,9 @@ description: Decide whether evaluation evidence is still independent. Trace leak
 
 # Trace what could influence the answer
 
-Start with the claim and the instant at which each decision had to be made. Generalizing to new people, future measurements on known people and unseen questions about a public document each permit different information. State the unit of separation, cutoff, allowed context and intended recipients. For permission to disclose sensitive information, use `protect-data-flow`.
+Start with the claim and the instant at which each decision had to be made. Generalizing to new people, future measurements on known people and unseen questions about a public document each permit different information. State the unit of separation, cutoff, allowed context and intended recipients.
+
+Keep independence and permission separate. A fresh holdout may be off limits to an external judge. An approved dataset may already have influenced selection. Use `review-research-ethics` for study permissions, `protect-data-flow` for what recipients can learn and `enforce-authority` for who can perform an operation. When both independence and permission matter, identify which assignments satisfy each and which satisfy both.
 
 ## Follow information across the split
 

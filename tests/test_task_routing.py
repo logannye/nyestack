@@ -46,6 +46,7 @@ class TaskRoutingTests(unittest.TestCase):
                 str(self.policy),
                 *map(str, args),
             ],
+            cwd=self.root,
             text=True,
             capture_output=True,
             timeout=10,
@@ -164,8 +165,21 @@ class TaskRoutingTests(unittest.TestCase):
                 "Use design-retries and test-contract to check our callback.",
                 [RETRY, "test-contract"],
             ),
+            ("Use design-retries\nUse gate-integration", [RETRY, GATE_MERGE]),
+            ("- Use design-retries\n- Use gate-integration", [RETRY, GATE_MERGE]),
+            ("1. Use design-retries\n2. Use gate-integration", [RETRY, GATE_MERGE]),
+            ("`$gate-integration` review this revision", [GATE_MERGE]),
+            ("- Proofread the label `$gate-integration`\n- Do not use design-retries", []),
+            ("1. Use the design-retries skill name in the caption.", []),
+            ('Proofread the sentence "Use gate-integration to review this revision."', []),
             ("Use the gate-integration skill name in the example.", []),
             ("Do not apply gate-integration. It appears only in the example.", []),
+            ("Do not\nuse design-retries", []),
+            ("Please don’t\nuse design-retries", []),
+            ("Do not apply\n`$design-retries` to this caption.", []),
+            ("Proofread\n$gate-integration", []),
+            ("- Proofread the heading\n- Use gate-integration", [GATE_MERGE]),
+            ("Review completed\nApply design-retries", [RETRY]),
         ]:
             with self.subTest(prompt=prompt):
                 self.task.write_text(prompt)
@@ -237,6 +251,108 @@ class TaskRoutingTests(unittest.TestCase):
             )
         notes = self.ok(*args)
         self.git("commit", "--amend", "-qm", "Candidate\n\n" + notes.strip())
+
+    def test_strict_worker_writes_and_commits_in_the_recorded_checkout(self):
+        self.start_repo()
+        (self.repo / "nested").mkdir()
+        self.task.write_text("Update the note.")
+        runner = """
+from pathlib import Path
+import subprocess
+import sys
+
+note = Path("note.txt")
+note.write_text(sys.stdin.read())
+if sys.argv[1] == "commit" and Path.cwd() == Path(sys.argv[2]).resolve():
+    subprocess.run(["git", "commit", "-qm", "Save note", "--", note], check=True)
+"""
+        args = [
+            "dispatch", "--ordinary", "--task", self.task, "--assignment", "job/12",
+            "--result-repo", "worker/nested", "--delivery-log", self.record,
+            "--", sys.executable, "-c", runner,
+        ]
+        dirty = self.call(*args, "leave-dirty", self.repo)
+        self.assertEqual(dirty.returncode, 2, dirty.stderr)
+        self.assertIn("committed and clean", dirty.stderr)
+        self.assertFalse(self.record.exists())
+        self.assertIn(self.task.read_text(), (self.repo / "note.txt").read_text())
+        self.assertFalse((self.root / "note.txt").exists())
+        self.ok(*args, "commit", self.repo)
+        self.assertIn(self.task.read_text(), self.git("show", "HEAD:note.txt"))
+        self.assertEqual(json.loads(self.record.read_text())["result_tree"],
+                         self.git("rev-parse", "HEAD^{tree}"))
+        self.assertFalse((self.root / "note.txt").exists())
+
+    def test_dispatch_without_receipt_keeps_launch_directory(self):
+        self.policy.write_text(json.dumps({"version": 1, "rules": []}))
+        self.task.write_text("Proofread the caption.")
+        location = self.ok(
+            "dispatch", "--ordinary", "--task", self.task, "--", sys.executable, "-c",
+            "import sys, pathlib; sys.stdin.read(); print(pathlib.Path.cwd())",
+        )
+        self.assertEqual(Path(location.strip()), self.root.resolve())
+
+    def test_duplicate_task_cannot_silently_replace_an_assignment(self):
+        self.start_repo()
+        self.task.write_text("Use design-retries.")
+        other = self.root / "second.txt"
+        other.write_text("Use gate-integration.")
+        duplicate = ["--task", self.task, "--task", other]
+        for command in [
+            ["brief", *duplicate],
+            ["dispatch", *duplicate, "--assignment", "job/12", "--delivery-log", self.record,
+             "--result-repo", self.repo, "--", sys.executable, "-c",
+             "from pathlib import Path; Path('started').touch()"],
+            [*self.scope("requirements"), *duplicate],
+            [*self.scope("trailers"), *duplicate],
+            [*self.scope("check"), *duplicate, "--head", "HEAD"],
+        ]:
+            with self.subTest(command=command[0]):
+                refused = self.call(*command)
+                self.assertEqual(refused.returncode, 2, refused.stderr)
+                self.assertIn("--task", refused.stderr)
+        self.assertFalse(self.record.exists())
+        for directory in [self.root, self.repo]:
+            self.assertFalse((directory / "started").exists())
+
+    def test_task_paths_and_operator_obligations_survive_the_full_handoff(self):
+        self.start_repo()
+        (self.repo / "index.txt").write_text("second change")
+        self.git("add", "index.txt")
+        self.git("commit", "-qm", "Update index")
+        rules = [
+            {"skill": "test-contract", "paths": ["note.txt"], "check": "handoff"},
+            {"skill": "verify-journey", "paths": ["index.txt"], "check": "handoff"},
+        ]
+        self.policy.write_text(json.dumps({"version": 1, "rules": rules, "require_delivery": True}))
+        self.task.write_text("- Use design-retries\n- Use gate-integration")
+        operators = ["--require", "coordinate-workers", "--require", "compose-guarantees"]
+        paths = ["--path", "note.txt", "--path", "index.txt"]
+        expected = sorted([RETRY, GATE_MERGE, "test-contract", "verify-journey",
+                           "coordinate-workers", "compose-guarantees"])
+        self.launch(*paths, *operators)
+        packet = self.packet.read_text()
+        for name in expected:
+            self.assertEqual(packet.count((SKILLS / name / "SKILL.md").read_text()), 1, name)
+        task = ["--task", self.task, *operators]
+        result = json.loads(self.ok(*self.scope("requirements"), *task))
+        self.assertEqual(result["required"], expected)
+        for name in (RETRY, GATE_MERGE):
+            self.assertIn("task_reason", result["reasons"][name])
+        args = [*self.scope("trailers"), *task]
+        for name in expected:
+            args.extend(["--evidence", name + "=Replayed both changes together."])
+        self.assertIn(expected[-1], self.call(*args[:-2]).stderr)
+        self.git("commit", "--amend", "-qm", "Combined\n\n" + self.ok(*args).strip())
+        check = [*self.scope("check"), *task, "--head", "HEAD",
+                 "--delivery-log", self.record, "--assignment", "job/12"]
+        accepted = json.loads(self.ok(*check))
+        self.assertTrue(accepted["task_delivery_verified"])
+        self.assertEqual(accepted["required"], expected)
+        self.task.write_text(self.task.read_text() + "\n- Use challenge-change")
+        missing = self.call(*check)
+        self.assertEqual(missing.returncode, 2)
+        self.assertIn("challenge-change", missing.stderr)
 
     def test_discovery_changes_dispatch_and_handoff_together(self):
         """An updated brief must add its findings without losing controller assignments."""

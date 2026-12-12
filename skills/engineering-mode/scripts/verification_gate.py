@@ -1,6 +1,5 @@
 """Plan and judge repository-owned verification obligations without running candidate code."""
 
-import argparse
 import fnmatch
 import hashlib
 import json
@@ -211,6 +210,7 @@ def build_plan(repo, base, head, candidate, stage, context, required):
     require(len(obligations) <= 4096, "plan.obligations", "split the assignment to at most 4096 required results")
     body = {"version": 1, "subject": identity, "context": context, "stage": stage,
             "policy_sha256": sha(raw), "verifier_sha256": sha(Path(__file__).read_bytes()),
+            "arguments_sha256": sha(Path(__file__).with_name("gate_arguments.py").read_bytes()),
             "selected": selected, "skills": sorted(skills), "obligations": obligations}
     if contracted is not None:
         body["composition"] = contracted
@@ -273,7 +273,8 @@ def observations(paths):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser_type = run_path(str(Path(__file__).resolve().with_name("gate_arguments.py")))["GateParser"]
+    parser = parser_type(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     for command in ("plan", "verify"):
         args = commands.add_parser(command)

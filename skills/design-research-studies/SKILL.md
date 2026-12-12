@@ -16,7 +16,9 @@ Write the sentence the study could support. Name the population or mathematical 
 
 ## Freeze the decision
 
-Before confirmation, record the primary contrast, weighting, uncertainty method, planned comparisons, exclusions, failure handling, stopping rule and resource limit. Sketch the main exhibit with empty cells. Describe what would support, contradict or leave the claim open. Label later changes and preserve the original plan. Check permissions and oversight before acquiring data or starting runs. Hand the versioned plan to `run-experiment-campaigns` when execution is requested.
+Before confirmation, record the primary contrast, weighting, uncertainty method, planned comparisons, exclusions, failure handling, stopping rule and resource limit. Sketch the main exhibit with empty cells. Describe what would support, contradict or leave the claim open. Label later changes and preserve the original plan.
+
+Check permissions and oversight before accessing data or starting runs. Use `review-research-ethics` for new or uncertain uses. Hand the versioned plan and applicable limits to `run-experiment-campaigns` when execution is requested.
 
 ## Example of an ambiguous gain
 

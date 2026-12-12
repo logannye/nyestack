@@ -203,13 +203,19 @@ NO_ATTEMPT = re.compile(
     r"dispatch(?:ed)?|deliver(?:ed)?|process(?:ed)?)\b|\b(?:no (?:request|payment) was sent|"
     r"before (?:we |the client )?(?:sen[dt]|sending|submitt(?:ed|ing))|there was no timeout)\b"
 )
+LIST_MARKER = re.compile(r"^(?:[-*+]|\d+[.)])\s+")
+CONTINUATION = re.compile(
+    r"\b(?:not|don't|never|avoid|without)(?:\s+(?:use|load|invoke|run|apply|follow)(?:\s+the)?)?\s*$"
+)
 CLAUSE_BREAK = re.compile(
-    r'“[^”]*”|"[^"]*"|(?P<end>[.!?;]\s+|\bseparately,?\s+|\b(?:and (?:then )?|then )'
+    r'“[^”]*”|"[^"]*"|(?P<end>'
+    r"\n[ \t]*(?=(?:[-*+]|\d+[.)])\s|(?:(?:please|also)\s+)*(?:use|load|invoke|run|apply|follow)\s|`?[$/])"
+    r'|[.!?;]\s+|\bseparately,?\s+|\b(?:and (?:then )?|then )'
     r"(?=(?:resolve|recover|diagnose|investigate|retry|repair|check|verify|apply|invoke|use)\s))"
 )
 SKILL_TOKEN = r"`?[$/]?(?P<name>[a-z0-9]+(?:-[a-z0-9]+)+)`?(?![\w/-]|\.\w)"
 NAMED_REQUEST = re.compile(
-    r"^(?:(?:please|also)\s+)*(?:(?:apply|use|invoke|load|follow|run) (?:the )?|(?=[$/]))"
+    r"^(?:(?:please|also)\s+)*(?:(?:apply|use|invoke|load|follow|run) (?:the )?|(?=`?[$/]))"
     + SKILL_TOKEN
 )
 ANOTHER_NAME = re.compile(r"(?:,\s*(?:and\s+)?|\s+and\s+)(?:the )?" + SKILL_TOKEN)
@@ -228,6 +234,10 @@ def task_clauses(paragraph):
     start = 0
     for match in CLAUSE_BREAK.finditer(paragraph):
         if match.lastgroup == "end":
+            if match[0].startswith("\n"):
+                prefix = LIST_MARKER.sub("", " ".join(paragraph[start : match.start()].split()))
+                if CONTINUATION.search(prefix) or EDITORIAL.fullmatch(prefix.rstrip(":")):
+                    continue
             yield paragraph[start : match.start()]
             start = match.end()
     yield paragraph[start:]
@@ -253,7 +263,7 @@ def task_requirements(task):
     for paragraph in re.split(r"\n\s*\n", task.casefold().replace("’", "'")):
         previous = ""
         for clause in task_clauses(paragraph):
-            current = " ".join(clause.split())
+            current = LIST_MARKER.sub("", " ".join(clause.split()))
             if not current or EDITORIAL.search(current):
                 previous = ""
                 continue
@@ -584,6 +594,7 @@ def worker(args, spec):
     runner = args.runner[1:] if args.runner[:1] == ["--"] else args.runner
     if not runner:
         fail("dispatch requires a worker command that consumes its task on stdin")
+    git_root = None
     if args.delivery_log or args.assignment or args.result_repo:
         if not (args.delivery_log and args.assignment and args.result_repo):
             fail(
@@ -591,8 +602,10 @@ def worker(args, spec):
             )
         delivery_api()["assignment_id"](args.assignment)
         git_root = Path(
-            git(args.result_repo, "rev-parse", "--show-toplevel").decode().strip()
+            git(args.result_repo, "rev-parse", "--show-toplevel").decode().removesuffix("\n")
         ).resolve()
+        if not args.result_repo.resolve().is_relative_to(git_root):
+            fail("--result-repo resolves outside its Git root. Check the Git environment and retry.")
         if (
             args.delivery_log.resolve().is_relative_to(git_root)
             or args.delivery_log.exists()
@@ -600,13 +613,13 @@ def worker(args, spec):
             or not args.delivery_log.parent.is_dir()
         ):
             fail("use a new controller-owned receipt outside the worker checkout")
-    rc = subprocess.run(runner, input=packet.encode()).returncode
+    rc = subprocess.run(runner, input=packet.encode(), cwd=git_root).returncode
     if rc == 0 and args.delivery_log:
-        if git(args.result_repo, "status", "--porcelain", "--untracked-files=normal"):
+        if git(git_root, "status", "--porcelain", "--untracked-files=normal"):
             fail(
                 "worker output must be committed and clean before the controller binds a delivery record"
             )
-        tree = resolve(args.result_repo, "HEAD", "tree")
+        tree = resolve(git_root, "HEAD", "tree")
         delivery_api()["write_delivery"](
             args.delivery_log,
             args.assignment,
@@ -617,9 +630,25 @@ def worker(args, spec):
     return rc
 
 
+def verification_plan(args):
+    """Add the current controller plan's guide requirements without accepting any proof or receipt."""
+    if not (args.context or args.stage is not None or args.require_guarantee
+            or (args.head is not None and args.command != "check")):
+        return None
+    if not (args.head and args.context and args.stage) or args.candidate == "INDEX":
+        fail("for a verification plan supply --context, --stage and full commit IDs for --base, "
+             "--head and --candidate. Commit staged work first or use --require for an early brief.")
+    planner = run_path(str(Path(__file__).resolve().with_name("verification_gate.py")))
+    return planner["build_plan"](
+        args.repo, args.base, args.head, args.candidate, args.stage,
+        planner["read_json"](args.context), args.require_guarantee,
+    )
+
+
 def main():
     """Handle dispatch, evidence generation and protected acceptance using the same selection logic."""
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser_type = run_path(str(Path(__file__).resolve().with_name("gate_arguments.py")))["GateParser"]
+    parser = parser_type(description=__doc__)
     parser.add_argument(
         "--policy",
         type=Path,
@@ -657,7 +686,7 @@ def main():
                 p.add_argument(
                     "--result-repo",
                     type=Path,
-                    help="worker checkout whose final committed tree is bound",
+                    help="run the worker at this checkout root and bind its final committed tree",
                 )
                 p.add_argument("runner", nargs=argparse.REMAINDER)
         else:
@@ -668,12 +697,13 @@ def main():
                 required=True,
                 help="candidate ref or INDEX for staged changes",
             )
+            p.add_argument("--head", required=cmd == "check", help="PR head commit carrying the handoff")
+            p.add_argument("--context", type=Path, help="recompute the trusted verification plan's guide set")
+            p.add_argument("--stage", help="verification stage for --context")
+            p.add_argument("--require-guarantee", action="append", default=[], help="additional guarantee for --context")
             if cmd == "trailers":
                 p.add_argument("--evidence", action="append", default=[])
             if cmd == "check":
-                p.add_argument(
-                    "--head", required=True, help="PR head commit carrying the handoff"
-                )
                 p.add_argument(
                     "--assignment", help="expected controller-assigned work ID"
                 )
@@ -688,6 +718,8 @@ def main():
         if args.command == "dispatch" and must_deliver and not args.delivery_log:
             fail("trusted policy requires controller-recorded dispatch")
         return worker(args, spec)
+    plan = verification_plan(args)
+    plan_info = {"plan_sha256": plan["plan_sha256"]} if plan else {}
     base = resolve(args.repo, args.base, "tree")
     tip = (
         git(args.repo, "write-tree").decode().strip()
@@ -695,7 +727,12 @@ def main():
         else resolve(args.repo, args.candidate, "tree")
     )
     change = changes(args.repo, base, tip)
+    if plan and tip != plan["subject"]["tree"]:
+        fail("candidate tree differs from the verification plan. Recheck the Git objects and rerun.")
     selected = required(spec, change, args.require)
+    if plan:
+        for name in plan["skills"]:
+            selected.setdefault(name, {})
     task, identified = task_obligations(args.task, selected)
     rows = []
     head = None
@@ -733,13 +770,16 @@ def main():
             }
             for name, checks in sorted(selected.items())
         }
+        if plan:
+            for name in plan["skills"]:
+                reasons[name]["verification_stage"] = plan["stage"]
         for name, reason in identified.items():
             reasons[name]["task_reason"] = reason
         if "comment-code" in loaded and "enforce-lint-rules" in loaded:
             reasons["enforce-lint-rules"]["via_compatibility_guide"] = "comment-code"
         print(
             json.dumps(
-                {"required": sorted(loaded), "scope": scope, "reasons": reasons},
+                {"required": sorted(loaded), "scope": scope, "reasons": reasons, **plan_info},
                 indent=2,
             )
         )
@@ -784,6 +824,7 @@ def main():
         print(
             json.dumps(
                 {
+                    **plan_info,
                     "base_tree": base,
                     "candidate_tree": tip,
                     "head": head,

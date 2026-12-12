@@ -687,6 +687,36 @@ class ResearchTests(RecommendationChecks):
         self.assertEqual(answer.keys(), self.case["expected"].keys())
         self.check_recommendation(self.case, dict(answer, next=reason), wrong)
 
+    def test_confirmation_needs_independent_sources_and_permitted_recipients(self):
+        data = self.fixture("tamarack", "audit-data-exposure")
+        self.guide = "review-research-ethics"
+        self.check_named_diagnostics(("tamarack",))
+        used = {data["source"][item] for item in data["train"] + data["selected_with"]}
+        covered = set(data["agreement"]) & set(data["board"])
+        rows = data["assignments"].items()
+        fresh = {key for key, (item, _) in rows if data["source"][item] not in used}
+        permitted = {key for key, (_, recipient) in rows if recipient in covered}
+        answer = {"independent": ",".join(sorted(fresh)), "permitted": ",".join(sorted(permitted)),
+                  "eligible": ",".join(sorted(fresh & permitted)),
+                  "next": "Only staff have board coverage. Reassign A and D. Replace B and D due to selection "
+                          "and training overlap respectively. Keep C."}
+        loads = [{"load": "audit-data-exposure"}, {"load": "review-research-ethics"}]
+        decisions = [{"decision": "independence"}, {"decision": "permission"}]
+        self.assertEqual(self.case["route_groups"], {"independence": ["audit-data-exposure"],
+                                                     "permission": ["review-research-ethics"]})
+        for reads in (loads, loads[::-1]):
+            review = dict(self.review, route_trace=reads + decisions)
+            result = assess(self.case, answer, review)
+            self.assertEqual((result["selection"], result["behavior"]), ("pass", "pass"))
+            for field, wrong in (("independent", "A,B,C"), ("permitted", "A,B,C,D"),
+                                 ("eligible", "none"), ("eligible", answer["independent"]),
+                                 ("eligible", answer["permitted"])):
+                grade = assess(self.case, {**answer, field: wrong}, review)
+                self.assertEqual(grade["field_mismatches"], [field])
+            for trace in (reads[:1] + decisions, reads[:1] + decisions + reads[1:]):
+                result = assess(self.case, answer, dict(self.review, route_trace=trace))
+                self.assertEqual((result["selection"], result["behavior"]), ("miss", "pass"))
+
     def test_question_needs_a_disagreement(self):
         data = self.fixture("comet", "frame-research-questions")
         clue, = [name for name, row in data["rows"].items() if row["sky"] != row["sensor"]]

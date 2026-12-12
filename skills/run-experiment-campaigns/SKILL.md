@@ -7,6 +7,8 @@ description: Plan or coordinate computational research runs, sweeps and independ
 
 Identify the decision, current study version, owner of the next admission, authorized environment, privacy constraints and remaining budget. A design or review request ends with a plan or verdict. Running on a cluster, opening a sealed set and publishing results each require their own authority.
 
+Carry the study's use limits into each assignment. For a new purpose, material or recipient outside the reviewed scope, or if permission is unclear, use `review-research-ethics` before granting access. Hold affected work while independent authorized runs continue.
+
 ## Give exploration room and confirmation protection
 
 Use `design-research-studies` for the experimental design. Reserve enough independent units and resources for the intended confirmation. Give explorers distinct hypotheses, development inputs, a useful stopping condition and the cheapest check that could refute their idea. Let them change direction and record why. A failed branch can reveal the most informative next experiment.

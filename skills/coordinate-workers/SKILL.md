@@ -9,10 +9,12 @@ Identify what can proceed independently and what requires one shared decision fi
 
 State which uncertainty a second worker can resolve. Skip extra reviewers when a deterministic check settles the question. Reserve time and capacity to verify the combined result before adding writers.
 
+For a shared budget, reserve confirmation and integration costs first. Give each worker a share and stop condition in its brief, or have one owner admit work against the remaining balance. Count retries and delegated work. Check that spending, outstanding commitments and reserves fit the total. Reassign unused capacity only when the previous attempt can no longer spend it.
+
 | Purpose | Assignment | Integration owner's check |
 |---|---|---|
 | Coverage | Divide an explicit inventory into distinct slices. | Reconcile returned items against the inventory. Mark missing slices open. |
-| Design search | Give independent builders the same brief and incumbent. | Use `compare-designs` to evaluate candidates and retest any combination. |
+| Design search | Give independent builders the same brief and incumbent. | Use `compare-designs`. Name the baseline in each brief. Keep final cases and scores with an independent reviewer until selection. Retest any combination. |
 | Falsification | Give reviewers different ways the promise could fail. | Use `challenge-change` to replay contrary evidence and retain consequential unknowns. |
 
 Ask for a short return with the revision, exact check, result, contrary evidence, gaps and links to retained artifacts. Leave large traces in the authorized evidence store.
@@ -27,6 +29,6 @@ For resumable jobs, persist the logical task, attempt, owner or lease generation
 
 When sizing a pool or when ready changes start to accumulate, use the [parallel capacity guide](references/parallel-capacity.md) to measure accepted work, bound admissions to the available verification capacity, and identify when to reduce concurrency.
 
-For example, an API worker may return a renamed field while a UI worker's fixtures still use the old name. Both local suites can pass. Load the UI against the integrated API and confirm the expected value is visible to the user.
+For example, settle a shared field rename with `design-interface` before splitting API and UI work. Both local suites can pass against incompatible fixtures. Load the UI against the integrated API and confirm the expected value is visible. Include any supported older clients in the check.
 
 Return the integrator's name, the combined revision and checks when relevant, and unresolved dependencies or slices. Keep an affected acceptance claim open when a required guide or check was unavailable.
