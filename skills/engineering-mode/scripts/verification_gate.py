@@ -191,7 +191,7 @@ def build_plan(repo, base, head, candidate, stage, context, required):
             match_bytes += sum(len(os.fsencode(name)) + 1 for name in matches)
             require(match_bytes <= 8 * LIMIT, "plan.paths",
                     "split the candidate or narrow overlapping patterns; the matched path output exceeds 8 MiB")
-    if git(repo, "ls-tree", "-z", base, "--", ".nyestack/contracts.json"):
+    if git(repo, "ls-tree", "--full-tree", "-z", base, "--", ".nyestack/contracts.json"):
         contracted, dependencies = composition()["extend"](globals(), repo, identity, registry, paths, stage, seeds, context)
         if dependencies:
             skills.add("compose-guarantees")

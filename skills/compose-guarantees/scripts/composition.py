@@ -110,7 +110,7 @@ def validate(data, registry, gate):
 
 
 def document(gate, repo, revision, name):
-    row = gate["git"](repo, "ls-tree", "-z", revision, "--", name)
+    row = gate["git"](repo, "ls-tree", "--full-tree", "-z", revision, "--", name)
     demand(row.startswith((b"100644 blob ", b"100755 blob ")), name,
            "restore the enrolled regular file. A missing or indirect policy cannot justify acceptance")
     return gate["load"](gate["git"](repo, "cat-file", "blob", f"{revision}:{name}"), name)

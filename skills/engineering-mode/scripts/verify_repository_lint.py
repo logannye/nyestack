@@ -31,7 +31,7 @@ def observe(repo, candidate):
         return gate["git"](repo, *args, limit=limit)
 
     policy = ".nyestack/guarantees.json"
-    entry = git("ls-tree", "-z", candidate, "--", policy)
+    entry = git("ls-tree", "--full-tree", "-z", candidate, "--", policy)
     if not entry.startswith((b"100644 blob ", b"100755 blob ")):
         raise ValueError(f"{policy}: restore the regular policy file and rerun. Removing the policy would disable future planning.")
     next_policy = gate["validate_policy"](gate["load"](git("cat-file", "blob", f"{candidate}:{policy}"), policy))
@@ -75,14 +75,16 @@ def coverage(repo, candidate, observed):
     gate = run_path(str(HERE / "verification_gate.py"))
     path = ".nyestack/skill-policy.json"
     policy = gate["composition"]()["document"](gate, repo, candidate, path)
-    rules = policy.get("rules") if isinstance(policy, dict) else None
-    if not isinstance(rules, list) or len(rules) > 256:
+    try:
+        rules, strict = run_path(str(HERE / "skill_gate.py"))["validate_rules"](policy)
+    except ValueError as exc:
+        raise ValueError(f"{path}: {exc}. Repair the successor policy and rerun verification.") from exc
+    if strict:
+        raise ValueError(f"{path}: configure a trusted delivery log in the controller before requiring delivery.")
+    if len(rules) > 256:
         raise ValueError(f"{path}: restore the source rules and recheck the inventory")
     selectors = {}
     for row in rules:
-        gate["fields"](row, ["skill", "check", "paths"], path)
-        gate["check_id"](row["skill"], path)
-        gate["check_id"](row["check"], path)
         gate["array"](row["paths"], path, 128)
         for pattern in row["paths"]:
             if not isinstance(pattern, str) or not 0 < len(pattern) <= 512:
@@ -138,7 +140,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         context = tmp / "context.json"
-        config_files = ["lint_source.py", "verification_gate.py", Path(__file__).name]
+        config_files = ["lint_source.py", "skill_gate.py", "verification_gate.py", Path(__file__).name]
         configs = {name: digest((HERE / name).read_bytes()) for name in config_files}
         context.write_text(json.dumps({"target": args.target, "generation": 1,
                                       "config_sha256": digest(json.dumps(configs, sort_keys=True).encode())}))

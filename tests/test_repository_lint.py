@@ -69,6 +69,22 @@ class RepositoryGuaranteeTests(unittest.TestCase):
         totals = result["observations"]["source-coverage/lint-bytes"]["totals"]
         self.assertEqual(totals, {"merge": len("answer = 42\n") + 2 * len(source)})
 
+    def test_successor_policy_must_remain_usable_by_the_controller(self):
+        self.enroll()
+        name = ".nyestack/skill-policy.json"
+        rules = json.loads((self.root / name).read_text())
+        for change in ({"version": 2}, {"require_delivery": "no"}, {"require_delivery": True},
+                       {"require_delivery": False}):
+            with self.subTest(change=change):
+                self.git("checkout", "-q", "--detach", self.base)
+                self.put(name, json.dumps({**rules, **change}))
+                result = self.verify()
+                if change.get("require_delivery") is False:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                else:
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn(name, result.stderr)
+
     def test_policy_cannot_abandon_an_unchanged_writer(self):
         self.enroll()
         name = ".nyestack/skill-policy.json"

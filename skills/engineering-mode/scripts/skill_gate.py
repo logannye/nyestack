@@ -105,7 +105,11 @@ def file_at(repo, tree, path):
 
 def rules(path):
     """Read operator-owned path rules, rejecting unrecognized skills, checks and malformed selectors."""
-    data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
+    return validate_rules(json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique))
+
+
+def validate_rules(data):
+    """Use the same policy schema when checking a proposed successor in memory."""
     if (
         not isinstance(data, dict)
         or set(data)

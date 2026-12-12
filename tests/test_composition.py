@@ -136,6 +136,13 @@ class CompositionTests(unittest.TestCase):
         self.assertEqual(passed["observations"]["worker/joint"]["totals"], {"boot": 128})
         self.assertEqual(passed["observations"]["api/joint"]["value"], 80)
 
+    def test_nested_checkout_cannot_skip_providers_or_typed_observations(self):
+        self.prepare()
+        self.repo = self.repo / "src"
+        self.assertEqual(self.cli("plan"), self.plan)
+        self.assertIn("missing evidence", str(self.verify(code=1, omit="store")))
+        self.verify()
+
     def test_explicit_assignment_also_requires_the_full_chain(self):
         self.combine("README")
         self.cli("verify", code=3)
