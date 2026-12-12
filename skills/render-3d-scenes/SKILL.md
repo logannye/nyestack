@@ -20,6 +20,8 @@ Derive expected landmarks, overlaps, and tolerances from the source and intended
 
 For picking, specify which objects are eligible through transparent, clipped, or hidden surfaces. Exercise a foreground hit, an exposed background object, and empty space. Check the selected source ID after moving the camera and resizing the viewport. Include the viewport offset and display scaling when mapping a pointer to image coordinates.
 
+For a promised visual match, freeze the reference revision, viewport, display scale, renderer and version, camera, lighting, sampled frames and per-platform tolerance before making changes. Align captures by the same input events. Compare the difference images and inspect intermediate frames as well as the final view. Allow agreed antialiasing variation only when landmarks, visibility and picking still pass. Require exact pixels only for a deterministic target whose contract calls for them.
+
 ### Example of an occlusion check
 
 Place a centered perspective camera at the origin looking down −Z with +Y up, a 90° vertical field of view, and a 400 × 400 image. Face two opaque, axis-aligned squares toward it. Give them distinct colors and IDs. Measure image coordinates from the top left.
