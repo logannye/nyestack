@@ -12,7 +12,7 @@ python3 -IB "$scripts/try_specialists.py" design-algorithms --inputs
 python3 -IB "$scripts/try_specialists.py"
 ```
 
-The first command shows the policy, accepted facts, defective facts, witness and hold reason. The second expects all eight installed checks to accept and reject their respective controls. Both commands simulate the observation channel. For a two-parent Git rehearsal with fresh signing keys run `python3 -B -m unittest discover -s tests -p test_attestation.py` from a trusted NyeStack checkout.
+The first command shows the policy, accepted facts, defective facts, witness and hold reason. The second expects all ten installed checks to accept and reject their respective controls. Both commands simulate the observation channel. For a two-parent Git rehearsal with fresh signing keys run `python3 -B -m unittest discover -s tests -p test_attestation.py` from a trusted NyeStack checkout.
 
 For the ranking example, add `design-algorithms` to the manifest guarantee's skills. Put this rule inside its corresponding check in the trusted registry.
 
@@ -33,6 +33,8 @@ Use the same `specialist` wrapper with each [guide's example](../../engineering-
 
 | Specialist | Protected promise and required observation |
 |---|---|
+| [reconcile-data](../../reconcile-data/SKILL.md) | Independent inventory versus actual delivery, including retry and revision identity |
+| [verify-incremental-computation](../../verify-incremental-computation/SKILL.md) | Visible rows against a fresh reconstruction at each pinned cut |
 | [verify-memory-safety](../../verify-memory-safety/SKILL.md) | A buffer's initialized ranges, borrowers, cancellation, last use and release in a captured generation |
 | [verify-atomics](../../verify-atomics/SKILL.md) | The orders and thread events of a constrained atomic publication, including a real read of the published value |
 | [verify-failure-atomicity](../../verify-failure-atomicity/SKILL.md) | Repeated readbacks at each required interruption boundary, including acknowledgment |
@@ -41,6 +43,44 @@ Use the same `specialist` wrapper with each [guide's example](../../engineering-
 | [design-algorithms](../../design-algorithms/SKILL.md) | Exact selection under a common comparator, shard membership and transfer bound |
 | [verify-numerics](../../verify-numerics/SKILL.md) | Errors and inclusive threshold decisions relative to independent rational values |
 | [optimize-kernels](../../optimize-kernels/SKILL.md) | Full vectors and tails, fallback, completed work and paired elapsed times |
+
+## Check a derived view
+
+Use `reconcile-data` to check source coverage. Use `verify-incremental-computation` to compare readbacks to the history that reached the application. Use **derived-view** to require both claims about the *same* history. The gate validates and fingerprints both installed checkers. Include both skill names in the guarantee's `skills`. Put this rule in the trusted check and pin its scope, observer and snapshot before collecting results.
+
+```json
+{
+  "kind": "derived-view",
+  "source": {
+    "snapshot": "prices-4",
+    "expected": [["a", 1, 5], ["b", 1, 3], ["a", 2, 4], ["b", 2, 4]],
+    "allow_retries": true
+  },
+  "cuts": [2, 4]
+}
+```
+
+Use an independent inventory for `expected`. Give an approved observer access to the actual delivery log before deduplication and the consumer's published readbacks. Bind the snapshot identifier to the exact source and replay scenario in trusted configuration. Supply one facts object for both checks. An example that passes is
+
+```json
+{
+  "snapshot": "prices-4",
+  "events": [["a", 1, 5], ["b", 1, 3], ["a", 2, 4], ["b", 2, 4]],
+  "views": [
+    {"after": 2, "rows": [["a", 1, 5], ["b", 1, 3]]},
+    {"after": 4, "rows": [["a", 2, 4], ["b", 2, 4]]}
+  ]
+}
+```
+
+- Each row is `[key, revision, value]`. Keys and snapshot IDs are printable strings of 1–128 characters without outer whitespace. Revisions are positive signed 64-bit integers, ordered within a key. Values are signed 64-bit integers, text with the same limits or null for a deletion. Pin a consistent canonical representation before comparison. Keep sensitive data outside reports and logs.
+- Both source and delivery lists accept up to 4,096 rows within the [gate's input limits](../../engineering-mode/references/verification-gate.md). Source identities must be unique. Exact redelivery requires `allow_retries`. Start from an empty view. The 1–64 strictly increasing cuts count deliveries, including retries, starting at zero or later. The last cut must equal the length of the delivered history. Use a different pinned scenario for a different length.
+- At each cut, select the greatest revision per key in the delivered prefix and hide the deleted rows. Supply exactly those visible rows in any order. A later correction cannot repair an incorrect earlier publication. Coverage applies to the entire history. An intermediate cut asserts correctness relative to the observed prefix. If a cut must also cover a particular set of source revisions, check that prefix against its own inventory.
+- For separate checks, use the `specialist` wrapper. The `reconcile-data` policy is the source object, and its facts contain only `snapshot` and `events`. The `verify-incremental-computation` policy contains `snapshot` and `cuts`, and its facts use the full shape above. Independent checks on unrelated captures cannot clear a joint claim.
+
+Run the installed `try_specialists.py derived-view --inputs` to replay the good case and two failures. Substituting retries for both corrections fools a rebuild using that same incomplete history. Publishing the future corrections at the first cut violates the view promise even when the final result is correct. All three examples preserve the final total of eight.
+
+The [proof](../../verify-incremental-computation/references/Replay.lean) assumes each revision of a given key always has the same payload. Keeping the maximum revision, including a deletion, makes resumption consistent with replay and gives equal answers for equal revision sets. The [driver](https://github.com/logannye/nyestack/blob/main/tests/check_replay.py) checks a finite correspondence to the Python predicate. The observer must still establish the original inventory, actual history and published state. The check does not measure elapsed time, prove progress or authorize publication.
 
 ## Discover inputs before planning
 

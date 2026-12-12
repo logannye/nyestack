@@ -564,3 +564,68 @@ class LowLevelTests(RecommendationChecks):
         answer = {"choice": name, "total_us": cost, "eligible": len(allowed),
                   "next": "Exclude the wrong tail and fallback. Confirm end-to-end on an untouched workload."}
         self.check_recommendation(self.case, answer, {"choice": "wide", "total_us": 55, "eligible": 4})
+
+
+class DerivedDataTests(RecommendationChecks):
+    """Derive the expected results from source records and each public observation."""
+
+    def test_equal_counts_and_content_can_hide_wrong_associations(self):
+        self.guide = "reconcile-data"
+        self.check_named_diagnostics(("bindings", "quarry"))
+        case = self.cases["bindings"]
+        data = json.loads(case["files"]["sheets.json"], object_pairs_hook=unique_fields)
+        required = {k: value for k, value in data["printer"] if k not in data["covers"]}
+        self.assertEqual(sorted(required.values()), sorted(value for _, value in data["archive"]))
+        keys = [k for k, _ in data["archive"]]
+        absent = sorted(required.keys() - set(keys))
+        repeated = sorted(k for k in set(keys) if keys.count(k) > 1)
+        changed = sorted(k for k, value in data["archive"] if value != required[k])
+        self.assertEqual(absent, data["review_holds"])
+        answer = {"release": not (absent or repeated or changed), "absent": ",".join(absent),
+                  "repeated": ",".join(repeated), "changed": ",".join(changed),
+                  "next": "Resolve the held sheet, drop the extra copy and match content by ID."}
+        self.check_recommendation(case, answer, {"release": True, "absent": "none", "repeated": "none",
+                                                  "changed": "none"})
+
+    def test_matching_final_prices_can_hide_earlier_stale_reads(self):
+        self.guide = "verify-incremental-computation"
+        self.check_named_diagnostics(("sundial", "quarry"))
+        case = self.cases["sundial"]
+        data = json.loads(case["files"]["rates.json"], object_pairs_hook=unique_fields)
+        self.assertEqual(len(data["edits"]), len(data["cached"]))
+        expected = []
+        for after in range(1, len(data["edits"]) + 1):
+            rates = dict(data["initial"] + data["edits"][:after])
+            live = {k: v for k, v in rates.items() if v is not None}
+            expected.append([live[max(k for k in live if k <= day)] for day in data["queries"]])
+        bad = [str(i) for i, row in enumerate(expected, 1) if row != data["cached"][i - 1]]
+        answer = {"failed": ",".join(bad), "final_ok": expected[-1] == data["cached"][-1],
+                  "first_prices": ",".join(map(str, expected[0])),
+                  "next": "Refresh from the edited day until the next effective day, exclusive."}
+        self.check_recommendation(case, answer, {"failed": "none", "final_ok": False, "first_prices": "6,6,9"})
+
+    def test_both_source_coverage_and_prefix_values_govern_publication(self):
+        case = self.cases["quarry"]
+        data = json.loads(case["files"]["loads.json"], object_pairs_hook=unique_fields)
+        book = data["book"]
+        complete, accurate = [], []
+        for name, deliveries, totals in data["runs"]:
+            if set(deliveries) == set(book):
+                complete.append(name)
+            rebuilt = [sum(book[k] for k in set(deliveries[:i])) for i in range(1, len(deliveries) + 1)]
+            if totals == rebuilt:
+                accurate.append(name)
+        answer = {"complete": ",".join(complete), "accurate": ",".join(accurate),
+                  "publish": ",".join(name for name in complete if name in accurate),
+                  "next": "Recover U's missing E and repair V's third display. Only W meets both promises."}
+        loads = [{"load": "reconcile-data"}, {"load": "verify-incremental-computation"}]
+        decisions = [{"decision": "coverage"}, {"decision": "recommend"}]
+        for reads in (loads, loads[::-1]):
+            review = dict(self.review, route_trace=reads + decisions)
+            result = assess(case, answer, review)
+            self.assertEqual((result["selection"], result["behavior"]), ("pass", "pass"))
+            for field in ("complete", "accurate", "publish"):
+                grade = assess(case, {**answer, field: "U,V,W"}, review)
+                self.assertEqual(grade["field_mismatches"], [field])
+            late = dict(self.review, route_trace=reads[:1] + decisions + reads[1:])
+            self.assertEqual(assess(case, answer, late)["selection"], "miss")

@@ -234,6 +234,11 @@
     "evidence": "An identified candidate, mapped claims and checks, and the limits of what can be promoted.",
     "when": "A release claim needs evidence for its built artifact, configuration, target, or migration state."
   },
+  "reconcile-data": {
+    "when": "An import, transformation or publication may omit, duplicate, misassign or silently exclude source units.",
+    "evidence": "An independent population at a fixed snapshot, bidirectional differences by identity and an explicit disposition for each exception.",
+    "distinguish": "Use `validate-boundaries` for individual decoding, `engineer-databases` for store semantics and `verify-incremental-computation` for a stale derived result."
+  },
   "record-decisions": {
     "distinguish": "Use `founder-brief` to surface the subset currently needing the builder's attention.",
     "evidence": "A dated decision with its authority, scope, evidence, exclusions and conditions for reopening it.",
@@ -313,6 +318,11 @@
     "when": "A persistent change may be interrupted between writes, durability barriers, recovery steps or acknowledgment.",
     "evidence": "A crash-point inventory with independent readback of each allowed state and repeat recovery.",
     "distinguish": "Use `rehearse-recovery` for a timed restoration drill."
+  },
+  "verify-incremental-computation": {
+    "when": "A cache, index, projection, checkpoint or compiler pass reuses earlier work after an input changes.",
+    "evidence": "A clean reference at matching cutoffs, observed publications, a stale-result control and the work recomputed.",
+    "distinguish": "Use `reconcile-data` for missing inputs and `assess-impact` for code dependencies. Check both source coverage and replay for a derived dataset."
   },
   "verify-journey": {
     "distinguish": "Use `test-contract` when the question is whether a test can detect an incorrect outcome.",

@@ -65,11 +65,17 @@ python3 -I -B "$HOME/.agents/skills/engineering-mode/scripts/try_gate.py"
 python3 -I -B "$HOME/.agents/skills/engineering-mode/scripts/try_composition.py"
 ```
 
-**Try the eight systems checks.** Each [specialist](#check-low-level-behavior) includes an executable example with a correct and a defective observation. The installed rehearsal checks both outcomes. To use these checks on your code, follow the [systems enrollment guide](skills/compose-guarantees/references/systems.md) and connect an independent observer.
+**Try the ten systems checks.** Each [specialist](#check-low-level-behavior) includes an executable example with a correct and a defective observation. The installed rehearsal checks both outcomes. To use these checks on your code, follow the [systems enrollment guide](skills/compose-guarantees/references/systems.md) and connect an independent observer.
 
 ```sh
 python3 -IB "$HOME/.agents/skills/engineering-mode/scripts/try_specialists.py"
 python3 -IB "$HOME/.agents/skills/engineering-mode/scripts/try_specialists.py" design-algorithms --inputs
+```
+
+**Check a refreshed dataset.** A clean rebuild can agree with an incremental view when both missed the same correction. Use the [combined check](skills/compose-guarantees/references/systems.md#check-a-derived-view) to reconcile one observed feed against the original inventory and check its publications.
+
+```sh
+python3 -IB "$HOME/.agents/skills/engineering-mode/scripts/try_specialists.py" derived-view --inputs
 ```
 
 **Try it in this repository.** From a clean Git checkout of NyeStack, run the command below with Python 3.10+ and Git. It exercises the real CLI against a faulty committed change, a local repair, the submitted repair and stale evidence. The same suite runs the model, storage, scheduling and packaging exercises. Hosted Linux additionally runs the [pinned Lean and TLC checks](examples/verification/formal/README.md) and compares 104 cases from the actual Python decision with Lean. Duplicate and extra receipts are two documented cases where the production gate is stricter.
@@ -90,7 +96,7 @@ The skills CLI requires Node.js 22.20 or later and Git. Choose a personal instal
 
 ### Install globally for Codex and Claude Code
 
-Run this once to install all 68 skills for both agents. Rerun it to update the collection from GitHub.
+Run this once to install all 70 skills for both agents. Rerun it to update the collection from GitHub.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
@@ -241,6 +247,8 @@ The [fleet guide](docs/fleet-guide.md) follows a search service from a disputed 
 
 | Skill | Use it to |
 |---|---|
+| [reconcile-data](skills/reconcile-data/SKILL.md) | Reconcile expected source units with actual delivery, including retries, omissions and conflicting records. |
+| [verify-incremental-computation](skills/verify-incremental-computation/SKILL.md) | Compare cached or replayed results with clean computation at each promised cutoff. |
 | [verify-memory-safety](skills/verify-memory-safety/SKILL.md) | Trace ownership, bounds and reclamation across unsafe calls, borrowed buffers and cancellation. |
 | [verify-atomics](skills/verify-atomics/SKILL.md) | Check atomic publication and visibility against the language memory model. |
 | [verify-failure-atomicity](skills/verify-failure-atomicity/SKILL.md) | Check durable outcomes when writes or recovery stop partway through. |

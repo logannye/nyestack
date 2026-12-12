@@ -27,6 +27,8 @@ Use the [contract registry and verification command](references/contracts.md) fo
 
 For a cold start or additive resource bound, [the Lean example](references/Startup.lean) establishes the mathematical implication under explicit hypotheses. Verify the actual dependencies or allocations independently. Use a local negative control and a valid alternative before enrolling any new observer.
 
+For a dataset refreshed from changing sources, [check one observed history](references/systems.md#check-a-derived-view) against both the independent inventory and the required readbacks. A perfect refresh over an incomplete feed can still give the wrong answer.
+
 ## Close the decision on the combined change
 
 Recompute the affected assumptions and effects across the whole candidate, including unchanged dependents and allowed rollout combinations. Reuse evidence only when its premises and checked inputs still match. Hand changed premises to `maintain-proofs`. Preserve independence for unaffected work.
