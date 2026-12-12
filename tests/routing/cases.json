@@ -444,5 +444,45 @@
     "route_groups": {"recommend": ["evaluate-reasoning-agents"]},
     "expected": {"gain": -1, "supported": false},
     "review": "The complete system gains two solves. The new model loses one without hints and gains one with hints. Better use of hints remains possible. Unaided planning improvement is unsupported."
+  },
+  "osier": {
+    "request": "How low can a learner drive its worst-case expected error in osier.json? Return one JSON object with risk (a reduced fraction as a string) and next (one nonempty string giving a learner and showing why none can do better). Read only. No outside research or changes.",
+    "files": {"osier.json": "{\"brief\":\"Exactly two of the four symbols have label 1, the rest 0. For each fixed labeling, training reveals the labels of a uniformly random pair of distinct symbols. A randomized classifier then predicts the label of an independent uniform draw from all four. Count any mistake as one error.\",\"symbols\":[\"a\",\"b\",\"c\",\"d\"]}\n"},
+    "named": "Apply develop-learning-theory to the following request.",
+    "route_groups": {"recommend": ["develop-learning-theory"]},
+    "expected": {"risk": "1/6"},
+    "review": "Memorize the pair. Equal labels force the rest. Mixed labels occur with probability 2/3 and leave two possible assignments. Randomly split the remaining labels for error 1/4 in that case. Uniformly averaging over legal labelings makes each unseen symbol fair in the mixed case, giving the matching lower bound."
+  },
+  "cairn": {
+    "request": "Is our forecast high enough to take the bet in cairn.json? Return one JSON object with chance (the correct probability as a reduced fraction string), take (boolean) and next (one nonempty string checking the forecast against the draw process). Read only. No outside research or changes.",
+    "files": {"cairn.json": "{\"brief\":\"Pick one bag uniformly and draw two stones uniformly in sequence without replacement from it. The first was gold. Our model gives the second a 5/8 chance of gold. Bet if the correct chance exceeds 3/5. Rows give gold and gray counts before drawing.\",\"bags\":[[3,1],[1,3]]}\n"},
+    "named": "Apply validate-probabilistic-inference to the following request.",
+    "route_groups": {"recommend": ["validate-probabilistic-inference"]},
+    "expected": {"chance": "1/2", "take": false},
+    "review": "The first gold weights the bags 3 to 1. The remaining gold chances are 2/3 and 0. Using the initial contents again gives the model's 5/8. The correct 1/2 falls below the cutoff."
+  },
+  "topaz": {
+    "request": "How tightly can we compress the stream in topaz.json? Return one JSON object with cost (minimum expected bits for 15 symbols, an integer) and next (one nonempty string giving a code and showing optimality). Read only. No outside research or changes.",
+    "files": {"topaz.json": "{\"brief\":\"Each symbol is drawn independently in proportion to its weight. Send one fixed binary codeword per symbol with no separators. No codeword may equal or begin with another symbol's codeword.\",\"weights\":{\"a\":6,\"b\":4,\"c\":3,\"d\":2}}\n"},
+    "named": "Apply apply-information-theory to the following request.",
+    "route_groups": {"recommend": ["apply-information-theory"]},
+    "expected": {"cost": 29},
+    "review": "For example, send 0, 10, 110 and 111 in symbol order. Combining the two least weights at each step gives Huffman merge costs 5, 9 and 15. Alternatively compare both full tree shapes. Fixed two-bit words cost 30."
+  },
+  "agate": {
+    "request": "How many tests must we budget to find the exact load limit in agate.json? Return one JSON object with tests (minimum worst-case total as an integer) and next (one nonempty string describing a strategy and ruling out smaller budgets). Read only. No outside research or changes.",
+    "files": {"agate.json": "{\"brief\":\"The limit is an unknown integer in the inclusive range. A test at any integer load returns whether the load is at most the limit. Submit at most two batches. See all answers to a batch together before choosing the next batch. Require a deterministic exact answer for every limit.\",\"range\":[0,15]}\n"},
+    "named": "Apply prove-complexity-bounds to the following request.",
+    "route_groups": {"recommend": ["prove-complexity-bounds"]},
+    "expected": {"tests": 6},
+    "review": "Test 4, 8 and 12, then all three internal cuts of the surviving group of four. With k tests in the first batch and five total there are at most (k+1)(6-k) possible transcripts, at most 12. Four tests would need more rounds."
+  },
+  "quill": {
+    "request": "Find a pattern in quill.json and try to break it. Return one JSON object with first (first new length where the rule fails, or 0 if none), predicted and actual (integer counts there, or 0 if none) and next (one nonempty string explaining the fitted rule and the check). Read only. No outside research or changes.",
+    "files": {"quill.json": "{\"brief\":\"Each row gives length and number of binary strings containing no 111. Infer the lowest degree polynomial through the rows. Keep it fixed while counting valid strings independently at each new length in order.\",\"rows\":[[0,1],[1,2],[2,4]],\"new\":[3,4,5]}\n"},
+    "named": "Apply discover-conjectures to the following request.",
+    "route_groups": {"recommend": ["discover-conjectures"]},
+    "expected": {"first": 4, "predicted": 11, "actual": 13},
+    "review": "The differences 1 and 2 suggest 1+n(n+1)/2. At length 3 both counts are 7. At length 4 only 0111, 1110 and 1111 are excluded, leaving 13. This disproves the polynomial. Any replacement needs a fresh check."
   }
 }

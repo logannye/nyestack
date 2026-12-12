@@ -68,6 +68,10 @@ class FormalPolicyTests(unittest.TestCase):
                  ("skills/design-algorithms/scripts/check.py", False, True),
                  ("skills/design-algorithms/references/Selection.lean", True, True),
                  ("tests/check_selection.py", False, True),
+                 ("skills/discover-conjectures/references/Square.lean", True, True),
+                 ("skills/discover-conjectures/examples/challenge.json", False, True),
+                 ("tests/check_conjectures.py", False, True),
+                 ("skills/discover-conjectures-notes/SKILL.md", False, False),
                  ("tests/check_replay.py", True, True),
                  ("skills/verify-incremental-computation/scripts/check.py", False, True),
                  ("skills/verify-incremental-computation/references/Replay.lean", True, True),
@@ -91,6 +95,7 @@ class FormalPolicyTests(unittest.TestCase):
         """Cover both push path filters and the Lean invocation in the required PR job."""
         push = WORKFLOW.split("  push:", 1)[1].split("permissions:", 1)[0]
         for path in ("skills/verify-incremental-computation/**", "tests/check_replay.py",
+                     "skills/discover-conjectures/**", "tests/check_conjectures.py",
                      "skills/design-algorithms/**", "tests/check_selection.py", "skills/compose-guarantees/**", "tests/check_composition_proofs.py",
                      "tests/test_composition.py", "tests/test_formal_policy.py"):
             self.assertIn(f"      - '{path}'", push.splitlines())
@@ -98,6 +103,7 @@ class FormalPolicyTests(unittest.TestCase):
         run = WORKFLOW.rsplit("if: steps.scope.outputs.required == 'true'", 1)[1]
         self.assertIn('          python3 -B tests/check_composition_proofs.py --lean "$lean"', run.splitlines())
         self.assertIn('          python3 -B tests/check_selection.py --lean "$lean"', run.splitlines())
+        self.assertIn('          python3 -B tests/check_conjectures.py --lean "$lean"', run.splitlines())
         self.assertIn('          python3 -B tests/check_replay.py --lean "$lean"', run.splitlines())
 
     def test_unrelated_skip_requires_all_three_exact_ids(self):

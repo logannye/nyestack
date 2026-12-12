@@ -1,11 +1,13 @@
 ---
 name: develop-mathematical-theory
-description: Formulate or challenge a mathematical conjecture, derive a bound, construct a counterexample or develop a proof in theoretical or computational research. Use verify-contracts for guarantees about shipped code.
+description: Refine a proposed mathematical statement, construct a counterexample or develop a general proof in theoretical or computational research. Use verify-contracts for guarantees about shipped code.
 ---
 
 # Discover the statement that survives
 
 Write the proposed result with its domain, quantifiers in order, assumptions and conclusion. Expose which objects may depend on which others. A separate estimator for each distribution can be much easier to exhibit than one estimator that works across the whole family. For a probabilistic result, name every random choice and what is held fixed.
+
+If the statement is still hidden in examples, use `discover-conjectures` to separate rival patterns. For a bound, identify the constrained resource. Use `develop-learning-theory` for labeled samples, `apply-information-theory` for information and `prove-complexity-bounds` for computation. Use `validate-probabilistic-inference` to check a posterior used in the argument.
 
 ## Work from both ends
 

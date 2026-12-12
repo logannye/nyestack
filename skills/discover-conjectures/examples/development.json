@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "target": "squareOne",
+  "features": [
+    "odd",
+    "avoids3",
+    "ends7"
+  ],
+  "max_terms": 2,
+  "min_support": 2,
+  "rows": {
+    "5": {
+      "odd": true,
+      "avoids3": true,
+      "ends7": false,
+      "squareOne": true
+    },
+    "7": {
+      "odd": true,
+      "avoids3": true,
+      "ends7": true,
+      "squareOne": true
+    },
+    "17": {
+      "odd": true,
+      "avoids3": true,
+      "ends7": true,
+      "squareOne": true
+    },
+    "6": {
+      "odd": false,
+      "avoids3": false,
+      "ends7": false,
+      "squareOne": false
+    },
+    "9": {
+      "odd": true,
+      "avoids3": false,
+      "ends7": false,
+      "squareOne": false
+    },
+    "14": {
+      "odd": false,
+      "avoids3": true,
+      "ends7": false,
+      "squareOne": false
+    }
+  }
+}

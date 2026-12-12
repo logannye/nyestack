@@ -85,7 +85,9 @@ class SkillRoutesTests(unittest.TestCase):
         for case in ("measure-performance", "map-service-capacity", "evaluate-canary",
                      "design-retries", "gate-integration", "engineering-mode", "design-user-experience",
                      "audit-data-exposure", "study-training-dynamics", "test-scaling-laws",
-                     "test-model-mechanisms", "validate-benchmarks", "evaluate-reasoning-agents"):
+                     "test-model-mechanisms", "validate-benchmarks", "evaluate-reasoning-agents",
+                     "develop-learning-theory", "validate-probabilistic-inference", "apply-information-theory",
+                     "prove-complexity-bounds", "discover-conjectures"):
             self.assertIn(f"`{case}`", text)
         issues = startup_errors("Header\nRead `retired-name`.", names)
         self.assertIn("required-instructions.md:2:6: unknown guide retired-name", issues[0])
@@ -143,6 +145,12 @@ class SkillRoutesTests(unittest.TestCase):
             ("audit-data-exposure", "validate-benchmarks"),
             ("qualify-agent-workflows", "evaluate-reasoning-agents"),
             ("validate-benchmarks", "evaluate-reasoning-agents"),
+            ("analyze-research-evidence", "develop-learning-theory"),
+            ("verify-numerics", "validate-probabilistic-inference"),
+            ("protect-data-flow", "apply-information-theory"),
+            ("design-algorithms", "prove-complexity-bounds"),
+            ("develop-mathematical-theory", "discover-conjectures"),
+            ("apply-information-theory", "prove-complexity-bounds"),
             ("maintain-proofs", "audit-paper-claims"),
         ):
             pairs.extend([(left, right), (right, left)])

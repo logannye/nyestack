@@ -28,6 +28,20 @@ Identify the decision, the result that would change it and the authority to act.
 
 If training becomes unstable only on larger models, check the actual update before fitting a scaling law. A silently changed denominator can create a spurious break in the curve. If a tool-using model looks stronger, check whether the grader tracks real outcomes, then compare models under the same scaffolds. Use the [paired replay](../../evaluate-reasoning-agents/references/replay.md) for small fixed-attempt experiments. A claim about a particular internal circuit needs its own intervention.
 
+## Mathematical research
+
+| Question | Specialist | Carry forward |
+|---|---|---|
+| How many examples suffice for a learning guarantee? | `develop-learning-theory` | Learning game, quantified risk, upper and lower bounds and the first informative sample size. |
+| Can we trust this conditional probability? | `validate-probabilistic-inference` | Conditioning, independent reference, approximation error, predictive checks and sensitivity of the action. |
+| How much information is needed or available? | `apply-information-theory` | Joint law, side information, error criterion, units, converse and achievable code. |
+| Can any algorithm solve this problem with less work? | `prove-complexity-bounds` | Access model, cost and error budgets, matching strategy, obstruction and unresolved gap. |
+| Which patterns in these examples deserve a proof? | `discover-conjectures` | Bounded search, frozen alternatives, active premises, counterexamples and remaining proof obligations. |
+
+For a learning lower bound, start with the risk guarantee. If the argument depends on distinguishing two worlds, bound what the observations reveal about them. If obtaining observations itself costs queries, check that the bound allows the same adaptive access as the learner. A sampler approximating the proposed learner needs its own check against the intended conditional law.
+
+When the claim itself is unknown, [search and challenge candidate statements](../../discover-conjectures/references/search.md). Once a precise claim exists, use the relevant specialist or `develop-mathematical-theory` for a general proof. Preserve the distinction between an observed pattern, an exhaustive check on a finite domain and a proof over a larger domain.
+
 ## Keep a shared history
 
 Reuse the project tracker and artifact store. Connect the research question and prior work to a versioned protocol, input and exposure history, run assignments and attempts, independent evidence and manuscript claims. Record deviations and negative findings. Limit access to permitted evidence. Verify rights, oversight and human responsibilities before using data, running studies or releasing artifacts.

@@ -70,7 +70,9 @@
         "tests/check_selection.py",
         "tests/check_type_contracts.py",
         "skills/verify-incremental-computation/references/*.lean",
-        "tests/check_replay.py"
+        "tests/check_replay.py",
+        "skills/discover-conjectures/references/*.lean",
+        "tests/check_conjectures.py"
       ],
       "check": "handoff"
     },
@@ -312,6 +314,47 @@
       "paths": [
         "skills/evaluate-reasoning-agents/*",
         "tests/test_agent_replay.py"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "develop-learning-theory",
+      "paths": [
+        "skills/develop-learning-theory/*",
+        "tests/test_theory_examples.py"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "validate-probabilistic-inference",
+      "paths": [
+        "skills/validate-probabilistic-inference/*",
+        "tests/test_theory_examples.py"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "apply-information-theory",
+      "paths": [
+        "skills/apply-information-theory/*",
+        "tests/test_theory_examples.py"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "prove-complexity-bounds",
+      "paths": [
+        "skills/prove-complexity-bounds/*",
+        "tests/test_theory_examples.py"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "discover-conjectures",
+      "paths": [
+        "skills/discover-conjectures/*",
+        "tests/test_conjectures.py",
+        "tests/check_conjectures.py"
       ],
       "check": "handoff"
     }
