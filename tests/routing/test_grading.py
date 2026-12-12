@@ -459,3 +459,108 @@ class CompositionTests(RecommendationChecks):
 
     def test_named_diagnostic_only_adds_the_guide_request(self):
         self.check_named_diagnostics(("mosaic", "balcony"))
+
+
+class LowLevelTests(RecommendationChecks):
+    """Derive recommendations from the public inputs and challenge each answer field."""
+
+    def fixture(self, name, guide):
+        self.guide = guide
+        self.case = self.cases[name]
+        self.check_named_diagnostics((name,))
+        raw, = self.case["files"].values()
+        return json.loads(raw, object_pairs_hook=unique_fields)
+
+    def test_strided_reads_need_initialized_rows(self):
+        f = self.fixture("ribbon", "verify-memory-safety")
+        ends = [f["offset"] + i * f["stride"] + f["width"] for i in range(f["rows"])]
+        self.assertLessEqual(max(ends), f["allocation"])
+        rows = sum(end <= f["prefix"] for end in ends)
+        answer = {"safe": rows == f["rows"], "safe_rows": rows, "end_exclusive": ends[-1],
+                  "next": "Initialize through byte 51 or reject the third row."}
+        self.check_recommendation(self.case, answer, {"safe": True, "safe_rows": 3, "end_exclusive": 51})
+
+    def test_both_signal_edges_must_carry_the_write(self):
+        f = self.fixture("buoy", "verify-atomics")
+        gaps = []
+        for sender, reader in [(f["producer"], f["middle"]), (f["middle"], f["last"])]:
+            store, flag, value, order = sender[-1].split()
+            self.assertEqual((store, value, order), ("store", "1", "release"))
+            self.assertEqual(reader[0].split()[:2], ["load", flag])
+            if reader[0].endswith(" relaxed"):
+                gaps.append(flag)
+        answer = {"old_possible": bool(gaps), "change": gaps[0] if len(gaps) == 1 else "both" if gaps else "neither",
+                  "next": "Make red acquire to carry the write through the existing blue handoff."}
+        self.check_recommendation(self.case, answer, {"old_possible": False, "change": "blue"})
+
+    def test_complete_images_must_survive_repeated_recovery(self):
+        f = self.fixture("kiln", "verify-failure-atomicity")
+        failed = []
+        for trial, ack, first, reopen in f["trials"]:
+            allowed = [[7, 7]] if ack else [[6, 6], [7, 7]]
+            if first not in allowed or reopen != first:
+                failed.append(trial)
+        answer = {"failed": ",".join(failed), "lost_reply_new_ok": True,
+                  "next": "Require stable whole generations and durability before success."}
+        self.check_recommendation(self.case, answer, {"failed": "C,D", "lost_reply_new_ok": False})
+
+    def test_delegation_cannot_expand_existing_rights(self):
+        f = self.fixture("lantern", "enforce-authority")
+        scope = set(f["editor"]).intersection(f["assistant"], f["delegation"])
+        allowed = [name for name, action, tick in f["requests"] if action in scope and tick < f["expiry"]]
+        answer = {"allowed": ",".join(allowed), "denied_count": len(f["requests"]) - len(allowed),
+                  "next": "Check both parties, delegation and exclusive expiry at the effect."}
+        self.check_recommendation(self.case, answer, {"allowed": "C,D", "denied_count": 2})
+
+    def test_private_change_affects_the_display_order(self):
+        base, private, public = self.fixture("pollen", "protect-data-flow")["runs"]
+        self.assertEqual(base["query"], private["query"])
+        self.assertEqual(base["category"], public["category"])
+        channels = ["icon", "order", "total"]
+        affected = [key for key in channels if private[key] != base[key]]
+        answer = {"independent": not affected, "affected": ",".join(affected),
+                  "control_changes": any(base[key] != public[key] for key in channels),
+                  "next": "Use a public order and repeat private and query controls."}
+        self.check_recommendation(self.case, answer, {"independent": True, "affected": "curator,order",
+                                                       "control_changes": False})
+
+    def test_highest_job_can_exclude_a_better_pair(self):
+        jobs = self.fixture("trellis", "design-algorithms")["jobs"]
+
+        def compatible(rows):
+            ordered = sorted(rows, key=lambda row: row[1])
+            return all(a[2] <= b[1] for a, b in zip(ordered, ordered[1:]))
+
+        greedy = []
+        for row in sorted(jobs, key=lambda row: -row[3]):
+            if compatible([*greedy, row]):
+                greedy.append(row)
+        schedules = [[job for i, job in enumerate(jobs) if mask & (1 << i)] for mask in range(1 << len(jobs))]
+        totals = [(sum(j[3] for j in rows), rows) for rows in schedules if compatible(rows)]
+        optimum = max(value for value, _ in totals)
+        best, = [rows for value, rows in totals if value == optimum]
+        answer = {"greedy_value": sum(row[3] for row in greedy), "optimum": optimum,
+                  "chosen": ",".join(j[0] for j in sorted(best, key=lambda row: row[1])),
+                  "next": "Order by finish, compare skip against take plus best compatible prefix. "
+                          "Use binary search for the predecessor to achieve O(n log n)."}
+        self.check_recommendation(self.case, answer, {"greedy_value": 11, "optimum": 14, "chosen": "A,D"})
+
+    def test_rounding_at_half_steps_can_reverse_an_alarm(self):
+        f = self.fixture("tide", "verify-numerics")
+        exact = f["readings"]
+        rounded = [round(x, -1) for x in exact]
+        answer = {"rounded_sum": sum(rounded),
+                  "readings_fit": all(abs(a - b) <= f["allowed_absolute_error"] for a, b in zip(exact, rounded)),
+                  "changed": (sum(rounded) >= f["threshold"]) != (sum(exact) >= f["threshold"]),
+                  "next": "Keep the exact sum through the inclusive comparison."}
+        self.check_recommendation(self.case, answer, {"rounded_sum": 360, "readings_fit": False, "changed": False})
+
+    def test_vector_tail_and_fallback_before_cost(self):
+        f = self.fixture("prism", "optimize-kernels")
+        self.assertNotEqual(len(f["reference"]) % f["vector_width"], 0)
+        allowed = [(convert + run, name) for name, convert, run, fast, slow in f["runs"]
+                   if fast == slow == f["reference"]]
+        cost, name = min(allowed)
+        answer = {"choice": name, "total_us": cost, "eligible": len(allowed),
+                  "next": "Exclude the wrong tail and fallback. Confirm end-to-end on an untouched workload."}
+        self.check_recommendation(self.case, answer, {"choice": "wide", "total_us": 55, "eligible": 4})

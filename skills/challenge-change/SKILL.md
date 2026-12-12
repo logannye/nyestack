@@ -19,3 +19,5 @@ Test an interaction between changes that passed separately when they share an as
 A field rename might break a released client in a reproducible fixture. A different customer extension might depend on that field but be unavailable. Report the first defect with replay evidence and the second dependency as an open compatibility question.
 
 Return confirmed findings in consequence order, scope checked, and open questions that could change the decision.
+
+Use `test-contract` to replay each disputed behavior on the original, a deliberately defective fixture and a legal alternative. Record the first violated assertion independently. Failure to compile or a timeout cannot stand in for detecting the intended behavioral defect.

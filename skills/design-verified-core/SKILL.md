@@ -16,4 +16,6 @@ Choose one decision whose wrong answer would matter. Read the callers first. Ide
 
 For a quota decision with nonnegative counts, require approval exactly when the request fits the remaining allowance. Compare against the remaining allowance using arithmetic valid for the runtime. With limit 10, used 7 and requested 3, approval must succeed. A strict comparison loses this case. Two concurrent approvals can still overspend if the service commits both against the same stale snapshot. Give the storage operation its own obligation.
 
+Use a type to carry a proved precondition only as far as its premises remain true. Bind a checked state to the exact immutable input or generation it covers. Inspect every way to create or change it, including unchecked conversions and deserialization. Pair a legal consumer with one that tries to skip validation. Check the compiler's diagnostic and location for the forbidden use. Separately test the constructor's arithmetic and invalidate the state on a changed premise. The type checker cannot establish the business predicate inside a constructor by itself.
+
 Hand off the interface, theorem, checked revision, evidence and rerun command. List boundary assumptions with their enforcement sites, and any caller-visible behavior still unverified. For design-only work, identify the proposed obligations and leave their status open.

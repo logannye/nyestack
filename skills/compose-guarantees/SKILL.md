@@ -32,3 +32,5 @@ For a cold start or additive resource bound, [the Lean example](references/Start
 Recompute the affected assumptions and effects across the whole candidate, including unchanged dependents and allowed rollout combinations. Reuse evidence only when its premises and checked inputs still match. Hand changed premises to `maintain-proofs`. Preserve independence for unaffected work.
 
 Require a check that fails on a plausible joint defect even when all local checks pass. Exercise a nearby legitimate alternative. Record the property, witness or proof, evidence kind, implementation link, trusted assumptions, uncovered paths and exact rerun. Give the smallest repair and owner. Pass the joint obligation to `gate-integration` for an enrolled decision. When the check is advisory, say so. A missing or inconclusive required check keeps the affected decision open.
+
+For [systems checks and independent attestations](references/systems.md), map observed effects to consumers, account for peak live resources through cancellation, and verify each required implementation link. Missing observer coverage leaves the affected guarantee open.

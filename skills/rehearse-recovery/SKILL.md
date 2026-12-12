@@ -15,3 +15,5 @@ Use an authorized isolated destination with independent credentials and harmless
 4. Exercise the service as a caller and resume queued or retried work against the isolated sink. Check that intended effects happen once where promised and new writes survive a fresh read. A healthy process or a restored database is only one milestone.
 
 Return the timed sequence, recovery point and data-loss inventory, objective-by-objective verdict and remaining dependencies. Preserve the evidence before removing disposable resources. State what differs from the production topology or traffic. Authorization to rehearse does not authorize a production restore.
+
+For a single operation interrupted at a persistence boundary, first check the allowed recovered states with `verify-failure-atomicity`. Use those states as inputs when rehearsing broader recovery.

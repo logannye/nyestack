@@ -17,3 +17,9 @@ For a critical regression check, exercise two controls when feasible:
 Return to the original implementation and reproduce the baseline. Report the expectation's origin, the tested cases, the actual control outcomes, and any control you only reasoned about.
 
 For duplicate notifications, use a test recipient that records delivered messages. A deliberate double delivery should make the count assertion fail. Reordering private dispatcher methods while still delivering once should preserve the result.
+
+## Check whole families of cases
+
+Generate from the legal input domain, retaining the seed and replay input. Compare against a simpler independent oracle or an invariant under a transformation such as permuting partitions. Shrink a failure while preserving that domain and the same observed discrepancy. Keep it as a regression case.
+
+Perturb one relevant behavior on an isolated copy, identify the precise failed assertion, then exercise a valid alternative and restore the baseline. Keep survivors visible. See [control observations](../compose-guarantees/references/systems.md) for checking that the complete set ran.

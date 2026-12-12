@@ -35,7 +35,7 @@
     "when": "A consequential change needs independent scrutiny across plausible failure modes."
   },
   "check-refinement": {
-    "distinguish": "Use `compare-designs` when choosing between alternatives with different tradeoffs. Use `compose-guarantees` to establish a guarantee across separately owned components.",
+    "distinguish": "Use `compare-designs` when choosing between alternatives with different tradeoffs. Use `compose-guarantees` to establish a guarantee across separately owned components. Use `design-algorithms` when the question concerns the choice and cost of an algorithm.",
     "evidence": "Matched inputs or histories with old and new observations, allowed differences, and unexplained divergences.",
     "when": "A replacement or optimization must preserve an existing observable contract."
   },
@@ -64,6 +64,11 @@
     "evidence": "A brief per worker with its scope, skills and checks, and a handoff reconciling results at the integration point when applicable.",
     "when": "Separate workers own parts of the same change, investigation, or review, or the builder must size the worker pool."
   },
+  "design-algorithms": {
+    "when": "Select an algorithm or data structure, justify a shortcut or bound work, storage and data movement.",
+    "evidence": "A reference result, invariants and an explicit cost argument with a counterexample check.",
+    "distinguish": "Use `check-refinement` for preservation of an existing caller contract."
+  },
   "design-concurrency": {
     "distinguish": "Use `design-retries` when the same logical request may be delivered twice. Use `engineer-databases` for the constraints and isolation protecting a stored invariant.",
     "evidence": "The authoritative update point and an exercised conflicting schedule with observed state and caller outcomes.",
@@ -85,7 +90,7 @@
     "when": "A state-changing operation may have already succeeded after a timeout, lost acknowledgment, or worker restart."
   },
   "design-rust-systems": {
-    "distinguish": "Use `measure-performance` for a performance comparison that requires no native design decision.",
+    "distinguish": "Use `measure-performance` for a performance comparison that requires no native design decision. Use `verify-memory-safety` when the question concerns reclamation safety.",
     "evidence": "The language decision, boundary and budget, and measured or explicitly outstanding checks on the intended platform.",
     "when": "Introducing or designing a Rust component requires a decision about resource budgets, native boundaries, or platform constraints."
   },
@@ -110,9 +115,14 @@
     "when": "A dimensioned plan, section, detail or manufacturing drawing must communicate physical measurements or reconcile conflicting source views."
   },
   "enforce-architecture": {
-    "distinguish": "Use `design-interface` when the shared boundary still needs to be defined. Use `architect-systems` to choose the division of work and state.",
+    "distinguish": "Use `design-interface` when the shared boundary still needs to be defined. Use `architect-systems` to choose the division of work and state. Use `enforce-authority` when the question concerns runtime permissions.",
     "evidence": "An executable repository check that rejects the forbidden path and permits a legitimate neighbor, plus its enforcement status.",
     "when": "Independent changes must obey a dependency direction, designated write owner, or module boundary."
+  },
+  "enforce-authority": {
+    "when": "A request, delegated worker or queued operation can commit a privileged effect.",
+    "evidence": "A default-deny decision matrix and an independent ledger of permitted and forbidden effects.",
+    "distinguish": "Use `enforce-architecture` for static dependency restrictions. Use `protect-data-flow` when the question concerns recipient-visible data."
   },
   "enforce-lint-rules": {
     "distinguish": "Use `enforce-architecture` for a graph or write-ownership boundary, `test-contract` for behavior, and `review-readability` when confusion needs a reader.",
@@ -170,7 +180,7 @@
     "when": "Traffic admission, provisioning, or an expensive request mix needs a sustainable service limit."
   },
   "measure-performance": {
-    "distinguish": "Use `map-service-capacity` for sustainable load or sizing, `evaluate-canary` for live exposure and `diagnose-defect` for the cause of a specific failure. Use `architect-systems` when deciding how to divide work or state. Use `engineer-databases` for the physical database work behind the result.",
+    "distinguish": "Use `map-service-capacity` for sustainable load or sizing, `evaluate-canary` for live exposure and `diagnose-defect` for the cause of a specific failure. Use `architect-systems` when deciding how to divide work or state. Use `engineer-databases` for the physical database work behind the result. Use `optimize-kernels` when the question concerns the implementation of a hot loop.",
     "evidence": "Useful work, limiting resource, effect and uncertainty on identified revisions. For repeated tuning, retain rejected attempts and independent confirmation.",
     "when": "Comparing measured speed, throughput, resources or cost across options, reviewing saved results or tuning a system."
   },
@@ -189,6 +199,11 @@
     "evidence": "An observable signal tied to the premise, coverage and response limits, and an owner or next decision.",
     "when": "A verified claim relies on a premise that can drift after deployment, or a released product outcome needs follow-up."
   },
+  "optimize-kernels": {
+    "when": "A measured bottleneck lies inside a compute kernel or in moving its data.",
+    "evidence": "A scalar reference, path and tail checks, cost accounting and held-out end-to-end confirmation.",
+    "distinguish": "Use `measure-performance` for benchmark validity and end-to-end comparison."
+  },
   "partition-failures": {
     "distinguish": "Use `diagnose-defect` to explain one known failure and `prevent-recurrence` after a class of repeated mistakes is established.",
     "evidence": "Verified controls, smallest supported failing sets, a reproducer per independent assignment, and the retained full-case check.",
@@ -203,6 +218,11 @@
     "distinguish": "Use `diagnose-defect` when the cause of one failure is still unknown; use `automate-change` for a repeatable transformation.",
     "evidence": "Ranked causes with incident counts and sample coverage for a review. For a repair, an owned safeguard that rejects the reproduced mistake and admits a valid neighbor.",
     "when": "A review seeks repeated failure patterns or documented incidents share a cause."
+  },
+  "protect-data-flow": {
+    "when": "A sensitive value can change a response, log, cache, export or agent-visible channel.",
+    "evidence": "A channel inventory and paired observations with permitted-release and sensitivity controls.",
+    "distinguish": "Use `enforce-authority` for permission to perform the operation."
   },
   "qualify-agent-workflows": {
     "distinguish": "Use `qualify-release` when judging a specific artifact.",
@@ -225,7 +245,7 @@
     "when": "A worker observes a full-volume error or low-space warning, or storage diagnosis or release of finished job artifacts is explicitly requested."
   },
   "rehearse-recovery": {
-    "distinguish": "Use `evaluate-canary` to decide what to do about live rollout exposure. Use `engineer-databases` for database log coverage and recovery dependencies.",
+    "distinguish": "Use `evaluate-canary` to decide what to do about live rollout exposure. Use `engineer-databases` for database log coverage and recovery dependencies. Use `verify-failure-atomicity` when the question concerns durability at an individual crash point.",
     "evidence": "Elapsed restoration time, reconciled data and external effects, and a verdict for each recovery objective.",
     "when": "A restore or failover drill needs to establish how soon the user journey works and what acknowledged data survived."
   },
@@ -274,8 +294,13 @@
     "evidence": "The cohort, task and starting state, observed completions and failures, and remaining gaps in user evidence.",
     "when": "A first-time user or integrator needs to complete a task or recover from interruption, or a release's effect on user success is being assessed."
   },
+  "verify-atomics": {
+    "when": "A shared-memory result depends on fences, publication, ordering or lock-free reclamation.",
+    "evidence": "A memory-model argument and a forbidden observation mapped to actual operations.",
+    "distinguish": "Use `verify-protocol` for higher-level interleavings, retries and progress."
+  },
   "verify-contracts": {
-    "distinguish": "Use `maintain-proofs` to reassess an existing proof after a premise changes. Use `compose-guarantees` to show that separate proofs imply an end-to-end promise.",
+    "distinguish": "Use `maintain-proofs` to reassess an existing proof after a premise changes. Use `compose-guarantees` to show that separate proofs imply an end-to-end promise. Use `verify-numerics` when the question concerns machine arithmetic error.",
     "evidence": "A precise contract, obligations, verified implementation or model and controls, with the claimed scope.",
     "when": "A caller-visible guarantee needs a proof or verification plan linking its stated assumptions to the implementation."
   },
@@ -284,13 +309,28 @@
     "evidence": "A clean replay against the documented release, the first failed step or observed result, and missing prerequisites.",
     "when": "A published tutorial, quickstart, recovery guide, or changed executable example promises a result in a named environment."
   },
+  "verify-failure-atomicity": {
+    "when": "A persistent change may be interrupted between writes, durability barriers, recovery steps or acknowledgment.",
+    "evidence": "A crash-point inventory with independent readback of each allowed state and repeat recovery.",
+    "distinguish": "Use `rehearse-recovery` for a timed restoration drill."
+  },
   "verify-journey": {
     "distinguish": "Use `test-contract` when the question is whether a test can detect an incorrect outcome.",
     "evidence": "The journey on a known revision, external readback of the effect, and explicit passed, failed or unexercised paths.",
     "when": "An end-to-end feature or integration must produce a real caller-visible effect through its public surface."
   },
+  "verify-memory-safety": {
+    "when": "A buffer crosses an unsafe or foreign boundary, or another owner can cancel, reclaim or mutate it.",
+    "evidence": "A lifetime and ownership argument connected to the actual adapter, with a delayed-use control.",
+    "distinguish": "Use `design-rust-systems` for choosing and designing a Rust component."
+  },
+  "verify-numerics": {
+    "when": "A representation, rounding mode, tolerance or reduction order can change a result or decision.",
+    "evidence": "An independent reference and a bound or tested error including threshold-adjacent decisions.",
+    "distinguish": "Use `verify-contracts` for the theorem and implementation link."
+  },
   "verify-protocol": {
-    "distinguish": "Use `design-retries` for the identity and effect of one retried operation and `design-concurrency` for competing distinct operations. Use `compose-guarantees` to combine assumptions from several owners.",
+    "distinguish": "Use `design-retries` for the identity and effect of one retried operation and `design-concurrency` for competing distinct operations. Use `compose-guarantees` to combine assumptions from several owners. Use `verify-atomics` when the question concerns atomic visibility.",
     "evidence": "Explicit protocol states and assumptions, checked schedules or model bounds, and any adapter behavior still unverified.",
     "when": "A multi-step protocol must preserve safety or progress across interleavings, message loss, crashes, or ownership transfer."
   }

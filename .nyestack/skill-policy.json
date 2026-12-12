@@ -44,7 +44,13 @@
         ".nyestack/*",
         ".github/workflows/skill-evidence.yml",
         ".github/nyestack-main-ruleset.json",
-        ".github/nyestack-skill-workflow-policy.json"
+        ".github/nyestack-skill-workflow-policy.json",
+        "tests/test_*_contracts.py",
+        "tests/check_type_contracts.py",
+        "tests/routing/*",
+        "tests/test_systems.py",
+        "tests/test_attestation.py",
+        "tests/test_collect_imports.py"
       ],
       "check": "route-index"
     },
@@ -59,7 +65,10 @@
         "examples/verification/formal/Acceptance.lean",
         "examples/verification/formal/replay.py",
         "skills/engineering-mode/scripts/verification_gate.py",
-        "tests/check_gate_correspondence.py"
+        "tests/check_gate_correspondence.py",
+        "skills/design-algorithms/references/*.lean",
+        "tests/check_selection.py",
+        "tests/check_type_contracts.py"
       ],
       "check": "handoff"
     },
@@ -86,7 +95,12 @@
         "skills/engineering-mode/scripts/verification_gate.py",
         "skills/engineering-mode/scripts/verify_repository_lint.py",
         "tests/check_composition_proofs.py",
-        "tests/test_composition*.py"
+        "tests/test_composition*.py",
+        "tests/test_attestation.py",
+        "tests/test_systems.py",
+        "skills/engineering-mode/scripts/try_specialists.py",
+        "skills/assess-impact/scripts/*",
+        "tests/test_collect_imports.py"
       ],
       "check": "handoff"
     },
@@ -96,7 +110,66 @@
         "skills/compose-guarantees/scripts/*",
         "examples/verification/runtime/*",
         "examples/verification/verify.py",
-        "examples/verification/test_observer.py"
+        "examples/verification/test_observer.py",
+        "skills/assess-impact/scripts/*",
+        "skills/engineering-mode/scripts/try_specialists.py"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "verify-memory-safety",
+      "paths": [
+        "skills/verify-memory-safety/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "verify-atomics",
+      "paths": [
+        "skills/verify-atomics/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "verify-failure-atomicity",
+      "paths": [
+        "skills/verify-failure-atomicity/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "enforce-authority",
+      "paths": [
+        "skills/enforce-authority/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "protect-data-flow",
+      "paths": [
+        "skills/protect-data-flow/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "design-algorithms",
+      "paths": [
+        "skills/design-algorithms/*",
+        "tests/check_selection.py"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "verify-numerics",
+      "paths": [
+        "skills/verify-numerics/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "optimize-kernels",
+      "paths": [
+        "skills/optimize-kernels/*"
       ],
       "check": "handoff"
     }

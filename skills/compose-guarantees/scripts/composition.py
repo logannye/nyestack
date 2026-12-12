@@ -8,6 +8,8 @@ from runpy import run_path
 
 HERE = Path(__file__).resolve().parent
 PREDICATES = run_path(str(HERE / "predicates.py"))
+SYSTEMS = run_path(str(HERE / "systems.py"))
+ATTEST = run_path(str(HERE / "attest.py"))
 REGISTRY = ".nyestack/contracts.json"
 REPORTS = {"static", "bounded", "test", "observation", "refinement"}
 CHECKS = {"startup", "budget", "interval"}
@@ -45,6 +47,8 @@ def validate_rule(rule, where, gate):
     kind = rule["kind"]
     if kind in CHECKS:
         PREDICATES["validate"](rule)
+    elif kind in SYSTEMS["KINDS"]:
+        SYSTEMS["validate"](gate, rule)
     elif kind in REPORTS:
         exact(rule, ["kind"], where)
     elif kind == "proof":
@@ -66,11 +70,17 @@ def validate_rule(rule, where, gate):
 
 
 def validate(data, registry, gate):
-    exact(data, ["version", "contracts", "coverage"], REGISTRY)
+    signed = isinstance(data, dict) and "observers" in data
+    extras = set(data) & {"observers", "dependency_stages"} if isinstance(data, dict) else set()
+    exact(data, {"version", "contracts", "coverage"} | extras, REGISTRY)
+    if signed:
+        ATTEST["validate"](gate, data["observers"], registry)
     demand(type(data["version"]) is int and data["version"] == 1, REGISTRY, "use contract version 1")
     exact(data["contracts"], registry, "contracts")
     stages = {s for row in registry.values() for s in row["stages"]}
     exact(data["coverage"], stages, "coverage")
+    names(data.get("dependency_stages", []), "dependency_stages")
+    demand(set(data.get("dependency_stages", [])) <= stages, "dependency_stages", "enroll only declared stages")
     for stage, patterns in data["coverage"].items():
         names(patterns, f"coverage.{stage}")
         demand(patterns and all(not set(p.split("/")) & {"", ".", ".."} for p in patterns),
@@ -96,9 +106,25 @@ def validate(data, registry, gate):
             graphs[stage][key] = sorted(edges)
             for name, spec in checks.items():
                 site = f"{where}.{name}"
-                exact(spec, ["scope", "rule"], site)
+                reuse = isinstance(spec, dict) and "reuse" in spec
+                exact(spec, ["scope", "rule"] + (["reuse"] if reuse else []), site)
                 label(spec["scope"], site)
-                validate_rule(spec["rule"], site, gate)
+                rule = spec["rule"]
+                validate_rule(rule, site, gate)
+                if reuse:
+                    demand(name not in edges.values(), site, "rerun joint checks on current provider observations")
+                    ATTEST["reuse_policy"](gate, spec, stage, signed)
+                if rule["kind"] == "specialist":
+                    demand(rule["skill"] in registry[key]["skills"], site,
+                           "include the assigned specialist in the guarantee's skills")
+                if rule["kind"] in ("implementation", "provenance"):
+                    demand(signed and stage != "merge", site, "require signed observations at an artifact stage")
+                if rule["kind"] == "implementation":
+                    proof = checks.get(rule["proof"])
+                    owners = {c["id"]: c["issuer"] for c in registry[key]["stages"][stage]}
+                    demand(isinstance(proof, dict) and isinstance(proof.get("rule"), dict)
+                           and proof["rule"].get("kind") == "proof" and owners[name] != owners[rule["proof"]],
+                           site, "link the named proof check to a different implementation observer")
     for stage, graph in graphs.items():
         try:
             tuple(TopologicalSorter(graph).static_order())
@@ -141,12 +167,30 @@ def extend(gate, repo, identity, registry, paths, stage, seeds, context):
         successor = gate["validate_policy"](manifest)
         validate(future, successor, gate)
         if gate["canonical_sha"]([manifest, future]) != context.get("successor_sha256"):
-            demand(future == data and registry.keys() == successor.keys() and all(
+            demand(gate["canonical_sha"](future) == gate["canonical_sha"](data) and registry.keys() == successor.keys() and all(
                 set(row["paths"]) <= set(successor[k]["paths"]) and row["skills"] == successor[k]["skills"]
                 and row["stages"] == successor[k]["stages"] for k, row in registry.items()), REGISTRY,
                 "the contract or selector changed. Restore the approved policy or have the protected controller "
                 "authorize the exact successor digest separately. The old obligations still apply")
     graph = graphs.get(stage, {})
+    discovered = None
+    if stage in data.get("dependency_stages", []):
+        observed = context.get("dependencies")
+        exact(observed, ("base", "candidate", "inputs"), "context.dependencies")
+        demand(all(observed[k] == identity[k] for k in ("base", "candidate")), "context.dependencies",
+               "recompute the source inventory for this base and combined commit")
+        discovered = observed["inputs"]
+        exact(discovered, graph, "dependencies.inputs")
+        changed = set(paths)
+        for key, inputs in discovered.items():
+            gate["array"](inputs, key, 8192)
+            for path in inputs:
+                label(path, key)
+                demand(not set(path.split("/")) & {"", ".", ".."}, key, "use exact repository-relative inputs")
+            demand(inputs == sorted(set(inputs)), key, "sort and deduplicate the input inventory")
+            indirect = changed.intersection(inputs)
+            if indirect:
+                seeds[key] = sorted(indirect.union(seeds.get(key, [])))
     patterns = data["coverage"].get(stage, [])
     demand(len(paths) * len(patterns) <= 4_000_000, REGISTRY, "split the change to fit the coverage comparison bound")
     matched = set().union(*seeds.values()) if seeds else set()
@@ -159,17 +203,31 @@ def extend(gate, repo, identity, registry, paths, stage, seeds, context):
         direct.update(graph)
     affected, required = closure(graph, direct)
     info = {"registry_sha256": gate["canonical_sha"](data),
-            "tools": {p.name: gate["sha"](p.read_bytes()) for p in [Path(__file__), HERE / "predicates.py"]},
+            "tools": {p.name: gate["sha"](p.read_bytes()) for p in [Path(__file__), HERE / "predicates.py",
+                     HERE / "systems.py", HERE / "attest.py"]},
             "invalidated": sorted(affected), "premises": sorted(required - affected),
             "contracts": {k: data["contracts"][k] for k in sorted(required)}}
+    if discovered is not None:
+        info["dependency_inputs_sha256"] = gate["canonical_sha"](discovered)
+    for node in info["contracts"].values():
+        for spec in node["stages"][stage]["checks"].values():
+            rule = spec["rule"]
+            if rule["kind"] == "specialist":
+                skill = rule["skill"]
+                tool = Path(SYSTEMS["specialist"](skill)["__file__"])
+                info["tools"][skill + "/check.py"] = gate["sha"](tool.read_bytes())
+    if "observers" in data:
+        ATTEST["prepare"](gate, repo, identity, info, registry, stage, context, data["observers"], graph)
     return info, required
 
 
-def check_facts(gate, spec, facts):
+def check_facts(gate, spec, facts, plan, group):
     rule = spec["rule"]
     kind = rule["kind"]
     if kind in CHECKS:
         return PREDICATES["evaluate"](rule, facts)
+    if kind in SYSTEMS["KINDS"]:
+        return SYSTEMS["evaluate"](gate, rule, facts, plan, group)
     extra = {"proof": ["theorem", "statement_sha256", "axioms", "toolchain"],
              "performance": ["metric", "unit", "workload_sha256", "value", "samples"]}
     exact(facts, ["report_sha256", *extra.get(kind, [])], kind)
@@ -204,13 +262,14 @@ def inspect(gate, plan, receipts, evidence):
         label_id = "/".join(key)
         demand(key in expected and key not in reports, label_id, "supply one observation per required result")
         receipt = expected[key]
-        spec = nodes[key[0]]["stages"][plan["stage"]]["checks"][key[1]]
+        group = nodes[key[0]]["stages"][plan["stage"]]["checks"]
+        spec = group[key[1]]
         demand(gate["sha"](raw) == receipt["evidence_sha256"] and
                all(row[k] == receipt[k] for k in ("plan_sha256", "issuer")) and
                row["scope"] == spec["scope"] and row["kind"] == spec["rule"]["kind"],
                label_id, "evidence bytes, identity, scope or kind differ. Reissue the exact required observation")
         try:
-            reports[key] = check_facts(gate, spec, row["facts"])
+            reports[key] = check_facts(gate, spec, row["facts"], plan, group)
         except ValueError as exc:
             problems.append(f"{label_id}: {str(exc).rstrip('.')}. Correct the affected contract or facts and rerun verify.")
             reports[key] = None

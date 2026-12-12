@@ -15,3 +15,5 @@ Find one decision that every feature author would otherwise have to get right. T
 For example, suppose a desktop renderer may call an IPC client but cannot load the main-process storage driver. A shared helper that re-exports the driver can violate that promise without a direct renderer-to-driver import. Exercise that path and an allowed renderer-to-IPC call before adopting the rule. A static dependency check still leaves runtime latency to a benchmark.
 
 Return the protected boundary, the command and tested candidate, the rejected and allowed cases, what remains unchecked, and whether enforcement is local, advisory, or required.
+
+For runtime permissions use `enforce-authority` at the point of effect. Check recipient-visible outputs separately with `protect-data-flow`, including diagnostics produced by an authorized operation.

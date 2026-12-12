@@ -112,3 +112,5 @@ From the NyeStack repository, run `python3 -B -m unittest discover -s tests -p t
 ## Compose several guarantees
 
 For a shared guarantee, use the [contract registry](../../compose-guarantees/references/contracts.md) with a protected joint observer. A trusted base containing `.nyestack/contracts.json` requires the matching installed `compose-guarantees` skill. The planner expands the affected contracts and adds their premises. For each required receipt pass an additional `--evidence FILE` containing the exact typed observation. Check origins and reports independently. Projects without this registry retain the original receipt protocol.
+
+For independently signed observations, discovered build inputs, deterministic reuse, artifact links and executable specialist checks, follow [systems enrollment](../../compose-guarantees/references/systems.md). An enrolled `observers` map requires authenticated bundles even if the caller supplies otherwise valid unsigned receipts.
