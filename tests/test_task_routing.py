@@ -238,6 +238,72 @@ class TaskRoutingTests(unittest.TestCase):
         notes = self.ok(*args)
         self.git("commit", "--amend", "-qm", "Candidate\n\n" + notes.strip())
 
+    def test_discovery_changes_dispatch_and_handoff_together(self):
+        """An updated brief must add its findings without losing controller assignments."""
+        self.start_repo()
+        self.task.write_text("Use measure-performance to compare the builds. " + PAYMENT)
+        task = ["--task", self.task, "--require", "test-contract"]
+        result = json.loads(self.ok(*self.scope("requirements"), *task))
+        self.assertEqual(result["required"], [RETRY, "measure-performance", "test-contract"])
+        self.assertIn("task_reason", result["reasons"][RETRY])
+        self.assertFalse(result["reasons"][RETRY]["assigned_by_operator"])
+        self.assertTrue(result["reasons"]["test-contract"]["assigned_by_operator"])
+        self.launch("--require", "test-contract")
+        args = self.scope("trailers") + task
+        for name in result["required"]:
+            args.extend(["--evidence", name + "=Replayed the assigned control."])
+        notes = self.ok(*args)
+        self.git("commit", "--amend", "-qm", "Combined checks\n\n" + notes.strip())
+        check = self.scope("check") + task + [
+            "--head", "HEAD", "--delivery-log", self.record, "--assignment", "job/12"
+        ]
+        self.assertTrue(json.loads(self.ok(*check))["task_delivery_verified"])
+        self.task.write_text("Use measure-performance to compare different builds. " + PAYMENT)
+        stale = self.call(*check)
+        self.assertEqual(stale.returncode, 2)
+        self.assertIn("different task", stale.stderr)
+        self.assertIn("dispatch", stale.stderr)
+
+    def test_task_selection_and_delivery_are_separate(self):
+        self.start_repo()
+        self.policy.write_text(json.dumps({"version": 1, "rules": []}))
+        self.task.write_text(PAYMENT)
+        self.annotate(RETRY)
+        args = self.scope("check") + ["--head", "HEAD", "--task", self.task]
+        result = json.loads(self.ok(*args))
+        self.assertEqual(result["required"], [RETRY])
+        self.assertFalse(result["task_delivery_verified"])
+        self.assertFalse(result["controller_delivery_verified"])
+
+    def test_controller_and_policy_obligations_survive_an_editorial_task(self):
+        self.start_repo()
+        self.policy.write_text(json.dumps({"version": 1, "rules": [
+            {"skill": "test-contract", "paths": ["note.txt"], "check": "handoff"}
+        ]}))
+        self.task.write_text("Proofread the p99 chart title.")
+        result = json.loads(self.ok(*self.scope("requirements"), "--task", self.task,
+                                    "--require", "verify-journey"))
+        self.assertEqual(result["required"], ["test-contract", "verify-journey"])
+
+    def test_newly_discovered_obligation_reopens_an_ordinary_handoff(self):
+        self.start_repo()
+        self.task.write_text("Proofread the latency and retry labels.")
+        self.launch("--ordinary")
+        check = self.scope("check") + [
+            "--task", self.task, "--head", "HEAD", "--delivery-log", self.record,
+            "--assignment", "job/12"
+        ]
+        self.assertEqual(json.loads(self.ok(*check))["required"], [])
+        self.task.write_text("Apply measure-performance to the recorded builds.")
+        missing = self.call(*check)
+        self.assertEqual(missing.returncode, 2)
+        self.assertIn("evidence coverage differs", missing.stderr)
+        self.assertIn("measure-performance", missing.stderr)
+        self.annotate("measure-performance")
+        self.assertIn("incorrect guide delivery", self.call(*check).stderr)
+        self.task.write_text("  ")
+        self.assertIn("task is empty", self.call(*check).stderr)
+
     def test_strict_acceptance_requires_record_even_for_an_ordinary_change(self):
         """A controller must attest that no guides were selected when the protected policy requires delivery."""
         self.start_repo()

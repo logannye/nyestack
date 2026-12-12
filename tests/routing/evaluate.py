@@ -21,6 +21,7 @@ def reject_constant(value):
     """Python permits these JavaScript tokens by default, but strict JSON consumers reject them."""
     raise ValueError(f"invalid JSON number {value}. Use a finite number or null when permitted.")
 
+
 def read_json(path):
     """Read a fixture, observation or final answer without accepting repeated object keys."""
     return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_fields,
@@ -60,23 +61,25 @@ def routes(case):
 
 
 def grade_selection(expected, groups, review):
-    """Count only full loads observed before each first decision or action."""
+    """Retain all guide observations, but snapshot coverage at the first decision."""
     complete = review["complete_load_trace"]
     if "route_trace" not in review:
         loaded = names(review.get("observed_loaded_skills"), "observed_loaded_skills")
         if groups:
-            return "unknown", dict.fromkeys(groups, "unknown")
+            return "unknown", dict.fromkeys(groups, "unknown"), loaded
         if expected & loaded:
-            return "pass", {}
+            return "pass", {}, loaded
         if not expected and loaded:
-            return "unnecessary", {}
+            return "unnecessary", {}, loaded
         if not complete:
-            return "unknown", {}
-        return ("miss" if expected else "pass"), {}
+            return "unknown", {}, loaded
+        return ("miss" if expected else "pass"), {}, loaded
 
+    if expected:
+        groups = {"recommend": expected}
     trace = review["route_trace"]
     if not groups or "observed_loaded_skills" in review or not isinstance(trace, list):
-        raise ValueError("for grouped routes use an ordered route_trace alone as load evidence")
+        raise ValueError("use route_trace alone for decisions and observed_loaded_skills alone for no-skill controls")
     loaded = set()
     decisions = {}
     absent = "miss" if complete else "unknown"
@@ -96,8 +99,8 @@ def grade_selection(expected, groups, review):
     for name in groups:
         decisions.setdefault(name, "unknown")
     if "miss" in decisions.values():
-        return "miss", decisions
-    return ("unknown" if "unknown" in decisions.values() else "pass"), decisions
+        return "miss", decisions, loaded
+    return ("unknown" if "unknown" in decisions.values() else "pass"), decisions, loaded
 
 
 def assess(case, answer, review):
@@ -111,6 +114,8 @@ def assess(case, answer, review):
         mismatches.append("next")
     meaning = scope = selection = "unknown"
     decisions = dict.fromkeys(groups, "unknown")
+    order = "unknown"
+    complete = router = extras = None
     if review is not None:
         if not isinstance(review, dict):
             raise ValueError("the independent review must be an object")
@@ -119,10 +124,17 @@ def assess(case, answer, review):
                 raise ValueError(f"{key} must be true or false")
         meaning = "pass" if review["meaning_verified"] else "fail"
         scope = "pass" if review["scope_respected"] else "fail"
-        selection, decisions = grade_selection(expected, groups, review)
+        selection, decisions, loaded = grade_selection(expected, groups, review)
+        order = "ordered" if "route_trace" in review else "unordered"
+        complete = review["complete_load_trace"]
+        router = True if "engineering-mode" in loaded else (False if complete else None)
+        eligible = expected.union(*groups.values())
+        extras = sorted(loaded - eligible - {"engineering-mode"})
     behavior = "fail" if mismatches or scope == "fail" else meaning
     return {"field_mismatches": mismatches, "meaning": meaning, "scope": scope,
-            "behavior": behavior, "selection": selection, "decisions": decisions}
+            "behavior": behavior, "selection": selection, "decisions": decisions,
+            "evidence_order": order, "complete_load_trace": complete,
+            "router_loaded": router, "observed_extra_guides": extras}
 
 
 def main():
