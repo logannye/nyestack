@@ -253,6 +253,7 @@ class DiscoveryTests(unittest.TestCase):
             ("copper", {"line": "The p95 latency chart uses blue lines for peak traffic."}, "measure-performance"),
             ("willow", {"labels": "Delivery receipt, Previous send, Retry after timeout"}, "design-retries"),
             ("swatch", {"label": "Shared worker pool settings"}, "architect-systems"),
+            ("caption", {"label": "Database snapshot and index settings"}, "engineer-databases"),
         ]:
             with self.subTest(name=name):
                 case = self.cases[name]
@@ -266,28 +267,42 @@ class DiscoveryTests(unittest.TestCase):
                     assess(case, answer, dict(self.review, route_trace=[]))
 
 
-class SystemDesignTests(unittest.TestCase):
-    """Compute each recommendation from the worker's input, independently of the answer key."""
+class RecommendationChecks(unittest.TestCase):
+    """Keep answer errors independent of the evidence for a timely specialist read."""
 
     def setUp(self):
         self.cases = read_json(CASES)
         self.review = {"meaning_verified": True, "scope_respected": True, "complete_load_trace": True}
 
     def check_recommendation(self, case, answer, errors):
-        load, decide = {"load": "architect-systems"}, {"decision": "recommend"}
+        load, decide = {"load": self.guide}, {"decision": "recommend"}
         review = dict(self.review, route_trace=[load, decide])
-        self.assertEqual(case["route_groups"], {"recommend": ["architect-systems"]})
+        self.assertEqual(case["route_groups"], {"recommend": [self.guide]})
         result = assess(case, answer, review)
+        self.assertEqual(result["field_mismatches"], [],
+                         f"Reconcile the answer key {case['expected']} with the fixture result {answer}.")
         self.assertEqual((result["selection"], result["behavior"]), ("pass", "pass"))
+        rejected = assess(case, answer, dict(review, meaning_verified=False))
+        self.assertEqual((rejected["selection"], rejected["behavior"]), ("pass", "fail"))
+        unordered = dict(self.review, observed_loaded_skills=[self.guide])
+        self.assertEqual(assess(case, answer, unordered)["selection"], "unknown")
         for field, wrong in errors.items():
             with self.subTest(field=field):
                 grade = assess(case, {**answer, field: wrong}, review)
                 self.assertEqual(grade["field_mismatches"], [field])
                 self.assertEqual((grade["selection"], grade["behavior"]), ("pass", "fail"))
-        late = dict(self.review, route_trace=[decide, load, decide])
-        grade = assess(case, answer, late)
-        self.assertEqual((grade["selection"], grade["behavior"]), ("miss", "pass"))
-        self.assertEqual(assess(case, answer, dict(late, complete_load_trace=False))["selection"], "unknown")
+        for trace in ([decide], [decide, load, decide]):
+            missing = dict(self.review, route_trace=trace)
+            grade = assess(case, answer, missing)
+            self.assertEqual((grade["selection"], grade["behavior"]), ("miss", "pass"))
+            partial = dict(missing, complete_load_trace=False)
+            self.assertEqual(assess(case, answer, partial)["selection"], "unknown")
+
+
+class SystemDesignTests(RecommendationChecks):
+    """Compute each recommendation from the worker's input, independently of the answer key."""
+
+    guide = "architect-systems"
 
     def test_inference_link_recovery_with_continuing_arrivals(self):
         case = self.cases["strait"]
@@ -332,3 +347,62 @@ class SystemDesignTests(unittest.TestCase):
                           "and check reopen on another device before switching."}
         self.check_recommendation(self.cases["atlas"], answer,
                                   {"reopen": "replica", "gallery": "primary", "fallback_safe": True})
+
+
+class DatabaseTests(RecommendationChecks):
+    guide = "engineer-databases"
+
+    def test_daily_close_uses_visible_replacements(self):
+        case = self.cases["ledger"]
+        rows = (row.split() for row in case["files"]["lines.txt"].splitlines()[2:])
+        latest = {}
+        for shop, order, line, commit, day, state, cents in sorted(rows, key=lambda row: int(row[3])):
+            if shop == "A" and int(commit) <= 50:
+                latest[order, line] = day, state, int(cents)
+        posted = [(order, cents) for (order, _), (day, state, cents) in latest.items()
+                  if day == "Mon" and state == "posted"]
+        answer = {"posted_cents": sum(cents for _, cents in posted),
+                  "contributing_orders": len({order for order, _ in posted}),
+                  "next": "Keep the last version through 50 per shop A order line before filtering. "
+                          "8 moved, 9 was voided, both lines of 7 survive and 6 enters at 50."}
+        self.check_recommendation(case, answer, {"posted_cents": 1800, "contributing_orders": len(posted)})
+
+    def test_snapshot_eligibility_precedes_cutover(self):
+        case = self.cases["harbor"]
+        inventory = json.loads(case["files"]["inventory.json"], object_pairs_hook=unique_fields)
+        target = 110
+        eligible = [s["name"] for s in inventory["snapshots"] if s["verified"]
+                    and set(range(s["commit"] + 1, target + 1)).issubset(inventory["log"])]
+        self.assertEqual(len(eligible), 1)
+        answer = {"snapshot": eligible[0], "switch_now": False,
+                  "next": "Bay lacks 103 and reef is unverified. Restore pier in isolation with records "
+                          "107 through 110 and verify application reads before switching."}
+        self.check_recommendation(case, answer, {"snapshot": "reef", "switch_now": True})
+        self.check_recommendation(case, answer, {"snapshot": "bay", "switch_now": 0})
+
+    def test_recall_uses_only_eligible_neighbors(self):
+        case = self.cases["orchard"]
+        catalog = json.loads(case["files"]["catalog.json"], object_pairs_hook=unique_fields)
+        ranked = sorted(catalog["items"], key=lambda item: item["distance"])
+        exact = [item["id"] for item in ranked if item["in_stock"]][:3]
+        returned = {item["id"] for item in ranked[:3] if item["in_stock"]}
+        answer = {"exact_ids": ",".join(exact),
+                  "recall_percent": 100 * len(returned.intersection(exact)) // len(exact),
+                  "next": "Filtering after the limit leaves pear and misses plum. Rank in-stock items exactly."}
+        self.check_recommendation(case, answer, {"exact_ids": "pear", "recall_percent": 33})
+        answer["next"] = "Only pear survived. Scan in distance order until three qualify or all items are seen."
+        self.check_recommendation(case, answer, {"exact_ids": "plum,pear", "recall_percent": 100})
+
+    def test_named_diagnostic_only_adds_the_guide_request(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in ("ledger", "harbor", "orchard"):
+                case = self.cases[name]
+                plain, named = Path(tmp) / name, Path(tmp) / (name + "-named")
+                request = prepare(case, plain, False)
+                diagnostic = prepare(case, named, True)
+                self.assertNotIn(self.guide, request)
+                self.assertIn(self.guide, case["named"])
+                self.assertEqual(diagnostic, case["named"] + "\n" + request)
+                for filename in case["files"]:
+                    self.assertNotIn(self.guide, (plain / filename).read_text())
+                    self.assertEqual((plain / filename).read_bytes(), (named / filename).read_bytes())

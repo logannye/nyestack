@@ -122,6 +122,9 @@ class SkillRoutesTests(unittest.TestCase):
             ("enforce-lint-rules", "enforce-architecture"),
             ("review-readability", "enforce-lint-rules"),
         ]
+        for neighbor in ("architect-systems", "model-domain", "design-concurrency",
+                         "measure-performance", "migrate-interface", "rehearse-recovery"):
+            pairs.extend([("engineer-databases", neighbor), (neighbor, "engineer-databases")])
         for source, neighbor in pairs:
             with self.subTest(source=source, neighbor=neighbor):
                 self.assertIn(f"`{neighbor}`", idx[source]["distinguish"])

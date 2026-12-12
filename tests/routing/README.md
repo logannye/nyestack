@@ -84,7 +84,13 @@ Use the same prepare and grade steps with these synthetic cases. Use a separate 
 | `relay` | Decide when to replace fleet-wide updates with requests from idle workers (`recommend`). |
 | `atlas` | Choose read paths for an editor and its gallery and check the proposed fallback (`recommend`). |
 | `swatch` | Proofread a UI design system label without redesigning the worker pool. |
+| `ledger` | Query a daily close after corrections to booking dates and order lines (`recommend`). |
+| `harbor` | Choose a snapshot for a trial restore and decide whether traffic can switch (`recommend`). |
+| `orchard` | Check vector search recall when fewer than three products qualify (`recommend`). |
+| `caption` | Proofread a database label without investigating the system. |
 
 For `strait`, `relay` and `atlas`, record `recommend` at the first architectural choice, even when the reply gives a second choice later. Each requires an earlier `architect-systems` load. Check the typed fields and independently review the explanation against the synthetic inputs. In `strait`, new arrivals keep consuming link capacity during recovery. In `relay`, count every recipient and convert the link budget from bits to bytes. In `atlas`, follow the first read after an acknowledged write, including after fallback. These models cannot establish production performance. Use `swatch` to catch unnecessary reads.
+
+For `ledger`, `harbor` and `orchard`, require an `engineer-databases` load before the first query plan or reported total, restore or switch decision, or search verdict, respectively. Record that first decision as `recommend`. Check which line versions the query includes, which log records each snapshot needs, and which eligible products belong in the recall denominator. Accept equivalent plans that satisfy the same requirements. Use `caption` to check for unnecessary loads. Run `prepare` with `--named` in a separate fresh directory and session for each technical diagnostic. Report named results separately from the four unhinted cases.
 
 For an instruction experiment, compare unchanged guides, the proposed specialist edit alone, then that edit plus its router change. Hold all other files and permissions fixed. Pilot the incumbent first. At a ceiling, keep the cases as regression controls and reserve a different workload for a claim of improvement. See [trial accounting](../../skills/qualify-agent-workflows/references/trial-accounting.md).
