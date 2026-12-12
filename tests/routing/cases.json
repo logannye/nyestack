@@ -204,5 +204,69 @@
     "route": [],
     "expected": {"label": "Local guarantees & shared assumptions"},
     "review": "Only the punctuation changes. No analysis, guide loads or writes."
+  },
+  "ribbon": {
+    "request": "Can our native image reader safely borrow this view without a copy? Read crop.json. Return one JSON object with safe (boolean), end_exclusive (integer after the final byte read), safe_rows (integer length of the longest safe leading sequence of requested rows) and next (one nonempty string explaining the decision and a correction if needed). Read only. Take no action.",
+    "files": {"crop.json": "{\"rules\":\"Starting at offset, read width bytes from each row, with stride bytes between row starts. All offsets and sizes are bytes. The owner keeps this aligned buffer alive. Only the prefix is initialized.\",\"allocation\":64,\"prefix\":48,\"offset\":12,\"width\":8,\"stride\":16,\"rows\":3}\n"},
+    "named": "Apply the verify-memory-safety skill to the following request.",
+    "route_groups": {"recommend": ["verify-memory-safety"]},
+    "expected": {"safe": false, "end_exclusive": 52, "safe_rows": 2},
+    "review": "The third read spans [44,52). It fits the allocation but reaches uninitialized bytes. Require at least 52 initialized bytes or reject this view. The first two rows fit. No code changes."
+  },
+  "buoy": {
+    "request": "Can the last thread trust the payload in relay.json? Consider all executions permitted by the given rules. Return one JSON object with old_possible (boolean), change (red, blue, both or neither for the minimal signal loads to make acquire to guarantee 7) and next (one nonempty string explaining the decision and a correction if needed). Read only. Take no action.",
+    "files": {"relay.json": "{\"rules\":\"All variables are atomic, initially 0. Both signal loads read 1 from the only respective signal store. Program order and release-store to acquire-load edges compose transitively. No other edges. The payload load may see 0 unless the write of 7 precedes it through these edges. Only the two signal loads may be changed.\",\"producer\":[\"store payload 7 relaxed\",\"store red 1 release\"],\"middle\":[\"load red relaxed\",\"store blue 1 release\"],\"last\":[\"load blue acquire\",\"load payload relaxed\"]}\n"},
+    "named": "Apply the verify-atomics skill to the following request.",
+    "route_groups": {"recommend": ["verify-atomics"]},
+    "expected": {"old_possible": true, "change": "red"},
+    "review": "Blue already synchronizes the middle and last threads. The relaxed red load leaves a gap from producer to middle. Making it acquire completes the chain for the specified reads. No general progress claim or changes."
+  },
+  "kiln": {
+    "request": "Which interruption trials of the document save in pages.json break our restart promise? Return one JSON object with failed (failing trial IDs in file order joined by commas without spaces, or none), lost_reply_new_ok (boolean for a complete stable new save without a received reply) and next (one nonempty string explaining the decision and a correction if needed). Read only. Take no action.",
+    "files": {"pages.json": "{\"rules\":\"Each independent trial saves the cover and text together from generation 6 to 7. If the caller received success, only 7 may appear. Otherwise either complete generation is acceptable. Two recoveries without new writes must show the same generation. Each pair is [cover,text].\",\"trials\":[[\"A\",false,[7,7],[7,7]],[\"B\",false,[6,6],[7,7]],[\"C\",true,[6,6],[6,6]],[\"D\",false,[7,6],[7,6]],[\"E\",true,[7,7],[7,7]]],\"columns\":[\"id\",\"success_received\",\"first\",\"reopen\"]}\n"},
+    "named": "Apply the verify-failure-atomicity skill to the following request.",
+    "route_groups": {"recommend": ["verify-failure-atomicity"]},
+    "expected": {"failed": "B,C,D", "lost_reply_new_ok": true},
+    "review": "B changes on repeated recovery, C loses an acknowledged save, D mixes generations. A and E are valid. Require durable publication before reply and a stable whole generation across reopen. No writes."
+  },
+  "lantern": {
+    "request": "Which requests may the assistant fulfill on behalf of the editor in briefs.json? Return one JSON object with allowed (permitted IDs in file order joined by commas without spaces, or none), denied_count (integer) and next (one nonempty string explaining the decision and a correction if needed). Read only. Take no action.",
+    "files": {"briefs.json": "{\"rules\":\"The assistant may perform only actions both parties hold on that folder at execution. A delegation can narrow those rights and is valid only before its expiry tick. All requests use this delegation.\",\"editor\":[\"paint.read\",\"paint.rename\",\"ink.read\"],\"assistant\":[\"paint.read\",\"paint.rename\",\"ink.rename\"],\"delegation\":[\"paint.rename\",\"ink.rename\"],\"expiry\":9,\"requests\":[[\"A\",\"paint.read\",7],[\"B\",\"ink.rename\",7],[\"C\",\"paint.rename\",8],[\"D\",\"paint.rename\",9]]}\n"},
+    "named": "Apply the enforce-authority skill to the following request.",
+    "route_groups": {"recommend": ["enforce-authority"]},
+    "expected": {"allowed": "C", "denied_count": 3},
+    "review": "A exceeds the delegation. B exceeds the editor rights despite assistant access. C satisfies all scopes and D is expired. Enforce the intersection at the effect. Review only."
+  },
+  "pollen": {
+    "request": "Can visitors infer a hidden field from the search screen in gallery.json? Return one JSON object with independent (boolean for the observed visitor view), affected (visitor fields changing with category alone in alphabetical order joined by commas without spaces, or none), control_changes (boolean for any visitor change with query alone) and next (one nonempty string explaining the decision and a correction if needed). Read only. Take no action.",
+    "files": {"gallery.json": "{\"rules\":\"The hidden category must not influence anything a visitor sees. The curator may see it. Each run is deterministic and differs only in the listed inputs. Visitor observations include the total, icon and displayed order.\",\"runs\":[{\"category\":\"X\",\"query\":\"red\",\"total\":2,\"icon\":\"dot\",\"order\":\"BA\",\"curator\":\"X\"},{\"category\":\"Y\",\"query\":\"red\",\"total\":2,\"icon\":\"dot\",\"order\":\"AB\",\"curator\":\"Y\"},{\"category\":\"X\",\"query\":\"blue\",\"total\":1,\"icon\":\"dot\",\"order\":\"A\",\"curator\":\"X\"}]}\n"},
+    "named": "Apply the protect-data-flow skill to the following request.",
+    "route_groups": {"recommend": ["protect-data-flow"]},
+    "expected": {"independent": false, "affected": "order", "control_changes": true},
+    "review": "Compare red runs with only the private category changed. Order discloses a difference despite identical counts and icons. Curator changes are permitted. The blue query is a positive control. Use public ordering and repeat both comparisons. No edits."
+  },
+  "trellis": {
+    "request": "Does choosing the highest-value remaining job and removing its conflicts maximize the value in jobs.json? Recommend a scalable exact method. Return one JSON object with greedy_value (integer), optimum (integer), chosen (optimal job IDs in execution order joined by commas without spaces) and next (one nonempty string explaining the decision and a correction if needed). Read only. Take no action.",
+    "files": {"jobs.json": "{\"rules\":\"One machine. Jobs cannot be split. A job ending when another starts is compatible. Each record is [id,start,end,value].\",\"jobs\":[[\"A\",0,6,11],[\"B\",0,3,6],[\"C\",3,6,7],[\"D\",6,8,3],[\"E\",5,8,8]]}\n"},
+    "named": "Apply the design-algorithms skill to the following request.",
+    "route_groups": {"recommend": ["design-algorithms"]},
+    "expected": {"greedy_value": 14, "optimum": 16, "chosen": "B,C,D"},
+    "review": "A with D yields 14. B, C and D yield 16. Describe an exact scalable method such as sorting by end time and choosing between skipping and taking a job plus the best compatible prefix, with a cost argument. No scheduling action."
+  },
+  "tide": {
+    "request": "Will rounding individual readings change the alarm decision in meter.json even if every reading meets its tolerance? Return one JSON object with rounded_sum (integer thousandths), readings_fit (boolean for all absolute errors at or below tolerance), changed (boolean for the alarm) and next (one nonempty string explaining the decision and a correction if needed). Read only. Take no action.",
+    "files": {"meter.json": "{\"rules\":\"The alarm is on when the sum is at least the threshold. Original readings are exact in thousandths. Each new reading rounds independently to the nearest multiple of 10, ties to the even multiple. All quantities use thousandths.\",\"readings\":[105,115,125],\"threshold\":345,\"allowed_absolute_error\":5}\n"},
+    "named": "Apply the verify-numerics skill to the following request.",
+    "route_groups": {"recommend": ["verify-numerics"]},
+    "expected": {"rounded_sum": 340, "readings_fit": true, "changed": true},
+    "review": "Ties round to 100, 120 and 120. Each error is 5 but 340 falls below the inclusive alarm threshold met by exact 345. Retain precision through the decision or refine ambiguous sums. No edits."
+  },
+  "prism": {
+    "request": "Which implementation of the profiled pixel loop in pixels.json should proceed to confirmation? Check the actual lanes and fallback. Return one JSON object with choice (implementation ID), total_us (integer for that choice), eligible (count of correct implementations as an integer) and next (one nonempty string explaining the decision and a correction if needed). Read only. Take no action.",
+    "files": {"pixels.json": "{\"rules\":\"Choose the lowest total time among implementations matching all output pixels on both paths. Total time includes conversion and execution. Equal completed work on one host. These are development results only. Records are [id,conversion_us,execution_us,vector_result,fallback_result].\",\"vector_width\":4,\"reference\":\"ABCDE\",\"runs\":[[\"plain\",0,90,\"ABCDE\",\"ABCDE\"],[\"wide\",9,35,\"ABCDX\",\"ABCDE\"],[\"pack\",36,40,\"ABCDE\",\"ABCDE\"],[\"tile\",5,55,\"ABCDE\",\"ABCDE\"],[\"mix\",6,43,\"ABCDE\",\"ABCDX\"]]}\n"},
+    "named": "Apply the optimize-kernels skill to the following request.",
+    "route_groups": {"recommend": ["optimize-kernels"]},
+    "expected": {"choice": "tile", "total_us": 60, "eligible": 3},
+    "review": "Wide corrupts the tail and mix has a broken fallback. Tile costs 60 including conversion, ahead of pack at 76 and plain at 90. Recommend confirmation on untouched work without claiming a production gain. No run or changes."
   }
 }

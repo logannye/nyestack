@@ -14,3 +14,7 @@ Start with the combination whose failure would matter most. Exercise the release
 For a newly added enum value, a new reader can still read previous records while a supported rollback reader rejects a record emitted by the new writer. Test that direction if new records survive rollback, even when the current repository has migrated every call site.
 
 Report confirmed impacts, cleared combinations and their evidence, unresolved material consumers, and the cheapest change or release ordering that would address an observed incompatibility.
+
+For a changed producer, inventory reads, writes, transfers, capabilities, emitted effects and properties relied on by other components. Include consumers whose code stayed fixed. Check the [joint observations](../compose-guarantees/references/systems.md) on the combined tree.
+
+For a closed set of plain Python files with simple absolute imports, [collect the union of imports](scripts/collect_imports.py) from the base and the combined candidate. Install `engineering-mode` alongside this skill. Treat dynamic imports, generated files, external packages and unsupported inputs as unresolved until a trusted build inventory covers them.

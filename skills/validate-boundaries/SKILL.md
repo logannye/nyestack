@@ -16,4 +16,6 @@ Trace one real value from its external representation to the first decision that
 
 For an inventory API and a CSV import, use the same item with an explicit quantity of zero, an omitted quantity, and an unsupported unit. Zero must survive normalization if the contract allows an item with no stock. The omission and error follow their own documented paths.
 
+When a wire value represents a unit or a validated state, decode it through the same checked constructor used by local callers. Include old records, generated decoders and foreign adapters. For four-byte records, eight bytes can become two elements. Reject nine bytes before integer division hides the remainder. Check sign, target width and overflow before casting or multiplying. Confirm that a raw byte count cannot substitute for the validated count and that malformed inputs leave the recipient unchanged.
+
 Hand back the boundary owner, the verified cases and adapter versions, and any decision about data meaning that remains unresolved.

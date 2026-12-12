@@ -41,7 +41,10 @@ jobs:
         run: |
           command -v lsof
           command -v git
+          command -v ssh-keygen
           python3 -B -m unittest discover -s tests -v
+      - name: Compile accepted and rejected Rust consumer fixtures on hosted CI
+        run: python3 -IB tests/check_type_contracts.py --hosted
       - name: Check project instructions in a clean checkout
         run: python3 -B skills/engineering-mode/scripts/adopt.py check --root .
       - name: Replay the public fleet exercises
@@ -68,3 +71,7 @@ jobs:
           python3 -B "$GITHUB_WORKSPACE/tests/check_skill_package.py" "$arena"
           python3 -I -B "$HOME/.agents/skills/engineering-mode/scripts/try_gate.py"
           python3 -I -B "$HOME/.agents/skills/engineering-mode/scripts/try_composition.py"
+          python3 -IB "$HOME/.agents/skills/engineering-mode/scripts/try_specialists.py" > "$arena/codex-checks.json"
+          python3 -IB "$HOME/.claude/skills/engineering-mode/scripts/try_specialists.py" > "$arena/claude-checks.json"
+          cmp "$arena/codex-checks.json" "$arena/claude-checks.json"
+          cat "$arena/codex-checks.json"

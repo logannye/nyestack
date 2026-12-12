@@ -156,6 +156,8 @@ def build_plan(repo, base, head, candidate, stage, context, required):
     if isinstance(context, dict) and "successor_sha256" in context:
         keys.add("successor_sha256")
         check_digest(context["successor_sha256"], "context.successor_sha256")
+    if isinstance(context, dict):
+        keys.update(context.keys() & {"runs", "dependencies"})
     fields(context, keys, "context")
     require(isinstance(context["target"], str) and 0 < len(context["target"]) <= 512 and
             all(c.isprintable() for c in context["target"]) and context["target"].strip(), "context.target",
@@ -195,6 +197,11 @@ def build_plan(repo, base, head, candidate, stage, context, required):
         contracted, dependencies = composition()["extend"](globals(), repo, identity, registry, paths, stage, seeds, context)
         if dependencies:
             skills.add("compose-guarantees")
+    if "dependencies" in context:
+        require(contracted and "dependency_inputs_sha256" in contracted, "context.dependencies",
+                "enable dependency discovery at this stage in the trusted registry")
+    if "runs" in context:
+        require(contracted and "observers" in contracted, "context.runs", "enroll independent observers in the base")
     for key, row in entries:
         if key in seeds or key in dependencies:
             selected.append({"guarantee": key, "changed_paths": seeds.get(key, []), "assigned": key in required})
@@ -210,8 +217,15 @@ def build_plan(repo, base, head, candidate, stage, context, required):
     return {**body, "plan_sha256": canonical_sha(body)}
 
 
-def decide(plan, receipts, evidence=()):
+def decide(plan, receipts, evidence=(), attestations=()):
     receipts = list(receipts)
+    origins = {}
+    if "observers" in plan.get("composition", {}):
+        require(not receipts and next(iter(evidence), None) is None, "observers",
+                "signed policy requires --attestation instead of raw receipts or evidence")
+        receipts, evidence, origins = composition()["ATTEST"]["authenticate"](globals(), plan, attestations)
+    else:
+        require(next(iter(attestations), None) is None, "attestations", "first enroll observers in the trusted base")
     expected = {(r["guarantee"], r["check"]): r["issuer"] for r in plan["obligations"]}
     seen, problems = set(), []
     for i, row in enumerate(receipts):
@@ -242,6 +256,7 @@ def decide(plan, receipts, evidence=()):
         problems.append("Unexpected typed evidence. Enroll a contract registry before relying on these checks.")
     verdict = "hold" if problems else "pass" if expected else "not-applicable"
     return {"verdict": verdict, "plan_sha256": plan["plan_sha256"], "problems": problems,
+            **({"authenticated": origins} if origins else {}),
             **({"observations": reports} if reports else {})}
 
 
@@ -268,6 +283,7 @@ def main(argv=None):
         args.add_argument("--stage", choices=STAGES, required=True)
         args.add_argument("--require-guarantee", action="append", default=[])
         if command == "verify":
+            args.add_argument("--attestation", action="append", default=[])
             args.add_argument("--evidence", action="append", default=[])
             args.add_argument("--receipt", action="append", default=[])
     args = parser.parse_args(argv)
@@ -279,10 +295,12 @@ def main(argv=None):
             return 0
         require(len(args.receipt) <= 4096, "--receipt", "split this assignment; at most 4096 receipts are accepted")
         require(len(args.evidence) <= 4096, "--evidence", "split this assignment. Supply at most 4096 observations")
-        result = decide(plan, (read_json(name) for name in args.receipt), observations(args.evidence))
+        require(len(args.attestation) <= 256, "--attestation", "split the signed assignment")
+        result = decide(plan, (read_json(name) for name in args.receipt), observations(args.evidence),
+                        observations(args.attestation))
         print(json.dumps(result, indent=2, sort_keys=True))
         return {"pass": 0, "hold": 1, "not-applicable": 3}[result["verdict"]]
-    except (ValueError, OSError, subprocess.TimeoutExpired) as exc:
+    except (ValueError, OSError, RecursionError, subprocess.TimeoutExpired) as exc:
         print(f"NYE-VERIFY-001: {exc}. Fix the named input and rerun {args.action} with trusted inputs.", file=sys.stderr)
         return 2
 

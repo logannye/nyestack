@@ -59,3 +59,5 @@ When implementing a repeatable workflow, wire the affected checks into the proje
 If asked to generate a project-local verification skill, include discoverable frontmatter, actual covered paths and commands, and instructions for interpreting failures and refreshing the evidence. Run that workflow once from its documented entry point. In the handoff, say what the caller can rely on, for which revision and assumptions, what remains open, and how to rerun the check.
 
 This workflow builds on [Cursor's formal verification skill](https://github.com/cursor/plugins/blob/main/pstack/skills/create-formal-verification-skill/SKILL.md).
+
+For machine arithmetic and decision thresholds use `verify-numerics`. For a release, require a separate implementation check covering the actual entry point and build. A [signed implementation observation](../compose-guarantees/references/systems.md) records its strength and links to the named proof.

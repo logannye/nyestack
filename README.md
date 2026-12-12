@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 60 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 68 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
 
@@ -65,6 +65,13 @@ python3 -I -B "$HOME/.agents/skills/engineering-mode/scripts/try_gate.py"
 python3 -I -B "$HOME/.agents/skills/engineering-mode/scripts/try_composition.py"
 ```
 
+**Try the eight systems checks.** Each [specialist](#check-low-level-behavior) includes an executable example with a correct and a defective observation. The installed rehearsal checks both outcomes. To use these checks on your code, follow the [systems enrollment guide](skills/compose-guarantees/references/systems.md) and connect an independent observer.
+
+```sh
+python3 -IB "$HOME/.agents/skills/engineering-mode/scripts/try_specialists.py"
+python3 -IB "$HOME/.agents/skills/engineering-mode/scripts/try_specialists.py" design-algorithms --inputs
+```
+
 **Try it in this repository.** From a clean Git checkout of NyeStack, run the command below with Python 3.10+ and Git. It exercises the real CLI against a faulty committed change, a local repair, the submitted repair and stale evidence. The same suite runs the model, storage, scheduling and packaging exercises. Hosted Linux additionally runs the [pinned Lean and TLC checks](examples/verification/formal/README.md) and compares 104 cases from the actual Python decision with Lean. Duplicate and extra receipts are two documented cases where the production gate is stricter.
 
 ```sh
@@ -83,7 +90,7 @@ The skills CLI requires Node.js 22.20 or later and Git. Choose a personal instal
 
 ### Install globally for Codex and Claude Code
 
-Run this once to install all 60 skills for both agents. Rerun it to update the collection from GitHub.
+Run this once to install all 68 skills for both agents. Rerun it to update the collection from GitHub.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
@@ -229,6 +236,19 @@ The [fleet guide](docs/fleet-guide.md) follows a search service from a disputed 
 | [validate-workflow](skills/validate-workflow/SKILL.md) | Observe whether a new user can succeed and recover from a common error. |
 | [compare-designs](skills/compare-designs/SKILL.md) | Compare candidates with the incumbent under the same rubric and budget. |
 | [design-rust-systems](skills/design-rust-systems/SKILL.md) | Decide where Rust belongs, define ownership and resource bounds, and check the component under production load. |
+
+### Check low-level behavior
+
+| Skill | Use it to |
+|---|---|
+| [verify-memory-safety](skills/verify-memory-safety/SKILL.md) | Trace ownership, bounds and reclamation across unsafe calls, borrowed buffers and cancellation. |
+| [verify-atomics](skills/verify-atomics/SKILL.md) | Check atomic publication and visibility against the language memory model. |
+| [verify-failure-atomicity](skills/verify-failure-atomicity/SKILL.md) | Check durable outcomes when writes or recovery stop partway through. |
+| [enforce-authority](skills/enforce-authority/SKILL.md) | Limit who can act on which resource and when that permission must still hold. |
+| [protect-data-flow](skills/protect-data-flow/SKILL.md) | Check what private values can change across public and authorized channels. |
+| [design-algorithms](skills/design-algorithms/SKILL.md) | Choose an algorithm and establish what it may discard, how much work it does and why. |
+| [verify-numerics](skills/verify-numerics/SKILL.md) | Check machine arithmetic, approximation error and threshold decisions. |
+| [optimize-kernels](skills/optimize-kernels/SKILL.md) | Optimize hot paths, layout, vector tails and device transfers with a correct fallback. |
 
 ### Draw, render and interact with a model
 

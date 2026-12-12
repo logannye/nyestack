@@ -31,3 +31,5 @@ Write the best possible caller time beside a proposed speedup. If parsing costs 
 For example, an ingestion worker can bound memory by admitting batches against a byte budget that covers decoded output as well as input. If the producer retains its input until acknowledgment, account for its lifetime and any additional copies. Exercise a small input with the largest permitted expansion. Admit it when capacity is available, and verify the documented rejection or backpressure when capacity is exhausted. Check that cancellation releases the reservation once the work has actually stopped using the memory.
 
 Return the language decision and why, interface and resource budget, measured results or planned checks, and the criterion for keeping, revising, or rolling back the change. For completed checks, give the source revision, platform, build features and evidence. Name unresolved gates before making a production claim.
+
+For unsafe or foreign operations use `verify-memory-safety` to account for every borrower and the last permitted use. Use `verify-atomics` for memory ordering and `optimize-kernels` when the bottleneck is a specific computation.

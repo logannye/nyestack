@@ -28,3 +28,5 @@ When the result will gate future changes, freeze an absolute product budget and 
 A candidate can lower p99 among completed requests by dropping slow requests. Compare its completion and timeout rates at the same offered load before crediting the latency change.
 
 Hand back the decision, observed effect and uncertainty, workload and accounting, bottleneck evidence, and a rerunnable command or run record. Qualify any result that only covers a local fixture or a single exploratory run.
+
+Use `design-algorithms` to reduce the work and `optimize-kernels` for a measured hot loop. Recheck numeric decisions with `verify-numerics` when precision or evaluation order changes. A throughput gate must account for every offered operation, including rejections and timeouts.
