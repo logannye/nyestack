@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 87 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 92 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
 
@@ -98,7 +98,7 @@ The skills CLI requires Node.js 22.20 or later and Git. Choose a personal instal
 
 ### Install globally for Codex and Claude Code
 
-Run this once to install all 87 skills for both agents. Rerun it to update the collection from GitHub.
+Run this once to install all 92 skills for both agents. Rerun it to update the collection from GitHub.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
@@ -288,6 +288,24 @@ In the [agent evaluation example](skills/evaluate-reasoning-agents/references/re
 ```sh
 cd skills/evaluate-reasoning-agents
 python3 -IB scripts/replay.py examples/plan.json examples/runs.json
+```
+
+### Develop and test mathematical results
+
+| Skill | Use it to |
+|---|---|
+| [develop-learning-theory](skills/develop-learning-theory/SKILL.md) | Prove what can be learned under a stated sampling model. |
+| [validate-probabilistic-inference](skills/validate-probabilistic-inference/SKILL.md) | Check posterior computation, predictive uncertainty and decisions. |
+| [apply-information-theory](skills/apply-information-theory/SKILL.md) | Derive information limits and construct codes under the same assumptions. |
+| [prove-complexity-bounds](skills/prove-complexity-bounds/SKILL.md) | Prove upper and lower bounds and audit reductions. |
+| [discover-conjectures](skills/discover-conjectures/SKILL.md) | Search for conjectures and challenge them on separate examples. |
+
+Try the [conjecture search](skills/discover-conjectures/references/search.md) from the repository root. Two rules fit six examples. A separate case breaks one, and a Lean proof establishes an equivalence for the other across all natural numbers.
+
+```sh
+cd skills/discover-conjectures
+python3 -IB scripts/discover.py mine examples/development.json
+python3 -IB scripts/discover.py challenge examples/development.json examples/challenge.json
 ```
 
 ### Check low-level behavior

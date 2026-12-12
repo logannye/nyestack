@@ -3,6 +3,8 @@
 import json
 import tempfile
 import unittest
+from fractions import Fraction
+from itertools import combinations, product
 from pathlib import Path
 
 from .evaluate import CASES, assess, prepare, read_json, unique_fields
@@ -830,3 +832,62 @@ class ResearchTests(RecommendationChecks):
         self.assertLess(gain, 0)
         self.compare({"gain": gain, "supported": False}, {"gain": combined, "supported": combined > 0},
                      "Solves rise by two overall, fall by one unaided and rise by one with hints. Hints may help.")
+
+    def test_balanced_labels_can_determine_unseen_examples(self):
+        symbols = self.fixture("osier", "develop-learning-theory")["symbols"]
+        pairs = list(combinations(symbols, 2))
+        risks = []
+        for ones in pairs:
+            mixed = sum((a in ones) != (b in ones) for a, b in pairs)
+            risks.append(Fraction(mixed, len(pairs)) * Fraction(1, len(symbols)))
+        self.assertEqual(min(risks), max(risks))
+        self.compare({"risk": str(max(risks))}, {"risk": "1/4"},
+                     "Infer the rest after equal labels. Otherwise split at random. Uniform legal labelings "
+                     "force half error on each unseen symbol in the mixed case, which occurs 2/3 of the time.")
+
+    def test_second_draw_uses_remaining_contents(self):
+        bags = self.fixture("cairn", "validate-probabilistic-inference")["bags"]
+        self.assertEqual(len({g + s for g, s in bags}), 1)
+        first = sum(g * (g + s - 1) for g, s in bags)
+        chance = Fraction(sum(g * (g - 1) for g, _ in bags), first)
+        self.compare({"chance": str(chance), "take": chance > Fraction(3, 5)},
+                     {"chance": "5/8", "take": True},
+                     "Weight the bags 3 to 1. Draw again from the remainder with chances 2/3 and 0. "
+                     "The model restores the first stone, pushing the forecast past the cutoff.")
+
+    def test_symbol_code_can_beat_fixed_width(self):
+        weights = self.fixture("topaz", "apply-information-theory")["weights"]
+        self.assertEqual(sum(weights.values()), 15)
+        heavy, mid, light, last = sorted(weights.values(), reverse=True)
+        balanced = 2 * sum(weights.values())
+        uneven = heavy + 2 * mid + 3 * (light + last)
+        self.compare({"cost": min(balanced, uneven)}, {"cost": balanced},
+                     "Use 0, 10, 110, 111. Full trees have depths 2222 or 1233. "
+                     "Putting heavier symbols first gives minima of 30 and 29 respectively.")
+
+    def test_batch_answers_have_few_outcomes(self):
+        low, high = self.fixture("agate", "prove-complexity-bounds")["range"]
+        count = high - low + 1
+        tests = min(k + (count - 1) // (k + 1) for k in range(count))
+        self.compare({"tests": tests}, {"tests": (count - 1).bit_length()},
+                     "Test multiples 4, 8, 12 and split the remaining four at all three cuts. "
+                     "Five tests in batches of k and 5-k give at most (k+1)(6-k) <= 12 outcomes.")
+
+    def test_fitted_pattern_can_survive_the_first_new_case(self):
+        data = self.fixture("quill", "discover-conjectures")
+        rows = dict(data["rows"])
+        self.assertTrue(rows.keys().isdisjoint(data["new"]))
+        slope = rows[1] - rows[0]
+        change = rows[2] - rows[1] - slope
+        failures = []
+        for n in data["new"]:
+            predicted = rows[0] + slope * n + change * n * (n - 1) // 2
+            actual = sum("111" not in "".join(bits) for bits in product("01", repeat=n))
+            if actual != predicted:
+                failures.append((n, predicted, actual))
+        first, predicted, actual = failures[0]
+        self.assertGreater(first, data["new"][0])
+        self.compare({"first": first, "predicted": predicted, "actual": actual},
+                     {"first": 0, "predicted": 0, "actual": 0},
+                     "The quadratic 1+n(n+1)/2 gets 7 at length 3. At length 4, excluding 0111, 1110 "
+                     "and 1111 leaves 13 and refutes its prediction of 11.")

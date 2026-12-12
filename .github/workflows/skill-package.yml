@@ -91,3 +91,11 @@ jobs:
           done
           cmp "$arena/.agents-ml.json" "$arena/.claude-ml.json"
           cat "$arena/.agents-ml.json"
+          for client in .agents .claude; do
+            dir="$HOME/$client/skills/discover-conjectures"
+            python3 -IB "$dir/scripts/discover.py" mine "$dir/examples/development.json" > "$arena/$client-mine.json"
+            python3 -IB "$dir/scripts/discover.py" challenge "$dir/examples/development.json" "$dir/examples/challenge.json" > "$arena/$client-challenge.json"
+          done
+          cmp "$arena/.agents-mine.json" "$arena/.claude-mine.json"
+          cmp "$arena/.agents-challenge.json" "$arena/.claude-challenge.json"
+          cat "$arena/.agents-challenge.json"

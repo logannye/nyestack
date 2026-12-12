@@ -6,6 +6,8 @@ on:
     paths:
       - 'skills/design-algorithms/**'
       - 'tests/check_selection.py'
+      - 'skills/discover-conjectures/**'
+      - 'tests/check_conjectures.py'
       - 'skills/verify-incremental-computation/**'
       - 'tests/check_replay.py'
       - 'skills/compose-guarantees/**'
@@ -53,6 +55,7 @@ jobs:
             # Include removals and both sides of moves. An error cannot certify an unchanged tree.
             if git diff --quiet --no-ext-diff --no-renames "$BASE_SHA" "$GITHUB_SHA" -- \
                 skills/verify-incremental-computation tests/check_replay.py \
+                skills/discover-conjectures tests/check_conjectures.py \
                 skills/design-algorithms tests/check_selection.py \
                 skills/compose-guarantees tests/check_composition_proofs.py tests/test_composition.py tests/test_formal_policy.py \
                 skills/verify-contracts skills/verify-protocol tests/check_formal_examples.py tests/check_gate_correspondence.py \
@@ -98,3 +101,4 @@ jobs:
           python3 -B tests/check_composition_proofs.py --lean "$lean"
           python3 -B tests/check_selection.py --lean "$lean"
           python3 -B tests/check_replay.py --lean "$lean"
+          python3 -B tests/check_conjectures.py --lean "$lean"

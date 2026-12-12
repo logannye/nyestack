@@ -7,7 +7,12 @@
   "analyze-research-evidence": {
     "when": "Interpret research results under uncertainty, selection, weighting or dependence.",
     "evidence": "Primary contrast, denominators, uncertainty at the target unit, sensitivity and supported conclusion.",
-    "distinguish": "Use `measure-performance` for measured resource comparisons and `reproduce-research` to replay a finding. Use `test-scaling-laws` to test forecasts at larger scales."
+    "distinguish": "Use `measure-performance` for measured resource comparisons and `reproduce-research` to replay a finding. Use `test-scaling-laws` to test forecasts at larger scales. Use `develop-learning-theory` to bound population risk across samples."
+  },
+  "apply-information-theory": {
+    "when": "A coding rate, channel or limit on what can be inferred depends on information available to each participant.",
+    "evidence": "Joint law, side information, error criterion, units, converse and achievable code.",
+    "distinguish": "Use `prove-complexity-bounds` for computational resources and `protect-data-flow` to decide permitted disclosure."
   },
   "architect-systems": {
     "distinguish": "Use `map-service-capacity` for sizing a fixed layout, `measure-performance` for a measured gain and `enforce-architecture` to enforce a chosen boundary. Use `compare-designs` to evaluate defined alternatives on a common workload. Use `engineer-databases` for the storage mechanism behind a promise.",
@@ -87,7 +92,7 @@
   "design-algorithms": {
     "when": "Select an algorithm or data structure, justify a shortcut or bound work, storage and data movement.",
     "evidence": "A reference result, invariants and an explicit cost argument with a counterexample check.",
-    "distinguish": "Use `check-refinement` for preservation of an existing caller contract. Use `invent-computational-methods` to propose a new mechanism."
+    "distinguish": "Use `check-refinement` for preservation of an existing caller contract. Use `invent-computational-methods` to propose a new mechanism. Use `prove-complexity-bounds` to bound all algorithms under a resource model."
   },
   "design-concurrency": {
     "distinguish": "Use `design-retries` when the same logical request may be delivered twice. Use `engineer-databases` for the constraints and isolation protecting a stored invariant.",
@@ -134,15 +139,25 @@
     "evidence": "A narrow interface around the decision, its assumptions, and a check connecting the core to its adapter.",
     "when": "A critical decision is entangled with clocks, I/O, storage, or framework code and needs a verifiable boundary."
   },
+  "develop-learning-theory": {
+    "when": "A learner must generalize or meet a risk target with a limited number of observations.",
+    "evidence": "Learning game, quantified risk, upper and lower bounds and the first informative sample size.",
+    "distinguish": "Use `analyze-research-evidence` for observed effects and `study-training-dynamics` for optimizer behavior."
+  },
   "develop-mathematical-theory": {
     "when": "A scientific conjecture needs a proof, sharp bound or counterexample.",
     "evidence": "A quantified statement, assumptions, construction or disproof, and remaining gaps.",
-    "distinguish": "Use `verify-contracts` for a formal software obligation and `map-prior-art` for priority."
+    "distinguish": "Use `verify-contracts` for a formal software obligation and `map-prior-art` for priority. Use `discover-conjectures` to generate and falsify hypotheses from examples."
   },
   "diagnose-defect": {
     "distinguish": "Use `measure-performance` to compare options, `partition-failures` for separate reproductions and `prevent-recurrence` for a repeated class of defects.",
     "evidence": "The smallest distinguishing reproduction, earliest supported divergence, and verified repair or remaining uncertainty.",
     "when": "A specific failure or captured profile needs a reproducible explanation or repair."
+  },
+  "discover-conjectures": {
+    "when": "Generate candidate laws or invariants from examples and seek separating cases.",
+    "evidence": "Bounded search, frozen alternatives, active premises, counterexamples and remaining proof obligations.",
+    "distinguish": "Use `develop-mathematical-theory` to prove a proposed statement and `map-prior-art` to investigate novelty."
   },
   "draft-engineering-drawings": {
     "distinguish": "Use `render-3d-scenes` for camera and scene fidelity. Use `validate-boundaries` for a unit conversion at an import boundary alone.",
@@ -277,7 +292,12 @@
   "protect-data-flow": {
     "when": "A sensitive value can change a response, log, cache, export or agent-visible channel.",
     "evidence": "A channel inventory and paired observations with permitted-release and sensitivity controls.",
-    "distinguish": "Use `enforce-authority` for permission to perform the operation. Use `audit-data-exposure` for evaluation independence."
+    "distinguish": "Use `enforce-authority` for permission to perform the operation. Use `audit-data-exposure` for evaluation independence. Use `apply-information-theory` to derive information limits."
+  },
+  "prove-complexity-bounds": {
+    "when": "A resource bound, optimality argument or hardness reduction must cover a class of algorithms.",
+    "evidence": "Access model, cost and error budgets, matching strategy, obstruction and unresolved gap.",
+    "distinguish": "Use `design-algorithms` for an implementation choice and `apply-information-theory` for information in a transcript."
   },
   "qualify-agent-workflows": {
     "distinguish": "Use `qualify-release` when judging a specific artifact. Use `run-experiment-campaigns` to account for a scientific search. Use `evaluate-reasoning-agents` to attribute a model or scaffold gain.",
@@ -379,6 +399,11 @@
     "evidence": "A defined boundary and normalization policy with valid, invalid, and ambiguous inputs exercised through actual entry points.",
     "when": "External values from an API, import, persisted record, or message must be interpreted by domain logic."
   },
+  "validate-probabilistic-inference": {
+    "when": "A posterior, predictive distribution or approximate sampler must support a decision.",
+    "evidence": "Conditioning, independent reference, approximation error, predictive checks and sensitivity of the action.",
+    "distinguish": "Use `verify-numerics` for arithmetic error and `analyze-research-evidence` for uncertainty across experiments."
+  },
   "validate-workflow": {
     "distinguish": "Use `verify-developer-docs` for the specific published instructions and `verify-journey` for one product journey. Use `design-user-experience` to design or revise the experience.",
     "evidence": "The cohort, task and starting state, observed completions and failures, and remaining gaps in user evidence.",
@@ -422,7 +447,7 @@
   "verify-numerics": {
     "when": "A representation, rounding mode, tolerance or reduction order can change a result or decision.",
     "evidence": "An independent reference and a bound or tested error including threshold-adjacent decisions.",
-    "distinguish": "Use `verify-contracts` for the theorem and implementation link."
+    "distinguish": "Use `verify-contracts` for the theorem and implementation link. Use `validate-probabilistic-inference` to check posterior approximations."
   },
   "verify-protocol": {
     "distinguish": "Use `design-retries` for the identity and effect of one retried operation and `design-concurrency` for competing distinct operations. Use `compose-guarantees` to combine assumptions from several owners. Use `verify-atomics` when the question concerns atomic visibility.",
