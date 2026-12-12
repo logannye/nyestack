@@ -152,6 +152,21 @@ If you're starting a high-stakes feature, try `map-guarantees` first. Say what a
 
 For teams increasing agent concurrency, the [agent throughput guide](docs/agent-throughput.md) explains the Grok Bot practices, shows how to apply them to one feature, and gives a pilot for measuring first-pass acceptance and escaped defects.
 
+## Try a bounded comparison
+
+```text
+$measure-performance We have two tuning attempts and one confirmation run.
+Check completed requests at the same load and keep peak memory under 512 MiB.
+Keep the original build for comparison. Stop if the harness misses a known slowdown.
+
+$prevent-recurrence Review the last 20 fixes in the import service.
+Which promises failed more than once? Count separate incidents, find the example
+people copied and recommend a check that still lets legitimate migrations through.
+Review only.
+```
+
+When you change a guide, use the [native routing exercises](tests/routing/README.md) to check which skills an agent opened before each decision. Score the answer separately. The [paired trial command](skills/qualify-agent-workflows/references/trial-accounting.md#compare-a-changed-skill-on-the-same-tasks) keeps missed assignments, retries and incorrect approvals visible across revisions.
+
 ## Running an agent fleet
 
 Start with one recurring job you already supervise. Ask what the next worker can do unaided, which result the consumer can verify, and what still needs your decision.
@@ -202,7 +217,7 @@ The [fleet guide](docs/fleet-guide.md) follows a search service from a disputed 
 
 | Skill | Use it to |
 |---|---|
-| [qualify-agent-workflows](skills/qualify-agent-workflows/SKILL.md) | Determine which recurring tasks can be delegated, which need supervision, and which are better handled by a deterministic command. |
+| [qualify-agent-workflows](skills/qualify-agent-workflows/SKILL.md) | Compare changes to instructions or routing on matched tasks and determine how much supervision a workflow needs. |
 | [allocate-work](skills/allocate-work/SKILL.md) | Choose feasible outcomes across initiatives under constraints on review, compute, deadlines and builder attention. |
 | [partition-failures](skills/partition-failures/SKILL.md) | Split a shared failure into independently reproducible assignments while preserving component interactions. |
 | [isolate-workspaces](skills/isolate-workspaces/SKILL.md) | Provide independent services, state and side-effect destinations for workers, including reset and expiry. |
@@ -282,7 +297,7 @@ Use these when a product grades a response, samples cases for an assessment or b
 | Skill | Use it to |
 |---|---|
 | [diagnose-defect](skills/diagnose-defect/SKILL.md) | Distinguish competing causes and locate the first violated invariant. |
-| [prevent-recurrence](skills/prevent-recurrence/SKILL.md) | Turn repeated failures into safeguards that still allow legitimate neighboring behavior. |
+| [prevent-recurrence](skills/prevent-recurrence/SKILL.md) | Find recurring causes in a bounded review and test safeguards against genuine mistakes and allowed cases. |
 | [recover-disk-space](skills/recover-disk-space/SKILL.md) | Respond to a low-space warning, identify recent growth in builds and downloads, and automatically reclaim finished artifacts released by their owners. |
 | [record-decisions](skills/record-decisions/SKILL.md) | Preserve consequential choices, supporting evidence, and corrections across workers. |
 | [verify-developer-docs](skills/verify-developer-docs/SKILL.md) | Run first-use and recovery guides against the documented release. |
@@ -290,4 +305,4 @@ Use these when a product grades a response, samples cases for an assessment or b
 
 ## Acknowledgments
 
-NyeStack draws inspiration from Lauren Tan’s pstack. Her work on verifiable engineering, independent review, and agent coordination informed this collection. [pstack at the revision used for design](https://github.com/cursor/plugins/tree/6c011afe77bfca5e31f6b007b85547565a9a4105/pstack)
+NyeStack draws inspiration from Lauren Tan’s pstack. Her work on verifiable engineering, independent review, and agent coordination informed this collection. The [original design reference](https://github.com/cursor/plugins/tree/6c011afe77bfca5e31f6b007b85547565a9a4105/pstack) and [pstack 0.15.51](https://github.com/cursor/plugins/tree/c6a1d764ee9eb0308ee099e17c04e566c76128b9/pstack) informed the workflow examples, including bounded tuning and comparisons of instruction changes.
