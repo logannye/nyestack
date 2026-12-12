@@ -164,6 +164,7 @@ class SkillRoutesTests(unittest.TestCase):
             ("test-simulation-fidelity", "validate-scientific-ml"),
             ("identify-causal-effects", "evaluate-sequential-decisions"),
             ("evaluate-sequential-decisions", "study-post-training"),
+            ("apply-information-theory", "study-generative-models"),
             ("maintain-proofs", "audit-paper-claims"),
         ):
             pairs.extend([(left, right), (right, left)])

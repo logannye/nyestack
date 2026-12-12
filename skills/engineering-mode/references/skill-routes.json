@@ -12,7 +12,7 @@
   "apply-information-theory": {
     "when": "A coding rate, channel or limit on what can be inferred depends on information available to each participant.",
     "evidence": "Joint law, side information, error criterion, units, converse and achievable code.",
-    "distinguish": "Use `prove-complexity-bounds` for computational resources and `protect-data-flow` to decide permitted disclosure."
+    "distinguish": "Use `prove-complexity-bounds` for computational resources and `protect-data-flow` to decide permitted disclosure. Use `study-generative-models` to compare delivered distributions."
   },
   "architect-systems": {
     "distinguish": "Use `map-service-capacity` for sizing a fixed layout, `measure-performance` for a measured gain and `enforce-architecture` to enforce a chosen boundary. Use `compare-designs` to evaluate defined alternatives on a common workload. Use `engineer-databases` for the storage mechanism behind a promise.",
@@ -377,7 +377,7 @@
   "study-generative-models": {
     "when": "A sampler or generator must deliver diverse, valid outputs under conditioning.",
     "evidence": "Within-condition fidelity, mode coverage and draw budget including rejected outputs.",
-    "distinguish": "Use `validate-probabilistic-inference` for a specified posterior and `validate-benchmarks` for the judge."
+    "distinguish": "Use `validate-probabilistic-inference` for a specified posterior and `validate-benchmarks` for the judge. Use `apply-information-theory` for divergence identities."
   },
   "study-post-training": {
     "when": "Fine-tuning or preference optimization changes rewards or behavior.",

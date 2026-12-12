@@ -16,6 +16,12 @@ Write the intended scientific claim, domain, units, coordinates and observable t
 
 Report the strongest supported claim, counterexample, validity range, worst observed violation and missing physical evidence. Use `verify-numerics` if rounding could change the decision. Residuals at training points alone cannot establish uniqueness or convergence.
 
+## Check a numerical certificate before reporting it
+
+Reconstruct each intermediate in its physical units from the raw inputs. Retain exact fractions or outward enclosures through extrapolation, integration and deployment normalization. Compare the reported numbers with the computation. If a tool fails, retry with an available calculator or cross-check independently by substitution. A plausible verdict cannot repair a wrong uncertainty set.
+
+For two aligned grids with a known total and interval uncertainty, use the [exact mass balance checker](references/balance.md) when its assumptions match. Report the cell bounds, deployed masses and a feasible worst-case state. Recompute the discrepancy there and justify why no larger one is possible. Check whether an endpoint or unit conversion changes the decision.
+
 ## A mass-conserving surrogate that fails on a finer mesh
 
 Run [the example](scripts/example.py) from this directory with `python3 -IB scripts/example.py`. Consider one step of diffusion on a periodic ring. The candidate stencil adds r times the second difference, where r is diffusivity times elapsed time divided by squared cell width. At r = 1/4 its weights are nonnegative. Halving the cell width with elapsed time fixed raises r to 1. On the fine grid compare this single step with four substeps at r = 1/4.

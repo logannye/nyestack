@@ -107,3 +107,9 @@ jobs:
             cmp "$arena/.agents-$guide.json" "$arena/.claude-$guide.json"
             echo "Matched installed example for $guide"
           done
+          for client in .agents .claude; do
+            dir="$HOME/$client/skills/validate-scientific-ml"
+            python3 -IB "$dir/scripts/balance.py" < "$dir/examples/balance.json" > "$arena/$client-balance.json"
+          done
+          cmp "$arena/.agents-balance.json" "$arena/.claude-balance.json"
+          cat "$arena/.agents-balance.json"

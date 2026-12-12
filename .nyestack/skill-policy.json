@@ -167,7 +167,9 @@
     {
       "skill": "verify-numerics",
       "paths": [
-        "skills/verify-numerics/*"
+        "skills/verify-numerics/*",
+        "tests/test_balance.py",
+        "skills/validate-scientific-ml/scripts/balance.py"
       ],
       "check": "handoff"
     },
@@ -418,7 +420,8 @@
       "skill": "validate-scientific-ml",
       "paths": [
         "skills/validate-scientific-ml/*",
-        "tests/test_method_examples.py"
+        "tests/test_method_examples.py",
+        "tests/test_balance.py"
       ],
       "check": "handoff"
     }

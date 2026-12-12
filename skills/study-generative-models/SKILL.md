@@ -1,6 +1,6 @@
 ---
 name: study-generative-models
-description: Evaluate the fidelity, coverage and conditioning of generated samples. Use when guidance, decoding, sampling budget or selection could explain a gain.
+description: Compare generator distributions, delivered likelihood, sample quality, coverage and conditioning. Use when guidance, decoding, sampling budget or selection could explain a gain.
 ---
 
 # Check which samples the generator can deliver
@@ -12,6 +12,8 @@ Specify the distribution the user needs. Does each request need one plausible an
 1. Freeze checkpoints, conditioning inputs, reference data and preprocessing. Record the sampler, step schedule, guidance or temperature, stopping rule, retries and filters. Compare checkpoints under the same sampler and vary the sampler on a fixed checkpoint where compatible. If both must change together, limit attribution to the complete pipeline.
 2. Pair requests across systems and repeat draws within each request. Keep raw draws, rejections, duplicates, failures and delivered choices linked. Report quality per request as well as per delivered sample. Compare at equal draw counts and at matched work, counting model evaluations and reranking. Use `challenge-baselines` for tuning opportunities and `measure-performance` for measured costs.
 3. Check [quality and coverage separately](https://arxiv.org/abs/1806.00035). Inspect invalid outputs, agreement with the condition, missing modes and frequency errors within each group. Plot coverage against draw count. Compare independent reference subsets of equal size to see how much apparent loss arises from finite sampling. Absence in a small sample leaves the true probability open.
+
+If likelihood and sample fidelity rank generators differently, reconstruct the delivered distribution after all rejection, fallback and selection steps. A latent choice shared across retries can make averaging before retry different from averaging afterward. Check normalization including outcomes with no delivery. Specify the reference law and loss direction. Use `apply-information-theory` for the divergence or coding argument.
 
 ## Try to fool the evaluation
 

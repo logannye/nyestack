@@ -312,6 +312,8 @@ python3 -IB skills/evaluate-sequential-decisions/scripts/example.py
 
 In the first study, experience affects who sees a hint. The observed difference and the effect under conditional random assignment have opposite signs. In the second, one action was never taken after a warning. The example computes how much that missing outcome could change the decision.
 
+For a learned solver with uncertain reference densities, the [mass balance checker](skills/validate-scientific-ml/references/balance.md) computes exact bounds and returns a worst-case state.
+
 ### Develop and test mathematical results
 
 | Skill | Use it to |
