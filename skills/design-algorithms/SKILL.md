@@ -16,6 +16,8 @@ Start with one input the caller can actually supply and a result the caller can 
 
 Return the choice, reference, assumptions, cost derivation, distinguishing input and observed or proposed checks. Keep the simpler implementation when extra complexity has no demonstrated benefit.
 
+If a change reuses previous answers, use `verify-incremental-computation` to exercise the invalidation rule, including an omitted candidate that becomes eligible.
+
 ## Rehearse exact selection across shards
 
 For disjoint shards under one total order, a record outside its local top k already has k records ahead of it globally. Each shard may send its exact best k records in any order. A coordinator can then rerank at most k times the shard count. Coarse buckets followed by truncation can drop a winner before that final sort. Resolve the cutoff using the full comparator. Reconsider the argument if filtering or deduplication happens later.

@@ -68,7 +68,9 @@
         "tests/check_gate_correspondence.py",
         "skills/design-algorithms/references/*.lean",
         "tests/check_selection.py",
-        "tests/check_type_contracts.py"
+        "tests/check_type_contracts.py",
+        "skills/verify-incremental-computation/references/*.lean",
+        "tests/check_replay.py"
       ],
       "check": "handoff"
     },
@@ -100,7 +102,8 @@
         "tests/test_systems.py",
         "skills/engineering-mode/scripts/try_specialists.py",
         "skills/assess-impact/scripts/*",
-        "tests/test_collect_imports.py"
+        "tests/test_collect_imports.py",
+        "tests/test_derived_contracts.py"
       ],
       "check": "handoff"
     },
@@ -170,6 +173,24 @@
       "skill": "optimize-kernels",
       "paths": [
         "skills/optimize-kernels/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "reconcile-data",
+      "paths": [
+        "skills/reconcile-data/*",
+        "tests/test_reconciliation_contracts.py",
+        "tests/test_derived_contracts.py"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "verify-incremental-computation",
+      "paths": [
+        "skills/verify-incremental-computation/*",
+        "tests/check_replay.py",
+        "tests/test_derived_contracts.py"
       ],
       "check": "handoff"
     }

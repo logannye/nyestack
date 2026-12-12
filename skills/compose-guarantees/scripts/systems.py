@@ -5,9 +5,10 @@ from pathlib import Path
 from runpy import run_path
 
 
+DERIVED = ("reconcile-data", "verify-incremental-computation")
 GUIDES = ("verify-memory-safety", "verify-atomics", "verify-failure-atomicity", "enforce-authority",
-          "protect-data-flow", "design-algorithms", "verify-numerics", "optimize-kernels")
-KINDS = ("specialist", "effects", "resources", "implementation", "provenance", "throughput", "controls")
+          "protect-data-flow", "design-algorithms", "verify-numerics", "optimize-kernels") + DERIVED
+KINDS = ("specialist", "derived-view", "effects", "resources", "implementation", "provenance", "throughput", "controls")
 EFFECTS = ("reads", "writes", "transfers", "emits", "capabilities")
 
 
@@ -51,12 +52,31 @@ def specialist(name):
     return run_path(str(path))
 
 
+def required_guides(rule):
+    """Use one inventory for enrollment and checker fingerprints."""
+    if rule["kind"] == "specialist":
+        return (rule["skill"],)
+    return DERIVED if rule["kind"] == "derived-view" else ()
+
+
+def view_policy(rule):
+    return {"snapshot": rule["source"]["snapshot"], "cuts": rule["cuts"]}
+
+
 def validate(gate, rule):
     kind = rule["kind"]
     if kind == "specialist":
         exact(rule, ("kind", "skill", "policy"), kind)
         require(rule["skill"] in GUIDES, kind, "use a registered skill name")
         specialist(rule["skill"])["validate"](rule["policy"])
+    elif kind == "derived-view":
+        exact(rule, ("kind", "source", "cuts"), kind)
+        source = rule["source"]
+        specialist("reconcile-data")["validate"](source)
+        specialist("verify-incremental-computation")["validate"](view_policy(rule))
+        count, final = len(source["expected"]), rule["cuts"][-1]
+        require(final == count or (source["allow_retries"] and 0 < count < final),
+                "derived-view.cuts", "end at the inventory size plus only permitted retries")
     elif kind == "effects":
         exact(rule, ("kind", "actors", "links"), kind)
         mapping(rule["actors"], "actors")
@@ -217,6 +237,13 @@ def evaluate(gate, rule, facts, plan, group):
     kind = rule["kind"]
     if kind == "specialist":
         return specialist(rule["skill"])["check"](rule["policy"], facts)
+    if kind == "derived-view":
+        # One capture prevents an inventory of feed A from clearing a rebuild on feed B.
+        exact(facts, ("snapshot", "events", "views"), kind)
+        feed = {"snapshot": facts["snapshot"], "events": facts["events"]}
+        coverage = specialist("reconcile-data")["check"](rule["source"], feed)
+        replay = specialist("verify-incremental-computation")["check"](view_policy(rule), facts)
+        return {"coverage": coverage, "replay": replay}
     if kind == "controls":
         return controls(gate, rule, facts)
     checks = {"effects": effects, "resources": resources, "throughput": throughput}

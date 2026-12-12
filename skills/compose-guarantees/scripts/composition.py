@@ -114,9 +114,9 @@ def validate(data, registry, gate):
                 if reuse:
                     demand(name not in edges.values(), site, "rerun joint checks on current provider observations")
                     ATTEST["reuse_policy"](gate, spec, stage, signed)
-                if rule["kind"] == "specialist":
-                    demand(rule["skill"] in registry[key]["skills"], site,
-                           "include the assigned specialist in the guarantee's skills")
+                for skill in SYSTEMS["required_guides"](rule):
+                    demand(skill in registry[key]["skills"], site,
+                           f"include the assigned specialist in the guarantee's skills ({skill})")
                 if rule["kind"] in ("implementation", "provenance"):
                     demand(signed and stage != "merge", site, "require signed observations at an artifact stage")
                 if rule["kind"] == "implementation":
@@ -212,8 +212,7 @@ def extend(gate, repo, identity, registry, paths, stage, seeds, context):
     for node in info["contracts"].values():
         for spec in node["stages"][stage]["checks"].values():
             rule = spec["rule"]
-            if rule["kind"] == "specialist":
-                skill = rule["skill"]
+            for skill in SYSTEMS["required_guides"](rule):
                 tool = Path(SYSTEMS["specialist"](skill)["__file__"])
                 info["tools"][skill + "/check.py"] = gate["sha"](tool.read_bytes())
     if "observers" in data:

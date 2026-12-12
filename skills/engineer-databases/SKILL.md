@@ -23,6 +23,8 @@ For a new design, derive the smallest adequate storage model from the promises a
 
 Before a live conversion, identify the writer during every phase, the point at which copies agree and how to preserve subsequent writes on rollback. A matching count alone can hide missing keys or altered values.
 
+For end-to-end import coverage use `reconcile-data`. For projections or application caches rebuilt from changes, use `verify-incremental-computation` to compare each promised read with a fresh reference at the same position.
+
 ## Load only the relevant detail
 
 Open the applicable reference relative to this skill. For a delivered brief without access to the files, use the checks above and identify any detail still needed to settle the decision.

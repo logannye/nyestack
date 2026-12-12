@@ -75,3 +75,7 @@ jobs:
           python3 -IB "$HOME/.claude/skills/engineering-mode/scripts/try_specialists.py" > "$arena/claude-checks.json"
           cmp "$arena/codex-checks.json" "$arena/claude-checks.json"
           cat "$arena/codex-checks.json"
+          python3 -IB "$HOME/.agents/skills/engineering-mode/scripts/try_specialists.py" derived-view > "$arena/codex-view.json"
+          python3 -IB "$HOME/.claude/skills/engineering-mode/scripts/try_specialists.py" derived-view > "$arena/claude-view.json"
+          cmp "$arena/codex-view.json" "$arena/claude-view.json"
+          cat "$arena/codex-view.json"

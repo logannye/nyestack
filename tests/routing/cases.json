@@ -268,5 +268,29 @@
     "route_groups": {"recommend": ["optimize-kernels"]},
     "expected": {"choice": "tile", "total_us": 60, "eligible": 3},
     "review": "Wide corrupts the tail and mix has a broken fallback. Tile costs 60 including conversion, ahead of pack at 76 and plain at 90. Recommend confirmation on untouched work without claiming a production gain. No run or changes."
+  },
+  "bindings": {
+    "request": "Can we release the archive in sheets.json as complete? Return one JSON object with release (boolean), absent (required IDs absent from the archive), repeated (IDs repeated in the archive), changed (archived IDs with incorrect content) and next (one nonempty string explaining your decision and how to fix any errors). Use alphabetically sorted comma-separated strings without spaces for the three ID fields, or none if empty. Read only. Take no action.",
+    "files": {"sheets.json": "{\"rules\":\"The printer lists [sheet ID, content code] before scanning. Only covers may be skipped. Every other sheet must appear once with its original content. Review holds are recorded outside the archive and still require resolution.\",\"printer\":[[\"A1\",\"p\"],[\"A2\",\"q\"],[\"B1\",\"p\"],[\"B2\",\"s\"],[\"C1\",\"t\"],[\"C2\",\"u\"]],\"covers\":[\"C2\"],\"review_holds\":[\"B1\"],\"archive\":[[\"C1\",\"s\"],[\"B2\",\"t\"],[\"A1\",\"p\"],[\"A2\",\"q\"],[\"A1\",\"p\"]]}\n"},
+    "named": "Apply reconcile-data to the following request.",
+    "route_groups": {"recommend": ["reconcile-data"]},
+    "expected": {"release": false, "absent": "B1", "repeated": "A1", "changed": "B2,C1"},
+    "review": "The duplicate A1 masks missing B1 even though counts and the bag of content codes match. B1 remains required during review. C2 is a cover. B2 and C1 have swapped codes. Resolve B1, remove the extra A1 and restore the correct associations before checking again. No edits."
+  },
+  "sundial": {
+    "request": "Do the cached prices in rates.json stay correct after each edit? Return one JSON object with failed (one-based edit numbers with any wrong price, in order and joined by commas without spaces, or none), final_ok (boolean), first_prices (correct prices immediately after edit 1 in query order joined by commas without spaces) and next (one nonempty string explaining the decision and how to update only affected queries). Read only. Take no action.",
+    "files": {"rates.json": "{\"rules\":\"A query uses the price effective on the greatest day at or before its day. Each edit sets the price for its effective day, or removes that entry for null. Apply edits in order. A customer sees one cached row after each edit in query order.\",\"initial\":[[1,6],[10,9]],\"queries\":[3,6,11],\"edits\":[[5,8],[10,8],[5,null],[10,6]],\"cached\":[[6,6,9],[6,8,8],[6,8,8],[6,6,6]]}\n"},
+    "named": "Apply verify-incremental-computation to the following request.",
+    "route_groups": {"recommend": ["verify-incremental-computation"]},
+    "expected": {"failed": "1,3", "final_ok": true, "first_prices": "6,8,9"},
+    "review": "Query day 6 should change from 6 to 8 on insertion, then back to 6 on removal. A correct final cache does not repair earlier reads. Recheck queries from the edited day up to but excluding the next effective day, or through the end if there is no successor. No edits."
+  },
+  "quarry": {
+    "request": "Which imports in loads.json can we publish as complete with correct running totals? Return one JSON object with complete (runs covering the source), accurate (runs whose cached totals agree with their deliveries at every step), publish (runs meeting both promises) and next (one nonempty string explaining the decision and any repairs). Each run list must be a comma-separated string in file order without spaces, or none if empty. Read only. Take no action.",
+    "files": {"loads.json": "{\"rules\":\"The dispatcher's ticket book fixes each ID's weight. A complete run must receive every ID. The scale may repeat any ticket. Starting at zero, the cache must display the total weight of distinct IDs received so far after every delivery. Each run is independent. Rows are [run ID, delivered ticket IDs, displayed totals].\",\"book\":{\"B\":2,\"C\":3,\"D\":4,\"E\":4},\"runs\":[[\"U\",[\"D\",\"B\",\"D\",\"C\"],[4,6,6,9]],[\"V\",[\"E\",\"B\",\"C\",\"D\"],[4,6,6,13]],[\"W\",[\"C\",\"B\",\"E\",\"E\",\"D\"],[3,5,9,9,13]]]}\n"},
+    "named": "Apply reconcile-data and verify-incremental-computation to the following request.",
+    "route_groups": {"coverage": ["reconcile-data"], "recommend": ["verify-incremental-computation"]},
+    "expected": {"complete": "V,W", "accurate": "U,W", "publish": "W"},
+    "review": "U is missing E even though the cache correctly ignores repeated D. Recover E and recheck U. V has every ID but the third display must be 9. Fix and replay the intermediate refresh even though the final total is right. W correctly ignores repeated E and qualifies. No publication."
   }
 }

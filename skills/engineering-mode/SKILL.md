@@ -33,6 +33,8 @@ Identify the outcome, authority, revision and evidence needed. Follow project ow
 | Several components, agents or versions jointly supply one guarantee | Use `compose-guarantees` before dispatch and on the combined change. Test whether every local obligation can hold while the caller still loses. Cover mixed versions, rollout peaks and shared state where relevant. |
 | Native state can outlive its owner or depend on hardware ordering | Use `verify-memory-safety` for allocation and reclamation, `verify-atomics` for shared-memory publication and `verify-failure-atomicity` for durable state after a crash. |
 | Access or confidential data crosses a boundary | Use `enforce-authority` to check permission at the effect and `protect-data-flow` to bound what each recipient can observe. |
+| A data import or publication may have lost, duplicated or misassigned inputs | Use `reconcile-data` to compare against the original population. A static inventory needs only this check. |
+| A cache, index or checkpoint reuses previous work | Use `verify-incremental-computation` to compare against a fresh computation at the same cutoff. Add `reconcile-data` only when source coverage is also in question. |
 | A computation changes | Use `design-algorithms` for algorithm choice and work bounds, `verify-numerics` for arithmetic or threshold fidelity and `optimize-kernels` to tune a demonstrated hot path. |
 | Separate changes are ready to merge | Use `gate-integration` to match required checks with the exact combined revision. A release artifact or target configuration brings in `qualify-release`. An already exposed canary brings in `evaluate-canary` for the exposure decision. |
 

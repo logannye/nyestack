@@ -59,7 +59,7 @@ class AttestationTests(unittest.TestCase):
         self.head = self.git("commit-tree", tree, "-p", self.base, "-m", "head")
         self.combined = self.git("commit-tree", tree, "-p", self.base, "-p", self.head, "-m", "candidate")
 
-    def setup_registry(self, rules, reuse=False):
+    def setup_registry(self, rules, reuse=False, extra_skills=()):
         issuers = {k: ("proof-team" if k == "theorem" else "package-team") for k in rules}
         observers = {i: self.signers[i] for i in issuers.values()}
         self.context["runs"] = {k: self.context["runs"][k] for k in observers}
@@ -67,7 +67,7 @@ class AttestationTests(unittest.TestCase):
         if reuse:
             checks["theorem"]["reuse"] = {"independent": ["manual/*", "code"], "oracle_sha256": DIGEST,
                                           "toolchain_sha256": DIGEST}
-        record = {"id": "quota", "paths": ["code", "generator"], "skills": ["verify-contracts"] +
+        record = {"id": "quota", "paths": ["code", "generator"], "skills": ["verify-contracts", *extra_skills] +
                   [r["skill"] for r in rules.values() if r["kind"] == "specialist"],
                   "stages": {self.stage: [{"id": k, "issuer": v} for k, v in issuers.items()]}}
         contract = {"owner": "platform", "promise": "Quota respected", "assumptions": [],
@@ -220,3 +220,27 @@ class AttestationTests(unittest.TestCase):
             self.observe(plan, name, bad)
         result = self.cli("verify", *flags, code=1)
         self.assertEqual({p.split(":")[0] for p in result["problems"]}, {"quota/" + k for k in policies})
+
+    def test_joint_rule_binds_both_checkers_and_one_delivery_log(self):
+        rule, good, defects = run_path(str(CLI.with_name("try_specialists.py")))["derived_example"]()
+        guides = ("reconcile-data", "verify-incremental-computation")
+        self.setup_registry({"publication": rule}, extra_skills=guides)
+        plan = self.cli("plan")
+        for name in guides:
+            self.assertIn(name, plan["skills"])
+            script = CLI.parents[2] / name / "scripts/check.py"
+            self.assertEqual(plan["composition"]["tools"][name + "/check.py"],
+                             hashlib.sha256(script.read_bytes()).hexdigest())
+        self.observe(plan, "publication", good)
+        self.cli("verify", "--attestation", "publication")
+        for label, bad in defects.items():
+            with self.subTest(defect=label):
+                self.observe(plan, "publication", bad)
+                result = self.cli("verify", "--attestation", "publication", code=1)
+                self.assertIn("missing policy.expected" if label == "missing_source" else "facts.views[0]",
+                              str(result["problems"]))
+
+    def test_joint_rule_rejects_a_missing_specialist(self):
+        rule = run_path(str(CLI.with_name("try_specialists.py")))["derived_example"]()[0]
+        self.setup_registry({"publication": rule}, extra_skills=["reconcile-data"])
+        self.assertIn("verify-incremental-computation", self.cli("plan", code=2))

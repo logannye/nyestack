@@ -68,6 +68,9 @@ class FormalPolicyTests(unittest.TestCase):
                  ("skills/design-algorithms/scripts/check.py", False, True),
                  ("skills/design-algorithms/references/Selection.lean", True, True),
                  ("tests/check_selection.py", False, True),
+                 ("tests/check_replay.py", True, True),
+                 ("skills/verify-incremental-computation/scripts/check.py", False, True),
+                 ("skills/verify-incremental-computation/references/Replay.lean", True, True),
                  ("skills/compose-guarantees-notes/SKILL.md", False, False),
                  ("tests/check_composition_proofs.py", False, True),
                  ("tests/test_composition.py", True, True),
@@ -87,13 +90,15 @@ class FormalPolicyTests(unittest.TestCase):
     def test_composition_proofs_run_in_unprivileged_formal_job(self):
         """Cover both push path filters and the Lean invocation in the required PR job."""
         push = WORKFLOW.split("  push:", 1)[1].split("permissions:", 1)[0]
-        for path in ("skills/design-algorithms/**", "tests/check_selection.py", "skills/compose-guarantees/**", "tests/check_composition_proofs.py",
+        for path in ("skills/verify-incremental-computation/**", "tests/check_replay.py",
+                     "skills/design-algorithms/**", "tests/check_selection.py", "skills/compose-guarantees/**", "tests/check_composition_proofs.py",
                      "tests/test_composition.py", "tests/test_formal_policy.py"):
             self.assertIn(f"      - '{path}'", push.splitlines())
         self.assertIn("permissions:\n  contents: read\n\njobs:", WORKFLOW)
         run = WORKFLOW.rsplit("if: steps.scope.outputs.required == 'true'", 1)[1]
         self.assertIn('          python3 -B tests/check_composition_proofs.py --lean "$lean"', run.splitlines())
         self.assertIn('          python3 -B tests/check_selection.py --lean "$lean"', run.splitlines())
+        self.assertIn('          python3 -B tests/check_replay.py --lean "$lean"', run.splitlines())
 
     def test_unrelated_skip_requires_all_three_exact_ids(self):
         """A stale head, stale base or swapped checkout must fail before any skip receipt is emitted."""
