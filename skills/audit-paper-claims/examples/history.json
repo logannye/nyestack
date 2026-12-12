@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "id": "weights",
+      "action": "assign",
+      "claim": "table",
+      "revision": "b2e2c1cec374100c72802c58bdaecb8196c19dd4fadcef8a64c72d9cfa74bb9d",
+      "reviewer": "reader",
+      "owner": "author",
+      "question": "Does accuracy fall for every weighting of the two tasks?"
+    },
+    {
+      "id": "weights",
+      "action": "report",
+      "reviewer": "reader",
+      "access": "Protocol and both arms before reading the summary.",
+      "location": "Table 1, caption",
+      "verdict": "refute",
+      "severity": "major",
+      "reason": "Three cases in A and one in B give a gain of 1/4 when pooled.",
+      "test": "Average within each task before averaging the two tasks."
+    },
+    {
+      "id": "weights",
+      "action": "respond",
+      "owner": "author",
+      "target": "83db5f80847c230e385b99724746a41821191b9d991abdeb50d4690a6397eb46",
+      "answer": "Restrict the claim to equal task weights. The changes are 2/3 and -1.",
+      "file": "attempts.json",
+      "sha256": "8ec3c3f0a209cbc24684bcfd4715c05fb000412b6957fdd768d751c9732305c4"
+    },
+    {
+      "id": "weights",
+      "action": "decide",
+      "reviewer": "reader",
+      "access": "Original rows, response and revised table.",
+      "target": "83db5f80847c230e385b99724746a41821191b9d991abdeb50d4690a6397eb46",
+      "verdict": "narrow",
+      "reason": "(2/3 - 1)/2 equals -1/6. The revised statement names its weighting."
+    }
+  ]
+}

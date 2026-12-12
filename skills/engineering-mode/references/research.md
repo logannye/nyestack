@@ -16,6 +16,17 @@ Identify the decision, the result that would change it and the authority to act.
 | Does the finding reproduce? | `reproduce-research` | Independent replay target, result and first discrepancy. |
 | What can we write or keep after a correction? | `audit-paper-claims` | Supported wording, dependencies, limits and affected exhibits. |
 
+## Scientific review and publication
+
+| Decision | Specialist | Carry forward |
+|---|---|---|
+| May we undertake this study or change this use? | `review-research-ethics` | Permitted actions, constraints, unresolved oversight and affected people. |
+| Would a skeptical referee accept the contribution? | `challenge-research` | Reproducible objections, decisive tests, stronger alternatives and surviving scope. |
+| How should we present the result? | `write-research-papers` | Argument, supported claims, exhibits and limits appropriate for the reader. |
+| Is the actual submission or response ready? | `prepare-research-submissions` | Current requirements, inspected artifacts, responses and remaining author actions. |
+
+Check permissions before affected work begins. Challenge a precise claim as soon as one exists. A critic who discovers a stronger theorem creates a new proof obligation. Preserve the earlier version. Use `audit-paper-claims` and the optional [review history](../../audit-paper-claims/references/history.md) to track the response through the draft and its dependents. Recheck the final rendered version. A copy edit alone does not need this cycle.
+
 ## Machine learning decisions
 
 | Question | Specialist | Carry forward |

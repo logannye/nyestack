@@ -279,7 +279,8 @@
       "skill": "audit-paper-claims",
       "paths": [
         "skills/audit-paper-claims/*",
-        "tests/test_research_contracts.py"
+        "tests/test_research_contracts.py",
+        "tests/test_review_history.py"
       ],
       "check": "handoff"
     },
@@ -422,6 +423,34 @@
         "skills/validate-scientific-ml/*",
         "tests/test_method_examples.py",
         "tests/test_balance.py"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "challenge-research",
+      "paths": [
+        "skills/challenge-research/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "write-research-papers",
+      "paths": [
+        "skills/write-research-papers/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "review-research-ethics",
+      "paths": [
+        "skills/review-research-ethics/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "prepare-research-submissions",
+      "paths": [
+        "skills/prepare-research-submissions/*"
       ],
       "check": "handoff"
     }
