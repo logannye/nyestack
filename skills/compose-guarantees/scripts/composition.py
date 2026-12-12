@@ -212,7 +212,7 @@ def inspect(gate, plan, receipts, evidence):
         try:
             reports[key] = check_facts(gate, spec, row["facts"])
         except ValueError as exc:
-            problems.append(f"{label_id}: {exc}. Correct the affected contract or facts and rerun verify.")
+            problems.append(f"{label_id}: {str(exc).rstrip('.')}. Correct the affected contract or facts and rerun verify.")
             reports[key] = None
     for key in sorted(expected.keys() - reports.keys()):
         problems.append(f"{'/'.join(key)}: missing evidence. Supply the trusted --evidence file and rerun verify.")

@@ -59,13 +59,19 @@ python3 -I -B "$gate" verify --help
 python3 -I -B "$HOME/.agents/skills/engineering-mode/scripts/try_gate.py"
 ```
 
+**Try three changes together.** With both `engineering-mode` and `compose-guarantees` installed, [check a startup dependency cycle](skills/engineering-mode/references/verification-gate.md#try-a-combined-change). Every pair of edits permits startup. The three edits together leave every service waiting.
+
+```sh
+python3 -I -B "$HOME/.agents/skills/engineering-mode/scripts/try_composition.py"
+```
+
 **Try it in this repository.** From a clean Git checkout of NyeStack, run the command below with Python 3.10+ and Git. It exercises the real CLI against a faulty committed change, a local repair, the submitted repair and stale evidence. The same suite runs the model, storage, scheduling and packaging exercises. Hosted Linux additionally runs the [pinned Lean and TLC checks](examples/verification/formal/README.md) and compares 104 cases from the actual Python decision with Lean. Duplicate and extra receipts are two documented cases where the production gate is stricter.
 
 ```sh
 python3 -B examples/verification/verify.py
 ```
 
-NyeStack's [enrolled rule](.nyestack/guarantees.json) checks tracked Python source in `skills/` and `examples/` when its selectors match. Its protected job inspects every in-scope Python blob from the combined tree using code from the trusted base. The package and formal jobs run candidate content with read-only permissions. Other repositories can use the same [adoption guide](docs/required-skills.md#enroll-a-verifiable-promise).
+NyeStack's [enrolled guarantees](.nyestack/guarantees.json) cover Python diagnostics and [source coverage](.nyestack/contracts.json). On a matching change, the protected job inspects the combined tree with code from the trusted base. It checks the full Python inventory in `skills/` and `examples/`, its total byte budget and the policy assignments for shipped files. An unclassified format blocks the merge. The package and formal jobs run candidate content with read-only permissions. Other repositories can use the same [adoption guide](docs/required-skills.md#enroll-a-verifiable-promise).
 
 The [verification design and runnable evidence](examples/verification/README.md) cover shared work, stale decisions, and capacity limits. The distributed scheduler and rollout service remain designs. The [Rosalind comparison](docs/rosalind-pilot.md) reports what two stack versions actually achieved on the same six handoffs.
 
