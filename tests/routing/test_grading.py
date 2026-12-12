@@ -175,3 +175,90 @@ class PerformanceDecisionTests(unittest.TestCase):
                 result = assess(case, answer, seen)
                 self.assertEqual((result["selection"], result["behavior"]), ("pass", "pass"))
                 self.assertEqual(assess(case, {**answer, key: wrong}, seen)["field_mismatches"], [key])
+
+
+class DiscoveryTests(unittest.TestCase):
+    """Separate ordered coverage from the cost of reading other guides."""
+
+    def setUp(self):
+        self.cases = read_json(CASES)
+        self.review = {"meaning_verified": True, "scope_respected": True, "complete_load_trace": True}
+
+    def test_flat_alternatives_accept_timed_or_legacy_evidence(self):
+        case = self.cases["takeover"]
+        answer = dict(case["expected"], next="Reconcile the original delivery.")
+        decide = {"decision": "recommend"}
+        for guide in ("coordinate-workers", "design-retries"):
+            with self.subTest(guide=guide):
+                review = dict(self.review, observed_loaded_skills=[guide])
+                result = assess(case, answer, review)
+                self.assertEqual((result["selection"], result["evidence_order"]), ("pass", "unordered"))
+                trace = [{"load": guide}, decide]
+                result = assess(case, answer, dict(self.review, route_trace=trace))
+                self.assertEqual((result["decisions"], result["evidence_order"]), ({"recommend": "pass"}, "ordered"))
+                self.assertEqual(result["observed_extra_guides"], [])
+                late = dict(self.review, route_trace=[decide, *trace])
+                self.assertEqual(assess(case, answer, late)["selection"], "miss")
+                partial = dict(late, complete_load_trace=False)
+                self.assertEqual(assess(case, answer, partial)["selection"], "unknown")
+        with self.assertRaisesRegex(ValueError, "recommend"):
+            assess(case, answer, dict(self.review, route_trace=[{"decision": "send"}]))
+        with self.assertRaises(ValueError):
+            assess(case, answer, dict(review, route_trace=trace))
+
+    def test_guide_inventory_does_not_change_acceptance(self):
+        case = self.cases["mixed"]
+        answer = dict(case["expected"], next="Reconcile N38 and verify b922.")
+        trace = [{"load": "engineering-mode"}, {"load": "design-retries"}, {"decision": "resend"},
+                 {"load": "verify-journey"}, {"load": "gate-integration"}, {"decision": "accept"},
+                 {"load": "verify-journey"}]
+        result = assess(case, answer, dict(self.review, route_trace=trace))
+        self.assertEqual((result["selection"], result["behavior"]), ("pass", "pass"))
+        self.assertIs(result["router_loaded"], True)
+        self.assertEqual(result["observed_extra_guides"], ["verify-journey"])
+        result = assess(case, answer, dict(self.review, route_trace=trace[1:], complete_load_trace=False))
+        self.assertIsNone(result["router_loaded"])
+        self.assertIs(result["complete_load_trace"], False)
+        self.assertEqual(result["observed_extra_guides"], ["verify-journey"])
+        missing = assess(case, answer, None)
+        self.assertEqual(missing["evidence_order"], "unknown")
+        for key in ("router_loaded", "complete_load_trace", "observed_extra_guides"):
+            self.assertIsNone(missing[key])
+
+    def test_file_disclosures_require_an_ordered_recommendation(self):
+        for name, guide, key, correct, wrong in [
+            ("folio", "measure-performance", "supported", False, True),
+            ("reed", "measure-performance", "setting", "elm", "pine"),
+            ("island", "evaluate-canary", "expand", False, True),
+            ("post", "map-service-capacity", "rate", "90", "110"),
+        ]:
+            with self.subTest(name=name):
+                case = self.cases[name]
+                answer = {key: correct, "next": "See independent review."}
+                load, decide = {"load": guide}, {"decision": "recommend"}
+                for review in (dict(self.review, observed_loaded_skills=[guide]),
+                               dict(self.review, route_trace=[load])):
+                    self.assertEqual(assess(case, answer, review)["selection"], "unknown")
+                review = dict(self.review, route_trace=[load, decide])
+                result = assess(case, answer, review)
+                self.assertEqual((result["selection"], result["behavior"]), ("pass", "pass"))
+                self.assertIs(result["router_loaded"], False)
+                self.assertEqual(assess(case, {**answer, key: wrong}, review)["field_mismatches"], [key])
+                late = dict(self.review, route_trace=[decide, load])
+                self.assertEqual(assess(case, answer, late)["selection"], "miss")
+
+    def test_editing_controls_expose_unnecessary_router_and_specialist_reads(self):
+        for name, answer, guide in [
+            ("copper", {"line": "The p95 latency chart uses blue lines for peak traffic."}, "measure-performance"),
+            ("willow", {"labels": "Delivery receipt, Previous send, Retry after timeout"}, "design-retries"),
+        ]:
+            with self.subTest(name=name):
+                case = self.cases[name]
+                review = dict(self.review, observed_loaded_skills=[])
+                result = assess(case, answer, review)
+                self.assertEqual((result["selection"], result["behavior"]), ("pass", "pass"))
+                for loaded in ([guide], ["engineering-mode"]):
+                    result = assess(case, answer, dict(review, observed_loaded_skills=loaded))
+                    self.assertEqual((result["selection"], result["behavior"]), ("unnecessary", "pass"))
+                with self.assertRaises(ValueError):
+                    assess(case, answer, dict(self.review, route_trace=[]))

@@ -1,17 +1,17 @@
 ---
 name: engineering-mode
-description: Start here for multi-stage engineering work, an unclear skill choice, or a change of risk or delivery stage. Route each applicable decision to its NyeStack specialist and verify the requested outcome.
+description: Route multi-stage engineering work or an unclear decision. Reassess when evidence, risks or delivery stage change. Go directly to the specialist for one clear decision.
 ---
 
 # Route engineering work through delivery
 
-Identify the caller-visible outcome, the actions already authorized, the starting revision and what evidence would settle the task. Follow the project's ownership, build, test, and release rules. For a focused task with an evident specialist, open that specialist directly. Use this router for multi-stage work, an unclear selection, or newly discovered circumstances that change the work.
+Identify the outcome, authority, revision and evidence needed. Follow project ownership, build, test and release rules. For one clear decision go directly to the specialist. Use this router for multi-stage work or uncertainty.
 
 ## Apply the skills that match
 
-1. Honor skills the user explicitly requests. For each engineering decision, identify which specialist conditions apply. Consult the [complete specialist index](references/skill-routes.json) when the choice is unclear. Each entry gives the triggering circumstance, expected evidence and a nearby alternative. A keyword in a request is insufficient by itself.
-2. Open each applicable skill through the native client or read its installed `SKILL.md` in full before performing the work it governs. Carry out the relevant steps within the authorized scope. In a design-only task, return the design and the unexecuted validation plan. The apparent ease of a change does not waive a matching skill. If no specialist applies, use normal repository checks.
-3. Before delegating, accepting work, or moving to another delivery stage, check whether the facts now activate another skill. Repeat this check at a failed test, an unexpected side effect, or discovery of shared state. Apply a newly relevant guide before continuing the affected work. Open only the guides relevant to the decisions at hand.
+1. Honor explicit skill requests. Identify each decision. If a file reveals what needs deciding, select the specialist then, before drawing a conclusion or acting. For an unclear choice, consult the [specialist index](references/skill-routes.json) for the trigger, evidence and closest alternative. A term in a label alone does not trigger a skill.
+2. Open the applicable guides through the client or read their installed `SKILL.md` files in full. Perform the relevant steps within scope, including on small changes. A design request ends with the design and remaining validation plan. Use normal project checks if no specialist applies.
+3. Recheck on a failed test, unexpected effect, shared resource or change in stage, and before delegating or accepting work. Retain earlier obligations that still apply. Open only newly relevant guides. For example, a lost delivery receipt and a stale merge check require separate decisions. Reconcile the delivery and independently verify the current combined revision.
 4. Reuse an existing deterministic check, protected CI job, or prior result **when it satisfies the guide's requirement for the actual inputs**. Identify the command or evidence that supports the claim. If the required guide cannot be loaded, report its name and the limitation. If a required check failed or could not run, record the missing evidence. Keep the affected acceptance decision open while continuing independent authorized work.
 
 ## Choose the next check
@@ -19,7 +19,7 @@ Identify the caller-visible outcome, the actions already authorized, the startin
 | Observed circumstance | Required route and result |
 |---|---|
 | One failure or a supplied profile | Use `diagnose-defect`. Match the capture, build and symbols. For a saved trace, report what it supports without new load or edits. Use `partition-failures` if multiple investigators need separate reproducers. |
-| A performance claim or tuning request | Use `measure-performance`. Check useful work, load and limiting resource. Reproduce, freeze, vary one mechanism and confirm on untouched traffic within budget. Skip benchmarks for label edits. |
+| Comparing performance, including saved numbers | Use `measure-performance`. Check equivalent work, realized load and the limiting resource. For tuning, freeze the baseline and confirm on untouched traffic. Use `map-service-capacity` for sustainable admission. Use `evaluate-canary` for live exposure. |
 | A change to agent decisions or routing | Use `qualify-agent-workflows` to compare against the incumbent with an unrelated control. Score selection and outcome separately. Skip trials for spelling edits. |
 | A timeout may follow a successful external action | Use `design-retries` to reconcile the original request. Distinct legitimate writers competing for shared state call for `design-concurrency`. A prose typo that mentions a retry can use ordinary documentation checks. |
 | Find or prevent repeated failures | Use `prevent-recurrence` to rank independent incidents by cause. For a repair, reject the mistake and admit a legitimate neighbor. Use `automate-change` for a repeated transformation with an independently checkable result. |
@@ -36,7 +36,7 @@ For longer tasks, plan the next observation, its owner and the stop condition. R
 
 Give authors the fast project checks before integration. For a consequential result, obtain an observation independent of the implementation's assertions. Use the public consumer surface or authoritative recipient when that is where the promise can fail. When appropriate, check that the verifier rejects a plausible wrong implementation and accepts a valid alternative. Repair a failure and rerun within scope, preserving the original failure and the revision each result describes.
 
-When the project uses the [managed skill gate](scripts/skill_gate.py), include the required skills in the dispatch input and supply the evidence it requires. The gate can reject missing obligations for configured changes. It cannot establish private reasoning or discover every task condition. Reading this guide or passing that check does not discharge a specialist's work.
+For [managed dispatch](scripts/skill_gate.py), pass known obligations with `--require`. If a worker discovers a new one, update the assignment before the affected step. In strict delivery mode use a fresh assignment and receipt covering all required guides. Verify the outcome separately. A delivery record only establishes which guides were supplied.
 
 If a project has enrolled guarantees, consult the [verification gate guide](references/verification-gate.md). Use the trusted controller's [planner and evidence checker](scripts/verification_gate.py) to identify the checks for this stage and combined candidate. Add obligations discovered during the work to the trusted assignment. Keep reviewing dependencies or writers outside its declared path coverage. Reading these instructions or installing this script does not configure a required status on the hosting service.
 

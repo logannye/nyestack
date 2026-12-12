@@ -13,9 +13,11 @@ from the page and check that it contains the rows shown by the current filter.
 
 `engineering-mode` picks the skills that fit the job. When you already know what you need, you can go straight to a specialist. For example, ask `$verify-journey` to check an export someone has already built.
 
-## Require applicable skills
+## Let the agent discover the right skills
 
-Adopt the [shared project or personal instructions](docs/required-skills.md) so agents open each applicable guide, pass it to their workers, and reconsider their choice as the work changes. The [specialist index](skills/engineering-mode/references/skill-routes.json) pairs each circumstance with its expected evidence. For a managed fleet, dispatch through the launcher with the task, planned paths and any extra skills the coordinator requires. It supplies the full guides before work starts. For example, if the provider accepted a payment but the acknowledgment was lost, the launcher requires `design-retries`. Enable controller delivery records when acceptance must verify exactly which guides the worker received.
+Adopt the [shared project or personal instructions](docs/required-skills.md) to use ordinary requests. Ask “Which build should we keep based on these timings?” and the agent can go straight to `measure-performance`. If the question is how many requests a service can sustain, use `map-service-capacity`. If users are already exposed and the decision is whether to expand the rollout, use `evaluate-canary`. Proofreading a sentence about throughput needs none of these.
+
+The agent checks again after reading the files. A lost acknowledgment and an outdated merge check in the same report call for two decisions. The [specialist index](skills/engineering-mode/references/skill-routes.json) describes the evidence each needs. For managed workers, the [launcher](docs/required-skills.md#at-worker-dispatch) supplies required guides with the assignment. Use [routing tests](tests/routing/README.md) to see what the client listed, which guides the agent actually read in time, and whether it reached the right conclusion.
 
 NyeStack's protected `main` separately checks the required evidence on the actual combined revision. Other repositories need to adopt their own policy and merge checks. To enable the personal instructions after a global install, run:
 
@@ -25,6 +27,8 @@ python3 "$adopt" preview --personal
 python3 "$adopt" apply --personal
 python3 "$adopt" check --personal
 ```
+
+Repeat these steps after upgrading an existing instruction block. For project adoption use `--root .` in that project. Start a fresh session to test the result.
 
 ## Give workers a fix at the point of failure
 

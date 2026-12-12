@@ -15,6 +15,8 @@ python3 "$adopt" check --root .
 
 For your own defaults use `--personal` instead of `--root .`. Preview, apply, check and remove have the same meaning at either scope. The script preserves existing project instructions and supports the configured Codex and Claude homes. A local project `CLAUDE.md` imports the common `AGENTS.md`. Commit the project files to extend the rule to new checkouts. Check the effective instructions in fresh sessions and explicitly include the assignment when a child starts without project context. Other clients need an instruction source they actually load, or a controlled launcher. Ordinary skill installation alone does not adopt this rule.
 
+After a skills update, repeat the preview, apply and check at each adopted scope you manage. In a fresh session, check the effective rule and run an [unhinted routing exercise](../tests/routing/README.md). Check for overlapping personal and project instructions. The adopter updates its own intact block and preserves surrounding text. To restore the earlier rule, preview and apply the previous trusted release's template with its adopter.
+
 ## At worker dispatch
 
 Supply the worker’s full assignment with `--task` and each planned repository-relative write with `--path`. Managed `brief` and `dispatch` recognize direct requests to use catalogued skills. They also recognize three kinds of English task descriptions: an outbound operation with an uncertain result, a changed integration revision with earlier checks, and an observed disk-space failure or warning. These rules use nearby facts and can miss a paraphrase or a risk disclosed only inside a file. Read the specialist index and repeat `--require` for additional skills that the work calls for, including ambiguous cases. Use the project's trusted policy and trusted installed guides. The published launcher reads each required guide completely before starting the process and supplies its text and the task on standard input. Route workers only to commands that consume that input as their task. `brief` prints the same packet without starting a worker. For an ordinary task with no matched skill use `--ordinary`. It cannot waive a matching rule.
@@ -29,6 +31,21 @@ python3 "$gate" --policy .nyestack/skill-policy.json dispatch \
 ```
 
 For a worker created through an API, carry the generated brief into its input. On discovery of a new condition, deliver the additional guide before that portion proceeds. For example, an operation that may have succeeded before its acknowledgment was lost needs `design-retries`. Use a deterministic check when it satisfies the guide and report the evidence. No launcher can infer every undisclosed path, guarantee that a model understood the input, or grant authority to act outside the task.
+
+### Carry the assignment through acceptance
+
+With the updated trusted launcher, `requirements`, `trailers` and `check` accept the same optional `--task` file as dispatch. Keep the assignment under controller ownership. Use the same task and explicit `--require` options at every step. Each matched skill's `task_reason` in `requirements` explains the task evidence alongside path checks and operator assignments. These obligations add together. The launcher does not mine the candidate's files for instructions.
+
+For example, if reading a report reveals that the worker will recommend a build based on saved timings, supply that specialist explicitly. From the candidate checkout with a trusted installation and policy, inspect the staged work with
+
+```sh
+python3 "$gate" --policy "$policy" requirements --base origin/main --candidate INDEX \
+  --task "$assignment_file" --require measure-performance
+```
+
+Use the [handoff commands](#handoff-for-a-nyestack-pr) below with those two extra options. To verify the assignment itself, also pass the [controller's delivery record](#require-a-controller-issued-delivery-record) and assignment ID to `check`. With `--task`, the result reports `task_delivery_verified`. It is true only after checking that record against the supplied task text, read as UTF-8 with normalized line endings. Without a record it is false. Omitting `--task` preserves the existing path and guide checks without comparing task text.
+
+If the task changes, dispatch the revised task with the full set of requirements, a new assignment ID and a fresh receipt before relying on delivery. A receipt for different task text fails this comparison even when the output tree and guide list match. Independently check the worker's result on the combined candidate.
 
 ## Run actionable source checks while editing
 

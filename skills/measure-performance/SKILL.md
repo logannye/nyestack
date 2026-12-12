@@ -1,6 +1,6 @@
 ---
 name: measure-performance
-description: Design and run a product-relevant performance comparison with correctness checks, workload accounting, and evidence for the claimed metric. Use for latency, throughput, resource, or cost decisions.
+description: Compare measured speed, throughput, resource use or cost, including saved results and tuning decisions. Check equivalent work, correctness, load and the claimed gain.
 ---
 
 # Measure performance against a decision

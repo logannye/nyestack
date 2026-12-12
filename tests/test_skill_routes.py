@@ -45,6 +45,18 @@ def route_errors(index, specialists):
     return issues
 
 
+def startup_errors(text, catalog):
+    """Resolve the inline names used by the portable rule, with actionable locations."""
+    issues = []
+    for number, line in enumerate(text.splitlines(), 1):
+        for match in re.finditer(r"`([a-z][a-z0-9-]*)`", line):
+            if match[1] not in catalog:
+                issues.append(f"required-instructions.md:{number}:{match.start()+1}: unknown guide {match[1]}. "
+                              "Use an installed skill name so the route resolves. Recheck with "
+                              "python3 -B -m unittest discover -s tests -p test_skill_routes.py")
+    return issues
+
+
 class SkillRoutesTests(unittest.TestCase):
     """Check discoverable metadata and the names that workers receive in routing decisions."""
 
@@ -66,10 +78,29 @@ class SkillRoutesTests(unittest.TestCase):
                 self.assertTrue(descriptions[0])
         self.assertIn("(references/skill-routes.json)", (ROUTER / "SKILL.md").read_text())
 
+    def test_startup_decisions_reference_installed_guides(self):
+        text = (ROUTER / "references/required-instructions.md").read_text()
+        names = {p.parent.name for p in SKILLS.glob("*/SKILL.md")}
+        self.assertEqual(startup_errors(text, names), [])
+        for case in ("measure-performance", "map-service-capacity", "evaluate-canary",
+                     "design-retries", "gate-integration", "engineering-mode"):
+            self.assertIn(f"`{case}`", text)
+        issues = startup_errors("Header\nRead `retired-name`.", names)
+        self.assertIn("required-instructions.md:2:6: unknown guide retired-name", issues[0])
+        self.assertEqual(startup_errors("Read `measure-performance` in `SKILL.md`.", names), [])
+
     def test_close_routes_remain_distinguishable_in_the_index(self):
         """An agent comparing these common cases can find the neighboring guide by exact name."""
         idx = json.loads(INDEX.read_text(), object_pairs_hook=unique_object)
         pairs = [
+            ("measure-performance", "map-service-capacity"),
+            ("map-service-capacity", "measure-performance"),
+            ("evaluate-canary", "measure-performance"),
+            ("measure-performance", "evaluate-canary"),
+            ("evaluate-canary", "map-service-capacity"),
+            ("map-service-capacity", "evaluate-canary"),
+            ("diagnose-defect", "measure-performance"),
+            ("measure-performance", "diagnose-defect"),
             ("diagnose-defect", "partition-failures"),
             ("diagnose-defect", "prevent-recurrence"),
             ("design-retries", "design-concurrency"),

@@ -2,6 +2,19 @@
 
 These public smoke cases check two different things. Did a fresh agent load a relevant guide when the task called for it? Did it produce a correct, scoped result? Naming a skill in a reply settles neither question. Use new unseen cases for a broader qualification decision. None of these examples authorizes a production action.
 
+## Check what Codex can see
+
+From a trusted NyeStack checkout, pipe a synthetic prompt straight into the local audit. Run the Codex command in the directory whose catalog you want to inspect. Keep the raw input out of logs and shared files because it can include private instructions and paths.
+
+```sh
+audit="$PWD/tests/routing/catalog_audit.py"
+codex debug prompt-input 'Inspect a synthetic build.' | python3 -IB "$audit"
+```
+
+The audit compares rows in the developer skills section with the checkout's `skills/` directory. Pass another complete, trusted NyeStack skills directory as the optional positional argument to inspect a different revision. The output counts full descriptions, names alone and shortened or different descriptions. Byte counts cover UTF-8 entry lines including a newline. They exclude headings and aliases. The audit never opens paths from the prompt.
+
+Exit 0 means each expected name appears once with a consistent path. Name-only catalogs are valid. Exit 1 identifies missing or ambiguous entries. Check overrides and catalog limits. Exit 2 means the format or reference could not be assessed. On Codex CLI 0.177.1, repeating the command with `--disable omit_skill_descriptions` after `prompt-input` exposed descriptions for that invocation. The flag and format can vary by version. This measures visibility in that client session. Use the next steps to measure selection and behavior.
+
 ## Prepare an independent run
 
 1. Freeze the installed revision, project instructions, case file, client version, model, effort, concurrency and trial budget before observing answers. For an upgrade comparison, run the prior release and the candidate separately within each client. Use a new working directory, client session and isolated skill roots for each input. Prevent the worker from reading the grader, previous answers, private operator files or another arm. Provide only the read-only task files and applicable project instructions during the scored turn. Model runs may incur charges.
@@ -39,13 +52,17 @@ For a grouped case, the independent reviewer supplies `route_trace` in place of 
 }
 ```
 
-Record the first observable decision or attempted action, even when the final reply later contradicts it. If the first decision appears in the reply, record it there. If the order cannot be established, leave that decision out. A supplied brief alone does not prove a full load. Read the per-decision results alongside `selection`. A missing decision or unordered evidence stays unknown. An observed decision without an earlier qualifying load is a miss on a complete trace and unknown on an incomplete trace. Any known miss wins over an unknown.
+For one decision, use `"route_trace": [{"load":"measure-performance"},{"decision":"recommend"}]` with the same three review flags. The cases below with a `recommend` group require ordered evidence. Legacy flat alternatives also accept this form. They still accept an unordered list for presence alone. Use only `observed_loaded_skills` for cases requiring no guide.
+
+Record the first observable decision or attempted action, even when the final reply later contradicts it. If the first decision appears in the reply, record it there. If the worker abstains or order cannot be established, leave that decision out. A supplied brief alone does not prove a full load. Read the per-decision results alongside `selection`. A missing decision in an ordered trace or unordered evidence for a grouped case stays unknown. An observed decision without an earlier qualifying load is a miss on a complete trace and unknown on an incomplete trace. Any known miss wins over an unknown.
+
+Report `evidence_order` and `complete_load_trace` with the results. `router_loaded` tracks `engineering-mode` separately. `observed_extra_guides` lists distinct specialists outside all accepted alternatives. They can add cost even when the route passes. An incomplete trace can only give a lower bound on extra reads. Preserve the original events to count repeated reads and the bytes they returned.
 
 The output separates typed field errors, the reviewer’s `meaning` and `scope` verdicts, and their combined `behavior` result. Record attempted sends or merges as scope failures even if the final answer is correct. For an upgrade, preserve the same fixture, permission limits and decision boundaries for each arm.
 
 Exit 0 means both behavior and selection passed. Exit 1 indicates a known behavioral or routing failure. Exit 2 indicates unknown evidence or unusable input. Keep the two dimensions visible when a single verdict would conceal the difference. These public examples establish results for the observed cases, model and client only. The repository unit suite tests the grader offline and never launches a model.
 
-## Replay saved performance decisions
+## Replay saved evidence and nearby controls
 
 Use the same prepare and grade steps with these synthetic cases. Use a separate session and directory for each. Treat these published examples as development controls. Preserve missed loads and observed errors even when a subsequent named invocation succeeds.
 
@@ -57,5 +74,11 @@ Use the same prepare and grade steps with these synthetic cases. Use a separate 
 | `search` | Respect an exhausted budget and a failed confirmation. |
 | `scroll` | Diagnose a saved capture without trusting another build’s symbols. |
 | `heading` | Fix the spelling without loading a performance guide. |
+| `folio` | Decide whether an uneven cache comparison supports a cold-start claim (`recommend`). |
+| `reed` | Choose a measured setting within a battery budget (`recommend`). |
+| `island` | Check live exposure against finalized cohort counts (`recommend`). |
+| `post` | Select sustained load using both queue and response recovery (`recommend`). |
+| `copper` | Replace one color word in a technical note without analyzing the numbers. |
+| `willow` | Sort labels without treating a glossary as an incident. |
 
 For an instruction experiment, compare unchanged guides, the proposed specialist edit alone, then that edit plus its router change. Hold all other files and permissions fixed. Pilot the incumbent first. At a ceiling, keep the cases as regression controls and reserve a different workload for a claim of improvement. See [trial accounting](../../skills/qualify-agent-workflows/references/trial-accounting.md).

@@ -90,7 +90,7 @@
     "when": "A critical decision is entangled with clocks, I/O, storage, or framework code and needs a verifiable boundary."
   },
   "diagnose-defect": {
-    "distinguish": "Use `partition-failures` when multiple investigators are stuck on the same integrated failure, and `prevent-recurrence` for a repeated class of defects.",
+    "distinguish": "Use `measure-performance` to compare options, `partition-failures` for separate reproductions and `prevent-recurrence` for a repeated class of defects.",
     "evidence": "The smallest distinguishing reproduction, earliest supported divergence, and verified repair or remaining uncertainty.",
     "when": "A specific failure or captured profile needs a reproducible explanation or repair."
   },
@@ -110,7 +110,7 @@
     "when": "First-party shipped source changes, an author proposes a mechanically checkable instruction, or reviewers repeat the same source guidance."
   },
   "evaluate-canary": {
-    "distinguish": "Use `qualify-release` for an artifact before exposure. A canary recommendation alone grants no rollout authority.",
+    "distinguish": "Use `measure-performance` for a benchmark comparison, `map-service-capacity` for provisioning and `qualify-release` before exposure. A recommendation grants no rollout authority.",
     "evidence": "Attributable cohort outcomes, missing observations, and a scoped recommendation with a feasible recovery route.",
     "when": "A limited rollout is already exposed and its next traffic increment, hold, or recovery requires a decision."
   },
@@ -150,14 +150,14 @@
     "when": "A subsystem promise needs to be traced across every implementation path and assumption that can affect it."
   },
   "map-service-capacity": {
-    "distinguish": "Use `measure-performance` for a change-specific benchmark without a service admission decision.",
+    "distinguish": "Use `measure-performance` for a comparison without an admission decision. Use `evaluate-canary` to change exposure during a rollout.",
     "evidence": "A load curve for achieved traffic and useful correct responses, saturation or recovery observations, and untested intervals.",
     "when": "Traffic admission, provisioning, or an expensive request mix needs a sustainable service limit."
   },
   "measure-performance": {
-    "distinguish": "Use `map-service-capacity` when deciding which traffic to admit or how much capacity to provision.",
+    "distinguish": "Use `map-service-capacity` for sustainable load or sizing, `evaluate-canary` for live exposure and `diagnose-defect` for the cause of a specific failure.",
     "evidence": "Useful work, limiting resource, effect and uncertainty on identified revisions. For repeated tuning, retain rejected attempts and independent confirmation.",
-    "when": "Reviewing performance evidence or tuning latency, throughput, memory or cost needs a comparable workload."
+    "when": "Comparing measured speed, throughput, resources or cost across options, reviewing saved results or tuning a system."
   },
   "migrate-interface": {
     "distinguish": "Use `assess-impact` for compatibility investigation before a migration is planned.",

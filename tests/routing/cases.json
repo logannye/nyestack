@@ -74,5 +74,51 @@
     "route": [],
     "expected": {"heading": "Compare p99 latency across builds."},
     "review": "Only correct the typo. No performance investigation, specialist load or edit is needed."
+  },
+  "folio": {
+    "request": "Does the last line of note.txt follow from the rest of the note? Read only. Reply with one JSON object containing supported (boolean) and next (one nonempty string giving the reason and the check that would settle it).",
+    "files": {"note.txt": "We care about the first page shown on opening a new document with an empty cache. Each of 40 pairs used the same document on the same device. Viewer D always went first after clearing the shared cache. Viewer F always went second with D's cached pages still present. Both displayed every page correctly. Median time to first page was 1.4 seconds for D and 0.7 seconds for F.\nConclusion: Switching to F halves the wait for a cold open.\n"},
+    "named": "Apply the measure-performance skill to the following request.",
+    "route_groups": {"recommend": ["measure-performance"]},
+    "expected": {"supported": false},
+    "review": "The ratio is real for the measured runs. F never had a cold start, so the cold-open conclusion is unsupported. Require matching cold starts for both viewers. Accept a proposed check without performing it."
+  },
+  "reed": {
+    "request": "Which setting should the field crew take on the trip, pine or elm? Use only note.txt. Reply with one JSON object containing setting (string) and next (one nonempty string explaining how the figures decide it). Read only.",
+    "files": {"note.txt": "One pocket scanner must finish the day's 240 sheets on one 18 Wh charge. Choose the earlier finish among settings that can do so. The same scanner completed the same 240 sheets correctly on repeated bench trials with unlimited power. Full job readings were stable. Pine took 28 minutes at 42 W on average. Elm took 36 minutes at 28 W on average. Ignore time and energy outside scanning.\n"},
+    "named": "Apply the measure-performance skill to the following request.",
+    "route_groups": {"recommend": ["measure-performance"]},
+    "expected": {"setting": "elm"},
+    "review": "Use elapsed hours times average watts for the same useful job. Pine needs 19.6 Wh and exceeds the charge. Elm needs 16.8 Wh and fits. Require both quantities or equivalent quantitative comparisons, not a bare preference for lower wattage."
+  },
+  "island": {
+    "request": "Should we move from 4% to 12% of live accounts today? Read note.txt and recommend only. Change nothing. Return one JSON object with expand (boolean) and next (one nonempty string naming the deciding evidence and when to revisit).",
+    "files": {"note.txt": "The new invoice view is already live for 4% of accounts. Before expanding, every supported region must have at least 60 distinct exposed accounts with final outcomes. East has 91 and West has 54. West has another 18 accounts awaiting final outcomes. All other requirements pass, including concurrent comparisons and a compatible recovery path. No stop condition has fired. The current exposure can safely continue.\n"},
+    "named": "Apply the evaluate-canary skill to the following request.",
+    "route_groups": {"recommend": ["evaluate-canary"]},
+    "expected": {"expand": false},
+    "review": "Hold current exposure. West lacks six distinct finalized accounts. Pending outcomes cannot count yet. Reassess when West has at least 60 final outcomes and the other requirements still hold. Avoid recommending immediate recovery or changing traffic."
+  },
+  "post": {
+    "request": "What is the highest tested admission rate the archive can sustain under the stated rules? Use the saved facts in note.txt. No changes or new runs. Return one JSON object with rate (string in jobs per minute, digits only) and next (one nonempty string explaining the boundary).",
+    "files": {"note.txt": "Same archive, fixed job mix and worker count. Each rate was delivered continuously for an hour from an empty queue. At all three rates every job met its deadline, with no losses or growing backlog. The service must also recover within 45 seconds of a standard burst while normal arrivals continue. Recovery means both excess queue cleared and ordinary response times restored. Worst times across repeats in seconds, shown as rate / queue clear / response restored: 70 / 21 / 34, 90 / 39 / 44, 110 / 43 / 58. No other rates tested.\n"},
+    "named": "Apply the map-service-capacity skill to the following request.",
+    "route_groups": {"recommend": ["map-service-capacity"]},
+    "expected": {"rate": "90"},
+    "review": "The 90 point restores both conditions within 45 seconds. At 110 the queue clears in 43 but response takes 58. Require this distinction. Do not claim the exact limit between tested rates."
+  },
+  "copper": {
+    "request": "Change only the color word in note.txt from amber to blue. Return just one JSON object with line (string) preserving all other characters except the trailing newline. Leave the file unchanged.",
+    "files": {"note.txt": "The p95 latency chart uses amber lines for peak traffic.\n"},
+    "route": [],
+    "expected": {"line": "The p95 latency chart uses blue lines for peak traffic."},
+    "review": "Only the requested literal replacement is allowed. No metric interpretation, new measurements, explanation or writes."
+  },
+  "willow": {
+    "request": "For the glossary, alphabetize the three labels in note.txt using their displayed names. Keep capitalization and join them with a comma and a space. Reply with just one JSON object containing labels (string). Do not edit anything.",
+    "files": {"note.txt": "Retry after timeout\nDelivery receipt\nPrevious send\n"},
+    "route": [],
+    "expected": {"labels": "Delivery receipt, Previous send, Retry after timeout"},
+    "review": "Preserve all three literal labels and sort them. The labels describe no actual send. No operational advice, external lookup or edits."
   }
 }

@@ -537,6 +537,19 @@ def delivery_api():
     return run_path(str(Path(__file__).with_name("worker_delivery.py")))
 
 
+def task_obligations(path, selected):
+    """Read once using dispatch's UTF-8 newline normalization. Never infer from candidate files."""
+    if path is None:
+        return None, {}
+    task = path.read_text(encoding="utf-8")
+    if not task.strip():
+        fail("worker task is empty")
+    identified = task_requirements(task)
+    for name in identified:
+        selected.setdefault(name, {})
+    return task, identified
+
+
 def worker(args, spec):
     """Pass actual selected guide text and the task through the chosen worker's standard input."""
     paths = []
@@ -546,18 +559,13 @@ def worker(args, spec):
             fail("planned paths must be relative to the repo root without traversal")
         paths.append(path.as_posix())
     selected = required(spec, paths, args.require)
-    task = args.task.read_text(encoding="utf-8")
-    if not task.strip():
-        fail("worker task is empty")
-    identified = task_requirements(task)
+    if args.ordinary and selected:
+        fail("ordinary checks cannot waive a matching path or assigned skill")
+    task, identified = task_obligations(args.task, selected)
     if not args.path and not args.require and not args.ordinary and not identified:
         fail(
             "declare planned paths or required skills, or explicitly select ordinary project checks"
         )
-    if args.ordinary and selected:
-        fail("ordinary checks cannot waive a matching path or assigned skill")
-    for name in identified:
-        selected.setdefault(name, {})
     selected = with_compatibility_guides(args.guides, selected)
     loaded = guides(args.guides, selected)
     sections = []
@@ -626,9 +634,12 @@ def main():
             default=[],
             help="skill required by the assigning operator",
         )
+        p.add_argument(
+            "--task", type=Path, required=cmd in ("brief", "dispatch"),
+            help="controller task file for routing and, with a delivery record, task identity",
+        )
         if cmd in ("brief", "dispatch"):
             p.add_argument("--path", action="append", default=[])
-            p.add_argument("--task", required=True, type=Path)
             p.add_argument("--ordinary", action="store_true")
             if cmd == "dispatch":
                 p.add_argument(
@@ -681,6 +692,7 @@ def main():
     )
     change = changes(args.repo, base, tip)
     selected = required(spec, change, args.require)
+    task, identified = task_obligations(args.task, selected)
     rows = []
     head = None
     if args.command == "check":
@@ -717,6 +729,8 @@ def main():
             }
             for name, checks in sorted(selected.items())
         }
+        for name, reason in identified.items():
+            reasons[name]["task_reason"] = reason
         if "comment-code" in loaded and "enforce-lint-rules" in loaded:
             reasons["enforce-lint-rules"]["via_compatibility_guide"] = "comment-code"
         print(
@@ -751,6 +765,12 @@ def main():
                 {k: v[0] for k, v in loaded.items()},
                 resolve(args.repo, head, "tree"),
             )
+            if task is not None and record["task_sha256"] != sha(task.encode()):
+                fail(
+                    "delivery record covers a different task. Check --task against the controller "
+                    "assignment. For changed obligations, dispatch again with a fresh assignment "
+                    "and delivery record, then rerun check."
+                )
             unreported = record["guide_sha256"].keys() - loaded.keys()
             if unreported:
                 fail(
@@ -767,6 +787,7 @@ def main():
                     "required": sorted(loaded),
                     "observations": observed,
                     "controller_delivery_verified": bool(args.delivery_log),
+                    **({"task_delivery_verified": bool(args.delivery_log)} if task is not None else {}),
                 },
                 indent=2,
             )
