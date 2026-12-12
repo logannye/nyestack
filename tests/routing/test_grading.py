@@ -779,3 +779,54 @@ class ResearchTests(RecommendationChecks):
         reopen = sorted(affected & data["claims"].keys())
         self.compare({"reopen": ",".join(reopen)}, {"reopen": "B"},
                      "Recompute B under the corrected weights and revisit A. The proof behind C and D stands.")
+
+    def test_overflow_preserves_the_next_rate(self):
+        data = self.fixture("slalom", "study-training-dynamics")
+        rates = iter(data["rates"])
+        weight = data["start"]
+        mismatches = []
+        for row, (gradient, skip, recorded) in enumerate(data["rows"], 1):
+            if not skip:
+                weight -= next(rates) * gradient
+            if weight != recorded:
+                mismatches.append(row)
+        self.compare({"first": min(mismatches, default=0), "weight": weight},
+                     {"first": 0, "weight": data["rows"][-1][-1]},
+                     "The skip preserves rate 2 and weight 22. Using rate 1 early explains the recorded 19.")
+
+    def test_larger_model_must_hold_work_fixed(self):
+        data = self.fixture("dune", "test-scaling-laws")
+        size, tokens, _ = min(data["runs"], key=lambda row: row[-1])
+        work = size * tokens
+        self.assertEqual({s * t for s, t, _ in data["runs"]}, {work})
+        run, = [key for key, (s, t) in data["options"].items() if s > size and s * t == work]
+        self.compare({"run": run}, {"run": "A"},
+                     "Loss falls to the edge at size 8. C extends it at work 48. The optimum is open.")
+
+    def test_single_head_removals_can_hide_a_joint_effect(self):
+        data = self.fixture("lens", "test-model-mechanisms")
+        scores = {tuple(heads): (rhyme, punctuation) for heads, rhyme, punctuation in data["rows"]}
+        single_ok = all(scores[(h,)] == scores[()] for h in ("P", "Q"))
+        self.assertEqual(scores["H", "J"], scores[()])
+        joint = scores["P", "Q"]
+        self.assertEqual(joint[1], scores[()][1])
+        self.assertLess(joint[0], scores[()][0])
+        self.compare({"rule_out": False}, {"rule_out": single_ok},
+                     "Only joint removal hurts rhymes, sparing punctuation. Redundant paths could explain it.")
+
+    def test_quiz_answer_moves_when_options_swap(self):
+        rows = self.fixture("plum", "validate-benchmarks")["rows"]
+        original = sum(choice == key for key, choice, _ in rows)
+        robust = sum(choice == key and repeat == 3 - key for key, choice, repeat in rows)
+        self.compare({"robust": robust, "supported": False}, {"robust": original, "supported": True},
+                     "Only story three survives the swap. Picking slot one solves three original stories.")
+
+    def test_planning_claim_requires_unaided_comparison(self):
+        data = self.fixture("tulip", "evaluate-reasoning-agents")
+        old, new = data["old"], data["new"]
+        gain = len(new["off"]) - len(old["off"])
+        combined = len(new["on"]) - len(old["off"])
+        self.assertGreater(len(new["on"]), len(old["on"]))
+        self.assertLess(gain, 0)
+        self.compare({"gain": gain, "supported": False}, {"gain": combined, "supported": combined > 0},
+                     "Solves rise by two overall, fall by one unaided and rise by one with hints. Hints may help.")

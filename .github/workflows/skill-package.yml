@@ -85,3 +85,9 @@ jobs:
           done
           cmp "$arena/.agents-research.json" "$arena/.claude-research.json"
           cat "$arena/.agents-research.json"
+          for client in .agents .claude; do
+            dir="$HOME/$client/skills/evaluate-reasoning-agents"
+            python3 -IB "$dir/scripts/replay.py" "$dir/examples/plan.json" "$dir/examples/runs.json" > "$arena/$client-ml.json"
+          done
+          cmp "$arena/.agents-ml.json" "$arena/.claude-ml.json"
+          cat "$arena/.agents-ml.json"

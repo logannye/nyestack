@@ -16,6 +16,18 @@ Identify the decision, the result that would change it and the authority to act.
 | Does the finding reproduce? | `reproduce-research` | Independent replay target, result and first discrepancy. |
 | What can we write or keep after a correction? | `audit-paper-claims` | Supported wording, dependencies, limits and affected exhibits. |
 
+## Machine learning decisions
+
+| Question | Specialist | Carry forward |
+|---|---|---|
+| What caused the change in learning? | `study-training-dynamics` | Reconstruct an actual update, isolate the first discrepancy and test rival explanations on matched trajectories. |
+| Will the curve predict an unseen scale? | `test-scaling-laws` | Competing fits, held-out scale predictions, residuals and the decision that survives uncertainty. |
+| Does the model use this internal signal? | `test-model-mechanisms` | Test rival predictions with controlled interventions, readout checks, rescue and transfer. |
+| What does the benchmark actually measure? | `validate-benchmarks` | Shortcut controls, task coverage, independent grader errors and paired ranking sensitivity. |
+| Did the model or the surrounding agent improve? | `evaluate-reasoning-agents` | Paired model and scaffold contrasts, actual attempts, delivered outcomes and remaining confounds. |
+
+If training becomes unstable only on larger models, check the actual update before fitting a scaling law. A silently changed denominator can create a spurious break in the curve. If a tool-using model looks stronger, check whether the grader tracks real outcomes, then compare models under the same scaffolds. Use the [paired replay](../../evaluate-reasoning-agents/references/replay.md) for small fixed-attempt experiments. A claim about a particular internal circuit needs its own intervention.
+
 ## Keep a shared history
 
 Reuse the project tracker and artifact store. Connect the research question and prior work to a versioned protocol, input and exposure history, run assignments and attempts, independent evidence and manuscript claims. Record deviations and negative findings. Limit access to permitted evidence. Verify rights, oversight and human responsibilities before using data, running studies or releasing artifacts.

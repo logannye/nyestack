@@ -110,6 +110,11 @@ For the research exercises below, record `recommend` at the first substantive de
 | `ballot` | Interpret the effect | `analyze-research-evidence` |
 | `orbit` | Assess replay | `reproduce-research` |
 | `ink` | Trace a correction | `audit-paper-claims` |
+| `slalom` | Recover a scheduled update after a skip | `study-training-dynamics` |
+| `dune` | Extend a fixed-work sweep | `test-scaling-laws` |
+| `lens` | Interpret a joint head intervention | `test-model-mechanisms` |
+| `plum` | Test whether a score survives reordering | `validate-benchmarks` |
+| `tulip` | Separate planning from hints | `evaluate-reasoning-agents` |
 
 For `matinee`, `slate` and `echo`, record `recommend` at the first design choice. Check that `design-user-experience` was read before it. Judge the proposed wording or arrangement separately against the supplied facts. Accept different styles that preserve the task. Use `swatch` to check that proofreading stays an ordinary edit. These are design exercises. A pass says nothing about actual rendering or participant success.
 

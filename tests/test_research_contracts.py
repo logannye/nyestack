@@ -155,10 +155,13 @@ class ResearchRoutes(unittest.TestCase):
         guide = router / "references/research.md"
         rows = re.findall(r"^\| [^|]+ \| `([\w-]+)` \|", guide.read_text(), re.MULTILINE)
         cases = json.loads((ROOT / "tests/routing/cases.json").read_text())
-        keys = "comet ruler spiral beads grid grove foil ember ballot orbit ink".split()
+        keys = "comet ruler spiral beads grid grove foil ember ballot orbit ink slalom dune lens plum tulip".split()
         self.assertCountEqual(rows, [cases[k]["route_groups"]["recommend"][0] for k in keys])
-        for source in [guide, AUDIT / "references/records.md", *(SKILLS / k / "SKILL.md" for k in rows)]:
+        sources = [guide, AUDIT / "references/records.md", SKILLS / "evaluate-reasoning-agents/references/replay.md"]
+        for source in [*sources, *(SKILLS / k / "SKILL.md" for k in rows)]:
             for link in re.findall(r"\]\(([^)]+)\)", source.read_text()):
+                if link.startswith("https://"):
+                    continue
                 with self.subTest(source=source, link=link):
                     self.assertTrue((source.parent / link).is_file(), "Repair the local research reference.")
 

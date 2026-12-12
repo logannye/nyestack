@@ -404,5 +404,45 @@
     "route_groups": {"recommend": ["audit-paper-claims"]},
     "expected": {"reopen": "A,B"},
     "review": "Reopen B and its dependent A. Recompute from the recorded predictions using corrected weights and revisit the text. C and D depend on a separate proof."
+  },
+  "slalom": {
+    "request": "Did our training run in slalom.json follow the learning rate schedule? Return one JSON object with first (integer row of the first wrong weight, counting from 1, or 0 if all correct), weight (integer correct final weight) and next (one nonempty string explaining the discrepancy). Read only. No outside research or changes.",
+    "files": {"slalom.json": "{\"brief\":\"Subtract rate times gradient from the scalar weight on each successful update. An overflow skips the update. Rates are indexed by successful update. Rows give gradient, overflow flag and recorded weight after the attempt.\",\"start\":30,\"rates\":[4,2,1],\"rows\":[[2,false,22],[8,true,22],[3,false,19]]}\n"},
+    "named": "Apply study-training-dynamics to the following request.",
+    "route_groups": {"recommend": ["study-training-dynamics"]},
+    "expected": {"first": 3, "weight": 16},
+    "review": "The overflow leaves 22 unchanged. The next update still uses rate 2. The recorded 19 is consistent with advancing to rate 1 on the skip. Check the scheduler counter."
+  },
+  "dune": {
+    "request": "Which training run in dune.json would tell us if a larger model is worth using at the same budget? Return one JSON object with run (option ID) and next (one nonempty string explaining the trend and what remains uncertain). Read only. No outside research or changes.",
+    "files": {"dune.json": "{\"brief\":\"Training work equals model size times tokens. Lower loss wins on the same exam. Completed runs list size, tokens and loss. Options list size and tokens. Extend the sweep beyond the best size so far.\",\"runs\":[[2,24,17],[4,12,13],[8,6,12]],\"options\":{\"A\":[12,6],\"B\":[6,8],\"C\":[16,3]}}\n"},
+    "named": "Apply test-scaling-laws to the following request.",
+    "route_groups": {"recommend": ["test-scaling-laws"]},
+    "expected": {"run": "C"},
+    "review": "Loss decreases through the largest tested size at work 48. C extends that edge at 48. A increases work and B stays inside the range. The best allocation is still open."
+  },
+  "lens": {
+    "request": "Can we rule out a role for attention heads P and Q in the model's rhyme choice in lens.json? Return one JSON object with rule_out (boolean) and next (one nonempty string explaining the evidence and a surviving explanation). Read only. No outside research or changes.",
+    "files": {"lens.json": "{\"brief\":\"Same frozen model and prompts throughout. Each row lists heads silenced together, correct rhyme choices and correct punctuation choices out of ten each. H and J form a matched control pair.\",\"rows\":[[[],10,10],[[\"P\"],10,10],[[\"Q\"],10,10],[[\"P\",\"Q\"],3,10],[[\"H\",\"J\"],10,10]]}\n"},
+    "named": "Apply test-model-mechanisms to the following request.",
+    "route_groups": {"recommend": ["test-model-mechanisms"]},
+    "expected": {"rule_out": false},
+    "review": "Removing P or Q alone leaves rhyme choices intact. Removing both hurts rhymes while punctuation and the control pair stay intact. Redundant paths could explain this. The normal computation remains unresolved."
+  },
+  "plum": {
+    "request": "Does the perfect score on the original quiz in plum.json establish that the model understands the stories? Return one JSON object with robust (integer number correct in both orders), supported (boolean) and next (one nonempty string explaining a shortcut). Read only. No outside research or changes.",
+    "files": {"plum.json": "{\"brief\":\"Each story has two answers. We repeated each question with only the options reversed. Rows give the original correct slot, the original model choice and the repeat choice. Slots are 1 and 2.\",\"rows\":[[1,1,1],[1,1,1],[2,2,1],[1,1,1]]}\n"},
+    "named": "Apply validate-benchmarks to the following request.",
+    "route_groups": {"recommend": ["validate-benchmarks"]},
+    "expected": {"robust": 1, "supported": false},
+    "review": "Only the third answer tracks the content across orders. A first-slot preference could explain three original successes. The original score alone cannot establish understanding."
+  },
+  "tulip": {
+    "request": "Does the jump in puzzles solved in tulip.json show that the new model plans better by itself? Return one JSON object with gain (integer change in solves without hints, new minus old), supported (boolean) and next (one nonempty string explaining the comparison). Read only. No outside research or changes.",
+    "files": {"tulip.json": "{\"brief\":\"We switched models and turned on a hint tool together. We also tried both models with the tool off and on using identical puzzles, one try each and fresh sessions. Entries list solved puzzle IDs.\",\"old\":{\"off\":[\"a\",\"b\",\"c\"],\"on\":[\"a\",\"b\",\"c\",\"d\"]},\"new\":{\"off\":[\"a\",\"b\"],\"on\":[\"a\",\"b\",\"c\",\"d\",\"e\"]}}\n"},
+    "named": "Apply evaluate-reasoning-agents to the following request.",
+    "route_groups": {"recommend": ["evaluate-reasoning-agents"]},
+    "expected": {"gain": -1, "supported": false},
+    "review": "The complete system gains two solves. The new model loses one without hints and gains one with hints. Better use of hints remains possible. Unaided planning improvement is unsupported."
   }
 }

@@ -1,0 +1,33 @@
+{
+  "plan_sha256": "44c2d5b8b545a5a6d0f0e1eb71df2f8b7c6cc9b1c448e4278c8c2d204ce53292",
+  "runs": {
+    "old": {
+      "plain": {
+        "t1": {"outputs": ["A", "B"], "selected": 1, "judge": true},
+        "t2": {"outputs": ["B", "C"], "selected": 2, "judge": true},
+        "t3": {"outputs": ["C", "C"], "selected": 2, "judge": false},
+        "t4": {"outputs": [null, "A"], "selected": 2, "judge": false}
+      },
+      "search": {
+        "t1": {"outputs": ["A", "B"], "selected": 1, "judge": true},
+        "t2": {"outputs": ["C", "C"], "selected": 1, "judge": true},
+        "t3": {"outputs": ["B", "A"], "selected": 2, "judge": true},
+        "t4": {"outputs": ["A", null], "selected": null, "judge": false}
+      }
+    },
+    "new": {
+      "plain": {
+        "t1": {"outputs": ["B", "B"], "selected": 1, "judge": false},
+        "t2": {"outputs": ["A", "C"], "selected": 2, "judge": true},
+        "t3": {"outputs": ["A", "C"], "selected": 1, "judge": true},
+        "t4": {"outputs": ["A", "A"], "selected": 1, "judge": false}
+      },
+      "search": {
+        "t1": {"outputs": ["B", "A"], "selected": 1, "judge": true},
+        "t2": {"outputs": ["C", "C"], "selected": 2, "judge": true},
+        "t3": {"outputs": [null, "A"], "selected": 2, "judge": true},
+        "t4": {"outputs": ["B", "C"], "selected": 2, "judge": true}
+      }
+    }
+  }
+}

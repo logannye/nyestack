@@ -7,7 +7,7 @@
   "analyze-research-evidence": {
     "when": "Interpret research results under uncertainty, selection, weighting or dependence.",
     "evidence": "Primary contrast, denominators, uncertainty at the target unit, sensitivity and supported conclusion.",
-    "distinguish": "Use `measure-performance` for measured resource comparisons and `reproduce-research` to replay a finding."
+    "distinguish": "Use `measure-performance` for measured resource comparisons and `reproduce-research` to replay a finding. Use `test-scaling-laws` to test forecasts at larger scales."
   },
   "architect-systems": {
     "distinguish": "Use `map-service-capacity` for sizing a fixed layout, `measure-performance` for a measured gain and `enforce-architecture` to enforce a chosen boundary. Use `compare-designs` to evaluate defined alternatives on a common workload. Use `engineer-databases` for the storage mechanism behind a promise.",
@@ -27,7 +27,7 @@
   "audit-data-exposure": {
     "when": "A holdout or historical prediction may have informed training, selection or analysis.",
     "evidence": "A lineage and exposure history, shortest overlap path, uncertainty and confirmation options.",
-    "distinguish": "Use `protect-data-flow` for confidentiality and `reconcile-data` for source coverage."
+    "distinguish": "Use `protect-data-flow` for confidentiality and `reconcile-data` for source coverage. Use `validate-benchmarks` to assess what the score measures."
   },
   "audit-paper-claims": {
     "when": "A paper, figure, theorem or abstract needs a claim-by-claim evidence audit.",
@@ -47,7 +47,7 @@
   "challenge-baselines": {
     "when": "A scientific result depends on how competing methods were chosen or tuned.",
     "evidence": "Strong rival and ablation, information and budget comparison, alternative explanation and missing control.",
-    "distinguish": "Use `compare-designs` for general engineering choices and `measure-performance` for measured costs."
+    "distinguish": "Use `compare-designs` for general engineering choices and `measure-performance` for measured costs. Use `study-training-dynamics` to explain a change in optimizer behavior."
   },
   "challenge-change": {
     "distinguish": "Use `diagnose-defect` once a particular failing observation needs explanation.",
@@ -102,7 +102,7 @@
   "design-research-studies": {
     "when": "Plan a study or decide which intervention distinguishes scientific explanations.",
     "evidence": "A versioned research design with estimand, controls, sampling units, precision and stop rules.",
-    "distinguish": "Use `frame-research-questions` to choose a question and `challenge-baselines` for the comparison arms."
+    "distinguish": "Use `frame-research-questions` to choose a question and `challenge-baselines` for the comparison arms. Use `test-model-mechanisms` to test a neural circuit."
   },
   "design-responsive-interactions": {
     "distinguish": "Use `measure-performance` for a general benchmark and `validate-workflow` to assess whether first-time users can complete a task. Use `design-user-experience` for the overall flow and presentation.",
@@ -173,6 +173,11 @@
     "distinguish": "Use `measure-performance` for a benchmark comparison, `map-service-capacity` for provisioning and `qualify-release` before exposure. A recommendation grants no rollout authority.",
     "evidence": "Attributable cohort outcomes, missing observations, and a scoped recommendation with a feasible recovery route.",
     "when": "A limited rollout is already exposed and its next traffic increment, hold, or recovery requires a decision."
+  },
+  "evaluate-reasoning-agents": {
+    "when": "A reasoning result may depend on the model, tools, search, retries, memory or selector.",
+    "evidence": "Paired model and scaffold contrasts, actual attempts, delivered outcomes and remaining confounds.",
+    "distinguish": "Use `validate-benchmarks` for score validity and `qualify-agent-workflows` for a decision about reducing supervision."
   },
   "evaluate-system-one-decisions": {
     "distinguish": "Use `design-system-one-questions` when defining what the question should ask.",
@@ -275,7 +280,7 @@
     "distinguish": "Use `enforce-authority` for permission to perform the operation. Use `audit-data-exposure` for evaluation independence."
   },
   "qualify-agent-workflows": {
-    "distinguish": "Use `qualify-release` when judging a specific artifact. Use `run-experiment-campaigns` to account for a scientific search.",
+    "distinguish": "Use `qualify-release` when judging a specific artifact. Use `run-experiment-campaigns` to account for a scientific search. Use `evaluate-reasoning-agents` to attribute a model or scaffold gain.",
     "evidence": "Matched or randomized trials against the incumbent, all assignments, scope and loading evidence, independently graded outcomes and limits.",
     "when": "A skill or routing edit could change decisions, a recurring task is delegated with less supervision, or its model, tools, grader, authority or workload changes."
   },
@@ -324,6 +329,11 @@
     "evidence": "Assignments, all attempts, commitments, exposures, selected versions and outstanding work.",
     "distinguish": "Use `coordinate-workers` for parallel ownership and `design-retries` before an uncertain resend."
   },
+  "study-training-dynamics": {
+    "when": "A learning rule, schedule or change to the trainer appears to alter convergence or stability.",
+    "evidence": "Reconstruct an actual update, isolate the first discrepancy and test rival explanations on matched trajectories.",
+    "distinguish": "Use `challenge-baselines` for tuning parity and `verify-numerics` for arithmetic fidelity."
+  },
   "summit-training-data-test-questions": {
     "distinguish": "Use `validate-assessment-items` for independent solves of ordinary assessment items. Summit reserves live answer verification for its contributor.",
     "evidence": "The requested full AI-authored item with its figure when applicable, key, worked solution and rubric, or the requested contributor-support result.",
@@ -333,6 +343,16 @@
     "distinguish": "Use `verify-journey` to run and observe the actual product journey.",
     "evidence": "Independent expectations, a deliberately wrong behavior the test catches, and a valid alternative it permits.",
     "when": "A behavioral regression test must detect a caller-visible failure and tolerate a legitimate implementation change."
+  },
+  "test-model-mechanisms": {
+    "when": "A neural feature, head or circuit is proposed to mediate behavior.",
+    "evidence": "Test rival predictions with controlled interventions, readout checks, rescue and transfer.",
+    "distinguish": "Use `design-research-studies` for general experimental design and `evaluate-reasoning-agents` for external tool contributions."
+  },
+  "test-scaling-laws": {
+    "when": "A quality forecast or compute allocation depends on extrapolating a learning curve.",
+    "evidence": "Competing fits, held-out scale predictions, residuals and the decision that survives uncertainty.",
+    "distinguish": "Use `analyze-research-evidence` for general inference and `measure-performance` for measured costs."
   },
   "test-simulation-fidelity": {
     "distinguish": "Use `test-contract` when judging the regression test itself.",
@@ -348,6 +368,11 @@
     "distinguish": "Use `audit-assessment-blueprints` for the distribution of cases across a form or campaign.",
     "evidence": "The item revision, independent resolution, plausible alternate answer, and accept, revise, or exclude decision.",
     "when": "One exam item, benchmark request, answer key, or scoring rubric may be ambiguous or unfair."
+  },
+  "validate-benchmarks": {
+    "when": "A benchmark score or ranking must support a specific capability claim.",
+    "evidence": "Shortcut controls, task coverage, independent grader errors and paired ranking sensitivity.",
+    "distinguish": "Use `audit-data-exposure` for independence and `evaluate-reasoning-agents` for model and scaffold attribution."
   },
   "validate-boundaries": {
     "distinguish": "Use `model-domain` when the problem is the internal state model after input is accepted.",
