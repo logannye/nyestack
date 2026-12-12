@@ -31,8 +31,21 @@ def compare(directory, script, filename, ignore=()):
 def check_runtime(receipt, revision, actions, baseline):
     if receipt.get("status") != "passed" or receipt.get("producer_revision") != revision:
         raise ValueError(f"runtime: missing passing observation for checkout {revision}; rerun runtime/replay.py")
-    if receipt.get("map_actions_observed") != actions or receipt.get("finding") != baseline["finding"]:
-        raise ValueError("runtime: an advertised action or expected lint diagnostic is missing")
+    ids = [item["id"] for item in actions]
+    observed = receipt.get("entries_observed")
+    recheck = "Check runtime/feature-map.json against the public CLI and rerun python3 -B examples/verification/verify.py"
+    if not isinstance(observed, dict):
+        raise ValueError(f"runtime: missing entries_observed, cannot verify command coverage. {recheck}")
+    if len(set(ids)) != len(ids) or observed.keys() != set(ids) or receipt.get("map_actions_observed") != ids:
+        raise ValueError(f"runtime: action coverage mismatch. Mapped {ids}, exercised {receipt.get('map_actions_observed')}, "
+                         f"unmatched entries {sorted(observed.keys() ^ set(ids))}. {recheck}")
+    for item in actions:
+        action = item["id"]
+        if not item.get("entry") or observed[action] != item["entry"]:
+            raise ValueError(f"runtime: {action} route mismatch. Expected {item.get('entry')}, "
+                             f"observed {observed[action]}. {recheck}")
+    if receipt.get("finding") != baseline["finding"]:
+        raise ValueError("runtime: the expected lint diagnostic is missing")
     faulty, fixed = receipt["faulty"], receipt["fixed"]
     protected = fixed["protected_receipt"]
     if (not faulty.get("protected_gate_rejected") or not faulty.get("protected_gate_still_rejected_after_unstaged_fix")
@@ -68,7 +81,7 @@ def main():
     mapped = json.loads((ROOT / "runtime/feature-map.json").read_text())
     revision = subprocess.check_output(["git", "-C", ROOT.parents[1], "rev-parse", "HEAD"], text=True).strip()
     baseline = json.loads((ROOT / "runtime/results.json").read_text())
-    check_runtime(receipt, revision, [action["id"] for action in mapped["actions"]], baseline)
+    check_runtime(receipt, revision, mapped["actions"], baseline)
     print(f"PASS runtime CLI on {receipt['producer_revision']} ({len(mapped['actions'])} actions)")
     print("PASS planner, capacity and runtime observer unit suites. Host-dependent timing is intentionally excluded.")
 

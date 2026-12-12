@@ -9,6 +9,10 @@ Identify the actor, starting conditions, action, and result the actor should see
 
 For repeatable verification, keep a versioned feature map small enough to maintain. For each promised effect record the actor, entry point, required state, driver action, observable result, and how an independent observer could tell that it went wrong. Include background and repair paths that affect the same result. If a writer is missing from the inventory, record the gap and use `map-guarantees` to trace it. A UI journey may need an accessible control and a new session, a package may need a clean install and a public import, and a queue may need a restart and an independent consumer.
 
+When a control, command, route, writer, entitlement or prerequisite changes, compare the affected promises with the shipped entry points, the map and the actions actually observed. Match stable commands or control identities separately from display labels. A working Save button leaves a documented shortcut unverified. List new, removed and unexercised paths. Missing access blocks that path.
+
+Keep the failing capture. Compare the public operation with a direct replay to distinguish a product regression from stale instructions, a broken driver or an unmet prerequisite. Resolve against the supported contract before editing an expectation. After a refresh, replay the affected routes from a clean start and confirm the evidence remains readable after cleanup.
+
 1. Record the tested revision or build, environment, and any substituted external dependency. Start from known, isolated state. Check that the instance is ready to perform the action.
 2. Drive the action and capture its receipt, identifier, exit status, or visible result. For asynchronous work, wait for the documented completion condition with a deadline. Acknowledgment establishes receipt.
 3. For a consequential write, read the result through an independent supported interface and compare it with an expectation derived from the input. Exercise a meaningful failure or recovery path where it affects the promise.

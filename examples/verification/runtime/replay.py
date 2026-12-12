@@ -110,13 +110,32 @@ def run(checkout, root, historical):
     base_tree = git(repo, "rev-parse", "HEAD^{tree}")
     helper = checkout/(SCRIPTS+"lint_source.py")
     verifier = checkout/(SCRIPTS+"skill_gate.py")
-    def gate(verb, candidate, *tail):
-        return execute([sys.executable, "-I", "-B", str(verifier), "--policy", str(checkout/POLICY), verb,
-                        "--base", base, "--candidate", candidate, *tail], repo, env)
-    def commit(as_described):
-        trailers = success(gate("trailers","INDEX","--evidence","enforce-lint-rules="+as_described))
+    entries = {}
+
+    def invoke(action, argv):
+        """Observe the launched CLI without recording temporary paths or argument values."""
+        response = execute(argv, repo, env)
+        args = response.args
+        script = args.index("-B") + 1
+        tool, *options = args[script:]
+        if tool == str(verifier):
+            require(len(options) >= 3 and options[0] == "--policy", "expected a gate policy and subcommand")
+            command = f"{verifier.name} {options[2]}"
+        else:
+            require(tool == str(helper) and options[:1] == ["--"], "expected the trusted lint tool")
+            command = helper.name
+        entries.setdefault(action, {"commands": []})["commands"].append(command)
+        return response
+
+    def gate(action, verb, candidate, *tail):
+        return invoke(action, [sys.executable, "-I", "-B", str(verifier), "--policy", str(checkout/POLICY),
+                               verb, "--base", base, "--candidate", candidate, *tail])
+
+    def commit(action, as_described):
+        trailers = success(gate(action, "trailers", "INDEX", "--evidence", "enforce-lint-rules=" + as_described))
         git(repo, "commit", "-qF", "-", data=as_described + "\n\n" + trailers + "\n")
         return git(repo, "rev-parse", "HEAD")
+
     def combined(head):
         content = git(repo, "rev-parse", head+"^{tree}")
         merge = git(repo, "commit-tree", content, "-p", base, "-p", head, data="Integration candidate\n")
@@ -126,31 +145,31 @@ def run(checkout, root, historical):
     file.parent.mkdir(parents=True)
     file.write_bytes(BAD.encode())
     git(repo,"add","--",SOURCE)
-    requirements = json.loads(success(gate("requirements","INDEX")))
+    requirements = json.loads(success(gate("discover", "requirements", "INDEX")))
     require(requirements["required"] == REQUIRED and
             requirements["reasons"][REQUIRED[0]]["matched_checks"] == {"python-lint":[SOURCE]}, "unexpected route")
-    direct = execute([sys.executable, "-I", "-B", str(helper), "--", SOURCE], repo, env)
+    direct = invoke("diagnose", [sys.executable, "-I", "-B", str(helper), "--", SOURCE])
     recheck = lint_finding(direct, helper)
-    bad_head = commit("Observed NYE001 on the bare handler before repair.")
+    bad_head = commit("refuse-faulty", "Observed NYE001 on the bare handler before repair.")
     bad_candidate = combined(bad_head)
     bad_tree = git(repo,"rev-parse",bad_candidate+"^{tree}")
-    lint_finding(gate("check",bad_candidate,"--head",bad_head), helper)
+    lint_finding(gate("refuse-faulty", "check", bad_candidate, "--head", bad_head), helper)
     file.write_bytes(GOOD.encode())
-    good_local = execute(recheck, repo, env)
+    good_local = invoke("repair-local", recheck)
     require("Python lint passed on 1 file(s)" in success(good_local), "repaired worktree not confirmed")
     bad_blob = git(repo,"rev-parse",bad_candidate+":"+SOURCE)
     require(bad_blob == blob_id(BAD) and git(repo,"cat-file","blob",bad_blob) == BAD.strip() and
             git(repo,"rev-parse",":"+SOURCE)==bad_blob and git(repo,"hash-object","--",SOURCE)!=bad_blob,
             "fixture should have a repaired worktree but unchanged faulty index and commit")
-    lint_finding(gate("check",bad_candidate,"--head",bad_head), helper)
+    lint_finding(gate("refuse-stale", "check", bad_candidate, "--head", bad_head), helper)
     git(repo,"add","--",SOURCE)
-    good_head = commit("Rechecked the repaired handler and cleared the working-file diagnostic.")
+    good_head = commit("accept-exact", "Rechecked the repaired handler and cleared the working-file diagnostic.")
     good_candidate = combined(good_head)
     good_tree = git(repo,"rev-parse",good_candidate+"^{tree}")
     good_blob = git(repo,"rev-parse",good_candidate+":"+SOURCE)
     require(good_tree != bad_tree and good_blob != bad_blob and good_blob == blob_id(GOOD) and
             git(repo,"cat-file","blob",good_blob) == GOOD.strip(), "incorrect published repair")
-    checked = gate("check",good_candidate,"--head",good_head)
+    checked = gate("accept-exact", "check", good_candidate, "--head", good_head)
     receipt = acceptance(checked, base_tree, good_head, good_tree)
     empty = execute([sys.executable, "-I", "-B", "-c", "pass"], repo, env)
     require(empty.returncode==0 and rejected(acceptance, empty, base_tree, good_head, good_tree), "empty success escaped")
@@ -161,8 +180,10 @@ def run(checkout, root, historical):
     require(later_head != good_head and git(repo, "rev-parse", later_candidate+"^{tree}") == good_tree,
             "new control head must preserve every byte from the successful candidate")
     require(rejected(acceptance, checked, base_tree, later_head, good_tree), "equal bytes masked a stale head")
+    entries["challenge-observer"] = {"observer": "receipt"}
     return {"status":"passed","producer_revision":revision,"trusted_sha256":observed,"subject":SOURCE,
-            "map_actions_observed":["discover","diagnose","refuse-faulty","repair-local","refuse-stale","accept-exact","challenge-observer"],
+            "map_actions_observed": list(entries),
+            **({} if historical else {"entries_observed": entries}),
             "finding":{"rule":"NYE001","line":3,"column":1,"cause":"catches cancellation","repair":"catch the specific recoverable exception",
                        "diagnostic_recheck_executed":True},
             "base":base,"faulty":{"head":bad_head,"combined":bad_candidate,"tree":bad_tree,"blob":bad_blob,"protected_gate_rejected":True,
