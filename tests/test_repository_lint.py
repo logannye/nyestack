@@ -50,6 +50,9 @@ class RepositoryGuaranteeTests(unittest.TestCase):
     def enroll(self):
         for name in ("contracts.json", "skill-policy.json", "guarantees.json"):
             self.put(".nyestack/" + name, (ROOT / ".nyestack" / name).read_text())
+        rules = json.loads((ROOT / ".nyestack/skill-policy.json").read_text())["rules"]
+        for skill in {r["skill"] for r in rules} | {"gate-integration"}:
+            self.put(f"skills/{skill}/SKILL.md", skill)
         self.base = self.commit("trusted composition rules")
 
     def test_classified_source_is_observed_and_charged_once_per_path(self):
@@ -84,6 +87,18 @@ class RepositoryGuaranteeTests(unittest.TestCase):
                 else:
                     self.assertNotEqual(result.returncode, 0)
                     self.assertIn(name, result.stderr)
+
+    def test_dangling_skill_cannot_enter_successor_policy(self):
+        self.enroll()
+        name = ".nyestack/skill-policy.json"
+        policy = json.loads((self.root / name).read_text())
+        rule = next(r for r in policy["rules"] if r["skill"] == "qualify-release")
+        rule["skill"] = "qualify-releas"
+        self.put(name, json.dumps(policy))
+        held = self.verify()
+        self.assertNotEqual(held.returncode, 0)
+        self.assertIn("NYE-COVERAGE-003", held.stderr)
+        self.assertIn("qualify-releas", held.stderr)
 
     def test_policy_cannot_abandon_an_unchanged_writer(self):
         self.enroll()

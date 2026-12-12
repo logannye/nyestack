@@ -94,6 +94,10 @@ def coverage(repo, candidate, observed):
                           limit=8 * 1024 * 1024)
     if listing.count(b"\0") * sum(map(len, selectors.values())) > 4_000_000:
         raise ValueError(f"{path}: split the inventory or reduce redundant selectors and retry coverage")
+    missing_guides = {row["skill"] for row in rules}
+    manifest = gate["composition"]()["document"](gate, repo, candidate, gate["POLICY"])
+    for guarantee in gate["validate_policy"](manifest).values():
+        missing_guides.update(guarantee["skills"])
     inventory = {}
     totals = {"skills": 0, "examples": 0}
     for item in listing.split(b"\0"):
@@ -106,6 +110,8 @@ def coverage(repo, candidate, observed):
         issue = f"{name!r}: NYE-COVERAGE-001"
         if mode not in ("100644", "100755") or kind != "blob" or not name.isprintable():
             raise ValueError(f"{issue} opaque shipped input. Use a regular file and rerun the protected verifier.")
+        if name.startswith("skills/") and name.endswith("/SKILL.md") and name.count("/") == 2 and int(size):
+            missing_guides.discard(name.split("/")[1])
         if suffix in (".md", ".csv", ".json", ".txt", ".yaml", ".sha256") and mode == "100644":
             continue
         required = {
@@ -124,6 +130,9 @@ def coverage(repo, candidate, observed):
         if suffix == ".py":
             inventory[name] = oid
             totals[name.split("/", 1)[0]] += int(size)
+    if missing_guides:
+        raise ValueError(f"{path}: NYE-COVERAGE-003 no installed guide for {sorted(missing_guides)!r}. "
+                         "Repair the policy names or restore the tracked SKILL.md files and rerun verification.")
     if inventory.keys() != observed["files"].keys():
         raise ValueError("NYE-COVERAGE-002: lint and shipped Python paths differ. Reconcile both inventories and rerun.")
     report = {"policy": gate["canonical_sha"](policy), "listing": digest(listing), "python": inventory}
