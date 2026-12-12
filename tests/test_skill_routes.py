@@ -93,6 +93,14 @@ class SkillRoutesTests(unittest.TestCase):
         """An agent comparing these common cases can find the neighboring guide by exact name."""
         idx = json.loads(INDEX.read_text(), object_pairs_hook=unique_object)
         pairs = [
+            ("architect-systems", "map-service-capacity"),
+            ("map-service-capacity", "architect-systems"),
+            ("architect-systems", "measure-performance"),
+            ("measure-performance", "architect-systems"),
+            ("architect-systems", "compare-designs"),
+            ("compare-designs", "architect-systems"),
+            ("architect-systems", "enforce-architecture"),
+            ("enforce-architecture", "architect-systems"),
             ("measure-performance", "map-service-capacity"),
             ("map-service-capacity", "measure-performance"),
             ("evaluate-canary", "measure-performance"),
