@@ -49,3 +49,7 @@ Add a `metric` object to each comparison. Freeze all six fields.
 - `purpose` is `confirmation` or `diagnostic`. Only the latter allows `incomplete` coverage or known overlap. Keep every known source in the exposure log. A diagnostic remains exploratory even when the criterion is met. Reserve fresh evidence for confirmation.
 
 Review the raw differences and the direction, scale, guard, exposure and protocol separately. A current review can correctly record a missed criterion. A met criterion can still lack review. Assess uncertainty, joint decisions across outcomes, priority and the scientific claim independently. Never use a successful exit as a promotion signal.
+
+## Keep objections through revisions
+
+For a contested result, add an optional [review history](history.md). It records who was assigned each objection, what they saw, the response evidence and the decision for the exact version. An unresolved objection reopens the affected claim and blocks downstream statements.

@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 100 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 104 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
 
@@ -98,7 +98,7 @@ The skills CLI requires Node.js 22.20 or later and Git. Choose a personal instal
 
 ### Install globally for Codex and Claude Code
 
-Run this once to install all 100 skills for both agents. Rerun it to update the collection from GitHub.
+Run this once to install all 104 skills for both agents. Rerun it to update the collection from GitHub.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
@@ -272,6 +272,17 @@ python3 -IB scripts/check_research.py check examples/study.json examples/review.
 ```
 
 On four synthetic cases, case-weighted accuracy rises by 1/4 while equal-group accuracy falls by 1/6. The reviewed claim uses the latter. A change to its inputs reopens the dependent abstract. A separate mathematical argument has its own evidence.
+
+### Review and publish research
+
+| Skill | Use it to |
+|---|---|
+| [review-research-ethics](skills/review-research-ethics/SKILL.md) | Decide which study uses are supported and what needs oversight. |
+| [challenge-research](skills/challenge-research/SKILL.md) | Give an independent scientific critique, test objections and find stronger alternatives. |
+| [write-research-papers](skills/write-research-papers/SKILL.md) | Build a manuscript around the evidence and its limits. |
+| [prepare-research-submissions](skills/prepare-research-submissions/SKILL.md) | Inspect the exact paper, supplements and responses for a venue and phase. |
+
+Keep the [review history](skills/audit-paper-claims/references/history.md) with the claim audit. Try a missing reviewer report, a narrowed statement and a withdrawn claim. A reopened result should block its abstract while a separately supported lemma stays current.
 
 ### Investigate machine learning results
 

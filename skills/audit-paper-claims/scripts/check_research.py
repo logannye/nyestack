@@ -210,17 +210,174 @@ def compare(spec, record, plan, where):
     return report
 
 
-def audit(root, study, order, review):
+def check_fingerprint(value, where):
+    require(isinstance(value, str) and re.fullmatch("[0-9a-f]{64}", value), where,
+            "recover the lowercase SHA-256 for this exact revision.")
+
+
+def checkpoint(events):
+    return {"length": len(events), "sha256": digest(["review-history-v1", events])}
+
+
+def history_prefix(events, previous):
+    fields(previous, ["claims", "differences", "history"], "previous review")
+    pin = previous["history"]
+    fields(pin, ["length", "sha256"], "previous.history")
+    n = pin["length"]
+    require(type(n) is int and 0 < n <= len(events) and checkpoint(events[:n]) == pin,
+            "previous.history", "earlier events were changed or removed. Restore the protected prefix and append corrections.")
+    require(isinstance(previous["claims"], dict) and previous["claims"], "previous.claims",
+            "recover the earlier claim inventory.")
+    for name, value in previous["claims"].items():
+        identifier(name, "previous.claims")
+        check_fingerprint(value, name)
+
+
+def replay_history(path, previous):
+    data = load(path)
+    fields(data, ["version", "events"], "history")
+    require(type(data["version"]) is int and data["version"] == 1, "history.version", "use history version 1.")
+    events = data["events"]
+    require(isinstance(events, list) and events, "history.events", "include the original reviewer assignments.")
+    if previous is not None:
+        history_prefix(events, previous)
+    fields_by_action = {
+        "assign": ["claim", "revision", "owner", "reviewer", "question"],
+        "report": ["reviewer", "access", "verdict", "location", "reason", "severity", "test"],
+        "respond": ["owner", "target", "answer", "file", "sha256"],
+        "decide": ["reviewer", "access", "target", "verdict", "reason"],
+        "reopen": ["revision", "reason"],
+    }
+    assignments = {}
+    for index, event in enumerate(events):
+        loc = f"{path}.events[{index}]"
+        require(isinstance(event, dict), loc, "supply an event object.")
+        action = event.get("action")
+        require(isinstance(action, str) and action in fields_by_action, loc,
+                "use assign, report, respond, decide or reopen.")
+        fields(event, ["id", "action", *fields_by_action[action]], loc)
+        for key, value in event.items():
+            require(isinstance(value, str) and value.strip(), f"{loc}.{key}", "record a nonempty string.")
+        job = event["id"]
+        identifier(job, loc + ".id")
+        if action == "assign":
+            require(job not in assignments, loc, "assignment ID reused. Preserve the earlier review under its ID.")
+            for key in ("claim", "reviewer", "owner"):
+                identifier(event[key], f"{loc}.{key}")
+            require(event["owner"] != event["reviewer"], loc, "separate the response owner and reviewer.")
+            check_fingerprint(event["revision"], loc + ".revision")
+            assignments[job] = {key: event[key] for key in ("claim", "revision", "reviewer", "owner")}
+            assignments[job].update(state="assigned", event=index)
+            continue
+        require(job in assignments, loc, f"missing assignment for {job}. Restore it before this event.")
+        row = assignments[job]
+        state = row["state"]
+        actor = "owner" if action == "respond" else "reviewer"
+        if action != "reopen":
+            require(event[actor] == row[actor], loc, f"recover the assigned {actor}'s event for {job}.")
+        if action == "report":
+            require(state == "assigned", loc, "report only on an outstanding assignment. Preserve earlier findings.")
+            verdict = event["verdict"]
+            require(verdict in ("clear", "object", "refute"), loc, "record clear, object or refute.")
+            require(event["severity"] in (("none",) if verdict == "clear" else ("minor", "major", "critical")),
+                    loc, "use none for a clear report or minor, major or critical for a finding.")
+            row.update(state=verdict, severity=event["severity"])
+        elif action == "respond":
+            retirement = state in ("clear", "narrow", "resolve") and event["target"] == "withdrawn"
+            require(retirement or state in ("object", "refute", "dispute"), loc,
+                    "answer an open finding or propose withdrawal to a reviewer who completed this assignment.")
+            if event["target"] != "withdrawn":
+                check_fingerprint(event["target"], loc + ".target")
+            check_fingerprint(event["sha256"], loc + ".sha256")
+            evidence = file_path(path.parent, event["file"], loc).read_bytes()
+            require(evidence and hashlib.sha256(evidence).hexdigest() == event["sha256"], loc,
+                    f"response evidence {event['file']} changed or is empty. Restore the reviewed bytes.")
+            row.update(state="responded", target=event["target"])
+        elif action == "decide":
+            require(state == "responded" and row["target"] == event["target"], loc,
+                    "decision must follow a response to this assignment and match its target. Recover the original reply.")
+            verdict = event["verdict"]
+            target = row.pop("target")
+            allowed = ("withdraw", "dispute") if target == "withdrawn" else ("resolve", "narrow", "dispute")
+            require(verdict in allowed, loc, f"use one of {allowed} for this response target.")
+            require(verdict != "narrow" or target != row["revision"], loc,
+                    "narrowing needs a changed claim fingerprint. Review the revised wording and evidence.")
+            if verdict in ("resolve", "narrow"):
+                row["revision"] = target
+            row["state"] = verdict
+        else:
+            require(state in ("clear", "resolve", "narrow"), loc,
+                    "reopen only a completed live review. Address outstanding objections explicitly.")
+            check_fingerprint(event["revision"], loc + ".revision")
+            row.update(state="assigned", revision=event["revision"])
+            row.pop("severity", None)
+        row["event"] = index
+    return {"checkpoint": checkpoint(events), "assignments": assignments}
+
+
+def apply_history(result, history, previous, order, study):
+    claims = study["claims"]
+    live = set(claims) | study["comparisons"].keys() | study["artifacts"].keys()
+    report, errors = result["claims"], result["errors"]
+    withdrawn = set()
+    repairs = {
+        "assigned": "obtain the assigned reviewer's report",
+        "object": "answer the objection with evidence for this claim",
+        "refute": "address the counterexample or withdraw the claim",
+        "responded": "obtain a reviewer decision on the exact response",
+        "dispute": "preserve the disagreement and supply a new response",
+    }
+    for job, row in history["assignments"].items():
+        name, state = row["claim"], row["state"]
+        repair = repairs.get(state)
+        if state == "withdraw":
+            if previous and name in previous["claims"] and row["revision"] != previous["claims"][name]:
+                repair = "obtain a withdrawal for the exact previously reviewed claim fingerprint"
+            else:
+                withdrawn.add(name)
+                if name in live:
+                    repair = "remove the withdrawn ID from live claims and evidence and revise every dependent statement"
+        elif name not in report:
+            repair = "restore the missing claim or record its reviewed withdrawal"
+        elif not repair and row["revision"] != report[name].get("sha256"):
+            repair = "reopen the stale assignment on the current claim fingerprint"
+        if repair:
+            key = f"/history/{job}"
+            errors[key] = f"events[{row['event']}] for {name}: {repair}. Recheck the history."
+            errors.setdefault(name, f"review incomplete. See {key}.")
+            if name in report and report[name]["status"] != "blocked":
+                report[name]["status"] = "reopen"
+    if previous is not None:
+        missing = sorted(set(previous["claims"]) - report.keys() - withdrawn)
+        if missing:
+            errors["/previous"] = f"restore removed claims {missing} or record their reviewed withdrawal."
+    for name in order:
+        blocked = sorted(key for key in claims[name]["uses"] if key in errors)
+        if blocked:
+            errors[name] = f"recheck after resolving {blocked}"
+            report[name].update(status="blocked", by=blocked)
+    history["withdrawn"] = sorted(withdrawn)
+    result["history"] = history
+    if errors:
+        result["status"] = "hold"
+
+
+def audit(root, study, order, review, history=None, previous=None):
     claims = study["claims"]
     pins, expected = {}, {}
     if review is not None:
-        fields(review, ["claims", "differences"], "review")
+        fields(review, ["claims", "differences"] + (["history"] if history else []), "review")
+        if history:
+            pin = review["history"]
+            fields(pin, ["length", "sha256"], "review.history")
+            require(type(pin["length"]) is int and pin == history["checkpoint"], "review.history",
+                    "history differs from review. Recover the reviewed events or review the updated history.")
         pins, expected = review["claims"], review["differences"]
         require(isinstance(pins, dict) and pins, "review.claims", "supply independently reviewed claim fingerprints.")
         require(isinstance(expected, dict), "review.differences", "supply the independently derived primary effects.")
         for name, pin in pins.items():
             identifier(name, "review.claims")
-            require(isinstance(pin, str) and re.fullmatch("[0-9a-f]{64}", pin), name, "recover the reviewed SHA-256.")
+            check_fingerprint(pin, name)
         for name, value in expected.items():
             identifier(name, "review.differences")
             require(isinstance(value, str), name, "use a reduced fraction or integer string.")
@@ -261,7 +418,10 @@ def audit(root, study, order, review):
     if removed:
         errors["/review"] = f"reviewed IDs removed {removed}. Account for withdrawals explicitly."
     status = "hold" if errors else ("unreviewed" if review is None else "current")
-    return {"status": status, "claims": report, "comparisons": effects, "errors": errors}
+    result = {"status": status, "claims": report, "comparisons": effects, "errors": errors}
+    if history:
+        apply_history(result, history, previous, order, study)
+    return result
 
 
 def main():
@@ -270,6 +430,9 @@ def main():
     for verb in ("plan", "inspect", "check"):
         command = commands.add_parser(verb)
         command.add_argument("study", type=Path)
+        if verb != "plan":
+            command.add_argument("--history", type=Path, help="check a reviewer event log")
+            command.add_argument("--previous", type=Path, help="protect the prefix from an earlier pinned review")
         if verb == "check":
             command.add_argument("review", type=Path)
     args = parser.parse_args()
@@ -287,7 +450,11 @@ def main():
         else:
             review = load(args.review) if args.command == "check" else None
             require(args.command != "check" or isinstance(review, dict), "review", "supply a reviewed object.")
-            result = audit(args.study.parent, study, order, review)
+            require(not args.previous or args.history, "--previous", "include --history to compare review events.")
+            previous = load(args.previous) if args.previous else None
+            require(not args.previous or isinstance(previous, dict), "--previous", "supply the earlier protected review.")
+            history = replay_history(args.history, previous) if args.history else None
+            result = audit(args.study.parent, study, order, review, history, previous)
     except (ValueError, OSError, RecursionError) as exc:
         print(f"{args.study}: {exc} Correct the input and rerun {args.command}.", file=sys.stderr)
         return 2

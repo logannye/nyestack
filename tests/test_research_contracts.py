@@ -156,11 +156,18 @@ class ResearchRoutes(unittest.TestCase):
         rows = re.findall(r"^\| [^|]+ \| `([\w-]+)` \|", guide.read_text(), re.MULTILINE)
         cases = json.loads((ROOT / "tests/routing/cases.json").read_text())
         keys = ("comet ruler spiral beads grid grove foil ember ballot orbit ink slalom dune lens plum tulip "
-                "osier cairn topaz agate quill onyx ashlar larch duff petal amble granite cirrus").split()
+                "osier cairn topaz agate quill onyx ashlar larch duff petal amble granite cirrus "
+                "flint plume elm oyster").split()
         self.assertCountEqual(rows, [cases[k]["route_groups"]["recommend"][0] for k in keys])
-        sources = [guide, AUDIT / "references/records.md", SKILLS / "evaluate-reasoning-agents/references/replay.md",
-                   SKILLS / "discover-conjectures/references/search.md"]
+        sources = [guide, AUDIT / "references/records.md", AUDIT / "references/history.md",
+                   SKILLS / "evaluate-reasoning-agents/references/replay.md",
+                   SKILLS / "discover-conjectures/references/search.md",
+                   SKILLS / "challenge-research/references/sharpness.md",
+                   SKILLS / "write-research-papers/references/diagnostic.md",
+                   SKILLS / "review-research-ethics/references/scope.md",
+                   SKILLS / "prepare-research-submissions/references/rehearsal.md"]
         for source in [*sources, *(SKILLS / k / "SKILL.md" for k in rows)]:
+            self.assertTrue(source.is_file(), f"Restore the research reference {source} or update the test path.")
             for link in re.findall(r"\]\(([^)]+)\)", source.read_text()):
                 if link.startswith("https://"):
                     continue

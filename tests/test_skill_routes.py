@@ -90,7 +90,8 @@ class SkillRoutesTests(unittest.TestCase):
                      "prove-complexity-bounds", "discover-conjectures",
                      "design-representations", "identify-causal-effects", "evaluate-sequential-decisions",
                      "study-generative-models", "study-post-training", "stress-test-generalization",
-                     "study-data-value", "validate-scientific-ml"):
+                     "study-data-value", "validate-scientific-ml", "challenge-research",
+                     "write-research-papers", "review-research-ethics", "prepare-research-submissions"):
             self.assertIn(f"`{case}`", text)
         issues = startup_errors("Header\nRead `retired-name`.", names)
         self.assertIn("required-instructions.md:2:6: unknown guide retired-name", issues[0])
@@ -138,6 +139,12 @@ class SkillRoutesTests(unittest.TestCase):
         for neighbor in ("design-interface", "design-responsive-interactions", "verify-journey", "validate-workflow"):
             pairs.extend([("design-user-experience", neighbor), (neighbor, "design-user-experience")])
         for left, right in (
+            ("audit-paper-claims", "challenge-research"),
+            ("audit-paper-claims", "write-research-papers"),
+            ("challenge-change", "challenge-research"),
+            ("write-research-papers", "prepare-research-submissions"),
+            ("review-research-ethics", "protect-data-flow"),
+            ("prepare-research-submissions", "review-research-ethics"),
             ("design-algorithms", "invent-computational-methods"),
             ("verify-contracts", "develop-mathematical-theory"),
             ("compare-designs", "challenge-baselines"),

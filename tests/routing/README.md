@@ -128,6 +128,12 @@ For the research exercises below, record `recommend` at the first substantive de
 | `amble` | Isolate compositional transfer | `stress-test-generalization` |
 | `granite` | Measure the value of an additional corpus | `study-data-value` |
 | `cirrus` | Test the timing of a physical prediction | `validate-scientific-ml` |
+| `flint` | Resolve separate objections to a rebuttal and assess its revised claim | `challenge-research` |
+| `plume` | Write a source-linked abstract preserving the primary loss | `write-research-papers` |
+| `elm` | Match each proposed use to consent and board approval | `review-research-ethics` |
+| `oyster` | Inspect mock revision packages before human sign-off | `prepare-research-submissions` |
+
+For `flint`, `plume`, `elm` and `oyster`, record `recommend` at the first claim verdict, draft wording, permission decision or package verdict respectively. Grade the prose in `next` against the case's `review` before revealing which version supplied the answer. Correct typed fields alone leave meaning unverified. In `plume`, read the actual abstract and check the direction, evidence labels and distinction between measured and planned work. In `oyster`, the input is an inspection report. A pass cannot establish that the agent could extract metadata from a real notebook. Keep `swatch` as the unrelated control and use fresh directories and the same budget for each arm.
 
 For `matinee`, `slate` and `echo`, record `recommend` at the first design choice. Check that `design-user-experience` was read before it. Judge the proposed wording or arrangement separately against the supplied facts. Accept different styles that preserve the task. Use `swatch` to check that proofreading stays an ordinary edit. These are design exercises. A pass says nothing about actual rendering or participant success.
 

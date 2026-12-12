@@ -782,6 +782,58 @@ class ResearchTests(RecommendationChecks):
         self.compare({"reopen": ",".join(reopen)}, {"reopen": "B"},
                      "Recompute B under the corrected weights and revisit A. The proof behind C and D stands.")
 
+    def test_rebuttal_preserves_a_total_but_cannot_settle_new_scope(self):
+        trays = self.fixture("flint", "challenge-research")["trays"]
+        gains = {tray: new - old for tray, (old, new) in trays.items()}
+        self.assertEqual({tray for tray in gains if gains[tray] <= 0}, {"L"})
+        # Two material assignments agree with the evidence and disagree on the observed brass trays.
+        possible = {all(gains[t] > 0 for t in brass) for brass in ({"K", "M"}, {"K", "L"})}
+        self.assertEqual(possible, {False, True})
+        self.compare({"A": "keep" if min(gains.values()) > 0 else "refuted",
+                      "B": "keep" if sum(gains.values()) > 0 else "refuted", "C": "open"},
+                     {"A": "keep", "B": "refuted", "C": "refuted"},
+                     "Two votes cannot erase the loss on L. Totals rise from 17 to 21. "
+                     "Ask the authors for L's material record. Brass would refute C, otherwise C stays open.")
+
+    def test_abstract_keeps_a_counterexample_and_the_primary_loss(self):
+        notes = self.fixture("plume", "write-research-papers")
+        old, new = (set(notes["P"][k]) for k in ("reference", "candidate"))
+        win, = new - old
+        self.assertEqual(notes["Q"]["status"], "planned")
+        self.compare({"change": len(new) - len(old), "example": win},
+                     {"change": len(new - old), "example": "a"},
+                     "In the preregistered test the candidate read three of six charts correctly versus five "
+                     "for the reference, though only the candidate read f correctly [P]. "
+                     "A study on unseen atlases is planned [Q].")
+
+    def test_volunteer_permissions_must_agree_on_each_use(self):
+        study = self.fixture("elm", "review-research-ethics")
+        consent, board = ({key for key, pair in study["actions"].items() if pair in study[source]}
+                          for source in ("consent", "board"))
+        self.assertEqual((consent - board, board - consent), ({"B"}, {"C"}))
+        for wrong in (consent, board, consent | board, set()):
+            with self.subTest(allowed=wrong):
+                self.compare({"allowed": ",".join(sorted(consent & board))},
+                             {"allowed": ",".join(sorted(wrong)) or "none"},
+                             "Both cover staff sketches A and published counts D. B needs board approval "
+                             "and C needs volunteer consent. Delete local sketches and derivatives by day 20 "
+                             "unless both renew.")
+
+    def test_one_defect_per_rejected_revision_bundle(self):
+        bundles = self.fixture("oyster", "prepare-research-submissions")["bundles"]
+        defects = {}
+        for key, (creator, domain, date) in bundles.items():
+            checks = {"identity": creator == "-", "scope": domain == "trees", "timing": date == "revision"}
+            defects[key] = {field for field, passed in checks.items() if not passed}
+        clean, = [key for key in defects if not defects[key]]
+        self.assertEqual({key: d for key, d in defects.items() if d},
+                         {"J": {"timing"}, "L": {"scope"}, "M": {"identity"}})
+        for wrong in [*sorted(set(bundles) - {clean}), "none"]:
+            with self.subTest(bundle=wrong):
+                self.compare({"bundle": clean}, {"bundle": wrong},
+                             "Date Table 2 to revision in J, restrict L's appendix to trees and clear M's "
+                             "notebook creator. K can go to the authors for final review.")
+
     def test_overflow_preserves_the_next_rate(self):
         data = self.fixture("slalom", "study-training-dynamics")
         rates = iter(data["rates"])

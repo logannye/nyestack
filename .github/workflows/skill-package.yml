@@ -82,7 +82,11 @@ jobs:
           for client in .agents .claude; do
             dir="$HOME/$client/skills/audit-paper-claims"
             python3 -IB "$dir/scripts/check_research.py" check "$dir/examples/study.json" "$dir/examples/review.json" > "$arena/$client-research.json"
+            python3 -IB "$dir/scripts/check_research.py" check "$dir/examples/study.json" \
+              "$dir/examples/review-with-history.json" --history "$dir/examples/history.json" > "$arena/$client-history.json"
           done
+          cmp "$arena/.agents-history.json" "$arena/.claude-history.json"
+          cat "$arena/.agents-history.json"
           cmp "$arena/.agents-research.json" "$arena/.claude-research.json"
           cat "$arena/.agents-research.json"
           for client in .agents .claude; do

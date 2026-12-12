@@ -37,7 +37,7 @@
   "audit-paper-claims": {
     "when": "A paper, figure, theorem or abstract needs a claim-by-claim evidence audit.",
     "evidence": "Link claims to support, conflicting evidence and dependent text, with warranted corrections.",
-    "distinguish": "Use `map-prior-art` for novelty and `maintain-proofs` for a changed proof dependency."
+    "distinguish": "Use `map-prior-art` for novelty, `maintain-proofs` for changed proof dependencies, `challenge-research` for objections and `write-research-papers` for drafting."
   },
   "automate-change": {
     "distinguish": "Use `prevent-recurrence` when a recurring mistake needs a safeguard.",
@@ -55,9 +55,14 @@
     "distinguish": "Use `compare-designs` for general engineering choices and `measure-performance` for measured costs. Use `study-training-dynamics` to explain a change in optimizer behavior. Use `study-data-value` to isolate the contribution of training data."
   },
   "challenge-change": {
-    "distinguish": "Use `diagnose-defect` once a particular failing observation needs explanation.",
+    "distinguish": "Use `diagnose-defect` once a particular failing observation needs explanation. Use `challenge-research` for scientific peer review.",
     "evidence": "Replayed findings tied to a revision and caller, alongside unresolved concerns.",
     "when": "A consequential change needs independent scrutiny across plausible failure modes."
+  },
+  "challenge-research": {
+    "when": "A scientific result, paper or rebuttal needs independent review for correctness, novelty, significance or competing explanations.",
+    "evidence": "Ranked objections, decisive tests, defensible revisions and remaining disagreement for the exact claims.",
+    "distinguish": "Use `audit-paper-claims` for evidence traceability, `map-prior-art` for one precedent and `challenge-change` for an engineering diff."
   },
   "check-refinement": {
     "distinguish": "Use `compare-designs` when choosing between alternatives with different tradeoffs. Use `compose-guarantees` to establish a guarantee across separately owned components. Use `design-algorithms` when the question concerns the choice and cost of an algorithm.",
@@ -299,6 +304,11 @@
     "evidence": "An ordered plan with acceptance conditions, dependencies, separable work, and the final integration check.",
     "when": "A multi-component change, migration, or refactor has uncertain acceptance or dependent implementation stages."
   },
+  "prepare-research-submissions": {
+    "when": "A submission, rebuttal, camera-ready revision or research artifact bundle needs checking against a specific venue and phase.",
+    "evidence": "An inspected package, requirements and exceptions, responses linked to evidence and remaining author decisions.",
+    "distinguish": "Use `write-research-papers` for the argument and `review-research-ethics` to decide whether proposed research uses are permitted."
+  },
   "prevent-recurrence": {
     "distinguish": "Use `diagnose-defect` when the cause of one failure is still unknown; use `automate-change` for a repeatable transformation.",
     "evidence": "Ranked causes with incident counts and sample coverage for a review. For a repair, an owned safeguard that rejects the reproduced mistake and admits a valid neighbor.",
@@ -307,7 +317,7 @@
   "protect-data-flow": {
     "when": "A sensitive value can change a response, log, cache, export or agent-visible channel.",
     "evidence": "A channel inventory and paired observations with permitted-release and sensitivity controls.",
-    "distinguish": "Use `enforce-authority` for permission to perform the operation. Use `audit-data-exposure` for evaluation independence. Use `apply-information-theory` to derive information limits."
+    "distinguish": "Use `enforce-authority` for permission to perform the operation. Use `audit-data-exposure` for evaluation independence. Use `apply-information-theory` to derive information limits. Use `review-research-ethics` for permission to use data in a study."
   },
   "prove-complexity-bounds": {
     "when": "A resource bound, optimality argument or hardness reduction must cover a class of algorithms.",
@@ -358,6 +368,11 @@
     "distinguish": "Use `enforce-lint-rules` when repeated source guidance has a mechanically detectable cause.",
     "evidence": "A reader's concrete misunderstanding, the traced value and mutations, and the explanation or change that resolves it.",
     "when": "An engineer needs to understand a confusing code path, who owns a value, or how a simplification affects maintainability."
+  },
+  "review-research-ethics": {
+    "when": "A proposed study, change in data use or scientific release needs a decision about consent, oversight, affected people or permitted scope.",
+    "evidence": "Action-specific decisions, support for each permitted use, exposure limits and accountable owners of unresolved questions.",
+    "distinguish": "Use `audit-data-exposure` for evaluation independence and `protect-data-flow` for the implementation of disclosure limits. Use `prepare-research-submissions` for venue requirements."
   },
   "run-experiment-campaigns": {
     "when": "Coordinate a research sweep, retries, compute reservations or independent confirmation.",
@@ -493,5 +508,10 @@
     "distinguish": "Use `design-retries` for the identity and effect of one retried operation and `design-concurrency` for competing distinct operations. Use `compose-guarantees` to combine assumptions from several owners. Use `verify-atomics` when the question concerns atomic visibility.",
     "evidence": "Explicit protocol states and assumptions, checked schedules or model bounds, and any adapter behavior still unverified.",
     "when": "A multi-step protocol must preserve safety or progress across interleavings, message loss, crashes, or ownership transfer."
+  },
+  "write-research-papers": {
+    "when": "Draft or restructure a scientific argument, abstract, figure narrative or theory paper around the evidence.",
+    "evidence": "A reader-facing draft with traceable claims, exhibits, competing interpretations and limitations.",
+    "distinguish": "Use `audit-paper-claims` to check support for existing text and `prepare-research-submissions` to assemble a venue-specific package."
   }
 }

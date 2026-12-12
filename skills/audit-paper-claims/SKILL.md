@@ -22,4 +22,6 @@ Return the exact claim, supporting or conflicting evidence, limits, verdict, rep
 
 Separate proof coverage, priority and transfer. Track a theoretical bound and an observed outcome as distinct claims. Freeze the decision rule before seeing outcomes. In the [paired decimal example](examples/transfer.json), the average gain reaches its target while one group regresses. Preserve that failure in the abstract and decision.
 
+For a contested claim use `challenge-research` to assess the objection. The optional [review history](references/history.md) tracks assignments, replies, decisions and withdrawals against specific claim versions. Recheck related text with `write-research-papers` and the final artifacts with `prepare-research-submissions`. A reply alone leaves the objection open.
+
 For a bounded replay, use the [local checker and examples](references/records.md). It recomputes two accuracy contrasts and detects changes to declared evidence and dependent claims. A current fingerprint says only that the tracked inputs still match the reviewed version.
