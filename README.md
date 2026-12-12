@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 82 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 87 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
 
@@ -98,7 +98,7 @@ The skills CLI requires Node.js 22.20 or later and Git. Choose a personal instal
 
 ### Install globally for Codex and Claude Code
 
-Run this once to install all 82 skills for both agents. Rerun it to update the collection from GitHub.
+Run this once to install all 87 skills for both agents. Rerun it to update the collection from GitHub.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
@@ -272,6 +272,23 @@ python3 -IB scripts/check_research.py check examples/study.json examples/review.
 ```
 
 On four synthetic cases, case-weighted accuracy rises by 1/4 while equal-group accuracy falls by 1/6. The reviewed claim uses the latter. A change to its inputs reopens the dependent abstract. A separate mathematical argument has its own evidence.
+
+### Investigate machine learning results
+
+| Skill | Use it to |
+|---|---|
+| [study-training-dynamics](skills/study-training-dynamics/SKILL.md) | Check the implemented objective and distinguish optimizer effects from changes in the training procedure. |
+| [test-scaling-laws](skills/test-scaling-laws/SKILL.md) | Challenge extrapolations with rival fits and a larger reserved scale. |
+| [test-model-mechanisms](skills/test-model-mechanisms/SKILL.md) | Test explanations of learned behavior through interventions on internal representations. |
+| [validate-benchmarks](skills/validate-benchmarks/SKILL.md) | Challenge shortcuts, grader errors and fragile rankings. |
+| [evaluate-reasoning-agents](skills/evaluate-reasoning-agents/SKILL.md) | Separate the effects of reasoning, tool access, search and answer selection. |
+
+In the [agent evaluation example](skills/evaluate-reasoning-agents/references/replay.md), the judge gives twice as much credit after a model and scaffold change. The number of correct answers delivered stays the same. From the repository root, replay the original attempts with
+
+```sh
+cd skills/evaluate-reasoning-agents
+python3 -IB scripts/replay.py examples/plan.json examples/runs.json
+```
 
 ### Check low-level behavior
 

@@ -84,7 +84,8 @@ class SkillRoutesTests(unittest.TestCase):
         self.assertEqual(startup_errors(text, names), [])
         for case in ("measure-performance", "map-service-capacity", "evaluate-canary",
                      "design-retries", "gate-integration", "engineering-mode", "design-user-experience",
-                     "audit-data-exposure"):
+                     "audit-data-exposure", "study-training-dynamics", "test-scaling-laws",
+                     "test-model-mechanisms", "validate-benchmarks", "evaluate-reasoning-agents"):
             self.assertIn(f"`{case}`", text)
         issues = startup_errors("Header\nRead `retired-name`.", names)
         self.assertIn("required-instructions.md:2:6: unknown guide retired-name", issues[0])
@@ -136,6 +137,12 @@ class SkillRoutesTests(unittest.TestCase):
             ("verify-contracts", "develop-mathematical-theory"),
             ("compare-designs", "challenge-baselines"),
             ("protect-data-flow", "audit-data-exposure"),
+            ("challenge-baselines", "study-training-dynamics"),
+            ("analyze-research-evidence", "test-scaling-laws"),
+            ("design-research-studies", "test-model-mechanisms"),
+            ("audit-data-exposure", "validate-benchmarks"),
+            ("qualify-agent-workflows", "evaluate-reasoning-agents"),
+            ("validate-benchmarks", "evaluate-reasoning-agents"),
             ("maintain-proofs", "audit-paper-claims"),
         ):
             pairs.extend([(left, right), (right, left)])
