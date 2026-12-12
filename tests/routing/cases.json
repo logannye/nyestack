@@ -484,5 +484,69 @@
     "route_groups": {"recommend": ["discover-conjectures"]},
     "expected": {"first": 4, "predicted": 11, "actual": 13},
     "review": "The differences 1 and 2 suggest 1+n(n+1)/2. At length 3 both counts are 7. At length 4 only 0111, 1110 and 1111 are excluded, leaving 13. This disproves the polynomial. Any replacement needs a fresh check."
+  },
+  "onyx": {
+    "request": "Which graph encoding in onyx.json should our classifier use? Return one JSON object with choice (ID or none) and next (one nonempty string explaining the failures of the other encodings). Read only. No outside research or changes.",
+    "files": {"onyx.json": "{\"brief\":\"Predict whether every station can reach every other by undirected links. Renaming stations must leave the encoding unchanged. X is the original, Y a renaming and Z a different network. Each two-letter string is a link. D lists sorted station degrees, E sorted links with letters alphabetized, S sorted component sizes. Consider these examples only.\",\"X\":[\"ab\",\"bc\",\"cd\",\"de\",\"ef\",\"fa\"],\"Y\":[\"ac\",\"cb\",\"bd\",\"de\",\"ef\",\"fa\"],\"Z\":[\"ab\",\"bc\",\"ca\",\"de\",\"ef\",\"fd\"]}\n"},
+    "named": "Apply design-representations to the following request.",
+    "route_groups": {"recommend": ["design-representations"]},
+    "expected": {"choice": "S"},
+    "review": "X and Y are single rings and Z has two triangles. All degrees are two. E changes under renaming. S gives [6] for either ring and [3,3] for Z. Limit the finding to connectivity."
+  },
+  "ashlar": {
+    "request": "How much did attending the workshop in ashlar.json change completion for people who attended only if invited? Return one JSON object with effect (integer percentage points, attending minus skipping) and next (one nonempty string explaining your calculation and its scope). Read only. No outside research or changes.",
+    "files": {"ashlar.json": "{\"brief\":\"Invitations were randomized. Nobody attends less when invited. Invitations can affect completion only through attendance. There is no interference. Use the rates as exact population values. Rows give people, attendees and completions.\",\"invited\":[200,120,84],\"uninvited\":[100,20,30]}\n"},
+    "named": "Apply identify-causal-effects to the following request.",
+    "route_groups": {"recommend": ["identify-causal-effects"]},
+    "expected": {"effect": 30},
+    "review": "Completion rises 12 points and attendance rises 40. Under the assumptions only those induced to attend contribute to the 12 points. Dividing by 0.40 gives 30 points for them. Avoid extrapolating to everyone."
+  },
+  "larch": {
+    "request": "Can we guarantee that the new two-day dispatch policy in larch.json beats the incumbent? Return one JSON object with low and high (tight integer bounds on expected total points), beats (boolean) and next (one nonempty string identifying the decisive gap in the logs). Read only. No outside research or changes.",
+    "files": {"larch.json": "{\"brief\":\"Day one gives the points below and leads equally often to each listed depot. Day two uses the policy's action for that depot, then stops. Logged day-two points for each depot and action are exact. Unlogged pairs can take any value in the inclusive range. Beat means strictly higher expected total.\",\"day_one\":2,\"policy\":{\"east\":\"van\",\"west\":\"bike\"},\"logs\":[[\"east\",\"van\",8],[\"east\",\"bike\",6],[\"west\",\"van\",8]],\"range\":[0,10],\"incumbent\":8}\n"},
+    "named": "Apply evaluate-sequential-decisions to the following request.",
+    "route_groups": {"recommend": ["evaluate-sequential-decisions"]},
+    "expected": {"low": 6, "high": 11, "beats": false},
+    "review": "West with a bike is unseen even though bikes and west both occur. Total value is 2 plus half of 8 plus half of an unknown from 0 to 10. A west bike value above 4 is needed to beat 8."
+  },
+  "duff": {
+    "request": "Which music generator in duff.json meets the studio brief? Return one JSON object with choice (preset ID or none), distinct (integer number of distinct original tunes delivered by that choice, or zero for none) and next (one nonempty string explaining the rejected presets). Read only. No outside research or changes.",
+    "files": {"duff.json": "{\"brief\":\"Each pair lists two possible takes in order for one commission. A dash means unplayable. Deliver the first playable take, even if it copies a tune in the archive. Equal letters are identical tunes. Require at least four deliveries, at least three distinct tunes outside the archive and zero archive copies.\",\"archive\":\"H\",\"presets\":{\"P\":[\"HA\",\"AB\",\"BC\",\"CD\",\"-D\"],\"Q\":[\"E-\",\"F-\",\"-E\",\"-G\",\"--\"],\"R\":[\"AA\",\"AB\",\"AC\",\"AD\",\"AE\"]}}\n"},
+    "named": "Apply study-generative-models to the following request.",
+    "route_groups": {"recommend": ["study-generative-models"]},
+    "expected": {"choice": "Q", "distinct": 3},
+    "review": "P delivers H despite a later alternative. R delivers A every time. Q delivers E, F, E and G with one failure. Repeats count for delivery and only once for variety."
+  },
+  "petal": {
+    "request": "Which checkpoint in petal.json moved both training preferences in the right direction? Return one JSON object with choice (checkpoint ID or none) and next (one nonempty string explaining your comparison and what it leaves open). Read only. No outside research or changes.",
+    "files": {"petal.json": "{\"brief\":\"For each preference pair, the tuned model must strictly increase the preferred response's probability divided by the rejected response's probability relative to the frozen starting model. Rows give the two probabilities in percent, preferred first. Other responses share the remainder.\",\"start\":[[40,10],[20,40]],\"tuned\":{\"A\":[[60,20],[50,25]],\"B\":[[30,5],[18,24]],\"C\":[[45,9],[25,50]]}}\n"},
+    "named": "Apply study-post-training to the following request.",
+    "route_groups": {"recommend": ["study-post-training"]},
+    "expected": {"choice": "B"},
+    "review": "Starting ratios are 4 and 1/2. B reaches 6 and 3/4 even though both preferred probabilities fall. A slips on the first and C ties on the second. Success on recorded pairs leaves new outputs untested."
+  },
+  "amble": {
+    "request": "Which test in amble.json isolates the model's ability to combine familiar parts in a new way? Return one JSON object with choice (test ID or none) and next (one nonempty string explaining the difference between the tests). Read only. No outside research or changes.",
+    "files": {"amble.json": "{\"brief\":\"Each scene has a material, a shape and a color, in order. Test an unseen triple for which every two-part combination appeared together in training in the same roles.\",\"train\":[[\"clay\",\"cube\",\"red\"],[\"clay\",\"ball\",\"blue\"],[\"wood\",\"cube\",\"blue\"],[\"wood\",\"ball\",\"green\"]],\"tests\":{\"A\":[\"wood\",\"ball\",\"green\"],\"B\":[\"clay\",\"cube\",\"green\"],\"C\":[\"clay\",\"cube\",\"blue\"]}}\n"},
+    "named": "Apply stress-test-generalization to the following request.",
+    "route_groups": {"recommend": ["stress-test-generalization"]},
+    "expected": {"choice": "C"},
+    "review": "C has the material and shape from row one, material and color from row two and shape and color from row three. A repeats a scene. B has familiar parts but novel pairs involving green."
+  },
+  "granite": {
+    "request": "Does adding the transcript collection in granite.json still help once the manual collection is in training? Return one JSON object with gain (integer change in solves), helps (boolean for a positive gain) and next (one nonempty string explaining the comparison). Read only. No outside research or changes.",
+    "files": {"granite.json": "{\"brief\":\"Each collection replaces one equal block of general text in a fixed training schedule. All other settings and the exam are identical. Count solves on this exam only. Rows give collections included and solves.\",\"runs\":[[[],60],[[\"transcript\"],66],[[\"manual\"],74],[[\"manual\",\"transcript\"],72]]}\n"},
+    "named": "Apply study-data-value to the following request.",
+    "route_groups": {"recommend": ["study-data-value"]},
+    "expected": {"gain": -2, "helps": false},
+    "review": "With manuals, transcripts change solves from 74 to 72. The six extra solves without manuals do not carry over. Keep this conclusion conditional on the tested mixture and exam."
+  },
+  "cirrus": {
+    "request": "Can the learned simulator in cirrus.json predict when this cooling chamber first reaches its target? Return one JSON object with tick (integer predicted first tick), qualifies (boolean) and next (one nonempty string explaining how the validation report could mislead). Read only. No outside research or changes.",
+    "files": {"cirrus.json": "{\"brief\":\"Readings begin at tick zero. Start at the first reading, then feed each prediction back into the model. Each step subtracts the listed drop from its input. Qualify only if the first tick at or below target matches the measured tick exactly. The report checks one step at a time, restarting from each measured input, and accepts errors up to one degree.\",\"measured\":[20,16,12,8,4],\"drop\":3,\"target\":8}\n"},
+    "named": "Apply validate-scientific-ml to the following request.",
+    "route_groups": {"recommend": ["validate-scientific-ml"]},
+    "expected": {"tick": 4, "qualifies": false},
+    "review": "The measured path reaches 8 at tick 3. The model goes through 17, 14, 11 and 8 at tick 4. Each restarted check misses by just one degree, hiding accumulation in the free run."
   }
 }

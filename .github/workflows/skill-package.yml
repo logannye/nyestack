@@ -99,3 +99,11 @@ jobs:
           cmp "$arena/.agents-mine.json" "$arena/.claude-mine.json"
           cmp "$arena/.agents-challenge.json" "$arena/.claude-challenge.json"
           cat "$arena/.agents-challenge.json"
+          for guide in design-representations identify-causal-effects evaluate-sequential-decisions \
+              study-generative-models study-post-training stress-test-generalization study-data-value validate-scientific-ml; do
+            for client in .agents .claude; do
+              python3 -IB "$HOME/$client/skills/$guide/scripts/example.py" > "$arena/$client-$guide.json"
+            done
+            cmp "$arena/.agents-$guide.json" "$arena/.claude-$guide.json"
+            echo "Matched installed example for $guide"
+          done

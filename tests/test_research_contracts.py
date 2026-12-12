@@ -155,7 +155,8 @@ class ResearchRoutes(unittest.TestCase):
         guide = router / "references/research.md"
         rows = re.findall(r"^\| [^|]+ \| `([\w-]+)` \|", guide.read_text(), re.MULTILINE)
         cases = json.loads((ROOT / "tests/routing/cases.json").read_text())
-        keys = "comet ruler spiral beads grid grove foil ember ballot orbit ink slalom dune lens plum tulip osier cairn topaz agate quill".split()
+        keys = ("comet ruler spiral beads grid grove foil ember ballot orbit ink slalom dune lens plum tulip "
+                "osier cairn topaz agate quill onyx ashlar larch duff petal amble granite cirrus").split()
         self.assertCountEqual(rows, [cases[k]["route_groups"]["recommend"][0] for k in keys])
         sources = [guide, AUDIT / "references/records.md", SKILLS / "evaluate-reasoning-agents/references/replay.md",
                    SKILLS / "discover-conjectures/references/search.md"]
