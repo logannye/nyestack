@@ -64,6 +64,11 @@
     "evidence": "A caller example, owned state, supported outcomes, and the failure or recovery behavior.",
     "when": "Callers need a new or changed shared API, service boundary, or module contract."
   },
+  "design-responsive-interactions": {
+    "distinguish": "Use `measure-performance` for a general benchmark and `validate-workflow` to assess whether first-time users can complete a task.",
+    "evidence": "A replay through the user controls showing feedback timing, final state, reachability and recovery on named devices or emulations.",
+    "when": "A live interface needs timely, correct feedback or must stay operable across changing input methods, viewport sizes and interruptions."
+  },
   "design-retries": {
     "distinguish": "Use `design-concurrency` for different logical operations competing for the same state. A prose edit mentioning retries alone does not qualify.",
     "evidence": "The operation identity, recipient-observed effects after retry, and a reconciliation path for an unknown outcome.",
@@ -88,6 +93,11 @@
     "distinguish": "Use `partition-failures` when multiple investigators are stuck on the same integrated failure, and `prevent-recurrence` for a repeated class of defects.",
     "evidence": "The smallest distinguishing reproduction, earliest supported divergence, and verified repair or remaining uncertainty.",
     "when": "A specific observed failure needs a reproducible explanation or repair."
+  },
+  "draft-engineering-drawings": {
+    "distinguish": "Use `render-3d-scenes` for camera and scene fidelity. Use `validate-boundaries` for a unit conversion at an import boundary alone.",
+    "evidence": "Named reference points, units and sources, unresolved conflicts and an independent dimension and scale check on the delivered sheet.",
+    "when": "A dimensioned plan, section, detail or manufacturing drawing must communicate physical measurements or reconcile conflicting source views."
   },
   "enforce-architecture": {
     "distinguish": "Use `design-interface` when the shared boundary still needs to be defined.",
@@ -203,6 +213,11 @@
     "distinguish": "Use `evaluate-canary` to decide what to do about live rollout exposure.",
     "evidence": "Elapsed restoration time, reconciled data and external effects, and a verdict for each recovery objective.",
     "when": "A restore or failover drill needs to establish how soon the user journey works and what acknowledged data survived."
+  },
+  "render-3d-scenes": {
+    "distinguish": "Use `draft-engineering-drawings` for sheet dimensions and `design-responsive-interactions` for how the controls respond during manipulation.",
+    "evidence": "A reproducible scene and camera, independently checked landmarks and visibility, and inspection of the target output under relevant viewing conditions.",
+    "when": "A 3D image or viewer must preserve model geometry, make features legible or select the intended surface across camera changes."
   },
   "review-readability": {
     "distinguish": "Use `enforce-lint-rules` when repeated source guidance has a mechanically detectable cause.",

@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 54 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 57 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
 
@@ -73,7 +73,7 @@ The skills CLI requires Node.js 22.20 or later and Git. Choose a personal instal
 
 ### Install globally for Codex and Claude Code
 
-Run this once to install all 54 skills for both agents. Rerun it to update the collection from GitHub.
+Run this once to install all 57 skills for both agents. Rerun it to update the collection from GitHub.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
@@ -189,6 +189,14 @@ The [fleet guide](docs/fleet-guide.md) follows a search service from a disputed 
 | [validate-workflow](skills/validate-workflow/SKILL.md) | Observe whether a new user can succeed and recover from a common error. |
 | [compare-designs](skills/compare-designs/SKILL.md) | Compare candidates with the incumbent under the same rubric and budget. |
 | [design-rust-systems](skills/design-rust-systems/SKILL.md) | Decide where Rust belongs, define ownership and resource bounds, and check the component under production load. |
+
+### Draw, render and interact with a model
+
+| Skill | Use it to |
+|---|---|
+| [draft-engineering-drawings](skills/draft-engineering-drawings/SKILL.md) | Reconcile dimension sources, draft coordinated views and check the exported sheet against known measurements. |
+| [render-3d-scenes](skills/render-3d-scenes/SKILL.md) | Build a readable 3D scene and check scale, orientation, lighting, visibility and selection in the rendered view. |
+| [design-responsive-interactions](skills/design-responsive-interactions/SKILL.md) | Keep live feedback accurate and controls reachable through gestures, delayed results and viewport changes. |
 
 ### Choose and delegate work
 
