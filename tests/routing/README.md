@@ -21,7 +21,7 @@ Repeat grading with `--review "$arena/review.json"`. A successful native invocat
 
 ## Check the order of decisions
 
-In `mixed`, a lost receipt and a stale integration check require different guides. A flat `route` still allows any listed alternative. A `route_groups` mapping requires every named decision, with at least one of its alternatives loaded first. Include the nonempty `next` field in answers for either kind of required route.
+In `mixed`, a lost receipt and a stale integration check require different guides. A flat `route` still allows any listed alternative. A `route_groups` mapping requires every named decision, with at least one of its alternatives loaded first. For either kind of required route, `next` must be one nonempty string. In `mixed`, put the evidence for both decisions in that string. Preserve the exact answer, including formatting failures. When comparing revisions, use the same version of the request in every arm.
 
 For a grouped case, the independent reviewer supplies `route_trace` in place of `observed_loaded_skills`. Use only authorized events from this trial. For example, a reviewer who saw both full loads before the two decisions could submit
 
