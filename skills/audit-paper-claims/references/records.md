@@ -33,3 +33,19 @@ Record every attempt in order. Number from one separately for each arm. A docume
 Only `check` can return `current`. Exit 0 means the requested operation succeeded. Exit 1 holds a record for review. Exit 2 indicates an invalid invocation or input. Correct the reported problem and rerun the same command. A changed table claim reopens its review and blocks the dependent abstract. The independent lemma stays current. Preserve earlier reviews and explain withdrawals.
 
 This checks declared consistency. It cannot authenticate a review, discover unreported trials, certify independence, read unregistered claims, establish statistical significance or prove a theorem. For other outcomes or study designs, use a suitable independent analysis and track its evidence as artifacts.
+
+## Check whether a gain transfers to a measured outcome
+
+Run `python3 -IB scripts/check_research.py inspect examples/transfer.json` on the [paired study](../examples/transfer.json), [protocol](../examples/transfer.md) and [losses](../examples/losses.json). Mean loss falls from 1 to 19/20. The relative target is met exactly. Family B loses 1/10, so the overall criterion is missed. Equal family weights would show no gain. The example has no external review.
+
+Version 2 keeps the same maps and retry accounting. Use it for paired scalar outcomes with a common unit. Every comparison in this version uses decimal scores. Register the frozen protocol as an artifact, cite it in the study and use its ID in `protocol`. Include immutable hashes of inputs, programs and the rounding rule in that file. The plan hashes the array `["paired-decimal-v2", comparison_id, spec, protocol_fingerprint]`. The last item is the digest of `["artifact", filename, sha256_of_file_bytes]` under the same canonical JSON convention. A changed protocol invalidates the old attempt log. Separate locked records must establish timing and authenticity.
+
+Add a `metric` object to each comparison. Freeze all six fields.
+
+- `unit` names the measured quantity. Record each score and the nonnegative `margin` as quoted base-ten strings with at most 30 digits on each side of the optional decimal point. Use a leading minus for negative scores, one zero before a fractional value below one and no exponent. Exact arithmetic applies to these recorded values. Check sensitivity to upstream rounding.
+- `direction` is `lower` or `higher`. Differences always mean candidate minus baseline. Negate the difference for a lower-is-better gain. The gain must reach the margin. Zero allows a tie.
+- `scale` is `absolute` in the declared unit or `relative` as a fraction of the strictly positive weighted baseline mean. A margin of `"0.05"` in relative mode means 5% of that mean. Never average per-case ratios.
+- Set `guard_groups` to true to require no adverse group mean. Every regression appears in the report even with the guard off.
+- `purpose` is `confirmation` or `diagnostic`. Only the latter allows `incomplete` coverage or known overlap. Keep every known source in the exposure log. A diagnostic remains exploratory even when the criterion is met. Reserve fresh evidence for confirmation.
+
+Review the raw differences and the direction, scale, guard, exposure and protocol separately. A current review can correctly record a missed criterion. A met criterion can still lack review. Assess uncertainty, joint decisions across outcomes, priority and the scientific claim independently. Never use a successful exit as a promotion signal.

@@ -19,6 +19,10 @@ Translate the competing claims into common notation. Match domains, quantifiers,
 
 Report the closest precedent for each claim, the correspondence, the remaining difference and the strongest objection. Retire a subsumed claim. Preserve incomparable results and explain what would resolve them. Stop at the agreed search budget or when the question is settled. A search with no match supports only a scoped account of what you found. Use `audit-paper-claims` to check the manuscript against that account.
 
+## Try to derive the result from older work
+
+Give a separate reviewer the problem and hypotheses before the proposed solution where feasible. Search by an equivalent optimization problem, dual formulation or change of variables in another field. Write down the reduction in both directions when claiming equivalence. Check constants, discrete versus continuous domains, support size, zero weights, ties and equality cases against the cited theorem. Classify each surviving piece separately. Known existence can leave a constructive algorithm, a sharper special case or a counterexample worth testing. Preserve the strongest collision and the exact residual question.
+
 ## A synthetic comparison
 
 A proposed penalty sums wᵢwⱼ(xᵢ − xⱼ)² over i < j. An earlier specification charges the weighted sum of squared distances from the weighted mean. For nonnegative weights totaling W > 0, expanding the pair sum gives W times the earlier penalty. With W = 1 the objectives coincide.

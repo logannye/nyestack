@@ -26,4 +26,6 @@ A report claims a quadrature rule integrates all cubic polynomials exactly on th
 
 Try x³ + x² under the same rule. The two values sum to ½ while the exact integral is ⅔. Reversing panel order preserves this discrepancy. The example reproduces and the universal claim fails.
 
+For a claim that a guarantee improves practice, freeze a direct outcome, comparator with the same information, unit of replication, failure threshold and subgroup guards. Include an identity control and an intervention that should move the output. Derive the paired effects independently before reading the original summary. Replay through the real interface when feasible. Distinguish a failed intervention from a valid negative result. Check whether the guarantee optimizes a different quantity from the one measured.
+
 Return the tested scope, exact replay steps, artifact identities, discrepancy and verdict for each claim. Use `audit-paper-claims` to update affected conclusions.

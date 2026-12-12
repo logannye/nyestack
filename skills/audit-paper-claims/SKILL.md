@@ -20,4 +20,6 @@ If group weights change, redo the affected analysis. Recheck every dependent plo
 
 Return the exact claim, supporting or conflicting evidence, limits, verdict, replacement wording and remaining check for each material discrepancy. A valid result may be negative. Preserve prior versions. Authors remain responsible for interpretation, attribution, required disclosures and any decision to submit.
 
+Separate proof coverage, priority and transfer. Track a theoretical bound and an observed outcome as distinct claims. Freeze the decision rule before seeing outcomes. In the [paired decimal example](examples/transfer.json), the average gain reaches its target while one group regresses. Preserve that failure in the abstract and decision.
+
 For a bounded replay, use the [local checker and examples](references/records.md). It recomputes two accuracy contrasts and detects changes to declared evidence and dependent claims. A current fingerprint says only that the tracked inputs still match the reviewed version.

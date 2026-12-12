@@ -17,6 +17,8 @@ Try a construction alongside the obstruction. For a rate, compare upper and lowe
 
 State the decisive lemma. Derive it, cite its exact source and check its hypotheses, or mark it open. Check the direction of each implication and trace dependencies to avoid circular reasoning. Stop at a disproof, a complete argument or the smallest unresolved step within budget. Distinguish computational evidence, a mathematical proof and a machine-checked theorem. Use `map-prior-art` to investigate priority and `verify-contracts` for formalization and implementation correspondence.
 
+For a formalization, map each quantifier and premise to the exact checked declaration. List any bridge still needed from the application, including representation, attainability and degenerate cases. Replay in a clean pinned environment, inspect transitive axioms and try one false strengthening that must fail for the mathematical reason expected. Keep a theorem conditional when the bridge is open. An executable solver needs separate correspondence evidence.
+
 ## A constant field and a conserved quantity
 
 Suppose two cells have volumes 1 and 2. An update swaps their densities. Every constant field stays fixed. Yet densities (1, 0) become (0, 1), so total mass rises from 1 to 2. This refutes the conjecture that preserving constants guarantees conservation.
