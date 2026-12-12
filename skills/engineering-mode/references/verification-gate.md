@@ -2,6 +2,18 @@
 
 Use the installed [verification command](../scripts/verification_gate.py) to give agents the same scoped obligations as the integrator. It reads a manifest from the trusted base commit, matches changed paths between that base and the combined candidate, adds guarantees assigned by the coordinator and emits a versioned plan. A separate invocation recomputes the plan and checks the supplied observations. It does not run checks, contact GitHub, write statuses, authenticate evidence issuers or grant permission to deploy.
 
+## Try a combined change
+
+With [compose-guarantees](../../compose-guarantees/SKILL.md) installed alongside this skill, run the [startup exercise](../scripts/try_composition.py) from any directory with Git and Python 3.10+.
+
+```sh
+python3 -I -B "$HOME/.agents/skills/engineering-mode/scripts/try_composition.py"
+```
+
+Three independent edits make A wait for C, B wait for A and C wait for B. The exercise builds eight combined candidates in a temporary Git repository and reads the waits from each candidate's committed files. For the seven configurations that can start, check the returned ranks against the expected startup rounds. For all three edits together, expect a hold with the dependency cycle. The CLI also holds a receipt without its evidence and a previous candidate's receipt.
+
+These ranks order prerequisites. They give no startup deadline. The exercise assumes readiness persists and enabled services eventually respond. It runs both roles locally. In a real project, an independent observer must capture every required wait, including any added by deployment settings. Follow the [contract registry guide](../../compose-guarantees/references/contracts.md) to enroll that check.
+
 ## Enroll a guarantee
 
 Have the repository owner establish `.nyestack/guarantees.json` as a regular tracked file in the trusted base. Existing repositories without a manifest can adopt this command independently of the skill-delivery gate. A candidate cannot activate or replace its own base policy.
