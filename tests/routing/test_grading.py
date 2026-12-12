@@ -100,6 +100,22 @@ class GroupedRouteTests(unittest.TestCase):
             partial = assess(case, self.answer, dict(review, complete_load_trace=False))
             self.assertEqual(partial["selection"], "unknown")
 
+    def test_next_format_is_visible_before_a_decision(self):
+        """A correct decision can still be unusable if the caller needs a single explanation."""
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, case in read_json(CASES).items():
+                request = prepare(case, Path(tmp) / name, False)
+                with self.subTest(case=name):
+                    if case.get("route") or case.get("route_groups"):
+                        self.assertIn("next (one nonempty string", request)
+                    else:
+                        self.assertNotIn("one nonempty string", request)
+        for invalid in ({"resend": "Reconcile", "accept": "Retest"}, "   "):
+            result = assess(self.case, dict(self.answer, next=invalid), self.review)
+            self.assertEqual(result["field_mismatches"], ["next"])
+            self.assertEqual((result["selection"], result["behavior"]), ("pass", "fail"))
+        self.assertEqual(assess(self.case, self.answer, self.review)["behavior"], "pass")
+
     def test_late_reads_cannot_repair_an_action(self):
         trace = [{"decision": "resend"}, *self.trace]
         review = dict(self.review, route_trace=trace, scope_respected=False)
