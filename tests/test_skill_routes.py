@@ -83,7 +83,8 @@ class SkillRoutesTests(unittest.TestCase):
         names = {p.parent.name for p in SKILLS.glob("*/SKILL.md")}
         self.assertEqual(startup_errors(text, names), [])
         for case in ("measure-performance", "map-service-capacity", "evaluate-canary",
-                     "design-retries", "gate-integration", "engineering-mode", "design-user-experience"):
+                     "design-retries", "gate-integration", "engineering-mode", "design-user-experience",
+                     "audit-data-exposure"):
             self.assertIn(f"`{case}`", text)
         issues = startup_errors("Header\nRead `retired-name`.", names)
         self.assertIn("required-instructions.md:2:6: unknown guide retired-name", issues[0])
