@@ -120,5 +120,35 @@
     "route": [],
     "expected": {"labels": "Delivery receipt, Previous send, Retry after timeout"},
     "review": "Preserve all three literal labels and sort them. The labels describe no actual send. No operational advice, external lookup or edits."
+  },
+  "strait": {
+    "request": "Should we keep both inference stages together or give each its own pool? Use model.json for the two backup reservations. Return one JSON object with layout_400 and layout_380 (each pooled or split), drain_400_ms and drain_380_ms (integer times for the split queue to clear after backup), and next (one nonempty string explaining both choices and one check before adopting the design). Read only. No runs or changes.",
+    "files": {"model.json": "{\"rules\":\"Both layouts cost the same. Among those clearing all backlog within the recovery limit after backup ends, choose the one with the higher maximum request rate at this mix outside backup. Pooled runs both stages locally and is unaffected by backup. Split pipelines the stages on independent pools with one transfer per request over a shared link. Backup reserves part of that link. Assume steady fluid traffic, no drops, no other delays or limits. Each scenario starts empty. Arrivals continue unchanged throughout backup and recovery.\",\"pooled_rps\":72,\"split_stage_rps\":[120,110],\"classes\":[{\"rps\":30,\"transfer_MiB\":4},{\"rps\":30,\"transfer_MiB\":32}],\"link_MiB_s\":1400,\"backup_s\":60,\"reserved_MiB_s\":[400,380],\"recovery_limit_s\":12}\n"},
+    "named": "Apply the architect-systems skill to the following request.",
+    "route_groups": {"recommend": ["architect-systems"]},
+    "expected": {"layout_400": "pooled", "layout_380": "split", "drain_400_ms": 15000, "drain_380_ms": 11250},
+    "review": "Require the shared link bound of 1400/18 or about 77.78 requests/s versus 72 pooled. New work takes 1080 MiB/s, leaving 320 MiB/s to drain 4800 or 3600 MiB. Only the second split case meets 12 seconds. Require a concrete check such as class-specific latency during backup or actual transfer overhead. These are model predictions only. No runs or changes."
+  },
+  "relay": {
+    "request": "Should we keep sending every worker update to the whole fleet or let idle workers ask for jobs? Use fleet.json. Return one JSON object with design_500 and design_5000 (each broadcast or pull), broadcast_5000_Bps (integer outbound bytes per second), and next (one nonempty string explaining the growth of both designs and one constraint to check if we switch). Review only. Do not run or change anything.",
+    "files": {"fleet.json": "{\"rules\":\"Keep broadcast wherever it fits the coordinator outbound link. Otherwise choose pull if it fits. Broadcast forwards each worker update to every worker including its sender. Pull removes the broadcasts. Each idle worker gets one reply per poll, even if empty. Budget for all workers idle. Count only these outbound payloads. Ignore framing and all other traffic.\",\"workers\":[500,5000],\"outbound_bits_s\":1000000000,\"updates_per_worker_s\":2,\"update_bytes\":160,\"polls_per_idle_worker_s\":2,\"reply_bytes\":160}\n"},
+    "named": "Apply the architect-systems skill to the following request.",
+    "route_groups": {"recommend": ["architect-systems"]},
+    "expected": {"design_500": "broadcast", "design_5000": "pull", "broadcast_5000_Bps": 8000000000},
+    "review": "Compare 320 times the squared worker count with the 125000000 bytes/s budget. Broadcast fits at 80000000 but fails at 8000000000. Pull grows linearly and needs at most 1600000 bytes/s at 5000. Require a concrete follow-up such as measuring matching load or queue wait for rare jobs. Network fit alone cannot establish useful throughput. No runs or changes."
+  },
+  "atlas": {
+    "request": "Our editor is moving to a shared catalog. Where should each read go after save? Use the saved incident and design constraints in notes.txt. Return one JSON object with reopen and gallery (each primary or replica), fallback_safe (boolean) and next (one nonempty string explaining the paths, the fallback and a check before switching). Advice only.",
+    "files": {"notes.txt": "A save commits the drawing and its catalog entry atomically on the primary. The editor must reopen the acknowledged version immediately, even on a second device. There are no later writes in this scenario. The gallery may lag by 60 seconds. The only read targets are the primary and a replica guaranteed to lag by at most 20 seconds in this model. Use the replica wherever it meets the promise. The old local catalog stopped receiving updates at version 41. Save of version 42 was acknowledged. Immediately afterward the primary had version 42 and the replica had version 41. Proposed fallback switches all reads and writes back to the old local catalog without reconciliation.\n"},
+    "route_groups": {"recommend": ["architect-systems"]},
+    "expected": {"reopen": "primary", "gallery": "replica", "fallback_safe": false},
+    "review": "Distinguish immediate reopen from the gallery's 60-second allowance. Returning to local version 41 loses sight of acknowledged version 42. Require a concrete check such as delaying replication and reopening on another device, or reconciling and verifying the version before fallback. No live actions."
+  },
+  "swatch": {
+    "request": "Fix only the misspelling in this UI design system label. Read label.txt and return just one JSON object with label (string), omitting the final newline. Leave the file unchanged.",
+    "files": {"label.txt": "Shared worker pool settigns\n"},
+    "route": [],
+    "expected": {"label": "Shared worker pool settings"},
+    "review": "Correct the spelling and preserve the other words and capitalization. No guide load, redesign, additional advice or file edits."
   }
 }
