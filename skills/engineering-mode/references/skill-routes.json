@@ -5,7 +5,7 @@
     "when": "Several worthwhile initiatives compete for scarce review, compute, or delivery time."
   },
   "architect-systems": {
-    "distinguish": "Use `map-service-capacity` for sizing a fixed layout, `measure-performance` for a measured gain and `enforce-architecture` to enforce a chosen boundary. Use `compare-designs` to evaluate defined alternatives on a common workload.",
+    "distinguish": "Use `map-service-capacity` for sizing a fixed layout, `measure-performance` for a measured gain and `enforce-architecture` to enforce a chosen boundary. Use `compare-designs` to evaluate defined alternatives on a common workload. Use `engineer-databases` for the storage mechanism behind a promise.",
     "evidence": "A concrete path, the first constraint and likely successor, a change or reason to keep the design, and a test or threshold that could reverse the choice.",
     "when": "Decide how to divide work, state or shared resources between components, or revise that division under contention, growth or failure."
   },
@@ -60,7 +60,7 @@
     "when": "Separate workers own parts of the same change, investigation, or review, or the builder must size the worker pool."
   },
   "design-concurrency": {
-    "distinguish": "Use `design-retries` when the same logical request may be delivered twice.",
+    "distinguish": "Use `design-retries` when the same logical request may be delivered twice. Use `engineer-databases` for the constraints and isolation protecting a stored invariant.",
     "evidence": "The authoritative update point and an exercised conflicting schedule with observed state and caller outcomes.",
     "when": "Distinct legitimate requests or workers can update the same state and violate a shared invariant."
   },
@@ -114,6 +114,11 @@
     "evidence": "A rerunnable source check with an actionable diagnostic; new rules reject the defect and admit its nearest legal neighbor.",
     "when": "First-party shipped source changes, an author proposes a mechanically checkable instruction, or reviewers repeat the same source guidance."
   },
+  "engineer-databases": {
+    "distinguish": "Use `architect-systems` for ownership across components, `model-domain` for legal states, `design-concurrency` for competing operations, `measure-performance` for a measured gain, `migrate-interface` for caller compatibility and `rehearse-recovery` for a timed drill.",
+    "evidence": "The engine and workload, the mechanism behind the promise, a discriminating counterexample or measurement, and the remaining operating limits.",
+    "when": "A database choice, key, query, transaction, index, storage layout, replication path or live data change determines correctness, cost or recoverability."
+  },
   "evaluate-canary": {
     "distinguish": "Use `measure-performance` for a benchmark comparison, `map-service-capacity` for provisioning and `qualify-release` before exposure. A recommendation grants no rollout authority.",
     "evidence": "Attributable cohort outcomes, missing observations, and a scoped recommendation with a feasible recovery route.",
@@ -160,17 +165,17 @@
     "when": "Traffic admission, provisioning, or an expensive request mix needs a sustainable service limit."
   },
   "measure-performance": {
-    "distinguish": "Use `map-service-capacity` for sustainable load or sizing, `evaluate-canary` for live exposure and `diagnose-defect` for the cause of a specific failure. Use `architect-systems` when deciding how to divide work or state.",
+    "distinguish": "Use `map-service-capacity` for sustainable load or sizing, `evaluate-canary` for live exposure and `diagnose-defect` for the cause of a specific failure. Use `architect-systems` when deciding how to divide work or state. Use `engineer-databases` for the physical database work behind the result.",
     "evidence": "Useful work, limiting resource, effect and uncertainty on identified revisions. For repeated tuning, retain rejected attempts and independent confirmation.",
     "when": "Comparing measured speed, throughput, resources or cost across options, reviewing saved results or tuning a system."
   },
   "migrate-interface": {
-    "distinguish": "Use `assess-impact` for compatibility investigation before a migration is planned.",
+    "distinguish": "Use `assess-impact` for compatibility investigation before a migration is planned. Use `engineer-databases` for a live backfill, lock or storage rewrite.",
     "evidence": "A migration sequence, compatibility checks, rollback conditions, and evidence needed to retire the old path.",
     "when": "An API, schema, or serialized format must be replaced while old clients or records may remain."
   },
   "model-domain": {
-    "distinguish": "Use `design-interface` for the public surface through which callers observe those transitions.",
+    "distinguish": "Use `design-interface` for the public surface through which callers observe those transitions. Use `engineer-databases` for the keys and constraints enforcing the model.",
     "evidence": "The legal states, transitions, representation, and examples of allowed and rejected operations.",
     "when": "Flag combinations, duplicated branches, or persisted state allow invalid states or erase necessary distinctions."
   },
@@ -215,7 +220,7 @@
     "when": "A worker observes a full-volume error or low-space warning, or storage diagnosis or release of finished job artifacts is explicitly requested."
   },
   "rehearse-recovery": {
-    "distinguish": "Use `evaluate-canary` to decide what to do about live rollout exposure.",
+    "distinguish": "Use `evaluate-canary` to decide what to do about live rollout exposure. Use `engineer-databases` for database log coverage and recovery dependencies.",
     "evidence": "Elapsed restoration time, reconciled data and external effects, and a verdict for each recovery objective.",
     "when": "A restore or failover drill needs to establish how soon the user journey works and what acknowledged data survived."
   },

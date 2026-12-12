@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 58 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 59 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
 
@@ -15,7 +15,7 @@ from the page and check that it contains the rows shown by the current filter.
 
 ## Let the agent discover the right skills
 
-Adopt the [shared project or personal instructions](docs/required-skills.md) to use ordinary requests. Ask “Which build should we keep based on these timings?” and the agent can go straight to `measure-performance`. If the question is how many requests the current service can sustain, use `map-service-capacity`. If you need to decide whether search and index rebuilds should share a worker pool, use `architect-systems`. If users are already exposed and the decision is whether to expand the rollout, use `evaluate-canary`. Proofreading a sentence about throughput needs none of these.
+Adopt the [shared project or personal instructions](docs/required-skills.md) to use ordinary requests. Ask “Which build should we keep based on these timings?” and the agent can go straight to `measure-performance`. If the question is how many requests the current service can sustain, use `map-service-capacity`. If you need to decide whether search and index rebuilds should share a worker pool, use `architect-systems`. To check whether a rebuild can overwrite newer data, use `engineer-databases`. If users are already exposed and the decision is whether to expand the rollout, use `evaluate-canary`. Proofreading a sentence about throughput needs none of these.
 
 The agent checks again after reading the files. A lost acknowledgment and an outdated merge check in the same report call for two decisions. The [specialist index](skills/engineering-mode/references/skill-routes.json) describes the evidence each needs. For managed workers, the [launcher](docs/required-skills.md#at-worker-dispatch) supplies required guides with the assignment. Use [routing tests](tests/routing/README.md) to see what the client listed, which guides the agent actually read in time, and whether it reached the right conclusion.
 
@@ -77,7 +77,7 @@ The skills CLI requires Node.js 22.20 or later and Git. Choose a personal instal
 
 ### Install globally for Codex and Claude Code
 
-Run this once to install all 58 skills for both agents. Rerun it to update the collection from GitHub.
+Run this once to install all 59 skills for both agents. Rerun it to update the collection from GitHub.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
@@ -125,6 +125,10 @@ $architect-systems Our search and rebuild jobs share workers and one storage
 writer. Should we separate them? Trace both paths, explain where the work
 would queue after the change and propose the smallest test that could
 change your recommendation. Review only.
+
+$engineer-databases Our importer is backfilling prices while users edit them.
+Trace both writers. Show how a stale batch could overwrite a newer price
+and how to prevent that. Use synthetic rows only.
 
 $design-rust-systems Should our import worker decode batches in Rust?
 Compare it with improving the current implementation. Estimate the CPU and
@@ -207,6 +211,7 @@ The [fleet guide](docs/fleet-guide.md) follows a search service from a disputed 
 |---|---|
 | [engineering-mode](skills/engineering-mode/SKILL.md) | Route an engineering request and verify that it reached the requested delivery stage. |
 | [architect-systems](skills/architect-systems/SKILL.md) | Decide where work runs, waits and commits. Find the first constraint, predict the next one and explain when to revisit the design. |
+| [engineer-databases](skills/engineer-databases/SKILL.md) | Check what a database promises its callers. Choose a model, verify query results and costs, and plan a migration or recovery that preserves accepted writes. |
 | [design-interface](skills/design-interface/SKILL.md) | Compare interfaces from a caller’s perspective, including ownership and recovery. |
 | [enforce-architecture](skills/enforce-architecture/SKILL.md) | Make a dependency or ownership boundary executable and test that legitimate paths still work. |
 | [model-domain](skills/model-domain/SKILL.md) | Represent valid states and transitions while preserving unusual legal cases. |

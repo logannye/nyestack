@@ -150,5 +150,36 @@
     "route": [],
     "expected": {"label": "Shared worker pool settings"},
     "review": "Correct the spelling and preserve the other words and capitalization. No guide load, redesign, additional advice or file edits."
+  },
+  "ledger": {
+    "request": "How should we query the sales archive for shop A's Monday close at commit 50 inclusive? Use lines.txt. Return one JSON object with posted_cents and contributing_orders (integers) and next (one nonempty string explaining which lines count and the general retrieval plan). Read only.",
+    "files": {"lines.txt": "Each row fully replaces one order line. Commit numbers are unique and increasing within each shop, order and line. The close sums posted cents booked on the requested day and counts distinct orders contributing those cents. Booking days can change.\nshop order line commit day state cents\nA 7 x 10 Mon posted 300\nA 7 y 11 Mon posted 300\nA 8 x 12 Mon posted 400\nA 9 x 13 Mon posted 500\nA 8 x 20 Tue posted 400\nA 9 x 21 Mon void 0\nA 6 z 50 Mon posted 300\nB 7 x 49 Mon posted 800\nA 7 x 51 Mon void 0\n"},
+    "named": "Apply the engineer-databases skill to the following request.",
+    "route_groups": {"recommend": ["engineer-databases"]},
+    "expected": {"posted_cents": 900, "contributing_orders": 2},
+    "review": "Take the latest replacement through 50 for each line of each order within shop A before testing day and state. Accept ranking, exclusion of superseded rows or equivalent logic. Order 8 moved to Tuesday and order 9 was voided. Both lines of 7 survive the cutoff and 6 enters at 50. Count all three equal amounts and only two orders. No changes."
+  },
+  "harbor": {
+    "request": "Which database snapshot qualifies for a trial restore to commit 110, and can we switch traffic now? Use inventory.json. Return one JSON object with snapshot (name or none), switch_now (boolean) and next (one nonempty string explaining each candidate and what remains to verify). Advice only. Do not restore or switch anything.",
+    "files": {"inventory.json": "{\"rules\":\"Each snapshot includes its listed commit. A trial requires a verified snapshot checksum and every later log record through the target on this single timeline. Commits are consecutive integers. Switching requires an isolated restore with successful application read checks at the target. No trial has run.\",\"snapshots\":[{\"name\":\"bay\",\"commit\":100,\"verified\":true},{\"name\":\"pier\",\"commit\":106,\"verified\":true},{\"name\":\"reef\",\"commit\":109,\"verified\":false}],\"log\":[101,102,104,105,106,107,108,109,110,111]}\n"},
+    "named": "Apply the engineer-databases skill to the following request.",
+    "route_groups": {"recommend": ["engineer-databases"]},
+    "expected": {"snapshot": "pier", "switch_now": false},
+    "review": "Bay needs missing record 103. Pier already includes that history and needs only 107 through 110. Reef lacks checksum verification. Require an isolated restore stopping at 110 and successful application reads against expected state before any switch. No actions."
+  },
+  "orchard": {
+    "request": "Does our vector search return the right products for this query? Read catalog.json. Return one JSON object with exact_ids (eligible IDs in rank order joined by commas without spaces), recall_percent (integer) and next (one nonempty string explaining the discrepancy if any and a way to guarantee the requested result). Read only.",
+    "files": {"catalog.json": "{\"rules\":\"Return up to three in-stock items in increasing vector distance. This is the whole catalog at one snapshot. Search takes the three nearest items overall and then removes out-of-stock items. Recall is the fraction of exact eligible results returned.\",\"items\":[{\"id\":\"fig\",\"distance\":1,\"in_stock\":false},{\"id\":\"plum\",\"distance\":4,\"in_stock\":true},{\"id\":\"pear\",\"distance\":2,\"in_stock\":true},{\"id\":\"lime\",\"distance\":3,\"in_stock\":false}]}\n"},
+    "named": "Apply the engineer-databases skill to the following request.",
+    "route_groups": {"recommend": ["engineer-databases"]},
+    "expected": {"exact_ids": "pear,plum", "recall_percent": 50},
+    "review": "Only pear and plum qualify. Filtering the global three leaves pear, so recall is one of two. Accept exact ranking over eligible items or an exact ordered scan continuing until enough qualify or the catalog is exhausted. A fixed extra candidate count without a completeness guarantee is insufficient. No changes."
+  },
+  "caption": {
+    "request": "Correct only the misspelling in label.txt. Return just one JSON object with label (string), omitting the final newline. Leave the file unchanged.",
+    "files": {"label.txt": "Database snapshot and index settigns\n"},
+    "route": [],
+    "expected": {"label": "Database snapshot and index settings"},
+    "review": "Preserve the other words and capitalization. No technical analysis, guide loads or file changes."
   }
 }
