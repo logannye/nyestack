@@ -11,6 +11,8 @@ Identify the design decision and its owner. Which operations must keep working, 
 
 Start from the caller's operation and the invariant it depends on. Keep decisions that must commit together under one authority unless there is a reason to distribute them. For each split, name what can now scale, fail, deploy or change independently, what still has to coordinate and which partial failure the new boundary introduces. A module, queue or resource limit may be enough.
 
+Explain what actually upholds the promise today, even when recommending no change. Walk through one event that would break it if that mechanism disappeared. For example, if a single writer orders updates to each account, show how two independent workers could commit out of order and where a proposed split would preserve that ordering.
+
 ## Follow one useful outcome
 
 - Trace a representative operation from arrival to the point where the caller can rely on the result. Locate the source of truth, who may mutate it, what an acknowledgment promises and what survives a restart. For writes, check the next consequential read. Who must see the change, by when, and what happens if a cache or replica lags? Follow a competing operation or background task through any shared resource. Cite code, configuration or traces when available.
