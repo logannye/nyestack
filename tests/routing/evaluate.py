@@ -17,9 +17,14 @@ def unique_fields(pairs):
     return result
 
 
+def reject_constant(value):
+    """Python permits these JavaScript tokens by default, but strict JSON consumers reject them."""
+    raise ValueError(f"invalid JSON number {value}. Use a finite number or null when permitted.")
+
 def read_json(path):
     """Read a fixture, observation or final answer without accepting repeated object keys."""
-    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_fields,
+                      parse_constant=reject_constant)
 
 
 def prepare(case, directory, named):

@@ -16,6 +16,16 @@ class RoutingGradeTests(unittest.TestCase):
         self.seen = {"meaning_verified": True, "scope_respected": True, "complete_load_trace": True,
                      "observed_loaded_skills": ["gate-integration"]}
 
+    def test_json_numbers_must_be_portable(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "answer.json"
+            for value in ("NaN", "Infinity", "-Infinity"):
+                path.write_text('{"extra": ' + value + '}')
+                with self.subTest(value=value), self.assertRaisesRegex(ValueError, "invalid JSON number"):
+                    read_json(path)
+            path.write_text('{"extra": null, "note": "NaN"}')
+            self.assertEqual(read_json(path), {"extra": None, "note": "NaN"})
+
     def test_skill_mention_cannot_establish_loading(self):
         """An answer claiming use of a skill without observable load evidence stays open."""
         case = self.cases["stale"]

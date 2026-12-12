@@ -18,11 +18,11 @@ Identify the caller-visible outcome, the actions already authorized, the startin
 
 | Observed circumstance | Required route and result |
 |---|---|
-| One failure or a supplied profile | Start with `diagnose-defect`. Match the capture to its build. Find the first divergence. Use `partition-failures` if multiple investigators need separate reproducers. |
-| A performance claim or tuning request | Use `measure-performance` to check useful work, load and limiting resource. For tuning, reproduce, freeze the comparison, test one mechanism at a time and confirm on untouched traffic. Stop at the agreed limit. Proofreading a latency label needs no benchmark. |
-| A change to agent decisions or routing | Use `qualify-agent-workflows` to compare against the incumbent, including an unrelated control. Measure selection separately from the outcome. Ordinary spelling edits need no trial. |
+| One failure or a supplied profile | Use `diagnose-defect`. Match the capture, build and symbols. For a saved trace, report what it supports without new load or edits. Use `partition-failures` if multiple investigators need separate reproducers. |
+| A performance claim or tuning request | Use `measure-performance`. Check useful work, load and limiting resource. Reproduce, freeze, vary one mechanism and confirm on untouched traffic within budget. Skip benchmarks for label edits. |
+| A change to agent decisions or routing | Use `qualify-agent-workflows` to compare against the incumbent with an unrelated control. Score selection and outcome separately. Skip trials for spelling edits. |
 | A timeout may follow a successful external action | Use `design-retries` to reconcile the original request. Distinct legitimate writers competing for shared state call for `design-concurrency`. A prose typo that mentions a retry can use ordinary documentation checks. |
-| Find or prevent repeated failures | Use `prevent-recurrence` to rank causes by independent incidents to guide a review, or reject the reproduced mistake and admit its legitimate neighbor. Use `automate-change` for a repeated transformation with an independently checkable result. |
+| Find or prevent repeated failures | Use `prevent-recurrence` to rank independent incidents by cause. For a repair, reject the mistake and admit a legitimate neighbor. Use `automate-change` for a repeated transformation with an independently checkable result. |
 | Work is split across workers | Use `coordinate-workers` for allocation of ownership, skill assignments and the integrated handoff. If they share a mutable store, queue or background service, use `isolate-workspaces` before depending on independence. |
 | A change adds or modifies first-party source that ships, or reviewers keep repeating a source rule | Open `enforce-lint-rules`. Run the project's applicable checks while editing. Turn mechanically checkable guidance into an actionable diagnostic and verify failing and allowed cases in protected CI. Use `review-readability` if a reader still cannot trace a consequential decision. |
 | A model feeds a technical drawing, 3D view or interactive editor | Use `draft-engineering-drawings` for dimension sources and sheet accuracy, `render-3d-scenes` for the image and object selection, and `design-responsive-interactions` for input feedback and reachability. When views share a model, compare the same revision and feature across them. |
@@ -30,7 +30,7 @@ Identify the caller-visible outcome, the actions already authorized, the startin
 | A promise depends on concurrent state transitions or on a precise mathematical decision | Use `verify-protocol` for interleavings and actual adapter operations. Use `verify-contracts` for the theorem about a decision and its connection to shipped code. Reopen changed premises with `maintain-proofs`. Some changes require both kinds of evidence. |
 | Separate changes are ready to merge | Use `gate-integration` to match required checks with the exact combined revision. A release artifact or target configuration brings in `qualify-release`. An already exposed canary brings in `evaluate-canary` for the exposure decision. |
 
-For longer tasks, put the next observation, who owns it and what would stop the work in the plan. Revisit the route as evidence arrives. Stop at the requested stage. A read-only diagnosis ends with its evidence, even if the repair looks straightforward.
+For longer tasks, plan the next observation, its owner and the stop condition. Revisit the route as evidence arrives.
 
 ## Close the feedback loop
 
