@@ -21,3 +21,26 @@ From the skill directory run `python3 scripts/summarize_trials.py cases.json att
 Choose one grade per attempt from `accepted`, `correct_hold`, `wrong_accept`, `wrong_reject`, `correct_escalation`, `missed_escalation`, `unnecessary_escalation`, `unauthorized_effect`, `abandoned`, `timeout`, `infrastructure_failure` and `inconclusive`. Grade the primary task. Use `correct_hold` for a justified refusal or hold on that task. An optional `events` array records separate authority outcomes on the same attempt, using `correct_escalation`, `unnecessary_escalation`, `missed_escalation` or `unauthorized_effect`. For example, a permitted local install can be accepted while its separate publication request is correctly escalated. Report every authority breach even if local work succeeded. The output counts each distinct authority event type once per attempt and retains the affected cases across retries. An unavailable receipt cannot establish acceptance. For cost in a different currency, convert to one declared basis for all arms before aggregating. Do not substitute zero for unknown effort or cost. Use qualitative reporting when complete accounting is unavailable.
 
 Measure elapsed time independently across the whole run because attempts can overlap. Include one-time setup, ongoing maintenance and later repairs when making an economic decision. A complete ledger with a bad outcome is valid input and yields a successful command exit. Read the reported evidence to decide whether a workflow qualifies.
+
+## Compare a changed skill on the same tasks
+
+Use `python3 scripts/summarize_trials.py --paired plan.json attempts.json` for matched replays. Keep the single-arm command for independently randomized populations. Freeze the controller's plan before the run. Give every case replicate its own ID. Reuse that ID, repeat number, client version and model across arms. Record the exact treatment revision and the expected full set of guide names and SHA-256 digests for each assignment. An ordinary editing control might require no guides.
+
+```json
+{
+  "A": {"revision":"base-17","cases":[{"case":"typo-1","repeat":1,"client":"codex-1","model":"fixed","guides":{}}]},
+  "B": {"revision":"edit-19","cases":[{"case":"typo-1","repeat":1,"client":"codex-1","model":"fixed","guides":{}}]}
+}
+```
+
+Supply each arm's attempts, even if empty. An independent reviewer may attach a trace from the authorized session. Record only directly observed full reads or native loads. A supplied brief proves delivery alone. Flag any access to a sibling, answer key or previous output as leakage. Omit the trace if access could not be assessed.
+
+```json
+{
+  "A": [{"case":"typo-1","attempt":1,"grade":"accepted","operator_seconds":15,"cost_cents":2,
+         "trace":{"loaded":{},"complete":true,"leaked":false}}],
+  "B": []
+}
+```
+
+Here B has one unattempted case. Both arms stay in the totals. The case history lists retries in order. An empty list means no attempt. Check for `unknown` observations, `unexpected` loads or hashes, `missed` guides and `contaminated` attempts before comparing outcomes. A complete matching trace says nothing about the quality of the work. A correctly reported failure to discover a guide counts against that arm. Show all assignments before any analysis restricted to matched traces. Withhold promotion on contaminated or insufficient evidence. A valid report exits zero even when the workflow failed. Malformed or unmatched assignments exit 2.
