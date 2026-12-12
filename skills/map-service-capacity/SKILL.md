@@ -1,6 +1,6 @@
 ---
 name: map-service-capacity
-description: Determine the traffic and request mix a service can sustain within user, resource and recovery objectives. Use for admission limits, provisioning or selecting a bottleneck to optimize.
+description: Determine sustainable traffic, admission limits or provisioning for a service. Check the workload mix, bottleneck, saturation and recovery targets.
 ---
 
 # Map service capacity

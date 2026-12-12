@@ -1,6 +1,6 @@
 ---
 name: diagnose-defect
-description: Use when a specific observed failure needs a reproducible explanation or repair. Distinguish plausible causes and find the first broken invariant. Use partition-failures when several investigators need separable reproductions.
+description: Explain or repair a specific failure, including a stall in a saved profile. Check the build and find the first broken invariant. Use partition-failures for separate investigations.
 ---
 
 # Diagnose a defect

@@ -1,6 +1,6 @@
 ---
 name: evaluate-canary
-description: Use when deciding whether to expand, hold or recover an already exposed canary. Compare candidate and control cohorts, identify missing outcomes and check a compatible recovery route within existing authority.
+description: Decide whether to expand, hold or recover a live rollout. Compare exposed and control cohorts, missing outcomes and a compatible recovery route within existing authority.
 ---
 
 # Decide whether to expand a canary
