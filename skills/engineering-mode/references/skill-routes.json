@@ -12,7 +12,7 @@
   "apply-information-theory": {
     "when": "A coding rate, channel or limit on what can be inferred depends on information available to each participant.",
     "evidence": "Joint law, side information, error criterion, units, converse and achievable code.",
-    "distinguish": "Use `prove-complexity-bounds` for computational resources and `protect-data-flow` to decide permitted disclosure."
+    "distinguish": "Use `prove-complexity-bounds` for computational resources and `protect-data-flow` to decide permitted disclosure. Use `study-generative-models` to compare delivered distributions."
   },
   "architect-systems": {
     "distinguish": "Use `map-service-capacity` for sizing a fixed layout, `measure-performance` for a measured gain and `enforce-architecture` to enforce a chosen boundary. Use `compare-designs` to evaluate defined alternatives on a common workload. Use `engineer-databases` for the storage mechanism behind a promise.",
@@ -52,7 +52,7 @@
   "challenge-baselines": {
     "when": "A scientific result depends on how competing methods were chosen or tuned.",
     "evidence": "Strong rival and ablation, information and budget comparison, alternative explanation and missing control.",
-    "distinguish": "Use `compare-designs` for general engineering choices and `measure-performance` for measured costs. Use `study-training-dynamics` to explain a change in optimizer behavior."
+    "distinguish": "Use `compare-designs` for general engineering choices and `measure-performance` for measured costs. Use `study-training-dynamics` to explain a change in optimizer behavior. Use `study-data-value` to isolate the contribution of training data."
   },
   "challenge-change": {
     "distinguish": "Use `diagnose-defect` once a particular failing observation needs explanation.",
@@ -104,10 +104,15 @@
     "evidence": "A caller example, owned state, supported outcomes, and the failure or recovery behavior.",
     "when": "Callers need a new or changed shared API, service boundary, or module contract."
   },
+  "design-representations": {
+    "when": "The encoding or inductive bias determines which distinctions a predictor can recover.",
+    "evidence": "Transformation law, collision or reconstruction and a controlled repair.",
+    "distinguish": "Use `invent-computational-methods` for a new mechanism and `test-model-mechanisms` for causal use of a feature."
+  },
   "design-research-studies": {
     "when": "Plan a study or decide which intervention distinguishes scientific explanations.",
     "evidence": "A versioned research design with estimand, controls, sampling units, precision and stop rules.",
-    "distinguish": "Use `frame-research-questions` to choose a question and `challenge-baselines` for the comparison arms. Use `test-model-mechanisms` to test a neural circuit."
+    "distinguish": "Use `frame-research-questions` to choose a question and `challenge-baselines` for the comparison arms. Use `test-model-mechanisms` to test a neural circuit. Use `identify-causal-effects` to justify an intervention estimate."
   },
   "design-responsive-interactions": {
     "distinguish": "Use `measure-performance` for a general benchmark and `validate-workflow` to assess whether first-time users can complete a task. Use `design-user-experience` for the overall flow and presentation.",
@@ -142,7 +147,7 @@
   "develop-learning-theory": {
     "when": "A learner must generalize or meet a risk target with a limited number of observations.",
     "evidence": "Learning game, quantified risk, upper and lower bounds and the first informative sample size.",
-    "distinguish": "Use `analyze-research-evidence` for observed effects and `study-training-dynamics` for optimizer behavior."
+    "distinguish": "Use `analyze-research-evidence` for observed effects and `study-training-dynamics` for optimizer behavior. Use `stress-test-generalization` to test empirical transfer."
   },
   "develop-mathematical-theory": {
     "when": "A scientific conjecture needs a proof, sharp bound or counterexample.",
@@ -192,7 +197,12 @@
   "evaluate-reasoning-agents": {
     "when": "A reasoning result may depend on the model, tools, search, retries, memory or selector.",
     "evidence": "Paired model and scaffold contrasts, actual attempts, delivered outcomes and remaining confounds.",
-    "distinguish": "Use `validate-benchmarks` for score validity and `qualify-agent-workflows` for a decision about reducing supervision."
+    "distinguish": "Use `validate-benchmarks` for score validity and `qualify-agent-workflows` for a decision about reducing supervision. Use `evaluate-sequential-decisions` to estimate a policy’s return."
+  },
+  "evaluate-sequential-decisions": {
+    "when": "The effect of a policy or control decision depends on later states and actions.",
+    "evidence": "Trajectory law, action support, value bounds and constraints.",
+    "distinguish": "Use `identify-causal-effects` for confounding, `evaluate-reasoning-agents` for scaffold effects and `study-post-training` for learning from rewards."
   },
   "evaluate-system-one-decisions": {
     "distinguish": "Use `design-system-one-questions` when defining what the question should ask.",
@@ -214,6 +224,11 @@
     "evidence": "The head, base and combined revision or artifact, required check results, missing evidence, and a supported gate decision.",
     "when": "Claims of integration readiness or mergeability depend on checks for the exact combination of changes."
   },
+  "identify-causal-effects": {
+    "when": "A causal effect must be identified from interventions or observations.",
+    "evidence": "Target intervention, graph, identifying assumptions and effect or bounds.",
+    "distinguish": "Use `design-research-studies` for the study plan and `evaluate-sequential-decisions` for a policy over time."
+  },
   "integrate-jev-api": {
     "distinguish": "Use `compose-system-one-workflows` when valid readings must be composed into an application decision.",
     "evidence": "A replayable request and validated typed response, with explicit unavailable and malformed-response behavior.",
@@ -222,7 +237,7 @@
   "invent-computational-methods": {
     "when": "Create a learning rule, representation, algorithm or numerical method around a research limitation.",
     "evidence": "A mechanism, contrasting alternatives, testable predictions and a regime where it should lose.",
-    "distinguish": "Use `design-algorithms` to select or implement an algorithm and `develop-mathematical-theory` for a bound."
+    "distinguish": "Use `design-algorithms` to select or implement an algorithm and `develop-mathematical-theory` for a bound. Use `design-representations` to test what the encoding retains."
   },
   "isolate-workspaces": {
     "distinguish": "Use `coordinate-workers` for ownership and handoff; a source worktree alone does not establish service isolation.",
@@ -349,10 +364,30 @@
     "evidence": "Assignments, all attempts, commitments, exposures, selected versions and outstanding work.",
     "distinguish": "Use `coordinate-workers` for parallel ownership and `design-retries` before an uncertain resend."
   },
+  "stress-test-generalization": {
+    "when": "A trained method must transfer across sites, periods, environments or mixtures.",
+    "evidence": "Held-out shifts, degradation by group, sensitivity to weights and missing regimes.",
+    "distinguish": "Use `develop-learning-theory` for a mathematical guarantee and `audit-data-exposure` for independence."
+  },
+  "study-data-value": {
+    "when": "The benefit of a training source, label, filter, mixture or curriculum is uncertain.",
+    "evidence": "Controlled addition or replacement and a matched alternative use of the same budget.",
+    "distinguish": "Use `challenge-baselines` for fair tuning and `audit-data-exposure` for lineage."
+  },
+  "study-generative-models": {
+    "when": "A sampler or generator must deliver diverse, valid outputs under conditioning.",
+    "evidence": "Within-condition fidelity, mode coverage and draw budget including rejected outputs.",
+    "distinguish": "Use `validate-probabilistic-inference` for a specified posterior and `validate-benchmarks` for the judge. Use `apply-information-theory` for divergence identities."
+  },
+  "study-post-training": {
+    "when": "Fine-tuning or preference optimization changes rewards or behavior.",
+    "evidence": "Training signal, policy contrast and independent outcomes including regressions.",
+    "distinguish": "Use `study-training-dynamics` to check optimizer updates and `evaluate-sequential-decisions` to value a policy over trajectories."
+  },
   "study-training-dynamics": {
     "when": "A learning rule, schedule or change to the trainer appears to alter convergence or stability.",
     "evidence": "Reconstruct an actual update, isolate the first discrepancy and test rival explanations on matched trajectories.",
-    "distinguish": "Use `challenge-baselines` for tuning parity and `verify-numerics` for arithmetic fidelity."
+    "distinguish": "Use `challenge-baselines` for tuning parity and `verify-numerics` for arithmetic fidelity. Use `study-post-training` to compare learned behavior with the reward signal."
   },
   "summit-training-data-test-questions": {
     "distinguish": "Use `validate-assessment-items` for independent solves of ordinary assessment items. Summit reserves live answer verification for its contributor.",
@@ -375,7 +410,7 @@
     "distinguish": "Use `analyze-research-evidence` for general inference and `measure-performance` for measured costs."
   },
   "test-simulation-fidelity": {
-    "distinguish": "Use `test-contract` when judging the regression test itself.",
+    "distinguish": "Use `test-contract` when judging the regression test itself. Use `validate-scientific-ml` to test a learned solver or physical law.",
     "evidence": "A comparison with an independent reference through the simulator's user interface, with fidelity limits.",
     "when": "A training or test simulator must represent consequential events of an external procedure or system."
   },
@@ -402,7 +437,12 @@
   "validate-probabilistic-inference": {
     "when": "A posterior, predictive distribution or approximate sampler must support a decision.",
     "evidence": "Conditioning, independent reference, approximation error, predictive checks and sensitivity of the action.",
-    "distinguish": "Use `verify-numerics` for arithmetic error and `analyze-research-evidence` for uncertainty across experiments."
+    "distinguish": "Use `verify-numerics` for arithmetic error and `analyze-research-evidence` for uncertainty across experiments. Use `study-generative-models` to measure conditional sample quality and diversity."
+  },
+  "validate-scientific-ml": {
+    "when": "A learned simulator, inverse model or proposed law must agree with the underlying phenomenon.",
+    "evidence": "Physical observable, independent reference, invariants, resolution checks and limits of identification.",
+    "distinguish": "Use `test-simulation-fidelity` for simulator behavior and `verify-numerics` for arithmetic fidelity."
   },
   "validate-workflow": {
     "distinguish": "Use `verify-developer-docs` for the specific published instructions and `verify-journey` for one product journey. Use `design-user-experience` to design or revise the experience.",

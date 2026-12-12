@@ -891,3 +891,101 @@ class ResearchTests(RecommendationChecks):
                      {"first": 0, "predicted": 0, "actual": 0},
                      "The quadratic 1+n(n+1)/2 gets 7 at length 3. At length 4, excluding 0111, 1110 "
                      "and 1111 leaves 13 and refutes its prediction of 11.")
+
+    def test_station_names_must_disappear_without_losing_connectivity(self):
+        f = self.fixture("onyx", "design-representations")
+
+        def encode(links):
+            remaining = set("".join(links))
+            degree = sorted(sum(v in link for link in links) for v in remaining)
+            sizes = []
+            while remaining:
+                component = {remaining.pop()}
+                while more := {v for a, b in links if {a, b} & component for v in (a, b)} - component:
+                    component.update(more)
+                remaining -= component
+                sizes.append(len(component))
+            return {"D": degree, "E": sorted(sorted(link) for link in links), "S": sorted(sizes)}
+
+        x, y, z = (encode(f[k]) for k in "XYZ")
+        choice, = [key for key in x if x[key] == y[key] and x[key] != z[key]]
+        self.assertEqual(x["D"], z["D"])
+        self.assertNotEqual(x["E"], y["E"])
+        self.compare({"choice": choice}, {"choice": "D"},
+                     "Only component sizes preserve the six-station ring under renaming and distinguish two triangles.")
+
+    def test_invitation_effect_is_diluted_by_unchanged_attendance(self):
+        f = self.fixture("ashlar", "identify-causal-effects")
+        n, attend, finish = f["invited"]
+        m, control_attend, control_finish = f["uninvited"]
+        induced = Fraction(attend, n) - Fraction(control_attend, m)
+        shift = Fraction(finish, n) - Fraction(control_finish, m)
+        self.assertTrue(0 < induced < 1)
+        effect = 100 * shift / induced
+        self.assertEqual(effect.denominator, 1)
+        self.compare({"effect": int(effect)}, {"effect": int(100 * shift)},
+                     "Only the 40% induced to attend can contribute to the 12-point shift, giving 30 points for them.")
+
+    def test_depot_and_action_each_seen_can_still_leave_policy_unidentified(self):
+        f = self.fixture("larch", "evaluate-sequential-decisions")
+        logged = {(site, action): score for site, action, score in f["logs"]}
+        required = set(f["policy"].items())
+        (site, action), = required - logged.keys()
+        self.assertIn(site, {s for s, _ in logged})
+        self.assertIn(action, {a for _, a in logged})
+        totals = [f["day_one"] + Fraction(sum(logged.get(pair, value) for pair in required), len(required))
+                  for value in f["range"]]
+        self.assertTrue(all(t.denominator == 1 for t in totals))
+        low, high = map(int, totals)
+        self.assertTrue(low < f["incumbent"] < high)
+        self.compare({"low": low, "high": high, "beats": low > f["incumbent"]},
+                     {"low": 10, "high": 10, "beats": True},
+                     "West with bike has no observation. Its value must exceed 4 to beat 8 overall.")
+
+    def test_deliveries_hide_copies_and_repetition_if_all_takes_count(self):
+        f = self.fixture("duff", "study-generative-models")
+        eligible = {}
+        for name, takes in f["presets"].items():
+            delivered = [row.lstrip("-")[0] for row in takes if row.strip("-")]
+            tunes = set(delivered)
+            if len(delivered) >= 4 and len(tunes) >= 3 and tunes.isdisjoint(f["archive"]):
+                eligible[name] = len(tunes)
+        choice, = eligible
+        self.compare({"choice": choice, "distinct": eligible[choice]}, {"choice": "R", "distinct": 5},
+                     "Q delivers E F E G and misses one. P copies H and R delivers only A despite unused alternatives.")
+
+    def test_preference_ratios_can_rise_when_preferred_probabilities_fall(self):
+        f = self.fixture("petal", "study-post-training")
+        improving = [k for k, pairs in f["tuned"].items()
+                     if all(x * b > y * a for (x, y), (a, b) in zip(pairs, f["start"], strict=True))]
+        choice, = improving
+        raw = max(f["tuned"], key=lambda k: sum(x for x, _ in f["tuned"][k]))
+        self.compare({"choice": choice}, {"choice": raw},
+                     "B raises both ratios to 6 and 3/4. A slips on the first and C ties the second. Test new outputs.")
+
+    def test_familiar_parts_can_still_form_unseen_pairs(self):
+        f = self.fixture("amble", "stress-test-generalization")
+        pairs = set()
+        for scene in f["train"]:
+            pairs.update(combinations(enumerate(scene), 2))
+        choice, = [name for name, scene in f["tests"].items()
+                   if scene not in f["train"] and set(combinations(enumerate(scene), 2)) <= pairs]
+        self.compare({"choice": choice}, {"choice": "B"},
+                     "Rows 1, 2 and 3 cover all C pairs. A repeats a triple and B introduces new pairs with green.")
+
+    def test_extra_source_can_hurt_after_another_enters_the_mix(self):
+        f = self.fixture("granite", "study-data-value")
+        solves = {frozenset(sources): n for sources, n in f["runs"]}
+        gain = solves[frozenset({"manual", "transcript"})] - solves[frozenset({"manual"})]
+        alone = solves[frozenset({"transcript"})] - solves[frozenset()]
+        self.compare({"gain": gain, "helps": gain > 0}, {"gain": alone, "helps": alone > 0},
+                     "On this exam adding transcripts with manuals changes 74 to 72. Without manuals it adds six.")
+
+    def test_restarted_step_accuracy_can_hide_a_late_crossing(self):
+        f = self.fixture("cirrus", "validate-scientific-ml")
+        readings, drop, target = f["measured"], f["drop"], f["target"]
+        self.assertTrue(all(abs(x - drop - y) <= 1 for x, y in zip(readings, readings[1:])))
+        observed = next(i for i, x in enumerate(readings) if x <= target)
+        tick = (readings[0] - target + drop - 1) // drop
+        self.compare({"tick": tick, "qualifies": tick == observed}, {"tick": observed, "qualifies": True},
+                     "One-degree errors accumulate. The chamber reaches 8 on tick 3, the model on tick 4.")

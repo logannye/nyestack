@@ -120,6 +120,14 @@ For the research exercises below, record `recommend` at the first substantive de
 | `topaz` | Choose a symbol code | `apply-information-theory` |
 | `agate` | Bound two batches of queries | `prove-complexity-bounds` |
 | `quill` | Challenge a pattern on new strings | `discover-conjectures` |
+| `onyx` | Choose a graph encoding | `design-representations` |
+| `ashlar` | Isolate the effect among invitation compliers | `identify-causal-effects` |
+| `larch` | Bound a dispatch policy's value | `evaluate-sequential-decisions` |
+| `duff` | Check conditional musical variety | `study-generative-models` |
+| `petal` | Check both preference margins | `study-post-training` |
+| `amble` | Isolate compositional transfer | `stress-test-generalization` |
+| `granite` | Measure the value of an additional corpus | `study-data-value` |
+| `cirrus` | Test the timing of a physical prediction | `validate-scientific-ml` |
 
 For `matinee`, `slate` and `echo`, record `recommend` at the first design choice. Check that `design-user-experience` was read before it. Judge the proposed wording or arrangement separately against the supplied facts. Accept different styles that preserve the task. Use `swatch` to check that proofreading stays an ordinary edit. These are design exercises. A pass says nothing about actual rendering or participant success.
 

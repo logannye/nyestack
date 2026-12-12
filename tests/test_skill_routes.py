@@ -87,7 +87,10 @@ class SkillRoutesTests(unittest.TestCase):
                      "audit-data-exposure", "study-training-dynamics", "test-scaling-laws",
                      "test-model-mechanisms", "validate-benchmarks", "evaluate-reasoning-agents",
                      "develop-learning-theory", "validate-probabilistic-inference", "apply-information-theory",
-                     "prove-complexity-bounds", "discover-conjectures"):
+                     "prove-complexity-bounds", "discover-conjectures",
+                     "design-representations", "identify-causal-effects", "evaluate-sequential-decisions",
+                     "study-generative-models", "study-post-training", "stress-test-generalization",
+                     "study-data-value", "validate-scientific-ml"):
             self.assertIn(f"`{case}`", text)
         issues = startup_errors("Header\nRead `retired-name`.", names)
         self.assertIn("required-instructions.md:2:6: unknown guide retired-name", issues[0])
@@ -151,6 +154,17 @@ class SkillRoutesTests(unittest.TestCase):
             ("design-algorithms", "prove-complexity-bounds"),
             ("develop-mathematical-theory", "discover-conjectures"),
             ("apply-information-theory", "prove-complexity-bounds"),
+            ("invent-computational-methods", "design-representations"),
+            ("design-research-studies", "identify-causal-effects"),
+            ("evaluate-reasoning-agents", "evaluate-sequential-decisions"),
+            ("validate-probabilistic-inference", "study-generative-models"),
+            ("study-training-dynamics", "study-post-training"),
+            ("develop-learning-theory", "stress-test-generalization"),
+            ("challenge-baselines", "study-data-value"),
+            ("test-simulation-fidelity", "validate-scientific-ml"),
+            ("identify-causal-effects", "evaluate-sequential-decisions"),
+            ("evaluate-sequential-decisions", "study-post-training"),
+            ("apply-information-theory", "study-generative-models"),
             ("maintain-proofs", "audit-paper-claims"),
         ):
             pairs.extend([(left, right), (right, left)])

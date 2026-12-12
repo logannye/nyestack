@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 92 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 100 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
 
@@ -98,7 +98,7 @@ The skills CLI requires Node.js 22.20 or later and Git. Choose a personal instal
 
 ### Install globally for Codex and Claude Code
 
-Run this once to install all 92 skills for both agents. Rerun it to update the collection from GitHub.
+Run this once to install all 100 skills for both agents. Rerun it to update the collection from GitHub.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
@@ -289,6 +289,30 @@ In the [agent evaluation example](skills/evaluate-reasoning-agents/references/re
 cd skills/evaluate-reasoning-agents
 python3 -IB scripts/replay.py examples/plan.json examples/runs.json
 ```
+
+### Choose and evaluate learning methods
+
+| Skill | Use it to |
+|---|---|
+| [design-representations](skills/design-representations/SKILL.md) | Test what an embedding, symmetry or pooling choice preserves. |
+| [identify-causal-effects](skills/identify-causal-effects/SKILL.md) | Identify a causal effect or bound what remains unknown. |
+| [evaluate-sequential-decisions](skills/evaluate-sequential-decisions/SKILL.md) | Check feedback, policy value and unsupported actions. |
+| [study-generative-models](skills/study-generative-models/SKILL.md) | Separate sample quality, coverage, conditioning and selection. |
+| [study-post-training](skills/study-post-training/SKILL.md) | Check supervised tuning, preferences and reward overoptimization. |
+| [stress-test-generalization](skills/stress-test-generalization/SKILL.md) | Test distribution shifts, adaptation and limits of transfer. |
+| [study-data-value](skills/study-data-value/SKILL.md) | Measure the marginal contribution of data at a fixed budget. |
+| [validate-scientific-ml](skills/validate-scientific-ml/SKILL.md) | Test learned dynamics, inverse problems and physical validity. |
+
+Each of these eight guides includes a standalone Python example. Run `python3 -IB scripts/example.py` from its directory. For example, from the repository root try
+
+```sh
+python3 -IB skills/identify-causal-effects/scripts/example.py
+python3 -IB skills/evaluate-sequential-decisions/scripts/example.py
+```
+
+In the first study, experience affects who sees a hint. The observed difference and the effect under conditional random assignment have opposite signs. In the second, one action was never taken after a warning. The example computes how much that missing outcome could change the decision.
+
+For a learned solver with uncertain reference densities, the [mass balance checker](skills/validate-scientific-ml/references/balance.md) computes exact bounds and returns a worst-case state.
 
 ### Develop and test mathematical results
 

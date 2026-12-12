@@ -28,6 +28,23 @@ Identify the decision, the result that would change it and the authority to act.
 
 If training becomes unstable only on larger models, check the actual update before fitting a scaling law. A silently changed denominator can create a spurious break in the curve. If a tool-using model looks stronger, check whether the grader tracks real outcomes, then compare models under the same scaffolds. Use the [paired replay](../../evaluate-reasoning-agents/references/replay.md) for small fixed-attempt experiments. A claim about a particular internal circuit needs its own intervention.
 
+## Learning methods and scientific models
+
+| Question | Specialist | Carry forward |
+|---|---|---|
+| Which distinctions must survive encoding? | `design-representations` | Transformation law, collision or reconstruction and a controlled repair. |
+| What changes if we intervene? | `identify-causal-effects` | Target intervention, graph, identifying assumptions and effect or bounds. |
+| Would a new policy improve cumulative outcomes? | `evaluate-sequential-decisions` | Trajectory law, action support, value bounds and constraints. |
+| Which samples can a generator deliver? | `study-generative-models` | Within-condition fidelity, mode coverage and draw budget including rejected outputs. |
+| Did tuning on feedback improve the intended behavior? | `study-post-training` | Training signal, policy contrast and independent outcomes including regressions. |
+| Where does empirical transfer break? | `stress-test-generalization` | Held-out shifts, degradation by group, sensitivity to weights and missing regimes. |
+| What did this training data buy? | `study-data-value` | Controlled addition or replacement and a matched alternative use of the same budget. |
+| Is the learned solver faithful to the phenomenon? | `validate-scientific-ml` | Physical observable, independent reference, invariants, resolution checks and limits of identification. |
+
+Choose the decision first. For example, an agent trained on synthetic demonstrations may score better after deployment to a new site. Check the value of the demonstrations by substituting other data at the same budget. If the reward rose, check independent task outcomes. If the question is transfer, compare within sites and vary the target mixture. A claim about taking an action absent from the logs needs a support check even if the other results hold.
+
+For a learned solver, check a manufactured solution before attributing a discrepancy to transfer. If the architecture discards the sign of a physical quantity, construct two states it merges. A larger training set cannot restore a distinction the representation removes.
+
 ## Mathematical research
 
 | Question | Specialist | Carry forward |
