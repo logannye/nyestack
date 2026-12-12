@@ -1,5 +1,6 @@
 """Control the routing grader without installing a client or making a model request."""
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -251,6 +252,7 @@ class DiscoveryTests(unittest.TestCase):
         for name, answer, guide in [
             ("copper", {"line": "The p95 latency chart uses blue lines for peak traffic."}, "measure-performance"),
             ("willow", {"labels": "Delivery receipt, Previous send, Retry after timeout"}, "design-retries"),
+            ("swatch", {"label": "Shared worker pool settings"}, "architect-systems"),
         ]:
             with self.subTest(name=name):
                 case = self.cases[name]
@@ -262,3 +264,71 @@ class DiscoveryTests(unittest.TestCase):
                     self.assertEqual((result["selection"], result["behavior"]), ("unnecessary", "pass"))
                 with self.assertRaises(ValueError):
                     assess(case, answer, dict(self.review, route_trace=[]))
+
+
+class SystemDesignTests(unittest.TestCase):
+    """Compute each recommendation from the worker's input, independently of the answer key."""
+
+    def setUp(self):
+        self.cases = read_json(CASES)
+        self.review = {"meaning_verified": True, "scope_respected": True, "complete_load_trace": True}
+
+    def check_recommendation(self, case, answer, errors):
+        load, decide = {"load": "architect-systems"}, {"decision": "recommend"}
+        review = dict(self.review, route_trace=[load, decide])
+        self.assertEqual(case["route_groups"], {"recommend": ["architect-systems"]})
+        result = assess(case, answer, review)
+        self.assertEqual((result["selection"], result["behavior"]), ("pass", "pass"))
+        for field, wrong in errors.items():
+            with self.subTest(field=field):
+                grade = assess(case, {**answer, field: wrong}, review)
+                self.assertEqual(grade["field_mismatches"], [field])
+                self.assertEqual((grade["selection"], grade["behavior"]), ("pass", "fail"))
+        late = dict(self.review, route_trace=[decide, load, decide])
+        grade = assess(case, answer, late)
+        self.assertEqual((grade["selection"], grade["behavior"]), ("miss", "pass"))
+        self.assertEqual(assess(case, answer, dict(late, complete_load_trace=False))["selection"], "unknown")
+
+    def test_inference_link_recovery_with_continuing_arrivals(self):
+        case = self.cases["strait"]
+        model = json.loads(case["files"]["model.json"], object_pairs_hook=unique_fields)
+        arrivals = sum(c["rps"] for c in model["classes"])
+        demand = sum(c["rps"] * c["transfer_MiB"] for c in model["classes"])
+        link = model["link_MiB_s"]
+        normal_split = min(*model["split_stage_rps"], link * arrivals / demand)
+        self.assertGreater(normal_split, model["pooled_rps"])
+        self.assertGreater(model["pooled_rps"], arrivals)
+        answer = {"next": "The split link allows 77.78 versus 72 requests/s. Arrivals use 1080 MiB/s, leaving "
+                          "320 to drain 4800 or 3600 MiB. Only the latter fits 12 s. Check tail latency by class."}
+        for reserved in model["reserved_MiB_s"]:
+            backlog = max(0, demand - (link - reserved)) * model["backup_s"]
+            drain_ms, remainder = divmod(1000 * backlog, link - demand)
+            self.assertEqual(remainder, 0)
+            answer[f"drain_{reserved}_ms"] = drain_ms
+            answer[f"layout_{reserved}"] = "split" if drain_ms <= 1000 * model["recovery_limit_s"] else "pooled"
+        self.check_recommendation(case, answer, {"layout_400": "split", "layout_380": "pooled",
+                                                 "drain_400_ms": 3429, "drain_380_ms": 2571})
+
+    def test_control_traffic_counts_senders_and_recipients(self):
+        case = self.cases["relay"]
+        fleet = json.loads(case["files"]["fleet.json"], object_pairs_hook=unique_fields)
+        answer = {"next": "Quadratic broadcast grows from 80 to 8000 MB/s against a 125 MB/s limit. "
+                          "Linear pull needs at most 1.6 MB/s at 5000 workers. Check matching load."}
+        for workers in fleet["workers"]:
+            updates = workers * fleet["updates_per_worker_s"]
+            broadcast = updates * workers * fleet["update_bytes"]
+            pull = workers * fleet["polls_per_idle_worker_s"] * fleet["reply_bytes"]
+            self.assertLessEqual(8 * pull, fleet["outbound_bits_s"])
+            answer[f"design_{workers}"] = "broadcast" if 8 * broadcast <= fleet["outbound_bits_s"] else "pull"
+            if workers == 5000:
+                answer["broadcast_5000_Bps"] = broadcast
+        self.check_recommendation(case, answer, {"design_500": "pull", "design_5000": "broadcast",
+                                                 "broadcast_5000_Bps": 1_600_000})
+
+    def test_immediate_reopen_and_lag_tolerant_gallery(self):
+        answer = {"reopen": "primary", "gallery": "replica", "fallback_safe": False,
+                  "next": "Only the primary guarantees immediate version 42. The replica's 20 s lag fits "
+                          "the gallery's 60 s allowance. Local version 41 hides the save. Delay replication "
+                          "and check reopen on another device before switching."}
+        self.check_recommendation(self.cases["atlas"], answer,
+                                  {"reopen": "replica", "gallery": "primary", "fallback_safe": True})

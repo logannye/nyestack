@@ -4,6 +4,11 @@
     "evidence": "An admitted set with resource totals, deferred work and the condition that would change the choice.",
     "when": "Several worthwhile initiatives compete for scarce review, compute, or delivery time."
   },
+  "architect-systems": {
+    "distinguish": "Use `map-service-capacity` for sizing a fixed layout, `measure-performance` for a measured gain and `enforce-architecture` to enforce a chosen boundary. Use `compare-designs` to evaluate defined alternatives on a common workload.",
+    "evidence": "A concrete path, the first constraint and likely successor, a change or reason to keep the design, and a test or threshold that could reverse the choice.",
+    "when": "Decide how to divide work, state or shared resources between components, or revise that division under contention, growth or failure."
+  },
   "assess-impact": {
     "distinguish": "Use `migrate-interface` when the task includes moving those consumers and retiring the old interface.",
     "evidence": "Observed results for the producer and consumer versions that can coexist, with remaining gaps.",
@@ -40,7 +45,7 @@
     "when": "An existing assignment or integration explicitly names the deprecated comment-code guide."
   },
   "compare-designs": {
-    "distinguish": "Use `assess-impact` to identify downstream consequences of a particular change.",
+    "distinguish": "Use `assess-impact` to identify downstream consequences of a particular change. Use `architect-systems` to derive an arrangement from workload and failure constraints.",
     "evidence": "A common workload or decision criterion, results for the incumbent and alternatives, and a justified choice or unresolved tradeoff.",
     "when": "There are multiple credible designs with a consequential tradeoff and evidence could change the selection."
   },
@@ -100,7 +105,7 @@
     "when": "A dimensioned plan, section, detail or manufacturing drawing must communicate physical measurements or reconcile conflicting source views."
   },
   "enforce-architecture": {
-    "distinguish": "Use `design-interface` when the shared boundary still needs to be defined.",
+    "distinguish": "Use `design-interface` when the shared boundary still needs to be defined. Use `architect-systems` to choose the division of work and state.",
     "evidence": "An executable repository check that rejects the forbidden path and permits a legitimate neighbor, plus its enforcement status.",
     "when": "Independent changes must obey a dependency direction, designated write owner, or module boundary."
   },
@@ -150,12 +155,12 @@
     "when": "A subsystem promise needs to be traced across every implementation path and assumption that can affect it."
   },
   "map-service-capacity": {
-    "distinguish": "Use `measure-performance` for a comparison without an admission decision. Use `evaluate-canary` to change exposure during a rollout.",
+    "distinguish": "Use `measure-performance` for a comparison without an admission decision. Use `evaluate-canary` to change exposure during a rollout. Use `architect-systems` if the layout itself is open.",
     "evidence": "A load curve for achieved traffic and useful correct responses, saturation or recovery observations, and untested intervals.",
     "when": "Traffic admission, provisioning, or an expensive request mix needs a sustainable service limit."
   },
   "measure-performance": {
-    "distinguish": "Use `map-service-capacity` for sustainable load or sizing, `evaluate-canary` for live exposure and `diagnose-defect` for the cause of a specific failure.",
+    "distinguish": "Use `map-service-capacity` for sustainable load or sizing, `evaluate-canary` for live exposure and `diagnose-defect` for the cause of a specific failure. Use `architect-systems` when deciding how to divide work or state.",
     "evidence": "Useful work, limiting resource, effect and uncertainty on identified revisions. For repeated tuning, retain rejected attempts and independent confirmation.",
     "when": "Comparing measured speed, throughput, resources or cost across options, reviewing saved results or tuning a system."
   },

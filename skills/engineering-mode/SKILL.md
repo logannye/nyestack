@@ -19,6 +19,7 @@ Identify the outcome, authority, revision and evidence needed. Follow project ow
 | Observed circumstance | Required route and result |
 |---|---|
 | One failure or a supplied profile | Use `diagnose-defect`. Match the capture, build and symbols. For a saved trace, report what it supports without new load or edits. Use `partition-failures` if multiple investigators need separate reproducers. |
+| Choosing or revising how a system divides work and state | Use `architect-systems` to trace a caller and competing work, locate the first constraint and predict what limits the proposed design next. Use `map-service-capacity` to size a fixed layout. |
 | Comparing performance, including saved numbers | Use `measure-performance`. Check equivalent work, realized load and the limiting resource. For tuning, freeze the baseline and confirm on untouched traffic. Use `map-service-capacity` for sustainable admission. Use `evaluate-canary` for live exposure. |
 | A change to agent decisions or routing | Use `qualify-agent-workflows` to compare against the incumbent with an unrelated control. Score selection and outcome separately. Skip trials for spelling edits. |
 | A timeout may follow a successful external action | Use `design-retries` to reconcile the original request. Distinct legitimate writers competing for shared state call for `design-concurrency`. A prose typo that mentions a retry can use ordinary documentation checks. |
