@@ -17,7 +17,7 @@ Identify the decision and the smallest piece of evidence that could change it. F
 
 Name what makes the result correct today. Show one concrete history, input or failure that would break it without that protection. Check the nearest valid case too. A database accepting a statement does not establish that the application can safely rely on the result.
 
-For a write, locate the authoritative decision and the acknowledgment boundary. Check which writer could bypass it, whether a retry repeats an effect, and what happens if the commit succeeds but its reply is lost. For a read, specify row membership, multiplicity, order, freshness and any permitted approximation. Verify the answer independently of the candidate query. Check a consequential read using the intended role and route.
+For a write, locate the authoritative decision and the acknowledgment boundary. Check which writer could bypass it, whether a retry repeats an effect, and what happens if the commit succeeds but its reply is lost. For a read, specify row membership, multiplicity, order, freshness and any permitted approximation. When order affects a result or its cost, spell out the keys, directions and tie breaker. Show how the index, cursor or stopping rule implements that order. Verify the answer independently of the candidate query. Check a consequential read using the intended role and route.
 
 For a new design, derive the smallest adequate storage model from the promises and dominant access patterns. Give the existing store a fair comparison. Explain what a second store buys, who repairs divergence, and how to rebuild or retire it.
 

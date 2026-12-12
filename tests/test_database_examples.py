@@ -43,25 +43,31 @@ class DatabaseExamples(unittest.TestCase):
         self.assertEqual(reader.execute("SELECT * FROM loose_task").fetchall(), [(2, 20)])
         self.assertEqual(reader.execute("SELECT * FROM task").fetchall(), [(2, 30)])
 
-    def test_cursor_includes_tie_breaker_on_a_fixed_dataset(self):
+    def test_cursor_follows_mixed_directions_through_ties(self):
         db = self.connect()
         db.execute("CREATE TABLE event (stamp INTEGER NOT NULL, id INTEGER PRIMARY KEY)")
-        rows = [(8, 4), (7, 5), (7, 1), (8, 2), (7, 3)]
+        rows = [(7, 4), (8, 5), (8, 1), (7, 2), (8, 3)]
         db.executemany("INSERT INTO event VALUES (?, ?)", rows)
-        expected = sorted(rows)
-        first = db.execute("SELECT stamp, id FROM event ORDER BY stamp, id LIMIT 2").fetchall()
+        expected = sorted(rows, key=lambda row: (-row[0], row[1]))
+        first = db.execute("SELECT stamp, id FROM event ORDER BY stamp DESC, id ASC LIMIT 2").fetchall()
         self.assertEqual(first, expected[:2])
         incomplete = db.execute(
-            "SELECT stamp, id FROM event WHERE stamp > ? ORDER BY stamp, id LIMIT 2",
+            "SELECT stamp, id FROM event WHERE stamp < ? ORDER BY stamp DESC, id ASC LIMIT 2",
             (first[-1][0],),
         ).fetchall()
-        self.assertEqual(first + incomplete, [(7, 1), (7, 3), (8, 2), (8, 4)])
+        self.assertEqual(first + incomplete, [(8, 1), (8, 3), (7, 2), (7, 4)])
+        reversed_ties = db.execute(
+            "SELECT stamp, id FROM event WHERE (stamp, id) < (?, ?) ORDER BY stamp DESC, id ASC LIMIT 2",
+            first[-1],
+        ).fetchall()
+        self.assertEqual(reversed_ties, [(8, 1), (7, 2)])
 
         seen = first.copy()
         for offset in range(2, len(rows) + 2, 2):
             page = db.execute(
-                "SELECT stamp, id FROM event WHERE (stamp, id) > (?, ?) ORDER BY stamp, id LIMIT 2",
-                seen[-1],
+                "SELECT stamp, id FROM event WHERE stamp < :stamp OR (stamp = :stamp AND id > :id) "
+                "ORDER BY stamp DESC, id ASC LIMIT 2",
+                {"stamp": seen[-1][0], "id": seen[-1][1]},
             ).fetchall()
             self.assertEqual(page, expected[offset:offset + 2])
             seen.extend(page)

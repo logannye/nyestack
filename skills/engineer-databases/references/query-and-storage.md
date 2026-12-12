@@ -8,6 +8,8 @@ For replacement records, resolve the version visible at the requested cutoff bef
 
 For a paginated read, establish a total order and use every ordering component in the cursor. Test ties across pages. Decide what inserts, deletes and updates between pages are allowed to do. A deterministic order alone does not freeze the data.
 
+For example, consider a feed ordered by `stamp DESC, id ASC` with non-null keys and a unique ID. After `(8, 3)`, rows at stamp 8 must have IDs greater than 3. Every older stamp qualifies regardless of ID. A simple less-than comparison on the pair reverses the ID test. For an index recommendation, separate the columns fixed by equality from the ordered suffix. Show whether the scan supplies the entire order and where it can safely stop.
+
 For approximate search, freeze the corpus, embedding version, metric, eligibility rules and tie handling. Compare each query with exact search over eligible records from that same snapshot. Use the number of expected eligible neighbors up to the requested limit as the denominator. Report empty eligible sets separately. Check for ineligible results, duplicate IDs, short responses and recall by filter selectivity alongside latency. Filtering a fixed candidate set afterward can drop the nearest eligible items.
 
 ## Locate the expensive work
