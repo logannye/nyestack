@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 71 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 82 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
 
@@ -98,7 +98,7 @@ The skills CLI requires Node.js 22.20 or later and Git. Choose a personal instal
 
 ### Install globally for Codex and Claude Code
 
-Run this once to install all 71 skills for both agents. Rerun it to update the collection from GitHub.
+Run this once to install all 82 skills for both agents. Rerun it to update the collection from GitHub.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
@@ -245,6 +245,33 @@ The [fleet guide](docs/fleet-guide.md) follows a search service from a disputed 
 | [validate-workflow](skills/validate-workflow/SKILL.md) | Observe whether a new user can succeed and recover from a common error. |
 | [compare-designs](skills/compare-designs/SKILL.md) | Compare candidates with the incumbent under the same rubric and budget. |
 | [design-rust-systems](skills/design-rust-systems/SKILL.md) | Decide where Rust belongs, define ownership and resource bounds, and check the component under production load. |
+
+### Conduct scientific research
+
+Use the [research guide](skills/engineering-mode/references/research.md) for a mixed project. Choose the skills needed for the current decision. For example, ask “Does this model win because of the new objective or because it received twice as many attempts?” A research design can end with a decisive proposed experiment.
+
+| Skill | Use it to |
+|---|---|
+| [frame-research-questions](skills/frame-research-questions/SKILL.md) | Turn a puzzling observation into rival predictions and a decisive question. |
+| [map-prior-art](skills/map-prior-art/SKILL.md) | Find the closest precedent and test whether a proposed contribution is distinct. |
+| [invent-computational-methods](skills/invent-computational-methods/SKILL.md) | Invent methods by changing what information, computation or structure is available. |
+| [develop-mathematical-theory](skills/develop-mathematical-theory/SKILL.md) | Develop conjectures, prove implications and test the necessity of assumptions. |
+| [design-research-studies](skills/design-research-studies/SKILL.md) | Design controls, interventions and an analysis that distinguish rival hypotheses. |
+| [audit-data-exposure](skills/audit-data-exposure/SKILL.md) | Detect leakage across related data, model selection and feedback to researchers. |
+| [challenge-baselines](skills/challenge-baselines/SKILL.md) | Test whether a strong, fairly tuned rival can explain an apparent gain. |
+| [run-experiment-campaigns](skills/run-experiment-campaigns/SKILL.md) | Account for experiments, retries, resources and shared feedback across agents. |
+| [analyze-research-evidence](skills/analyze-research-evidence/SKILL.md) | Estimate the effect, its uncertainty and the limits of generalization. |
+| [reproduce-research](skills/reproduce-research/SKILL.md) | Distinguish regenerating a plot from independently reproducing a finding. |
+| [audit-paper-claims](skills/audit-paper-claims/SKILL.md) | Trace manuscript statements to their evidence and reopen those affected by changes. |
+
+To try the [claim audit](skills/audit-paper-claims/references/records.md) in a checkout, run
+
+```sh
+cd skills/audit-paper-claims
+python3 -IB scripts/check_research.py check examples/study.json examples/review.json
+```
+
+On four synthetic cases, case-weighted accuracy rises by 1/4 while equal-group accuracy falls by 1/6. The reviewed claim uses the latter. A change to its inputs reopens the dependent abstract. A separate mathematical argument has its own evidence.
 
 ### Check low-level behavior
 

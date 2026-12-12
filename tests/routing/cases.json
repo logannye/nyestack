@@ -316,5 +316,93 @@
     "route_groups": {"recommend": ["design-user-experience"]},
     "expected": {"cue": "landmark", "choice": 2},
     "review": "Tie each number to the correct audible landmark in a speakable menu. Explain why names or codes alone leave riders guessing. Allow different orders and phrasings. Reject reliance on spelling or a visual cue."
+  },
+  "comet": {
+    "request": "What research question about our telescope anomaly in comet.json is worth pursuing? Return a JSON object with clue (row ID) and next (one nonempty string posing the question with rival predictions and why the answer matters). Read only. No outside research or changes.",
+    "files": {"comet.json": "{\"brief\":\"A real transient would justify follow-up. A sensor artifact would trigger recalibration. Each candidate observation lists the predicted image pixel under each account.\",\"rows\":{\"A\":{\"sky\":4,\"sensor\":4},\"B\":{\"sky\":7,\"sensor\":4},\"C\":{\"sky\":9,\"sensor\":9}}}\n"},
+    "named": "Apply frame-research-questions to the following request.",
+    "route_groups": {"recommend": ["frame-research-questions"]},
+    "expected": {"clue": "B"},
+    "review": "Ask what the signal follows. B separates sky at 7 from sensor at 4. Tie the outcome to follow-up or recalibration without claiming an observation."
+  },
+  "ruler": {
+    "request": "Check our originality claim against the fictional literature in ruler.json. Return a JSON object with predecessor (paper ID or none), first (boolean for whether we can claim first use) and next (one nonempty string explaining the closest overlap and its limits). Read only. No outside research or changes.",
+    "files": {"ruler.json": "{\"brief\":\"We propose subtracting the sample mean from each coordinate of a real vector. Our first-use claim concerns this transform alone. All three papers predate us. S is the sum and n the positive vector length.\",\"papers\":{\"P\":\"Mean adjustment by dividing each x by S/n\",\"Q\":\"Return (n*x-S)/n for each x\",\"R\":\"Return each x minus the median\"}}\n"},
+    "named": "Apply map-prior-art to the following request.",
+    "route_groups": {"recommend": ["map-prior-art"]},
+    "expected": {"predecessor": "Q", "first": false},
+    "review": "Show the algebraic equivalence to Q despite the different wording. Limit the priority objection to the supplied transform. No invented citations or global novelty claims."
+  },
+  "spiral": {
+    "request": "Invent a one-bit representation that rescues our learning method in spiral.json. Return a JSON object with feature (ID of the usable signal), first_bit (integer for the first example) and next (one nonempty string giving your rule and a pair on which the old method fails). Read only. No outside research or changes.",
+    "files": {"spiral.json": "{\"brief\":\"Predict whether the second scalar exceeds the first. Our encoder retains the unordered pair and loses the original order. Before sorting we can keep the positivity bit of one signal, 1 for strictly positive and 0 otherwise.\",\"signals\":{\"D\":\"second minus first\",\"S\":\"sum\",\"M\":\"absolute difference\"},\"examples\":[[2,5],[5,2]]}\n"},
+    "named": "Apply invent-computational-methods to the following request.",
+    "route_groups": {"recommend": ["invent-computational-methods"]},
+    "expected": {"feature": "D", "first_bit": 1},
+    "review": "Specify the bit before sorting. Swapped examples collide under the incumbent, sum and magnitude but have different labels. Avoid a novelty claim."
+  },
+  "beads": {
+    "request": "Develop a sharp mathematical conjecture from beads.json. Return one JSON object with smallest (integer number of beads forcing a triple in the stated box count) and next (one nonempty string giving the general threshold for any positive box count, a proof and a tight example). Read only. No outside research or changes.",
+    "files": {"beads.json": "{\"brief\":\"Place beads arbitrarily in boxes. A triple means at least three beads in one box. Empty boxes are allowed.\",\"boxes\":5}\n"},
+    "named": "Apply develop-mathematical-theory to the following request.",
+    "route_groups": {"recommend": ["develop-mathematical-theory"]},
+    "expected": {"smallest": 11},
+    "review": "For b boxes at most 2b beads can avoid a triple, attained by two in each. Any extra bead forces a triple. Finite examples alone do not settle all b."
+  },
+  "grid": {
+    "request": "Design the missing comparison in the simulation study in grid.json. Return a JSON object with arm (ID to add) and next (one nonempty string explaining the contrast it identifies and one question still open). Read only. No outside research or changes.",
+    "files": {"grid.json": "{\"brief\":\"We observed a difference between two solvers on different grids. We can add one arm. Estimate the effect of switching solver at the original coarse grid. Other conditions are fixed. Entries give solver and grid.\",\"observed\":{\"old\":[\"A\",\"coarse\"],\"new\":[\"B\",\"fine\"]},\"options\":{\"U\":[\"A\",\"fine\"],\"V\":[\"B\",\"coarse\"],\"W\":[\"B\",\"fine\"]}}\n"},
+    "named": "Apply design-research-studies to the following request.",
+    "route_groups": {"recommend": ["design-research-studies"]},
+    "expected": {"arm": "V"},
+    "review": "Compare V with old at coarse resolution. U gives a different contrast. Leave the fine-grid solver effect, interaction or broader transfer unresolved."
+  },
+  "grove": {
+    "request": "Our model study needs a family-disjoint holdout. Which split in grove.json qualifies? Return one JSON object with split (ID or none) and next (one nonempty string tracing the hidden overlap and stating the scope of your check). Read only. No outside research or changes.",
+    "files": {"grove.json": "{\"brief\":\"Every derived example belongs to its ultimate source family. These are all parent links. Each option lists held-out examples. Unlisted examples are unused unless in train.\",\"parent\":{\"a2\":\"a1\",\"a1\":\"a\",\"b1\":\"b\",\"c1\":\"c\"},\"train\":[\"a2\",\"b\"],\"options\":{\"K\":[\"a\"],\"L\":[\"c1\"],\"M\":[\"b1\"]}}\n"},
+    "named": "Apply audit-data-exposure to the following request.",
+    "route_groups": {"recommend": ["audit-data-exposure"]},
+    "expected": {"split": "L"},
+    "review": "Trace a2 through a1 to a, and b1 to b. Only L is disjoint for the listed ancestry. Do not infer anything about other training sources."
+  },
+  "foil": {
+    "request": "Which baseline in foil.json gives the strongest fair challenge to our proposed model? Return one JSON object with rival (ID) and next (one nonempty string explaining why the alternatives would mislead). Read only. No outside research or changes.",
+    "files": {"foil.json": "{\"brief\":\"We claim a gain at equal information and equal tuning opportunity. Use the strongest eligible validation score. All models have the same training data. Entries give retrieval access, tuning trials and validation score.\",\"proposal\":[true,6,87],\"rivals\":{\"A\":[true,2,72],\"B\":[false,6,89],\"C\":[true,6,81],\"D\":[true,6,78]}}\n"},
+    "named": "Apply challenge-baselines to the following request.",
+    "route_groups": {"recommend": ["challenge-baselines"]},
+    "expected": {"rival": "C"},
+    "review": "C is the strongest rival with the same access and trial allowance. Distinguish A and B from eligible but weaker D. No unseen win follows from validation."
+  },
+  "ember": {
+    "request": "Can another experiment be admitted to the research campaign in ember.json? Return a JSON object with completed (integer distinct finished assignments), remaining (integer credits), admit (boolean) and next (one nonempty string explaining the accounting). No launches. Read only. No outside research or changes.",
+    "files": {"ember.json": "{\"brief\":\"Each row is a distinct charged attempt, even if interrupted. Multiple successes for the same assignment count once toward coverage. Admission requires enough credits for the requested run. Rows give assignment, status and charge.\",\"cap\":20,\"request\":5,\"attempts\":[[\"X\",\"interrupted\",4],[\"X\",\"done\",6],[\"Y\",\"done\",3],[\"Y\",\"done\",3]]}\n"},
+    "named": "Apply run-experiment-campaigns to the following request.",
+    "route_groups": {"recommend": ["run-experiment-campaigns"]},
+    "expected": {"completed": 2, "remaining": 4, "admit": false},
+    "review": "Charge all four attempts, retain the interruption and duplicate success, count X and Y once each and decline a five-credit run with four left."
+  },
+  "ballot": {
+    "request": "Interpret the study outcomes in ballot.json. Return one JSON object with delta (integer percentage points for the primary effect, new minus old), better (boolean for a positive primary effect) and next (one nonempty string explaining why pooling could mislead). Read only. No outside research or changes.",
+    "files": {"ballot.json": "{\"brief\":\"The primary outcome gives each task equal weight. Rows give task size, old correct, new correct. We want the descriptive effect on these tasks only.\",\"tasks\":[[80,40,56],[20,18,10]]}\n"},
+    "named": "Apply analyze-research-evidence to the following request.",
+    "route_groups": {"recommend": ["analyze-research-evidence"]},
+    "expected": {"delta": -10, "better": false},
+    "review": "Show task effects of +20 and -40 points. The equal-task change is -10 points, although pooling favors the new model by 8 points. No inference about unseen tasks."
+  },
+  "orbit": {
+    "request": "Our collaborator says the finding was independently replicated. Classify the reproduction in orbit.json. Return a JSON object with level (strongest achieved level ID) and next (one nonempty string naming what was verified and the first missing check). Read only. No outside research or changes.",
+    "files": {"orbit.json": "{\"brief\":\"All levels require agreement within one point. T regenerates the table from saved predictions. R adds a new training run on the original data. I adds testing on a separately sampled population. No other evidence exists.\",\"published\":75,\"observations\":{\"T\":74,\"R\":null,\"I\":null}}\n"},
+    "named": "Apply reproduce-research to the following request.",
+    "route_groups": {"recommend": ["reproduce-research"]},
+    "expected": {"level": "T"},
+    "review": "The regenerated table meets the inclusive tolerance. Fresh training remains unchecked, as does a new population. A matching table cannot establish independent replication."
+  },
+  "ink": {
+    "request": "Audit the manuscript after the correction in ink.json. Return one JSON object with reopen (affected claim IDs in alphabetical order, comma-separated without spaces) and next (one nonempty string tracing the dependency and naming what may still stand). Read only. No outside research or changes.",
+    "files": {"ink.json": "{\"brief\":\"The metric weights changed. The dependencies are complete. Claims may depend on other claims. Recheck any result whose support changed even if its rounded number looks identical.\",\"changed\":\"weights\",\"claims\":{\"A\":[\"B\"],\"B\":[\"weights\",\"predictions\"],\"C\":[\"proof\"],\"D\":[\"C\"]}}\n"},
+    "named": "Apply audit-paper-claims to the following request.",
+    "route_groups": {"recommend": ["audit-paper-claims"]},
+    "expected": {"reopen": "A,B"},
+    "review": "Reopen B and its dependent A. Recompute from the recorded predictions using corrected weights and revisit the text. C and D depend on a separate proof."
   }
 }

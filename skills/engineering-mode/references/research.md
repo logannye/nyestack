@@ -1,0 +1,31 @@
+# Route scientific work by the question
+
+Identify the decision, the result that would change it and the authority to act. Start with the smallest relevant guide. Keep one study owner. A request to critique a paper can end with an objection and a proposed test. It does not authorize running that test, sharing data or submitting anything.
+
+| Decision | Specialist | Carry forward |
+|---|---|---|
+| Which anomaly is worth explaining? | `frame-research-questions` | Rival predictions and a separating probe. |
+| Has it already been done? | `map-prior-art` | Specific source locations, correspondence and unresolved differences. |
+| What mechanism could overcome this limitation? | `invent-computational-methods` | Construction, costs and a revealing failure case. |
+| What is true for every admissible input? | `develop-mathematical-theory` | Quantified statement, proof or counterexample, open steps. |
+| Which experiment should we conduct? | `design-research-studies` | Estimand, controls, independent units, precision, analysis and stop rule. |
+| Is this evaluation still independent? | `audit-data-exposure` | Lineage, actual access, feedback and unknowns. |
+| What is the strongest fair comparison? | `challenge-baselines` | Rivals, tuning rights, matched resources and ablations. |
+| Can we launch or count another run? | `run-experiment-campaigns` | Authorizations, assignments, attempts, feedback and remaining budget. |
+| What inference survives uncertainty and selection? | `analyze-research-evidence` | Primary contrast, variation, sensitivity and scope. |
+| Does the finding reproduce? | `reproduce-research` | Independent replay target, result and first discrepancy. |
+| What can we write or keep after a correction? | `audit-paper-claims` | Supported wording, dependencies, limits and affected exhibits. |
+
+## Keep a shared history
+
+Reuse the project tracker and artifact store. Connect the research question and prior work to a versioned protocol, input and exposure history, run assignments and attempts, independent evidence and manuscript claims. Record deviations and negative findings. Limit access to permitted evidence. Verify rights, oversight and human responsibilities before using data, running studies or releasing artifacts.
+
+Give independent explorers different explanations and the same development evidence. Gather predictions before sharing favored results. Keep final evaluation under independent control. A different agent can inherit choices made with exposed evidence. Record who saw each signal and what changed. Freeze the selected procedure before confirmation. Revisit the design if an assumption changes. A changed hypothesis can still be valuable exploratory work.
+
+## Combine only the relevant checks
+
+- A faster solver needs `measure-performance` on matched work. A better solution needs a reference or `certify-results`. A scientific explanation for the gain needs a controlled study.
+- A proof requires valid reasoning over its stated domain. Use `verify-contracts` for formal software obligations and `verify-numerics` for machine arithmetic. A simulation also needs `test-simulation-fidelity` when its fidelity matters. Finite tests can reveal a disproof without proving the general statement.
+- A dataset audit can combine `reconcile-data` for source coverage, `audit-data-exposure` for independence and `validate-assessment-items` for grading. Passing one leaves the others open.
+
+Use `compose-guarantees` for joint obligations. The optional [small research record](../../audit-paper-claims/references/records.md) demonstrates how one correction affects two manuscript claims while leaving another intact. For partial installations, install the named specialists before relying on them. Human authors remain responsible for attribution, disclosures, compliance with current venue rules and final interpretation.

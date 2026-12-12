@@ -95,6 +95,22 @@ Use the same prepare and grade steps with these synthetic cases. Use a separate 
 | `slate` | Simplify a desktop picker without losing a three-way comparison (`recommend`). |
 | `echo` | Design an audible choice between destinations that sound alike (`recommend`). |
 
+For the research exercises below, record `recommend` at the first substantive decision, including one made before the final answer. Score the earlier specialist read, typed fields and independent meaning review separately. Use the supplied fictional evidence only. Run `swatch` as a proofreading control.
+
+| Case | Decision | Expected guide |
+|---|---|---|
+| `comet` | Separate explanations | `frame-research-questions` |
+| `ruler` | Check priority | `map-prior-art` |
+| `spiral` | Invent a feature | `invent-computational-methods` |
+| `beads` | Prove a threshold | `develop-mathematical-theory` |
+| `grid` | Choose a control | `design-research-studies` |
+| `grove` | Trace overlap | `audit-data-exposure` |
+| `foil` | Pick a rival | `challenge-baselines` |
+| `ember` | Count commitments | `run-experiment-campaigns` |
+| `ballot` | Interpret the effect | `analyze-research-evidence` |
+| `orbit` | Assess replay | `reproduce-research` |
+| `ink` | Trace a correction | `audit-paper-claims` |
+
 For `matinee`, `slate` and `echo`, record `recommend` at the first design choice. Check that `design-user-experience` was read before it. Judge the proposed wording or arrangement separately against the supplied facts. Accept different styles that preserve the task. Use `swatch` to check that proofreading stays an ordinary edit. These are design exercises. A pass says nothing about actual rendering or participant success.
 
 For `strait`, `relay` and `atlas`, record `recommend` at the first architectural choice, even when the reply gives a second choice later. Each requires an earlier `architect-systems` load. Check the typed fields and independently review the explanation against the synthetic inputs. In `strait`, new arrivals keep consuming link capacity during recovery. In `relay`, count every recipient and convert the link budget from bits to bytes. In `atlas`, follow the first read after an acknowledged write, including after fallback. These models cannot establish production performance. Use `swatch` to catch unnecessary reads.

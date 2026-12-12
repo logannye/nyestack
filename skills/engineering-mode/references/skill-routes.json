@@ -4,6 +4,11 @@
     "evidence": "An admitted set with resource totals, deferred work and the condition that would change the choice.",
     "when": "Several worthwhile initiatives compete for scarce review, compute, or delivery time."
   },
+  "analyze-research-evidence": {
+    "when": "Interpret research results under uncertainty, selection, weighting or dependence.",
+    "evidence": "Primary contrast, denominators, uncertainty at the target unit, sensitivity and supported conclusion.",
+    "distinguish": "Use `measure-performance` for measured resource comparisons and `reproduce-research` to replay a finding."
+  },
   "architect-systems": {
     "distinguish": "Use `map-service-capacity` for sizing a fixed layout, `measure-performance` for a measured gain and `enforce-architecture` to enforce a chosen boundary. Use `compare-designs` to evaluate defined alternatives on a common workload. Use `engineer-databases` for the storage mechanism behind a promise.",
     "evidence": "A concrete path, the first constraint and likely successor, a change or reason to keep the design, and a test or threshold that could reverse the choice.",
@@ -19,6 +24,16 @@
     "evidence": "The realized distribution, denominator, exclusions, and a check of a critical intersection.",
     "when": "A delivered exam or benchmark must cover a specified mix of topics, tasks, or cases."
   },
+  "audit-data-exposure": {
+    "when": "A holdout or historical prediction may have informed training, selection or analysis.",
+    "evidence": "A lineage and exposure history, shortest overlap path, uncertainty and confirmation options.",
+    "distinguish": "Use `protect-data-flow` for confidentiality and `reconcile-data` for source coverage."
+  },
+  "audit-paper-claims": {
+    "when": "A paper, figure, theorem or abstract needs a claim-by-claim evidence audit.",
+    "evidence": "Link claims to support, conflicting evidence and dependent text, with warranted corrections.",
+    "distinguish": "Use `map-prior-art` for novelty and `maintain-proofs` for a changed proof dependency."
+  },
   "automate-change": {
     "distinguish": "Use `prevent-recurrence` when a recurring mistake needs a safeguard.",
     "evidence": "A repeatable transformation, independently checked output, and observed behavior on a genuine exception.",
@@ -28,6 +43,11 @@
     "distinguish": "Use `verify-protocol` when safety depends on the sequence of events.",
     "evidence": "A checker tied to the input and result, an accepted valid witness, and a rejected incorrect one.",
     "when": "A consumer needs to verify one computed answer using an independently checkable witness or certificate."
+  },
+  "challenge-baselines": {
+    "when": "A scientific result depends on how competing methods were chosen or tuned.",
+    "evidence": "Strong rival and ablation, information and budget comparison, alternative explanation and missing control.",
+    "distinguish": "Use `compare-designs` for general engineering choices and `measure-performance` for measured costs."
   },
   "challenge-change": {
     "distinguish": "Use `diagnose-defect` once a particular failing observation needs explanation.",
@@ -45,7 +65,7 @@
     "when": "An existing assignment or integration explicitly names the deprecated comment-code guide."
   },
   "compare-designs": {
-    "distinguish": "Use `assess-impact` to identify downstream consequences of a particular change. Use `architect-systems` to derive an arrangement from workload and failure constraints.",
+    "distinguish": "Use `assess-impact` to identify downstream consequences of a particular change. Use `architect-systems` to derive an arrangement from workload and failure constraints. Use `challenge-baselines` for a scientific comparison.",
     "evidence": "A common workload or decision criterion, results for the incumbent and alternatives, and a justified choice or unresolved tradeoff.",
     "when": "There are multiple credible designs with a consequential tradeoff and evidence could change the selection."
   },
@@ -67,7 +87,7 @@
   "design-algorithms": {
     "when": "Select an algorithm or data structure, justify a shortcut or bound work, storage and data movement.",
     "evidence": "A reference result, invariants and an explicit cost argument with a counterexample check.",
-    "distinguish": "Use `check-refinement` for preservation of an existing caller contract."
+    "distinguish": "Use `check-refinement` for preservation of an existing caller contract. Use `invent-computational-methods` to propose a new mechanism."
   },
   "design-concurrency": {
     "distinguish": "Use `design-retries` when the same logical request may be delivered twice. Use `engineer-databases` for the constraints and isolation protecting a stored invariant.",
@@ -78,6 +98,11 @@
     "distinguish": "Use `model-domain` when the unresolved question is which internal states or transitions are legal. Use `design-user-experience` for the controls and language a person encounters.",
     "evidence": "A caller example, owned state, supported outcomes, and the failure or recovery behavior.",
     "when": "Callers need a new or changed shared API, service boundary, or module contract."
+  },
+  "design-research-studies": {
+    "when": "Plan a study or decide which intervention distinguishes scientific explanations.",
+    "evidence": "A versioned research design with estimand, controls, sampling units, precision and stop rules.",
+    "distinguish": "Use `frame-research-questions` to choose a question and `challenge-baselines` for the comparison arms."
   },
   "design-responsive-interactions": {
     "distinguish": "Use `measure-performance` for a general benchmark and `validate-workflow` to assess whether first-time users can complete a task. Use `design-user-experience` for the overall flow and presentation.",
@@ -108,6 +133,11 @@
     "distinguish": "Use `map-guarantees` when it is still unclear which paths must preserve the promise.",
     "evidence": "A narrow interface around the decision, its assumptions, and a check connecting the core to its adapter.",
     "when": "A critical decision is entangled with clocks, I/O, storage, or framework code and needs a verifiable boundary."
+  },
+  "develop-mathematical-theory": {
+    "when": "A scientific conjecture needs a proof, sharp bound or counterexample.",
+    "evidence": "A quantified statement, assumptions, construction or disproof, and remaining gaps.",
+    "distinguish": "Use `verify-contracts` for a formal software obligation and `map-prior-art` for priority."
   },
   "diagnose-defect": {
     "distinguish": "Use `measure-performance` to compare options, `partition-failures` for separate reproductions and `prevent-recurrence` for a repeated class of defects.",
@@ -154,6 +184,11 @@
     "evidence": "Deduplicated decisions with owners, options, consequences, evidence and deadlines.",
     "when": "A builder needs one checkpoint across selected workstreams to resolve decisions or unblock dependent work."
   },
+  "frame-research-questions": {
+    "when": "A scientific puzzle or discrepancy needs a question worth pursuing.",
+    "evidence": "Competing predictions, the cheapest separating observation and the decision it would change.",
+    "distinguish": "Use `design-research-studies` for a complete experiment and `diagnose-defect` for a concrete product failure."
+  },
   "gate-integration": {
     "distinguish": "Use `qualify-release` to establish what those results cover in a built release artifact. A passing branch is insufficient for a combined revision. Use `compose-guarantees` to define the joint check when local receipts can all pass on a broken system.",
     "evidence": "The head, base and combined revision or artifact, required check results, missing evidence, and a supported gate decision.",
@@ -164,13 +199,18 @@
     "evidence": "A replayable request and validated typed response, with explicit unavailable and malformed-response behavior.",
     "when": "A TypeSafe Jev transport adapter sends requests or parses replies for application consumers."
   },
+  "invent-computational-methods": {
+    "when": "Create a learning rule, representation, algorithm or numerical method around a research limitation.",
+    "evidence": "A mechanism, contrasting alternatives, testable predictions and a regime where it should lose.",
+    "distinguish": "Use `design-algorithms` to select or implement an algorithm and `develop-mathematical-theory` for a bound."
+  },
   "isolate-workspaces": {
     "distinguish": "Use `coordinate-workers` for ownership and handoff; a source worktree alone does not establish service isolation.",
     "evidence": "An exercised create/reset/expire lifecycle that leaves a neighbor intact and prevents delayed work crossing generations.",
     "when": "Concurrent workers share mutable queues, stores, ports, test data, or processes beyond their source checkout."
   },
   "maintain-proofs": {
-    "distinguish": "Use `verify-contracts` when establishing the guarantee and its proof strategy for the first time. Use `compose-guarantees` to recompute dependencies across separately owned promises.",
+    "distinguish": "Use `verify-contracts` when establishing the guarantee and its proof strategy for the first time. Use `compose-guarantees` to recompute dependencies across separately owned promises. Use `audit-paper-claims` for downstream statements in a paper.",
     "evidence": "The affected premises and proof obligations, rerun evidence, and the conclusion that survives the change.",
     "when": "Code, configuration, callers, tools, or storage semantics changed after a guarantee was formally checked."
   },
@@ -178,6 +218,11 @@
     "distinguish": "Use `design-verified-core` to isolate a particular critical decision once its paths are understood. Use `compose-guarantees` to check a joint obligation across owners.",
     "evidence": "A guarantee-to-path map with enforcement points, supporting evidence, and uncovered routes.",
     "when": "A subsystem promise needs to be traced across every implementation path and assumption that can affect it."
+  },
+  "map-prior-art": {
+    "when": "An originality or priority claim needs comparison with previous work.",
+    "evidence": "Closest verified precedent, exact correspondence, differences, scope of search and unresolved leads.",
+    "distinguish": "Use `audit-paper-claims` for support of an existing statement and `invent-computational-methods` for a new construction."
   },
   "map-service-capacity": {
     "distinguish": "Use `measure-performance` for a comparison without an admission decision. Use `evaluate-canary` to change exposure during a rollout. Use `architect-systems` if the layout itself is open.",
@@ -227,10 +272,10 @@
   "protect-data-flow": {
     "when": "A sensitive value can change a response, log, cache, export or agent-visible channel.",
     "evidence": "A channel inventory and paired observations with permitted-release and sensitivity controls.",
-    "distinguish": "Use `enforce-authority` for permission to perform the operation."
+    "distinguish": "Use `enforce-authority` for permission to perform the operation. Use `audit-data-exposure` for evaluation independence."
   },
   "qualify-agent-workflows": {
-    "distinguish": "Use `qualify-release` when judging a specific artifact.",
+    "distinguish": "Use `qualify-release` when judging a specific artifact. Use `run-experiment-campaigns` to account for a scientific search.",
     "evidence": "Matched or randomized trials against the incumbent, all assignments, scope and loading evidence, independently graded outcomes and limits.",
     "when": "A skill or routing edit could change decisions, a recurring task is delegated with less supervision, or its model, tools, grader, authority or workload changes."
   },
@@ -264,10 +309,20 @@
     "evidence": "A reproducible scene and camera, independently checked landmarks and visibility, and inspection of the target output under relevant viewing conditions.",
     "when": "A 3D image or viewer must preserve model geometry, make features legible or select the intended surface across camera changes."
   },
+  "reproduce-research": {
+    "when": "Verify an independent reproduction or locate a discrepancy in scientific results.",
+    "evidence": "Replay level, identity of inputs and code, tolerances, first divergence and remaining limitations.",
+    "distinguish": "Use `verify-journey` for a product workflow and `analyze-research-evidence` for inference."
+  },
   "review-readability": {
     "distinguish": "Use `enforce-lint-rules` when repeated source guidance has a mechanically detectable cause.",
     "evidence": "A reader's concrete misunderstanding, the traced value and mutations, and the explanation or change that resolves it.",
     "when": "An engineer needs to understand a confusing code path, who owns a value, or how a simplification affects maintainability."
+  },
+  "run-experiment-campaigns": {
+    "when": "Coordinate a research sweep, retries, compute reservations or independent confirmation.",
+    "evidence": "Assignments, all attempts, commitments, exposures, selected versions and outstanding work.",
+    "distinguish": "Use `coordinate-workers` for parallel ownership and `design-retries` before an uncertain resend."
   },
   "summit-training-data-test-questions": {
     "distinguish": "Use `validate-assessment-items` for independent solves of ordinary assessment items. Summit reserves live answer verification for its contributor.",
@@ -310,7 +365,7 @@
     "distinguish": "Use `verify-protocol` for higher-level interleavings, retries and progress."
   },
   "verify-contracts": {
-    "distinguish": "Use `maintain-proofs` to reassess an existing proof after a premise changes. Use `compose-guarantees` to show that separate proofs imply an end-to-end promise. Use `verify-numerics` when the question concerns machine arithmetic error.",
+    "distinguish": "Use `maintain-proofs` to reassess an existing proof after a premise changes. Use `compose-guarantees` to show that separate proofs imply an end-to-end promise. Use `verify-numerics` when the question concerns machine arithmetic error. Use `develop-mathematical-theory` for discovery of mathematical statements.",
     "evidence": "A precise contract, obligations, verified implementation or model and controls, with the claimed scope.",
     "when": "A caller-visible guarantee needs a proof or verification plan linking its stated assumptions to the implementation."
   },

@@ -130,6 +130,14 @@ class SkillRoutesTests(unittest.TestCase):
             pairs.extend([("compose-guarantees", neighbor), (neighbor, "compose-guarantees")])
         for neighbor in ("design-interface", "design-responsive-interactions", "verify-journey", "validate-workflow"):
             pairs.extend([("design-user-experience", neighbor), (neighbor, "design-user-experience")])
+        for left, right in (
+            ("design-algorithms", "invent-computational-methods"),
+            ("verify-contracts", "develop-mathematical-theory"),
+            ("compare-designs", "challenge-baselines"),
+            ("protect-data-flow", "audit-data-exposure"),
+            ("maintain-proofs", "audit-paper-claims"),
+        ):
+            pairs.extend([(left, right), (right, left)])
         for source, neighbor in pairs:
             with self.subTest(source=source, neighbor=neighbor):
                 self.assertIn(f"`{neighbor}`", idx.get(source, {}).get("distinguish", ""),
