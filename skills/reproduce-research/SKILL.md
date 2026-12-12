@@ -5,7 +5,9 @@ description: Independently reconstruct a scientific finding or diagnose a reprod
 
 # Recover the finding and locate the first divergence
 
-Pick one consequential result. Identify the exact paper or report version, claim, conditions, inputs, expected value or pattern and acceptable discrepancy. Set tolerances from the stated precision, numerical conditioning or expected variation before inspecting the new result. A rounded table entry may leave the underlying value uncertain.
+Pick one consequential result. Pin the report version, question, conditions and inputs. Set tolerances from the stated precision, numerical conditioning or expected variation before inspecting the new result. A rounded table entry may leave the underlying value uncertain.
+
+For a blind replay, the controller records the expected result separately. Give the reproducer the protocol, inputs, units and comparison rule. Preserve the computation and first result before revealing the original summary. If the expected answer is already known, including through inherited context, label the replay informed and check the discrepancy directly. Record prior exposure and shared dependencies in either case.
 
 ## Choose the strongest feasible check
 
@@ -26,6 +28,6 @@ A report claims a quadrature rule integrates all cubic polynomials exactly on th
 
 Try x³ + x² under the same rule. The two values sum to ½ while the exact integral is ⅔. Reversing panel order preserves this discrepancy. The example reproduces and the universal claim fails.
 
-For a claim that a guarantee improves practice, freeze a direct outcome, comparator with the same information, unit of replication, failure threshold and subgroup guards. Include an identity control and an intervention that should move the output. Derive the paired effects independently before reading the original summary. Replay through the real interface when feasible. Distinguish a failed intervention from a valid negative result. Check whether the guarantee optimizes a different quantity from the one measured.
+For a claim that a guarantee improves practice, freeze a direct outcome, comparator with the same information, unit of replication, failure threshold and subgroup guards. Include an identity control and an intervention that should move the output. Derive the paired effects independently from the observations. Replay through the real interface when feasible. Distinguish a failed intervention from a valid negative result. Check whether the guarantee optimizes a different quantity from the one measured.
 
 Return the tested scope, exact replay steps, artifact identities, discrepancy and verdict for each claim. Use `audit-paper-claims` to update affected conclusions.

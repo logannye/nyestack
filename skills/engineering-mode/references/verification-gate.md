@@ -65,6 +65,23 @@ python3 "$gate" plan --repo "$CHECKOUT" --base "$BASE" --head "$HEAD" \
 
 Supply full Git object IDs. The JSON output identifies the base, head, candidate, tree, stage, target, generation, configuration, selected paths, guide names, check/issuer pairs and the digest of the plan. It also binds the manifest bytes and the verifier file bytes. Changing the head on an identical tree, changing policy, updating the tool or adding another obligation invalidates old receipts. Use the same trusted tool installation for planning and judgment.
 
+## Carry the plan into the handoff
+
+Give the integration owner one brief covering the joint decision. Combine the planner’s skill list with the task, changed paths and operator assignments. Before implementation, give each worker only the obligations for its slice. Use repeated `--require` on `brief` or `dispatch` for known decisions, including ones revealed by a plan. Each receipt covers one worker and its resulting tree.
+
+For a committed candidate the installed [skill gate](../scripts/skill_gate.py) can recompute the plan directly. Use the same protected inputs as the planner. For the example above, set `POLICY` to the trusted skill policy and `TASK` to the integration assignment.
+
+```sh
+handoff="$HOME/.agents/skills/engineering-mode/scripts/skill_gate.py"
+python3 "$handoff" --policy "$POLICY" requirements --repo "$CHECKOUT" \
+  --base "$BASE" --head "$HEAD" --candidate "$CANDIDATE" --task "$TASK" \
+  --context "$CURRENT_CONTEXT" --stage merge --require-guarantee saved-settings
+```
+
+Repeat the same options on `trailers` and `check`. Pass only actual additional assignments through `--require-guarantee`. Compare the reported `plan_sha256` with the independently recomputed plan on the current revision. A changed head, including a message amendment, needs a fresh plan and observations for that subject. A guide handoff covers the delta and guide bytes. Even when that handoff passes, missing verification evidence still holds the decision. Keep the independent `verify` step.
+
+Omitting the planning options retains ordinary skill checks. A staged `INDEX` has no committed identity, so use explicit guide assignments there. Projects requiring this connection must supply the planning options in their trusted controller.
+
 ## Obtain evidence and check it
 
 Keep the candidate unprivileged. Have independently controlled observers test this subject, interpret the actual assertions and return one protected receipt per obligation. For example, a driver should reopen the application in a fresh session and read the saved value. A proof runner should check the named theorem, its permitted assumptions and its correspondence to the shipping code. For a bounded protocol model, verify the selected invariants, model parameters and the real adapter's critical schedule. A status string alone cannot establish any of these claims.

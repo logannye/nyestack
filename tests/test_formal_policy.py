@@ -82,6 +82,7 @@ class FormalPolicyTests(unittest.TestCase):
                  ("tests/check_formal_examples.py", False, True),
                  ("examples/verification/formal/Plan.cfg", True, True),
                  ("examples/verification/model/plan_epoch.py", False, True),
+                 ("skills/engineering-mode/scripts/gate_arguments.py", False, True),
                  ("skills/engineering-mode/scripts/verification_gate.py", False, True),
                  ("examples/verification/runtime/README.md", False, False),
                  (".github/workflows/formal-examples.yml", False, True),

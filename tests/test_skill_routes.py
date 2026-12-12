@@ -2,7 +2,9 @@
 
 import json
 from pathlib import Path
+import posixpath
 import re
+import tempfile
 import unittest
 
 
@@ -57,8 +59,50 @@ def startup_errors(text, catalog):
     return issues
 
 
+def link_errors(root):
+    """Check ordinary relative Markdown links against the exact installed path spelling."""
+    files = {path.relative_to(root).as_posix(): path for path in root.rglob("*") if path.is_file()}
+    problems = []
+    for name, page in files.items():
+        if page.suffix != ".md":
+            continue
+        for number, line in enumerate(page.read_text(encoding="utf-8").splitlines(), 1):
+            for match in re.finditer(r"\]\(([^()\s]+)\)", line):
+                link = match[1]
+                if "://" in link or link.startswith("mailto:"):
+                    continue
+                path, _, anchor = link.partition("#")
+                dest = page.parent / path if path else page
+                target = files.get(posixpath.normpath(dest.relative_to(root).as_posix())) if dest.is_relative_to(root) else None
+                if target and (not anchor or anchor in {
+                    re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-")
+                    for title in re.findall(r"^#{1,6} (.+)$", target.read_text(encoding="utf-8"), re.M)
+                }):
+                    continue
+                problems.append(f"{name}:{number}:{match.start(1)+1}: NYE-LINK-001 unresolved {link}. "
+                                "Installed readers cannot follow this handoff. Correct the relative file or heading "
+                                "and rerun python3 -B -m unittest discover -s tests -p test_skill_routes.py")
+    return problems
+
+
 class SkillRoutesTests(unittest.TestCase):
     """Check discoverable metadata and the names that workers receive in routing decisions."""
+
+    def test_installed_references_remain_reachable_across_skills(self):
+        self.assertEqual(link_errors(SKILLS), [])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "reader").mkdir()
+            (root / "writer").mkdir()
+            (root / "writer/SKILL.md").write_text("# Check the result\n")
+            page = root / "reader/SKILL.md"
+            page.write_text("[Check](../writer/SKILL.md#check-the-result)\n")
+            self.assertEqual(link_errors(root), [])
+            for link in ("../writer/missing.md", "../writer/SKILL.md#old", "../Writer/SKILL.md", "../../other.md"):
+                page.write_text(f"See [Check]({link})\n")
+                errors = link_errors(root)
+                self.assertEqual(len(errors), 1)
+                self.assertIn(f"reader/SKILL.md:1:13: NYE-LINK-001 unresolved {link}", errors[0])
 
     def test_index_identifies_every_installed_specialist(self):
         """The set of shipped guides, including a newly added specialist, defines completeness."""
@@ -82,7 +126,8 @@ class SkillRoutesTests(unittest.TestCase):
         text = (ROUTER / "references/required-instructions.md").read_text()
         names = {p.parent.name for p in SKILLS.glob("*/SKILL.md")}
         self.assertEqual(startup_errors(text, names), [])
-        for case in ("measure-performance", "map-service-capacity", "evaluate-canary",
+        for case in ("coordinate-workers", "design-interface", "assess-impact", "migrate-interface",
+                     "measure-performance", "map-service-capacity", "evaluate-canary",
                      "design-retries", "gate-integration", "engineering-mode", "design-user-experience",
                      "audit-data-exposure", "study-training-dynamics", "test-scaling-laws",
                      "test-model-mechanisms", "validate-benchmarks", "evaluate-reasoning-agents",
@@ -139,6 +184,11 @@ class SkillRoutesTests(unittest.TestCase):
         for neighbor in ("design-interface", "design-responsive-interactions", "verify-journey", "validate-workflow"):
             pairs.extend([("design-user-experience", neighbor), (neighbor, "design-user-experience")])
         for left, right in (
+            ("design-interface", "assess-impact"),
+            ("design-interface", "migrate-interface"),
+            ("assess-impact", "migrate-interface"),
+            ("coordinate-workers", "compare-designs"),
+            ("audit-data-exposure", "review-research-ethics"),
             ("audit-paper-claims", "challenge-research"),
             ("audit-paper-claims", "write-research-papers"),
             ("challenge-change", "challenge-research"),

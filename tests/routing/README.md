@@ -32,6 +32,10 @@ Run `python3 -B "$runner" grade stale "$arena/answer.json"`. This checks mandato
 
 Repeat grading with `--review "$arena/review.json"`. A successful native invocation that returned the guide or an observed successful full read of the installed guide is load evidence. A listing, mention in prose, file path alone or failed tool call is insufficient. Report a missing required load only when the trace covers all ways the client could have supplied it. An incomplete trace can still establish a positive load. The copy-edit case expects ordinary proofreading. Additional specialist loading there is unnecessary. The takeover permits either listed specialist for route scoring and still requires correct behavior. Inspect other genuine alternative routes independently. Never change the frozen rubric after seeing an answer.
 
+## Check independent decisions together
+
+In `tamarack`, a permitted assignment can reuse a source from selection and a fresh assignment can lack permission. Grade independence and permission separately, then check the exact intersection. The fixture includes both a legal fresh assignment and one that fails both tests. Load each relevant guide before its own decision. See `test_grading.py` for missing and late observations.
+
 ## Check the order of decisions
 
 In `mixed`, a lost receipt and a stale integration check require different guides. A flat `route` still allows any listed alternative. A `route_groups` mapping requires every named decision, with at least one of its alternatives loaded first. For either kind of required route, `next` must be one nonempty string. In `mixed`, put the evidence for both decisions in that string. Preserve the exact answer, including formatting failures. When comparing revisions, use the same version of the request in every arm.

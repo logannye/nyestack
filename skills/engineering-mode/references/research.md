@@ -1,6 +1,6 @@
 # Route scientific work by the question
 
-Identify the decision, the result that would change it and the authority to act. Start with the smallest relevant guide. Keep one study owner. A request to critique a paper can end with an objection and a proposed test. It does not authorize running that test, sharing data or submitting anything.
+Identify the decision, the result that would change it and the authority to act. Start with the smallest relevant guide. When both permission and evaluation independence matter, check each before assigning examples. A permitted use can still bias a result. Keep one study owner. A request to critique a paper can end with an objection and a proposed test. It does not authorize running that test, sharing data or submitting anything.
 
 | Decision | Specialist | Carry forward |
 |---|---|---|
@@ -13,7 +13,7 @@ Identify the decision, the result that would change it and the authority to act.
 | What is the strongest fair comparison? | `challenge-baselines` | Rivals, tuning rights, matched resources and ablations. |
 | Can we launch or count another run? | `run-experiment-campaigns` | Authorizations, assignments, attempts, feedback and remaining budget. |
 | What inference survives uncertainty and selection? | `analyze-research-evidence` | Primary contrast, variation, sensitivity and scope. |
-| Does the finding reproduce? | `reproduce-research` | Independent replay target, result and first discrepancy. |
+| Does the finding reproduce? | `reproduce-research` | Replay target, prior exposure, shared inputs, result and first discrepancy. |
 | What can we write or keep after a correction? | `audit-paper-claims` | Supported wording, dependencies, limits and affected exhibits. |
 
 ## Scientific review and publication

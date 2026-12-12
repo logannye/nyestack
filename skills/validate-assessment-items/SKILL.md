@@ -5,6 +5,8 @@ description: Review individual training questions, benchmark cases, or scored ta
 
 # Validate an assessment item
 
+Check the assignment's permissions before opening, sharing or solving an item. If the contributor alone must verify the answer, leave that judgment to them and perform only permitted checks. For a live Summit entry follow `summit-training-data-test-questions`. A mechanical import check alone needs no independent solve.
+
 Identify the capability being assessed, who or what will answer, what evidence they are allowed to see, and what the score is intended to mean. Locate the delivered item and its actual scoring path. Review the rendered prompt or serialized model input, including instructions, option order and exhibits. For a rubric or checklist, identify which criteria are required and how partial credit works.
 
 ## Solve before revealing the key

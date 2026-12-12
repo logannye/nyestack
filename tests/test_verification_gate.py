@@ -81,6 +81,71 @@ class VerificationGateTests(unittest.TestCase):
                                     "evidence_sha256": hashlib.sha256(b"observation").hexdigest(), **changes}))
         return str(path)
 
+    def test_integration_combines_current_plan_task_operator_and_path_obligations(self):
+        self.remove_protected()
+        policy = self.tmp / "paths.json"
+        policy.write_text(json.dumps({"version": 1, "rules": [
+            {"paths": ["src/*"], "skill": "assess-impact", "check": "handoff"}]}))
+        task = self.tmp / "review.txt"
+        task.write_text("Use challenge-change to check the combined result.")
+        extra = ["--require-guarantee", "lease"]
+        expected = ["assess-impact", "challenge-change", "test-contract", "verify-journey", "verify-protocol"]
+
+        def run(verb, *additional, code=0):
+            process = subprocess.run([
+                sys.executable, "-IB", TOOL.with_name("skill_gate.py"), "--policy", policy, verb,
+                "--repo", self.repo, "--base", self.base, "--candidate", self.candidate,
+                "--head", self.head, "--stage", "merge", "--context", self.context,
+                "--task", task, "--require", "test-contract", *additional,
+            ], cwd=self.tmp, env=self.env, capture_output=True, text=True, timeout=12)
+            self.assertEqual(process.returncode, code, (process.stdout, process.stderr))
+            return process.stderr if code else process.stdout
+
+        plan = self.cli("plan", *extra)
+        selected = json.loads(run("requirements", *extra))
+        self.assertEqual(selected["required"], expected)
+        self.assertEqual(selected["plan_sha256"], plan["plan_sha256"])
+        self.assertEqual(selected["reasons"]["verify-protocol"]["verification_stage"], "merge")
+        self.assertIn("verify-protocol", run("trailers", *extra, code=2))
+        observations = [item for name in expected for item in ("--evidence", f"{name}=Replayed the fixture.")]
+        notes = run("trailers", *extra, *observations)
+        self.git("commit", "--amend", "-qm", "Combined checks\n\n" + notes.strip())
+        self.head = self.git("rev-parse", "HEAD")
+        self.candidate = self.git("commit-tree", f"{self.head}^{{tree}}", "-p", self.base, "-p", self.head,
+                                  "-m", "combined handoff")
+        handoff = json.loads(run("check", *extra))
+        current = self.cli("plan", *extra)
+        self.assertEqual(handoff["required"], expected)
+        self.assertEqual(handoff["plan_sha256"], current["plan_sha256"])
+        self.assertNotEqual(handoff["plan_sha256"], plan["plan_sha256"])
+        self.assertNotIn("verdict", handoff)
+        self.assertEqual(self.cli("verify", *extra, code=1)["verdict"], "hold")
+
+        omitted = run("trailers", *observations[:-2])
+        self.git("commit", "--amend", "-qm", "Earlier assignment\n\n" + omitted.strip())
+        self.head = self.candidate = self.git("rev-parse", "HEAD")
+        rejected = run("check", *extra, code=2)
+        self.assertIn("evidence coverage differs", rejected)
+        self.assertIn("verify-protocol", rejected)
+        self.assertIn("--require-guarantee", run("requirements", "--require-guarantee", "unknown", code=2))
+
+    def test_controller_inputs_are_singletons_and_proof_observations_can_repeat(self):
+        for tool, flags, option in [
+            (TOOL, ["plan"], "--context"), (TOOL, ["verify"], "--candidate"),
+            (TOOL, ["plan"], "--stage"), (TOOL, ["verify"], "--repo"),
+            (TOOL.with_name("skill_gate.py"), [], "--policy"),
+            (TOOL.with_name("skill_gate.py"), ["--policy", "x", "check"], "--assignment"),
+            (TOOL.with_name("skill_gate.py"), ["--policy", "x", "check"], "--delivery-log"),
+            (TOOL.with_name("verify_repository_lint.py"), [], "--target"),
+        ]:
+            with self.subTest(tool=tool.name, option=option):
+                proc = subprocess.run([sys.executable, "-IB", tool, *flags, option, "merge", option + "=merge"],
+                                      env=self.env, text=True, capture_output=True, timeout=10)
+                self.assertEqual(proc.returncode, 2)
+                self.assertIn("NYE-INPUT-001 repeated " + option, proc.stderr)
+        self.assertEqual(len(self.cli("plan", "--require-guarantee", "save",
+                                      "--require-guarantee", "lease")["obligations"]), 3)
+
     def test_real_merge_deletion_and_independent_complete_in_any_order(self):
         self.remove_protected()
         plan = self.cli("plan")

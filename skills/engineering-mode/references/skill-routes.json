@@ -20,7 +20,7 @@
     "when": "Decide how to divide work, state or shared resources between components, or revise that division under contention, growth or failure."
   },
   "assess-impact": {
-    "distinguish": "Use `migrate-interface` when the task includes moving those consumers and retiring the old interface.",
+    "distinguish": "Use `migrate-interface` when the task includes moving those consumers and retiring the old interface. Use `design-interface` for a new contract.",
     "evidence": "Observed results for the producer and consumer versions that can coexist, with remaining gaps.",
     "when": "A change could affect other callers, old records, queued messages, or a supported rollback reader."
   },
@@ -32,7 +32,7 @@
   "audit-data-exposure": {
     "when": "A holdout or historical prediction may have informed training, selection or analysis.",
     "evidence": "A lineage and exposure history, shortest overlap path, uncertainty and confirmation options.",
-    "distinguish": "Use `protect-data-flow` for confidentiality and `reconcile-data` for source coverage. Use `validate-benchmarks` to assess what the score measures."
+    "distinguish": "Use `protect-data-flow` for confidentiality and `reconcile-data` for source coverage. Use `validate-benchmarks` to assess what the score measures. Use `review-research-ethics` for permitted study uses and `enforce-authority` for permission at the operation."
   },
   "audit-paper-claims": {
     "when": "A paper, figure, theorem or abstract needs a claim-by-claim evidence audit.",
@@ -75,7 +75,7 @@
     "when": "An existing assignment or integration explicitly names the deprecated comment-code guide."
   },
   "compare-designs": {
-    "distinguish": "Use `assess-impact` to identify downstream consequences of a particular change. Use `architect-systems` to derive an arrangement from workload and failure constraints. Use `challenge-baselines` for a scientific comparison.",
+    "distinguish": "Use `assess-impact` to identify downstream consequences of a particular change. Use `architect-systems` to derive an arrangement from workload and failure constraints. Use `challenge-baselines` for a scientific comparison. Use `coordinate-workers` for comparable shares of a common trial budget.",
     "evidence": "A common workload or decision criterion, results for the incumbent and alternatives, and a justified choice or unresolved tradeoff.",
     "when": "There are multiple credible designs with a consequential tradeoff and evidence could change the selection."
   },
@@ -90,8 +90,8 @@
     "when": "Several TypeSafe Jev questions or readings determine one application decision or action."
   },
   "coordinate-workers": {
-    "distinguish": "Use `allocate-work` when the decision is which initiatives to start. Use `compose-guarantees` to agree on the shared invariant before assigning dependent work.",
-    "evidence": "A brief per worker with its scope, skills and checks, and a handoff reconciling results at the integration point when applicable.",
+    "distinguish": "Use `allocate-work` when the decision is which initiatives to start. Use `compose-guarantees` to agree on the shared invariant before assigning dependent work. Use `compare-designs` for competing alternatives.",
+    "evidence": "Each assignment, its owner, limits and check, with missing results and shared obligations reconciled at integration.",
     "when": "Separate workers own parts of the same change, investigation, or review, or the builder must size the worker pool."
   },
   "design-algorithms": {
@@ -105,7 +105,7 @@
     "when": "Distinct legitimate requests or workers can update the same state and violate a shared invariant."
   },
   "design-interface": {
-    "distinguish": "Use `model-domain` when the unresolved question is which internal states or transitions are legal. Use `design-user-experience` for the controls and language a person encounters.",
+    "distinguish": "Use `model-domain` when the unresolved question is which internal states or transitions are legal. Use `design-user-experience` for the controls and language a person encounters. Use `assess-impact` for versions that can coexist and `migrate-interface` for a staged replacement.",
     "evidence": "A caller example, owned state, supported outcomes, and the failure or recovery behavior.",
     "when": "Callers need a new or changed shared API, service boundary, or module contract."
   },
@@ -275,7 +275,7 @@
     "when": "Comparing measured speed, throughput, resources or cost across options, reviewing saved results or tuning a system."
   },
   "migrate-interface": {
-    "distinguish": "Use `assess-impact` for compatibility investigation before a migration is planned. Use `engineer-databases` for a live backfill, lock or storage rewrite.",
+    "distinguish": "Use `assess-impact` for compatibility investigation before a migration is planned. Use `engineer-databases` for a live backfill, lock or storage rewrite. Use `design-interface` for the new shape and failure behavior.",
     "evidence": "A migration sequence, compatibility checks, rollback conditions, and evidence needed to retire the old path.",
     "when": "An API, schema, or serialized format must be replaced while old clients or records may remain."
   },
@@ -340,7 +340,7 @@
     "distinguish": "Use `validate-boundaries` for individual decoding, `engineer-databases` for store semantics and `verify-incremental-computation` for a stale derived result."
   },
   "record-decisions": {
-    "distinguish": "Use `founder-brief` to surface the subset currently needing the builder's attention.",
+    "distinguish": "Use `founder-brief` to surface the subset currently needing the builder's attention. Use `design-retries` for uncertain delivery on resumption.",
     "evidence": "A dated decision with its authority, scope, evidence, exclusions and conditions for reopening it.",
     "when": "Several workers will reuse a standing decision or a maintainer needs to reconstruct a consequential choice."
   },
@@ -435,7 +435,7 @@
     "when": "Sequences of user operations, repeats, or reordered actions can break a promise in a running product."
   },
   "validate-assessment-items": {
-    "distinguish": "Use `audit-assessment-blueprints` for the distribution of cases across a form or campaign.",
+    "distinguish": "Use `audit-assessment-blueprints` for the distribution of cases across a form or campaign. Check assignment restrictions before solving or sharing. Use `summit-training-data-test-questions` for Summit authoring boundaries.",
     "evidence": "The item revision, independent resolution, plausible alternate answer, and accept, revise, or exclude decision.",
     "when": "One exam item, benchmark request, answer key, or scoring rubric may be ambiguous or unfair."
   },

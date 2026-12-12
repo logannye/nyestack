@@ -20,6 +20,7 @@ on:
       - 'tests/check_gate_correspondence.py'
       - 'examples/verification/formal/**'
       - 'examples/verification/model/**'
+      - 'skills/engineering-mode/scripts/gate_arguments.py'
       - 'skills/engineering-mode/scripts/verification_gate.py'
       - '.github/workflows/formal-examples.yml'
 
@@ -59,6 +60,7 @@ jobs:
                 skills/design-algorithms tests/check_selection.py \
                 skills/compose-guarantees tests/check_composition_proofs.py tests/test_composition.py tests/test_formal_policy.py \
                 skills/verify-contracts skills/verify-protocol tests/check_formal_examples.py tests/check_gate_correspondence.py \
+                skills/engineering-mode/scripts/gate_arguments.py \
                 examples/verification/formal examples/verification/model skills/engineering-mode/scripts/verification_gate.py \
                 .github/workflows/formal-examples.yml; then
               required=false

@@ -32,6 +32,17 @@ python3 "$adopt" check --personal
 
 Repeat these steps after upgrading an existing instruction block. For project adoption use `--root .` in that project. Start a fresh session to test the result.
 
+## Coordinate a shared change
+
+Suppose two agents change a queue event from cents to dollars. The new writer and reader agree. A rollback reader still expects cents and defaults to zero. Testing only the newest pair would miss a lost payment amount.
+
+1. Agree on the field and units using `design-interface`. Use `assess-impact` to list which writers, queued records and rollback readers can meet.
+2. With `coordinate-workers`, give each worker its own scope, checks and share of any common budget. Reserve enough to check the combined result. Open a neighboring guide when its decision arises.
+3. Give one integration owner the shared promise. With `compose-guarantees`, replay an order for 12.34 through every supported path and verify that the recipient sees 1,234 cents exactly once. Include a legitimate zero. A missing reader check stays open.
+4. Carry outstanding obligations into [the handoff](docs/required-skills.md#carry-the-assignment-through-acceptance). Check the combined revision with `gate-integration`. A guide delivery receipt identifies what the worker received. The recipient readback establishes what happened.
+
+The [cross-skill audit](docs/stack-audit.md) records the reproduced failures, scope and regression checks.
+
 ## Give workers a fix at the point of failure
 
 For changed shipped source, use [enforce-lint-rules](skills/enforce-lint-rules/SKILL.md) and run the repository's applicable checks as you edit. If every author needs the same warning, turn the checkable part into a rule. Its error should identify the rule and location, explain what could break, suggest a safe fix and show how to rerun it. Verify that it rejects the defect and permits a legitimate neighbor, then require it on the combined revision. Move longer design rationale to decision records or developer docs. Preserve legal notices, directives and required API documentation. See the [working command and migration instructions](docs/required-skills.md#run-actionable-source-checks-while-editing).

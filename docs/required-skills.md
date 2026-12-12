@@ -30,11 +30,15 @@ python3 "$gate" --policy .nyestack/skill-policy.json dispatch \
   --task task.txt --require design-retries -- codex exec -
 ```
 
+Use one UTF-8 task file per assignment. The launcher recognizes a direct request on its own line, including a bullet or numbered item such as `- Use design-retries`. It also accepts the Codex and Claude Code forms. Put each decision on its own line or repeat `--require` for obligations the text may leave ambiguous. Repeat `--path` for additional writes. A repeated singleton such as `--task`, `--assignment` or `--candidate` stops the command before an earlier value can be lost. Use separate invocations for different assignments.
+
 For a worker created through an API, carry the generated brief into its input. On discovery of a new condition, deliver the additional guide before that portion proceeds. For example, an operation that may have succeeded before its acknowledgment was lost needs `design-retries`. Use a deterministic check when it satisfies the guide and report the evidence. No launcher can infer every undisclosed path, guarantee that a model understood the input, or grant authority to act outside the task.
 
 ### Carry the assignment through acceptance
 
 With the updated trusted launcher, `requirements`, `trailers` and `check` accept the same optional `--task` file as dispatch. Keep the assignment under controller ownership. Use the same task and explicit `--require` options at every step. Each matched skill's `task_reason` in `requirements` explains the task evidence alongside path checks and operator assignments. These obligations add together. The launcher does not mine the candidate's files for instructions.
+
+For projects with enrolled guarantees, the integration owner can [include the current verification plan](../skills/engineering-mode/references/verification-gate.md#carry-the-plan-into-the-handoff) on `requirements`, `trailers` and `check` for committed revisions. Pass the controller's `--context`, `--stage`, full `--head`, `--base` and `--candidate` IDs and any `--require-guarantee` assignments. Recompute the plan after amending the commit. The handoff reports the current plan digest and covers the required guides. The independent verifier decides whether the evidence actually satisfies the checks.
 
 For example, if reading a report reveals that the worker will recommend a build based on saved timings, supply that specialist explicitly. From the candidate checkout with a trusted installation and policy, inspect the staged work with
 
@@ -136,6 +140,8 @@ On a disposable PR, trigger a fresh qualifying event. Confirm that missing requi
 ### Require a controller-issued delivery record
 
 For jobs that must prove guide delivery, set `"require_delivery": true` in the **trusted** policy. The managed dispatcher then requires `--assignment ID --delivery-log FILE --result-repo CHECKOUT` before the worker command. It passes the guides to the worker, waits for successful exit and binds the receipt to the clean, committed output tree. The controller must allocate the ID, keep the receipt directory outside the worker's writable and credential scope, and retrieve the receipt independently for acceptance. Use the same ID and trusted file with `check --assignment ID --delivery-log FILE`. Every strict-mode assignment needs a receipt, including work with no matching file path. Include evidence for every guide in the receipt, repeating `--require` with `trailers` for semantic obligations. The gate rejects a missing receipt or an omitted guide. Never accept a receipt uploaded by the implementation worker. A shared user account with unrestricted filesystem access does not establish this isolation.
+
+A receipt-bearing dispatch launches the command at the Git root of `--result-repo`, even when the controller starts elsewhere or names a subdirectory. Relative worker paths resolve there. Use absolute paths for any runner outside that checkout. Without a receipt, dispatch keeps its original working directory. Check the receiving checkout independently. A working directory cannot confine a worker that changes directories, supplies its own repository arguments or uses other credentials. Enforce isolation in the execution environment and give one writer exclusive access until the controller records the tree.
 
 Use this mode within a controlled fleet where the operator owns dispatch and acceptance. NyeStack's public contribution policy also admits ordinary interactive development and consequently requires the revision-bound handoff and protected artifact checks. Its public GitHub workflow does not pretend to possess controller records for other users’ clients. A delivery receipt proves which bytes were supplied for that specific output tree. Behavioral checks are still necessary.
 

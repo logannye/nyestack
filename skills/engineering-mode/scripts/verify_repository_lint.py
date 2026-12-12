@@ -1,6 +1,5 @@
 """Run NyeStack's base-owned lint observation against a combined Git tree without executing it."""
 
-import argparse
 import fnmatch
 import hashlib
 import json
@@ -141,7 +140,8 @@ def coverage(repo, candidate, observed):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser_type = run_path(str(Path(__file__).resolve().with_name("gate_arguments.py")))["GateParser"]
+    parser = parser_type(description=__doc__)
     for name in ("base", "head", "candidate", "target"):
         parser.add_argument("--" + name, required=True)
     parser.add_argument("--repo", type=Path, default=Path.cwd())
@@ -149,7 +149,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         context = tmp / "context.json"
-        config_files = ["lint_source.py", "skill_gate.py", "verification_gate.py", Path(__file__).name]
+        config_files = ["gate_arguments.py", "lint_source.py", "skill_gate.py", "verification_gate.py", Path(__file__).name]
         configs = {name: digest((HERE / name).read_bytes()) for name in config_files}
         context.write_text(json.dumps({"target": args.target, "generation": 1,
                                       "config_sha256": digest(json.dumps(configs, sort_keys=True).encode())}))

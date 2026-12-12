@@ -10,7 +10,7 @@ Start with one caller, one observable promise and the smallest execution that wo
 ## Settle ownership before dispatch
 
 1. Identify all affected producers and consumers with `map-guarantees`. Find the actual authority for the shared decision, including background writers, old clients, generated code, flags and repairs. Separate edits happening on different branches from operations that can interleave at runtime.
-2. With `coordinate-workers`, give each owner the inputs it must accept, the effects it may produce, the state it must leave alone and the promised result or progress. State who establishes each assumption, at what instant and for how long. Include units, bounds, failure behavior and supported versions when relevant. Keep the common contract, oracle and relaxation decision under separate review.
+2. For split ownership use `coordinate-workers` to assign the parts. For each part specify the inputs it must accept, the effects it may produce, the state it must leave alone and the promised result or progress. State who establishes each assumption, at what instant and for how long. Include units, bounds, failure behavior and supported versions when relevant. Keep the common contract, oracle and relaxation decision under separate review.
 3. Prefer a representation that prevents the failure. Examples include a validated type with controlled constructors, a transition available only to the current owner, or a conditional write at the authoritative store. If several agents need to spend the same capacity, allocate disjoint budgets with a checked sum or coordinate admission. Separate files alone do not establish independence.
 
 ## Check the whole argument
