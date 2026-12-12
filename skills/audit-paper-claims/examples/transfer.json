@@ -1,0 +1,57 @@
+{
+  "version": 2,
+  "artifacts": {
+    "design": "transfer.md"
+  },
+  "comparisons": {
+    "loss": {
+      "protocol": "design",
+      "baseline": "reference",
+      "candidate": "revision",
+      "cases": {
+        "a": {
+          "group": "A",
+          "source": "A"
+        },
+        "b": {
+          "group": "A",
+          "source": "A"
+        },
+        "c": {
+          "group": "A",
+          "source": "A"
+        },
+        "d": {
+          "group": "B",
+          "source": "B"
+        }
+      },
+      "weight": "case",
+      "max_attempts": 2,
+      "record": "losses.json",
+      "metric": {
+        "unit": "normalized_squared_error",
+        "direction": "lower",
+        "scale": "relative",
+        "margin": "0.05",
+        "guard_groups": true,
+        "purpose": "diagnostic"
+      }
+    }
+  },
+  "claims": {
+    "table": {
+      "text": "Mean loss fell 5% but family B regressed.",
+      "uses": [
+        "design",
+        "loss"
+      ]
+    },
+    "decision": {
+      "text": "The revision missed its diagnostic criterion.",
+      "uses": [
+        "table"
+      ]
+    }
+  }
+}
