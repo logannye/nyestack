@@ -52,6 +52,8 @@
       "skill": "verify-contracts",
       "paths": [
         "skills/verify-contracts/references/lean/*",
+        "skills/compose-guarantees/references/*.lean",
+        "tests/check_composition_proofs.py",
         "tests/check_formal_examples.py",
         ".github/workflows/formal-examples.yml",
         "examples/verification/formal/Acceptance.lean",
@@ -77,8 +79,21 @@
       "check": "handoff"
     },
     {
+      "skill": "compose-guarantees",
+      "paths": [
+        ".nyestack/*",
+        "skills/compose-guarantees/*",
+        "skills/engineering-mode/scripts/verification_gate.py",
+        "skills/engineering-mode/scripts/verify_repository_lint.py",
+        "tests/check_composition_proofs.py",
+        "tests/test_composition*.py"
+      ],
+      "check": "handoff"
+    },
+    {
       "skill": "verify-journey",
       "paths": [
+        "skills/compose-guarantees/scripts/*",
         "examples/verification/runtime/*",
         "examples/verification/verify.py",
         "examples/verification/test_observer.py"

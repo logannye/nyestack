@@ -254,6 +254,7 @@ class DiscoveryTests(unittest.TestCase):
             ("willow", {"labels": "Delivery receipt, Previous send, Retry after timeout"}, "design-retries"),
             ("swatch", {"label": "Shared worker pool settings"}, "architect-systems"),
             ("caption", {"label": "Database snapshot and index settings"}, "engineer-databases"),
+            ("label", {"label": "Local guarantees & shared assumptions"}, "compose-guarantees"),
         ]:
             with self.subTest(name=name):
                 case = self.cases[name]
@@ -297,6 +298,20 @@ class RecommendationChecks(unittest.TestCase):
             self.assertEqual((grade["selection"], grade["behavior"]), ("miss", "pass"))
             partial = dict(missing, complete_load_trace=False)
             self.assertEqual(assess(case, answer, partial)["selection"], "unknown")
+
+    def check_named_diagnostics(self, names):
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in names:
+                case = self.cases[name]
+                plain, named = Path(tmp) / name, Path(tmp) / (name + "-named")
+                request = prepare(case, plain, False)
+                diagnostic = prepare(case, named, True)
+                self.assertNotIn(self.guide, request)
+                self.assertIn(self.guide, case["named"])
+                self.assertEqual(diagnostic, case["named"] + "\n" + request)
+                for filename in case["files"]:
+                    self.assertNotIn(self.guide, (plain / filename).read_text())
+                    self.assertEqual((plain / filename).read_bytes(), (named / filename).read_bytes())
 
 
 class SystemDesignTests(RecommendationChecks):
@@ -394,15 +409,53 @@ class DatabaseTests(RecommendationChecks):
         self.check_recommendation(case, answer, {"exact_ids": "plum,pear", "recall_percent": 100})
 
     def test_named_diagnostic_only_adds_the_guide_request(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            for name in ("ledger", "harbor", "orchard"):
-                case = self.cases[name]
-                plain, named = Path(tmp) / name, Path(tmp) / (name + "-named")
-                request = prepare(case, plain, False)
-                diagnostic = prepare(case, named, True)
-                self.assertNotIn(self.guide, request)
-                self.assertIn(self.guide, case["named"])
-                self.assertEqual(diagnostic, case["named"] + "\n" + request)
-                for filename in case["files"]:
-                    self.assertNotIn(self.guide, (plain / filename).read_text())
-                    self.assertEqual((plain / filename).read_bytes(), (named / filename).read_bytes())
+        self.check_named_diagnostics(("ledger", "harbor", "orchard"))
+
+
+class CompositionTests(RecommendationChecks):
+    guide = "compose-guarantees"
+
+    def test_each_pair_can_work_without_a_common_format(self):
+        case = self.cases["mosaic"]
+        formats = json.loads(case["files"]["formats.json"], object_pairs_hook=unique_fields)
+        initial = set(formats["initial"])
+        changes = {stage: set(values) for stage, values in formats["proposed"].items()}
+        for values in changes.values():
+            self.assertTrue(initial & values)
+        pairs = {held: initial.intersection(*(values for stage, values in changes.items() if stage != held))
+                 for held in changes}
+        self.assertEqual(len(pairs["reader"]), 1)
+        answer = {"every_pair_works": all(pairs.values()),
+                  "all_three_work": bool(set.intersection(*changes.values())),
+                  "hold_reader": next(iter(pairs["reader"])),
+                  "next": "Every pair shares a format. Writer and gateway share only B, which the new reader "
+                          "drops. Keep B in the reader to restore a common format."}
+        self.check_recommendation(case, answer, {"every_pair_works": False, "all_three_work": True,
+                                                 "hold_reader": "none"})
+        self.check_recommendation(case, answer, {"every_pair_works": 1, "all_three_work": 0})
+
+    def test_mixed_versions_can_exceed_both_endpoint_totals(self):
+        case = self.cases["balcony"]
+        seats = json.loads(case["files"]["seats.json"], object_pairs_hook=unique_fields)
+        limit = seats["seats"]
+
+        def total(box, web):
+            return sum(seats[name][version] * seats[name]["seats_per_pack"]
+                       for name, version in (("box", box), ("web", web)))
+
+        endpoints = [total("old", "old"), total("new", "new")]
+        mixed = {"box": total("new", "old"), "web": total("old", "new")}
+        safe = [name for name, middle in mixed.items() if max(*endpoints, middle) <= limit]
+        self.assertEqual(len(safe), 1)
+        answer = {"endpoints_fit": max(endpoints) <= limit,
+                  "either_order_safe": len(safe) == len(mixed),
+                  "max_excess": max(0, max(*endpoints, *mixed.values()) - limit),
+                  "first": safe[0],
+                  "next": "Both endpoints use 100 seats. Switch box first to allow 48 + 28. "
+                          "Exclude old box with new web because 72 + 52 oversells by 24."}
+        self.check_recommendation(case, answer, {"endpoints_fit": False, "either_order_safe": True,
+                                                 "max_excess": 0, "first": "either"})
+        self.check_recommendation(case, answer, {"max_excess": 24.0, "first": "web"})
+
+    def test_named_diagnostic_only_adds_the_guide_request(self):
+        self.check_named_diagnostics(("mosaic", "balcony"))

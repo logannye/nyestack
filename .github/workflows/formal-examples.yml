@@ -4,8 +4,12 @@ on:
   pull_request:
   push:
     paths:
+      - 'skills/compose-guarantees/**'
       - 'skills/verify-contracts/**'
       - 'skills/verify-protocol/**'
+      - 'tests/check_composition_proofs.py'
+      - 'tests/test_composition.py'
+      - 'tests/test_formal_policy.py'
       - 'tests/check_formal_examples.py'
       - 'tests/check_gate_correspondence.py'
       - 'examples/verification/formal/**'
@@ -44,6 +48,7 @@ jobs:
             test "$(git rev-parse HEAD^2)" = "$HEAD_SHA"
             # Include removals and both sides of moves. An error cannot certify an unchanged tree.
             if git diff --quiet --no-ext-diff --no-renames "$BASE_SHA" "$GITHUB_SHA" -- \
+                skills/compose-guarantees tests/check_composition_proofs.py tests/test_composition.py tests/test_formal_policy.py \
                 skills/verify-contracts skills/verify-protocol tests/check_formal_examples.py tests/check_gate_correspondence.py \
                 examples/verification/formal examples/verification/model skills/engineering-mode/scripts/verification_gate.py \
                 .github/workflows/formal-examples.yml; then
@@ -84,3 +89,4 @@ jobs:
             --tla-jar "$RUNNER_TEMP/tla2tools.jar" | tee "$RUNNER_TEMP/plan-formal-results.json"
           diff -u examples/verification/formal/results.json "$RUNNER_TEMP/plan-formal-results.json"
           python3 -B tests/check_gate_correspondence.py --lean "$lean"
+          python3 -B tests/check_composition_proofs.py --lean "$lean"

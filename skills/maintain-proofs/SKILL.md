@@ -12,4 +12,6 @@ Open the existing contract and evidence record, including any produced by `verif
 3. Rerun the affected checks. Replay a counterexample through the implementation where feasible. Distinguish a real defect, a stale model or harness, an intentional contract change supported by requirements, and an obligation that remains open.
 4. Update the checked revision only after the relevant evidence supports the new conclusion. Record altered assumptions or bounds and the evidence behind them. Keep unresolved guarantees visible.
 
+For shared promises use `compose-guarantees` to trace every consumer whose assumption changes, including unchanged callers. Recheck the joint obligation with its current prerequisites.
+
 For example, deployment changes transaction isolation while the source of a reservation function stays identical. Its model still assumes one atomic capacity check and decrement. Reopen that guarantee and examine the actual storage behavior under the new setting. A passing model run alone leaves the implementation correspondence open.

@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "coverage": {
+    "merge": [
+      "skills/*",
+      "examples/*",
+      ".nyestack/*",
+      ".github/workflows/*"
+    ]
+  },
+  "contracts": {
+    "shipped-python-lint": {
+      "owner": "NyeStack maintainers",
+      "promise": "The complete Python inventory under skills and examples passes the registered source diagnostics.",
+      "assumptions": [
+        "Python files use the .py suffix."
+      ],
+      "stages": {
+        "merge": {
+          "requires": {},
+          "checks": {
+            "all-shipped-python": {
+              "scope": "Combined Git blobs checked by the base lint rules",
+              "rule": {
+                "kind": "static"
+              }
+            }
+          }
+        }
+      }
+    },
+    "source-coverage": {
+      "owner": "NyeStack maintainers",
+      "promise": "Every supported shipped source path is assigned its required policy checks. The full lint input fits the protected byte limit.",
+      "assumptions": [
+        "Shipped sources live under skills and examples. The declared data extensions contain no executable code."
+      ],
+      "stages": {
+        "merge": {
+          "requires": {
+            "shipped-python-lint": "classified-paths"
+          },
+          "checks": {
+            "classified-paths": {
+              "scope": "Combined source inventory, Python observations and candidate routing policy",
+              "rule": {
+                "kind": "static"
+              }
+            },
+            "lint-bytes": {
+              "scope": "Uncompressed bytes of every shipped Python blob counted once per path",
+              "rule": {
+                "kind": "budget",
+                "unit": "bytes",
+                "limit": 33554432,
+                "phases": {
+                  "merge": [
+                    "skills",
+                    "examples"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

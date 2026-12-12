@@ -125,9 +125,15 @@ class SkillRoutesTests(unittest.TestCase):
         for neighbor in ("architect-systems", "model-domain", "design-concurrency",
                          "measure-performance", "migrate-interface", "rehearse-recovery"):
             pairs.extend([("engineer-databases", neighbor), (neighbor, "engineer-databases")])
+        for neighbor in ("map-guarantees", "verify-contracts", "check-refinement", "verify-protocol",
+                         "maintain-proofs", "coordinate-workers", "gate-integration"):
+            pairs.extend([("compose-guarantees", neighbor), (neighbor, "compose-guarantees")])
         for source, neighbor in pairs:
             with self.subTest(source=source, neighbor=neighbor):
-                self.assertIn(f"`{neighbor}`", idx[source]["distinguish"])
+                self.assertIn(f"`{neighbor}`", idx.get(source, {}).get("distinguish", ""),
+                              f"{INDEX} [{source}.distinguish] Explain when to use `{neighbor}` "
+                              "so clients can tell these routes apart. Recheck with "
+                              "python3 -B -m unittest discover -s tests -p test_skill_routes.py")
 
     def test_existing_name_hands_source_work_to_the_canonical_guide(self):
         """Old assignments remain discoverable; ordinary source edits start at the actionable rule."""

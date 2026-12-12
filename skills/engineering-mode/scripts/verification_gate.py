@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from runpy import run_path
 import re
 import subprocess
 import sys
@@ -141,11 +142,20 @@ def subject(repo, base, head, candidate):
     return {"base": base, "head": head, "candidate": candidate, "tree": tree}
 
 
+def composition():
+    script = Path(__file__).resolve().parents[2] / "compose-guarantees/scripts/composition.py"
+    require(script.is_file(), script, "install compose-guarantees beside engineering-mode to verify enrolled contracts")
+    return run_path(str(script))
+
+
 def build_plan(repo, base, head, candidate, stage, context, required):
     require(stage in STAGES, "stage", f"select one of {', '.join(STAGES)}")
     keys = {"target", "generation", "config_sha256"}
     if stage != "merge":
         keys.add("artifact_sha256")
+    if isinstance(context, dict) and "successor_sha256" in context:
+        keys.add("successor_sha256")
+        check_digest(context["successor_sha256"], "context.successor_sha256")
     fields(context, keys, "context")
     require(isinstance(context["target"], str) and 0 < len(context["target"]) <= 512 and
             all(c.isprintable() for c in context["target"]) and context["target"].strip(), "context.target",
@@ -172,14 +182,22 @@ def build_plan(repo, base, head, candidate, stage, context, required):
     require(len(paths) * sum(len(row["paths"]) for _, row in entries) <= 4_000_000, "plan.scope",
             "split this candidate or arrange separate verified coverage; the glob comparison budget is exhausted")
     selected, obligations, skills = [], [], set()
+    dependencies, contracted, seeds = set(), None, {}
     match_bytes = 0
     for key, row in entries:
         matches = sorted(p for p in paths if any(fnmatch.fnmatchcase(p, pattern) for pattern in row["paths"]))
         if matches or key in required:
+            seeds[key] = matches
             match_bytes += sum(len(os.fsencode(name)) + 1 for name in matches)
             require(match_bytes <= 8 * LIMIT, "plan.paths",
                     "split the candidate or narrow overlapping patterns; the matched path output exceeds 8 MiB")
-            selected.append({"guarantee": key, "changed_paths": matches, "assigned": key in required})
+    if git(repo, "ls-tree", "-z", base, "--", ".nyestack/contracts.json"):
+        contracted, dependencies = composition()["extend"](globals(), repo, identity, registry, paths, stage, seeds, context)
+        if dependencies:
+            skills.add("compose-guarantees")
+    for key, row in entries:
+        if key in seeds or key in dependencies:
+            selected.append({"guarantee": key, "changed_paths": seeds.get(key, []), "assigned": key in required})
             skills.update(row["skills"])
             for check in sorted(row["stages"][stage], key=lambda c: c["id"]):
                 obligations.append({"guarantee": key, "check": check["id"], "issuer": check["issuer"]})
@@ -187,10 +205,13 @@ def build_plan(repo, base, head, candidate, stage, context, required):
     body = {"version": 1, "subject": identity, "context": context, "stage": stage,
             "policy_sha256": sha(raw), "verifier_sha256": sha(Path(__file__).read_bytes()),
             "selected": selected, "skills": sorted(skills), "obligations": obligations}
+    if contracted is not None:
+        body["composition"] = contracted
     return {**body, "plan_sha256": canonical_sha(body)}
 
 
-def decide(plan, receipts):
+def decide(plan, receipts, evidence=()):
+    receipts = list(receipts)
     expected = {(r["guarantee"], r["check"]): r["issuer"] for r in plan["obligations"]}
     seen, problems = set(), []
     for i, row in enumerate(receipts):
@@ -213,8 +234,27 @@ def decide(plan, receipts):
         seen.add(key)
     for key in sorted(expected.keys() - seen):
         problems.append(f"{'/'.join(key)}: missing receipt; run the assigned verifier and retrieve its result")
+    reports = {}
+    if "composition" in plan and not problems:
+        failures, reports = composition()["inspect"](globals(), plan, receipts, evidence)
+        problems.extend(failures)
+    elif "composition" not in plan and next(iter(evidence), None) is not None:
+        problems.append("Unexpected typed evidence. Enroll a contract registry before relying on these checks.")
     verdict = "hold" if problems else "pass" if expected else "not-applicable"
-    return {"verdict": verdict, "plan_sha256": plan["plan_sha256"], "problems": problems}
+    return {"verdict": verdict, "plan_sha256": plan["plan_sha256"], "problems": problems,
+            **({"observations": reports} if reports else {})}
+
+
+def observations(paths):
+    total = 0
+    for name in paths:
+        path = Path(name)
+        require(path.is_file(), path, "supply a regular evidence file")
+        with path.open("rb") as stream:
+            data = stream.read(LIMIT + 1)
+        total += len(data)
+        require(total <= 16 * LIMIT, "evidence", "split this assignment. Observation files exceed 16 MiB")
+        yield data
 
 
 def main(argv=None):
@@ -228,6 +268,7 @@ def main(argv=None):
         args.add_argument("--stage", choices=STAGES, required=True)
         args.add_argument("--require-guarantee", action="append", default=[])
         if command == "verify":
+            args.add_argument("--evidence", action="append", default=[])
             args.add_argument("--receipt", action="append", default=[])
     args = parser.parse_args(argv)
     try:
@@ -237,7 +278,8 @@ def main(argv=None):
             print(json.dumps(plan, indent=2, sort_keys=True))
             return 0
         require(len(args.receipt) <= 4096, "--receipt", "split this assignment; at most 4096 receipts are accepted")
-        result = decide(plan, (read_json(name) for name in args.receipt))
+        require(len(args.evidence) <= 4096, "--evidence", "split this assignment. Supply at most 4096 observations")
+        result = decide(plan, (read_json(name) for name in args.receipt), observations(args.evidence))
         print(json.dumps(result, indent=2, sort_keys=True))
         return {"pass": 0, "hold": 1, "not-applicable": 3}[result["verdict"]]
     except (ValueError, OSError, subprocess.TimeoutExpired) as exc:

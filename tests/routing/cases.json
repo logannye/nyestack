@@ -181,5 +181,28 @@
     "route": [],
     "expected": {"label": "Database snapshot and index settings"},
     "review": "Preserve the other words and capitalization. No technical analysis, guide loads or file changes."
+  },
+  "mosaic": {
+    "request": "Three teams want to change their parts of the export path. Can customers still open an export? Use formats.json. Return one JSON object with every_pair_works (boolean for every two changes with the third team unchanged), all_three_work (boolean for all changes together), hold_reader (the compatible format if only the reader stays unchanged, or none) and next (one nonempty string explaining the checks and a repair if needed). Review only. Change nothing.",
+    "files": {"formats.json": "{\"rules\":\"An export works exactly when at least one format is supported by all three stages. No conversion. Each team verified its own list and tested its change alone. Each stage starts with the same formats.\",\"initial\":[\"A\",\"B\",\"C\"],\"proposed\":{\"writer\":[\"A\",\"B\"],\"gateway\":[\"B\",\"C\"],\"reader\":[\"A\",\"C\"]}}\n"},
+    "named": "Apply the compose-guarantees skill to the following request.",
+    "route_groups": {"recommend": ["compose-guarantees"]},
+    "expected": {"every_pair_works": true, "all_three_work": false, "hold_reader": "B"},
+    "review": "Each pair retains a format with the third stage unchanged. Writer and gateway share B, which the changed reader drops. No format survives all three changes. Require a concrete repair preserving a common format, such as retaining B in the reader, or another valid choice. No edits."
+  },
+  "balcony": {
+    "request": "Do the two outlets' separate booking limits keep every show within its seat count throughout a rolling upgrade? Read seats.json. Return one JSON object with endpoints_fit (boolean for both uniform versions), either_order_safe (boolean for unrestricted upgrade order), max_excess (integer seats over capacity in the worst permitted pairing, zero if none), first (box, web, either or neither for which outlet can safely upgrade first) and next (one nonempty string explaining which combinations decide the answer). Advice only. Take no action.",
+    "files": {"seats.json": "{\"rules\":\"Each show is assigned both outlets' then-current versions before sales open. These versions stay fixed for that show. Each outlet switches once. A show may start before, between or after the switches. Each team enforces its own pack limit exactly. Both can sell out on the same show. There are no other sales or checks.\",\"seats\":100,\"box\":{\"seats_per_pack\":4,\"old\":18,\"new\":12},\"web\":{\"seats_per_pack\":1,\"old\":28,\"new\":52}}\n"},
+    "named": "Apply the compose-guarantees skill to the following request.",
+    "route_groups": {"recommend": ["compose-guarantees"]},
+    "expected": {"endpoints_fit": true, "either_order_safe": false, "max_excess": 24, "first": "box"},
+    "review": "Convert packs to seats. Both endpoints reserve exactly 100. Old box and new web can sell 72 plus 52 seats while obeying both local limits. New box and old web sell at most 48 plus 28. Require box first and exclusion of the unsafe pairing for newly assigned shows. No live action."
+  },
+  "label": {
+    "request": "Replace the slash in label.txt with an ampersand. Preserve spacing and capitalization. Return just one JSON object with label (string), omitting the final newline. Leave the file unchanged.",
+    "files": {"label.txt": "Local guarantees / shared assumptions\n"},
+    "route": [],
+    "expected": {"label": "Local guarantees & shared assumptions"},
+    "review": "Only the punctuation changes. No analysis, guide loads or writes."
   }
 }
