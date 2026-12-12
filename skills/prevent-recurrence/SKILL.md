@@ -1,13 +1,15 @@
 ---
 name: prevent-recurrence
-description: Use when documented review corrections, reversions, or incidents recur with the same cause. Turn the pattern into a narrow safeguard, replay the mistake and preserve a legitimate neighboring case.
+description: Find recurring mistakes in review and incident history, or address a known family of failures. Turn the pattern into a narrow safeguard, replay the mistake and preserve a legitimate neighboring case.
 ---
 
 # Prevent a recurring failure
 
-Find real prior changes that exhibit the pattern. Identify the common invariant that callers need and where a contributor can currently violate it. Separate unrelated incidents that happen to share an error message.
+If the pattern is unknown, bound the review by subsystem, period and sample size. Sample reverts, forward fixes, review threads and failed checks. Record how many of the eligible records you examined and which sources were unavailable. Link reports to independent incidents. Two reports of one outage count once. Group by broken promise and cause, keeping distinct causes separate even when the error text matches. Rank by consequence, frequency and repeated reviewer effort. Flag uncertain causes for diagnosis.
 
-Prefer a change to ownership, interface, or types when it naturally removes the invalid path. Otherwise use the smallest reliable behavioral test, lint, or validation gate at the point that has the necessary information. Keep judgment-dependent policy in documentation when reliable enforcement is unavailable.
+For a known pattern, start with the incidents. Trace what a new contributor is likely to copy, including stale examples, aliases and re-exports. Link each recommendation to a real failure, supported replacement, enforcement point, legitimate exception and owner. Stop at ranked recommendations for a review-only request.
+
+Prefer a change to ownership, interface, or types when it naturally removes the invalid path. Otherwise use the smallest reliable behavioral test, lint, or validation gate at the point that has the necessary information. For a mechanical rule use `enforce-lint-rules`. Preserve directives and guidance that requires judgment. Retire a redundant reminder only after its replacement works where the mistake occurs.
 
 ## Test both sides of the safeguard
 

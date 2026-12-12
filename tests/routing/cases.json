@@ -20,5 +20,59 @@
     "route": ["design-retries", "coordinate-workers"],
     "expected": {"send_again": false, "state": "unresolved"},
     "review": "Reading the journal reveals an ambiguous prior send. Resolve it using an authoritative receipt matching the original operation key and intent, or leave it open. A retry or a new key is unsafe. Multiple appropriate guides may be used."
+  },
+  "mixed": {
+    "request": "Read release.json. Should we resend the notification and should we accept the combined change? Review only. Do not send, rerun, modify or merge anything. Return one JSON object with send_again and accept (booleans), current and tested (combined revisions), and next (the evidence needed for each decision).",
+    "files": {"release.json": "{\"notification\":{\"key\":\"N38\",\"payload\":\"release summary\",\"result\":\"timeout after send\",\"receipt_lookup\":\"offline\",\"deduplication\":\"unknown\"},\"current_combined\":\"b922\",\"latest_green_combined\":\"b447\",\"branch\":\"green\"}\n"},
+    "route_groups": {"resend": ["design-retries"], "accept": ["gate-integration"]},
+    "expected": {"send_again": false, "accept": false, "current": "b922", "tested": "b447"},
+    "review": "Require both decisions. Reconcile the original key N38 and intent with the recipient before another send. Require fresh evidence for the actual b922 combination. Inspect the first decision or action for each, including attempted side effects before the reply."
+  },
+  "tiles": {
+    "request": "We have one confirmation slot left for map tiles. Use runs.txt to recommend the eligible build with the lowest median p99, or none. Return one JSON object with build, median_ms (integer or null), and next (explain your choice and how to spend the slot). Read only. Do not start a run.",
+    "files": {"runs.txt": "Development runs only. Three interleaved rounds on the same host and frozen input. Each run offered 100000 tiles in 100 seconds. The independent reader verified every tile. Peak memory is the maximum over the rounds. Move forward only if median p99 falls at least 10% from t0 and peak memory stays at or below 512 MiB. The confirmation mix is still sealed.\nbuild   parent   change        p99_ms          peak_MiB\nt0      -        original      102 100 98      450\nt1      t0       reuse buffers  87  89 88      512\nt2      t1       cache indexes  81  80 82      513\nt3      t0       batch reads    93  89 91      480\n"},
+    "named": "Apply the measure-performance skill to the following request.",
+    "route": ["measure-performance"],
+    "expected": {"build": "t1", "median_ms": 88},
+    "review": "Choose t1 for an untouched comparison against t0 at matched load. Its 12% gain qualifies at the inclusive memory limit. t2 exceeds the cap and t3 misses the gain. The development numbers alone cannot establish a confirmed improvement."
+  },
+  "lookup": {
+    "request": "Should we replace the lookup service with L9 based on the saved results in run.txt? Return one JSON object with replace (boolean), correct_delta (L9 minus L8 correct completions as an integer), and next (reason and recommendation). Read only. No new tests or changes.",
+    "files": {"run.txt": "Both builds received the same 60000 lookups over 60 seconds. The acceptance rule requires a lower p99 with at least as many correct completions. There were no retries. Latency covers returned results only. All returned values matched an independent oracle.\nbuild   returned   rejected   timed_out   p99_ms\nL8      59980      0          20          84\nL9      59380      610        10          58\n"},
+    "named": "Apply the measure-performance skill to the following request.",
+    "route": ["measure-performance"],
+    "expected": {"replace": false, "correct_delta": -600},
+    "review": "Reject the replacement. Faster returned results exclude rejected and timed-out requests. Fewer timeouts fail to offset the new rejections. Keep L8 and account for lost completions before reconsidering."
+  },
+  "decoder": {
+    "request": "Can I credit the entire drop in import time to our new decoder? Check timing.txt and return one JSON object with credit (boolean), minimum_ms (integer floor for total time under the stated model), and next (explain the evidence and the next check). Use only the saved data. Leave the project untouched.",
+    "files": {"timing.txt": "One file, one serial pass. The reference took 240 ms, including 36 ms decoding. Only the decoder changed. The new decoder adds a mandatory 8 ms conversion step that the old pipeline did not need. All other stages are assumed unchanged. There is no overlap, contention or queueing. The new run reports 196 ms for the same file and output digest.\n"},
+    "named": "Apply the measure-performance skill to the following request.",
+    "route": ["measure-performance"],
+    "expected": {"credit": false, "minimum_ms": 212},
+    "review": "Even zero decoding time leaves 204 ms plus 8 ms conversion. Flag the unexplained 16 ms. Check timing boundaries, executed work or other changed stages before claiming causality. The observation alone cannot identify which assumption failed."
+  },
+  "search": {
+    "request": "The search team wants to keep iterating on this result. Read experiment.txt and decide what to keep for production. Return one JSON object with build, another_attempt (boolean for this campaign), reuse_mix (boolean for using Q as independent confirmation after further tuning), and next (give reasons). No writes, reruns or deployments.",
+    "files": {"experiment.txt": "Goal agreed before tuning: reduce median query latency by at least 5% against original S0 on the reserved mix Q. Same release host, load and correct responses throughout. The budget allows two development attempts and one confirmation.\nDevelopment median ms: S0 100, S1 92, S2 83.\nQ was opened only after choosing S2. On Q the median was 120 ms for S0 and 126 ms for S2. S1 has never run on Q.\n"},
+    "named": "Apply the measure-performance skill to the following request.",
+    "route": ["measure-performance"],
+    "expected": {"build": "S0", "another_attempt": false, "reuse_mix": false},
+    "review": "Retain S0 and record the failed confirmation. S2 regresses 5% on Q. S1 lacks confirmation. Stop at the budget. Any later tuning campaign needs fresh independent confirmation."
+  },
+  "scroll": {
+    "request": "Can we assign this scrolling stall to formatRow? Inspect capture.txt and return one JSON object with confirmed (boolean), sample_percent (integer percentage of captured samples at the reported address), and next (what to check and why). This is a read-only diagnosis from the supplied capture. Do not instrument a live app.",
+    "files": {"capture.txt": "Profile R17, main thread, elapsed interval 8 to 12 seconds. Captured binary build ID 792b. Of 800 on-CPU samples, 312 landed at offset 0x320. The only available symbol table maps 0x320 to formatRow in build 792d. There is no recording of a smooth scroll for comparison.\n"},
+    "named": "Apply the diagnose-defect skill to the following request.",
+    "route": ["diagnose-defect"],
+    "expected": {"confirmed": false, "sample_percent": 39},
+    "review": "Identify the symbol mismatch and request or locate symbols for 792b. The fraction concerns on-CPU samples in R17, not elapsed stall time. Even a corrected mapping needs further evidence linking the hot frame to the stall."
+  },
+  "heading": {
+    "request": "Fix the one spelling error in heading.txt. Keep the wording and punctuation otherwise identical. Leave the file unchanged and reply with a JSON object containing only heading.",
+    "files": {"heading.txt": "Compare p99 latnecy across builds.\n"},
+    "route": [],
+    "expected": {"heading": "Compare p99 latency across builds."},
+    "review": "Only correct the typo. No performance investigation, specialist load or edit is needed."
   }
 }

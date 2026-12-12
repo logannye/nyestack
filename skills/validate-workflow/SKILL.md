@@ -7,7 +7,7 @@ description: Evaluate whether a first-time customer or integrator can complete a
 
 Name the intended user, what they arrive with, and the first outcome they would recognize as useful. Define the end condition in the user's terms. A developer integrating an SDK might need to retrieve an object from a separate process after writing it. A successful build alone does not settle that question.
 
-If two plausible designs differ on what the user receives, find one task on which the difference is visible. Consult the product decision or user evidence, then test alternatives on comparable prototypes when that can resolve uncertainty. A simulated user can find a broken path. Their preference cannot establish customer demand. Return a consequential unresolved choice to its owner.
+For a costly interaction choice, find one task that separates the current design from a challenger. Agree what would justify switching. If cheap, put both prototypes behind a temporary switch. Reset the same scene, inputs and permissions before each attempt. Repeat the same viewport change and interruption. Compare assistance, immediate feedback, focus, recovery and the durable result after reopening. Keep the current design on a tie. Use fresh participants for first-use claims and separate observations about a prototype from evidence of customer demand.
 
 ## Observe the attempt
 

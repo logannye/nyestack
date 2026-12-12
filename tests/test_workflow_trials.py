@@ -10,18 +10,18 @@ import unittest
 SCRIPT = Path(__file__).resolve().parents[1] / "skills/qualify-agent-workflows/scripts/summarize_trials.py"
 
 
-def run_cli(cases, attempts):
+def run_cli(cases, attempts, *options):
     """Encode ordinary trial records and pass them to the command exactly as a user would."""
-    return run_json(json.dumps(cases), json.dumps(attempts))
+    return run_json(json.dumps(cases), json.dumps(attempts), *options)
 
 
-def run_json(cases, attempts):
+def run_json(cases, attempts, *options):
     """Invoke the entry point with raw file contents so malformed and ambiguous input can be tested."""
     with tempfile.TemporaryDirectory() as tmp:
         paths = [Path(tmp) / n for n in ("cases.json", "attempts.json")]
         for path, value in zip(paths, (cases, attempts)):
             path.write_text(value, encoding="utf-8")
-        return subprocess.run([sys.executable, "-B", str(SCRIPT), *paths], capture_output=True, text=True)
+        return subprocess.run([sys.executable, "-B", str(SCRIPT), *options, *paths], capture_output=True, text=True)
 
 
 def attempt(case, number=1, grade="accepted", seconds=10, cents=2):
@@ -86,6 +86,64 @@ class WorkflowTrialTests(unittest.TestCase):
         proc = run_cli(["x"], [attempt("x", grade="unauthorized_effect"), attempt("x", 2)])
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertEqual(json.loads(proc.stdout)["cases_with_historical_risk"], {"x": ["unauthorized_effect"]})
+
+
+class PairedTests(unittest.TestCase):
+    def setUp(self):
+        self.hashes = {"measure-performance": "a" * 64}
+        cells = [{"case": name, "repeat": i, "client": "codex", "model": "fixed", "guides": self.hashes}
+                 for i, name in enumerate(("load-1", "load-2"), 1)]
+        self.plan = {arm: {"revision": arm + "1", "cases": [dict(c) for c in order]}
+                     for arm, order in (("A", cells), ("B", reversed(cells)))}
+        self.seen = {"loaded": self.hashes, "complete": True, "leaked": False}
+        self.rows = {"A": [dict(attempt("load-1"), trace=self.seen)], "B": []}
+
+    def result(self):
+        proc = run_cli(self.plan, self.rows, "--paired")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        return json.loads(proc.stdout)
+
+    def test_reordered_cells_missing_runs_and_retries(self):
+        self.rows["B"] = [dict(attempt("load-1", 2), trace=self.seen),
+                          dict(attempt("load-1", grade="wrong_accept"), trace=self.seen)]
+        result = self.result()
+        self.assertEqual(result["assigned_per_arm"], 2)
+        self.assertEqual(result["cases_without_fully_matched_traces"], ["load-2"])
+        self.assertEqual(result["case_histories"]["load-2"], {"A": [], "B": []})
+        self.assertEqual(result["arms"]["B"]["cases_with_historical_risk"], {"load-1": ["wrong_accept"]})
+        self.assertEqual(result["arms"]["B"]["cost_cents"], 4)
+        self.assertEqual(result["case_histories"]["load-1"]["B"][0]["grade"], "wrong_accept")
+
+    def test_different_rosters_never_pair(self):
+        for key, value in (("case", "elsewhere"), ("model", "other"), ("repeat", 3), ("client", "other")):
+            with self.subTest(key=key):
+                cell = self.plan["B"]["cases"][0]
+                original, cell[key] = cell[key], value
+                proc = run_cli(self.plan, self.rows, "--paired")
+                self.assertEqual(proc.returncode, 2)
+                self.assertIn("restore paired", proc.stderr)
+                self.assertFalse(proc.stdout)
+                cell[key] = original
+
+    def test_no_trace_or_wrong_guide_cannot_hide_in_success_totals(self):
+        for delta, expected in [({"leaked": True}, "contaminated"), ({"complete": False}, "unknown"),
+                                ({"loaded": {}}, "missed"), ({"loaded": {"x": "a" * 64}}, "unexpected"),
+                                ({"loaded": {"measure-performance": "b" * 64}}, "unexpected"), (None, "unknown")]:
+            with self.subTest(expected=expected):
+                self.rows["B"] = [attempt("load-1")]
+                if delta is not None:
+                    self.rows["B"][0]["trace"] = {**self.seen, **delta}
+                result = self.result()
+                self.assertEqual(result["case_histories"]["load-1"]["B"][0]["trace"], expected)
+                self.assertIn("load-1", result["cases_without_fully_matched_traces"])
+                self.assertEqual(result["arms"]["B"]["attempts"], 1)
+
+    def test_bad_metadata_or_missing_arm(self):
+        for bad in ({"leaked": 0}, {"complete": None}, {"loaded": {"x": "short"}}):
+            self.rows["B"] = [dict(attempt("load-1"), trace={**self.seen, **bad})]
+            self.assertEqual(run_cli(self.plan, self.rows, "--paired").returncode, 2)
+        del self.rows["B"]
+        self.assertEqual(run_cli(self.plan, self.rows, "--paired").returncode, 2)
 
 
 if __name__ == "__main__":

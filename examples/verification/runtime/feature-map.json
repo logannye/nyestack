@@ -5,37 +5,44 @@
   "actions": [
     {
       "id": "discover",
-      "entry": "skill_gate.py requirements",
+      "label": "Inspect staged requirements",
+      "entry": {"commands": ["skill_gate.py requirements"]},
       "observation": "The exact staged path requires enforce-lint-rules with the protected python-lint check."
     },
     {
       "id": "diagnose",
-      "entry": "lint_source.py -- <working-file>",
+      "label": "Lint the working file",
+      "entry": {"commands": ["lint_source.py"]},
       "observation": "NYE001 at 3:1 identifies the cancellation consequence, specific-exception repair and usable trusted recheck command."
     },
     {
       "id": "refuse-faulty",
-      "entry": "skill_gate.py check",
+      "label": "Submit and check the faulty commit",
+      "entry": {"commands": ["skill_gate.py trailers", "skill_gate.py check"]},
       "observation": "A committed fault with accurately scoped trailers fails the protected lint for the same property."
     },
     {
       "id": "repair-local",
-      "entry": "The diagnostic's Recheck command",
+      "label": "Run the suggested local repair check",
+      "entry": {"commands": ["lint_source.py"]},
       "observation": "An unstaged repair clears the working-file lint; an independent Git blob read proves the submitted candidate is still faulty."
     },
     {
       "id": "refuse-stale",
-      "entry": "skill_gate.py check",
+      "label": "Recheck the unchanged faulty commit",
+      "entry": {"commands": ["skill_gate.py check"]},
       "observation": "Checking that existing identified commit after local repair still rejects NYE001."
     },
     {
       "id": "accept-exact",
-      "entry": "skill_gate.py trailers then check",
+      "label": "Submit and check the repaired commit",
+      "entry": {"commands": ["skill_gate.py trailers", "skill_gate.py check"]},
       "observation": "The actual combined object with current parents, correct file bytes and required skill evidence returns a protected receipt for exactly that candidate tree and head."
     },
     {
       "id": "challenge-observer",
-      "entry": "Independent result oracle",
+      "label": "Challenge the receipt observer",
+      "entry": {"observer": "receipt"},
       "observation": "An exit-zero no-op process and a green receipt for the previously tested head are each rejected as evidence for a different requested candidate."
     }
   ],

@@ -92,7 +92,7 @@
   "diagnose-defect": {
     "distinguish": "Use `partition-failures` when multiple investigators are stuck on the same integrated failure, and `prevent-recurrence` for a repeated class of defects.",
     "evidence": "The smallest distinguishing reproduction, earliest supported divergence, and verified repair or remaining uncertainty.",
-    "when": "A specific observed failure needs a reproducible explanation or repair."
+    "when": "A specific failure or captured profile needs a reproducible explanation or repair."
   },
   "draft-engineering-drawings": {
     "distinguish": "Use `render-3d-scenes` for camera and scene fidelity. Use `validate-boundaries` for a unit conversion at an import boundary alone.",
@@ -156,8 +156,8 @@
   },
   "measure-performance": {
     "distinguish": "Use `map-service-capacity` when deciding which traffic to admit or how much capacity to provision.",
-    "evidence": "The workload and baseline, correctly completed work, measured effects and uncertainty on identified revisions.",
-    "when": "A performance claim or choice depends on comparable latency, throughput, memory, or cost measurements."
+    "evidence": "Useful work, limiting resource, effect and uncertainty on identified revisions. For repeated tuning, retain rejected attempts and independent confirmation.",
+    "when": "Reviewing performance evidence or tuning latency, throughput, memory or cost needs a comparable workload."
   },
   "migrate-interface": {
     "distinguish": "Use `assess-impact` for compatibility investigation before a migration is planned.",
@@ -186,13 +186,13 @@
   },
   "prevent-recurrence": {
     "distinguish": "Use `diagnose-defect` when the cause of one failure is still unknown; use `automate-change` for a repeatable transformation.",
-    "evidence": "A narrow safeguard that rejects the reproduced mistake, admits a legitimate neighboring case, and has an owner.",
-    "when": "A documented family of review corrections, reversions, or incidents has a shared cause."
+    "evidence": "Ranked causes with incident counts and sample coverage for a review. For a repair, an owned safeguard that rejects the reproduced mistake and admits a valid neighbor.",
+    "when": "A review seeks repeated failure patterns or documented incidents share a cause."
   },
   "qualify-agent-workflows": {
     "distinguish": "Use `qualify-release` when judging a specific artifact.",
-    "evidence": "A versioned eligibility contract, independently graded trials against the incumbent, full denominators and delegation limits.",
-    "when": "A recurring task family is being delegated with less supervision, or its model, grader, authority, or workload has changed."
+    "evidence": "Matched or randomized trials against the incumbent, all assignments, scope and loading evidence, independently graded outcomes and limits.",
+    "when": "A skill or routing edit could change decisions, a recurring task is delegated with less supervision, or its model, tools, grader, authority or workload changes."
   },
   "qualify-release": {
     "distinguish": "Use `gate-integration` for the source combination and `evaluate-canary` once exposure has begun.",

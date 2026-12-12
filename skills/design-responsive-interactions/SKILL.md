@@ -21,6 +21,8 @@ Cross each relevant breakpoint in both directions with an active selection or dr
 
 During a drag, change the viewport or scroll the container. Recompute hit testing against current geometry or cancel predictably. Interrupt with lost capture, backgrounding or Escape as applicable. Check that temporary state clears, a late release cannot commit a cancelled gesture and the next gesture works.
 
+When comparing two designs, replay one input sequence on both from the same reset state. For example, select the front object, resize mid-gesture, release, save and reopen. Check visible focus and selection on intermediate frames, the picked source ID and the reopened value independently. A correct ID with an invisible highlight fails the feedback promise. Matching pixels with the wrong ID fail the selection promise.
+
 ## Observe the presented result
 
 Drive the public interface under representative load. Trace input or data arrival to the first presented frame showing the correct change, then time acknowledgment and completion separately. Record clock boundaries. Label handler, render callback or network timings as partial measurements when presentation is unobserved.

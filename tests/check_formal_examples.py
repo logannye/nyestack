@@ -44,6 +44,22 @@ def check_lean(lean):
                 print("Lean rejected the strict implementation on reserve 3 3")
 
 
+def check_lease_trace(out):
+    """Check the ordered lease observations in the guide against the actual TLC trace."""
+    states = re.split(r"^State (\d+):[^\n]*\n", out, flags=re.M)
+    expected = [("1", "1", "0", "0"), ("2", "2", "0", "0"), ("3", "2", "1", "2")]
+    observed = []
+    for number, body in zip(states[1::2], states[2::2]):
+        current = re.findall(r"\bcurrent = (\d+)", body)
+        writes = re.findall(r"write = \[token \|-> (\d+), grantAtCommit \|-> (\d+)\]", body)
+        if len(current) != 1 or len(writes) != 1:
+            raise RuntimeError(f"Missing or ambiguous lease observation at state {number}: {out}")
+        observed.append((number, current[0], *writes[0]))
+    if "Error: Invariant FreshAtCommit is violated." not in out or observed != expected:
+        raise RuntimeError(f"Expected the unfenced lease witness {expected}, got {observed}. "
+                           f"Review Lease.tla and tlc-protocol.md against the TLC output: {out}")
+    print("Unfenced states (step, current, token, grantAtCommit):", observed)
+
 def check_tlc(jar):
     """Check the finite fenced model and require its unfenced twin to exhibit a stale write."""
     source = SKILLS / "verify-protocol/references/tlc"
@@ -64,10 +80,8 @@ def check_tlc(jar):
                         or not re.search(r"\b5 distinct states found, 0 states left on queue\.", out)):
                     raise RuntimeError(f"TLC did not complete the documented search: {out}")
                 print("TLC completed the fenced model with 5 distinct states and an empty queue")
-            elif ("Error: Invariant FreshAtCommit is violated." not in out
-                  or "write = [token |-> 1, grantAtCommit |-> 2]" not in out):
-                raise RuntimeError(f"TLC failed without the stale-write counterexample: {out}")
             else:
+                check_lease_trace(out)
                 print("TLC rejected token 1 committing under grant 2")
     # Only the fence flips. In particular, dropping the invariant from the baseline must fail.
     if settings["Fenced"].count("TRUE") != 1 or [

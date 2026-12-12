@@ -4,6 +4,7 @@
 import argparse
 from collections import Counter
 import json
+import re
 from pathlib import Path
 
 GRADES = frozenset(("accepted", "correct_hold", "wrong_accept", "wrong_reject", "correct_escalation",
@@ -80,15 +81,95 @@ def summarize(cases, attempts):
             "operator_seconds": seconds, "cost_cents": cents}
 
 
+def guide_hashes(value):
+    if not isinstance(value, dict) or any(
+        not name.strip() or not isinstance(digest, str) or not re.fullmatch("[0-9a-f]{64}", digest)
+        for name, digest in value.items()
+    ):
+        raise ValueError("guides must map skill names to lowercase SHA-256 digests")
+    return value
+
+
+def assignments(rows):
+    """A case ID names one replicate and must identify the same task in every arm."""
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("supply a nonempty assignment list for each arm")
+    roster = {}
+    for row in rows:
+        if not isinstance(row, dict) or set(row) != {"case", "repeat", "client", "model", "guides"}:
+            raise ValueError("each assignment needs case, repeat, client, model and guides")
+        if any(not isinstance(row[k], str) or not row[k].strip() for k in ("case", "client", "model")):
+            raise ValueError("case, client and model must be nonblank strings")
+        case = row["case"]
+        if case in roster or type(row["repeat"]) is not int or row["repeat"] < 1:
+            raise ValueError(f"{case}: use a unique case ID and a positive repeat number")
+        guide_hashes(row["guides"])
+        roster[case] = row
+    return roster
+
+
+def trace_grade(trace, expected):
+    if trace is None:
+        return "unknown"
+    if (not isinstance(trace, dict) or set(trace) != {"loaded", "complete", "leaked"}
+            or type(trace["complete"]) is not bool or type(trace["leaked"]) is not bool):
+        raise ValueError("trace needs loaded hashes and boolean complete and leaked observations")
+    loaded = guide_hashes(trace["loaded"])
+    if trace["leaked"]:
+        return "contaminated"
+    if any(expected.get(name) != digest for name, digest in loaded.items()):
+        return "unexpected"
+    if not trace["complete"]:
+        return "unknown"
+    return "matched" if loaded == expected else "missed"
+
+
+def paired(plan, attempts):
+    """Validate assignments first. Charge every attempt, even on an unmatched or leaked trace."""
+    if (not isinstance(plan, dict) or len(plan) < 2 or not all(k.strip() for k in plan)
+            or not isinstance(attempts, dict) or attempts.keys() != plan.keys()):
+        raise ValueError("use the same two or more arm names in both files, including empty arms")
+    reference = None
+    totals, outcomes = {}, {}
+    for arm, spec in plan.items():
+        if (not isinstance(spec, dict) or set(spec) != {"revision", "cases"}
+                or not isinstance(spec["revision"], str) or not spec["revision"].strip()):
+            raise ValueError(f"{arm}: specify revision and cases")
+        roster = assignments(spec["cases"])
+        cells = {case: (r["repeat"], r["client"], r["model"]) for case, r in roster.items()}
+        if reference is None:
+            reference = cells
+        if cells != reference:
+            mismatch = sorted(k for k in cells.keys() | reference.keys() if cells.get(k) != reference.get(k))
+            raise ValueError(f"{arm}: restore paired case IDs, repeats, clients and models for {mismatch}")
+        rows = attempts[arm]
+        if not isinstance(rows, list) or any(not isinstance(r, dict) for r in rows):
+            raise ValueError(f"{arm}: attempts must be an array of objects")
+        plain = [{k: v for k, v in row.items() if k != "trace"} for row in rows]
+        totals[arm] = {"revision": spec["revision"], **summarize(list(roster), plain)}
+        for case in roster:
+            outcomes.setdefault(case, {})[arm] = []
+        for row in sorted(rows, key=lambda r: r["attempt"]):
+            case = row["case"]
+            status = trace_grade(row.get("trace"), roster[case]["guides"])
+            outcomes[case][arm].append({"grade": row["grade"], "trace": status})
+
+    unmatched = [case for case, arms in outcomes.items()
+                 if any(not runs or any(r["trace"] != "matched" for r in runs) for runs in arms.values())]
+    return {"arms": totals, "assigned_per_arm": len(outcomes), "case_histories": outcomes,
+            "cases_without_fully_matched_traces": sorted(unmatched)}
+
+
 def main():
-    """Read one trial arm from two explicit files. Invalid accounting yields no report."""
+    """Read a single arm or matched arms from two explicit files. Invalid accounting yields no report."""
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--paired", action="store_true", help="compare arm-keyed plans and attempt lists")
     parser.add_argument("cases", type=Path, help="Frozen JSON array of eligible case IDs")
     parser.add_argument("attempts", type=Path, help="JSON array of independently graded attempt records")
     args = parser.parse_args()
     try:
         cases, attempts = (json.loads(p.read_text(encoding="utf-8"), object_pairs_hook=unique_fields) for p in (args.cases, args.attempts))
-        result = summarize(cases, attempts)
+        result = paired(cases, attempts) if args.paired else summarize(cases, attempts)
     except (ValueError, OSError) as exc:
         parser.exit(2, f"Invalid trial record: {exc}\n")
     print(json.dumps(result, indent=2, sort_keys=True))

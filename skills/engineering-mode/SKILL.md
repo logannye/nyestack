@@ -14,21 +14,23 @@ Identify the caller-visible outcome, the actions already authorized, the startin
 3. Before delegating, accepting work, or moving to another delivery stage, check whether the facts now activate another skill. Repeat this check at a failed test, an unexpected side effect, or discovery of shared state. Apply a newly relevant guide before continuing the affected work. Open only the guides relevant to the decisions at hand.
 4. Reuse an existing deterministic check, protected CI job, or prior result **when it satisfies the guide's requirement for the actual inputs**. Identify the command or evidence that supports the claim. If the required guide cannot be loaded, report its name and the limitation. If a required check failed or could not run, record the missing evidence. Keep the affected acceptance decision open while continuing independent authorized work.
 
-## Decisions that can look alike
+## Choose the next check
 
 | Observed circumstance | Required route and result |
 |---|---|
-| One export fails reproducibly | Use `diagnose-defect` to find the earliest supported divergence. If several workers chase the same integrated failure, use `partition-failures` to establish separate reproducers or keep the interaction with one owner. |
+| One failure or a supplied profile | Use `diagnose-defect`. Match the capture, build and symbols. For a saved trace, report what it supports without new load or edits. Use `partition-failures` if multiple investigators need separate reproducers. |
+| A performance claim or tuning request | Use `measure-performance`. Check useful work, load and limiting resource. Reproduce, freeze, vary one mechanism and confirm on untouched traffic within budget. Skip benchmarks for label edits. |
+| A change to agent decisions or routing | Use `qualify-agent-workflows` to compare against the incumbent with an unrelated control. Score selection and outcome separately. Skip trials for spelling edits. |
 | A timeout may follow a successful external action | Use `design-retries` to reconcile the original request. Distinct legitimate writers competing for shared state call for `design-concurrency`. A prose typo that mentions a retry can use ordinary documentation checks. |
-| A known class of defect keeps returning | Use `prevent-recurrence` to reject the reproduced mistake and admit its legitimate neighbor. Use `automate-change` for a repeated transformation with an independently checkable result. |
+| Find or prevent repeated failures | Use `prevent-recurrence` to rank independent incidents by cause. For a repair, reject the mistake and admit a legitimate neighbor. Use `automate-change` for a repeated transformation with an independently checkable result. |
 | Work is split across workers | Use `coordinate-workers` for allocation of ownership, skill assignments and the integrated handoff. If they share a mutable store, queue or background service, use `isolate-workspaces` before depending on independence. |
 | A change adds or modifies first-party source that ships, or reviewers keep repeating a source rule | Open `enforce-lint-rules`. Run the project's applicable checks while editing. Turn mechanically checkable guidance into an actionable diagnostic and verify failing and allowed cases in protected CI. Use `review-readability` if a reader still cannot trace a consequential decision. |
 | A model feeds a technical drawing, 3D view or interactive editor | Use `draft-engineering-drawings` for dimension sources and sheet accuracy, `render-3d-scenes` for the image and object selection, and `design-responsive-interactions` for input feedback and reachability. When views share a model, compare the same revision and feature across them. |
-| A user-visible feature may acknowledge a result it never delivers | Use `verify-journey` to drive the real public surface and independently read back the result. Use `map-guarantees` to identify other writers or `test-stateful-features` when action order matters. |
+| An interrupted save or uncertain visible effect | Use `verify-journey` on the real control. Reconcile uncertain writes with `design-retries` before replay. Check independent readback and a valid neighbor. Use `map-guarantees` for other writers or `test-stateful-features` for action order. |
 | A promise depends on concurrent state transitions or on a precise mathematical decision | Use `verify-protocol` for interleavings and actual adapter operations. Use `verify-contracts` for the theorem about a decision and its connection to shipped code. Reopen changed premises with `maintain-proofs`. Some changes require both kinds of evidence. |
 | Separate changes are ready to merge | Use `gate-integration` to match required checks with the exact combined revision. A release artifact or target configuration brings in `qualify-release`. An already exposed canary brings in `evaluate-canary` for the exposure decision. |
 
-The table illustrates common distinctions. The index also covers specialized tasks such as assessing an item bank, designing typed Jev decisions, maintaining proofs, and recovering from an observed disk-space error. Each specialist's own instructions define its scope.
+For longer tasks, plan the next observation, its owner and the stop condition. Revisit the route as evidence arrives.
 
 ## Close the feedback loop
 
