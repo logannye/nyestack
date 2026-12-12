@@ -5,7 +5,7 @@ description: Design and verify real-time feedback for direct manipulation and li
 
 # Keep the interaction under the user's control
 
-Pick an action such as scrubbing a timeline or selecting a row in a live feed. Identify what the user must see immediately, what can wait, what can still be undone and what establishes completion. Set separate targets for visible feedback, update freshness and confirmation where each matters. Use ordinary layout checks for cosmetic CSS, `measure-performance` for a benchmark comparison and `design-interface` for an API contract.
+Pick an action such as scrubbing a timeline or selecting a row in a live feed. Identify what the user must see immediately, what can wait, what can still be undone and what establishes completion. Set separate targets for visible feedback, update freshness and confirmation where each matters. Use `design-user-experience` for layout, wording and the overall flow, `measure-performance` for a benchmark comparison and `design-interface` for an API contract.
 
 ## Keep feedback current
 

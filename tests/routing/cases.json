@@ -292,5 +292,29 @@
     "route_groups": {"coverage": ["reconcile-data"], "recommend": ["verify-incremental-computation"]},
     "expected": {"complete": "V,W", "accurate": "U,W", "publish": "W"},
     "review": "U is missing E even though the cache correctly ignores repeated D. Recover E and recheck U. V has every ID but the third display must be 9. Fix and replay the intermediate refresh even though the final total is right. W correctly ignores repeated E and qualifies. No publication."
+  },
+  "matinee": {
+    "request": "Make the phone ticket screen in pass.json easier to use at the theater door. What should take the lead in each state? Return one JSON object with ready and faded (panel IDs) and next (one nonempty string explaining why and sketching the first screen in the harder state, including its exact headline). Design only. No changes.",
+    "files": {"pass.json": "{\"brief\":\"A customer in line has one hand free. The first screen fits one panel. A valid square code opens the gate. When the code expires, the seat is still booked and the only way in is to give the booking number to the desk at Door 2. There is no reissue on the phone.\",\"states\":{\"ready\":\"valid\",\"faded\":\"expired\"},\"panels\":{\"art\":\"Playbill and seat\",\"scan\":\"Square code and seat\",\"desk\":\"Booking 7B and directions\",\"shop\":\"Buy a new ticket\"}}\n"},
+    "named": "Apply design-user-experience to the following request.",
+    "route_groups": {"recommend": ["design-user-experience"]},
+    "expected": {"ready": "scan", "faded": "desk"},
+    "review": "Give the usable code priority in ready. In faded, a proposed headline and first view should reassure the customer that the booking stands and put 7B and Door 2 together without extra navigation. Allow different wording and order. Reject a rescan, purchase or invented renewal."
+  },
+  "slate": {
+    "request": "Our editors want a cleaner desktop take picker. Which layouts in cuts.json work as drawn? Return one JSON object with eligible (layout IDs in file order joined by commas without spaces, or none), defer (the one field ID that can move into details) and next (one nonempty string explaining your choice and proposing a visual hierarchy for the comparison). Design only. No changes.",
+    "files": {"cuts.json": "{\"brief\":\"Compare all three takes at once without opening anything. Editors need to match each still to its take ID and read the exact duration against the others. They check the director's notes only after shortlisting. Each layout lists the number of takes visible together and the fields visible for each.\",\"layouts\":[[\"A\",1,[\"still\",\"id\",\"duration\",\"notes\"]],[\"B\",3,[\"still\",\"id\",\"duration\"]],[\"C\",3,[\"still\",\"id\",\"notes\"]],[\"D\",3,[\"duration\",\"id\",\"still\",\"notes\"]]]}\n"},
+    "named": "Apply design-user-experience to the following request.",
+    "route_groups": {"recommend": ["design-user-experience"]},
+    "expected": {"eligible": "B,D", "defer": "notes"},
+    "review": "B and D both support direct comparison. A hides the other takes and C hides duration. Describe a concrete way to associate stills with IDs and compare durations, such as aligned times beneath labeled frames. Notes may stay if subordinate. Allow equivalent arrangements."
+  },
+  "echo": {
+    "request": "Design a short spoken prompt for the station kiosk in audio.json. Return one JSON object with cue (the single field ID to pair with each option number), choice (the integer option for the rider) and next (one nonempty string with your proposed spoken menu and a brief reason). Design only. No changes.",
+    "files": {"audio.json": "{\"brief\":\"No display. Riders can say an option number or ask for a repeat. There is room to speak one field per option. The local voice pronounces Read and Reed identically. Riders know their destination and landmark but have no route codes.\",\"rider\":\"Read by the mill\",\"options\":[{\"number\":1,\"destination\":\"Reed\",\"landmark\":\"lake\",\"code\":\"P4\"},{\"number\":2,\"destination\":\"Read\",\"landmark\":\"mill\",\"code\":\"X3\"},{\"number\":3,\"destination\":\"Oak\",\"landmark\":\"park\",\"code\":\"Z8\"}]}\n"},
+    "named": "Apply design-user-experience to the following request.",
+    "route_groups": {"recommend": ["design-user-experience"]},
+    "expected": {"cue": "landmark", "choice": 2},
+    "review": "Tie each number to the correct audible landmark in a speakable menu. Explain why names or codes alone leave riders guessing. Allow different orders and phrasings. Reject reliance on spelling or a visual cue."
   }
 }

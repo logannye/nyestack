@@ -75,12 +75,12 @@
     "when": "Distinct legitimate requests or workers can update the same state and violate a shared invariant."
   },
   "design-interface": {
-    "distinguish": "Use `model-domain` when the unresolved question is which internal states or transitions are legal.",
+    "distinguish": "Use `model-domain` when the unresolved question is which internal states or transitions are legal. Use `design-user-experience` for the controls and language a person encounters.",
     "evidence": "A caller example, owned state, supported outcomes, and the failure or recovery behavior.",
     "when": "Callers need a new or changed shared API, service boundary, or module contract."
   },
   "design-responsive-interactions": {
-    "distinguish": "Use `measure-performance` for a general benchmark and `validate-workflow` to assess whether first-time users can complete a task.",
+    "distinguish": "Use `measure-performance` for a general benchmark and `validate-workflow` to assess whether first-time users can complete a task. Use `design-user-experience` for the overall flow and presentation.",
     "evidence": "A replay through the user controls showing feedback timing, final state, reachability and recovery on named devices or emulations.",
     "when": "A live interface needs timely, correct feedback or must stay operable across changing input methods, viewport sizes and interruptions."
   },
@@ -98,6 +98,11 @@
     "distinguish": "Use `integrate-jev-api` when the question is how to send the request or validate the reply.",
     "evidence": "The question primitive, supplied state, answer criteria, and caller interpretation for ambiguous evidence.",
     "when": "A TypeSafe Jev System One question must turn scoped evidence into an interpretable typed result."
+  },
+  "design-user-experience": {
+    "distinguish": "Use `design-interface` for APIs, `design-responsive-interactions` for feedback during live changes, `verify-journey` for the actual effect and `validate-workflow` for user success. A spelling correction alone needs ordinary checks.",
+    "evidence": "A concrete design choice tied to the task and a demanding case. For implemented changes, inspect the result and exercise the path in the intended medium. State what remains unobserved.",
+    "when": "Design, implement or critique a human-facing product, including visual hierarchy, navigation, copy, controls, conversation, voice or terminal output."
   },
   "design-verified-core": {
     "distinguish": "Use `map-guarantees` when it is still unclear which paths must preserve the promise.",
@@ -295,7 +300,7 @@
     "when": "External values from an API, import, persisted record, or message must be interpreted by domain logic."
   },
   "validate-workflow": {
-    "distinguish": "Use `verify-developer-docs` for the specific published instructions and `verify-journey` for one product journey.",
+    "distinguish": "Use `verify-developer-docs` for the specific published instructions and `verify-journey` for one product journey. Use `design-user-experience` to design or revise the experience.",
     "evidence": "The cohort, task and starting state, observed completions and failures, and remaining gaps in user evidence.",
     "when": "A first-time user or integrator needs to complete a task or recover from interruption, or a release's effect on user success is being assessed."
   },
@@ -325,7 +330,7 @@
     "distinguish": "Use `reconcile-data` for missing inputs and `assess-impact` for code dependencies. Check both source coverage and replay for a derived dataset."
   },
   "verify-journey": {
-    "distinguish": "Use `test-contract` when the question is whether a test can detect an incorrect outcome.",
+    "distinguish": "Use `test-contract` when the question is whether a test can detect an incorrect outcome. Use `design-user-experience` for how the product presents the action and result.",
     "evidence": "The journey on a known revision, external readback of the effect, and explicit passed, failed or unexercised paths.",
     "when": "An end-to-end feature or integration must produce a real caller-visible effect through its public surface."
   },

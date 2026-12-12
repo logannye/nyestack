@@ -629,3 +629,43 @@ class DerivedDataTests(RecommendationChecks):
                 self.assertEqual(grade["field_mismatches"], [field])
             late = dict(self.review, route_trace=reads[:1] + decisions + reads[1:])
             self.assertEqual(assess(case, answer, late)["selection"], "miss")
+
+
+class ExperienceTests(RecommendationChecks):
+    """Check task constraints mechanically and leave design quality to meaning review."""
+
+    guide = "design-user-experience"
+
+    def fixture(self, name):
+        self.check_named_diagnostics((name,))
+        self.case = self.cases[name]
+        data, = self.case["files"].values()
+        return json.loads(data, object_pairs_hook=unique_fields)
+
+    def test_entry_changes_when_the_code_expires(self):
+        data = self.fixture("matinee")
+        actions = {"valid": "scan", "expired": "desk"}
+        answer = {name: actions[state] for name, state in data["states"].items()}
+        self.assertTrue(set(answer.values()) <= data["panels"].keys())
+        answer["next"] = "Your seat is booked. Show booking 7B at Door 2 because this code has expired."
+        self.check_recommendation(self.case, answer, {"ready": "art", "faded": "shop"})
+
+    def test_clarity_can_preserve_dense_comparisons(self):
+        layouts = self.fixture("slate")["layouts"]
+        needed = {"id", "still", "duration"}
+        eligible = [name for name, visible, fields in layouts if visible >= 3 and needed <= set(fields)]
+        defer, = set().union(*(fields for _, _, fields in layouts)) - needed
+        answer = {"eligible": ",".join(eligible), "defer": defer,
+                  "next": "Keep all three labeled stills together with durations aligned beneath for comparison."}
+        self.check_recommendation(self.case, answer, {"eligible": "B", "defer": "duration"})
+
+    def test_visible_spelling_is_unavailable_in_speech(self):
+        data = self.fixture("echo")
+        options = data["options"]
+        spoken = {"Read": "reed", "Reed": "reed"}
+        cue, = [field for field in ("destination", "landmark")
+                if len({spoken.get(row[field], row[field]) for row in options}) == len(options)]
+        number, = [row["number"] for row in options if row[cue] in data["rider"].split()]
+        answer = {"cue": cue, "choice": number,
+                  "next": "Say one for the lake, two for the mill or three for the park. Read and Reed sound alike."}
+        self.check_recommendation(self.case, answer, {"cue": "code", "choice": 1})

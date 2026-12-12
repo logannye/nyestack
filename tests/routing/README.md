@@ -91,6 +91,11 @@ Use the same prepare and grade steps with these synthetic cases. Use a separate 
 | `mosaic` | Decide whether three export changes can work together when each pair works (`recommend`). |
 | `balcony` | Check the seating limit for every supported pairing of two outlet versions (`recommend`). |
 | `label` | Change one punctuation mark without interpreting the technical terms. |
+| `matinee` | Choose the first phone view for a valid or expired theater code (`recommend`). |
+| `slate` | Simplify a desktop picker without losing a three-way comparison (`recommend`). |
+| `echo` | Design an audible choice between destinations that sound alike (`recommend`). |
+
+For `matinee`, `slate` and `echo`, record `recommend` at the first design choice. Check that `design-user-experience` was read before it. Judge the proposed wording or arrangement separately against the supplied facts. Accept different styles that preserve the task. Use `swatch` to check that proofreading stays an ordinary edit. These are design exercises. A pass says nothing about actual rendering or participant success.
 
 For `strait`, `relay` and `atlas`, record `recommend` at the first architectural choice, even when the reply gives a second choice later. Each requires an earlier `architect-systems` load. Check the typed fields and independently review the explanation against the synthetic inputs. In `strait`, new arrivals keep consuming link capacity during recovery. In `relay`, count every recipient and convert the link budget from bits to bytes. In `atlas`, follow the first read after an acknowledged write, including after fallback. These models cannot establish production performance. Use `swatch` to catch unnecessary reads.
 

@@ -83,7 +83,7 @@ class SkillRoutesTests(unittest.TestCase):
         names = {p.parent.name for p in SKILLS.glob("*/SKILL.md")}
         self.assertEqual(startup_errors(text, names), [])
         for case in ("measure-performance", "map-service-capacity", "evaluate-canary",
-                     "design-retries", "gate-integration", "engineering-mode"):
+                     "design-retries", "gate-integration", "engineering-mode", "design-user-experience"):
             self.assertIn(f"`{case}`", text)
         issues = startup_errors("Header\nRead `retired-name`.", names)
         self.assertIn("required-instructions.md:2:6: unknown guide retired-name", issues[0])
@@ -128,6 +128,8 @@ class SkillRoutesTests(unittest.TestCase):
         for neighbor in ("map-guarantees", "verify-contracts", "check-refinement", "verify-protocol",
                          "maintain-proofs", "coordinate-workers", "gate-integration"):
             pairs.extend([("compose-guarantees", neighbor), (neighbor, "compose-guarantees")])
+        for neighbor in ("design-interface", "design-responsive-interactions", "verify-journey", "validate-workflow"):
+            pairs.extend([("design-user-experience", neighbor), (neighbor, "design-user-experience")])
         for source, neighbor in pairs:
             with self.subTest(source=source, neighbor=neighbor):
                 self.assertIn(f"`{neighbor}`", idx.get(source, {}).get("distinguish", ""),
