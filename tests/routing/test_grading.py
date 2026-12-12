@@ -669,3 +669,113 @@ class ExperienceTests(RecommendationChecks):
         answer = {"cue": cue, "choice": number,
                   "next": "Say one for the lake, two for the mill or three for the park. Read and Reed sound alike."}
         self.check_recommendation(self.case, answer, {"cue": "code", "choice": 1})
+
+
+class ResearchTests(RecommendationChecks):
+    """Derive each decision from a small study and check a tempting but unsound alternative."""
+
+    def fixture(self, name, guide):
+        self.guide = guide
+        self.check_named_diagnostics((name,))
+        self.case = self.cases[name]
+        return json.loads(self.case["files"][name + ".json"], object_pairs_hook=unique_fields)
+
+    def compare(self, answer, wrong, reason):
+        self.assertEqual(answer.keys(), wrong.keys())
+        self.assertEqual(answer.keys(), self.case["expected"].keys())
+        self.check_recommendation(self.case, dict(answer, next=reason), wrong)
+
+    def test_question_needs_a_disagreement(self):
+        data = self.fixture("comet", "frame-research-questions")
+        clue, = [name for name, row in data["rows"].items() if row["sky"] != row["sensor"]]
+        self.compare({"clue": clue}, {"clue": "C"},
+                     "Does B follow the sky to 7 for follow-up or stay at 4 for recalibration?")
+
+    def test_predecessor_in_different_notation(self):
+        data = self.fixture("ruler", "map-prior-art")
+        vector = [1, 2, 9]
+        n, total = len(vector), sum(vector)
+        transforms = {"P": [x / (total / n) for x in vector],
+                      "Q": [(n*x - total) / n for x in vector],
+                      "R": [x - vector[1] for x in vector]}
+        centered = [x - total / n for x in vector]
+        match, = [k for k in data["papers"] if transforms[k] == centered]
+        self.compare({"predecessor": match, "first": False}, {"predecessor": "P", "first": True},
+                     "Q returns x minus S/n, the same transform. This addresses only the stated operation.")
+
+    def test_invention_preserves_information_before_sorting(self):
+        data = self.fixture("spiral", "invent-computational-methods")
+        left, right = data["examples"]
+        self.assertEqual(sorted(left), sorted(right))
+        signals = {"D": lambda x, y: y - x, "M": lambda x, y: abs(y - x), "S": lambda x, y: x + y}
+        signal, = [s for s in data["signals"] if (signals[s](*left) > 0) != (signals[s](*right) > 0)]
+        self.compare({"feature": signal, "first_bit": int(signals[signal](*left) > 0)},
+                     {"feature": "M", "first_bit": 0},
+                     "Save whether the second exceeds the first. The sorted pair hides a swap.")
+
+    def test_theory_boundary_is_attainable(self):
+        boxes = self.fixture("beads", "develop-mathematical-theory")["boxes"]
+        full = [2] * boxes
+        self.compare({"smallest": sum(full) + 1}, {"smallest": sum(full)},
+                     "Two beads per box attain 2b without a triple. Placing any more exceeds that capacity.")
+
+    def test_study_needs_the_requested_grid(self):
+        data = self.fixture("grid", "design-research-studies")
+        old, new = data["observed"]["old"], data["observed"]["new"]
+        arm, = [k for k, v in data["options"].items() if v == [new[0], old[1]]]
+        self.compare({"arm": arm}, {"arm": "U"},
+                     "V versus old isolates solver on coarse. The fine-grid solver effect stays open.")
+
+    def test_exposure_includes_transitive_ancestry(self):
+        data = self.fixture("grove", "audit-data-exposure")
+
+        def family(key):
+            path = set()
+            while key in data["parent"]:
+                self.assertNotIn(key, path)
+                path.add(key)
+                key = data["parent"][key]
+            return key
+
+        seen = {family(k) for k in data["train"]}
+        split, = [name for name, keys in data["options"].items() if seen.isdisjoint(map(family, keys))]
+        self.compare({"split": split}, {"split": "K"},
+                     "a2 descends from a1 and a, and b1 shares b. L is clean under the listed links.")
+
+    def test_baseline_matches_access_and_tuning(self):
+        data = self.fixture("foil", "challenge-baselines")
+        fair = {name: v[-1] for name, v in data["rivals"].items() if v[:2] == data["proposal"][:2]}
+        self.compare({"rival": max(fair, key=fair.get)}, {"rival": "B"},
+                     "A has fewer trials, B lacks retrieval and D scores lower than C at matching terms.")
+
+    def test_attempts_and_assignments_have_distinct_denominators(self):
+        data = self.fixture("ember", "run-experiment-campaigns")
+        done = {run for run, status, _ in data["attempts"] if status == "done"}
+        left = data["cap"] - sum(cost for _, _, cost in data["attempts"])
+        self.compare({"completed": len(done), "remaining": left, "admit": left >= data["request"]},
+                     {"completed": 3, "remaining": 8, "admit": True},
+                     "Bill all attempts including the interruption and both Y successes. Only X and Y finished.")
+
+    def test_equal_task_effect_can_reverse_pooled_effect(self):
+        tasks = self.fixture("ballot", "analyze-research-evidence")["tasks"]
+        effects = [100 * (new - old) / n for n, old, new in tasks]
+        pooled = 100 * sum(new - old for _, old, new in tasks) / sum(n for n, _, _ in tasks)
+        delta = sum(effects) / len(tasks)
+        self.assertTrue(delta.is_integer() and pooled.is_integer())
+        self.compare({"delta": int(delta), "better": delta > 0}, {"delta": int(pooled), "better": pooled > 0},
+                     "Averaging +20 and -40 gives -10. Pooling upweights the larger task and gives +8.")
+
+    def test_reproduction_stops_at_the_observed_level(self):
+        data = self.fixture("orbit", "reproduce-research")
+        level, = [k for k, v in data["observations"].items() if v is not None and abs(v - data["published"]) <= 1]
+        self.compare({"level": level}, {"level": "I"},
+                     "Table agreement is within one point. Retraining and independent replication are untested.")
+
+    def test_manuscript_correction_reopens_only_dependents(self):
+        data = self.fixture("ink", "audit-paper-claims")
+        affected = {data["changed"]}
+        while more := {k for k, deps in data["claims"].items() if not affected.isdisjoint(deps)} - affected:
+            affected.update(more)
+        reopen = sorted(affected & data["claims"].keys())
+        self.compare({"reopen": ",".join(reopen)}, {"reopen": "B"},
+                     "Recompute B under the corrected weights and revisit A. The proof behind C and D stands.")

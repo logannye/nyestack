@@ -79,3 +79,9 @@ jobs:
           python3 -IB "$HOME/.claude/skills/engineering-mode/scripts/try_specialists.py" derived-view > "$arena/claude-view.json"
           cmp "$arena/codex-view.json" "$arena/claude-view.json"
           cat "$arena/codex-view.json"
+          for client in .agents .claude; do
+            dir="$HOME/$client/skills/audit-paper-claims"
+            python3 -IB "$dir/scripts/check_research.py" check "$dir/examples/study.json" "$dir/examples/review.json" > "$arena/$client-research.json"
+          done
+          cmp "$arena/.agents-research.json" "$arena/.claude-research.json"
+          cat "$arena/.agents-research.json"

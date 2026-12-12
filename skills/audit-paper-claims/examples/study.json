@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "artifacts": {"argument": "prefix.md"},
+  "comparisons": {
+    "tasks": {
+      "protocol": "toy-fixed-accuracy-v1",
+      "baseline": "original-v1",
+      "candidate": "revised-v2",
+      "weight": "group",
+      "max_attempts": 3,
+      "record": "attempts.json",
+      "cases": {
+        "a1": {"group": "A", "source": "P"},
+        "a2": {"group": "A", "source": "Q"},
+        "a3": {"group": "A", "source": "R"},
+        "b1": {"group": "B", "source": "S"}
+      }
+    }
+  },
+  "claims": {
+    "table": {"text": "With equal task weights accuracy fell by one sixth.", "uses": ["tasks"]},
+    "abstract": {"text": "The revision did worse on the primary comparison.", "uses": ["table"]},
+    "lemma": {"text": "A block total alone cannot always detect a prefix crossing.", "uses": ["argument"]}
+  }
+}

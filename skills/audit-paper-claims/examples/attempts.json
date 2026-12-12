@@ -1,0 +1,37 @@
+{
+  "plan_sha256": "7ff03894778684df5cc47721414c258dffae792162e83870ca7916ba4e4f35a5",
+  "exposure": {
+    "coverage": "complete",
+    "seen_sources": [
+      "X",
+      "Y"
+    ]
+  },
+  "attempts": [
+    {
+      "arm": "original-v1",
+      "number": 1,
+      "outcome": {
+        "a1": 0,
+        "a2": 0,
+        "a3": 1,
+        "b1": 1
+      }
+    },
+    {
+      "arm": "revised-v2",
+      "number": 1,
+      "outcome": "interrupted"
+    },
+    {
+      "arm": "revised-v2",
+      "number": 2,
+      "outcome": {
+        "a1": 1,
+        "a2": 1,
+        "a3": 1,
+        "b1": 0
+      }
+    }
+  ]
+}
