@@ -63,6 +63,12 @@ class FormalPolicyTests(unittest.TestCase):
         """Deleting or editing any published input selects the proofs; a near-match outside the skill does not."""
         cases = [("skills/verify-contracts/examples/Proof.lean", False, True),
                  ("skills/verify-protocol/examples/Fence.cfg", True, True),
+                 ("skills/compose-guarantees/references/Startup.lean", True, True),
+                 ("skills/compose-guarantees/scripts/predicates.py", False, True),
+                 ("skills/compose-guarantees-notes/SKILL.md", False, False),
+                 ("tests/check_composition_proofs.py", False, True),
+                 ("tests/test_composition.py", True, True),
+                 ("tests/test_formal_policy.py", False, True),
                  ("tests/check_formal_examples.py", False, True),
                  ("examples/verification/formal/Plan.cfg", True, True),
                  ("examples/verification/model/plan_epoch.py", False, True),
@@ -74,6 +80,16 @@ class FormalPolicyTests(unittest.TestCase):
             with self.subTest(path=path):
                 wd, env = self.checkout(path, remove)
                 self.assertEqual(self.decide(wd, env), (0, f"required={str(expected).lower()}"))
+
+    def test_composition_proofs_run_in_unprivileged_formal_job(self):
+        """Cover both push path filters and the Lean invocation in the required PR job."""
+        push = WORKFLOW.split("  push:", 1)[1].split("permissions:", 1)[0]
+        for path in ("skills/compose-guarantees/**", "tests/check_composition_proofs.py",
+                     "tests/test_composition.py", "tests/test_formal_policy.py"):
+            self.assertIn(f"      - '{path}'", push.splitlines())
+        self.assertIn("permissions:\n  contents: read\n\njobs:", WORKFLOW)
+        run = WORKFLOW.rsplit("if: steps.scope.outputs.required == 'true'", 1)[1]
+        self.assertIn('          python3 -B tests/check_composition_proofs.py --lean "$lean"', run.splitlines())
 
     def test_unrelated_skip_requires_all_three_exact_ids(self):
         """A stale head, stale base or swapped checkout must fail before any skip receipt is emitted."""

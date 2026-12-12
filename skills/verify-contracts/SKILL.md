@@ -23,6 +23,8 @@ Check that intended inputs satisfy the assumptions and that the cases the promis
 
 ## Connect the obligations
 
+When several owners or versions establish one result, use `compose-guarantees` to check that the local claims suffice together, including during rollout.
+
 For each component assumption, identify who establishes it and when. A caller may prove a precondition, a boundary may validate it and reject invalid input, or the system may depend on an external guarantee. Show how the component guarantees imply the original promise. For a loop, identify what holds initially, what each iteration preserves, and why exit gives the result. If termination is promised, establish progress. For a protocol, identify actual atomic steps and the scheduling or delivery assumptions needed for progress.
 
 Expose dependencies that could change the conclusion, such as a database isolation level, fixed-width arithmetic, or a trusted library contract. Choose the smallest faithful scope. Keep uncovered paths and unproved obligations visible.

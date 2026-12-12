@@ -35,7 +35,7 @@
     "when": "A consequential change needs independent scrutiny across plausible failure modes."
   },
   "check-refinement": {
-    "distinguish": "Use `compare-designs` when choosing between alternatives with different tradeoffs.",
+    "distinguish": "Use `compare-designs` when choosing between alternatives with different tradeoffs. Use `compose-guarantees` to establish a guarantee across separately owned components.",
     "evidence": "Matched inputs or histories with old and new observations, allowed differences, and unexplained divergences.",
     "when": "A replacement or optimization must preserve an existing observable contract."
   },
@@ -49,13 +49,18 @@
     "evidence": "A common workload or decision criterion, results for the incumbent and alternatives, and a justified choice or unresolved tradeoff.",
     "when": "There are multiple credible designs with a consequential tradeoff and evidence could change the selection."
   },
+  "compose-guarantees": {
+    "distinguish": "Use `map-guarantees` to inventory writers, `coordinate-workers` for assignments, `verify-contracts` for an individual theorem, `check-refinement` for one replacement, `verify-protocol` for interleavings, `maintain-proofs` for changed premises and `gate-integration` for acceptance.",
+    "evidence": "A check of the shared promise on the combination, the premises each owner supplies, a joint counterexample and an allowed neighbor, with assumptions and unresolved links.",
+    "when": "Several components, owners or versions must jointly uphold one promise, even when their separate checks pass. Includes competing resource reservations and circular progress assumptions."
+  },
   "compose-system-one-workflows": {
     "distinguish": "Use `design-system-one-questions` for the primitive and answer contract of one question.",
     "evidence": "The typed decision flow, ownership of authority, and observed ambiguous or failed paths.",
     "when": "Several TypeSafe Jev questions or readings determine one application decision or action."
   },
   "coordinate-workers": {
-    "distinguish": "Use `allocate-work` when the decision is which initiatives to start.",
+    "distinguish": "Use `allocate-work` when the decision is which initiatives to start. Use `compose-guarantees` to agree on the shared invariant before assigning dependent work.",
     "evidence": "A brief per worker with its scope, skills and checks, and a handoff reconciling results at the integration point when applicable.",
     "when": "Separate workers own parts of the same change, investigation, or review, or the builder must size the worker pool."
   },
@@ -135,7 +140,7 @@
     "when": "A builder needs one checkpoint across selected workstreams to resolve decisions or unblock dependent work."
   },
   "gate-integration": {
-    "distinguish": "Use `qualify-release` to establish what those results cover in a built release artifact. A passing branch is insufficient for a combined revision.",
+    "distinguish": "Use `qualify-release` to establish what those results cover in a built release artifact. A passing branch is insufficient for a combined revision. Use `compose-guarantees` to define the joint check when local receipts can all pass on a broken system.",
     "evidence": "The head, base and combined revision or artifact, required check results, missing evidence, and a supported gate decision.",
     "when": "Claims of integration readiness or mergeability depend on checks for the exact combination of changes."
   },
@@ -150,12 +155,12 @@
     "when": "Concurrent workers share mutable queues, stores, ports, test data, or processes beyond their source checkout."
   },
   "maintain-proofs": {
-    "distinguish": "Use `verify-contracts` when establishing the guarantee and its proof strategy for the first time.",
+    "distinguish": "Use `verify-contracts` when establishing the guarantee and its proof strategy for the first time. Use `compose-guarantees` to recompute dependencies across separately owned promises.",
     "evidence": "The affected premises and proof obligations, rerun evidence, and the conclusion that survives the change.",
     "when": "Code, configuration, callers, tools, or storage semantics changed after a guarantee was formally checked."
   },
   "map-guarantees": {
-    "distinguish": "Use `design-verified-core` to isolate a particular critical decision once its paths are understood.",
+    "distinguish": "Use `design-verified-core` to isolate a particular critical decision once its paths are understood. Use `compose-guarantees` to check a joint obligation across owners.",
     "evidence": "A guarantee-to-path map with enforcement points, supporting evidence, and uncovered routes.",
     "when": "A subsystem promise needs to be traced across every implementation path and assumption that can affect it."
   },
@@ -270,7 +275,7 @@
     "when": "A first-time user or integrator needs to complete a task or recover from interruption, or a release's effect on user success is being assessed."
   },
   "verify-contracts": {
-    "distinguish": "Use `maintain-proofs` to reassess an existing proof after a premise changes.",
+    "distinguish": "Use `maintain-proofs` to reassess an existing proof after a premise changes. Use `compose-guarantees` to show that separate proofs imply an end-to-end promise.",
     "evidence": "A precise contract, obligations, verified implementation or model and controls, with the claimed scope.",
     "when": "A caller-visible guarantee needs a proof or verification plan linking its stated assumptions to the implementation."
   },
@@ -285,7 +290,7 @@
     "when": "An end-to-end feature or integration must produce a real caller-visible effect through its public surface."
   },
   "verify-protocol": {
-    "distinguish": "Use `design-retries` for the identity and effect of one retried operation and `design-concurrency` for competing distinct operations.",
+    "distinguish": "Use `design-retries` for the identity and effect of one retried operation and `design-concurrency` for competing distinct operations. Use `compose-guarantees` to combine assumptions from several owners.",
     "evidence": "Explicit protocol states and assumptions, checked schedules or model bounds, and any adapter behavior still unverified.",
     "when": "A multi-step protocol must preserve safety or progress across interleavings, message loss, crashes, or ownership transfer."
   }

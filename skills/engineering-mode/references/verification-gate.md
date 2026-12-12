@@ -96,3 +96,7 @@ Try the [installed settings example](verification-quickstart.md) to see an indep
 JSON inputs are limited to one MiB each. File names from Git and reported matching paths each have an eight MiB limit. There are limits of four million glob comparisons and 4,096 obligations per decision. A bound violation reports an error. The tool neither drops matches nor claims partial verification. These bounds do not establish distributed throughput, liveness, or correctness of a consuming service.
 
 From the NyeStack repository, run `python3 -B -m unittest discover -s tests -p test_verification_gate.py`. The suite exercises a real combined commit and a linked worktree, deletion, a changed manifest, additive assignments, unchanged-code stale results, incorrect artifact and issuer, missing and duplicate results, and legitimate acceptance.
+
+## Compose several guarantees
+
+For a shared guarantee, use the [contract registry](../../compose-guarantees/references/contracts.md) with a protected joint observer. A trusted base containing `.nyestack/contracts.json` requires the matching installed `compose-guarantees` skill. The planner expands the affected contracts and adds their premises. For each required receipt pass an additional `--evidence FILE` containing the exact typed observation. Check origins and reports independently. Projects without this registry retain the original receipt protocol.

@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 59 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 60 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
 
@@ -77,7 +77,7 @@ The skills CLI requires Node.js 22.20 or later and Git. Choose a personal instal
 
 ### Install globally for Codex and Claude Code
 
-Run this once to install all 59 skills for both agents. Rerun it to update the collection from GitHub.
+Run this once to install all 60 skills for both agents. Rerun it to update the collection from GitHub.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
@@ -138,6 +138,10 @@ $engineering-mode Design a Jev workflow that matches a library request to
 an archive entry. Allow an unmatched request, keep permissions in code,
 and show how we would evaluate costly misroutes before enabling it.
 
+$compose-guarantees Three services each start once their dependencies are
+ready. Check the combined startup configuration, show how it can stall
+and give each owner a contract that prevents the stall.
+
 $verify-contracts Verify that retrying a completed import with the same key
 cannot create another batch. Distinguish proved behavior from test coverage.
 
@@ -161,7 +165,7 @@ they need from me, the options, and which releases those options affect.
 
 Each skill is a Markdown instruction file. Your agent supplies the execution tools and uses the target repository’s commands and permissions. A proof needs a stated property, an appropriate verifier, and evidence linking it to the code. A release needs evidence for the integration revision and the release stage you asked about.
 
-If you're starting a high-stakes feature, try `map-guarantees` first. Say what a customer should always be able to count on and find the code paths that could break that promise. When two agents change those paths, use `check-refinement` to see whether their versions still work together. At release time, `qualify-release` helps you answer a different question. Does the evidence still apply to the exact package and configuration you're about to ship?
+If you're starting a high-stakes feature, try `map-guarantees` first. Say what a customer should always be able to count on and find the code paths that could break that promise. When two agents change those paths, use `check-refinement` to see whether their versions still work together. Use [compose-guarantees](skills/compose-guarantees/references/contracts.md) when the product depends on several local promises holding together. At release time, `qualify-release` helps you answer a different question. Does the evidence still apply to the exact package and configuration you're about to ship?
 
 For teams increasing agent concurrency, the [agent throughput guide](docs/agent-throughput.md) explains the Grok Bot practices, shows how to apply them to one feature, and gives a pilot for measuring first-pass acceptance and escaped defects.
 
@@ -256,6 +260,7 @@ The [fleet guide](docs/fleet-guide.md) follows a search service from a disputed 
 | Skill | Use it to |
 |---|---|
 | [map-guarantees](skills/map-guarantees/SKILL.md) | Find every route that can affect a promised behavior and record its evidence or open obligations. |
+| [compose-guarantees](skills/compose-guarantees/SKILL.md) | Check that local contracts jointly establish a shared promise, including resource budgets and progress during upgrades. |
 | [design-verified-core](skills/design-verified-core/SKILL.md) | Isolate a critical decision so its implementation can be verified and its assumptions identified. |
 | [certify-results](skills/certify-results/SKILL.md) | Design a small checker for a witness supplied by a solver, optimizer, or other result producer. |
 | [verify-protocol](skills/verify-protocol/SKILL.md) | Check what can go wrong across retries, crashes, and conflicting operations, and what progress requires. |

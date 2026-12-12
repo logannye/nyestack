@@ -21,6 +21,33 @@
           }
         ]
       }
+    },
+    {
+      "id": "source-coverage",
+      "paths": [
+        "skills/*",
+        "examples/*",
+        ".nyestack/*",
+        ".github/workflows/*",
+        "tests/check_composition_proofs.py",
+        "tests/test_composition*.py"
+      ],
+      "skills": [
+        "compose-guarantees",
+        "gate-integration"
+      ],
+      "stages": {
+        "merge": [
+          {
+            "id": "classified-paths",
+            "issuer": "nyestack-base-verifier"
+          },
+          {
+            "id": "lint-bytes",
+            "issuer": "nyestack-base-verifier"
+          }
+        ]
+      }
     }
   ]
 }
