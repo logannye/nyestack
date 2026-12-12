@@ -5,6 +5,8 @@ description: Design or revise an API, service boundary, or shared module by work
 
 # Design from the caller's side
 
+For the controls, wording and flow a person uses, open `design-user-experience`.
+
 Trace a current or intended caller from the action it wants to perform to the outcome it needs to distinguish. Find the owner of each durable fact. Note existing compatibility commitments and where independently deployed callers might learn about errors late.
 
 When several callers repeat the same workaround, reopen ownership. Sketch the API as if the requirement had existed from the start. Compare the same normal and recovery calls before and after. Move a decision to its owner only if the callers can actually stop making it. Even a single-caller adapter may need to retain a buffer, release a resource, support rollback or translate an older contract. Identify where each responsibility survives before deleting it.
