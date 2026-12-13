@@ -955,6 +955,38 @@ class ResearchTests(RecommendationChecks):
                      "Test multiples 4, 8, 12 and split the remaining four at all three cuts. "
                      "Five tests in batches of k and 5-k give at most (k+1)(6-k) <= 12 outcomes.")
 
+    def test_logarithm_at_the_boundary_of_a_power_estimate(self):
+        data = self.fixture("basalt", "prove-uniform-bounds")
+        powers = [q - 2 * data["p"] for q in data["q"]]
+        self.assertEqual(powers, [0, 1])
+        # At h = exp(-k) the two envelopes become k and k exp(-k).
+        self.compare({"first": "undetermined", "second": "bounded"},
+                     {"first": "diverges", "second": "undetermined"},
+                     "Take Z=h^4. The first permits both ratio 1 and log(1/h). "
+                     "For the second, h log(1/h) tends to zero and is bounded on the stated interval.")
+
+    def test_an_excited_mode_can_be_invisible_to_the_probe(self):
+        data = self.fixture("cello", "analyze-quantum-spectra")
+        matrix = data["H"]
+        modes = [(0, [1, 0, 0]), (2, [0, 1, -1]), (8, [0, 1, 1])]
+
+        def dot(x, y):
+            return sum(a * b for a, b in zip(x, y))
+
+        for energy, v in modes:
+            self.assertEqual([dot(row, v) for row in matrix], [energy * x for x in v])
+        kept = [v for energy, v in modes if 0 < energy <= data["cutoff"]]
+
+        def weight(name):
+            total = sum(Fraction(dot(data[name], v)**2, dot(v, v)) for v in kept)
+            self.assertEqual(total.denominator, 1)
+            return total.numerator
+
+        self.compare({"count": len(kept), "weight": weight("probe"), "alternate": weight("alternate")},
+                     {"count": 0, "weight": 2, "alternate": 1},
+                     "The endpoint retains the antisymmetric mode. The first excited component is "
+                     "symmetric, whereas the second is the whole unnormalized antisymmetric mode.")
+
     def test_fitted_pattern_can_survive_the_first_new_case(self):
         data = self.fixture("quill", "discover-conjectures")
         rows = dict(data["rows"])

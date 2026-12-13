@@ -117,3 +117,7 @@ jobs:
           done
           cmp "$arena/.agents-balance.json" "$arena/.claude-balance.json"
           cat "$arena/.agents-balance.json"
+          for client in .agents .claude; do
+            python3 -IB "$GITHUB_WORKSPACE/tests/test_spectral_weight.py" \
+              --skills "$HOME/$client/skills"
+          done

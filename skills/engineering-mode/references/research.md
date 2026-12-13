@@ -64,7 +64,11 @@ For a learned solver, check a manufactured solution before attributing a discrep
 | Can we trust this conditional probability? | `validate-probabilistic-inference` | Conditioning, independent reference, approximation error, predictive checks and sensitivity of the action. |
 | How much information is needed or available? | `apply-information-theory` | Joint law, side information, error criterion, units, converse and achievable code. |
 | Can any algorithm solve this problem with less work? | `prove-complexity-bounds` | Access model, cost and error budgets, matching strategy, obstruction and unresolved gap. |
+| Is one bound valid as the mesh, cutoff or volume changes? | `prove-uniform-bounds` | Common family, order of limits, upper and lower estimates, and the first loss of uniformity. |
+| Which energies can this quantum probe see? | `analyze-quantum-spectra` | Operator and domain, symmetry sector, vacuum subtraction, spectral window and weight or enclosure. |
 | Which patterns in these examples deserve a proof? | `discover-conjectures` | Bounded search, frozen alternatives, active premises, counterexamples and remaining proof obligations. |
+
+For a [spectral signal under refinement](spectral-weight.md), first compute the weight seen by the chosen probe. Then ask whether the same estimate survives along a single matched family. State separately what has been proved for that family and whether its physical matching has been established. Use `test-scaling-laws` for forecasts from data.
 
 For a learning lower bound, start with the risk guarantee. If the argument depends on distinguishing two worlds, bound what the observations reveal about them. If obtaining observations itself costs queries, check that the bound allows the same adaptive access as the learner. A sampler approximating the proposed learner needs its own check against the intended conditional law.
 

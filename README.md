@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 104 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 106 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
 
@@ -109,7 +109,7 @@ The skills CLI requires Node.js 22.20 or later and Git. Choose a personal instal
 
 ### Install globally for Codex and Claude Code
 
-Run this once to install all 104 skills for both agents. Rerun it to update the collection from GitHub.
+Run this once to install all 106 skills for both agents. Rerun it to update the collection from GitHub.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
@@ -344,7 +344,18 @@ For a learned solver with uncertain reference densities, the [mass balance check
 | [validate-probabilistic-inference](skills/validate-probabilistic-inference/SKILL.md) | Check posterior computation, predictive uncertainty and decisions. |
 | [apply-information-theory](skills/apply-information-theory/SKILL.md) | Derive information limits and construct codes under the same assumptions. |
 | [prove-complexity-bounds](skills/prove-complexity-bounds/SKILL.md) | Prove upper and lower bounds and audit reductions. |
+| [prove-uniform-bounds](skills/prove-uniform-bounds/SKILL.md) | Track powers, logarithms and constants to see whether an estimate survives refinement. |
+| [analyze-quantum-spectra](skills/analyze-quantum-spectra/SKILL.md) | Separate a Hamiltonian’s low energies from the weight a particular probe places there. |
 | [discover-conjectures](skills/discover-conjectures/SKILL.md) | Search for conjectures and challenge them on separate examples. |
+
+**Check two common gaps in a proof.** The first example tracks a ratio whose denominator vanishes. Its upper estimate loses four powers of the spacing. The second has a low excited mode with zero weight in the chosen probe. Run both from the repository root with Python 3.10 or newer.
+
+```sh
+python3 -IB skills/prove-uniform-bounds/scripts/bounds.py skills/prove-uniform-bounds/examples/example.json
+python3 -IB skills/analyze-quantum-spectra/scripts/spectrum.py skills/analyze-quantum-spectra/examples/example.json
+```
+
+Both commands accept `-` for JSON on standard input. Read the conclusion in the returned JSON. A successful calculation can leave the proposed bound open. For a [worked example across scales](skills/engineering-mode/references/spectral-weight.md), compare a sequence of probes with the same spectral gap and different low-energy weight.
 
 Try the [conjecture search](skills/discover-conjectures/references/search.md) from the repository root. Two rules fit six examples. A separate case breaks one, and a Lean proof establishes an equivalence for the other across all natural numbers.
 

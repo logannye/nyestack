@@ -1,4 +1,4 @@
-<!-- nyestack:required-begin v1 policy new line dcd1c653f42ec1f2f5cef606a94527f6ee77e3d2e45fa0bcb4cbfede1583d69b -->
+<!-- nyestack:required-begin v1 policy new line 1c079da117431d96c0f6890bcd94a3f72f1d107325dbb5887b0765e58f0203ec -->
 ## Required NyeStack engineering practice
 
 - Identify the caller-visible outcome, authorized scope and acceptance evidence. For one clear engineering decision, open the specialist directly. For multi-stage work or an unclear route, open `engineering-mode` first. Read each applicable `SKILL.md` in full or invoke it through the client before the decision, even for small changes. Carry out its checks. Use ordinary project checks when no specialist applies.
@@ -13,6 +13,7 @@
 - For ML studies use `study-training-dynamics` for optimizer behavior, `test-scaling-laws` for extrapolation, `test-model-mechanisms` for internal circuits, `validate-benchmarks` for score validity and `evaluate-reasoning-agents` for model versus scaffold effects.
 - Use `design-representations` for encodings and symmetries, `study-generative-models` for generator distributions, likelihood and sample coverage, `study-post-training` for tuning on feedback and `study-data-value` for the contribution of training data.
 - Use `identify-causal-effects` for intervention effects, `evaluate-sequential-decisions` for policy value and control, `stress-test-generalization` for distribution shifts and `validate-scientific-ml` for learned solvers and physical validity.
+- Use `prove-uniform-bounds` for analytic estimates that must hold across scales or a family of systems. Use `analyze-quantum-spectra` for Hamiltonian spectra, energy projections and observable spectral weight.
 - For mathematical research use `develop-learning-theory` for generalization guarantees, `validate-probabilistic-inference` for posterior or predictive calculations, `apply-information-theory` for information and coding limits, `prove-complexity-bounds` for computational lower or upper bounds and `discover-conjectures` to find and challenge patterns in examples.
 - For missing, duplicated or misassigned source units use `reconcile-data`. For cached or incremental results use `verify-incremental-computation`. Load both only when checking both intake and reuse.
 - For low-level decisions use `verify-memory-safety` for ownership, `verify-atomics` for shared-memory ordering, `verify-failure-atomicity` for crash consistency, `enforce-authority` for permissions and `protect-data-flow` for disclosure. Use `design-algorithms` for algorithm choice, `verify-numerics` for numeric fidelity and `optimize-kernels` for a measured hot path.

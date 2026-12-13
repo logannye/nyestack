@@ -9,6 +9,8 @@ Write the proposed result with its domain, quantifiers in order, assumptions and
 
 If the statement is still hidden in examples, use `discover-conjectures` to separate rival patterns. For a bound, identify the constrained resource. Use `develop-learning-theory` for labeled samples, `apply-information-theory` for information and `prove-complexity-bounds` for computation. Use `validate-probabilistic-inference` to check a posterior used in the argument.
 
+When one constant must survive a changing cutoff, use [uniform estimates](../prove-uniform-bounds/SKILL.md). For a quantum Hamiltonian use [spectral analysis](../analyze-quantum-spectra/SKILL.md) to distinguish an eigenvalue from its weight in a specified vector. A family of such weights can require both checks.
+
 ## Work from both ends
 
 Test the smallest legal cases, degenerate inputs, equality and limiting regimes. Look for a pair of indistinguishable inputs requiring different outputs, a symmetry the claim breaks or a parameter that makes the claimed bound vacuous. Verify that a proposed witness satisfies every premise. Recheck numerical leads by exact calculation or a justified enclosure.

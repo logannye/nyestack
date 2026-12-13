@@ -4,6 +4,11 @@
     "evidence": "An admitted set with resource totals, deferred work and the condition that would change the choice.",
     "when": "Several worthwhile initiatives compete for scarce review, compute, or delivery time."
   },
+  "analyze-quantum-spectra": {
+    "when": "A quantum Hamiltonian, energy gap, resolvent or projected observable must be interpreted for a specified state or sector.",
+    "evidence": "Operator domain, sector and vacuum convention, window endpoints, spectral support and weight, and explicit truncation limits.",
+    "distinguish": "Use `prove-uniform-bounds` for a constant across a family, `verify-numerics` for arithmetic fidelity and `develop-mathematical-theory` for general proofs."
+  },
   "analyze-research-evidence": {
     "when": "Interpret research results under uncertainty, selection, weighting or dependence.",
     "evidence": "Primary contrast, denominators, uncertainty at the target unit, sensitivity and supported conclusion.",
@@ -157,7 +162,7 @@
   "develop-mathematical-theory": {
     "when": "A scientific conjecture needs a proof, sharp bound or counterexample.",
     "evidence": "A quantified statement, assumptions, construction or disproof, and remaining gaps.",
-    "distinguish": "Use `verify-contracts` for a formal software obligation and `map-prior-art` for priority. Use `discover-conjectures` to generate and falsify hypotheses from examples."
+    "distinguish": "Use `verify-contracts` for a formal software obligation and `map-prior-art` for priority. Use `discover-conjectures` to generate and falsify hypotheses from examples. Use `prove-uniform-bounds` for estimates across scales and `analyze-quantum-spectra` for quantum spectral weight."
   },
   "diagnose-defect": {
     "distinguish": "Use `measure-performance` to compare options, `partition-failures` for separate reproductions and `prevent-recurrence` for a repeated class of defects.",
@@ -322,7 +327,12 @@
   "prove-complexity-bounds": {
     "when": "A resource bound, optimality argument or hardness reduction must cover a class of algorithms.",
     "evidence": "Access model, cost and error budgets, matching strategy, obstruction and unresolved gap.",
-    "distinguish": "Use `design-algorithms` for an implementation choice and `apply-information-theory` for information in a transcript."
+    "distinguish": "Use `design-algorithms` for an implementation choice and `apply-information-theory` for information in a transcript. Use `prove-uniform-bounds` to track dependence on a regulator."
+  },
+  "prove-uniform-bounds": {
+    "when": "A single analytic estimate must hold as a cutoff, volume, resolution or other parameter varies.",
+    "evidence": "Quantifiers, a shared family, rate and constant dependencies, a valid denominator bound, the first loss and any gap to the target.",
+    "distinguish": "Use `test-scaling-laws` for extrapolating measurements, `prove-complexity-bounds` for algorithmic resources and `develop-mathematical-theory` for general proofs. Use `analyze-quantum-spectra` to establish the spectral input."
   },
   "qualify-agent-workflows": {
     "distinguish": "Use `qualify-release` when judging a specific artifact. Use `run-experiment-campaigns` to account for a scientific search. Use `evaluate-reasoning-agents` to attribute a model or scaffold gain.",
@@ -422,7 +432,7 @@
   "test-scaling-laws": {
     "when": "A quality forecast or compute allocation depends on extrapolating a learning curve.",
     "evidence": "Competing fits, held-out scale predictions, residuals and the decision that survives uncertainty.",
-    "distinguish": "Use `analyze-research-evidence` for general inference and `measure-performance` for measured costs."
+    "distinguish": "Use `analyze-research-evidence` for general inference and `measure-performance` for measured costs. Use `prove-uniform-bounds` to prove a rate across the whole family."
   },
   "test-simulation-fidelity": {
     "distinguish": "Use `test-contract` when judging the regression test itself. Use `validate-scientific-ml` to test a learned solver or physical law.",
@@ -502,7 +512,7 @@
   "verify-numerics": {
     "when": "A representation, rounding mode, tolerance or reduction order can change a result or decision.",
     "evidence": "An independent reference and a bound or tested error including threshold-adjacent decisions.",
-    "distinguish": "Use `verify-contracts` for the theorem and implementation link. Use `validate-probabilistic-inference` to check posterior approximations."
+    "distinguish": "Use `verify-contracts` for the theorem and implementation link. Use `validate-probabilistic-inference` to check posterior approximations. Use `analyze-quantum-spectra` for the spectral question itself."
   },
   "verify-protocol": {
     "distinguish": "Use `design-retries` for the identity and effect of one retried operation and `design-concurrency` for competing distinct operations. Use `compose-guarantees` to combine assumptions from several owners. Use `verify-atomics` when the question concerns atomic visibility.",
