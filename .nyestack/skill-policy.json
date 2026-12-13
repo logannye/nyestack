@@ -361,7 +361,10 @@
         "skills/prove-uniform-bounds/*",
         "tests/test_uniform_bounds.py",
         "skills/engineering-mode/references/spectral-weight.md",
-        "tests/test_spectral_weight.py"
+        "tests/test_spectral_weight.py",
+        "skills/engineering-mode/references/lattice-checks.md",
+        "tests/test_physics_tools.py",
+        "skills/calibrate-lattice-models/scripts/one_link.py"
       ],
       "check": "handoff"
     },
@@ -371,7 +374,10 @@
         "skills/analyze-quantum-spectra/*",
         "tests/test_quantum_spectra.py",
         "skills/engineering-mode/references/spectral-weight.md",
-        "tests/test_spectral_weight.py"
+        "tests/test_spectral_weight.py",
+        "skills/engineering-mode/references/lattice-checks.md",
+        "tests/test_physics_tools.py",
+        "skills/calibrate-lattice-models/scripts/one_link.py"
       ],
       "check": "handoff"
     },
@@ -474,6 +480,49 @@
       "skill": "prepare-research-submissions",
       "paths": [
         "skills/prepare-research-submissions/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "calibrate-lattice-models",
+      "paths": [
+        "skills/calibrate-lattice-models/*",
+        "tests/test_lattice_match.py",
+        "skills/engineering-mode/references/lattice-checks.md",
+        "tests/test_physics_tools.py"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "audit-fermion-algebra",
+      "paths": [
+        "skills/audit-fermion-algebra/*",
+        "tests/test_fermions.py",
+        "skills/engineering-mode/references/lattice-checks.md",
+        "tests/test_physics_tools.py",
+        "skills/calibrate-lattice-models/scripts/one_link.py"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "check-field-reconstruction",
+      "paths": [
+        "skills/check-field-reconstruction/*",
+        "tests/test_reflection.py",
+        "skills/engineering-mode/references/lattice-checks.md",
+        "tests/test_physics_tools.py",
+        "skills/calibrate-lattice-models/scripts/one_link.py"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "identify-quantum-subsystems",
+      "paths": [
+        "skills/identify-quantum-subsystems/*",
+        "tests/test_subsystems.py",
+        "skills/engineering-mode/references/lattice-checks.md",
+        "tests/test_physics_tools.py",
+        "skills/calibrate-lattice-models/scripts/one_link.py"
       ],
       "check": "handoff"
     }

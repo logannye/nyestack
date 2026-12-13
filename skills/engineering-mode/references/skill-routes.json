@@ -7,7 +7,7 @@
   "analyze-quantum-spectra": {
     "when": "A quantum Hamiltonian, energy gap, resolvent or projected observable must be interpreted for a specified state or sector.",
     "evidence": "Operator domain, sector and vacuum convention, window endpoints, spectral support and weight, and explicit truncation limits.",
-    "distinguish": "Use `prove-uniform-bounds` for a constant across a family, `verify-numerics` for arithmetic fidelity and `develop-mathematical-theory` for general proofs."
+    "distinguish": "Use `prove-uniform-bounds` for a constant across a family, `verify-numerics` for arithmetic fidelity and `develop-mathematical-theory` for general proofs. Use `audit-fermion-algebra` for occupation signs and `check-field-reconstruction` for reflected norms and relativistic locality."
   },
   "analyze-research-evidence": {
     "when": "Interpret research results under uncertainty, selection, weighting or dependence.",
@@ -17,7 +17,7 @@
   "apply-information-theory": {
     "when": "A coding rate, channel or limit on what can be inferred depends on information available to each participant.",
     "evidence": "Joint law, side information, error criterion, units, converse and achievable code.",
-    "distinguish": "Use `prove-complexity-bounds` for computational resources and `protect-data-flow` to decide permitted disclosure. Use `study-generative-models` to compare delivered distributions."
+    "distinguish": "Use `prove-complexity-bounds` for computational resources and `protect-data-flow` to decide permitted disclosure. Use `study-generative-models` to compare delivered distributions. Use `identify-quantum-subsystems` to test a proposed tensor factorization."
   },
   "architect-systems": {
     "distinguish": "Use `map-service-capacity` for sizing a fixed layout, `measure-performance` for a measured gain and `enforce-architecture` to enforce a chosen boundary. Use `compare-designs` to evaluate defined alternatives on a common workload. Use `engineer-databases` for the storage mechanism behind a promise.",
@@ -39,6 +39,11 @@
     "evidence": "A lineage and exposure history, shortest overlap path, uncertainty and confirmation options.",
     "distinguish": "Use `protect-data-flow` for confidentiality and `reconcile-data` for source coverage. Use `validate-benchmarks` to assess what the score measures. Use `review-research-ethics` for permitted study uses and `enforce-authority` for permission at the operation."
   },
+  "audit-fermion-algebra": {
+    "when": "Fermionic signs, anticommutation, particle-hole maps or projections onto a particle sector affect a calculation.",
+    "evidence": "Mode order, signs, intermediate sectors, leakage and a transition witness.",
+    "distinguish": "Use `analyze-quantum-spectra` for energy projections and `identify-quantum-subsystems` for observable algebras defining a split."
+  },
   "audit-paper-claims": {
     "when": "A paper, figure, theorem or abstract needs a claim-by-claim evidence audit.",
     "evidence": "Link claims to support, conflicting evidence and dependent text, with warranted corrections.",
@@ -48,6 +53,11 @@
     "distinguish": "Use `prevent-recurrence` when a recurring mistake needs a safeguard.",
     "evidence": "A repeatable transformation, independently checked output, and observed behavior on a genuine exception.",
     "when": "The same mechanical edit or derived artifact must be reproduced across consumers or versions."
+  },
+  "calibrate-lattice-models": {
+    "when": "Physical matching, a line of constant physics or a renormalization step across lattice regulators is in question.",
+    "evidence": "Scale and clock, running couplings, joint path, independent readings and propagated errors.",
+    "distinguish": "Use `prove-uniform-bounds` for estimates on a specified family and `check-field-reconstruction` for continuum field axioms."
   },
   "certify-results": {
     "distinguish": "Use `verify-protocol` when safety depends on the sequence of events.",
@@ -68,6 +78,11 @@
     "when": "A scientific result, paper or rebuttal needs independent review for correctness, novelty, significance or competing explanations.",
     "evidence": "Ranked objections, decisive tests, defensible revisions and remaining disagreement for the exact claims.",
     "distinguish": "Use `audit-paper-claims` for evidence traceability, `map-prior-art` for one precedent and `challenge-change` for an engineering diff."
+  },
+  "check-field-reconstruction": {
+    "when": "Euclidean reflection positivity, field reconstruction, spacetime locality or a shared relativistic causal cone must be justified.",
+    "evidence": "Reflected form or witness, reconstruction hypotheses, locality and common causal structure.",
+    "distinguish": "Use `calibrate-lattice-models` for matching the regulated family and `analyze-quantum-spectra` for observable energy weights."
   },
   "check-refinement": {
     "distinguish": "Use `compare-designs` when choosing between alternatives with different tradeoffs. Use `compose-guarantees` to establish a guarantee across separately owned components. Use `design-algorithms` when the question concerns the choice and cost of an algorithm.",
@@ -239,6 +254,11 @@
     "evidence": "Target intervention, graph, identifying assumptions and effect or bounds.",
     "distinguish": "Use `design-research-studies` for the study plan and `evaluate-sequential-decisions` for a policy over time."
   },
+  "identify-quantum-subsystems": {
+    "when": "A proposed tensor split, choice of physical subalgebras or relational definition of quantum subsystems must be justified.",
+    "evidence": "Commutants, centers, joint generation and residual ambiguity under factorization changes.",
+    "distinguish": "Use `audit-fermion-algebra` for occupation signs and `apply-information-theory` for coding and information limits."
+  },
   "integrate-jev-api": {
     "distinguish": "Use `compose-system-one-workflows` when valid readings must be composed into an application decision.",
     "evidence": "A replayable request and validated typed response, with explicit unavailable and malformed-response behavior.",
@@ -332,7 +352,7 @@
   "prove-uniform-bounds": {
     "when": "A single analytic estimate must hold as a cutoff, volume, resolution or other parameter varies.",
     "evidence": "Quantifiers, a shared family, rate and constant dependencies, a valid denominator bound, the first loss and any gap to the target.",
-    "distinguish": "Use `test-scaling-laws` for extrapolating measurements, `prove-complexity-bounds` for algorithmic resources and `develop-mathematical-theory` for general proofs. Use `analyze-quantum-spectra` to establish the spectral input."
+    "distinguish": "Use `test-scaling-laws` for extrapolating measurements, `prove-complexity-bounds` for algorithmic resources and `develop-mathematical-theory` for general proofs. Use `analyze-quantum-spectra` to establish the spectral input. Use `calibrate-lattice-models` for existence of a common fit among supplied lattice runs."
   },
   "qualify-agent-workflows": {
     "distinguish": "Use `qualify-release` when judging a specific artifact. Use `run-experiment-campaigns` to account for a scientific search. Use `evaluate-reasoning-agents` to attribute a model or scaffold gain.",

@@ -66,7 +66,13 @@ For a learned solver, check a manufactured solution before attributing a discrep
 | Can any algorithm solve this problem with less work? | `prove-complexity-bounds` | Access model, cost and error budgets, matching strategy, obstruction and unresolved gap. |
 | Is one bound valid as the mesh, cutoff or volume changes? | `prove-uniform-bounds` | Common family, order of limits, upper and lower estimates, and the first loss of uniformity. |
 | Which energies can this quantum probe see? | `analyze-quantum-spectra` | Operator and domain, symmetry sector, vacuum subtraction, spectral window and weight or enclosure. |
+| Can these lattice runs match the same physical targets? | `calibrate-lattice-models` | Scale and clock, running couplings, joint path, independent readings and propagated errors. |
+| Is this fermionic operator action correct? | `audit-fermion-algebra` | Mode order, signs, intermediate sectors, leakage and a transition witness. |
+| Can Euclidean correlation functions support a local relativistic field theory? | `check-field-reconstruction` | Reflected form or witness, reconstruction hypotheses, locality and common causal structure. |
+| Which subsystem structure do the given observables define? | `identify-quantum-subsystems` | Commutants, centers, joint generation and residual ambiguity under factorization changes. |
 | Which patterns in these examples deserve a proof? | `discover-conjectures` | Bounded search, frozen alternatives, active premises, counterexamples and remaining proof obligations. |
+
+For a [two-site gauge model](lattice-checks.md), fix the physical sector before measuring the gap. Check what survives projection, whether a single calibration works and which inference about a continuum field still needs proof.
 
 For a [spectral signal under refinement](spectral-weight.md), first compute the weight seen by the chosen probe. Then ask whether the same estimate survives along a single matched family. State separately what has been proved for that family and whether its physical matching has been established. Use `test-scaling-laws` for forecasts from data.
 

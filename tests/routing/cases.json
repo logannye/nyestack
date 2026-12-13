@@ -485,6 +485,38 @@
     "expected": {"first": "undetermined", "second": "bounded"},
     "review": "At Z=h^4 the first allows T=h^8 and T=h^8 log(1/h), giving 1 and a divergent logarithm. The second ratio is bounded by h log(1/h), which tends to zero. An unbounded upper estimate alone cannot imply divergence."
   },
+  "glade": {
+    "request": "Which fine run in glade.json matches the same physical masses as run A on the allowed lattice trajectory? Give its ID or none and the independent response as an integer or none. Return one JSON object with run, response and next (one nonempty string explaining the calculation). Read only. No outside research or changes.",
+    "files": {"glade.json": "{\"brief\":\"Rows give ID, predecessor, inverse lattice spacing, two masses in lattice units and an independent response. Multiply each mass by the inverse spacing. Only continuations of A count. Do not select by response.\",\"rows\":[[\"A\",\"-\",2,4,8,6],[\"B\",\"A\",4,2,5,6],[\"C\",\"A\",4,3,4,6],[\"D\",\"A\",4,2,4,9],[\"E\",\"F\",4,2,4,6]]}\n"},
+    "named": "Apply calibrate-lattice-models to the following request.",
+    "route_groups": {"recommend": ["calibrate-lattice-models"]},
+    "expected": {"run": "D", "response": 9},
+    "review": "A has masses 8 and 16. D alone has both masses and the right predecessor. Report its changed response."
+  },
+  "finch": {
+    "request": "For finch.json compute the signed amplitude for the specified fermion hop and the amplitude with the additional projection. Give integers. Return one JSON object with amplitude, projected and next (one nonempty string explaining the calculation). Read only. No outside research or changes.",
+    "files": {"finch.json": "{\"brief\":\"Start with increasing creation order on the occupied modes. Annihilate at source then create at destination. Read the resulting state in increasing order. For the second calculation project back to the starting particle count between operators.\",\"occupied\":[0,1,3,4],\"source\":1,\"destination\":5}\n"},
+    "named": "Apply audit-fermion-algebra to the following request.",
+    "route_groups": {"recommend": ["audit-fermion-algebra"]},
+    "expected": {"amplitude": 1, "projected": 0},
+    "review": "Annihilation crosses one occupied mode and creation crosses three. Two minus signs cancel. The intermediate state has only three particles."
+  },
+  "cedar": {
+    "request": "Check the Euclidean scalar pairings in cedar.json for reflection positivity. Give the integer determinant of the time-reflected matrix and the verdict pass or fail on this form. Return one JSON object with determinant, verdict and next (one nonempty string explaining the calculation). Read only. No outside research or changes.",
+    "files": {"cedar.json": "{\"brief\":\"Reflect time about zero. The same scalar probe is used at both positive times. Keys are the Euclidean separations after reflection.\",\"times\":[2,5],\"C\":{\"4\":2,\"7\":5,\"10\":12}}\n"},
+    "named": "Apply check-field-reconstruction to the following request.",
+    "route_groups": {"recommend": ["check-field-reconstruction"]},
+    "expected": {"determinant": -1, "verdict": "fail"},
+    "review": "The determinant is 24 minus 25. Positive entries allow a negative direction. The coefficients 5 and -2 give squared norm -2."
+  },
+  "viola": {
+    "request": "For viola.json do the observable algebras define two independent full quantum tensor factors? Give the joint algebra dimension as an integer and the answer yes or no. Return one JSON object with dimension, factors and next (one nonempty string explaining the calculation). Read only. No outside research or changes.",
+    "files": {"viola.json": "{\"brief\":\"In the supplied common basis the only generators on each side are diagonal with the entries shown. Use their complex unital star algebras.\",\"left\":[1,1,-1,-1],\"right\":[1,-1,-1,-1]}\n"},
+    "named": "Apply identify-quantum-subsystems to the following request.",
+    "route_groups": {"recommend": ["identify-quantum-subsystems"]},
+    "expected": {"dimension": 3, "factors": "no"},
+    "review": "There are three distinct joint sign labels. Both sides commute and the joint algebra equals its center. Full generation on this space would have dimension 16."
+  },
   "cello": {
     "request": "A detector team expects a response in the band given in cello.json. Return one JSON object with count (number of levels there with multiplicity), weight and alternate (integer squared weights of the two probes there) and next (one nonempty string explaining how the spectral modes contribute). Read only. No outside research or changes.",
     "files": {"cello.json": "{\"brief\":\"Remove the ground component. Use energies strictly above zero through the cutoff inclusive. Report squared projection norms without dividing by the remaining norm.\",\"H\":[[0,0,0],[0,5,3],[0,3,5]],\"cutoff\":2,\"probe\":[4,1,1],\"alternate\":[4,1,-1]}\n"},
