@@ -965,6 +965,39 @@ class ResearchTests(RecommendationChecks):
                      "Take Z=h^4. The first permits both ratio 1 and log(1/h). "
                      "For the second, h log(1/h) tends to zero and is bounded on the stated interval.")
 
+    def test_matching_uses_one_eligible_pair(self):
+        data = self.fixture("glade", "calibrate-lattice-models")
+        first, *others = data["rows"]
+        target = [first[2] * mass for mass in first[3:5]]
+        row, = [r for r in others if r[1] == first[0] and [r[2] * m for m in r[3:5]] == target]
+        self.compare({"run": row[0], "response": row[5]}, {"run": "E", "response": 6},
+                     "B and C fail different masses. E has the wrong predecessor. Keep the response on D.")
+
+    def test_hop_sign_and_intermediate_projection(self):
+        data = self.fixture("finch", "audit-fermion-algebra")
+        particles = data["occupied"]
+        source = particles.index(data["source"])
+        self.assertGreater(data["destination"], max(particles))
+        self.compare({"amplitude": (-1)**(len(particles) - 1 - source), "projected": 0},
+                     {"amplitude": -1, "projected": 1},
+                     "The moved label crosses two others. Projecting the intermediate state kills it.")
+
+    def test_reflected_pairing_determinant(self):
+        data = self.fixture("cedar", "check-field-reconstruction")
+        a, b = data["times"]
+        samples = data["C"]
+        det = samples[str(2*a)]*samples[str(2*b)] - samples[str(a+b)]**2
+        self.assertLess(det, 0)
+        self.compare({"determinant": det, "verdict": "fail"}, {"determinant": 1, "verdict": "pass"},
+                     "The negative determinant gives eigenvalues of opposite signs.")
+
+    def test_joint_measurement_labels(self):
+        data = self.fixture("viola", "identify-quantum-subsystems")
+        labels = set(zip(data["left"], data["right"]))
+        self.assertLess(len(labels), len(data["left"])**2)
+        self.compare({"dimension": len(labels), "factors": "no"}, {"dimension": 16, "factors": "yes"},
+                     "The joint projections only resolve three labels in a shared diagonal algebra.")
+
     def test_an_excited_mode_can_be_invisible_to_the_probe(self):
         data = self.fixture("cello", "analyze-quantum-spectra")
         matrix = data["H"]

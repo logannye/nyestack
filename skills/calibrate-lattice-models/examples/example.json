@@ -1,0 +1,23 @@
+{
+  "scheme": "dynamical",
+  "targets": {
+    "mass": {"role": "fit", "dimension": 1, "window": [2, 2]},
+    "speed": {"role": "fit", "dimension": 0, "window": ["9/10", "11/10"]},
+    "response": {"role": "check", "dimension": 0, "window": [1, 3]}
+  },
+  "levels": [
+    {"a": "1/2", "rows": [
+      {"id": "A", "scheme": "dynamical", "parents": [], "bare": {"g": 2},
+       "values": {"mass": [1, 1], "speed": [1, 1], "response": [2, 2]}}
+    ]},
+    {"a": "1/4", "rows": [
+      {"id": "B", "scheme": "dynamical", "parents": ["A"], "bare": {"g": "3/2"},
+       "values": {"mass": ["1/2", "1/2"], "speed": [2, 2], "response": [1, 1]}},
+      {"id": "C", "scheme": "dynamical", "parents": ["A"], "bare": {"g": 1},
+       "values": {"mass": [1, 1], "speed": [1, 1], "response": [2, 2]}},
+      {"id": "D", "scheme": "frozen", "parents": ["A"], "bare": {"g": 1},
+       "values": {"mass": ["1/2", "1/2"], "speed": [1, 1], "response": [2, 2]}}
+    ]}
+  ],
+  "flow": {"initial": "1/100", "steps": [[2, "1/100"]], "budget": "1/40"}
+}

@@ -124,6 +124,10 @@ For the research exercises below, record `recommend` at the first substantive de
 | `topaz` | Choose a symbol code | `apply-information-theory` |
 | `agate` | Bound two batches of queries | `prove-complexity-bounds` |
 | `basalt` | Track a logarithm through two normalizations | `prove-uniform-bounds` |
+| `glade` | Keep the same lattice run across matching targets | `calibrate-lattice-models` |
+| `finch` | Test a fermion transfer and an intermediate projection | `audit-fermion-algebra` |
+| `cedar` | Challenge positive samples with a reflected norm | `check-field-reconstruction` |
+| `viola` | Detect commuting measurements that share a center | `identify-quantum-subsystems` |
 | `cello` | Compare a low mode and its measured weight | `analyze-quantum-spectra` |
 | `quill` | Challenge a pattern on new strings | `discover-conjectures` |
 | `onyx` | Choose a graph encoding | `design-representations` |
