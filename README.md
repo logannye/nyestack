@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 110 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 113 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
 
@@ -109,7 +109,7 @@ The skills CLI requires Node.js 22.20 or later and Git. Choose a personal instal
 
 ### Install globally for Codex and Claude Code
 
-Run this once to install all 110 skills for both agents. Rerun it to update the collection from GitHub.
+Run this once to install all 113 skills for both agents. Rerun it to update the collection from GitHub.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
@@ -350,6 +350,9 @@ For a learned solver with uncertain reference densities, the [mass balance check
 | [audit-fermion-algebra](skills/audit-fermion-algebra/SKILL.md) | Verify occupation signs, charge sectors and operator identities before projecting. |
 | [check-field-reconstruction](skills/check-field-reconstruction/SKILL.md) | Find negative reflected norms and track the assumptions for locality and a common cone. |
 | [identify-quantum-subsystems](skills/identify-quantum-subsystems/SKILL.md) | Test whether two observable algebras define independent quantum tensor factors. |
+| [control-renormalization-flows](skills/control-renormalization-flows/SKILL.md) | Check invariant domains, fixed point attraction and accumulated error under repeated renormalization. |
+| [establish-continuum-limits](skills/establish-continuum-limits/SKILL.md) | Turn all-scale estimates into convergence bounds and test agreement of different refinements. |
+| [test-emergent-geometry](skills/test-emergent-geometry/SKILL.md) | Determine which distances are forced by a partial set of pair measurements. |
 | [discover-conjectures](skills/discover-conjectures/SKILL.md) | Search for conjectures and challenge them on separate examples. |
 
 **Check two common gaps in a proof.** The first example tracks a ratio whose denominator vanishes. Its upper estimate loses four powers of the spacing. The second has a low excited mode with zero weight in the chosen probe. Run both from the repository root with Python 3.10 or newer.
@@ -365,6 +368,12 @@ Both commands accept `-` for JSON on standard input. Read the conclusion in the 
 
 ```sh
 python3 -IB skills/calibrate-lattice-models/scripts/one_link.py
+```
+
+**Which distances survive refinement?** In [three quantum states](skills/engineering-mode/references/physics-limits.md), two measured distances agree at every step. A third separates two possible limits. Replay the exact calculation and inspect the Lean proofs of the bounds.
+
+```sh
+python3 -IB skills/establish-continuum-limits/scripts/three_states.py
 ```
 
 Try the [conjecture search](skills/discover-conjectures/references/search.md) from the repository root. Two rules fit six examples. A separate case breaks one, and a Lean proof establishes an equivalence for the other across all natural numbers.

@@ -70,9 +70,14 @@ For a learned solver, check a manufactured solution before attributing a discrep
 | Is this fermionic operator action correct? | `audit-fermion-algebra` | Mode order, signs, intermediate sectors, leakage and a transition witness. |
 | Can Euclidean correlation functions support a local relativistic field theory? | `check-field-reconstruction` | Reflected form or witness, reconstruction hypotheses, locality and common causal structure. |
 | Which subsystem structure do the given observables define? | `identify-quantum-subsystems` | Commutants, centers, joint generation and residual ambiguity under factorization changes. |
+| Can we iterate the same renormalization map with controlled errors? | `control-renormalization-flows` | Invariant domain, gain in a specified norm, tuning directions and propagated defect. |
+| Do different refinement sequences converge to the same observables? | `establish-continuum-limits` | Common topology, Cauchy estimate or compactness, branch agreement and order of limits. |
+| Which metric information do partial observations actually determine? | `test-emergent-geometry` | Operational distances, sharp completion intervals, alternative geometries and independent probes. |
 | Which patterns in these examples deserve a proof? | `discover-conjectures` | Bounded search, frozen alternatives, active premises, counterexamples and remaining proof obligations. |
 
 For a [two-site gauge model](lattice-checks.md), fix the physical sector before measuring the gap. Check what survives projection, whether a single calibration works and which inference about a continuum field still needs proof.
+
+For [three quantum states](physics-limits.md), check a repeated map, bound the remaining changes and find a distance that separates two limiting metrics.
 
 For a [spectral signal under refinement](spectral-weight.md), first compute the weight seen by the chosen probe. Then ask whether the same estimate survives along a single matched family. State separately what has been proved for that family and whether its physical matching has been established. Use `test-scaling-laws` for forecasts from data.
 

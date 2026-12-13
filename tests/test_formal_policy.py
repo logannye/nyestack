@@ -71,6 +71,11 @@ class FormalPolicyTests(unittest.TestCase):
                  ("skills/discover-conjectures/references/Square.lean", True, True),
                  ("skills/discover-conjectures/examples/challenge.json", False, True),
                  ("tests/check_conjectures.py", False, True),
+                 ("tests/check_physics_limits.py", False, True),
+                 ("skills/control-renormalization-flows/references/Flow.lean", True, True),
+                 ("skills/establish-continuum-limits/references/Tail.lean", False, True),
+                 ("skills/test-emergent-geometry/references/Metric.lean", True, True),
+                 ("skills/test-emergent-geometry-extra/SKILL.md", False, False),
                  ("skills/discover-conjectures-notes/SKILL.md", False, False),
                  ("tests/check_replay.py", True, True),
                  ("skills/verify-incremental-computation/scripts/check.py", False, True),
@@ -97,6 +102,8 @@ class FormalPolicyTests(unittest.TestCase):
         push = WORKFLOW.split("  push:", 1)[1].split("permissions:", 1)[0]
         for path in ("skills/verify-incremental-computation/**", "tests/check_replay.py",
                      "skills/discover-conjectures/**", "tests/check_conjectures.py",
+                     "skills/control-renormalization-flows/**", "skills/establish-continuum-limits/**",
+                     "skills/test-emergent-geometry/**", "tests/check_physics_limits.py",
                      "skills/design-algorithms/**", "tests/check_selection.py", "skills/compose-guarantees/**", "tests/check_composition_proofs.py",
                      "tests/test_composition.py", "tests/test_formal_policy.py"):
             self.assertIn(f"      - '{path}'", push.splitlines())
@@ -105,6 +112,7 @@ class FormalPolicyTests(unittest.TestCase):
         self.assertIn('          python3 -B tests/check_composition_proofs.py --lean "$lean"', run.splitlines())
         self.assertIn('          python3 -B tests/check_selection.py --lean "$lean"', run.splitlines())
         self.assertIn('          python3 -B tests/check_conjectures.py --lean "$lean"', run.splitlines())
+        self.assertIn('          python3 -B tests/check_physics_limits.py --lean "$lean"', run.splitlines())
         self.assertIn('          python3 -B tests/check_replay.py --lean "$lean"', run.splitlines())
 
     def test_unrelated_skip_requires_all_three_exact_ids(self):
