@@ -1,8 +1,10 @@
-"""Read-only metadata and notation checks for a Biology/Medicine task.json package."""
+"""Read-only checks for a Summit Biology/Medicine task.json or import ZIP."""
 import argparse
 import json
 import re
 import sys
+import zipfile
+import zlib
 from decimal import Decimal, DecimalException, Inexact, localcontext
 from pathlib import Path
 
@@ -16,6 +18,11 @@ IMAGE_TYPES = (
     "image_multistep_discrete_reasoning", "graph_extraction_computation", "other_admin_approved",
 )
 IMAGE_ENTRIES = ("image.png", "image.jpg", "image.jpeg", "image.webp", "image.gif")
+REFERENCE_ENTRIES = ("reference.pdf", "reference.png", "reference.jpg", "reference.jpeg",
+                     "reference.webp", "reference.txt")
+DRAFT_LABEL = re.compile(
+    r"\b(?:AI[\s‐‑–-]+authored|working draft|internal practice|internal review only)\b", re.I
+)
 FRACTION = re.compile(r"\\frac\s*\{(-?\d+)\}\s*\{(\d+)\}")
 CODE = re.compile(r"^ {0,3}(\x60{3,}|~{3,})[^\n]*\n.*?^ {0,3}\1[ \t]*$|(\x60+)[^\n]*?\2", re.M | re.S)
 TEX = re.compile(r"\\[a-zA-Z]+|\\.|[$}{]")
@@ -68,8 +75,23 @@ def math_errors(value):
         yield f"unclosed $ at character {start}; escape literal dollar signs"
 
 
+def editorial_notes(value, path=""):
+    if isinstance(value, dict):
+        for key, item in value.items():
+            yield from editorial_notes(item, f"{path}.{key}" if path else key)
+    elif isinstance(value, list):
+        for i, item in enumerate(value):
+            yield from editorial_notes(item, f"{path}[{i}]")
+    elif isinstance(value, str):
+        match = DRAFT_LABEL.search(value)
+        if match:
+            yield (f"{path}, character {match.start() + 1}: SUM001 possible private draft label "
+                   "in exported content. Keep editorial notes in the private handoff. "
+                   "Preserve required declarations and exact source titles.")
+
+
 def check(package):
-    issues = []
+    issues = list(editorial_notes(package))
 
     def issue(field, reason):
         issues.append(f"{field}: {reason}")
@@ -211,25 +233,69 @@ def reject_constant(value):
     raise ValueError(f"{value} is not a JSON number")
 
 
+def parse_package(text):
+    return json.loads(text, object_pairs_hook=unique_fields, parse_float=Decimal,
+                      parse_constant=reject_constant)
+
+
+def check_archive(archive):
+    names = archive.namelist()
+    if len(names) != len(set(names)) or "task.json" not in names:
+        raise ValueError("SUM002 rebuild the ZIP with one root task.json and no duplicate entries")
+    if archive.getinfo("task.json").file_size > 10 * 1024 * 1024:
+        raise ValueError("task.json exceeds the local 10 MiB read limit. Inspect the export manually.")
+    package = parse_package(archive.read("task.json").decode("utf-8"))
+    issues = check(package)
+    if not isinstance(package, dict) or not isinstance(package.get("task"), dict):
+        return issues
+    task = package["task"]
+    expected = {"task.json"}
+    for field, allowed, limit in (("image", IMAGE_ENTRIES, 5), ("referenceFile", REFERENCE_ENTRIES, 10)):
+        asset = task.get(field)
+        if asset is None:
+            continue
+        if not isinstance(asset, dict) or asset.get("entry") not in allowed:
+            issues.append(f"{field}.entry: choose a root filename from {', '.join(allowed)}")
+            continue
+        name = asset["entry"]
+        expected.add(name)
+        if name not in names:
+            issues.append(f"{field}.entry: add missing {name} at the ZIP root")
+        elif archive.getinfo(name).file_size > limit * 1024 * 1024:
+            issues.append(f"{name}: reduce the attachment to {limit} MB or less")
+        elif name == "reference.txt":
+            issues.extend(editorial_notes(archive.read(name).decode("utf-8"), name))
+
+    if archive.comment:
+        issues.append("SUM002 ZIP comment: build a fresh archive without review notes or comments")
+    for entry in archive.infolist():
+        if entry.filename not in expected:
+            issues.append(f"SUM002 {entry.filename!r}: rebuild using only task.json and declared assets")
+        if entry.comment:
+            issues.append(f"SUM002 {entry.filename} comment: keep entry comments out of the export")
+    return issues
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("task_json", type=Path)
-    path = parser.parse_args().task_json
+    parser.add_argument("package", type=Path, help="path to task.json or the final .zip")
+    path = parser.parse_args().package
     try:
-        package = json.loads(
-            path.read_text(encoding="utf-8"), object_pairs_hook=unique_fields,
-            parse_float=Decimal, parse_constant=reject_constant,
-        )
-        errors = check(package)
-    except (OSError, ValueError, DecimalException, RecursionError) as exc:
+        if path.suffix.lower() == ".zip":
+            with zipfile.ZipFile(path) as archive:
+                errors = check_archive(archive)
+        else:
+            errors = check(parse_package(path.read_text(encoding="utf-8")))
+    except (OSError, ValueError, DecimalException, zipfile.BadZipFile,
+            RuntimeError, EOFError, zlib.error) as exc:
         errors = [str(exc)]
     for error in errors:
         print(f"{path}: {error}", file=sys.stderr)
     if errors:
+        print("Recheck with python3 scripts/preflight.py on the corrected file.", file=sys.stderr)
         return 1
-    print("Mechanical checks passed. Inspect the rendered portal preview and ambiguous notation. "
-          "The contributor must check scientific correctness, answer equivalence, originality, "
-          "and any declared image and reference files.")
+    print("Mechanical checks passed. Review the wording, attachments, metadata and rendered portal preview. "
+          "The contributor must verify scientific correctness, answer equivalence and originality.")
     return 0
 
 

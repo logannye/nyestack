@@ -4,6 +4,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 
@@ -34,17 +35,86 @@ def package():
 
 
 class PreflightTest(unittest.TestCase):
-    def invoke(self, content):
+    def invoke(self, content, *, members=None, comment=b"", task_comment=b""):
         with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "task.json"
-            path.write_text(content, encoding="utf-8")
+            path = Path(tmp) / ("task.json" if members is None else "item.zip")
+            if members is None:
+                path.write_text(content, encoding="utf-8")
+            else:
+                with zipfile.ZipFile(path, "w") as archive:
+                    archive.comment = comment
+                    entry = zipfile.ZipInfo("task.json")
+                    entry.comment = task_comment
+                    archive.writestr(entry, content)
+                    for name, data in members.items():
+                        archive.writestr(name, data)
+            original = path.read_bytes()
             result = subprocess.run(
                 [sys.executable, str(CLI), str(path)], cwd=tmp,
                 text=True, capture_output=True, check=False, timeout=15,
             )
-            self.assertEqual(path.read_text(encoding="utf-8"), content)
+            self.assertEqual(path.read_bytes(), original)
             self.assertEqual(list(Path(tmp).iterdir()), [path])
         return result
+
+    def test_private_notes_stay_out_of_fields(self):
+        pkg = package()
+        task = pkg["task"]
+        task["references"] = "AI-authored working draft. The recordings are simulated."
+        task["rubric"]["criteria"][1]["description"] = "Internal review only"
+        task["acceptableAnswerVariants"].append("AI‑authored internal practice")
+        for members in (None, {}):
+            result = self.invoke(json.dumps(pkg), members=members)
+            self.assertEqual(result.returncode, 1)
+            for field in ("task.references", "task.rubric.criteria[1].description",
+                          "task.acceptableAnswerVariants[1]"):
+                self.assertIn(field, result.stderr)
+            self.assertIn("private handoff", result.stderr)
+            self.assertIn("preflight.py", result.stderr)
+
+    def test_zip_checks_final_inventory_and_comments(self):
+        content = json.dumps(package())
+        result = self.invoke(content, members={})
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for members, comment, task_comment, problem in (
+            ({"review.md": "pilot results"}, b"", b"", "review.md"),
+            ({"reference.txt": "draft"}, b"", b"", "reference.txt"),
+            ({}, b"private note", b"", "ZIP comment"),
+            ({}, b"", b"private note", "task.json comment"),
+        ):
+            with self.subTest(problem=problem):
+                result = self.invoke(content, members=members, comment=comment, task_comment=task_comment)
+                self.assertEqual(result.returncode, 1)
+                self.assertIn(problem, result.stderr)
+
+    def test_zip_with_assets_and_scientific_terminology(self):
+        pkg = package()
+        pkg["task"].update(
+            modality="image_reference", taskType="image_classification_identification",
+            image={"entry": "image.png"}, imageCreationTool="Inkscape",
+            imageNecessityExplanation="The shaded segment identifies the site.",
+            references="A. Example. AI in diagnostic imaging.",
+            referenceFile={"entry": "reference.txt", "fileName": "notes.txt"},
+        )
+        content = json.dumps(pkg)
+        members = {"reference.txt": "The recordings are simulated.", "image.png": b"fixture"}
+        result = self.invoke(content, members=members)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for name in members:
+            result = self.invoke(content, members={k: v for k, v in members.items() if k != name})
+            self.assertEqual(result.returncode, 1)
+            self.assertIn(name, result.stderr)
+        members["reference.txt"] = "AI-authored working draft"
+        result = self.invoke(content, members=members)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("reference.txt", result.stderr)
+
+    def test_duplicate_task_cannot_mask_another_copy(self):
+        with self.assertWarnsRegex(UserWarning, "Duplicate name"):
+            result = self.invoke(json.dumps(package()), members={"task.json": "{}"})
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("duplicate entries", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
 
     def test_format_passes_and_reports_manual_preview(self):
         pkg = package()
