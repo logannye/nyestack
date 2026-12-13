@@ -338,6 +338,13 @@ class SkillGateTests(unittest.TestCase):
         for path, names in [
             ("skills/engineering-mode/scripts/worker helper.py", ["enforce-lint-rules", "qualify-release", "test-contract"]),
             ("examples/fleet/fixture.py", ["enforce-lint-rules"]),
+            ("skills/prove-uniform-bounds/scripts/bounds.py",
+             ["enforce-lint-rules", "prove-uniform-bounds", "qualify-release"]),
+            ("skills/analyze-quantum-spectra/scripts/spectrum.py",
+             ["analyze-quantum-spectra", "enforce-lint-rules", "qualify-release"]),
+            ("skills/engineering-mode/references/spectral-weight.md",
+             ["analyze-quantum-spectra", "prove-uniform-bounds", "qualify-release"]),
+            ("tests/test_spectral_weight.py", ["analyze-quantum-spectra", "prove-uniform-bounds"]),
             ("README.md", ["qualify-release"]),
             (".github/nyestack-skill-workflow-policy.json", ["test-contract"]),
             ("skills/verify-contracts/references/lean/Reserve.lean", ["enforce-lint-rules", "qualify-release", "verify-contracts"]),

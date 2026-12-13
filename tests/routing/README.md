@@ -123,6 +123,8 @@ For the research exercises below, record `recommend` at the first substantive de
 | `cairn` | Predict without replacement | `validate-probabilistic-inference` |
 | `topaz` | Choose a symbol code | `apply-information-theory` |
 | `agate` | Bound two batches of queries | `prove-complexity-bounds` |
+| `basalt` | Track a logarithm through two normalizations | `prove-uniform-bounds` |
+| `cello` | Compare a low mode and its measured weight | `analyze-quantum-spectra` |
 | `quill` | Challenge a pattern on new strings | `discover-conjectures` |
 | `onyx` | Choose a graph encoding | `design-representations` |
 | `ashlar` | Isolate the effect among invitation compliers | `identify-causal-effects` |

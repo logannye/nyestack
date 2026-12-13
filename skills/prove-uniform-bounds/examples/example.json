@@ -1,0 +1,14 @@
+{
+  "family": "trajectory",
+  "steps": [
+    {"id": "C", "op": "given", "family": "trajectory", "uniform": true,
+     "upper": [6, 0], "lower": [6, 0]},
+    {"id": "Cplus", "op": "given", "family": "trajectory", "uniform": true,
+     "relative_to": "C", "upper": [0, 0], "lower": [0, 0]},
+    {"id": "U", "op": "given", "family": "trajectory", "uniform": true,
+     "relative_to": "C", "upper": [2, 0]},
+    {"id": "D", "op": "power", "arg": "Cplus", "exponent": 2},
+    {"id": "R", "op": "ratio", "args": ["U", "D"]}
+  ],
+  "goal": {"id": "R", "upper": [0, 0]}
+}
