@@ -25,6 +25,11 @@ DRAFT_LABEL = re.compile(
 )
 FRACTION = re.compile(r"\\frac\s*\{(-?\d+)\}\s*\{(\d+)\}")
 CODE = re.compile(r"^ {0,3}(\x60{3,}|~{3,})[^\n]*\n.*?^ {0,3}\1[ \t]*$|(\x60+)[^\n]*?\2", re.M | re.S)
+STEM_LITERAL = re.compile(r'(?<!\\)\$(?:\\.|[^$\\])*\$|“[^”\n]*”|"[^"\n]*"')
+NARRATION = re.compile(
+    r"\b(?:[Ww]e|[Oo]ur|[Mm]y|I(?=\s+(?:can|could|have|found|record(?:ed)?|test(?:ed)?|"
+    r"(?:observe|measure|induce|introduce|use)d?)\b))\b"
+)
 TEX = re.compile(r"\\[a-zA-Z]+|\\.|[$}{]")
 BROKEN_MACRO = re.compile(r"\t(?:imes|heta|ext[a-z]*|ilde|au|frac|binom)\b|\r(?:ight[a-z]*|angle|ho|vert)\b")
 MATH_COMMANDS = {r"\frac", r"\mathrm", r"\prime", r"\times", r"\div", r"\sqrt"}
@@ -33,6 +38,19 @@ MATH_COMMANDS = {r"\frac", r"\mathrm", r"\prime", r"\times", r"\div", r"\sqrt"}
 def comparable(value):
     """Recognize literal spellings and simple integer fraction markup only."""
     return " ".join(FRACTION.sub(r"\1/\2", value.replace("$", "")).split())
+
+
+def stem_issues(value):
+    """Look for investigator narration in prose, preserving original character offsets."""
+    def mask(match):
+        return " " * len(match.group())
+
+    prose = STEM_LITERAL.sub(mask, CODE.sub(mask, value))
+    for match in NARRATION.finditer(prose):
+        yield (f"task.questionText, character {match.start() + 1}: SUM003 "
+               f"{match.group()!r} suggests first-person narration in an exam stem. "
+               "State the observation or condition in impersonal prose. "
+               "Keep necessary direct quotations in quotation marks.")
 
 
 def math_errors(value):
@@ -139,7 +157,8 @@ def check(package):
         check_text("imageCreationTool", task.get("imageCreationTool"))
         check_text("imageNecessityExplanation", task.get("imageNecessityExplanation"))
     check_text("subdomain", task.get("subdomain"))
-    check_text("questionText", task.get("questionText"), 3000)
+    stem = check_text("questionText", task.get("questionText"), 3000)
+    issues.extend(stem_issues(stem))
     check_text("solution", task.get("solution"), 30000)
     if task["answerType"] == "exact_match":
         if task.get("multipleChoiceOptions") not in (None, []):
@@ -294,7 +313,8 @@ def main():
     if errors:
         print("Recheck with python3 scripts/preflight.py on the corrected file.", file=sys.stderr)
         return 1
-    print("Mechanical checks passed. Review the wording, attachments, metadata and rendered portal preview. "
+    print("Mechanical checks passed. Review the stem for impersonal prose, consistent symbols, "
+          "units, givens first and one final ask. Check attachments, metadata and the rendered portal preview. "
           "The contributor must verify scientific correctness, answer equivalence and originality.")
     return 0
 
