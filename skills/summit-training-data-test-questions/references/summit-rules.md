@@ -2,6 +2,10 @@
 
 Snapshot of the contributor instructions supplied December 6, 2026 (Pacific). The current portal checklist governs an actual submission. Update changed limits, eligibility or evaluation bands before relying on this snapshot.
 
+## Exam prose on every submission
+
+The December 13, 2026 reviewer feedback applies to the question stem. Follow the [exam stem review](../SKILL.md#write-the-question-as-an-exam-stem) for new items, returns and imported content. Check formal, impersonal grammar, givens before the single ask, consistent field notation and units on dimensional quantities. Remove backstory and instructions about the solution method. The local preflight flags common first-person phrasing. The remaining editorial checks require reading the stem in context.
+
 ## Editorial assistance in NyeStack
 
 NyeStack supports AI-assisted prose refinement of existing drafts. Use the [draft-editing workflow](../SKILL.md#refine-an-existing-draft) for a direct copyedit or for feedback within a paid assignment's editorial scope. The supplied instructions below name two uses of AI, topic brainstorming and transcription of existing equations. They do not document an exception for AI-written replacement prose in paid fields. If Summit issues different instructions for an assignment, apply them to that assignment and record their source with the applicable scope.

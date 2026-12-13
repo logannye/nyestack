@@ -15,9 +15,18 @@ Keep an accurate account of assistance in the private conversation, outside any 
 
 ## Refine an existing draft
 
-When asked to polish prose, return the edited passage. Fix wording that makes a reader work to identify what was measured, what was compared or what answer to give. Improve grammar, concision and flow in the author's voice. Preserve the observations, sequence of events, numerical precision, units, biological qualifiers, intended inference and grading criteria. If a phrase admits two scientific readings, edit the clear passages and flag that phrase for the author. Recheck the edited fields against the original for changes in meaning or clues to the answer.
+When asked to polish prose, return the edited passage. Apply the [exam stem review](#write-the-question-as-an-exam-stem) to the question. Improve grammar, concision and flow in the author's voice. Preserve the observations, sequence of events, numerical precision, units, biological qualifiers, intended inference and grading criteria. If a phrase admits two scientific readings, edit the clear passages and flag that phrase for the author. Recheck the edited fields against the original for changes in meaning or clues to the answer.
 
 Use direct copyediting for working drafts and wherever the assignment permits it. For a live paid entry, use the editorial scope documented for that assignment. Where the contributor must write the final wording, give any permitted quality feedback as specific locations and issues the author can resolve in their own words. Honor restrictions on sharing drafts with a model. Apply the same scope across routine revisions without asking for confirmation again. Describe the actual contribution when authorship matters and preserve the origin of previously generated material.
+
+## Write the question as an exam stem
+
+Apply this review to every new or revised question, text or image, before blinded checks and again on the final text for paste or import. In the stem, the exam format takes precedence over conversational habits. Keep the contributor's vocabulary, emphasis and cadence within that format.
+
+- Put the givens first. Use formal, grammatical, impersonal sentences. Make the observation, instrument, condition or measured quantity the subject. Omit backstory and first-person accounts of the investigators' actions. For example, “We can record only the distal signal” becomes “Only the distal signal is recordable.” Preserve the distinction between what was measurable and what was measured.
+- Keep the experimental conditions and assumptions needed for a unique answer. State inclusion criteria and definitions as givens. Reserve instructions about how to solve the problem and intermediate steps for the worked solution.
+- Typeset symbols in LaTeX as the field uses them. Define each symbol and reference point, then use it consistently in prose, tables and figures. Give every dimensional quantity a unit. A shared unit is sufficient for a clearly labeled group of values. Preserve precision, signs, indices and dimensionless ratios.
+- End with one precise, closed-ended question. Include the required answer form, units and precision in that ask. Check that no second task follows it.
 
 ## Choose for difficulty before drafting
 
@@ -44,15 +53,19 @@ Prefer the eligible angle with the strongest reason to expect a specific, defens
 
 ## Preserve the contributor's voice
 
-Before writing or revising prose, privately consult the contributor's latest corrections, their own comparable writing and authorized preferences. Give current directions priority. A previous generated answer can supply the format. Use only the contributor's words as evidence of their voice. Identify how they introduce a measurement, explain why it matters and qualify an inference. Follow their vocabulary, point of view, sentence lengths, punctuation and order of explanation. Preserve natural irregularities that leave the meaning clear. Never manufacture typos, personal experience or clinical observations. If examples are sparse, preserve the supplied wording and mention the limitation privately.
+Use a slightly more polished, professional version of the contributor's voice in every editable field. Before writing, privately consult their latest corrections, comparable writing and authorized preferences. Give current directions priority. A previous generated answer can supply the format. Use only the contributor's words as evidence of their voice. If examples are sparse, stay close to the supplied wording and mention the limitation privately.
+
+Keep their technical vocabulary, cadence, emphasis and order of explanation. Introduce a measurement as they would, specify its reference point and preserve how confidently they draw the inference. Correct grammar and trim filler. Keep a deliberate repetition when it distinguishes two similar observations. Do not invent imperfections, personal experience or clinical observations. Use [impersonal exam prose](#write-the-question-as-an-exam-stem) for the stem and the contributor's direct explanatory style for the solution.
 
 Read the stem, answer choices, solution steps, rubric, wrong answers, raw subject, figure labels, captions and explanatory metadata together. Replace stock openings and repeated explanations with the observation or calculation the contributor would lead with. Check the same terms refer to the same events throughout. Preserve bare keys, accepted variants, precision, objective grading conditions, citations and schema values. Compare the final text against the evidence and the author's draft. A voice edit must leave the science and difficulty intact. The contributor judges the fit.
 
-Use the author's latest text as the baseline for edits. For a notation-only request, change only the designated math spans and compare the surrounding wording, numbers, units and order before returning it. Retain first person, chronology, favored technical terms and the author's own explanation of why a measurement matters. Keep private samples, patient data, keys and unreleased items out of public repository changes.
+Use the author's latest text as the baseline for edits. For a notation-only request, change only the designated math spans and compare the surrounding wording, numbers, units and order before returning it. Flag stem issues separately in a notation-only task. For prose edits, preserve chronology and favored technical terms. Keep the author's explanation of why a measurement matters in the solution. Keep private samples, patient data, keys and unreleased items out of public repository changes.
 
 ## Check the actual delivery
 
-From the skill directory run `python3 scripts/preflight.py /path/to/item.zip` on the final archive or `python3 scripts/preflight.py /path/to/task.json` for a standalone file. This read-only check covers formatting, familiar draft labels and the ZIP inventory. Review every final field and attachment, including any rendered figure, reference document and embedded metadata. Check manual paste blocks the same way. No checker establishes voice, catches every editorial note, or verifies scientific correctness, originality, eligibility or portal rendering. If an issue appears, correct the source within the authorized scope, rebuild and check the result again.
+Read the exact export for drafting or editing commentary, including statements about AI assistance or writing. Keep optional process notes in the private handoff. Never remove a required disclosure, alter attribution or misrepresent the origin of text or figures. Check the actual filenames, embedded metadata and rendered attachments manually. A clean text scan cannot certify those surfaces or prove what was submitted.
+
+From the skill directory run `python3 scripts/preflight.py /path/to/item.zip` on the final archive or `python3 scripts/preflight.py /path/to/task.json` for a standalone file. This read-only check covers formatting, common signs of first-person narration in the stem, familiar draft labels and the ZIP inventory. Review every final field and attachment, including any rendered figure, reference document and embedded metadata. Check manual paste blocks the same way. No checker establishes voice, catches every editorial note, or verifies scientific correctness, originality, eligibility or portal rendering. If an issue appears, correct the source within the authorized scope, rebuild and check the result again.
 
 ## Report what was established
 

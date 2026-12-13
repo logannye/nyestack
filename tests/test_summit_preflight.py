@@ -57,6 +57,35 @@ class PreflightTest(unittest.TestCase):
             self.assertEqual(list(Path(tmp).iterdir()), [path])
         return result
 
+    def test_narration_is_located_in_the_stem(self):
+        pkg = package()
+        pkg["task"]["questionText"] = (
+            "We induce a response. We can record the signal.\n"
+            "We introduce a delay. What is the latency?"
+        )
+        for members in (None, {}):
+            result = self.invoke(json.dumps(pkg), members=members)
+            self.assertEqual(result.returncode, 1)
+            for pos in (1, 23, 49):
+                self.assertIn(f"task.questionText, character {pos}: SUM003", result.stderr)
+            self.assertIn("impersonal", result.stderr)
+            self.assertIn("preflight.py", result.stderr)
+
+    def test_narration_skips_math_code_quotes_and_other_fields(self):
+        pkg = package()
+        pkg["task"].update(
+            questionText='A type I response is recorded. The label reads “we”. '
+                         r'What is $I$ if $\mathrm{We}=1$? ' + "\x60we\x60",
+            solution="Step 1. We compare the signals.",
+            references="Our findings in the sample.",
+        )
+        result = self.invoke(json.dumps(pkg))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for clause in ("I measured the signal.", "Our sample is positive.", "Afterward, we repeat it."):
+            with self.subTest(clause=clause):
+                pkg["task"]["questionText"] = clause
+                self.assertIn("SUM003", self.invoke(json.dumps(pkg)).stderr)
+
     def test_private_notes_stay_out_of_fields(self):
         pkg = package()
         task = pkg["task"]
@@ -71,6 +100,30 @@ class PreflightTest(unittest.TestCase):
                 self.assertIn(field, result.stderr)
             self.assertIn("private handoff", result.stderr)
             self.assertIn("preflight.py", result.stderr)
+
+    def test_drafting_notes_are_reported_without_rewriting_the_export(self):
+        for note in ("AI assistance", "AI‑assisted writing", "AI writing", "AI-assisted.",
+                     "LLM-generated text", "AI-generated", "Assisted by AI",
+                     "Written with the help of AI", "Drafted by ChatGPT",
+                     "Edited using a language model", "AI-generated solution"):
+            with self.subTest(note=note):
+                pkg = package()
+                pkg["task"]["solution"] += " " + note
+                result = self.invoke(json.dumps(pkg))
+                self.assertEqual(result.returncode, 1)
+                self.assertIn("task.solution, character 23: SUM001", result.stderr)
+                self.assertIn("required declarations", result.stderr)
+        pkg = package()
+        pkg["task"]["referenceFile"] = {"entry": "reference.txt", "fileName": "source.txt"}
+        result = self.invoke(json.dumps(pkg), members={"reference.txt": "Edited with AI"})
+        self.assertIn("reference.txt, character 1: SUM001", result.stderr)
+
+    def test_ai_as_a_scientific_subject_is_not_a_drafting_note(self):
+        pkg = package()
+        pkg["task"]["references"] = "A. Example. AI-assisted imaging in clinical practice."
+        pkg["task"]["questionText"] = "Which sample was measured by the AI system?"
+        result = self.invoke(json.dumps(pkg), members={})
+        self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_zip_checks_final_inventory_and_comments(self):
         content = json.dumps(package())
