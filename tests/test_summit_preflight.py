@@ -101,6 +101,30 @@ class PreflightTest(unittest.TestCase):
             self.assertIn("private handoff", result.stderr)
             self.assertIn("preflight.py", result.stderr)
 
+    def test_drafting_notes_are_reported_without_rewriting_the_export(self):
+        for note in ("AI assistance", "AI‑assisted writing", "AI writing", "AI-assisted.",
+                     "LLM-generated text", "AI-generated", "Assisted by AI",
+                     "Written with the help of AI", "Drafted by ChatGPT",
+                     "Edited using a language model", "AI-generated solution"):
+            with self.subTest(note=note):
+                pkg = package()
+                pkg["task"]["solution"] += " " + note
+                result = self.invoke(json.dumps(pkg))
+                self.assertEqual(result.returncode, 1)
+                self.assertIn("task.solution, character 23: SUM001", result.stderr)
+                self.assertIn("required declarations", result.stderr)
+        pkg = package()
+        pkg["task"]["referenceFile"] = {"entry": "reference.txt", "fileName": "source.txt"}
+        result = self.invoke(json.dumps(pkg), members={"reference.txt": "Edited with AI"})
+        self.assertIn("reference.txt, character 1: SUM001", result.stderr)
+
+    def test_ai_as_a_scientific_subject_is_not_a_drafting_note(self):
+        pkg = package()
+        pkg["task"]["references"] = "A. Example. AI-assisted imaging in clinical practice."
+        pkg["task"]["questionText"] = "Which sample was measured by the AI system?"
+        result = self.invoke(json.dumps(pkg), members={})
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_zip_checks_final_inventory_and_comments(self):
         content = json.dumps(package())
         result = self.invoke(content, members={})

@@ -20,8 +20,13 @@ IMAGE_TYPES = (
 IMAGE_ENTRIES = ("image.png", "image.jpg", "image.jpeg", "image.webp", "image.gif")
 REFERENCE_ENTRIES = ("reference.pdf", "reference.png", "reference.jpg", "reference.jpeg",
                      "reference.webp", "reference.txt")
+WRITING_TOOL = r"(?:AI|artificial intelligence|ChatGPT|(?:a )?(?:large )?language model|(?:an )?LLM)"
 DRAFT_LABEL = re.compile(
-    r"\b(?:AI[\s‐‑–-]+authored|working draft|internal practice|internal review only)\b", re.I
+    r"\b(?:working draft|internal practice|internal review only"
+    rf"|{WRITING_TOOL}[\s‐‑–-]+(?:authored|written|assistance|writing|drafted|edited"
+    r"|(?:assisted|generated)(?=\s*(?:[.:,;]|$)|\s+(?:writing|draft|question|solution|rubric|text|item|prose)\b))"
+    r"|(?:written|authored|drafted|generated|edited|polished|revised|assisted)\s+"
+    rf"(?:by|using|with(?: the help of)?)\s+{WRITING_TOOL})\b", re.I
 )
 FRACTION = re.compile(r"\\frac\s*\{(-?\d+)\}\s*\{(\d+)\}")
 CODE = re.compile(r"^ {0,3}(\x60{3,}|~{3,})[^\n]*\n.*?^ {0,3}\1[ \t]*$|(\x60+)[^\n]*?\2", re.M | re.S)
@@ -103,7 +108,7 @@ def editorial_notes(value, path=""):
     elif isinstance(value, str):
         match = DRAFT_LABEL.search(value)
         if match:
-            yield (f"{path}, character {match.start() + 1}: SUM001 possible private draft label "
+            yield (f"{path}, character {match.start() + 1}: SUM001 possible drafting note "
                    "in exported content. Keep editorial notes in the private handoff. "
                    "Preserve required declarations and exact source titles.")
 
