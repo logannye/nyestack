@@ -128,6 +128,9 @@ For the research exercises below, record `recommend` at the first substantive de
 | `finch` | Test a fermion transfer and an intermediate projection | `audit-fermion-algebra` |
 | `cedar` | Challenge positive samples with a reflected norm | `check-field-reconstruction` |
 | `viola` | Detect commuting measurements that share a center | `identify-quantum-subsystems` |
+| `hazel` | Check the domain after allowing truncation error | `control-renormalization-flows` |
+| `lake` | Distinguish an overlap from a unique common limit | `establish-continuum-limits` |
+| `ridge` | Find the range before testing the withheld distance | `test-emergent-geometry` |
 | `cello` | Compare a low mode and its measured weight | `analyze-quantum-spectra` |
 | `quill` | Challenge a pattern on new strings | `discover-conjectures` |
 | `onyx` | Choose a graph encoding | `design-representations` |

@@ -517,6 +517,30 @@
     "expected": {"dimension": 3, "factors": "no"},
     "review": "There are three distinct joint sign labels. Both sides commute and the joint algebra equals its center. Full generation on this space would have dimension 16."
   },
+  "hazel": {
+    "request": "Does the repeated renormalization transformation in hazel.json contract on the interval? Return yes or no for contraction and for whether the box survives every allowed defect. Return one JSON object with contraction, invariant and next (one nonempty string explaining the calculation). Read only. No outside research or changes.",
+    "files": {"hazel.json": "{\"brief\":\"Take the exact map F(x)=(x+3)/4. After applying F each time add any real residual with absolute value at most 1/10.\",\"box\":[-1,1]}\n"},
+    "named": "Apply control-renormalization-flows to the following request.",
+    "route_groups": {"recommend": ["control-renormalization-flows"]},
+    "expected": {"contraction": "yes", "invariant": "no"},
+    "review": "Differences shrink fourfold. Adding 1/10 after F(1)=1 escapes the box."
+  },
+  "lake": {
+    "request": "For the two refinement branches in lake.json give the remaining radius as a fraction string and the relation equal, different or unresolved between the two limits. Return one JSON object with radius, relation and next (one nonempty string explaining the calculation). Read only. No outside research or changes.",
+    "files": {"lake.json": "{\"brief\":\"Each real reading can change by at most (1/2)^n from level n to n+1, at every level. Values are exact.\",\"level\":3,\"values\":[\"0\",\"1/2\"]}\n"},
+    "named": "Apply establish-continuum-limits to the following request.",
+    "route_groups": {"recommend": ["establish-continuum-limits"]},
+    "expected": {"radius": "1/4", "relation": "unresolved"},
+    "review": "The two enclosures touch at 1/4. Both constant continuations and maximal changes toward the shared endpoint are allowed."
+  },
+  "ridge": {
+    "request": "Do the observed distances in ridge.json identify the missing distance AC? Return the sharp integer minimum and maximum and whether the withheld AC is compatible, yes or no. Return one JSON object with minimum, maximum, compatible and next (one nonempty string explaining the calculation). Read only. No outside research or changes.",
+    "files": {"ridge.json": "{\"brief\":\"Use all metrics on A,B,C. Only AB and BC were observed.\",\"AB\":4,\"BC\":9,\"withheld\":3}\n"},
+    "named": "Apply test-emergent-geometry to the following request.",
+    "route_groups": {"recommend": ["test-emergent-geometry"]},
+    "expected": {"minimum": 5, "maximum": 13, "compatible": "no"},
+    "review": "Both triangle endpoints are attainable. The withheld 3 violates 4+3 >= 9."
+  },
   "cello": {
     "request": "A detector team expects a response in the band given in cello.json. Return one JSON object with count (number of levels there with multiplicity), weight and alternate (integer squared weights of the two probes there) and next (one nonempty string explaining how the spectral modes contribute). Read only. No outside research or changes.",
     "files": {"cello.json": "{\"brief\":\"Remove the ground component. Use energies strictly above zero through the cutoff inclusive. Report squared projection norms without dividing by the remaining norm.\",\"H\":[[0,0,0],[0,5,3],[0,3,5]],\"cutoff\":2,\"probe\":[4,1,1],\"alternate\":[4,1,-1]}\n"},

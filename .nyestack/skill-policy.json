@@ -73,7 +73,11 @@
         "skills/verify-incremental-computation/references/*.lean",
         "tests/check_replay.py",
         "skills/discover-conjectures/references/*.lean",
-        "tests/check_conjectures.py"
+        "tests/check_conjectures.py",
+        "skills/control-renormalization-flows/references/*.lean",
+        "skills/establish-continuum-limits/references/*.lean",
+        "skills/test-emergent-geometry/references/*.lean",
+        "tests/check_physics_limits.py"
       ],
       "check": "handoff"
     },
@@ -523,6 +527,41 @@
         "skills/engineering-mode/references/lattice-checks.md",
         "tests/test_physics_tools.py",
         "skills/calibrate-lattice-models/scripts/one_link.py"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "control-renormalization-flows",
+      "paths": [
+        "skills/control-renormalization-flows/*",
+        "tests/test_flow.py",
+        "skills/engineering-mode/references/physics-limits.md",
+        "tests/test_physics_limits.py",
+        "tests/check_physics_limits.py",
+        "skills/establish-continuum-limits/scripts/three_states.py"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "establish-continuum-limits",
+      "paths": [
+        "skills/establish-continuum-limits/*",
+        "tests/test_limit.py",
+        "skills/engineering-mode/references/physics-limits.md",
+        "tests/test_physics_limits.py",
+        "tests/check_physics_limits.py"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "test-emergent-geometry",
+      "paths": [
+        "skills/test-emergent-geometry/*",
+        "tests/test_geometry.py",
+        "skills/engineering-mode/references/physics-limits.md",
+        "tests/test_physics_limits.py",
+        "tests/check_physics_limits.py",
+        "skills/establish-continuum-limits/scripts/three_states.py"
       ],
       "check": "handoff"
     }

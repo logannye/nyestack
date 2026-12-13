@@ -120,6 +120,8 @@ jobs:
           for client in .agents .claude; do
             python3 -IB "$GITHUB_WORKSPACE/tests/test_physics_tools.py" \
               --skills "$HOME/$client/skills"
+            python3 -IB "$GITHUB_WORKSPACE/tests/test_physics_limits.py" \
+              --skills "$HOME/$client/skills"
             python3 -IB "$GITHUB_WORKSPACE/tests/test_spectral_weight.py" \
               --skills "$HOME/$client/skills"
           done

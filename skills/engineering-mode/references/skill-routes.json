@@ -57,7 +57,7 @@
   "calibrate-lattice-models": {
     "when": "Physical matching, a line of constant physics or a renormalization step across lattice regulators is in question.",
     "evidence": "Scale and clock, running couplings, joint path, independent readings and propagated errors.",
-    "distinguish": "Use `prove-uniform-bounds` for estimates on a specified family and `check-field-reconstruction` for continuum field axioms."
+    "distinguish": "Use `prove-uniform-bounds` for estimates on a specified family and `check-field-reconstruction` for continuum field axioms. Use `control-renormalization-flows` for stability of the iterated transformation."
   },
   "certify-results": {
     "distinguish": "Use `verify-protocol` when safety depends on the sequence of events.",
@@ -82,7 +82,7 @@
   "check-field-reconstruction": {
     "when": "Euclidean reflection positivity, field reconstruction, spacetime locality or a shared relativistic causal cone must be justified.",
     "evidence": "Reflected form or witness, reconstruction hypotheses, locality and common causal structure.",
-    "distinguish": "Use `calibrate-lattice-models` for matching the regulated family and `analyze-quantum-spectra` for observable energy weights."
+    "distinguish": "Use `calibrate-lattice-models` for matching the regulated family and `analyze-quantum-spectra` for observable energy weights. Use `establish-continuum-limits` for convergence and `test-emergent-geometry` for partial metrics."
   },
   "check-refinement": {
     "distinguish": "Use `compare-designs` when choosing between alternatives with different tradeoffs. Use `compose-guarantees` to establish a guarantee across separately owned components. Use `design-algorithms` when the question concerns the choice and cost of an algorithm.",
@@ -108,6 +108,11 @@
     "distinguish": "Use `design-system-one-questions` for the primitive and answer contract of one question.",
     "evidence": "The typed decision flow, ownership of authority, and observed ambiguous or failed paths.",
     "when": "Several TypeSafe Jev questions or readings determine one application decision or action."
+  },
+  "control-renormalization-flows": {
+    "when": "Fixed point attraction, relevant directions or accumulation of truncation errors under repeated renormalization steps are in question.",
+    "evidence": "Invariant domain, gain in a specified norm, tuning directions and propagated defect.",
+    "distinguish": "Use `calibrate-lattice-models` to match physical targets and `establish-continuum-limits` to compare limits across refinements."
   },
   "coordinate-workers": {
     "distinguish": "Use `allocate-work` when the decision is which initiatives to start. Use `compose-guarantees` to agree on the shared invariant before assigning dependent work. Use `compare-designs` for competing alternatives.",
@@ -214,6 +219,11 @@
     "evidence": "The engine and workload, the mechanism behind the promise, a discriminating counterexample or measurement, and the remaining operating limits.",
     "when": "A database choice, key, query, transaction, index, storage layout, replication path or live data change determines correctness, cost or recoverability."
   },
+  "establish-continuum-limits": {
+    "when": "A continuum limit, Cauchy criterion, subsequence, exchange of limits or uniqueness across regulators needs justification.",
+    "evidence": "Common topology, Cauchy estimate or compactness, branch agreement and order of limits.",
+    "distinguish": "Use `prove-uniform-bounds` for the estimates and `check-field-reconstruction` for the relativistic field axioms."
+  },
   "evaluate-canary": {
     "distinguish": "Use `measure-performance` for a benchmark comparison, `map-service-capacity` for provisioning and `qualify-release` before exposure. A recommendation grants no rollout authority.",
     "evidence": "Attributable cohort outcomes, missing observations, and a scoped recommendation with a feasible recovery route.",
@@ -257,7 +267,7 @@
   "identify-quantum-subsystems": {
     "when": "A proposed tensor split, choice of physical subalgebras or relational definition of quantum subsystems must be justified.",
     "evidence": "Commutants, centers, joint generation and residual ambiguity under factorization changes.",
-    "distinguish": "Use `audit-fermion-algebra` for occupation signs and `apply-information-theory` for coding and information limits."
+    "distinguish": "Use `audit-fermion-algebra` for occupation signs and `apply-information-theory` for coding and information limits. Use `test-emergent-geometry` for metric identification from partial observations."
   },
   "integrate-jev-api": {
     "distinguish": "Use `compose-system-one-workflows` when valid readings must be composed into an application decision.",
@@ -352,7 +362,7 @@
   "prove-uniform-bounds": {
     "when": "A single analytic estimate must hold as a cutoff, volume, resolution or other parameter varies.",
     "evidence": "Quantifiers, a shared family, rate and constant dependencies, a valid denominator bound, the first loss and any gap to the target.",
-    "distinguish": "Use `test-scaling-laws` for extrapolating measurements, `prove-complexity-bounds` for algorithmic resources and `develop-mathematical-theory` for general proofs. Use `analyze-quantum-spectra` to establish the spectral input. Use `calibrate-lattice-models` for existence of a common fit among supplied lattice runs."
+    "distinguish": "Use `test-scaling-laws` for extrapolating measurements, `prove-complexity-bounds` for algorithmic resources and `develop-mathematical-theory` for general proofs. Use `analyze-quantum-spectra` to establish the spectral input. Use `calibrate-lattice-models` for existence of a common fit among supplied lattice runs. Use `establish-continuum-limits` to derive convergence or test branch agreement."
   },
   "qualify-agent-workflows": {
     "distinguish": "Use `qualify-release` when judging a specific artifact. Use `run-experiment-campaigns` to account for a scientific search. Use `evaluate-reasoning-agents` to attribute a model or scaffold gain.",
@@ -443,6 +453,11 @@
     "distinguish": "Use `verify-journey` to run and observe the actual product journey.",
     "evidence": "Independent expectations, a deliberately wrong behavior the test catches, and a valid alternative it permits.",
     "when": "A behavioral regression test must detect a caller-visible failure and tolerate a legitimate implementation change."
+  },
+  "test-emergent-geometry": {
+    "when": "Emergent metric geometry, identification of missing distances or consistency of a partial metric is at issue.",
+    "evidence": "Operational distances, sharp completion intervals, alternative geometries and independent probes.",
+    "distinguish": "Use `identify-quantum-subsystems` to justify the choice of sites and `check-field-reconstruction` for relativistic locality."
   },
   "test-model-mechanisms": {
     "when": "A neural feature, head or circuit is proposed to mediate behavior.",

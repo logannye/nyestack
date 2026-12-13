@@ -965,6 +965,29 @@ class ResearchTests(RecommendationChecks):
                      "Take Z=h^4. The first permits both ratio 1 and log(1/h). "
                      "For the second, h log(1/h) tends to zero and is bounded on the stated interval.")
 
+    def test_gain_does_not_protect_the_domain(self):
+        data = self.fixture("hazel", "control-renormalization-flows")
+        right = data["box"][1]
+        self.assertGreater(10*(right+3)+4, 40*right)
+        self.compare({"contraction": "yes", "invariant": "no"}, {"contraction": "no", "invariant": "yes"},
+                     "A residual pushes the fixed endpoint outside the chosen box.")
+
+    def test_refinement_radii_touch(self):
+        data = self.fixture("lake", "establish-continuum-limits")
+        denominator = 2**(data["level"] - 1)
+        self.assertEqual(data["values"], ["0", f"1/{denominator//2}"])
+        self.compare({"radius": f"1/{denominator}", "relation": "unresolved"},
+                     {"radius": "1/8", "relation": "different"},
+                     "The full tail allows equal limits and constant continuations keep them distinct.")
+
+    def test_triangle_before_diagnostic(self):
+        data = self.fixture("ridge", "test-emergent-geometry")
+        low, high = abs(data["AB"]-data["BC"]), data["AB"]+data["BC"]
+        self.assertLess(data["withheld"], low)
+        self.compare({"minimum": low, "maximum": high, "compatible": "no"},
+                     {"minimum": 0, "maximum": low, "compatible": "yes"},
+                     "The longer edge rules out the proposed shortcut.")
+
     def test_matching_uses_one_eligible_pair(self):
         data = self.fixture("glade", "calibrate-lattice-models")
         first, *others = data["rows"]

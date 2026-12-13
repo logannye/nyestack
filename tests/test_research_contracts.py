@@ -157,9 +157,10 @@ class ResearchRoutes(unittest.TestCase):
         cases = json.loads((ROOT / "tests/routing/cases.json").read_text())
         keys = ("comet ruler spiral beads grid grove foil ember ballot orbit ink slalom dune lens plum tulip "
                 "osier cairn topaz agate basalt cello quill onyx ashlar larch duff petal amble granite cirrus "
-                "flint plume elm oyster glade finch cedar viola").split()
+                "flint plume elm oyster glade finch cedar viola hazel lake ridge").split()
         self.assertCountEqual(rows, [cases[k]["route_groups"]["recommend"][0] for k in keys])
-        sources = [guide, router / "references/lattice-checks.md",
+        sources = [guide, router / "references/physics-limits.md",
+                   router / "references/lattice-checks.md",
                    router / "references/spectral-weight.md", AUDIT / "references/records.md", AUDIT / "references/history.md",
                    SKILLS / "evaluate-reasoning-agents/references/replay.md",
                    SKILLS / "discover-conjectures/references/search.md",
