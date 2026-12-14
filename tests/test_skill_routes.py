@@ -133,6 +133,10 @@ class SkillRoutesTests(unittest.TestCase):
                      "test-model-mechanisms", "validate-benchmarks", "evaluate-reasoning-agents",
                      "develop-learning-theory", "validate-probabilistic-inference", "apply-information-theory",
                      "prove-complexity-bounds", "discover-conjectures",
+                     "formalize-mathematics", "solve-constraints", "certify-optimization",
+                     "certify-numerical-computation", "perform-symbolic-computation",
+                     "control-statistical-error", "verify-exhaustive-search", "analyze-dynamical-systems",
+                     "verify-differential-equations", "verify-computational-models",
                      "calibrate-lattice-models", "audit-fermion-algebra",
                      "check-field-reconstruction", "identify-quantum-subsystems",
                      "control-renormalization-flows", "establish-continuum-limits",
@@ -150,6 +154,16 @@ class SkillRoutesTests(unittest.TestCase):
         """An agent comparing these common cases can find the neighboring guide by exact name."""
         idx = json.loads(INDEX.read_text(), object_pairs_hook=unique_object)
         pairs = [
+            ("formalize-mathematics", "verify-contracts"),
+            ("certify-numerical-computation", "verify-numerics"),
+            ("verify-exhaustive-search", "solve-constraints"),
+            ("certify-optimization", "solve-constraints"),
+            ("perform-symbolic-computation", "formalize-mathematics"),
+            ("control-statistical-error", "analyze-research-evidence"),
+            ("analyze-dynamical-systems", "control-renormalization-flows"),
+            ("verify-differential-equations", "validate-scientific-ml"),
+            ("verify-computational-models", "test-simulation-fidelity"),
+            ("solve-constraints", "verify-exhaustive-search"),
             ("architect-systems", "map-service-capacity"),
             ("map-service-capacity", "architect-systems"),
             ("architect-systems", "measure-performance"),

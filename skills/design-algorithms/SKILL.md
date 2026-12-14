@@ -7,6 +7,8 @@ description: Choose or replace an algorithm or data structure when exactness, sc
 
 Start with one input the caller can actually supply and a result the caller can distinguish. Define the eligible population, snapshot, ordering, tie rules, duplicate handling and failure behavior as relevant. For approximate answers, agree on error and confidence before selecting a shortcut. Keep an exact reference for small cases. If enumeration failed or stopped early, report that gap and justify any conclusion separately. Claim exhaustive coverage only with a complete count.
 
+When a solver returns an allegedly optimal answer, use `certify-optimization` to check the objective gap. Use `verify-exhaustive-search` when an exclusion depends on coverage of a finite search.
+
 ## Find the work worth removing
 
 1. Name independent dimensions such as population, requested output size, skew, query count and number of shards. Compare the simplest implementation with one alternative. Identify mandatory work such as reading an unindexed input or writing the result. Include index construction, maintenance and invalidation in the comparison.

@@ -7,6 +7,8 @@ description: Generate candidate identities, invariants, inequalities or structur
 
 Write down the objects, legal transformations and question. Which variables can a proposed formula depend on? Record the exact evaluator and its failure cases. Check it against an independent construction on simple objects. A shared bug in a generator and its oracle can look like a new law.
 
+Pass candidate identities to `perform-symbolic-computation` with the original coefficient domain. Use `verify-exhaustive-search` when a finite exclusion depends on checking every branch.
+
 ## Search for competing explanations
 
 1. Choose a small language suited to the question. Try low-degree relations for exact sequences, conserved quantities for updates or implications between graph properties. Specify coefficient, degree, size and time limits. Include simple rivals such as constants, periodic artifacts and known laws. Record the order, stopping rule and all attempts, including empty searches.

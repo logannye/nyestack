@@ -15,6 +15,8 @@ Use `design-research-studies` for the experimental design. Reserve enough indepe
 
 Before confirmation, freeze the selected method or selection procedure, baseline, preprocessing, analysis, independent units and stop rule. Separate builders from the controller that owns assignments, protected inputs and access logs. Restrict actual reads and feedback, including dashboards, shared caches and aggregate scores. Use `audit-data-exposure` if independence is unclear. If feedback changes the method, retain the discovery and revisit confirmation.
 
+When workers can promote discoveries, reserve a separate error budget with `control-statistical-error` before each planned look. Available compute alone does not authorize a new confirmatory test.
+
 ## Account for attempts
 
 - Give a logical run a stable ID. Bind its parent, inputs, code, configuration, environment, seed, hardware, output contract and costs. Give each physical attempt a distinct ID and status. Preserve interruptions, divergence, timeouts, exclusions and recovery evidence.

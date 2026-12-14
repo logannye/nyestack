@@ -336,6 +336,10 @@ class SkillGateTests(unittest.TestCase):
         self.policy = release / ".nyestack" / "skill-policy.json"
         self.guides = release / "skills"
         for path, names in [
+            ("skills/engineering-mode/scripts/science.py",
+             ["certify-results", "enforce-lint-rules", "qualify-release", "test-contract"]),
+            ("skills/formalize-mathematics/scripts/export_lean.py",
+             ["enforce-lint-rules", "formalize-mathematics", "qualify-release", "verify-contracts"]),
             ("skills/engineering-mode/scripts/worker helper.py", ["enforce-lint-rules", "qualify-release", "test-contract"]),
             ("examples/fleet/fixture.py", ["enforce-lint-rules"]),
             ("skills/calibrate-lattice-models/scripts/match.py",

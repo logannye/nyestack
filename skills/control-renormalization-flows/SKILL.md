@@ -11,6 +11,8 @@ description: Check whether a renormalization group map can be iterated on one do
 4. **Transport uncertainty.** Give the accumulated error and its units. A bounded time-dependent error can leave the orbit oscillating. For a regulator limit, track [uniform bounds](../prove-uniform-bounds/SKILL.md) and control the omitted directions.
 5. Report the map, box, smallest margins, gain, scope of convergence and first missing hypothesis. If a sufficient bound fails, identify the term to sharpen or a trajectory that actually violates the claim.
 
+When several updates can be interleaved, use `analyze-dynamical-systems` to look for a common stability argument. A separate attracting metric for each mode need not control arbitrary switching.
+
 ## Try the polynomial checker
 
 From this directory run the [checker](scripts/flow.py) on the [example](examples/example.json) with Python 3.10 or newer.

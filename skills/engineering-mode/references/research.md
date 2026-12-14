@@ -85,6 +85,23 @@ For a learning lower bound, start with the risk guarantee. If the argument depen
 
 When the claim itself is unknown, [search and challenge candidate statements](../../discover-conjectures/references/search.md). Once a precise claim exists, use the relevant specialist or `develop-mathematical-theory` for a general proof. Preserve the distinction between an observed pattern, an exhaustive check on a finite domain and a proof over a larger domain.
 
+## Verify a scientific result
+
+| Decision | Specialist | Carry forward |
+|---|---|---|
+| Does this derivation prove the exact statement? | `formalize-mathematics` | A checked derivation, theorem identity, axiom inventory and any open translation obligations. |
+| Can these constraints hold together? | `solve-constraints` | An assignment checked on the original domain or a checked refutation with encoding assumptions. |
+| Is any better solution possible? | `certify-optimization` | A feasible witness and a rigorous opposing bound, or an infeasibility certificate or improving ray. |
+| Can the exact value cross this threshold anywhere? | `certify-numerical-computation` | An enclosure with a complete error budget, separating input or unresolved region. |
+| Do these expressions agree under the stated equations? | `perform-symbolic-computation` | An independently expanded certificate, exceptional branch or separating point. |
+| How many opportunities did the campaign have to make a false discovery? | `control-statistical-error` | A frozen family, allocation across decisions, recomputed rejections and remaining assumptions. |
+| Did every required case get checked? | `verify-exhaustive-search` | A verified partition, justified omissions, independently replayed counts or a missed case. |
+| Can a perturbation grow under switching or repeated updates? | `analyze-dynamical-systems` | An invariant domain, common decay estimate or trajectory that violates the proposed guarantee. |
+| Does the residual bound the actual solution error? | `verify-differential-equations` | Boundary and initial checks, stability estimate and a solution enclosure in the requested norm. |
+| What outcomes can this model produce under all allowed choices? | `verify-computational-models` | An exact model bound or counterpolicy, horizon, observation assumptions and implementation gaps. |
+
+Choose by the conclusion that needs support. A result that is optimal for a relaxed problem can still be unattainable for the original one. The [science runner](science.md) checks a frozen roster of claims and their evidence. Verify the mathematical links between them separately. For a reported experimental gain, audit every look across the entire family before allowing a confirmatory claim.
+
 ## Keep a shared history
 
 Reuse the project tracker and artifact store. Connect the research question and prior work to a versioned protocol, input and exposure history, run assignments and attempts, independent evidence and manuscript claims. Record deviations and negative findings. Limit access to permitted evidence. Verify rights, oversight and human responsibilities before using data, running studies or releasing artifacts.

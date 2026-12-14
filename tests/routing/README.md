@@ -132,6 +132,16 @@ For the research exercises below, record `recommend` at the first substantive de
 | `lake` | Distinguish an overlap from a unique common limit | `establish-continuum-limits` |
 | `ridge` | Find the range before testing the withheld distance | `test-emergent-geometry` |
 | `cello` | Compare a low mode and its measured weight | `analyze-quantum-spectra` |
+| `thimble` | Does the proposed theorem still have the agreed meaning? | `formalize-mathematics` |
+| `crane` | Can the constraints on our badges be satisfied together? | `solve-constraints` |
+| `quartz` | Is the proposed point optimal? Return the exact maximum as an integer. | `certify-optimization` |
+| `beacon` | Give the tight upper bound as a reduced fraction string over the full measurement interval. | `certify-numerical-computation` |
+| `clover` | Does the simplification preserve the function including its exact domain? | `perform-symbolic-computation` |
+| `penny` | Does any test pass this family’s simultaneous rule? | `control-statistical-error` |
+| `maple` | Did these workers cover every required case exactly once? | `verify-exhaustive-search` |
+| `garnet` | Can repeating the two updates produce unbounded growth? | `analyze-dynamical-systems` |
+| `spindle` | Does the proposed field solve the entire boundary value problem? | `verify-differential-equations` |
+| `cameo` | Give the maximum probability of ever visiting the target through two steps as a reduced fraction string. | `verify-computational-models` |
 | `quill` | Challenge a pattern on new strings | `discover-conjectures` |
 | `onyx` | Choose a graph encoding | `design-representations` |
 | `ashlar` | Isolate the effect among invitation compliers | `identify-causal-effects` |

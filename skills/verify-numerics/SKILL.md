@@ -7,6 +7,8 @@ description: Check whether machine arithmetic preserves a mathematical result or
 
 Identify the mathematical quantity, unit, admissible input range and the decision that consumes it. Freeze the tolerance and equality convention from caller requirements. A small absolute error can reverse a comparison. A low mean error can hide a single unacceptable result.
 
+For an enclosure over a continuous input region or a numerical approximation with a remainder, use `certify-numerical-computation`. Verify separately how the actual implementation rounds and consumes that enclosure.
+
 ## Follow the representation
 
 1. Trace each conversion from parsing through storage, computation and output. Pin widths, signedness, intermediate ranges, rounding, overflow semantics and compiler or device modes. Check accumulation and multiplication *before* a widening cast. Define valid responses to nonfinite inputs, underflow and exceptional results.
