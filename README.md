@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 123 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 127 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
 
@@ -109,7 +109,7 @@ The skills CLI requires Node.js 22.20 or later and Git. Choose a personal instal
 
 ### Install globally for Codex and Claude Code
 
-Run this once to install all 123 skills for both agents. Rerun it to update the collection from GitHub.
+Run this once to install all 127 skills for both agents. Rerun it to update the collection from GitHub.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
@@ -409,6 +409,22 @@ python3 -IB skills/engineering-mode/scripts/science.py bundle \
 ```
 
 The integer optimum is one. The relaxation reaches 3/2. Check the [translation from graph to constraints](skills/engineering-mode/references/science.md#one-graph-two-optima) before transferring the result.
+
+### Study feedback and regulation
+
+| Skill | Question |
+|---|---|
+| [identify-system-dynamics](skills/identify-system-dynamics/SKILL.md) | What dynamics can the measurements distinguish? |
+| [verify-regulation](skills/verify-regulation/SKILL.md) | Can any policy succeed with these signals and actions? |
+| [design-feedback-control](skills/design-feedback-control/SKILL.md) | Which feedback produces the requested dynamics? |
+| [verify-robust-control](skills/verify-robust-control/SKILL.md) | Can a fixed controller keep its promises under uncertainty? |
+
+**Can a stable controller exceed its limits?** Replay [four checks on one system](skills/engineering-mode/references/cybernetics.md) from the repository root. The nominal error halves each tick. With the permitted uncertainty, the worst next magnitude is 15/8 against a limit of 2. Reduce the command bound to 2 in a copy. The signal can demand 17/8 even though the nominal dynamics still decay.
+
+```sh
+python3 -IB skills/engineering-mode/scripts/science.py loop \
+  skills/engineering-mode/examples/loop.json skills/engineering-mode/examples/replay.json
+```
 
 ### Check low-level behavior
 

@@ -1,4 +1,4 @@
-<!-- nyestack:required-begin v1 policy new line dc600e1e6a074bdfb918e20bfa484251bfe19ea368ee9bdce6f5f48414e23ef4 -->
+<!-- nyestack:required-begin v1 policy new line d689dba4d084db364fa6de081aa95744f0d9b02001db83e95235a385b2ba6daf -->
 ## Required NyeStack engineering practice
 
 - Identify the caller-visible outcome, authorized scope and acceptance evidence. For one clear engineering decision, open the specialist directly. For multi-stage work or an unclear route, open `engineering-mode` first. Read each applicable `SKILL.md` in full or invoke it through the client before the decision, even for small changes. Carry out its checks. Use ordinary project checks when no specialist applies.
@@ -18,6 +18,7 @@
 - Use `control-renormalization-flows` for repeated renormalization and error growth, `establish-continuum-limits` for convergence and uniqueness under refinement, and `test-emergent-geometry` for metric information determined by partial measurements.
 - Use `formalize-mathematics` for formal theorem replay, `perform-symbolic-computation` for algebraic identities, `solve-constraints` for feasibility, `verify-exhaustive-search` for finite coverage and `certify-optimization` for optimality.
 - Use `certify-numerical-computation` for rigorous enclosures, `analyze-dynamical-systems` for stability, `verify-differential-equations` for solution error, `verify-computational-models` for model reachability and `control-statistical-error` for multiple testing or repeated looks.
+- For cybernetics use `identify-system-dynamics` to infer models, `verify-regulation` for feasibility with limited information, `design-feedback-control` for controller construction and `verify-robust-control` for guaranteed limits under disturbances.
 - For mathematical research use `develop-learning-theory` for generalization guarantees, `validate-probabilistic-inference` for posterior or predictive calculations, `apply-information-theory` for information and coding limits, `prove-complexity-bounds` for computational lower or upper bounds and `discover-conjectures` to find and challenge patterns in examples.
 - For missing, duplicated or misassigned source units use `reconcile-data`. For cached or incremental results use `verify-incremental-computation`. Load both only when checking both intake and reuse.
 - For low-level decisions use `verify-memory-safety` for ownership, `verify-atomics` for shared-memory ordering, `verify-failure-atomicity` for crash consistency, `enforce-authority` for permissions and `protect-data-flow` for disclosure. Use `design-algorithms` for algorithm choice, `verify-numerics` for numeric fidelity and `optimize-kernels` for a measured hot path.

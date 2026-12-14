@@ -80,7 +80,9 @@
         "skills/test-emergent-geometry/references/*.lean",
         "tests/check_physics_limits.py",
         "skills/formalize-mathematics/scripts/export_lean.py",
-        "tests/check_science_proofs.py"
+        "tests/check_science_proofs.py",
+        "skills/verify-regulation/references/Regulation.lean",
+        "tests/check_regulation.py"
       ],
       "check": "handoff"
     },
@@ -115,7 +117,9 @@
         "skills/engineering-mode/scripts/try_specialists.py",
         "skills/assess-impact/scripts/*",
         "tests/test_collect_imports.py",
-        "tests/test_derived_contracts.py"
+        "tests/test_derived_contracts.py",
+        "skills/engineering-mode/scripts/cybernetics.py",
+        "tests/test_cyber_workflow.py"
       ],
       "check": "handoff"
     },
@@ -643,7 +647,62 @@
       "skill": "certify-results",
       "paths": [
         "skills/engineering-mode/scripts/science.py",
-        "skills/engineering-mode/references/science.md"
+        "skills/engineering-mode/references/science.md",
+        "skills/engineering-mode/scripts/cybernetics.py",
+        "tests/test_cyber*.py"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "identify-system-dynamics",
+      "paths": [
+        "skills/identify-system-dynamics/*",
+        "tests/test_cyber_identification.py",
+        "skills/engineering-mode/scripts/cybernetics.py",
+        "skills/engineering-mode/references/cybernetics.md",
+        "tests/test_cyber_workflow.py",
+        "skills/engineering-mode/examples/loop.json",
+        "skills/engineering-mode/examples/replay.json"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "verify-regulation",
+      "paths": [
+        "skills/verify-regulation/*",
+        "tests/test_cyber_regulation.py",
+        "skills/engineering-mode/scripts/cybernetics.py",
+        "skills/engineering-mode/references/cybernetics.md",
+        "tests/test_cyber_workflow.py",
+        "skills/engineering-mode/examples/loop.json",
+        "skills/engineering-mode/examples/replay.json",
+        "tests/check_regulation.py"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "design-feedback-control",
+      "paths": [
+        "skills/design-feedback-control/*",
+        "tests/test_cyber_feedback.py",
+        "skills/engineering-mode/scripts/cybernetics.py",
+        "skills/engineering-mode/references/cybernetics.md",
+        "tests/test_cyber_workflow.py",
+        "skills/engineering-mode/examples/loop.json",
+        "skills/engineering-mode/examples/replay.json"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "verify-robust-control",
+      "paths": [
+        "skills/verify-robust-control/*",
+        "tests/test_cyber_robust.py",
+        "skills/engineering-mode/scripts/cybernetics.py",
+        "skills/engineering-mode/references/cybernetics.md",
+        "tests/test_cyber_workflow.py",
+        "skills/engineering-mode/examples/loop.json",
+        "skills/engineering-mode/examples/replay.json"
       ],
       "check": "handoff"
     }

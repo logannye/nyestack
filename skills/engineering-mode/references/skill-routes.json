@@ -7,7 +7,7 @@
   "analyze-dynamical-systems": {
     "when": "Establish stability, invariance or failure under repeated or continuous dynamics.",
     "evidence": "An invariant domain, common decay estimate or trajectory that violates the proposed guarantee.",
-    "distinguish": "Use `control-renormalization-flows` for changes of scale and `verify-differential-equations` for approximation error."
+    "distinguish": "Use `control-renormalization-flows` for changes of scale and `verify-differential-equations` for approximation error. Use `identify-system-dynamics` to infer the map and `design-feedback-control` to change it through feedback."
   },
   "analyze-quantum-spectra": {
     "when": "A quantum Hamiltonian, energy gap, resolvent or projected observable must be interpreted for a specified state or sector.",
@@ -22,7 +22,7 @@
   "apply-information-theory": {
     "when": "A coding rate, channel or limit on what can be inferred depends on information available to each participant.",
     "evidence": "Joint law, side information, error criterion, units, converse and achievable code.",
-    "distinguish": "Use `prove-complexity-bounds` for computational resources and `protect-data-flow` to decide permitted disclosure. Use `study-generative-models` to compare delivered distributions. Use `identify-quantum-subsystems` to test a proposed tensor factorization."
+    "distinguish": "Use `prove-complexity-bounds` for computational resources and `protect-data-flow` to decide permitted disclosure. Use `study-generative-models` to compare delivered distributions. Use `identify-quantum-subsystems` to test a proposed tensor factorization. Use `verify-regulation` to check which signals suffice for a control decision."
   },
   "architect-systems": {
     "distinguish": "Use `map-service-capacity` for sizing a fixed layout, `measure-performance` for a measured gain and `enforce-architecture` to enforce a chosen boundary. Use `compare-designs` to evaluate defined alternatives on a common workload. Use `engineer-databases` for the storage mechanism behind a promise.",
@@ -149,6 +149,11 @@
     "evidence": "The authoritative update point and an exercised conflicting schedule with observed state and caller outcomes.",
     "when": "Distinct legitimate requests or workers can update the same state and violate a shared invariant."
   },
+  "design-feedback-control": {
+    "when": "Construct a feedback law or check the nominal dynamics induced by a gain, sensor and delay.",
+    "evidence": "An implementable control law with its closed-loop map, assumptions and stability check, or an obstruction to the requested design.",
+    "distinguish": "Use `verify-regulation` for information feasibility and `verify-robust-control` for worst-case constraints."
+  },
   "design-interface": {
     "distinguish": "Use `model-domain` when the unresolved question is which internal states or transitions are legal. Use `design-user-experience` for the controls and language a person encounters. Use `assess-impact` for versions that can coexist and `migrate-interface` for a staged replacement.",
     "evidence": "A caller example, owned state, supported outcomes, and the failure or recovery behavior.",
@@ -257,7 +262,7 @@
   "evaluate-sequential-decisions": {
     "when": "The effect of a policy or control decision depends on later states and actions.",
     "evidence": "Trajectory law, action support, value bounds and constraints.",
-    "distinguish": "Use `identify-causal-effects` for confounding, `evaluate-reasoning-agents` for scaffold effects and `study-post-training` for learning from rewards."
+    "distinguish": "Use `identify-causal-effects` for confounding, `evaluate-reasoning-agents` for scaffold effects and `study-post-training` for learning from rewards. Use `verify-robust-control` for guaranteed containment under disturbance."
   },
   "evaluate-system-one-decisions": {
     "distinguish": "Use `design-system-one-questions` when defining what the question should ask.",
@@ -293,6 +298,11 @@
     "when": "A proposed tensor split, choice of physical subalgebras or relational definition of quantum subsystems must be justified.",
     "evidence": "Commutants, centers, joint generation and residual ambiguity under factorization changes.",
     "distinguish": "Use `audit-fermion-algebra` for occupation signs and `apply-information-theory` for coding and information limits. Use `test-emergent-geometry` for metric identification from partial observations."
+  },
+  "identify-system-dynamics": {
+    "when": "Infer dynamics from observed transitions or test which states, inputs and model parameters the data distinguish.",
+    "evidence": "A fitted model or contradiction, rank evidence, hidden directions and a separating probe when available.",
+    "distinguish": "Use `analyze-dynamical-systems` for trajectories of a given model and `identify-causal-effects` for intervention effects."
   },
   "integrate-jev-api": {
     "distinguish": "Use `compose-system-one-workflows` when valid readings must be composed into an application decision.",
@@ -552,7 +562,7 @@
   "verify-computational-models": {
     "when": "Establish reachability and quantitative guarantees for a specified computational model.",
     "evidence": "An exact model bound or counterpolicy, horizon, observation assumptions and implementation gaps.",
-    "distinguish": "Use `test-simulation-fidelity` for external validity and `verify-protocol` for interleaved protocol actions."
+    "distinguish": "Use `test-simulation-fidelity` for external validity and `verify-protocol` for interleaved protocol actions. Use `verify-regulation` for a strategy restricted to available observations."
   },
   "verify-contracts": {
     "distinguish": "Use `maintain-proofs` to reassess an existing proof after a premise changes. Use `compose-guarantees` to show that separate proofs imply an end-to-end promise. Use `verify-numerics` when the question concerns machine arithmetic error. Use `develop-mathematical-theory` for discovery of mathematical statements.",
@@ -603,6 +613,16 @@
     "distinguish": "Use `design-retries` for the identity and effect of one retried operation and `design-concurrency` for competing distinct operations. Use `compose-guarantees` to combine assumptions from several owners. Use `verify-atomics` when the question concerns atomic visibility.",
     "evidence": "Explicit protocol states and assumptions, checked schedules or model bounds, and any adapter behavior still unverified.",
     "when": "A multi-step protocol must preserve safety or progress across interleavings, message loss, crashes, or ownership transfer."
+  },
+  "verify-regulation": {
+    "when": "Decide whether any policy can keep a system in bounds using only the measurements and actions available by each deadline.",
+    "evidence": "A strategy on observation histories or an obstruction covering every legal action, with the horizon and information constraints.",
+    "distinguish": "Use `verify-robust-control` for an already specified controller and `apply-information-theory` for coding limits."
+  },
+  "verify-robust-control": {
+    "when": "Check a fixed regulator against uncertainty, disturbances, timing and actuator limits.",
+    "evidence": "A justified invariant envelope and peak demand or a replayable violating input, with uncertainty and timing assumptions.",
+    "distinguish": "Use `design-feedback-control` to construct a law and `analyze-dynamical-systems` to prove attraction."
   },
   "write-research-papers": {
     "when": "Draft or restructure a scientific argument, abstract, figure narrative or theory paper around the evidence.",
