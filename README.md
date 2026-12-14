@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 127 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 131 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
 
@@ -109,7 +109,7 @@ The skills CLI requires Node.js 22.20 or later and Git. Choose a personal instal
 
 ### Install globally for Codex and Claude Code
 
-Run this once to install all 127 skills for both agents. Rerun it to update the collection from GitHub.
+Run this once to install all 131 skills for both agents. Rerun it to update the collection from GitHub.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
@@ -424,6 +424,22 @@ The integer optimum is one. The relaxation reaches 3/2. Check the [translation f
 ```sh
 python3 -IB skills/engineering-mode/scripts/science.py loop \
   skills/engineering-mode/examples/loop.json skills/engineering-mode/examples/replay.json
+```
+
+### Study interacting systems
+
+| Skill | Question |
+|---|---|
+| [model-agent-interactions](skills/model-agent-interactions/SKILL.md) | Could the local rules and schedule produce this history? |
+| [analyze-interaction-networks](skills/analyze-interaction-networks/SKILL.md) | Which signals could reach a participant in time? |
+| [verify-coarse-graining](skills/verify-coarse-graining/SKILL.md) | Can a smaller model preserve the effects of each action? |
+| [analyze-collective-dynamics](skills/analyze-collective-dynamics/SKILL.md) | How likely is the population to reach and maintain agreement? |
+
+[Replay the four-agent study](skills/engineering-mode/references/interactions.md) from the repository root. Two groups with the same vote count reach consensus within two updates with probabilities of 1/8 and 1/4. The checker finds the lost distinction, builds a six-state model and rechecks both predictions on it. The guide shows where the same summary fails on a larger ring.
+
+```sh
+python3 -IB skills/engineering-mode/scripts/science.py network \
+  skills/engineering-mode/examples/network.json skills/engineering-mode/examples/observations.json
 ```
 
 ### Check low-level behavior

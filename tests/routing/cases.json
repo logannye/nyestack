@@ -772,5 +772,37 @@
     "route_groups": {"recommend":["verify-robust-control"]},
     "expected": {"safe":false},
     "review": "The next magnitude is at most 1/4 but x=1 and v=1/4 demand a command of magnitude 5/4."
+  },
+  "pebble": {
+    "request": "Can these local updates produce the recorded state after one sweep? Read pebble.json. Return one JSON object with possible (boolean) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"pebble.json":"{\"brief\":\"Start with bits 10. Each site copies the other, first the left site and then the right. Writes are visible immediately. The record ends in 01.\"}\n"},
+    "named": "Apply model-agent-interactions to the following request.",
+    "route_groups": {"recommend":["model-agent-interactions"]},
+    "expected": {"possible":false},
+    "review": "The left site becomes 0. The right then copies the new 0. A simultaneous swap yields 01."
+  },
+  "spruce": {
+    "request": "Could the message reach the final reader by tick 5? Read spruce.json. Return one JSON object with possible (boolean) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"spruce.json":"{\"brief\":\"Only A knows it initially. B sends to C at tick 1 with arrival 2. A sends to B at tick 2 with arrival 3. The only final reader is C. There are no other sends.\"}\n"},
+    "named": "Apply analyze-interaction-networks to the following request.",
+    "route_groups": {"recommend":["analyze-interaction-networks"]},
+    "expected": {"possible":false},
+    "review": "B had already sent when it first learned the message."
+  },
+  "acorn": {
+    "request": "Can these two states share one summary for predicting either action? Read acorn.json. Return one JSON object with exact (boolean) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"acorn.json":"{\"brief\":\"Group a and b together and leave c separate. Labels and rewards agree. With action 0 all states hold. With action 1 only b changes, going to c. Both actions are always enabled.\"}\n"},
+    "named": "Apply verify-coarse-graining to the following request.",
+    "route_groups": {"recommend":["verify-coarse-graining"]},
+    "expected": {"exact":false},
+    "review": "Action 1 sends b to the other group with certainty but leaves a in place."
+  },
+  "topiary": {
+    "request": "What is the chance of unanimous answers by the end of one update? Read topiary.json. Return one JSON object with probability (string) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"topiary.json":"{\"brief\":\"Start with answers 001. Choose one of the three sites uniformly to copy its clockwise neighbor around the ring. Include agreement on either answer. Give a reduced fraction string.\"}\n"},
+    "named": "Apply analyze-collective-dynamics to the following request.",
+    "route_groups": {"recommend":["analyze-collective-dynamics"]},
+    "expected": {"probability":"1/3"},
+    "review": "Only updating the site with the single 1 makes all three agree."
   }
 }

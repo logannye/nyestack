@@ -4,10 +4,20 @@
     "evidence": "An admitted set with resource totals, deferred work and the condition that would change the choice.",
     "when": "Several worthwhile initiatives compete for scarce review, compute, or delivery time."
   },
+  "analyze-collective-dynamics": {
+    "when": "How likely is the population to reach and maintain agreement?",
+    "evidence": "An observable, a horizon and separate probabilities for entry, endpoint and persistence.",
+    "distinguish": "Use `verify-computational-models` for general reachability and `coordinate-workers` for operational assignments."
+  },
   "analyze-dynamical-systems": {
     "when": "Establish stability, invariance or failure under repeated or continuous dynamics.",
     "evidence": "An invariant domain, common decay estimate or trajectory that violates the proposed guarantee.",
     "distinguish": "Use `control-renormalization-flows` for changes of scale and `verify-differential-equations` for approximation error. Use `identify-system-dynamics` to infer the map and `design-feedback-control` to change it through feedback."
+  },
+  "analyze-interaction-networks": {
+    "when": "Which signals could reach a participant in time?",
+    "evidence": "An ordered path or a frontier with waiting and timing assumptions.",
+    "distinguish": "Use `model-agent-interactions` for actual state updates and `identify-causal-effects` for causal claims."
   },
   "analyze-quantum-spectra": {
     "when": "A quantum Hamiltonian, energy gap, resolvent or projected observable must be interpreted for a specified state or sector.",
@@ -162,7 +172,7 @@
   "design-representations": {
     "when": "The encoding or inductive bias determines which distinctions a predictor can recover.",
     "evidence": "Transformation law, collision or reconstruction and a controlled repair.",
-    "distinguish": "Use `invent-computational-methods` for a new mechanism and `test-model-mechanisms` for causal use of a feature."
+    "distinguish": "Use `invent-computational-methods` for a new mechanism and `test-model-mechanisms` for causal use of a feature. Use `verify-coarse-graining` for merging states of a transition law."
   },
   "design-research-studies": {
     "when": "Plan a study or decide which intervention distinguishes scientific explanations.",
@@ -349,8 +359,13 @@
     "evidence": "A migration sequence, compatibility checks, rollback conditions, and evidence needed to retire the old path.",
     "when": "An API, schema, or serialized format must be replaced while old clients or records may remain."
   },
+  "model-agent-interactions": {
+    "when": "Could the local rules and schedule produce this history?",
+    "evidence": "An update law and transition probabilities or a conflicting tick.",
+    "distinguish": "Use `analyze-interaction-networks` for possible paths and `test-simulation-fidelity` to compare with the real process."
+  },
   "model-domain": {
-    "distinguish": "Use `design-interface` for the public surface through which callers observe those transitions. Use `engineer-databases` for the keys and constraints enforcing the model.",
+    "distinguish": "Use `design-interface` for the public surface through which callers observe those transitions. Use `engineer-databases` for the keys and constraints enforcing the model. Use `analyze-interaction-networks` for paths through timed contacts.",
     "evidence": "The legal states, transitions, representation, and examples of allowed and rejected operations.",
     "when": "Flag combinations, duplicated branches, or persisted state allow invalid states or erase necessary distinctions."
   },
@@ -515,7 +530,7 @@
     "distinguish": "Use `analyze-research-evidence` for general inference and `measure-performance` for measured costs. Use `prove-uniform-bounds` to prove a rate across the whole family."
   },
   "test-simulation-fidelity": {
-    "distinguish": "Use `test-contract` when judging the regression test itself. Use `validate-scientific-ml` to test a learned solver or physical law. Use `verify-computational-models` for model reachability.",
+    "distinguish": "Use `test-contract` when judging the regression test itself. Use `validate-scientific-ml` to test a learned solver or physical law. Use `verify-computational-models` for model reachability. Use `model-agent-interactions` for scheduled updates.",
     "evidence": "A comparison with an independent reference through the simulator's user interface, with fidelity limits.",
     "when": "A training or test simulator must represent consequential events of an external procedure or system."
   },
@@ -559,10 +574,15 @@
     "evidence": "A memory-model argument and a forbidden observation mapped to actual operations.",
     "distinguish": "Use `verify-protocol` for higher-level interleavings, retries and progress."
   },
+  "verify-coarse-graining": {
+    "when": "Can a smaller model preserve the effects of each action?",
+    "evidence": "A quotient and state map or conflicting states and a distinguishing action or observation.",
+    "distinguish": "Use `design-representations` for static encodings and `control-renormalization-flows` for repeated scale changes."
+  },
   "verify-computational-models": {
     "when": "Establish reachability and quantitative guarantees for a specified computational model.",
     "evidence": "An exact model bound or counterpolicy, horizon, observation assumptions and implementation gaps.",
-    "distinguish": "Use `test-simulation-fidelity` for external validity and `verify-protocol` for interleaved protocol actions. Use `verify-regulation` for a strategy restricted to available observations."
+    "distinguish": "Use `test-simulation-fidelity` for external validity and `verify-protocol` for interleaved protocol actions. Use `verify-regulation` for a strategy restricted to available observations. Use `analyze-collective-dynamics` for population events on a fixed schedule."
   },
   "verify-contracts": {
     "distinguish": "Use `maintain-proofs` to reassess an existing proof after a premise changes. Use `compose-guarantees` to show that separate proofs imply an end-to-end promise. Use `verify-numerics` when the question concerns machine arithmetic error. Use `develop-mathematical-theory` for discovery of mathematical statements.",

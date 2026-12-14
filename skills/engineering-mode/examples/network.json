@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "system": {
+    "version": 1, "kind": "agents",
+    "inputs": [[1],[2],[3],[0]], "rules": ["01","01","01","01"], "schedule": "random"
+  },
+  "checks": [
+    {"id":"history", "skill":"model-agent-interactions", "claim":{"states":[12,8,0],"sites":[1,0],"legal":true}},
+    {"id":"route", "skill":"analyze-interaction-networks", "claim":{"source":0,"target":2,"deadline":2,"possible":true}},
+    {"id":"count", "skill":"verify-coarse-graining", "claim":{"partition":"count","exact":false}},
+    {"id":"view", "skill":"verify-coarse-graining", "claim":{"partition":"count-links","exact":true}},
+    {"id":"adjacent", "skill":"analyze-collective-dynamics",
+     "claim":{"initial":12,"targets":[0,15],"horizon":2,"action":0,"event":"hit","probability":"1/8"}},
+    {"id":"alternating", "skill":"analyze-collective-dynamics",
+     "claim":{"initial":10,"targets":[0,15],"horizon":2,"action":0,"event":"hit","probability":"1/4"}}
+  ],
+  "transfers": [
+    {"reduction":"view","outcome":"adjacent"},
+    {"reduction":"view","outcome":"alternating"}
+  ]
+}

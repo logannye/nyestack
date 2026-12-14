@@ -1176,6 +1176,10 @@ class ResearchTests(RecommendationChecks):
             ("coral", "verify-regulation", "possible", False, True),
             ("glider", "design-feedback-control", "gain", "5/2", "5/4"),
             ("moss", "verify-robust-control", "safe", False, True),
+            ("pebble", "model-agent-interactions", "possible", False, True),
+            ("spruce", "analyze-interaction-networks", "possible", False, True),
+            ("acorn", "verify-coarse-graining", "exact", False, True),
+            ("topiary", "analyze-collective-dynamics", "probability", "1/3", "2/3"),
         ]
         for case, guide, key, correct, wrong in probes:
             with self.subTest(case=case):
