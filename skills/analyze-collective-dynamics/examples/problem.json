@@ -1,0 +1,12 @@
+{
+  "system": {
+    "version": 1, "kind": "agents",
+    "inputs": [[1], [2], [3], [0]],
+    "rules": ["01", "01", "01", "01"],
+    "schedule": "random"
+  },
+  "claim": {
+    "initial": 12, "targets": [0, 15], "action": 0,
+    "horizon": 2, "event": "hit", "probability": "1/8"
+  }
+}

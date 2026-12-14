@@ -76,6 +76,10 @@ class FormalPolicyTests(unittest.TestCase):
                  ("skills/formalize-mathematics/scripts/export_lean.py", False, True),
                  ("skills/engineering-mode/scripts/science.py", True, True),
                  ("tests/check_science_proofs.py", False, True),
+                 ("skills/analyze-collective-dynamics/scripts/check.py", True, True),
+                 ("skills/verify-coarse-graining/references/Projection.lean", True, True),
+                 ("skills/engineering-mode/scripts/interactions.py", True, True),
+                 ("tests/check_projection.py", False, True),
                  ("skills/verify-regulation/references/Regulation.lean", True, True),
                  ("skills/engineering-mode/scripts/cybernetics.py", True, True),
                  ("tests/check_regulation.py", False, True),
@@ -109,6 +113,7 @@ class FormalPolicyTests(unittest.TestCase):
         for path in ("skills/verify-incremental-computation/**", "tests/check_replay.py",
                      "skills/formalize-mathematics/**", "skills/engineering-mode/scripts/science.py",
                      "tests/check_science_proofs.py",
+                     "skills/verify-coarse-graining/**", "skills/analyze-collective-dynamics/**", "tests/check_projection.py", "skills/engineering-mode/scripts/interactions.py",
                      "skills/verify-regulation/**", "tests/check_regulation.py", "skills/engineering-mode/scripts/cybernetics.py",
                      "skills/discover-conjectures/**", "tests/check_conjectures.py",
                      "skills/control-renormalization-flows/**", "skills/establish-continuum-limits/**",
@@ -122,6 +127,7 @@ class FormalPolicyTests(unittest.TestCase):
         self.assertIn('          python3 -B tests/check_selection.py --lean "$lean"', run.splitlines())
         self.assertIn('          python3 -B tests/check_science_proofs.py --lean "$lean"', run.splitlines())
         self.assertIn('          python3 -B tests/check_regulation.py --lean "$lean"', run.splitlines())
+        self.assertIn('          python3 -B tests/check_projection.py --lean "$lean"', run.splitlines())
         self.assertIn('          python3 -B tests/check_conjectures.py --lean "$lean"', run.splitlines())
         self.assertIn('          python3 -B tests/check_physics_limits.py --lean "$lean"', run.splitlines())
         self.assertIn('          python3 -B tests/check_replay.py --lean "$lean"', run.splitlines())

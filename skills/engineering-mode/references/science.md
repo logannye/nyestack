@@ -17,6 +17,8 @@ Start with the smallest assertion that would change the decision. Protect it bef
 
 For [feedback and regulation](cybernetics.md), choose among four further specialists. Replay a single problem here or use `loop` to give them one shared system. Ordinary bundles may intentionally compare different systems.
 
+For [interacting systems](interactions.md), use `network` to share a model across local rules, timed paths, reduction and collective outcomes. Request a transfer to check the same event on the derived quotient.
+
 ## Replay a certificate
 
 Install engineering-mode and each selected specialist together from the same revision. For a one-off check, use the command in the specialist’s guide. The following example uses a global Codex installation.

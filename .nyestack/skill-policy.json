@@ -82,7 +82,9 @@
         "skills/formalize-mathematics/scripts/export_lean.py",
         "tests/check_science_proofs.py",
         "skills/verify-regulation/references/Regulation.lean",
-        "tests/check_regulation.py"
+        "tests/check_regulation.py",
+        "skills/verify-coarse-graining/references/Projection.lean",
+        "tests/check_projection.py"
       ],
       "check": "handoff"
     },
@@ -119,7 +121,9 @@
         "tests/test_collect_imports.py",
         "tests/test_derived_contracts.py",
         "skills/engineering-mode/scripts/cybernetics.py",
-        "tests/test_cyber_workflow.py"
+        "tests/test_cyber_workflow.py",
+        "skills/engineering-mode/scripts/interactions.py",
+        "tests/test_interaction_workflow.py"
       ],
       "check": "handoff"
     },
@@ -649,7 +653,9 @@
         "skills/engineering-mode/scripts/science.py",
         "skills/engineering-mode/references/science.md",
         "skills/engineering-mode/scripts/cybernetics.py",
-        "tests/test_cyber*.py"
+        "tests/test_cyber*.py",
+        "skills/engineering-mode/scripts/interactions.py",
+        "tests/test_interaction*.py"
       ],
       "check": "handoff"
     },
@@ -703,6 +709,64 @@
         "tests/test_cyber_workflow.py",
         "skills/engineering-mode/examples/loop.json",
         "skills/engineering-mode/examples/replay.json"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "model-agent-interactions",
+      "paths": [
+        "skills/model-agent-interactions/*",
+        "tests/test_interaction_agents.py",
+        "skills/engineering-mode/scripts/interactions.py",
+        "skills/engineering-mode/references/interactions.md",
+        "tests/test_interaction_workflow.py",
+        "skills/engineering-mode/examples/network.json",
+        "skills/engineering-mode/examples/network-study.json",
+        "skills/engineering-mode/examples/observations.json"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "analyze-interaction-networks",
+      "paths": [
+        "skills/analyze-interaction-networks/*",
+        "tests/test_interaction_contacts.py",
+        "skills/engineering-mode/scripts/interactions.py",
+        "skills/engineering-mode/references/interactions.md",
+        "tests/test_interaction_workflow.py",
+        "skills/engineering-mode/examples/network.json",
+        "skills/engineering-mode/examples/network-study.json",
+        "skills/engineering-mode/examples/observations.json"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "verify-coarse-graining",
+      "paths": [
+        "skills/verify-coarse-graining/*",
+        "tests/test_interaction_reduction.py",
+        "skills/engineering-mode/scripts/interactions.py",
+        "skills/engineering-mode/references/interactions.md",
+        "tests/test_interaction_workflow.py",
+        "skills/engineering-mode/examples/network.json",
+        "skills/engineering-mode/examples/network-study.json",
+        "skills/engineering-mode/examples/observations.json",
+        "tests/check_projection.py"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "analyze-collective-dynamics",
+      "paths": [
+        "skills/analyze-collective-dynamics/*",
+        "tests/test_interaction_collective.py",
+        "skills/engineering-mode/scripts/interactions.py",
+        "skills/engineering-mode/references/interactions.md",
+        "tests/test_interaction_workflow.py",
+        "skills/engineering-mode/examples/network.json",
+        "skills/engineering-mode/examples/network-study.json",
+        "skills/engineering-mode/examples/observations.json",
+        "tests/check_projection.py"
       ],
       "check": "handoff"
     }

@@ -113,6 +113,17 @@ Choose by the conclusion that needs support. A result that is optimal for a rela
 
 Follow the [same system through four checks](cybernetics.md). A measured response under one feedback law may conceal the plant. A policy that succeeds on a finite menu can still miss a limit outside the sampled cases. Use `evaluate-sequential-decisions` for policy value, `analyze-dynamical-systems` for attraction and `verify-computational-models` for probabilistic reachability.
 
+## Interacting systems
+
+| Question | Specialist | Carry forward |
+|---|---|---|
+| Could the local rules and schedule produce this history? | `model-agent-interactions` | An update law and transition probabilities or a conflicting tick. |
+| Which signals could reach a participant in time? | `analyze-interaction-networks` | An ordered path or a frontier with waiting and timing assumptions. |
+| Can a smaller model preserve the effects of each action? | `verify-coarse-graining` | A quotient and state map or conflicting states and a distinguishing action or observation. |
+| How likely is the population to reach and maintain agreement? | `analyze-collective-dynamics` | An observable, a horizon and separate probabilities for entry, endpoint and persistence. |
+
+Use the [shared ring study](interactions.md) to test whether a reduction preserves the population event. Recheck the reduction when the schedule, intervention or population size changes. Use `verify-regulation` if a proposed policy relies on distinguishing states that look alike.
+
 ## Keep a shared history
 
 Reuse the project tracker and artifact store. Connect the research question and prior work to a versioned protocol, input and exposure history, run assignments and attempts, independent evidence and manuscript claims. Record deviations and negative findings. Limit access to permitted evidence. Verify rights, oversight and human responsibilities before using data, running studies or releasing artifacts.

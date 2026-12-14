@@ -18,8 +18,15 @@ CYBERNETICS = {
     "design-feedback-control": "static output feedback and nominal stability",
     "verify-robust-control": "robust box invariance and command bounds",
 }
+INTERACTIONS = {
+    "model-agent-interactions": "binary local rules and scheduled transitions",
+    "analyze-interaction-networks": "timed opportunities for influence",
+    "verify-coarse-graining": "exact controlled Markov aggregation",
+    "analyze-collective-dynamics": "finite collective event probabilities",
+}
 KINDS = {
     **CYBERNETICS,
+    **INTERACTIONS,
     "formalize-mathematics": "propositional derivation",
     "solve-constraints": "Boolean satisfiability",
     "certify-optimization": "linear program",
@@ -95,12 +102,12 @@ def system_digest(system):
     return hashlib.sha256(data.encode("utf-8")).hexdigest()
 
 
-def load_model():
-    path = Path(__file__).resolve().with_name("cybernetics.py")
+def load_model(name):
+    path = Path(__file__).resolve().with_name(name + ".py")
     source = path.read_bytes()
-    model = ModuleType("cybernetics")
+    model = ModuleType(name)
     exec(compile(source, str(path), "exec"), model.__dict__)
-    sys.modules["cybernetics"] = model
+    sys.modules[name] = model
     return hashlib.sha256(source).hexdigest()
 
 
@@ -108,11 +115,12 @@ def replay(skill, problem, evidence):
     if not isinstance(skill, str) or skill not in KINDS:
         raise ValueError("skill: choose a supported science checker from --help")
     identity = {}
-    if skill in CYBERNETICS:
+    if skill in CYBERNETICS or skill in INTERACTIONS:
         fields(problem, "problem", "system", "claim")
         if not isinstance(problem["system"], dict):
             raise ValueError("problem.system: supply the versioned system object")
-        identity = {"system_sha256": system_digest(problem["system"]), "model_sha256": load_model()}
+        model = "cybernetics" if skill in CYBERNETICS else "interactions"
+        identity = {"system_sha256": system_digest(problem["system"]), "model_sha256": load_model(model)}
     checker = ROOT / skill / "scripts" / "check.py"
     # Only load the allowlisted installed module. Hash and run the same bytes, bypassing stale caches.
     source = checker.read_bytes()
@@ -152,15 +160,15 @@ def bundle(plan, evidence):
     return {"status": status, "skill": "bundle", "scope": "conjunction", "checks": results}
 
 
-def loop(plan, evidence):
+def shared(plan, evidence, family, mode):
     """Derive every question from one system, disallowing local replacements."""
     fields(plan, "plan", "version", "system", "checks")
     entries = []
     for i, entry in enumerate(array(plan["checks"], "checks", 1, 8)):
         fields(entry, f"checks[{i}]", "id", "skill", "claim")
         name = entry["skill"]
-        if not isinstance(name, str) or name not in CYBERNETICS:
-            raise ValueError(f"checks[{i}].skill: choose a cybernetics specialist")
+        if not isinstance(name, str) or name not in family:
+            raise ValueError(f"checks[{i}].skill: choose a {mode} specialist")
         if name == "design-feedback-control" and (not isinstance(entry["claim"], dict)
                                                   or entry["claim"].get("mode") != "verify"):
             raise ValueError(f"checks[{i}].claim: synthesize separately, freeze K and use mode verify")
@@ -171,12 +179,73 @@ def loop(plan, evidence):
     digest = system_digest(plan["system"])
     if any(r["system_sha256"] != digest for r in reports) or len({r["model_sha256"] for r in reports}) != 1:
         raise ValueError("system or model checker changed during replay. Restore a single revision")
-    return dict(result, skill="loop", scope="same-system conjunction", system_sha256=digest)
+    return dict(result, skill=mode, scope="same-system conjunction", system_sha256=digest)
+
+
+def loop(plan, evidence):
+    return shared(plan, evidence, CYBERNETICS, "loop")
+
+
+def transfer(entries, reports, reduction, outcome):
+    """Test event membership on every block before replaying on the quotient."""
+    view, full = reports[reduction], reports[outcome]
+    if view["status"] != "verified" or full["status"] == "unresolved":
+        return {"status": "unresolved", "reason": "Resolve the exact reduction and original event first."}
+    mapping = view["details"]["partition"]
+    targets = set(full["details"]["targets"])
+    blocks = {mapping[s] for s in targets}
+    for s, group in enumerate(mapping):
+        if s not in targets and group in blocks:
+            return {"status": "refuted", "block": group, "outside": s,
+                    "inside": min(i for i in targets if mapping[i] == group),
+                    "reason": "Event splits a block. Refine the partition to preserve target membership."}
+
+    claim = dict(entries[outcome]["claim"], initial=mapping[full["details"]["initial"]], targets=sorted(blocks))
+    derived = {"system": view["details"]["quotient"], "claim": claim}
+    reduced = replay(full["skill"], derived, {"recompute": True})
+    if any(reduced[key] != full[key] for key in ("model_sha256", "checker_sha256")):
+        raise ValueError("transfer: verifier changed during replay. Restore a single installed revision")
+    result = {"reduced": reduced, "claim": claim, "derived_sha256": system_digest(derived)}
+    if reduced["status"] == "unresolved":
+        return dict(result, status="unresolved", reason="Resolve the reduced event first.")
+    for event in ("hit", "endpoint", "persist"):
+        if full["details"][event] != reduced["details"][event]:
+            return dict(result, status="refuted", reason=f"{event} differs. Recheck projection and event laws.")
+    return dict(result, status="verified")
+
+
+def network(plan, evidence):
+    if "transfers" not in plan:
+        return shared(plan, evidence, INTERACTIONS, "network")
+    fields(plan, "plan", "version", "system", "checks", "transfers")
+    links = array(plan["transfers"], "transfers", 1, 8)
+    base = {key: plan[key] for key in ("version", "system", "checks")}
+    report = shared(base, evidence, INTERACTIONS, "network")
+    entries = {item["id"]: item for item in base["checks"]}
+    seen = set()
+    report["transfers"] = []
+    for i, link in enumerate(links):
+        at = f"transfers[{i}]"
+        fields(link, at, "reduction", "outcome")
+        a, b = link["reduction"], link["outcome"]
+        if (not isinstance(a, str) or entries.get(a, {}).get("skill") != "verify-coarse-graining"
+                or entries[a]["claim"]["exact"] is not True):
+            raise ValueError(f"{at}.reduction: reference a partition check claiming exact reduction")
+        if not isinstance(b, str) or entries.get(b, {}).get("skill") != "analyze-collective-dynamics":
+            raise ValueError(f"{at}.outcome: reference a collective event check")
+        if (a, b) in seen:
+            raise ValueError(f"{at}: remove this duplicate transfer")
+        seen.add((a, b))
+        result = transfer(entries, report["checks"], a, b)
+        report["transfers"].append(dict(link, **result))
+        if result["status"] == "refuted" or report["status"] == "verified":
+            report["status"] = result["status"]
+    return report
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("skill", choices=[*KINDS, "bundle", "loop"])
+    parser.add_argument("skill", choices=[*KINDS, "bundle", "loop", "network"])
     parser.add_argument("problem", type=Path, help="frozen claim or bundle plan (JSON)")
     parser.add_argument("evidence", type=Path, help="witness or evidence by check ID (JSON)")
     parser.add_argument("--expect", action="append", help="require this independently saved problem SHA-256")
@@ -193,6 +262,8 @@ def main():
         raise ValueError("evidence digest changed: restore the recorded witness or repeat review")
     if args.skill == "loop":
         result = loop(problem, evidence)
+    elif args.skill == "network":
+        result = network(problem, evidence)
     elif args.skill == "bundle":
         result = bundle(problem, evidence)
     else:
