@@ -12,6 +12,12 @@ On this public development corpus the regression floors are 152 of 173 positive 
 
 Run `python3 -B -m unittest discover -s tests -p 'test_session*.py' -v`. The session tests exercise later disclosure, a quiet control, real dispatch, lost replies, stale assignments, blocked handoff and independent review. The serial model explores two decisions, one prerequisite and up to seven events. The storage tests separately interrupt a process around commit and exercise competing writers. These are bounded controller checks. Keep fresh model trials and the protected gate separate.
 
+## Exercise a live client
+
+Use the [instrumented suite](../../skills/qualify-agent-workflows/references/live-qualification.md) for a fresh roster. The controller uses the ordered route scorer with the first submitted check and first decision. It records an actual full guide load only when the local observer and client results agree. Keep this evidence separate from native catalog visibility and the public planner replay.
+
+Run `python3 -IB tests/routing/test_live.py --skills "$HOME/.agents/skills"` for the offline installed adapter test. It simulates worker events without launching a model. The two CLI stream fixtures exercise parsing, including rejected and incomplete calls. They cannot establish that either service was available.
+
 ## Qualify a routing change
 
 Use the ordered path for a release comparison. The original `grade` command remains a smoke diagnostic. Its `selectivity` reports extras independently of legacy selection credit. A passing smoke exit alone cannot clear a routing change.

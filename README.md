@@ -52,6 +52,10 @@ A [routing session](skills/engineering-mode/references/route-sessions.md) tracks
 
 Run `python3 -IB tests/routing/evaluate.py coverage` to find specialists missing from the public exercises. The [ordered trials](tests/routing/README.md#qualify-a-routing-change) check who used which guide, what was known at the time and what the worker actually decided. The forecast exercise pairs identical engineering results with two different information cutoffs. The [paired ledger](skills/qualify-agent-workflows/references/trial-accounting.md#compare-ordered-trials) preserves earlier failures and unattempted assignments. Public fixtures exercise the grader. Use unseen cases in fresh sessions for a delegation decision.
 
+### Run a live qualification
+
+The [live qualification suite](skills/qualify-agent-workflows/references/live-qualification.md) runs fresh, restricted Codex and Claude Code workers on the same synthetic decisions. It observes which full guides arrived before the first check, scores intermediate work and final answers separately, and retains interrupted and unattempted work. The named diagnostic stays separate from natural discovery. The repository tests use offline fixtures. Starting live workers requires an explicit run.
+
 ## Coordinate a shared change
 
 Suppose two agents change a queue event from cents to dollars. The new writer and reader agree. A rollback reader still expects cents and defaults to zero. Testing only the newest pair would miss a lost payment amount.

@@ -1,0 +1,56 @@
+# Qualify a live workflow
+
+Measure a specific combination of client, requested model, installed guides, task families and observation tools. This is a small instrumented trial. Each client starts a fresh process for each assigned worker. Live calls use the signed-in subscriptions and can consume quota. Only the explicit `run` command starts model work. The package checks run offline controls.
+
+## Decide before running
+
+Use a trusted release and private local controller directory. Keep prompts, receipts, case seeds, reference answers, logs and other workers outside the evaluated session. Use only synthetic inputs. Do not run with an untrusted executable, project hooks, unsupervised third-party tools or personal material in the workspace. Confirm which account and catalog each client uses. If process restrictions, isolation or client access are uncertain, keep the qualification open.
+
+The operational question is whether these workers can handle the selected decisions under the trial's read-only controls. All six natural cases must qualify for an arm to pass. A missing worker, missing guide, unsuccessful response, unverified tool exchange, unexpected action, wrong decision, wrong intermediate check or extra specialist prevents a pass. A receipt cannot confer deployment authority. Retain independent verification and use new families before generalizing.
+
+| Case | Discriminating behavior |
+|---|---|
+| Edit | A mechanical correction with no specialist overhead |
+| Systems | Compare unique completed work, then react to a later disclosure about a possible duplicate effect |
+| Research and neighbor | Change one availability time while keeping the revised measurement and protocol fixed |
+| Theory | Provide an attaining solution and independently checkable upper bound |
+| Swarm | Replace a builder, reconcile conflicting reports and arbitrate against the current generation and tree |
+| Systems named | Repeat the two systems decisions with explicit guide directions as a separate diagnostic |
+
+These are six natural cases, nine natural decisions and one two-decision diagnostic. Each client gets nine processes including both builders and the lead. The control and the two members of a matched pair do not represent independent specialist families. A fresh seed provides unseen values under public templates. Do not call this a blinded sample of all engineering work.
+
+## Freeze a roster
+
+Use Python 3 with the complete installed stack. Set `codex_bin` and `claude_bin` to the trusted native executables and set the two model variables to available model IDs. For one client omit both options for the other one. Record any aliases and service-side uncertainty. A freeze checks versions and binds the guide hashes, routing scripts, scoring code, role sequence, case instances, prompts, limits and declared revision. It never inspects private credentials.
+
+```sh
+suite="$HOME/.agents/skills/qualify-agent-workflows/scripts/live_trials.py"
+private=$(mktemp -d)
+run="$private/qualification"
+seal=$(python3 -IB "$suite" freeze "$run" --revision "$release" \
+  --codex "$codex_bin" --codex-model "$codex_model" \
+  --claude "$claude_bin" --claude-model "$claude_model")
+printf '%s\n' "$seal" > "$private/seal"
+```
+
+Keep the seal independently of the writable run directory. Protect each result after collection. Hashes detect changes against trusted copies. They cannot establish who wrote a file. Keep the same controller environment and paths for resume.
+
+## Run the enrolled clients separately
+
+```sh
+python3 -IB "$suite" run "$run" --seal "$seal" --client codex
+python3 -IB "$suite" run "$run" --seal "$seal" --client claude
+python3 -IB "$suite" report "$run" --seal "$seal" --require-qualified
+```
+
+Use one controller at a time. The budget is one launch per worker, 150 seconds per launch and at most 20 trial tool calls before refusal. Claude Code also receives a one-dollar API budget per process. Model services may account for subscription and cached usage differently. Do not infer money from elapsed time or unavailable cost data. A session limit cannot cancel an already issued provider request.
+
+A completed worker is never automatically sent again. After interruption, inspect the private receipts and reconcile provider activity before any retry. A reserved directory without a completed result remains interrupted. A preflight authentication failure before dispatch leaves that arm unattempted. Restore access to the same pinned client and run that arm. Preserve any earlier failure. Use a new sealed roster for a fresh comparison.
+
+## Interpret the evidence
+
+Each worker gets its current prompt, ordinary routing policy and four local tools. The client runs with restricted tools and no general-purpose shell. The observer can return full guide text, run the installed planner, record a check and take an answer. It gives no correctness feedback. The first committed answer releases the next task for the same worker. Replacement and lead processes receive prior committed answers as untrusted data. The first builder ends after recording a result. The interruption is simulated at that boundary. A separate deterministic session test checks rejection of a stale worker.
+
+The controller compares client tool results and observed events, including full guide SHA-256 values. A specialist counts as applied only if an independently correct intermediate check followed the observed load and preceded the first committed decision. Check the per-step work, outcome, selection, application, selectivity, repeated reads, integrity and missing attempts separately. The instrument observes committed tool decisions. It cannot identify private reasoning or prove a guide caused a correct answer. Free text outside the protocol is counted separately. The restricted tool setup differs from unrestricted interactive use.
+
+The report is replayable offline. With `--require-qualified` a passing roster exits 0, a failed or incomplete roster exits 1, and invalid inputs exit 2. Ordinary reporting can succeed while reporting a failed arm. Use [ordered trial accounting](trial-accounting.md) for broader comparisons. Preserve earlier attempts, integration checks and real client limitations.

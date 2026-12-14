@@ -336,6 +336,8 @@ class SkillGateTests(unittest.TestCase):
         self.policy = release / ".nyestack" / "skill-policy.json"
         self.guides = release / "skills"
         for path, names in [
+            ("skills/qualify-agent-workflows/scripts/live_trials.py",
+             ["enforce-lint-rules", "qualify-agent-workflows", "qualify-release"]),
             ("skills/qualify-agent-workflows/scripts/route_trials.py",
              ["enforce-lint-rules", "qualify-agent-workflows", "qualify-release"]),
             ("skills/engineering-mode/scripts/session.py",
