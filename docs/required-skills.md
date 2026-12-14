@@ -19,6 +19,8 @@ After a skills update, repeat the preview, apply and check at each adopted scope
 
 ## At worker dispatch
 
+For mixed assignments use the [decision planner](../skills/engineering-mode/references/decision-routing.md) before dispatch. Run `route.py plan` with the trusted task, policy, write paths and confirmed facts. Pass file observations separately through `--signal`. Resolve open questions and pass the plan’s `gate_args` array directly as arguments with the same inputs. Recommendations are for inspection. Retain earlier requirements and recheck the policy against the actual changes at acceptance.
+
 Supply the worker’s full assignment with `--task` and each planned repository-relative write with `--path`. Managed `brief` and `dispatch` recognize direct requests to use catalogued skills. They also recognize three kinds of English task descriptions: an outbound operation with an uncertain result, a changed integration revision with earlier checks, and an observed disk-space failure or warning. These rules use nearby facts and can miss a paraphrase or a risk disclosed only inside a file. Read the specialist index and repeat `--require` for additional skills that the work calls for, including ambiguous cases. Use the project's trusted policy and trusted installed guides. The published launcher reads each required guide completely before starting the process and supplies its text and the task on standard input. Route workers only to commands that consume that input as their task. `brief` prints the same packet without starting a worker. For an ordinary task with no matched skill use `--ordinary`. It cannot waive a matching rule.
 
 ```sh

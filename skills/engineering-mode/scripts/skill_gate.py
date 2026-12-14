@@ -185,7 +185,7 @@ TASK_FACTS = {
 }
 
 EDITORIAL = re.compile(
-    r"^(?:(?:please|only|just)\s+)*(?:proofread|copy[- ]?edit|translate|reword|rephrase|"
+    r"^(?:(?:please|only|just)\s+)*(?:count (?:the )?(?:words|letters|characters) (?:in|of)|proofread|copy[- ]?edit|translate|reword|rephrase|"
     r"(?:correct|fix)\s+(?:(?:only|the|a|an)\s+)*(?:typo|spelling|misspelling|grammar)|"
     r"(?:edit|update|change|correct|audit)\s+(?:only\s+)?(?:the\s+)?(?:wording|spelling|punctuation)|"
     r"(?:add|write|update)\s+(?:an? |the )?(?:readme|documentation) (?:example|wording|text))\b"
@@ -211,7 +211,7 @@ CLAUSE_BREAK = re.compile(
     r'“[^”]*”|"[^"]*"|(?P<end>'
     r"\n[ \t]*(?=(?:[-*+]|\d+[.)])\s|(?:(?:please|also)\s+)*(?:use|load|invoke|run|apply|follow)\s|`?[$/])"
     r'|[.!?;]\s+|\bseparately,?\s+|\b(?:and (?:then )?|then )'
-    r"(?=(?:resolve|recover|diagnose|investigate|retry|repair|check|verify|apply|invoke|use)\s))"
+    r"(?=(?:resolve|recover|diagnose|investigate|retry|repair|check|verify|compare|measure|apply|invoke|use)\s))"
 )
 SKILL_TOKEN = r"`?[$/]?(?P<name>[a-z0-9]+(?:-[a-z0-9]+)+)`?(?![\w/-]|\.\w)"
 NAMED_REQUEST = re.compile(
@@ -256,10 +256,9 @@ def requested_names(clause):
     return names
 
 
-def task_requirements(task):
+def task_requirements(task, catalog=None):
     """Recognize catalogued directives and three incident descriptions in nearby English task clauses."""
     found = {}
-    catalog = None
     for paragraph in re.split(r"\n\s*\n", task.casefold().replace("’", "'")):
         previous = ""
         for clause in task_clauses(paragraph):

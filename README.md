@@ -32,6 +32,18 @@ python3 "$adopt" check --personal
 
 Repeat these steps after upgrading an existing instruction block. For project adoption use `--root .` in that project. Start a fresh session to test the result.
 
+### Find the right guides for a mixed request
+
+The [decision planner](skills/engineering-mode/references/decision-routing.md) can explain which guides are required and suggest others to inspect. Each suggestion gives a reason to consider it and a nearby case that belongs elsewhere. Confirm the facts before assigning work.
+
+```sh
+router="$HOME/.agents/skills/engineering-mode/scripts/route.py"
+python3 -IB "$router" plan --query "Can we reuse cached training features for a historical forecast?"
+python3 -IB "$router" plan --fact historical-prediction --fact derived-claim --json
+```
+
+The second command puts the prediction cutoff check before the cache check. Adding a measurement or release decision requires separate evidence. See [worker dispatch](docs/required-skills.md#at-worker-dispatch) for handing off a confirmed plan.
+
 ### Qualify a routing change
 
 Run `python3 -IB tests/routing/evaluate.py coverage` to find specialists missing from the public exercises. The [ordered trials](tests/routing/README.md#qualify-a-routing-change) check who used which guide, what was known at the time and what the worker actually decided. The forecast exercise pairs identical engineering results with two different information cutoffs. The [paired ledger](skills/qualify-agent-workflows/references/trial-accounting.md#compare-ordered-trials) preserves earlier failures and unattempted assignments. Public fixtures exercise the grader. Use unseen cases in fresh sessions for a delegation decision.

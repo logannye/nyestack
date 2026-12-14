@@ -2,6 +2,12 @@
 
 These public smoke cases check two different things. Did a fresh agent load a relevant guide when the task called for it? Did it produce a correct, scoped result? Naming a skill in a reply settles neither question. Use new unseen cases for a broader qualification decision. None of these examples authorizes a production action.
 
+## Replay the local planner
+
+Run `python3 -IB tests/routing/test_planner.py --report` for deterministic development results and the list of missed decisions. Each disclosure contributes one stage. A hit requires every active answer group to have a permissible guide among mandatory guides and the first one or four suggestions. Extra suggestions outside the groups are counted separately. A quiet control has neither requirements nor suggestions. Named diagnostics count only mandatory matches.
+
+On this public development corpus the regression floors are 152 of 173 positive stages for the request alone and 172 of 173 with the files disclosed at that stage, using up to four suggestions. All 11 ordinary controls must stay quiet and all 154 named diagnostics must recover their assigned groups. Inspect misses and extra suggestions when modifying the registry. Keep the public cases out of unseen evaluation. A replay cannot establish whether a live agent selected, opened or applied a guide.
+
 ## Qualify a routing change
 
 Use the ordered path for a release comparison. The original `grade` command remains a smoke diagnostic. Its `selectivity` reports extras independently of legacy selection credit. A passing smoke exit alone cannot clear a routing change.
