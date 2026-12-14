@@ -1,0 +1,60 @@
+# Resume a route across workers and revisions
+
+Use a session when decisions span workers, interruptions or changes of evidence. Keep a clear one-step task on its direct guide. The [planner](decision-routing.md) remains available for a single read. A session runs when the controller calls it. There is no background process.
+
+## Start from a known subject
+
+One integration owner controls a private local directory outside worker access. Keep the database, frozen assignments, policy, independent observations and receipts there. Use one session per scope. If two independent components each need their own review of the same decision, give them separate sessions and check their combined behavior at integration.
+
+From a trusted checkout, prepare a directory with the controller's task and protected policy. For this example the controller has confirmed a historical prediction and the reuse of derived features.
+
+```sh
+session="$HOME/.agents/skills/engineering-mode/scripts/session.py"
+subject=$(git rev-parse 'HEAD^{tree}')
+python3 -IB "$session" start --db "$private/route.db" --owner lead \
+  --stage work --subject "$subject" --task "$private/task.txt" \
+  --policy "$private/policy.json" --fact historical-prediction --fact derived-claim
+python3 -IB "$session" status --db "$private/route.db"
+```
+
+Use the actual full Git tree ID or a SHA-256 of the controlled inputs. For a changed candidate recompute it. Supply planned writes with repeated `--path`, additional specialist obligations with `--require`, and observations for search only with `--signal`. The optional `--requirements` must come from the trusted controller's current `skill_gate.py requirements` run. A shape check cannot authenticate it.
+
+Each command returns JSON. Read `issues` first. Check `inspect` and `questions` against the actual work. Use `refresh` with confirmed facts or explicit requirements. `ready` lists open decisions whose predecessors passed. `waiting` names outstanding prerequisites. `roster` shows the last recorded state. `pending` keeps stale work open even if an earlier review passed.
+
+Save the returned `token` with the controller's latest checkpoint. Every write after creation and each handoff requires that token as `--expect`. A stale writer must reread status and reconcile its intended operation. Do not automatically repeat an operation with a fresh token.
+
+## Delegate one decision
+
+In the example, check the prediction cutoff before validating reuse. Give the worker a narrow task, scope, budget, stop condition and expected evidence. Keep the controller's overall task separate. Include each planned write of the slice with `--path`. Group only decisions with no pending ordering constraints.
+
+```sh
+python3 -IB "$session" assign --db "$private/route.db" --expect "$token" \
+  --worker cutoff-review --task "$private/cutoff.txt" --skill audit-data-exposure
+```
+
+Save the returned `assignment` and new token. Pass the returned `dispatch_args` list as individual arguments after `skill_gate.py --policy POLICY dispatch`. Append `--delivery-log NEW_RECEIPT --result-repo CHECKOUT --` and the authorized worker command consuming its packet on standard input. Never evaluate output as a shell command. Use a separate result checkout and receipt per attempt. The worker must apply the supplied guides before making the decision.
+
+After successful dispatch, independently read the resulting Git tree. Have a separate reviewer check the work, including any changes beyond the planned scope. Retain a fresh artifact identifying the assignment, subject, check and observed outcome. For example, the observer can recompute the eligibility of every feature at the prediction cutoff.
+
+```sh
+python3 -IB "$session" record --db "$private/route.db" --expect "$token" \
+  --assignment "$assignment" --delivery-log "$private/cutoff.receipt" \
+  --result-tree "$result_tree" --reviewer verifier --verdict pass \
+  --evidence "$private/cutoff-observation.json"
+```
+
+The controller checks assignment, normalized task, delivered guide hashes, result tree, distinct reviewer label and evidence identity. It cannot establish the reviewer's identity, independence, actual guide use or correctness of the observation. Verify these independently. Never substitute a receipt for a result. For local work without a worker use `observe --skill NAME --reviewer NAME --verdict pass --evidence FILE` with the same database and token. A policy requiring delivery disables this shortcut. Use `fail` to preserve a negative review. Absent evidence keeps the decision pending.
+
+## Recover and hand off
+
+| Observation | Controller action |
+|---|---|
+| Lost reply or interrupted controller | Inspect `status` and `history`. Match the operation to its assignment and read the actual destination and controller receipt before any resend. `attempts` recovers arguments for outstanding grants. A grant alone cannot tell whether the runner started. |
+| Failed check, lost worker or changed premise | Use `reopen --skill NAME --reason TEXT` with the latest token. This revokes the whole assignment and recursively reopens ordered dependents and confirmed companions. Unrelated work survives. Reconcile external effects before reassigning. Superseded attempts cannot report into a replacement. |
+| New task fact, failed assumption, changed files or new stage | Use `refresh --reason TEXT` with changed inputs. The controller rereads recorded paths, unions obligations and compares the plan, subject, stage, input bytes and tools. Identical plans retain reviews. Material changes reopen the full roster. For a removed obligation or corrected fact start a fresh scope after reconciling the old one. Preserve its history. |
+| Integration, artifact qualification or live exposure | Refresh with the current `--subject`, new `--stage` and fresh protected requirements. The stages `integration`, `release` and `rollout` add their own decision. These stages require delegated receipts on the exact combined tree. Use a manifest including build and environment inputs for non-Git local reviews. |
+| All decisions reviewed | Run `handoff --db DB --expect TOKEN --subject CURRENT --stage STAGE`. Verify the scope, current evidence, assignments and combined result. Pass the returned `gate_args` alongside the trusted task and paths to the existing gate. Recompute protected obligations on the actual combined candidate. |
+
+Handoff is advisory. It grants no permission to merge, publish, deploy or retry an external effect. The session does not revoke running processes or external credentials. Keep the real acceptance and publication checks at their respective boundaries.
+
+The append-only SQLite history uses a local transaction for each write and a digest over the previous token and event. Keep the database and its rollback journal together on a local filesystem with reliable locking. Never let workers edit the database, its directory or the referenced files. History contains identity labels, local paths, reasons, hashes and routing metadata. Keep secrets out of those fields. After interrupted initialization inspect the path before creating a fresh session. Deliberate replacement, restoration of a complete older copy and device failure require independent recovery controls. Check against the last externally retained token.

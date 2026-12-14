@@ -125,6 +125,7 @@ jobs:
             python3 -IB "$GITHUB_WORKSPACE/tests/test_resilience_workflow.py" --skills "$HOME/$client/skills"
             python3 -IB "$GITHUB_WORKSPACE/tests/test_adaptation_workflow.py" --skills "$HOME/$client/skills"
             python3 -IB "$GITHUB_WORKSPACE/tests/routing/test_planner.py" --skills "$HOME/$client/skills"
+            python3 -IB "$GITHUB_WORKSPACE/tests/routing/test_session_journey.py" --skills "$HOME/$client/skills"
             python3 -IB "$GITHUB_WORKSPACE/tests/routing/test_qualification.py" --skills "$HOME/$client/skills"
             python3 -IB "$GITHUB_WORKSPACE/tests/test_organization_workflow.py" --skills "$HOME/$client/skills"
             python3 -IB "$GITHUB_WORKSPACE/tests/test_science_workflow.py" --skills "$HOME/$client/skills"

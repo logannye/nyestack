@@ -36,6 +36,10 @@ Use one UTF-8 task file per assignment. The launcher recognizes a direct request
 
 For a worker created through an API, carry the generated brief into its input. On discovery of a new condition, deliver the additional guide before that portion proceeds. For example, an operation that may have succeeded before its acknowledgment was lost needs `design-retries`. Use a deterministic check when it satisfies the guide and report the evidence. No launcher can infer every undisclosed path, guarantee that a model understood the input, or grant authority to act outside the task.
 
+### Resume a managed assignment
+
+For parallel or interrupted work, the [session controller](../skills/engineering-mode/references/route-sessions.md) saves each plan and review outside the worker checkout. Route each slice before dispatch. Keep the protected policy, current subject and independent results under controller ownership. Use the session’s dispatch arguments with a fresh delivery record and the handoff arguments with the existing acceptance gate. Recompute the protected checks against the combined candidate even when every assigned worker passed.
+
 ### Carry the assignment through acceptance
 
 With the updated trusted launcher, `requirements`, `trailers` and `check` accept the same optional `--task` file as dispatch. Keep the assignment under controller ownership. Use the same task and explicit `--require` options at every step. Each matched skill's `task_reason` in `requirements` explains the task evidence alongside path checks and operator assignments. These obligations add together. The launcher does not mine the candidate's files for instructions.

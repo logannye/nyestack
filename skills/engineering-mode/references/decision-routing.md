@@ -33,6 +33,8 @@ Supply the controller's trusted `--policy` and repeat `--path` for planned write
 
 After resolving uncertainty, pass the JSON `gate_args` as separate arguments to the existing `skill_gate.py brief` or `dispatch` command alongside the same trusted task, policy and paths. Never evaluate output as shell code. Keep one controller responsible for the combined decision. Give each worker the relevant subset, boundaries and evidence to return. Retain earlier requirements when replanning after new facts, failures, delegation and changes in stage. Recompute the protected requirements on the actual combined revision and validate each result there. The plan alone grants no permission or acceptance.
 
+For work that spans assignments or revisions, keep a [controller session](route-sessions.md). It carries forward required decisions, isolates worker attempts and tracks the evidence to revisit.
+
 ## Maintain the registry
 
 Edit [decision-registry.json](decision-registry.json) for specialist metadata and typed links. Keep procedure in each specialist's guide. The [startup template](routing-policy.md) supplies the common rules. From a trusted full checkout regenerate both the [portable index](skill-routes.json) and [startup instructions](required-instructions.md), then refresh the project block.
