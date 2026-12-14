@@ -7,7 +7,7 @@
   "analyze-collective-dynamics": {
     "when": "How likely is the population to reach and maintain agreement?",
     "evidence": "An observable, a horizon and separate probabilities for entry, endpoint and persistence.",
-    "distinguish": "Use `verify-computational-models` for general reachability and `coordinate-workers` for operational assignments."
+    "distinguish": "Use `verify-computational-models` for general reachability and `coordinate-workers` for operational assignments. Use `study-evolutionary-dynamics` for lineage replacement."
   },
   "analyze-dynamical-systems": {
     "when": "Establish stability, invariance or failure under repeated or continuous dynamics.",
@@ -33,6 +33,11 @@
     "when": "Which states recur and what happens in the long run under a fixed random law?",
     "evidence": "Closed classes, periods, stationary or first-passage evidence with its boundary conditions.",
     "distinguish": "Use `verify-computational-models` for finite deadlines and `verify-system-viability` for indefinite containment against every successor."
+  },
+  "analyze-strategic-interactions": {
+    "when": "Could a participant profit by deviating alone?",
+    "evidence": "Legal deviations, largest gain, equilibrium and a separate social objective.",
+    "distinguish": "Use `evaluate-sequential-decisions` for policy value in a fixed environment."
   },
   "apply-information-theory": {
     "when": "A coding rate, channel or limit on what can be inferred depends on information available to each participant.",
@@ -282,7 +287,7 @@
   "evaluate-sequential-decisions": {
     "when": "The effect of a policy or control decision depends on later states and actions.",
     "evidence": "Trajectory law, action support, value bounds and constraints.",
-    "distinguish": "Use `identify-causal-effects` for confounding, `evaluate-reasoning-agents` for scaffold effects and `study-post-training` for learning from rewards. Use `verify-robust-control` for guaranteed containment under disturbance."
+    "distinguish": "Use `identify-causal-effects` for confounding, `evaluate-reasoning-agents` for scaffold effects and `study-post-training` for learning from rewards. Use `verify-robust-control` for guaranteed containment under disturbance. Use `analyze-strategic-interactions` for profitable deviations."
   },
   "evaluate-system-one-decisions": {
     "distinguish": "Use `design-system-one-questions` when defining what the question should ask.",
@@ -494,15 +499,30 @@
     "evidence": "Held-out shifts, degradation by group, sensitivity to weights and missing regimes.",
     "distinguish": "Use `develop-learning-theory` for a mathematical guarantee and `audit-data-exposure` for independence."
   },
+  "study-adaptive-systems": {
+    "when": "Can the learning rule itself generate this change of policy or topology?",
+    "evidence": "Joint update, reachable trajectory and frozen or forced controls.",
+    "distinguish": "Use `study-evolutionary-dynamics` for replacement and `study-training-dynamics` for optimizer behavior."
+  },
   "study-data-value": {
     "when": "The benefit of a training source, label, filter, mixture or curriculum is uncertain.",
     "evidence": "Controlled addition or replacement and a matched alternative use of the same budget.",
     "distinguish": "Use `challenge-baselines` for fair tuning and `audit-data-exposure` for lineage."
   },
+  "study-evolutionary-dynamics": {
+    "when": "Did the population change through replacement or within lineages?",
+    "evidence": "Parent links, contribution counts, exact decomposition and a neutral control.",
+    "distinguish": "Use `study-adaptive-systems` for updates within a persistent system."
+  },
   "study-generative-models": {
     "when": "A sampler or generator must deliver diverse, valid outputs under conditioning.",
     "evidence": "Within-condition fidelity, mode coverage and draw budget including rejected outputs.",
     "distinguish": "Use `validate-probabilistic-inference` for a specified posterior and `validate-benchmarks` for the judge. Use `apply-information-theory` for divergence identities."
+  },
+  "study-observer-effects": {
+    "when": "Does measuring or publishing a score change future behavior or sampling?",
+    "evidence": "Hidden and disclosed paths, feedback timing and a separate outcome.",
+    "distinguish": "Use `validate-benchmarks` for score validity and `audit-data-exposure` for evaluation independence."
   },
   "study-post-training": {
     "when": "Fine-tuning or preference optimization changes rewards or behavior.",
@@ -512,7 +532,7 @@
   "study-training-dynamics": {
     "when": "A learning rule, schedule or change to the trainer appears to alter convergence or stability.",
     "evidence": "Reconstruct an actual update, isolate the first discrepancy and test rival explanations on matched trajectories.",
-    "distinguish": "Use `challenge-baselines` for tuning parity and `verify-numerics` for arithmetic fidelity. Use `study-post-training` to compare learned behavior with the reward signal."
+    "distinguish": "Use `challenge-baselines` for tuning parity and `verify-numerics` for arithmetic fidelity. Use `study-post-training` to compare learned behavior with the reward signal. Use `study-adaptive-systems` for endogenous policy changes."
   },
   "summit-training-data-test-questions": {
     "distinguish": "Use `validate-assessment-items` for independent solves of ordinary assessment items. Summit reserves live answer verification for its contributor.",
@@ -562,7 +582,7 @@
   "validate-benchmarks": {
     "when": "A benchmark score or ranking must support a specific capability claim.",
     "evidence": "Shortcut controls, task coverage, independent grader errors and paired ranking sensitivity.",
-    "distinguish": "Use `audit-data-exposure` for independence and `evaluate-reasoning-agents` for model and scaffold attribution."
+    "distinguish": "Use `audit-data-exposure` for independence and `evaluate-reasoning-agents` for model and scaffold attribution. Use `study-observer-effects` for feedback from publishing a score."
   },
   "validate-boundaries": {
     "distinguish": "Use `model-domain` when the problem is the internal state model after input is accepted.",

@@ -84,6 +84,15 @@ class FormalPolicyTests(unittest.TestCase):
                  ("skills/engineering-mode/examples/resilience.json", True, True),
                  ("skills/engineering-mode/examples/recompute.json", True, True),
                  ("tests/check_viability.py", False, True),
+                 ("skills/study-adaptive-systems/scripts/check.py", True, True),
+                 ("skills/study-evolutionary-dynamics/scripts/check.py", True, True),
+                 ("skills/analyze-strategic-interactions/scripts/check.py", True, True),
+                 ("skills/study-observer-effects/scripts/check.py", True, True),
+                 ("skills/engineering-mode/scripts/adaptation.py", True, True),
+                 ("skills/engineering-mode/examples/adaptation.json", True, True),
+                 ("skills/engineering-mode/examples/outcomes.json", True, True),
+                 ("tests/check_attribution.py", False, True),
+                 ("skills/study-evolutionary-dynamics/references/Attribution.lean", True, True),
                  ("skills/analyze-collective-dynamics/scripts/check.py", True, True),
                  ("skills/verify-coarse-graining/references/Projection.lean", True, True),
                  ("skills/engineering-mode/scripts/interactions.py", True, True),
@@ -121,6 +130,10 @@ class FormalPolicyTests(unittest.TestCase):
         for path in ("skills/verify-incremental-computation/**", "tests/check_replay.py",
                      "skills/formalize-mathematics/**", "skills/engineering-mode/scripts/science.py",
                      "tests/check_science_proofs.py",
+                     "skills/study-adaptive-systems/**", "skills/study-evolutionary-dynamics/**",
+                     "skills/analyze-strategic-interactions/**", "skills/study-observer-effects/**",
+                     "skills/engineering-mode/scripts/adaptation.py", "skills/engineering-mode/examples/adaptation.json",
+                     "skills/engineering-mode/examples/outcomes.json", "tests/check_attribution.py",
                      "skills/compose-dynamical-systems/scripts/check.py",
                      "skills/analyze-stochastic-dynamics/scripts/check.py",
                      "skills/trace-cascades/scripts/check.py",
@@ -143,6 +156,7 @@ class FormalPolicyTests(unittest.TestCase):
         self.assertIn('          python3 -B tests/check_regulation.py --lean "$lean"', run.splitlines())
         self.assertIn('          python3 -B tests/check_projection.py --lean "$lean"', run.splitlines())
         self.assertIn('          python3 -B tests/check_viability.py --lean "$lean"', run.splitlines())
+        self.assertIn('          python3 -B tests/check_attribution.py --lean "$lean"', run.splitlines())
         self.assertIn('          python3 -B tests/check_conjectures.py --lean "$lean"', run.splitlines())
         self.assertIn('          python3 -B tests/check_physics_limits.py --lean "$lean"', run.splitlines())
         self.assertIn('          python3 -B tests/check_replay.py --lean "$lean"', run.splitlines())

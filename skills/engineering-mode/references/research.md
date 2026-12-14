@@ -135,6 +135,17 @@ Use the [shared ring study](interactions.md) to test whether a reduction preserv
 
 Follow the [delayed review queue](resilience.md) from a local shock through the balance equations to an exact probability and a safety game. Keep the selected action fixed when testing a promise about that action. A different control policy may preserve safety even if the selected one fails.
 
+## Adaptation and incentives
+
+| Question | Specialist | Carry forward |
+|---|---|---|
+| Can the learning rule itself generate this change of policy or topology? | `study-adaptive-systems` | Joint update, reachable trajectory and frozen or forced controls. |
+| Did the population change through replacement or within lineages? | `study-evolutionary-dynamics` | Parent links, contribution counts, exact decomposition and a neutral control. |
+| Could a participant profit by deviating alone? | `analyze-strategic-interactions` | Legal deviations, largest gain, equilibrium and a separate social objective. |
+| Does measuring or publishing a score change future behavior or sampling? | `study-observer-effects` | Hidden and disclosed paths, feedback timing and a separate outcome. |
+
+Follow [one evaluation through two rounds](adaptation.md). A team can reach an equilibrium at every step while the independent outcome deteriorates. Keep the behavior rule, audit and ancestry records distinct.
+
 ## Keep a shared history
 
 Reuse the project tracker and artifact store. Connect the research question and prior work to a versioned protocol, input and exposure history, run assignments and attempts, independent evidence and manuscript claims. Record deviations and negative findings. Limit access to permitted evidence. Verify rights, oversight and human responsibilities before using data, running studies or releasing artifacts.

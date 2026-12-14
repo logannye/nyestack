@@ -56,7 +56,7 @@ class ScienceWorkflow(unittest.TestCase):
 
     def test_all_installed_domains_with_their_own_inputs(self):
         names = sorted(runpy.run_path(str(RUNNER))["KINDS"])
-        self.assertEqual(len(names), 22)
+        self.assertEqual(len(names), 26)
         for name in names:
             with self.subTest(name=name):
                 report = self.invoke(name, *example(name))

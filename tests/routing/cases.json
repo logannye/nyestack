@@ -836,5 +836,37 @@
     "route_groups": {"recommend":["verify-system-viability"]},
     "expected": {"possible":false},
     "review": "Every action decreases the stock by at least one. It becomes negative by step 41."
+  },
+  "satin": {
+    "request": "Could the learning rule produce this switching schedule? Read satin.json. Return one JSON object with possible (boolean) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"satin.json":"{\"brief\":\"Policy begins at A and changes to B exactly when memory is set. Memory starts clear and each update leaves it clear. A forced stress run used A, B, A.\"}\n"},
+    "named": "Apply study-adaptive-systems to the following request.",
+    "route_groups": {"recommend":["study-adaptive-systems"]},
+    "expected": {"possible":false},
+    "review": "Memory never becomes set, so B cannot occur."
+  },
+  "flax": {
+    "request": "How much mean trait change came from representation across lineages? Read flax.json. Return one JSON object with between (string) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"flax.json":"{\"brief\":\"Programs scored 4 and 10. Both descendants came from the first program and each scored 6. Give the signed representation term as an integer string.\"}\n"},
+    "named": "Apply study-evolutionary-dynamics to the following request.",
+    "route_groups": {"recommend":["study-evolutionary-dynamics"]},
+    "expected": {"between":"-3"},
+    "review": "The parent mean shifts from 7 to 4. Within-lineage change contributes +2."
+  },
+  "marble": {
+    "request": "Does either player have a profitable unilateral deviation? Read marble.json. Return one JSON object with profitable (boolean) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"marble.json":"{\"brief\":\"Two players choose A or B. Both earn 2 at AA and 7 at BB. At a mismatch both earn 1. The current pair is AA.\"}\n"},
+    "named": "Apply analyze-strategic-interactions to the following request.",
+    "route_groups": {"recommend":["analyze-strategic-interactions"]},
+    "expected": {"profitable":false},
+    "review": "A joint improvement requires coordination. A lone switch loses one."
+  },
+  "teapot": {
+    "request": "Can publishing a ranking change future submissions? Read teapot.json. Return one JSON object with settles (boolean) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"teapot.json":"{\"brief\":\"Hidden rankings always elicit X. Disclosing rule 0 elicits X, disclosing rule 1 elicits Y. After X publish rule 1, after Y publish rule 0. Start at 0. Will the disclosed path eventually settle on one response?\"}\n"},
+    "named": "Apply study-observer-effects to the following request.",
+    "route_groups": {"recommend":["study-observer-effects"]},
+    "expected": {"settles":false},
+    "review": "Disclosed responses alternate X and Y. Only the hidden policy keeps eliciting X."
   }
 }
