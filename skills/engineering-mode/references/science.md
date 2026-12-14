@@ -21,6 +21,8 @@ For [interacting systems](interactions.md), use `network` to share a model acros
 
 For [interconnection and resilience](resilience.md), use `resilience` to construct a delayed review queue from weighted shocks. Verify clearing and overflow under one admission rate, then test containment against every allowed shock.
 
+For [adaptation and incentives](adaptation.md), use `adaptation` to compare hidden and disclosed rules. Check the joint updates, deviations and population change against an independent outcome.
+
 ## Replay a certificate
 
 Install engineering-mode and each selected specialist together from the same revision. For a one-off check, use the command in the specialist’s guide. The following example uses a global Codex installation.

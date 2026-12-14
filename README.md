@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 135 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 139 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
 
@@ -109,7 +109,7 @@ The skills CLI requires Node.js 22.20 or later and Git. Choose a personal instal
 
 ### Install globally for Codex and Claude Code
 
-Run this once to install all 135 skills for both agents. Rerun it to update the collection from GitHub.
+Run this once to install all 139 skills for both agents. Rerun it to update the collection from GitHub.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
@@ -456,6 +456,22 @@ python3 -IB skills/engineering-mode/scripts/science.py network \
 ```sh
 python3 -IB skills/engineering-mode/scripts/science.py resilience \
   skills/engineering-mode/examples/resilience.json skills/engineering-mode/examples/recompute.json
+```
+
+### Investigate adaptation and incentives
+
+| Skill | Question |
+|---|---|
+| [study-adaptive-systems](skills/study-adaptive-systems/SKILL.md) | Can the learning rule itself generate this change of policy or topology? |
+| [study-evolutionary-dynamics](skills/study-evolutionary-dynamics/SKILL.md) | Did the population change through replacement or within lineages? |
+| [analyze-strategic-interactions](skills/analyze-strategic-interactions/SKILL.md) | Could a participant profit by deviating alone? |
+| [study-observer-effects](skills/study-observer-effects/SKILL.md) | Does measuring or publishing a score change future behavior or sampling? |
+
+[Replay a two-person evaluation](skills/engineering-mode/references/adaptation.md) from the repository root. Neither participant can gain by changing alone. Publishing the rubric produces a cycle in which the score rises from 2 to 8 on one step while the independent mean drops from 5 to 1.
+
+```sh
+python3 -IB skills/engineering-mode/scripts/science.py adaptation \
+  skills/engineering-mode/examples/adaptation.json skills/engineering-mode/examples/outcomes.json
 ```
 
 ### Check low-level behavior

@@ -30,7 +30,14 @@ RESILIENCE = {
     "trace-cascades": "least closure of a weighted threshold process",
     "verify-system-viability": "indefinite safety in a finite game",
 }
+ADAPTATION = {
+    "study-adaptive-systems": "joint finite updates and frozen controls",
+    "study-evolutionary-dynamics": "exact attribution over a recorded ancestry table",
+    "analyze-strategic-interactions": "unilateral deviations and social welfare in a finite game",
+    "study-observer-effects": "hidden and disclosed rule orbits and independent outcomes",
+}
 KINDS = {
+    **ADAPTATION,
     **RESILIENCE,
     **CYBERNETICS,
     **INTERACTIONS,
@@ -134,7 +141,7 @@ def replay(skill, problem, evidence):
     if not isinstance(skill, str) or skill not in KINDS:
         raise ValueError("skill: choose a supported science checker from --help")
     identity = {}
-    if skill in CYBERNETICS or skill in INTERACTIONS or skill in RESILIENCE:
+    if skill in CYBERNETICS or skill in INTERACTIONS or skill in RESILIENCE or skill in ADAPTATION:
         fields(problem, "problem", "system", "claim")
         if not isinstance(problem["system"], dict):
             raise ValueError("problem.system: supply the versioned system object")
@@ -262,7 +269,7 @@ def network(plan, evidence):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("skill", choices=[*KINDS, "bundle", "loop", "network", "resilience"])
+    parser.add_argument("skill", choices=[*KINDS, "bundle", "loop", "network", "resilience", "adaptation"])
     parser.add_argument("problem", type=Path, help="frozen claim or bundle plan (JSON)")
     parser.add_argument("evidence", type=Path, help="witness or evidence by check ID (JSON)")
     parser.add_argument("--expect", action="append", help="require this independently saved problem SHA-256")
@@ -281,9 +288,9 @@ def main():
         result = loop(problem, evidence)
     elif args.skill == "network":
         result = network(problem, evidence)
-    elif args.skill == "resilience":
-        digest = load_model("resilience")
-        result = sys.modules["resilience"].study(problem, evidence)
+    elif args.skill in ("resilience", "adaptation"):
+        digest = load_model(args.skill)
+        result = sys.modules[args.skill].study(problem, evidence)
         result["study_sha256"] = digest
     elif args.skill == "bundle":
         result = bundle(problem, evidence)

@@ -86,7 +86,9 @@
         "skills/verify-coarse-graining/references/Projection.lean",
         "tests/check_projection.py",
         "skills/verify-system-viability/references/Viability.lean",
-        "tests/check_viability.py"
+        "tests/check_viability.py",
+        "skills/study-evolutionary-dynamics/references/Attribution.lean",
+        "tests/check_attribution.py"
       ],
       "check": "handoff"
     },
@@ -127,7 +129,9 @@
         "skills/engineering-mode/scripts/interactions.py",
         "tests/test_interaction_workflow.py",
         "skills/engineering-mode/scripts/resilience.py",
-        "tests/test_resilience_workflow.py"
+        "tests/test_resilience_workflow.py",
+        "skills/engineering-mode/scripts/adaptation.py",
+        "tests/test_adaptation_workflow.py"
       ],
       "check": "handoff"
     },
@@ -661,7 +665,9 @@
         "skills/engineering-mode/scripts/interactions.py",
         "tests/test_interaction*.py",
         "skills/engineering-mode/scripts/resilience.py",
-        "tests/test_resilience*.py"
+        "tests/test_resilience*.py",
+        "skills/engineering-mode/scripts/adaptation.py",
+        "tests/test_adaptation*.py"
       ],
       "check": "handoff"
     },
@@ -832,6 +838,63 @@
         "skills/engineering-mode/examples/recompute.json",
         "tests/check_viability.py",
         "skills/engineering-mode/scripts/interactions.py"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "study-adaptive-systems",
+      "paths": [
+        "skills/study-adaptive-systems/*",
+        "tests/test_adaptation_adaptive.py",
+        "skills/engineering-mode/scripts/adaptation.py",
+        "skills/engineering-mode/references/adaptation.md",
+        "tests/test_adaptation_workflow.py",
+        "skills/engineering-mode/examples/adaptation.json",
+        "skills/engineering-mode/examples/adaptation-study.json",
+        "skills/engineering-mode/examples/outcomes.json"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "study-evolutionary-dynamics",
+      "paths": [
+        "skills/study-evolutionary-dynamics/*",
+        "tests/test_adaptation_evolution.py",
+        "skills/engineering-mode/scripts/adaptation.py",
+        "skills/engineering-mode/references/adaptation.md",
+        "tests/test_adaptation_workflow.py",
+        "skills/engineering-mode/examples/adaptation.json",
+        "skills/engineering-mode/examples/adaptation-study.json",
+        "skills/engineering-mode/examples/outcomes.json",
+        "tests/check_attribution.py"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "analyze-strategic-interactions",
+      "paths": [
+        "skills/analyze-strategic-interactions/*",
+        "tests/test_adaptation_strategy.py",
+        "skills/engineering-mode/scripts/adaptation.py",
+        "skills/engineering-mode/references/adaptation.md",
+        "tests/test_adaptation_workflow.py",
+        "skills/engineering-mode/examples/adaptation.json",
+        "skills/engineering-mode/examples/adaptation-study.json",
+        "skills/engineering-mode/examples/outcomes.json"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "study-observer-effects",
+      "paths": [
+        "skills/study-observer-effects/*",
+        "tests/test_adaptation_observer.py",
+        "skills/engineering-mode/scripts/adaptation.py",
+        "skills/engineering-mode/references/adaptation.md",
+        "tests/test_adaptation_workflow.py",
+        "skills/engineering-mode/examples/adaptation.json",
+        "skills/engineering-mode/examples/adaptation-study.json",
+        "skills/engineering-mode/examples/outcomes.json"
       ],
       "check": "handoff"
     }
