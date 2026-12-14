@@ -19,6 +19,8 @@ For [feedback and regulation](cybernetics.md), choose among four further special
 
 For [interacting systems](interactions.md), use `network` to share a model across local rules, timed paths, reduction and collective outcomes. Request a transfer to check the same event on the derived quotient.
 
+For [interconnection and resilience](resilience.md), use `resilience` to construct a delayed review queue from weighted shocks. Verify clearing and overflow under one admission rate, then test containment against every allowed shock.
+
 ## Replay a certificate
 
 Install engineering-mode and each selected specialist together from the same revision. For a one-off check, use the command in the specialist’s guide. The following example uses a global Codex installation.

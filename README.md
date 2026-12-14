@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 131 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 135 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
 
@@ -109,7 +109,7 @@ The skills CLI requires Node.js 22.20 or later and Git. Choose a personal instal
 
 ### Install globally for Codex and Claude Code
 
-Run this once to install all 131 skills for both agents. Rerun it to update the collection from GitHub.
+Run this once to install all 135 skills for both agents. Rerun it to update the collection from GitHub.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
@@ -440,6 +440,22 @@ python3 -IB skills/engineering-mode/scripts/science.py loop \
 ```sh
 python3 -IB skills/engineering-mode/scripts/science.py network \
   skills/engineering-mode/examples/network.json skills/engineering-mode/examples/observations.json
+```
+
+### Investigate interconnection and resilience
+
+| Skill | Question |
+|---|---|
+| [compose-dynamical-systems](skills/compose-dynamical-systems/SKILL.md) | Do connected components define unique signals and account for every stock? |
+| [analyze-stochastic-dynamics](skills/analyze-stochastic-dynamics/SKILL.md) | Which states recur and what happens in the long run under a fixed random law? |
+| [trace-cascades](skills/trace-cascades/SKILL.md) | Which failures spread beyond the initial shock? |
+| [verify-system-viability](skills/verify-system-viability/SKILL.md) | From which states can a controller keep the system safe indefinitely? |
+
+[Replay the delayed review queue](skills/engineering-mode/references/resilience.md) from the repository root. At two new tasks per tick the waiting queue clears at least once with probability 99/100. It eventually overflows with probability one. Admitting one task per tick keeps this queue within its limit for every allowed shock sequence.
+
+```sh
+python3 -IB skills/engineering-mode/scripts/science.py resilience \
+  skills/engineering-mode/examples/resilience.json skills/engineering-mode/examples/recompute.json
 ```
 
 ### Check low-level behavior

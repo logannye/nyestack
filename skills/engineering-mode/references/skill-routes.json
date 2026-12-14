@@ -12,12 +12,12 @@
   "analyze-dynamical-systems": {
     "when": "Establish stability, invariance or failure under repeated or continuous dynamics.",
     "evidence": "An invariant domain, common decay estimate or trajectory that violates the proposed guarantee.",
-    "distinguish": "Use `control-renormalization-flows` for changes of scale and `verify-differential-equations` for approximation error. Use `identify-system-dynamics` to infer the map and `design-feedback-control` to change it through feedback."
+    "distinguish": "Use `control-renormalization-flows` for changes of scale and `verify-differential-equations` for approximation error. Use `identify-system-dynamics` to infer the map and `design-feedback-control` to change it through feedback. Use `compose-dynamical-systems` for port equations and stock balance."
   },
   "analyze-interaction-networks": {
     "when": "Which signals could reach a participant in time?",
     "evidence": "An ordered path or a frontier with waiting and timing assumptions.",
-    "distinguish": "Use `model-agent-interactions` for actual state updates and `identify-causal-effects` for causal claims."
+    "distinguish": "Use `model-agent-interactions` for actual state updates and `identify-causal-effects` for causal claims. Use `trace-cascades` for propagation through thresholds."
   },
   "analyze-quantum-spectra": {
     "when": "A quantum Hamiltonian, energy gap, resolvent or projected observable must be interpreted for a specified state or sector.",
@@ -28,6 +28,11 @@
     "when": "Interpret research results under uncertainty, selection, weighting or dependence.",
     "evidence": "Primary contrast, denominators, uncertainty at the target unit, sensitivity and supported conclusion.",
     "distinguish": "Use `measure-performance` for measured resource comparisons and `reproduce-research` to replay a finding. Use `test-scaling-laws` to test forecasts at larger scales. Use `develop-learning-theory` to bound population risk across samples. Use `control-statistical-error` for repeated testing."
+  },
+  "analyze-stochastic-dynamics": {
+    "when": "Which states recur and what happens in the long run under a fixed random law?",
+    "evidence": "Closed classes, periods, stationary or first-passage evidence with its boundary conditions.",
+    "distinguish": "Use `verify-computational-models` for finite deadlines and `verify-system-viability` for indefinite containment against every successor."
   },
   "apply-information-theory": {
     "when": "A coding rate, channel or limit on what can be inferred depends on information available to each participant.",
@@ -123,6 +128,11 @@
     "distinguish": "Use `assess-impact` to identify downstream consequences of a particular change. Use `architect-systems` to derive an arrangement from workload and failure constraints. Use `challenge-baselines` for a scientific comparison. Use `coordinate-workers` for comparable shares of a common trial budget.",
     "evidence": "A common workload or decision criterion, results for the incumbent and alternatives, and a justified choice or unresolved tradeoff.",
     "when": "There are multiple credible designs with a consequential tradeoff and evidence could change the selection."
+  },
+  "compose-dynamical-systems": {
+    "when": "Do connected components define unique signals and account for every stock?",
+    "evidence": "Resolved port equations or a singularity witness, delayed state and a balance check.",
+    "distinguish": "Use `compose-guarantees` for implications between component contracts and `analyze-dynamical-systems` for stability."
   },
   "compose-guarantees": {
     "distinguish": "Use `map-guarantees` to inventory writers, `coordinate-workers` for assignments, `verify-contracts` for an individual theorem, `check-refinement` for one replacement, `verify-protocol` for interleavings, `maintain-proofs` for changed premises and `gate-integration` for acceptance.",
@@ -539,6 +549,11 @@
     "evidence": "Generated or recorded action histories, independent observed properties, and a reproducible reduced failure if found.",
     "when": "Sequences of user operations, repeats, or reordered actions can break a promise in a running product."
   },
+  "trace-cascades": {
+    "when": "Which failures spread beyond the initial shock?",
+    "evidence": "Activation waves, blocked nodes, thresholds and controls that separate propagation from common exposure.",
+    "distinguish": "Use `analyze-interaction-networks` for possible paths and `identify-causal-effects` to infer effects from observations."
+  },
   "validate-assessment-items": {
     "distinguish": "Use `audit-assessment-blueprints` for the distribution of cases across a form or campaign. Check assignment restrictions before solving or sharing. Use `summit-training-data-test-questions` for Summit authoring boundaries.",
     "evidence": "The item revision, independent resolution, plausible alternate answer, and accept, revise, or exclude decision.",
@@ -582,7 +597,7 @@
   "verify-computational-models": {
     "when": "Establish reachability and quantitative guarantees for a specified computational model.",
     "evidence": "An exact model bound or counterpolicy, horizon, observation assumptions and implementation gaps.",
-    "distinguish": "Use `test-simulation-fidelity` for external validity and `verify-protocol` for interleaved protocol actions. Use `verify-regulation` for a strategy restricted to available observations. Use `analyze-collective-dynamics` for population events on a fixed schedule."
+    "distinguish": "Use `test-simulation-fidelity` for external validity and `verify-protocol` for interleaved protocol actions. Use `verify-regulation` for a strategy restricted to available observations. Use `analyze-collective-dynamics` for population events on a fixed schedule. Use `analyze-stochastic-dynamics` for recurrence and eventual hitting."
   },
   "verify-contracts": {
     "distinguish": "Use `maintain-proofs` to reassess an existing proof after a premise changes. Use `compose-guarantees` to show that separate proofs imply an end-to-end promise. Use `verify-numerics` when the question concerns machine arithmetic error. Use `develop-mathematical-theory` for discovery of mathematical statements.",
@@ -637,12 +652,17 @@
   "verify-regulation": {
     "when": "Decide whether any policy can keep a system in bounds using only the measurements and actions available by each deadline.",
     "evidence": "A strategy on observation histories or an obstruction covering every legal action, with the horizon and information constraints.",
-    "distinguish": "Use `verify-robust-control` for an already specified controller and `apply-information-theory` for coding limits."
+    "distinguish": "Use `verify-robust-control` for an already specified controller and `apply-information-theory` for coding limits. Use `verify-system-viability` for indefinite containment in a safety game."
   },
   "verify-robust-control": {
     "when": "Check a fixed regulator against uncertainty, disturbances, timing and actuator limits.",
     "evidence": "A justified invariant envelope and peak demand or a replayable violating input, with uncertainty and timing assumptions.",
     "distinguish": "Use `design-feedback-control` to construct a law and `analyze-dynamical-systems` to prove attraction."
+  },
+  "verify-system-viability": {
+    "when": "From which states can a controller keep the system safe indefinitely?",
+    "evidence": "A controlled invariant region, a policy inside it and descending counterexamples outside it.",
+    "distinguish": "Use `verify-regulation` for a deadline under limited observation and `verify-robust-control` for a supplied law."
   },
   "write-research-papers": {
     "when": "Draft or restructure a scientific argument, abstract, figure narrative or theory paper around the evidence.",

@@ -9,6 +9,14 @@ on:
       - 'skills/formalize-mathematics/**'
       - 'skills/engineering-mode/scripts/science.py'
       - 'tests/check_science_proofs.py'
+      - 'skills/verify-system-viability/**'
+      - 'skills/engineering-mode/scripts/resilience.py'
+      - 'skills/compose-dynamical-systems/scripts/check.py'
+      - 'skills/analyze-stochastic-dynamics/scripts/check.py'
+      - 'skills/trace-cascades/scripts/check.py'
+      - 'skills/engineering-mode/examples/resilience.json'
+      - 'skills/engineering-mode/examples/recompute.json'
+      - 'tests/check_viability.py'
       - 'skills/verify-coarse-graining/**'
       - 'skills/analyze-collective-dynamics/**'
       - 'skills/engineering-mode/scripts/interactions.py'
@@ -73,6 +81,9 @@ jobs:
                 skills/formalize-mathematics skills/engineering-mode/scripts/science.py tests/check_science_proofs.py \
                 skills/verify-regulation skills/engineering-mode/scripts/cybernetics.py tests/check_regulation.py \
                 skills/verify-coarse-graining skills/analyze-collective-dynamics skills/engineering-mode/scripts/interactions.py tests/check_projection.py \
+                skills/compose-dynamical-systems/scripts/check.py skills/analyze-stochastic-dynamics/scripts/check.py skills/trace-cascades/scripts/check.py \
+                skills/engineering-mode/examples/resilience.json skills/engineering-mode/examples/recompute.json \
+                skills/verify-system-viability skills/engineering-mode/scripts/resilience.py tests/check_viability.py \
                 skills/discover-conjectures tests/check_conjectures.py \
                 skills/control-renormalization-flows skills/establish-continuum-limits \
                 skills/test-emergent-geometry tests/check_physics_limits.py \
@@ -125,5 +136,6 @@ jobs:
           python3 -B tests/check_science_proofs.py --lean "$lean"
           python3 -B tests/check_regulation.py --lean "$lean"
           python3 -B tests/check_projection.py --lean "$lean"
+          python3 -B tests/check_viability.py --lean "$lean"
           python3 -B tests/check_conjectures.py --lean "$lean"
           python3 -B tests/check_physics_limits.py --lean "$lean"

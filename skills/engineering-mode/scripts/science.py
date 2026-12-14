@@ -24,7 +24,14 @@ INTERACTIONS = {
     "verify-coarse-graining": "exact controlled Markov aggregation",
     "analyze-collective-dynamics": "finite collective event probabilities",
 }
+RESILIENCE = {
+    "compose-dynamical-systems": "simultaneous linear signals and stock balance",
+    "analyze-stochastic-dynamics": "finite stationary laws and eventual hitting",
+    "trace-cascades": "least closure of a weighted threshold process",
+    "verify-system-viability": "indefinite safety in a finite game",
+}
 KINDS = {
+    **RESILIENCE,
     **CYBERNETICS,
     **INTERACTIONS,
     "formalize-mathematics": "propositional derivation",
@@ -111,23 +118,33 @@ def load_model(name):
     return hashlib.sha256(source).hexdigest()
 
 
-def replay(skill, problem, evidence):
+def load_checker(skill):
     if not isinstance(skill, str) or skill not in KINDS:
         raise ValueError("skill: choose a supported science checker from --help")
-    identity = {}
-    if skill in CYBERNETICS or skill in INTERACTIONS:
-        fields(problem, "problem", "system", "claim")
-        if not isinstance(problem["system"], dict):
-            raise ValueError("problem.system: supply the versioned system object")
-        model = "cybernetics" if skill in CYBERNETICS else "interactions"
-        identity = {"system_sha256": system_digest(problem["system"]), "model_sha256": load_model(model)}
     checker = ROOT / skill / "scripts" / "check.py"
     # Only load the allowlisted installed module. Hash and run the same bytes, bypassing stale caches.
     source = checker.read_bytes()
     source_hash = hashlib.sha256(source).hexdigest()
     module = {"__name__": skill, "__file__": str(checker)}
     exec(compile(source, str(checker), "exec"), module)
-    status, details = module["check"](problem, evidence)
+    return module["check"], source_hash
+
+
+def replay(skill, problem, evidence):
+    if not isinstance(skill, str) or skill not in KINDS:
+        raise ValueError("skill: choose a supported science checker from --help")
+    identity = {}
+    if skill in CYBERNETICS or skill in INTERACTIONS or skill in RESILIENCE:
+        fields(problem, "problem", "system", "claim")
+        if not isinstance(problem["system"], dict):
+            raise ValueError("problem.system: supply the versioned system object")
+        identity = {"system_sha256": system_digest(problem["system"])}
+        if skill in CYBERNETICS:
+            identity["model_sha256"] = load_model("cybernetics")
+        elif skill in INTERACTIONS or skill in ("analyze-stochastic-dynamics", "verify-system-viability"):
+            identity["model_sha256"] = load_model("interactions")
+    check, source_hash = load_checker(skill)
+    status, details = check(problem, evidence)
     if status not in ("verified", "refuted", "unresolved") or not isinstance(details, dict):
         raise ValueError(f"{skill}: invalid checker output, inspect the installed release")
     return {"status": status, "skill": skill, "scope": KINDS[skill],
@@ -245,7 +262,7 @@ def network(plan, evidence):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("skill", choices=[*KINDS, "bundle", "loop", "network"])
+    parser.add_argument("skill", choices=[*KINDS, "bundle", "loop", "network", "resilience"])
     parser.add_argument("problem", type=Path, help="frozen claim or bundle plan (JSON)")
     parser.add_argument("evidence", type=Path, help="witness or evidence by check ID (JSON)")
     parser.add_argument("--expect", action="append", help="require this independently saved problem SHA-256")
@@ -264,6 +281,10 @@ def main():
         result = loop(problem, evidence)
     elif args.skill == "network":
         result = network(problem, evidence)
+    elif args.skill == "resilience":
+        digest = load_model("resilience")
+        result = sys.modules["resilience"].study(problem, evidence)
+        result["study_sha256"] = digest
     elif args.skill == "bundle":
         result = bundle(problem, evidence)
     else:

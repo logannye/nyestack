@@ -804,5 +804,37 @@
     "route_groups": {"recommend":["analyze-collective-dynamics"]},
     "expected": {"probability":"1/3"},
     "review": "Only updating the site with the single 1 makes all three agree."
+  },
+  "chisel": {
+    "request": "Does wiring the two components determine unique signals? Read chisel.json. Return one JSON object with unique (boolean) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"chisel.json":"{\"brief\":\"At the same instant impose x = 1 + y and y = x - 1. No state, lag or other equation constrains either port.\"}\n"},
+    "named": "Apply compose-dynamical-systems to the following request.",
+    "route_groups": {"recommend":["compose-dynamical-systems"]},
+    "expected": {"unique":false},
+    "review": "Every pair (1+t,t) works. One independent equation leaves one free signal."
+  },
+  "linden": {
+    "request": "Will the distribution approach equilibrium from this start? Read linden.json. Return one JSON object with converges (boolean) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"linden.json":"{\"brief\":\"States A and B alternate deterministically forever, beginning at A. There is a unique stationary law.\"}\n"},
+    "named": "Apply analyze-stochastic-dynamics to the following request.",
+    "route_groups": {"recommend":["analyze-stochastic-dynamics"]},
+    "expected": {"converges":false},
+    "review": "The stationary law is uniform but the point mass has period two."
+  },
+  "tapestry": {
+    "request": "Will failure propagate to the final node? Read tapestry.json. Return one JSON object with active (boolean) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"tapestry.json":"{\"brief\":\"A starts failed and triggers B. C fails once its incoming weight from failed nodes reaches 3. A and B contribute one each and there are no other inputs. Failures persist.\"}\n"},
+    "named": "Apply trace-cascades to the following request.",
+    "route_groups": {"recommend":["trace-cascades"]},
+    "expected": {"active":false},
+    "review": "C receives weight two even after B fails."
+  },
+  "marigold": {
+    "request": "Can any controller keep the process within bounds indefinitely? Read marigold.json. Return one JSON object with possible (boolean) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"marigold.json":"{\"brief\":\"Start at 40 units. Each step choose to consume one or two units. Negative stock is unsafe, no replenishment or stopping is allowed. The first 32 steps can be safe.\"}\n"},
+    "named": "Apply verify-system-viability to the following request.",
+    "route_groups": {"recommend":["verify-system-viability"]},
+    "expected": {"possible":false},
+    "review": "Every action decreases the stock by at least one. It becomes negative by step 41."
   }
 }

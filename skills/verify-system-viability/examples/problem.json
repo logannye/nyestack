@@ -1,0 +1,12 @@
+{
+  "system": {
+    "version": 1, "kind": "game", "observe": [0, 1, 2, 3],
+    "rows": [
+      [{"action": 0, "successors": [1, 0]}, {"action": 1, "successors": [0]}],
+      [{"action": 0, "successors": [2]}, {"action": 1, "successors": [1, 3]}],
+      [{"action": 0, "successors": [2, 3]}],
+      [{"action": 0, "successors": [3]}]
+    ]
+  },
+  "claim": {"initial": [0], "safe": [0, 1, 2], "possible": true}
+}
