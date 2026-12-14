@@ -1,0 +1,3781 @@
+{
+  "version": 1,
+  "decisions": {
+    "allocate-work": {
+      "distinguish": "Use `plan-delivery` to sequence work that is already admitted.",
+      "evidence": "An admitted set with resource totals, deferred work and the condition that would change the choice.",
+      "when": "Several worthwhile initiatives compete for scarce review, compute, or delivery time.",
+      "terms": [
+        "which projects to fund",
+        "limited review capacity",
+        "which initiatives to defer",
+        "competing compute requests"
+      ],
+      "exclude": "Sequencing already approved work is a delivery planning decision.",
+      "instead": [
+        "plan-delivery"
+      ],
+      "reopen": "A new review commitment reduces the hours available for admitted projects.",
+      "family": "Choose and delegate work",
+      "cue": "which projects to fund",
+      "assets": []
+    },
+    "analyze-collective-dynamics": {
+      "when": "How likely is the population to reach and maintain agreement?",
+      "evidence": "An observable, a horizon and separate probabilities for entry, endpoint and persistence.",
+      "distinguish": "Use `verify-computational-models` for general reachability and `coordinate-workers` for operational assignments. Use `study-evolutionary-dynamics` for lineage replacement. Use `test-emergent-mechanisms` for rival explanations of collective patterns.",
+      "terms": [
+        "probability of consensus",
+        "agreement breaks down",
+        "phase synchronization",
+        "population fragmentation",
+        "group accuracy by deadline"
+      ],
+      "exclude": "A lineage study asks which group displaced another.",
+      "instead": [
+        "study-evolutionary-dynamics",
+        "verify-computational-models",
+        "test-emergent-mechanisms"
+      ],
+      "reopen": "The update schedule changes who can influence the group before the deadline.",
+      "family": "Study interacting systems",
+      "cue": "population outcomes",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "analyze-dynamical-systems": {
+      "when": "Establish stability, invariance or failure under repeated or continuous dynamics.",
+      "evidence": "An invariant domain, common decay estimate or trajectory that violates the proposed guarantee.",
+      "distinguish": "Use `control-renormalization-flows` for changes of scale and `verify-differential-equations` for approximation error. Use `identify-system-dynamics` to infer the map and `design-feedback-control` to change it through feedback. Use `compose-dynamical-systems` for port equations and stock balance.",
+      "terms": [
+        "fixed point stability",
+        "Lyapunov function",
+        "basin of attraction",
+        "switching instability",
+        "bifurcation diagram",
+        "fixed point",
+        "converges to zero",
+        "asymptotic behavior",
+        "unbounded growth",
+        "bounded trajectories",
+        "unstable modes",
+        "product of matrices",
+        "repeated updates"
+      ],
+      "exclude": "Bounding a numerical integrator's error alone is a solver question.",
+      "instead": [
+        "verify-differential-equations",
+        "identify-system-dynamics",
+        "design-feedback-control"
+      ],
+      "reopen": "The allowed switching schedules now include faster transitions.",
+      "family": "Verify a scientific result",
+      "cue": "stability",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "analyze-interaction-networks": {
+      "when": "Which signals could reach a participant in time?",
+      "evidence": "An ordered path or a frontier with waiting and timing assumptions.",
+      "distinguish": "Use `model-agent-interactions` for actual state updates and `identify-causal-effects` for causal claims. Use `trace-cascades` for propagation through thresholds.",
+      "terms": [
+        "who could hear the news",
+        "time-respecting paths",
+        "earliest arrival in a network",
+        "contact order",
+        "temporal reachability",
+        "temporal path",
+        "chronological reachability"
+      ],
+      "exclude": "Whether a recipient changes state after contact depends on the local update rule.",
+      "instead": [
+        "model-agent-interactions",
+        "trace-cascades",
+        "identify-causal-effects"
+      ],
+      "reopen": "A revised contact timestamp reverses the order of two hops.",
+      "family": "Study interacting systems",
+      "cue": "timed paths",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "analyze-nonequilibrium-systems": {
+      "when": "Does a stationary system carry hidden currents?",
+      "evidence": "State and sensor pair fluxes, balance residuals and a reversal witness.",
+      "distinguish": "Use `analyze-stochastic-dynamics` for recurrence and `verify-coarse-graining` to justify a reduced Markov model.",
+      "terms": [
+        "broken time reversal",
+        "detailed balance violation",
+        "steady-state circulation",
+        "hidden probability currents",
+        "directional transition counts"
+      ],
+      "exclude": "A recurrence calculation asks whether the process ever returns to its starting state.",
+      "instead": [
+        "analyze-stochastic-dynamics",
+        "verify-coarse-graining"
+      ],
+      "reopen": "A sensor change merges states that carried opposing flows.",
+      "family": "Investigate organization across scales",
+      "cue": "stationary currents",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "analyze-quantum-spectra": {
+      "when": "A quantum Hamiltonian, energy gap, resolvent or projected observable must be interpreted for a specified state or sector.",
+      "evidence": "Operator domain, sector and vacuum convention, window endpoints, spectral support and weight, and explicit truncation limits.",
+      "distinguish": "Use `prove-uniform-bounds` for a constant across a family, `verify-numerics` for arithmetic fidelity and `develop-mathematical-theory` for general proofs. Use `audit-fermion-algebra` for occupation signs and `check-field-reconstruction` for reflected norms and relativistic locality.",
+      "terms": [
+        "Hamiltonian energy gap",
+        "spectral weight",
+        "missing excitation peak",
+        "resolvent estimate",
+        "vacuum subtraction"
+      ],
+      "exclude": "Checking the sign of a hopping term alone is an operator algebra question.",
+      "instead": [
+        "audit-fermion-algebra",
+        "prove-uniform-bounds",
+        "check-field-reconstruction"
+      ],
+      "reopen": "A new probe couples to states outside the original symmetry sector.",
+      "family": "Develop and test mathematical results",
+      "cue": "Hamiltonian spectra and weights",
+      "assets": [
+        "spectrum.py"
+      ]
+    },
+    "analyze-research-evidence": {
+      "when": "Interpret research results under uncertainty, selection, weighting or dependence.",
+      "evidence": "Primary contrast, denominators, uncertainty at the target unit, sensitivity and supported conclusion.",
+      "distinguish": "Use `measure-performance` for measured resource comparisons and `reproduce-research` to replay a finding. Use `test-scaling-laws` to test forecasts at larger scales. Use `develop-learning-theory` to bound population risk across samples. Use `control-statistical-error` for repeated testing.",
+      "terms": [
+        "uncertainty in an effect estimate",
+        "correlated observations",
+        "missing trial outcomes",
+        "unequal sampling weights",
+        "small sample inference"
+      ],
+      "exclude": "An independent rerun to regenerate a published figure is a reproduction task.",
+      "instead": [
+        "reproduce-research",
+        "control-statistical-error",
+        "measure-performance"
+      ],
+      "reopen": "Several observations previously counted as independent turn out to share a sampling unit.",
+      "family": "Conduct scientific research",
+      "cue": "uncertainty in an effect estimate",
+      "assets": []
+    },
+    "analyze-stochastic-dynamics": {
+      "when": "Which states recur and what happens in the long run under a fixed random law?",
+      "evidence": "Closed classes, periods, stationary or first-passage evidence with its boundary conditions.",
+      "distinguish": "Use `verify-computational-models` for finite deadlines and `verify-system-viability` for indefinite containment against every successor. Use `analyze-nonequilibrium-systems` for stationary currents.",
+      "terms": [
+        "eventual return probability",
+        "Markov chain recurrence",
+        "absorption time",
+        "stationary distribution",
+        "periodic closed classes"
+      ],
+      "exclude": "A finite-horizon check asks whether failure occurs by a deadline.",
+      "instead": [
+        "verify-computational-models",
+        "analyze-nonequilibrium-systems",
+        "verify-system-viability"
+      ],
+      "reopen": "A new transition opens an escape from a previously closed class.",
+      "family": "Investigate interconnection and resilience",
+      "cue": "long-run probabilities",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "analyze-strategic-interactions": {
+      "when": "Could a participant profit by deviating alone?",
+      "evidence": "Legal deviations, largest gain, equilibrium and a separate social objective.",
+      "distinguish": "Use `evaluate-sequential-decisions` for policy value in a fixed environment.",
+      "terms": [
+        "Nash equilibrium",
+        "profitable deviation",
+        "best response",
+        "incentive to defect",
+        "price of anarchy"
+      ],
+      "exclude": "Estimating one policy's return in a fixed environment is a sequential decision problem.",
+      "instead": [
+        "evaluate-sequential-decisions"
+      ],
+      "reopen": "A participant gains a new action or learns a rival's choice before acting.",
+      "family": "Investigate adaptation and incentives",
+      "cue": "unilateral deviations",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "apply-information-theory": {
+      "when": "A coding rate, channel or limit on what can be inferred depends on information available to each participant.",
+      "evidence": "Joint law, side information, error criterion, units, converse and achievable code.",
+      "distinguish": "Use `prove-complexity-bounds` for computational resources and `protect-data-flow` to decide permitted disclosure. Use `study-generative-models` to compare delivered distributions. Use `identify-quantum-subsystems` to test a proposed tensor factorization. Use `verify-regulation` to check which signals suffice for a control decision. Use `measure-predictive-complexity` for distinct predictive histories.",
+      "terms": [
+        "how many bits are needed",
+        "channel capacity",
+        "mutual information",
+        "lossless compression limits",
+        "data processing inequality"
+      ],
+      "exclude": "Bounding the running time of a decoder is a computational complexity question.",
+      "instead": [
+        "prove-complexity-bounds",
+        "measure-predictive-complexity",
+        "protect-data-flow"
+      ],
+      "reopen": "The decoder gains side information omitted from the original channel model.",
+      "family": "Develop and test mathematical results",
+      "cue": "coding limits",
+      "assets": []
+    },
+    "architect-systems": {
+      "distinguish": "Use `map-service-capacity` for sizing a fixed layout, `measure-performance` for a measured gain and `enforce-architecture` to enforce a chosen boundary. Use `compare-designs` to evaluate defined alternatives on a common workload. Use `engineer-databases` for the storage mechanism behind a promise.",
+      "evidence": "A concrete path, the first constraint and likely successor, a change or reason to keep the design, and a test or threshold that could reverse the choice.",
+      "when": "Decide how to divide work, state or shared resources between components, or revise that division under contention, growth or failure.",
+      "terms": [
+        "split a service",
+        "state ownership across services",
+        "shared bottleneck",
+        "failure isolation",
+        "partitioning a workload",
+        "architecture choice",
+        "fan out",
+        "traffic pattern",
+        "competing designs",
+        "workload partition",
+        "shared queue",
+        "component boundaries",
+        "shared catalog",
+        "central coordinator",
+        "data placement",
+        "single point of failure"
+      ],
+      "exclude": "Sizing replicas for a fixed service layout is a capacity question.",
+      "instead": [
+        "map-service-capacity",
+        "enforce-architecture",
+        "compare-designs"
+      ],
+      "reopen": "A new workload makes an isolated resource a shared bottleneck.",
+      "family": "Design the change",
+      "cue": "split a service",
+      "assets": []
+    },
+    "assess-impact": {
+      "distinguish": "Use `migrate-interface` when the task includes moving those consumers and retiring the old interface. Use `design-interface` for a new contract.",
+      "evidence": "Observed results for the producer and consumer versions that can coexist, with remaining gaps.",
+      "when": "A change could affect other callers, old records, queued messages, or a supported rollback reader.",
+      "terms": [
+        "backward compatibility",
+        "mixed versions",
+        "old records fail to load",
+        "event schema change",
+        "rollback reader"
+      ],
+      "exclude": "Scheduling the retirement of an old endpoint is a migration decision.",
+      "instead": [
+        "migrate-interface",
+        "design-interface"
+      ],
+      "reopen": "A supported reader or a persisted payload format changes.",
+      "family": "Build and integrate",
+      "cue": "backward compatibility",
+      "assets": [
+        "collect_imports.py"
+      ]
+    },
+    "audit-assessment-blueprints": {
+      "distinguish": "Use `validate-assessment-items` for the answerability of one scored case.",
+      "evidence": "The realized distribution, denominator, exclusions, and a check of a critical intersection.",
+      "when": "A delivered exam or benchmark must cover a specified mix of topics, tasks, or cases.",
+      "terms": [
+        "exam topic coverage",
+        "question bank quotas",
+        "missing case combinations",
+        "sampled test form",
+        "item eligibility filters"
+      ],
+      "exclude": "Checking whether one exam question has a defensible answer concerns that item alone.",
+      "instead": [
+        "validate-assessment-items"
+      ],
+      "reopen": "A change to the eligibility filter alters which items can appear on delivered forms.",
+      "family": "Build assessments, benchmarks, and simulations",
+      "cue": "exam topic coverage",
+      "assets": []
+    },
+    "audit-data-exposure": {
+      "when": "A holdout or historical prediction may have informed training, selection or analysis.",
+      "evidence": "A lineage and exposure history, shortest overlap path, uncertainty and confirmation options.",
+      "distinguish": "Use `protect-data-flow` for confidentiality and `reconcile-data` for source coverage. Use `validate-benchmarks` to assess what the score measures. Use `review-research-ethics` for permitted study uses and `enforce-authority` for permission at the operation.",
+      "terms": [
+        "train-test leakage",
+        "holdout contamination",
+        "look-ahead bias",
+        "related samples across splits",
+        "benchmark feedback during tuning",
+        "future information",
+        "first available",
+        "as of",
+        "held out",
+        "historical forecast",
+        "available at prediction time",
+        "overlapping sources"
+      ],
+      "exclude": "A privacy review asks which recipients can see a record.",
+      "instead": [
+        "protect-data-flow",
+        "reconcile-data",
+        "validate-benchmarks"
+      ],
+      "reopen": "A checkpoint was selected using feedback from the reserved evaluation set.",
+      "family": "Conduct scientific research",
+      "cue": "train-test leakage",
+      "assets": []
+    },
+    "audit-fermion-algebra": {
+      "when": "Fermionic signs, anticommutation, particle-hole maps or projections onto a particle sector affect a calculation.",
+      "evidence": "Mode order, signs, intermediate sectors, leakage and a transition witness.",
+      "distinguish": "Use `analyze-quantum-spectra` for energy projections and `identify-quantum-subsystems` for observable algebras defining a split.",
+      "terms": [
+        "fermionic anticommutation relations",
+        "creation and annihilation operators",
+        "wrong hopping sign",
+        "particle-hole transformation",
+        "occupation number basis"
+      ],
+      "exclude": "Determining the energy gap in a fixed sector is a spectral question.",
+      "instead": [
+        "analyze-quantum-spectra",
+        "identify-quantum-subsystems"
+      ],
+      "reopen": "The basis uses a different mode order or an intermediate sector is discarded.",
+      "family": "Develop and test mathematical results",
+      "cue": "fermionic signs and sectors",
+      "assets": [
+        "fermions.py"
+      ]
+    },
+    "audit-paper-claims": {
+      "when": "A paper, figure, theorem or abstract needs a claim-by-claim evidence audit.",
+      "evidence": "Link claims to support, conflicting evidence and dependent text, with warranted corrections.",
+      "distinguish": "Use `map-prior-art` for novelty, `maintain-proofs` for changed proof dependencies, `challenge-research` for objections and `write-research-papers` for drafting.",
+      "terms": [
+        "unsupported manuscript statements",
+        "trace conclusions to data",
+        "abstract overstates results",
+        "figure contradicts text",
+        "citation support",
+        "overstated conclusion",
+        "manuscript claim"
+      ],
+      "exclude": "Establishing who first proved a result requires a search for earlier work.",
+      "instead": [
+        "map-prior-art",
+        "maintain-proofs",
+        "write-research-papers"
+      ],
+      "reopen": "A corrected analysis changes the estimate supporting a sentence in the abstract.",
+      "family": "Conduct scientific research",
+      "cue": "claim support and corrections",
+      "assets": [
+        "check_research.py"
+      ]
+    },
+    "automate-change": {
+      "distinguish": "Use `prevent-recurrence` when a recurring mistake needs a safeguard.",
+      "evidence": "A repeatable transformation, independently checked output, and observed behavior on a genuine exception.",
+      "when": "The same mechanical edit or derived artifact must be reproduced across consumers or versions.",
+      "terms": [
+        "bulk mechanical edits",
+        "repeatable codemod",
+        "regenerate derived files",
+        "batch source rewrites",
+        "rerun a partial transformation"
+      ],
+      "exclude": "Preventing a known mistake from recurring calls for a safeguard.",
+      "instead": [
+        "prevent-recurrence"
+      ],
+      "reopen": "A new consumer needs an exception to the common transformation.",
+      "family": "Build and integrate",
+      "cue": "bulk mechanical edits",
+      "assets": []
+    },
+    "calibrate-lattice-models": {
+      "when": "Physical matching, a line of constant physics or a renormalization step across lattice regulators is in question.",
+      "evidence": "Scale and clock, running couplings, joint path, independent readings and propagated errors.",
+      "distinguish": "Use `prove-uniform-bounds` for estimates on a specified family and `check-field-reconstruction` for continuum field axioms. Use `control-renormalization-flows` for stability of the iterated transformation.",
+      "terms": [
+        "lattice spacing",
+        "scale setting",
+        "line of constant physics",
+        "matching bare couplings",
+        "mass ratio drift"
+      ],
+      "exclude": "Bounding accumulated error across repeated scale transformations is a flow stability question.",
+      "instead": [
+        "control-renormalization-flows",
+        "prove-uniform-bounds",
+        "check-field-reconstruction"
+      ],
+      "reopen": "A different reference observable sets the physical scale.",
+      "family": "Develop and test mathematical results",
+      "cue": "lattice calibration",
+      "assets": [
+        "match.py",
+        "one_link.py"
+      ]
+    },
+    "certify-numerical-computation": {
+      "when": "Bound a numerical result across a continuous domain, including approximation and rounding errors.",
+      "evidence": "An enclosure with a complete error budget, separating input or unresolved region.",
+      "distinguish": "Use `verify-numerics` for a specific implementation and `verify-differential-equations` for solution error.",
+      "terms": [
+        "rigorous error enclosure",
+        "interval arithmetic",
+        "validated quadrature",
+        "guaranteed root bounds",
+        "rounding near a threshold",
+        "roundoff enclosure"
+      ],
+      "exclude": "Comparing computed values at fixed inputs with a reference checks numerical fidelity.",
+      "instead": [
+        "verify-numerics",
+        "verify-differential-equations"
+      ],
+      "reopen": "The input interval expands beyond the region covered by the error bound.",
+      "family": "Verify a scientific result",
+      "cue": "rigorous enclosures",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "certify-optimization": {
+      "when": "Certify an optimum, infeasibility or unboundedness under the original constraints.",
+      "evidence": "A feasible witness and a rigorous opposing bound, or an infeasibility certificate or improving ray.",
+      "distinguish": "Use `solve-constraints` for feasibility alone and `design-algorithms` for algorithm choice.",
+      "terms": [
+        "prove global optimality",
+        "duality gap",
+        "relaxation bound",
+        "infeasibility certificate",
+        "unbounded objective",
+        "linear program",
+        "maximum value",
+        "continuous maximum",
+        "objective bound",
+        "dual witness",
+        "optimal point",
+        "optimal vertex",
+        "extremum",
+        "optimum",
+        "optimal solution",
+        "dual bound"
+      ],
+      "exclude": "Finding any assignment that satisfies the constraints is a feasibility question.",
+      "instead": [
+        "solve-constraints",
+        "design-algorithms"
+      ],
+      "reopen": "A changed constraint invalidates the incumbent solution or its objective bound.",
+      "family": "Verify a scientific result",
+      "cue": "optimality",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "certify-results": {
+      "distinguish": "Use `verify-protocol` when safety depends on the sequence of events. Use `solve-constraints` for satisfiability.",
+      "evidence": "A checker tied to the input and result, an accepted valid witness, and a rejected incorrect one.",
+      "when": "A consumer needs to verify one computed answer using an independently checkable witness or certificate.",
+      "terms": [
+        "check a solver answer",
+        "independent witness checker",
+        "solution certificate",
+        "reject an invalid witness"
+      ],
+      "exclude": "Finding any solution to a constraint system is a feasibility task.",
+      "instead": [
+        "solve-constraints",
+        "verify-protocol"
+      ],
+      "reopen": "The input encoding changes how the checker interprets a witness.",
+      "family": "Carry a guarantee from design into production",
+      "cue": "check a solver answer",
+      "assets": []
+    },
+    "challenge-baselines": {
+      "when": "A scientific result depends on how competing methods were chosen or tuned.",
+      "evidence": "Strong rival and ablation, information and budget comparison, alternative explanation and missing control.",
+      "distinguish": "Use `compare-designs` for general engineering choices and `measure-performance` for measured costs. Use `study-training-dynamics` to explain a change in optimizer behavior. Use `study-data-value` to isolate the contribution of training data.",
+      "terms": [
+        "unfair scientific comparison",
+        "weak baseline",
+        "unequal tuning budgets",
+        "missing ablation",
+        "stronger competing method"
+      ],
+      "exclude": "Choosing between production designs for a shared workload is an engineering tradeoff.",
+      "instead": [
+        "compare-designs",
+        "measure-performance",
+        "study-data-value"
+      ],
+      "reopen": "A competing method turns out to have received fewer tuning trials.",
+      "family": "Conduct scientific research",
+      "cue": "unfair scientific comparison",
+      "assets": []
+    },
+    "challenge-change": {
+      "distinguish": "Use `diagnose-defect` once a particular failing observation needs explanation. Use `challenge-research` for scientific peer review.",
+      "evidence": "Replayed findings tied to a revision and caller, alongside unresolved concerns.",
+      "when": "A consequential change needs independent scrutiny across plausible failure modes.",
+      "terms": [
+        "independent code review",
+        "find regressions in a patch",
+        "adversarial change review",
+        "replay reviewer findings"
+      ],
+      "exclude": "Explaining a specific observed crash is a debugging task.",
+      "instead": [
+        "diagnose-defect",
+        "challenge-research"
+      ],
+      "reopen": "A patch revision changes the path used to rule out a regression.",
+      "family": "Verify and review",
+      "cue": "independent code review",
+      "assets": []
+    },
+    "challenge-research": {
+      "when": "A scientific result, paper or rebuttal needs independent review for correctness, novelty, significance or competing explanations.",
+      "evidence": "Ranked objections, decisive tests, defensible revisions and remaining disagreement for the exact claims.",
+      "distinguish": "Use `audit-paper-claims` for evidence traceability, `map-prior-art` for one precedent and `challenge-change` for an engineering diff.",
+      "terms": [
+        "scientific peer review",
+        "skeptical referee",
+        "competing scientific explanation",
+        "novelty objection",
+        "critique a rebuttal"
+      ],
+      "exclude": "Tracing a figure to its source data alone is an evidence audit.",
+      "instead": [
+        "audit-paper-claims",
+        "map-prior-art",
+        "challenge-change"
+      ],
+      "reopen": "A revised analysis changes the paper's central conclusion.",
+      "family": "Review and publish research",
+      "cue": "independent critique",
+      "assets": []
+    },
+    "check-field-reconstruction": {
+      "when": "Euclidean reflection positivity, field reconstruction, spacetime locality or a shared relativistic causal cone must be justified.",
+      "evidence": "Reflected form or witness, reconstruction hypotheses, locality and common causal structure.",
+      "distinguish": "Use `calibrate-lattice-models` for matching the regulated family and `analyze-quantum-spectra` for observable energy weights. Use `establish-continuum-limits` for convergence and `test-emergent-geometry` for partial metrics.",
+      "terms": [
+        "reflection positivity",
+        "Osterwalder-Schrader reconstruction",
+        "spacelike commutativity",
+        "common light cone",
+        "Euclidean correlators"
+      ],
+      "exclude": "Showing convergence as the lattice spacing shrinks is a separate limit question.",
+      "instead": [
+        "establish-continuum-limits",
+        "calibrate-lattice-models",
+        "analyze-quantum-spectra"
+      ],
+      "reopen": "The admissible observables expand beyond those covered by the positivity argument.",
+      "family": "Develop and test mathematical results",
+      "cue": "positivity and locality",
+      "assets": [
+        "reflection.py"
+      ]
+    },
+    "check-refinement": {
+      "distinguish": "Use `compare-designs` when choosing between alternatives with different tradeoffs. Use `compose-guarantees` to establish a guarantee across separately owned components. Use `design-algorithms` when the question concerns the choice and cost of an algorithm.",
+      "evidence": "Matched inputs or histories with old and new observations, allowed differences, and unexplained divergences.",
+      "when": "A replacement or optimization must preserve an existing observable contract.",
+      "terms": [
+        "preserve observable behavior",
+        "drop-in replacement",
+        "implementation matches specification",
+        "differential traces",
+        "equivalence after refactoring",
+        "behavioral equivalence",
+        "valid replacement"
+      ],
+      "exclude": "Choosing between designs with different tradeoffs requires comparison criteria.",
+      "instead": [
+        "compare-designs",
+        "compose-guarantees",
+        "design-algorithms"
+      ],
+      "reopen": "A new caller relies on an effect order omitted from the comparison.",
+      "family": "Carry a guarantee from design into production",
+      "cue": "preserve observable behavior",
+      "assets": []
+    },
+    "comment-code": {
+      "distinguish": "Use `enforce-lint-rules` for new source work and `review-readability` for a confusing path.",
+      "evidence": "The worker opens the canonical source guide and records the applicable checks.",
+      "when": "An existing assignment or integration explicitly names the deprecated comment-code guide.",
+      "terms": [
+        "legacy integration names comment guide",
+        "deprecated commenting alias",
+        "explicit old comment guide request"
+      ],
+      "exclude": "New source rules belong in the current lint guide.",
+      "instead": [
+        "enforce-lint-rules",
+        "review-readability"
+      ],
+      "reopen": "The calling integration stops requesting the deprecated guide by name.",
+      "family": "Build and integrate",
+      "cue": "legacy integration names comment guide",
+      "assets": []
+    },
+    "compare-designs": {
+      "distinguish": "Use `assess-impact` to identify downstream consequences of a particular change. Use `architect-systems` to derive an arrangement from workload and failure constraints. Use `challenge-baselines` for a scientific comparison. Use `coordinate-workers` for comparable shares of a common trial budget.",
+      "evidence": "A common workload or decision criterion, results for the incumbent and alternatives, and a justified choice or unresolved tradeoff.",
+      "when": "There are multiple credible designs with a consequential tradeoff and evidence could change the selection.",
+      "terms": [
+        "which implementation to choose",
+        "compare design tradeoffs",
+        "head-to-head prototype evaluation",
+        "incumbent versus alternatives"
+      ],
+      "exclude": "Tracing the downstream impact of a single proposed change is a compatibility review.",
+      "instead": [
+        "assess-impact",
+        "architect-systems",
+        "challenge-baselines"
+      ],
+      "reopen": "The target workload shifts toward a request mix absent from the comparison.",
+      "family": "Design the change",
+      "cue": "which implementation to choose",
+      "assets": []
+    },
+    "compose-dynamical-systems": {
+      "when": "Do connected components define unique signals and account for every stock?",
+      "evidence": "Resolved port equations or a singularity witness, delayed state and a balance check.",
+      "distinguish": "Use `compose-guarantees` for implications between component contracts and `analyze-dynamical-systems` for stability.",
+      "terms": [
+        "coupled port equations",
+        "algebraic loop",
+        "stock and flow balance",
+        "ambiguous next state",
+        "delay in coupled equations"
+      ],
+      "exclude": "A stability analysis asks whether trajectories return to equilibrium.",
+      "instead": [
+        "analyze-dynamical-systems",
+        "compose-guarantees"
+      ],
+      "reopen": "Removing a delay creates an instantaneous feedback loop.",
+      "family": "Investigate interconnection and resilience",
+      "cue": "coupled equations",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "compose-guarantees": {
+      "distinguish": "Use `map-guarantees` to inventory writers, `coordinate-workers` for assignments, `verify-contracts` for an individual theorem, `check-refinement` for one replacement, `verify-protocol` for interleavings, `maintain-proofs` for changed premises and `gate-integration` for acceptance.",
+      "evidence": "A check of the shared promise on the combination, the premises each owner supplies, a joint counterexample and an allowed neighbor, with assumptions and unresolved links.",
+      "when": "Several components, owners or versions must jointly uphold one promise, even when their separate checks pass. Includes competing resource reservations and circular progress assumptions.",
+      "terms": [
+        "joint guarantee",
+        "incompatible assumptions",
+        "double booking shared capacity",
+        "circular progress dependency",
+        "local checks miss global failure",
+        "parts fit together",
+        "joint conclusion",
+        "separate checks pass",
+        "local checks",
+        "combined guarantees",
+        "shared promise",
+        "valid implication",
+        "relaxation argument"
+      ],
+      "exclude": "Listing every writer to a protected record is a coverage audit.",
+      "instead": [
+        "map-guarantees",
+        "verify-contracts",
+        "verify-protocol"
+      ],
+      "reopen": "Two components now reserve capacity from the same pool.",
+      "family": "Carry a guarantee from design into production",
+      "cue": "joint guarantee",
+      "assets": [
+        "attest.py",
+        "composition.py",
+        "predicates.py",
+        "systems.py"
+      ]
+    },
+    "compose-system-one-workflows": {
+      "distinguish": "Use `design-system-one-questions` for the primitive and answer contract of one question.",
+      "evidence": "The typed decision flow, ownership of authority, and observed ambiguous or failed paths.",
+      "when": "Several TypeSafe Jev questions or readings determine one application decision or action.",
+      "terms": [
+        "batch Jev questions",
+        "combine System One readings",
+        "route uncertain Jev answers",
+        "companion Noul",
+        "stage dependent Jev questions"
+      ],
+      "exclude": "Choosing the response type for one Jev question concerns its individual answer contract.",
+      "instead": [
+        "design-system-one-questions"
+      ],
+      "reopen": "A later question begins using evidence selected by an earlier answer.",
+      "family": "Build with System One models",
+      "cue": "batch Jev questions",
+      "assets": []
+    },
+    "control-renormalization-flows": {
+      "when": "Fixed point attraction, relevant directions or accumulation of truncation errors under repeated renormalization steps are in question.",
+      "evidence": "Invariant domain, gain in a specified norm, tuning directions and propagated defect.",
+      "distinguish": "Use `calibrate-lattice-models` to match physical targets and `establish-continuum-limits` to compare limits across refinements. Use `analyze-dynamical-systems` for general stability.",
+      "terms": [
+        "renormalization group iteration",
+        "relevant and irrelevant directions",
+        "fixed point attraction",
+        "truncation error growth",
+        "couplings across scales"
+      ],
+      "exclude": "Matching lattice parameters to measured targets is a calibration question.",
+      "instead": [
+        "calibrate-lattice-models",
+        "establish-continuum-limits",
+        "analyze-dynamical-systems"
+      ],
+      "reopen": "A new truncation changes the error amplified at each scale.",
+      "family": "Develop and test mathematical results",
+      "cue": "repeated renormalization",
+      "assets": [
+        "flow.py"
+      ]
+    },
+    "control-statistical-error": {
+      "when": "Control false positives over a family of tests and repeated looks.",
+      "evidence": "A frozen family, allocation across decisions, recomputed rejections and remaining assumptions.",
+      "distinguish": "Use `analyze-research-evidence` for effect estimates and `audit-data-exposure` for independence of the evidence.",
+      "terms": [
+        "multiple comparisons",
+        "false discovery rate",
+        "familywise error",
+        "repeated interim analyses",
+        "optional stopping",
+        "repeated looks",
+        "false discoveries"
+      ],
+      "exclude": "Estimating the size of a single prespecified effect is an evidence analysis.",
+      "instead": [
+        "analyze-research-evidence",
+        "audit-data-exposure"
+      ],
+      "reopen": "Another hypothesis or interim look enters the family of decisions.",
+      "family": "Verify a scientific result",
+      "cue": "multiple testing and repeated looks",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "coordinate-workers": {
+      "distinguish": "Use `allocate-work` when the decision is which initiatives to start. Use `compose-guarantees` to agree on the shared invariant before assigning dependent work. Use `compare-designs` for competing alternatives. Use `verify-exhaustive-search` for finite search coverage.",
+      "evidence": "Each assignment, its owner, limits and check, with missing results and shared obligations reconciled at integration.",
+      "when": "Separate workers own parts of the same change, investigation, or review, or the builder must size the worker pool.",
+      "terms": [
+        "divide work among agents",
+        "parallel review assignments",
+        "how many workers to launch",
+        "split a shared trial budget",
+        "reconcile worker handoffs",
+        "worker takeover",
+        "superseded attempt",
+        "worker replacement",
+        "assignment generation",
+        "attempt ownership",
+        "agent handoff"
+      ],
+      "exclude": "Choosing which initiatives to start under a fixed budget precedes assigning workers.",
+      "instead": [
+        "allocate-work",
+        "compose-guarantees",
+        "compare-designs"
+      ],
+      "reopen": "Two workers discover they need to edit the same shared component.",
+      "family": "Build and integrate",
+      "cue": "divide work among agents",
+      "assets": []
+    },
+    "design-algorithms": {
+      "when": "Select an algorithm or data structure, justify a shortcut or bound work, storage and data movement.",
+      "evidence": "A reference result, invariants and an explicit cost argument with a counterexample check.",
+      "distinguish": "Use `check-refinement` for preservation of an existing caller contract. Use `invent-computational-methods` to propose a new mechanism. Use `prove-complexity-bounds` to bound all algorithms under a resource model. Use `certify-optimization` for objective bounds.",
+      "terms": [
+        "choose a data structure",
+        "justify a greedy shortcut",
+        "time and space complexity",
+        "parallel work and span",
+        "data movement cost",
+        "data structure choice",
+        "algorithm selection"
+      ],
+      "exclude": "A lower bound for every algorithm requires a shared resource model.",
+      "instead": [
+        "prove-complexity-bounds",
+        "check-refinement",
+        "invent-computational-methods"
+      ],
+      "reopen": "The input loses the ordering assumption that justified skipping candidates.",
+      "family": "Check low-level behavior",
+      "cue": "algorithm choice",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "design-concurrency": {
+      "distinguish": "Use `design-retries` when the same logical request may be delivered twice. Use `engineer-databases` for the constraints and isolation protecting a stored invariant.",
+      "evidence": "The authoritative update point and an exercised conflicting schedule with observed state and caller outcomes.",
+      "when": "Distinct legitimate requests or workers can update the same state and violate a shared invariant.",
+      "terms": [
+        "lost update",
+        "two buyers claim the last item",
+        "concurrent writers",
+        "race condition",
+        "conflicting transactions"
+      ],
+      "exclude": "Duplicate delivery of one logical request raises an idempotency question.",
+      "instead": [
+        "design-retries",
+        "engineer-databases"
+      ],
+      "reopen": "Another writer can change the shared state outside the original lock.",
+      "family": "Build and integrate",
+      "cue": "lost update",
+      "assets": []
+    },
+    "design-feedback-control": {
+      "when": "Construct a feedback law or check the nominal dynamics induced by a gain, sensor and delay.",
+      "evidence": "An implementable control law with its closed-loop map, assumptions and stability check, or an obstruction to the requested design.",
+      "distinguish": "Use `verify-regulation` for information feasibility and `verify-robust-control` for worst-case constraints.",
+      "terms": [
+        "tune a feedback gain",
+        "nominal closed-loop stability",
+        "delayed sensor feedback",
+        "pole placement",
+        "design a controller"
+      ],
+      "exclude": "Worst-case limits for a fixed controller under disturbances require a robustness check.",
+      "instead": [
+        "verify-robust-control",
+        "verify-regulation"
+      ],
+      "reopen": "The sensor delay increases beyond the range used in the closed-loop analysis.",
+      "family": "Study feedback and regulation",
+      "cue": "controller construction",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "design-interface": {
+      "distinguish": "Use `model-domain` when the unresolved question is which internal states or transitions are legal. Use `design-user-experience` for the controls and language a person encounters. Use `assess-impact` for versions that can coexist and `migrate-interface` for a staged replacement.",
+      "evidence": "A caller example, owned state, supported outcomes, and the failure or recovery behavior.",
+      "when": "Callers need a new or changed shared API, service boundary, or module contract.",
+      "terms": [
+        "shared API contract",
+        "service request and response",
+        "module boundary",
+        "caller error handling",
+        "API recovery semantics",
+        "API contract",
+        "compatibility boundary"
+      ],
+      "exclude": "A compatibility review asks which older readers can still consume the result.",
+      "instead": [
+        "assess-impact",
+        "migrate-interface",
+        "model-domain"
+      ],
+      "reopen": "A new caller needs to distinguish two failures that share one result.",
+      "family": "Design the change",
+      "cue": "shared API contract",
+      "assets": []
+    },
+    "design-representations": {
+      "when": "The encoding or inductive bias determines which distinctions a predictor can recover.",
+      "evidence": "Transformation law, collision or reconstruction and a controlled repair.",
+      "distinguish": "Use `invent-computational-methods` for a new mechanism and `test-model-mechanisms` for causal use of a feature. Use `verify-coarse-graining` for merging states of a transition law.",
+      "terms": [
+        "feature encoding",
+        "equivariance under rotation",
+        "pooling loses information",
+        "inductive bias",
+        "latent space collision",
+        "graph encoding",
+        "node embedding",
+        "invariant under relabeling",
+        "equivariant features"
+      ],
+      "exclude": "Testing whether a trained circuit uses an available feature is a mechanism study.",
+      "instead": [
+        "test-model-mechanisms",
+        "verify-coarse-graining",
+        "invent-computational-methods"
+      ],
+      "reopen": "The target now distinguishes inputs that the encoding maps to the same value.",
+      "family": "Choose and evaluate learning methods",
+      "cue": "encodings and symmetries",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "design-research-studies": {
+      "when": "Plan a study or decide which intervention distinguishes scientific explanations.",
+      "evidence": "A versioned research design with estimand, controls, sampling units, precision and stop rules.",
+      "distinguish": "Use `frame-research-questions` to choose a question and `challenge-baselines` for the comparison arms. Use `test-model-mechanisms` to test a neural circuit. Use `identify-causal-effects` to justify an intervention estimate.",
+      "terms": [
+        "plan a controlled experiment",
+        "choose sampling units",
+        "distinguish competing hypotheses",
+        "study stopping rules",
+        "target precision"
+      ],
+      "exclude": "Deciding which open question deserves investigation comes before experimental design.",
+      "instead": [
+        "frame-research-questions",
+        "challenge-baselines",
+        "identify-causal-effects"
+      ],
+      "reopen": "The unit of assignment changes from individuals to groups.",
+      "family": "Conduct scientific research",
+      "cue": "plan a controlled experiment",
+      "assets": []
+    },
+    "design-responsive-interactions": {
+      "distinguish": "Use `measure-performance` for a general benchmark and `validate-workflow` to assess whether first-time users can complete a task. Use `design-user-experience` for the overall flow and presentation.",
+      "evidence": "A replay through the user controls showing feedback timing, final state, reachability and recovery on named devices or emulations.",
+      "when": "A live interface needs timely, correct feedback or must stay operable across changing input methods, viewport sizes and interruptions.",
+      "terms": [
+        "input lag",
+        "interrupted drag",
+        "stale live updates",
+        "controls off screen",
+        "keyboard covers form fields"
+      ],
+      "exclude": "A layout review can focus solely on visual hierarchy and wording.",
+      "instead": [
+        "design-user-experience",
+        "validate-workflow",
+        "measure-performance"
+      ],
+      "reopen": "A supported input method can interrupt a gesture before its result arrives.",
+      "family": "Draw, render and interact with a model",
+      "cue": "input lag",
+      "assets": []
+    },
+    "design-retries": {
+      "distinguish": "Use `design-concurrency` for different logical operations competing for the same state. A prose edit mentioning retries alone does not qualify.",
+      "evidence": "The operation identity, recipient-observed effects after retry, and a reconciliation path for an unknown outcome.",
+      "when": "A state-changing operation may have already succeeded after a timeout, lost acknowledgment, or worker restart.",
+      "terms": [
+        "lost acknowledgment",
+        "timeout after commit",
+        "duplicate side effects",
+        "idempotency key",
+        "unknown delivery status",
+        "send again",
+        "lost receipt",
+        "duplicate charge",
+        "unknown outcome",
+        "resend",
+        "order confirmation",
+        "volver a enviar",
+        "connection broke"
+      ],
+      "exclude": "Two separate orders competing for the same inventory raise a concurrency question.",
+      "instead": [
+        "design-concurrency"
+      ],
+      "reopen": "A recipient shortens its retention period for idempotency keys.",
+      "family": "Build and integrate",
+      "cue": "lost acknowledgment",
+      "assets": []
+    },
+    "design-rust-systems": {
+      "distinguish": "Use `measure-performance` for a performance comparison that requires no native design decision. Use `verify-memory-safety` when the question concerns reclamation safety.",
+      "evidence": "The language decision, boundary and budget, and measured or explicitly outstanding checks on the intended platform.",
+      "when": "Introducing or designing a Rust component requires a decision about resource budgets, native boundaries, or platform constraints.",
+      "terms": [
+        "should this component use Rust",
+        "Rust FFI boundary",
+        "native Rust library",
+        "Rust platform constraints",
+        "Rust memory budget"
+      ],
+      "exclude": "Checking when a foreign caller can safely release a shared buffer is a lifetime question.",
+      "instead": [
+        "verify-memory-safety",
+        "measure-performance"
+      ],
+      "reopen": "A newly supported target lacks a native dependency used by the Rust component.",
+      "family": "Design the change",
+      "cue": "should this component use Rust",
+      "assets": []
+    },
+    "design-system-one-questions": {
+      "distinguish": "Use `integrate-jev-api` when the question is how to send the request or validate the reply.",
+      "evidence": "The question primitive, supplied state, answer criteria, and caller interpretation for ambiguous evidence.",
+      "when": "A TypeSafe Jev System One question must turn scoped evidence into an interpretable typed result.",
+      "terms": [
+        "Jev question wording",
+        "Noul predicate criteria",
+        "Jev Choice option overlap",
+        "Jev Score rubric anchors",
+        "System One evidence scope"
+      ],
+      "exclude": "Checking for missing answer IDs in a Jev reply is an adapter task.",
+      "instead": [
+        "integrate-jev-api"
+      ],
+      "reopen": "A new evidence source changes how the caller should interpret an ambiguous answer.",
+      "family": "Build with System One models",
+      "cue": "Jev question wording",
+      "assets": []
+    },
+    "design-user-experience": {
+      "distinguish": "Use `design-interface` for APIs, `design-responsive-interactions` for feedback during live changes, `verify-journey` for the actual effect and `validate-workflow` for user success. A spelling correction alone needs ordinary checks.",
+      "evidence": "A concrete design choice tied to the task and a demanding case. For implemented changes, inspect the result and exercise the path in the intended medium. State what remains unobserved.",
+      "when": "Design, implement or critique a human-facing product, including visual hierarchy, navigation, copy, controls, conversation, voice or terminal output.",
+      "terms": [
+        "UI layout",
+        "confusing navigation",
+        "button labels",
+        "terminal error messages",
+        "voice prompts",
+        "first use",
+        "user confusion",
+        "navigation labels",
+        "help users recover"
+      ],
+      "exclude": "Renaming a field in a machine-only API is an interface decision.",
+      "instead": [
+        "design-interface",
+        "design-responsive-interactions",
+        "validate-workflow"
+      ],
+      "reopen": "The same task must now work on a smaller screen or through another input method.",
+      "family": "Design the change",
+      "cue": "UI layout",
+      "assets": []
+    },
+    "design-verified-core": {
+      "distinguish": "Use `map-guarantees` when it is still unclear which paths must preserve the promise.",
+      "evidence": "A narrow interface around the decision, its assumptions, and a check connecting the core to its adapter.",
+      "when": "A critical decision is entangled with clocks, I/O, storage, or framework code and needs a verifiable boundary.",
+      "terms": [
+        "extract pure decision logic",
+        "isolate state transitions",
+        "separate policy from I/O",
+        "deterministic decision core",
+        "move clocks into adapters"
+      ],
+      "exclude": "Enumerating every writer responsible for an existing guarantee is a coverage question.",
+      "instead": [
+        "map-guarantees"
+      ],
+      "reopen": "A new adapter makes a policy decision outside the checked core.",
+      "family": "Carry a guarantee from design into production",
+      "cue": "extract pure decision logic",
+      "assets": []
+    },
+    "develop-learning-theory": {
+      "when": "A learner must generalize or meet a risk target with a limited number of observations.",
+      "evidence": "Learning game, quantified risk, upper and lower bounds and the first informative sample size.",
+      "distinguish": "Use `analyze-research-evidence` for observed effects and `study-training-dynamics` for optimizer behavior. Use `stress-test-generalization` to test empirical transfer.",
+      "terms": [
+        "sample complexity",
+        "generalization bound",
+        "PAC learnability",
+        "excess risk",
+        "examples needed to learn"
+      ],
+      "exclude": "An empirical transfer test measures accuracy at a new site.",
+      "instead": [
+        "stress-test-generalization",
+        "study-training-dynamics",
+        "analyze-research-evidence"
+      ],
+      "reopen": "The sampling process introduces dependence between training examples.",
+      "family": "Develop and test mathematical results",
+      "cue": "generalization guarantees",
+      "assets": []
+    },
+    "develop-mathematical-theory": {
+      "when": "A scientific conjecture needs a proof, sharp bound or counterexample.",
+      "evidence": "A quantified statement, assumptions, construction or disproof, and remaining gaps.",
+      "distinguish": "Use `verify-contracts` for a formal software obligation and `map-prior-art` for priority. Use `discover-conjectures` to generate and falsify hypotheses from examples. Use `prove-uniform-bounds` for estimates across scales and `analyze-quantum-spectra` for quantum spectral weight. Use `formalize-mathematics` for formal theorem replay.",
+      "terms": [
+        "prove a conjecture",
+        "find a counterexample",
+        "sharp inequality",
+        "necessary and sufficient conditions",
+        "general proof"
+      ],
+      "exclude": "Replaying an existing theorem in a proof assistant is a formalization task.",
+      "instead": [
+        "formalize-mathematics",
+        "discover-conjectures",
+        "prove-uniform-bounds"
+      ],
+      "reopen": "The proposed statement now includes a boundary case excluded by the proof.",
+      "family": "Conduct scientific research",
+      "cue": "prove a conjecture",
+      "assets": []
+    },
+    "diagnose-defect": {
+      "distinguish": "Use `measure-performance` to compare options, `partition-failures` for separate reproductions and `prevent-recurrence` for a repeated class of defects.",
+      "evidence": "The smallest distinguishing reproduction, earliest supported divergence, and verified repair or remaining uncertainty.",
+      "when": "A specific failure or captured profile needs a reproducible explanation or repair.",
+      "terms": [
+        "reproduce a specific bug",
+        "find the first divergence",
+        "explain a stalled profile",
+        "trace a failing request",
+        "isolate the root cause"
+      ],
+      "exclude": "Separating independent faults from interactions calls for controlled substitutions.",
+      "instead": [
+        "partition-failures",
+        "prevent-recurrence",
+        "measure-performance"
+      ],
+      "reopen": "The captured trace turns out to come from a different build.",
+      "family": "Maintain the product and the team",
+      "cue": "reproduce a specific bug",
+      "assets": []
+    },
+    "discover-conjectures": {
+      "when": "Generate candidate laws or invariants from examples and seek separating cases.",
+      "evidence": "Bounded search, frozen alternatives, active premises, counterexamples and remaining proof obligations.",
+      "distinguish": "Use `develop-mathematical-theory` to prove a proposed statement and `map-prior-art` to investigate novelty. Use `perform-symbolic-computation` for exact identities.",
+      "terms": [
+        "infer a law from examples",
+        "search for invariants",
+        "guess a closed form",
+        "distinguish rival patterns",
+        "find counterexamples to a pattern"
+      ],
+      "exclude": "A precise conjecture with stated hypotheses calls for a proof or refutation.",
+      "instead": [
+        "develop-mathematical-theory",
+        "perform-symbolic-computation",
+        "map-prior-art"
+      ],
+      "reopen": "A fresh example separates formulas that agreed on the search set.",
+      "family": "Develop and test mathematical results",
+      "cue": "pattern discovery and challenge",
+      "assets": [
+        "discover.py"
+      ]
+    },
+    "draft-engineering-drawings": {
+      "distinguish": "Use `render-3d-scenes` for camera and scene fidelity. Use `validate-boundaries` for a unit conversion at an import boundary alone.",
+      "evidence": "Named reference points, units and sources, unresolved conflicts and an independent dimension and scale check on the delivered sheet.",
+      "when": "A dimensioned plan, section, detail or manufacturing drawing must communicate physical measurements or reconcile conflicting source views.",
+      "terms": [
+        "dimensioned CAD sheet",
+        "fabrication drawing",
+        "floor plan scale",
+        "conflicting section views",
+        "datum dimensions"
+      ],
+      "exclude": "Selecting a camera angle for a model preview is a rendering decision.",
+      "instead": [
+        "render-3d-scenes",
+        "validate-boundaries"
+      ],
+      "reopen": "A revised source view moves a reference point used by the dimension chain.",
+      "family": "Draw, render and interact with a model",
+      "cue": "dimensioned CAD sheet",
+      "assets": []
+    },
+    "enforce-architecture": {
+      "distinguish": "Use `design-interface` when the shared boundary still needs to be defined. Use `architect-systems` to choose the division of work and state. Use `enforce-authority` when the question concerns runtime permissions.",
+      "evidence": "An executable repository check that rejects the forbidden path and permits a legitimate neighbor, plus its enforcement status.",
+      "when": "Independent changes must obey a dependency direction, designated write owner, or module boundary.",
+      "terms": [
+        "forbidden module imports",
+        "dependency cycles",
+        "enforce package boundaries",
+        "bypassed adapter",
+        "single writer rule"
+      ],
+      "exclude": "Checking whether a caller has permission to write at runtime is an authorization decision.",
+      "instead": [
+        "enforce-authority",
+        "design-interface",
+        "architect-systems"
+      ],
+      "reopen": "A new code generation path can introduce dependencies outside the repository check.",
+      "family": "Design the change",
+      "cue": "forbidden module imports",
+      "assets": []
+    },
+    "enforce-authority": {
+      "when": "A request, delegated worker or queued operation can commit a privileged effect.",
+      "evidence": "A default-deny decision matrix and an independent ledger of permitted and forbidden effects.",
+      "distinguish": "Use `enforce-architecture` for static dependency restrictions. Use `protect-data-flow` when the question concerns recipient-visible data.",
+      "terms": [
+        "permission at execution",
+        "delegated access",
+        "revoked privileges",
+        "tenant isolation",
+        "queued job authorization"
+      ],
+      "exclude": "A disclosure review asks what a recipient can infer from a response.",
+      "instead": [
+        "protect-data-flow",
+        "enforce-architecture"
+      ],
+      "reopen": "A queued action can run after the initiating user's access expires.",
+      "family": "Check low-level behavior",
+      "cue": "authorization",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "enforce-lint-rules": {
+      "distinguish": "Use `enforce-architecture` for a graph or write-ownership boundary, `test-contract` for behavior, and `review-readability` when confusion needs a reader.",
+      "evidence": "A rerunnable source check with an actionable diagnostic; new rules reject the defect and admit its nearest legal neighbor.",
+      "when": "First-party shipped source changes, an author proposes a mechanically checkable instruction, or reviewers repeat the same source guidance.",
+      "terms": [
+        "first-party source change",
+        "recurring code review comment",
+        "static analysis diagnostic",
+        "automate a coding rule",
+        "linter fix suggestion"
+      ],
+      "exclude": "A check of a function's runtime output belongs in a behavioral test.",
+      "instead": [
+        "test-contract",
+        "enforce-architecture",
+        "review-readability"
+      ],
+      "reopen": "A compiler or parser change alters which source constructs the rule recognizes.",
+      "family": "Build and integrate",
+      "cue": "first-party source change",
+      "assets": []
+    },
+    "engineer-databases": {
+      "distinguish": "Use `architect-systems` for ownership across components, `model-domain` for legal states, `design-concurrency` for competing operations, `measure-performance` for a measured gain, `migrate-interface` for caller compatibility and `rehearse-recovery` for a timed drill.",
+      "evidence": "The engine and workload, the mechanism behind the promise, a discriminating counterexample or measurement, and the remaining operating limits.",
+      "when": "A database choice, key, query, transaction, index, storage layout, replication path or live data change determines correctness, cost or recoverability.",
+      "terms": [
+        "slow SQL query plan",
+        "SQL transaction isolation",
+        "composite index design",
+        "live table backfill",
+        "replica consistency",
+        "database snapshot",
+        "transaction log",
+        "point in time restore",
+        "replication lag",
+        "index scan",
+        "database migration"
+      ],
+      "exclude": "Choosing which service owns a record can leave the database design unchanged.",
+      "instead": [
+        "architect-systems",
+        "design-concurrency",
+        "migrate-interface"
+      ],
+      "reopen": "A change in data distribution causes the query planner to select a different access path.",
+      "family": "Design the change",
+      "cue": "slow SQL query plan",
+      "assets": []
+    },
+    "establish-continuum-limits": {
+      "when": "A continuum limit, Cauchy criterion, subsequence, exchange of limits or uniqueness across regulators needs justification.",
+      "evidence": "Common topology, Cauchy estimate or compactness, branch agreement and order of limits.",
+      "distinguish": "Use `prove-uniform-bounds` for the estimates and `check-field-reconstruction` for the relativistic field axioms.",
+      "terms": [
+        "convergence under refinement",
+        "Cauchy criterion",
+        "regulator independence",
+        "exchange of limits",
+        "subsequence uniqueness"
+      ],
+      "exclude": "Bounding a constant uniformly across cutoffs is a separate estimate.",
+      "instead": [
+        "prove-uniform-bounds",
+        "check-field-reconstruction"
+      ],
+      "reopen": "A new regulator admits a subsequence with a different limiting observable.",
+      "family": "Develop and test mathematical results",
+      "cue": "refinement and uniqueness",
+      "assets": [
+        "limit.py",
+        "three_states.py"
+      ]
+    },
+    "evaluate-canary": {
+      "distinguish": "Use `measure-performance` for a benchmark comparison, `map-service-capacity` for provisioning and `qualify-release` before exposure. A recommendation grants no rollout authority.",
+      "evidence": "Attributable cohort outcomes, missing observations, and a scoped recommendation with a feasible recovery route.",
+      "when": "A limited rollout is already exposed and its next traffic increment, hold, or recovery requires a decision.",
+      "terms": [
+        "expand live rollout",
+        "increase traffic share",
+        "canary rollback",
+        "exposed cohort",
+        "pause traffic ramp",
+        "live traffic",
+        "roll back",
+        "expand rollout"
+      ],
+      "exclude": "Checking a release image before exposing any users belongs to release qualification.",
+      "instead": [
+        "qualify-release",
+        "measure-performance",
+        "map-service-capacity"
+      ],
+      "reopen": "The next traffic increment includes a population absent from the observed cohort.",
+      "family": "Operate a production service",
+      "cue": "expand live rollout",
+      "assets": []
+    },
+    "evaluate-reasoning-agents": {
+      "when": "A reasoning result may depend on the model, tools, search, retries, memory or selector.",
+      "evidence": "Paired model and scaffold contrasts, actual attempts, delivered outcomes and remaining confounds.",
+      "distinguish": "Use `validate-benchmarks` for score validity and `qualify-agent-workflows` for a decision about reducing supervision. Use `evaluate-sequential-decisions` to estimate a policy’s return.",
+      "terms": [
+        "model versus scaffold",
+        "gains from tool use",
+        "reasoning with retries",
+        "best-of-N selection",
+        "search budget confound"
+      ],
+      "exclude": "Whether a grader rewards incorrect answers concerns the validity of the benchmark.",
+      "instead": [
+        "validate-benchmarks",
+        "qualify-agent-workflows",
+        "evaluate-sequential-decisions"
+      ],
+      "reopen": "The selector gains access to a verifier unavailable in the original comparison.",
+      "family": "Investigate machine learning results",
+      "cue": "model versus scaffold effects",
+      "assets": [
+        "replay.py"
+      ]
+    },
+    "evaluate-sequential-decisions": {
+      "when": "The effect of a policy or control decision depends on later states and actions.",
+      "evidence": "Trajectory law, action support, value bounds and constraints.",
+      "distinguish": "Use `identify-causal-effects` for confounding, `evaluate-reasoning-agents` for scaffold effects and `study-post-training` for learning from rewards. Use `verify-robust-control` for guaranteed containment under disturbance. Use `analyze-strategic-interactions` for profitable deviations.",
+      "terms": [
+        "off-policy evaluation",
+        "discounted return",
+        "delayed rewards",
+        "action support gaps",
+        "long-term policy value",
+        "dispatch policy",
+        "evaluate a policy",
+        "policy improvement",
+        "long horizon reward",
+        "behavior policy"
+      ],
+      "exclude": "Estimating the effect of a single treatment with confounding is a causal identification question.",
+      "instead": [
+        "identify-causal-effects",
+        "study-post-training",
+        "verify-robust-control"
+      ],
+      "reopen": "The proposed policy can reach histories missing from the logged trajectories.",
+      "family": "Choose and evaluate learning methods",
+      "cue": "policy value",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "evaluate-system-one-decisions": {
+      "distinguish": "Use `design-system-one-questions` when defining what the question should ask.",
+      "evidence": "Frozen population and cutoff, decision quality and review workload with denominators, and a promotion or hold decision.",
+      "when": "A typed decision model, threshold, or question change needs evaluation against adjudicated outcomes.",
+      "terms": [
+        "Jev threshold selection",
+        "typed decision accuracy",
+        "adjudicated labels",
+        "manual review volume",
+        "abstention cutoff"
+      ],
+      "exclude": "Defining which answers a typed question permits belongs to question design.",
+      "instead": [
+        "design-system-one-questions"
+      ],
+      "reopen": "The adjudication standard or the number of cases reviewers can handle changes.",
+      "family": "Build with System One models",
+      "cue": "Jev threshold selection",
+      "assets": [
+        "score_binary.py"
+      ]
+    },
+    "formalize-mathematics": {
+      "when": "Check a formal proof or a countermodel against frozen hypotheses and a conclusion.",
+      "evidence": "A checked derivation, theorem identity, axiom inventory and any open translation obligations.",
+      "distinguish": "Use `develop-mathematical-theory` to find the argument and `verify-contracts` to connect a theorem to shipped code.",
+      "terms": [
+        "proof assistant replay",
+        "check a Lean theorem",
+        "trusted axioms",
+        "machine-checked derivation",
+        "formal countermodel",
+        "theorem statement",
+        "meaning of theorem",
+        "proof term",
+        "formal statement",
+        "trusted kernel",
+        "theorem assumptions"
+      ],
+      "exclude": "Finding a mathematical argument for an open conjecture is a theory development task.",
+      "instead": [
+        "develop-mathematical-theory",
+        "verify-contracts"
+      ],
+      "reopen": "The formal statement adds a hypothesis absent from the intended theorem.",
+      "family": "Verify a scientific result",
+      "cue": "formal replay",
+      "assets": [
+        "check.py",
+        "export_lean.py"
+      ]
+    },
+    "founder-brief": {
+      "distinguish": "Use `record-decisions` to preserve the standing decision and its scope for later use.",
+      "evidence": "Deduplicated decisions with owners, options, consequences, evidence and deadlines.",
+      "when": "A builder needs one checkpoint across selected workstreams to resolve decisions or unblock dependent work.",
+      "terms": [
+        "founder checkpoint",
+        "cross-project handoff",
+        "decisions awaiting the founder",
+        "shared blockers across workstreams"
+      ],
+      "exclude": "A decision record preserves an agreed choice for future maintainers.",
+      "instead": [
+        "record-decisions"
+      ],
+      "reopen": "A new owner resolves a blocker that several projects still list as pending.",
+      "family": "Maintain the product and the team",
+      "cue": "founder checkpoint",
+      "assets": []
+    },
+    "frame-research-questions": {
+      "when": "A scientific puzzle or discrepancy needs a question worth pursuing.",
+      "evidence": "Competing predictions, the cheapest separating observation and the decision it would change.",
+      "distinguish": "Use `design-research-studies` for a complete experiment and `diagnose-defect` for a concrete product failure.",
+      "terms": [
+        "unexplained finding",
+        "competing hypotheses",
+        "discriminating observation",
+        "research puzzle",
+        "separate rival explanations"
+      ],
+      "exclude": "Choosing a recruitment strategy for a settled hypothesis belongs to study design.",
+      "instead": [
+        "design-research-studies",
+        "diagnose-defect"
+      ],
+      "reopen": "A new finding makes the rival hypotheses predict the same observation.",
+      "family": "Conduct scientific research",
+      "cue": "unexplained finding",
+      "assets": []
+    },
+    "gate-integration": {
+      "distinguish": "Use `qualify-release` to establish what those results cover in a built release artifact. A passing branch is insufficient for a combined revision. Use `compose-guarantees` to define the joint check when local receipts can all pass on a broken system.",
+      "evidence": "The head, base and combined revision or artifact, required check results, missing evidence, and a supported gate decision.",
+      "when": "Claims of integration readiness or mergeability depend on checks for the exact combination of changes.",
+      "terms": [
+        "safe to merge",
+        "required checks missing",
+        "stale CI results",
+        "merge queue candidate",
+        "combined revision",
+        "combined checkout",
+        "merged result",
+        "candidate changed",
+        "prior checks",
+        "stale CI"
+      ],
+      "exclude": "Determining which checks cover a packaged binary belongs to release qualification.",
+      "instead": [
+        "qualify-release",
+        "compose-guarantees"
+      ],
+      "reopen": "The target branch advances after the combined revision was checked.",
+      "family": "Carry a guarantee from design into production",
+      "cue": "safe to merge",
+      "assets": []
+    },
+    "identify-causal-effects": {
+      "when": "A causal effect must be identified from interventions or observations.",
+      "evidence": "Target intervention, graph, identifying assumptions and effect or bounds.",
+      "distinguish": "Use `design-research-studies` for the study plan and `evaluate-sequential-decisions` for a policy over time.",
+      "terms": [
+        "treatment effect",
+        "confounding adjustment",
+        "causal graph",
+        "selection bias",
+        "counterfactual identification",
+        "confounding variable",
+        "instrumental variable",
+        "randomized assignment",
+        "effect on the treated",
+        "outcome change",
+        "effect of treatment",
+        "changing the outcome",
+        "assignment bias",
+        "natural experiment",
+        "causal impact"
+      ],
+      "exclude": "Evaluating a policy that adapts to past actions requires a trajectory model.",
+      "instead": [
+        "evaluate-sequential-decisions",
+        "design-research-studies"
+      ],
+      "reopen": "Treatment affects a variable used for adjustment.",
+      "family": "Choose and evaluate learning methods",
+      "cue": "intervention effects",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "identify-quantum-subsystems": {
+      "when": "A proposed tensor split, choice of physical subalgebras or relational definition of quantum subsystems must be justified.",
+      "evidence": "Commutants, centers, joint generation and residual ambiguity under factorization changes.",
+      "distinguish": "Use `audit-fermion-algebra` for occupation signs and `apply-information-theory` for coding and information limits. Use `test-emergent-geometry` for metric identification from partial observations.",
+      "terms": [
+        "tensor factorization",
+        "observable subalgebras",
+        "nontrivial center",
+        "commutant algebra",
+        "ambiguous entanglement split"
+      ],
+      "exclude": "Computing a fermionic exchange sign is an operator algebra task.",
+      "instead": [
+        "audit-fermion-algebra",
+        "apply-information-theory",
+        "test-emergent-geometry"
+      ],
+      "reopen": "A new constraint changes which observables are physically accessible.",
+      "family": "Develop and test mathematical results",
+      "cue": "algebraic tensor factors",
+      "assets": [
+        "subsystems.py"
+      ]
+    },
+    "identify-system-dynamics": {
+      "when": "Infer dynamics from observed transitions or test which states, inputs and model parameters the data distinguish.",
+      "evidence": "A fitted model or contradiction, rank evidence, hidden directions and a separating probe when available.",
+      "distinguish": "Use `analyze-dynamical-systems` for trajectories of a given model and `identify-causal-effects` for intervention effects.",
+      "terms": [
+        "fit a plant from measurements",
+        "observability rank",
+        "hidden state identification",
+        "informative input signals",
+        "indistinguishable dynamics"
+      ],
+      "exclude": "Stability of a known transition map can be studied with the model fixed.",
+      "instead": [
+        "analyze-dynamical-systems",
+        "identify-causal-effects"
+      ],
+      "reopen": "A sensor is removed from the observation map used to infer hidden state.",
+      "family": "Study feedback and regulation",
+      "cue": "model inference",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "integrate-jev-api": {
+      "distinguish": "Use `compose-system-one-workflows` when valid readings must be composed into an application decision.",
+      "evidence": "A replayable request and validated typed response, with explicit unavailable and malformed-response behavior.",
+      "when": "A TypeSafe Jev transport adapter sends requests or parses replies for application consumers.",
+      "terms": [
+        "Jev SDK adapter",
+        "System One request batching",
+        "validate Jev replies",
+        "missing Jev answers",
+        "Jev model ID mismatch"
+      ],
+      "exclude": "Combining multiple valid readings into an action is an application policy decision.",
+      "instead": [
+        "compose-system-one-workflows"
+      ],
+      "reopen": "An SDK update changes how absent answers appear to the caller.",
+      "family": "Build with System One models",
+      "cue": "Jev SDK adapter",
+      "assets": []
+    },
+    "invent-computational-methods": {
+      "when": "Create a learning rule, representation, algorithm or numerical method around a research limitation.",
+      "evidence": "A mechanism, contrasting alternatives, testable predictions and a regime where it should lose.",
+      "distinguish": "Use `design-algorithms` to select or implement an algorithm and `develop-mathematical-theory` for a bound. Use `design-representations` to test what the encoding retains.",
+      "terms": [
+        "invent a learning rule",
+        "novel numerical scheme",
+        "new algorithmic mechanism",
+        "design a rival method"
+      ],
+      "exclude": "Selecting an existing algorithm to meet a runtime budget is an implementation choice.",
+      "instead": [
+        "design-algorithms",
+        "design-representations",
+        "develop-mathematical-theory"
+      ],
+      "reopen": "A simpler baseline overcomes the limitation motivating the proposed method.",
+      "family": "Conduct scientific research",
+      "cue": "invent a learning rule",
+      "assets": []
+    },
+    "isolate-workspaces": {
+      "distinguish": "Use `coordinate-workers` for ownership and handoff; a source worktree alone does not establish service isolation.",
+      "evidence": "An exercised create/reset/expire lifecycle that leaves a neighbor intact and prevents delayed work crossing generations.",
+      "when": "Concurrent workers share mutable queues, stores, ports, test data, or processes beyond their source checkout.",
+      "terms": [
+        "parallel tests interfere",
+        "shared queue collisions",
+        "stale background jobs",
+        "per-worker database isolation",
+        "worktree port conflicts"
+      ],
+      "exclude": "Dividing source ownership among reviewers alone is a coordination task.",
+      "instead": [
+        "coordinate-workers"
+      ],
+      "reopen": "A newly added background worker keeps consuming jobs after a workspace reset.",
+      "family": "Choose and delegate work",
+      "cue": "parallel tests interfere",
+      "assets": []
+    },
+    "maintain-proofs": {
+      "distinguish": "Use `verify-contracts` when establishing the guarantee and its proof strategy for the first time. Use `compose-guarantees` to recompute dependencies across separately owned promises. Use `audit-paper-claims` for downstream statements in a paper.",
+      "evidence": "The affected premises and proof obligations, rerun evidence, and the conclusion that survives the change.",
+      "when": "Code, configuration, callers, tools, or storage semantics changed after a guarantee was formally checked.",
+      "terms": [
+        "proof drift",
+        "recheck a verified guarantee",
+        "changed theorem assumptions",
+        "stale formal evidence",
+        "proof tool upgrade"
+      ],
+      "exclude": "An initial proof must connect the theorem to the implementation.",
+      "instead": [
+        "verify-contracts",
+        "compose-guarantees",
+        "audit-paper-claims"
+      ],
+      "reopen": "A storage upgrade weakens an ordering guarantee used in the proof.",
+      "family": "Verify and review",
+      "cue": "proof drift",
+      "assets": []
+    },
+    "map-guarantees": {
+      "distinguish": "Use `design-verified-core` to isolate a particular critical decision once its paths are understood. Use `compose-guarantees` to check a joint obligation across owners.",
+      "evidence": "A guarantee-to-path map with enforcement points, supporting evidence, and uncovered routes.",
+      "when": "A subsystem promise needs to be traced across every implementation path and assumption that can affect it.",
+      "terms": [
+        "trace a system promise",
+        "inventory all writers",
+        "uncovered code paths",
+        "enforcement points",
+        "assurance coverage"
+      ],
+      "exclude": "Checking whether two owners' assumptions hold together is a joint verification task.",
+      "instead": [
+        "compose-guarantees",
+        "design-verified-core"
+      ],
+      "reopen": "A new import or repair path can modify protected state.",
+      "family": "Carry a guarantee from design into production",
+      "cue": "trace a system promise",
+      "assets": []
+    },
+    "map-prior-art": {
+      "when": "An originality or priority claim needs comparison with previous work.",
+      "evidence": "Closest verified precedent, exact correspondence, differences, scope of search and unresolved leads.",
+      "distinguish": "Use `audit-paper-claims` for support of an existing statement and `invent-computational-methods` for a new construction.",
+      "terms": [
+        "has this been done before",
+        "closest published result",
+        "novelty search",
+        "suspected rediscovery",
+        "earlier equivalent theorem"
+      ],
+      "exclude": "Checking whether a cited experiment supports a specific sentence is an evidence audit.",
+      "instead": [
+        "audit-paper-claims",
+        "invent-computational-methods"
+      ],
+      "reopen": "An earlier paper describes an equivalent construction under different terminology.",
+      "family": "Conduct scientific research",
+      "cue": "has this been done before",
+      "assets": []
+    },
+    "map-service-capacity": {
+      "distinguish": "Use `measure-performance` for a comparison without an admission decision. Use `evaluate-canary` to change exposure during a rollout. Use `architect-systems` if the layout itself is open.",
+      "evidence": "A load curve for achieved traffic and useful correct responses, saturation or recovery observations, and untested intervals.",
+      "when": "Traffic admission, provisioning, or an expensive request mix needs a sustainable service limit.",
+      "terms": [
+        "sustainable request rate",
+        "traffic admission limit",
+        "provisioning under load",
+        "saturation point",
+        "backlog recovery",
+        "sustainable load",
+        "queue headroom",
+        "admission rate",
+        "maximum traffic"
+      ],
+      "exclude": "Comparing latency on two builds at one load is a benchmark.",
+      "instead": [
+        "measure-performance",
+        "evaluate-canary",
+        "architect-systems"
+      ],
+      "reopen": "The share of expensive requests exceeds the mix used to set the traffic limit.",
+      "family": "Operate a production service",
+      "cue": "sustainable request rate",
+      "assets": []
+    },
+    "measure-performance": {
+      "distinguish": "Use `map-service-capacity` for sustainable load or sizing, `evaluate-canary` for live exposure and `diagnose-defect` for the cause of a specific failure. Use `architect-systems` when deciding how to divide work or state. Use `engineer-databases` for the physical database work behind the result. Use `optimize-kernels` when the question concerns the implementation of a hot loop.",
+      "evidence": "Useful work, limiting resource, effect and uncertainty on identified revisions. For repeated tuning, retain rejected attempts and independent confirmation.",
+      "when": "Comparing measured speed, throughput, resources or cost across options, reviewing saved results or tuning a system.",
+      "terms": [
+        "benchmark comparison",
+        "reported speedup",
+        "throughput regression",
+        "memory consumption",
+        "cost per completed task",
+        "tail latency",
+        "p99",
+        "p95",
+        "successful requests per second",
+        "slower build",
+        "latencia",
+        "saved timings",
+        "saved results",
+        "which build",
+        "runtime comparison",
+        "elapsed time",
+        "work per second",
+        "timing comparison",
+        "before and after measurements"
+      ],
+      "exclude": "Sizing a service to sustain a target load is a capacity decision.",
+      "instead": [
+        "map-service-capacity",
+        "evaluate-canary",
+        "optimize-kernels"
+      ],
+      "reopen": "The workload mix or definition of a completed operation changes.",
+      "family": "Verify and review",
+      "cue": "benchmark comparison",
+      "assets": []
+    },
+    "measure-predictive-complexity": {
+      "when": "Which histories predict different futures?",
+      "evidence": "Supported histories, exact forecast classes and a separating continuation at a stated horizon.",
+      "distinguish": "Use `apply-information-theory` for entropy and `prove-complexity-bounds` for computational cost.",
+      "terms": [
+        "which pasts share a forecast",
+        "predictive equivalence classes",
+        "memory needed for prediction",
+        "distinguishable future distributions"
+      ],
+      "exclude": "Calculating the entropy of a source is an information theory question.",
+      "instead": [
+        "apply-information-theory",
+        "prove-complexity-bounds"
+      ],
+      "reopen": "The forecast horizon extends beyond the continuations used to group histories.",
+      "family": "Investigate organization across scales",
+      "cue": "predictive histories",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "migrate-interface": {
+      "distinguish": "Use `assess-impact` for compatibility investigation before a migration is planned. Use `engineer-databases` for a live backfill, lock or storage rewrite. Use `design-interface` for the new shape and failure behavior.",
+      "evidence": "A migration sequence, compatibility checks, rollback conditions, and evidence needed to retire the old path.",
+      "when": "An API, schema, or serialized format must be replaced while old clients or records may remain.",
+      "terms": [
+        "retire an old API",
+        "staged schema migration",
+        "dual readers",
+        "serialized format upgrade",
+        "legacy client cutover"
+      ],
+      "exclude": "A compatibility audit identifies affected clients before anyone plans a cutover.",
+      "instead": [
+        "assess-impact",
+        "design-interface",
+        "engineer-databases"
+      ],
+      "reopen": "A newly discovered rollback client still needs the retiring format.",
+      "family": "Build and integrate",
+      "cue": "retire an old API",
+      "assets": []
+    },
+    "model-agent-interactions": {
+      "when": "Could the local rules and schedule produce this history?",
+      "evidence": "An update law and transition probabilities or a conflicting tick.",
+      "distinguish": "Use `analyze-interaction-networks` for possible paths and `test-simulation-fidelity` to compare with the real process.",
+      "terms": [
+        "agent-based simulation",
+        "cellular automaton",
+        "asynchronous updates",
+        "simultaneous agent moves",
+        "impossible simulation tick"
+      ],
+      "exclude": "Checking whether a message could traverse a timed network is a path problem.",
+      "instead": [
+        "analyze-interaction-networks",
+        "test-simulation-fidelity"
+      ],
+      "reopen": "Agents can now observe updates made earlier in the same tick.",
+      "family": "Study interacting systems",
+      "cue": "local updates",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "model-domain": {
+      "distinguish": "Use `design-interface` for the public surface through which callers observe those transitions. Use `engineer-databases` for the keys and constraints enforcing the model. Use `analyze-interaction-networks` for paths through timed contacts.",
+      "evidence": "The legal states, transitions, representation, and examples of allowed and rejected operations.",
+      "when": "Flag combinations, duplicated branches, or persisted state allow invalid states or erase necessary distinctions.",
+      "terms": [
+        "impossible flag combinations",
+        "illegal state transitions",
+        "make invalid states unrepresentable",
+        "ambiguous persisted status",
+        "lifecycle state machine"
+      ],
+      "exclude": "Choosing the database constraints that enforce a settled state model is a storage decision.",
+      "instead": [
+        "engineer-databases",
+        "design-interface"
+      ],
+      "reopen": "A new operation needs to distinguish states previously stored under the same value.",
+      "family": "Design the change",
+      "cue": "impossible flag combinations",
+      "assets": []
+    },
+    "monitor-assumptions": {
+      "distinguish": "Use `evaluate-canary` for the immediate decision about exposure in an ongoing rollout.",
+      "evidence": "An observable signal tied to the premise, coverage and response limits, and an owner or next decision.",
+      "when": "A verified claim relies on a premise that can drift after deployment, or a released product outcome needs follow-up.",
+      "terms": [
+        "operating assumptions drift",
+        "stale telemetry",
+        "clock skew alert",
+        "post-release outcome tracking",
+        "production monitor coverage gaps"
+      ],
+      "exclude": "Changing the share of traffic in a live rollout is an exposure decision.",
+      "instead": [
+        "evaluate-canary"
+      ],
+      "reopen": "A new deployment region lacks a signal needed to check the operating bound.",
+      "family": "Carry a guarantee from design into production",
+      "cue": "operating assumptions drift",
+      "assets": []
+    },
+    "optimize-kernels": {
+      "when": "A measured bottleneck lies inside a compute kernel or in moving its data.",
+      "evidence": "A scalar reference, path and tail checks, cost accounting and held-out end-to-end confirmation.",
+      "distinguish": "Use `measure-performance` for benchmark validity and end-to-end comparison.",
+      "terms": [
+        "profiled hot loop",
+        "SIMD vectorization",
+        "GPU memory traffic",
+        "partial vector tail",
+        "data layout bottleneck"
+      ],
+      "exclude": "Comparing two saved throughput measurements is a benchmark review.",
+      "instead": [
+        "measure-performance"
+      ],
+      "reopen": "A new target changes the vector width or memory alignment guarantees.",
+      "family": "Check low-level behavior",
+      "cue": "measured hot loops",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "partition-failures": {
+      "distinguish": "Use `diagnose-defect` to explain one known failure and `prevent-recurrence` after a class of repeated mistakes is established.",
+      "evidence": "Verified controls, smallest supported failing sets, a reproducer per independent assignment, and the retained full-case check.",
+      "when": "Investigators reproduce the same integrated failure and controlled substitution could expose separate faults or an interaction.",
+      "terms": [
+        "split a failing integration test",
+        "multiple independent bugs",
+        "interacting regressions",
+        "minimal failing subsets",
+        "component substitution tests"
+      ],
+      "exclude": "Tracing the cause of one isolated reproduction is a debugging task.",
+      "instead": [
+        "diagnose-defect",
+        "prevent-recurrence"
+      ],
+      "reopen": "A replacement component also fails the control used to isolate the faults.",
+      "family": "Choose and delegate work",
+      "cue": "split a failing integration test",
+      "assets": []
+    },
+    "perform-symbolic-computation": {
+      "when": "Establish an exact algebraic identity or elimination with explicit domain restrictions.",
+      "evidence": "An independently expanded certificate, exceptional branch or separating point.",
+      "distinguish": "Use `discover-conjectures` for candidate patterns and `formalize-mathematics` for a logical derivation.",
+      "terms": [
+        "exact algebraic identity",
+        "polynomial elimination",
+        "symbolic simplification",
+        "exceptional parameter values",
+        "division by a vanishing factor"
+      ],
+      "exclude": "Finding a plausible formula from examples is a conjecture search.",
+      "instead": [
+        "discover-conjectures",
+        "formalize-mathematics"
+      ],
+      "reopen": "The allowed domain expands to include zeros of a canceled factor.",
+      "family": "Verify a scientific result",
+      "cue": "algebraic identities",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "plan-delivery": {
+      "distinguish": "Use `allocate-work` to select initiatives, then `coordinate-workers` when dispatching the selected work.",
+      "evidence": "An ordered plan with acceptance conditions, dependencies, separable work, and the final integration check.",
+      "when": "A multi-component change, migration, or refactor has uncertain acceptance or dependent implementation stages.",
+      "terms": [
+        "implementation sequence",
+        "migration stages",
+        "dependent milestones",
+        "feature acceptance criteria",
+        "what can land independently",
+        "delivery order",
+        "sequence a feature",
+        "schedule first",
+        "implementation stages",
+        "which work can proceed"
+      ],
+      "exclude": "Choosing which initiatives deserve funding is a portfolio decision.",
+      "instead": [
+        "allocate-work",
+        "coordinate-workers"
+      ],
+      "reopen": "A newly discovered dependency prevents a planned stage from shipping independently.",
+      "family": "Build and integrate",
+      "cue": "implementation sequence",
+      "assets": []
+    },
+    "prepare-research-submissions": {
+      "when": "A submission, rebuttal, camera-ready revision or research artifact bundle needs checking against a specific venue and phase.",
+      "evidence": "An inspected package, requirements and exceptions, responses linked to evidence and remaining author decisions.",
+      "distinguish": "Use `write-research-papers` for the argument and `review-research-ethics` to decide whether proposed research uses are permitted.",
+      "terms": [
+        "conference submission checklist",
+        "reviewer rebuttal",
+        "camera-ready package",
+        "anonymous artifact review",
+        "venue formatting requirements"
+      ],
+      "exclude": "Reorganizing the scientific argument of a results section is manuscript drafting.",
+      "instead": [
+        "write-research-papers",
+        "review-research-ethics"
+      ],
+      "reopen": "The venue changes its artifact access rules for the final submission.",
+      "family": "Review and publish research",
+      "cue": "venue checks and rebuttals",
+      "assets": []
+    },
+    "prevent-recurrence": {
+      "distinguish": "Use `diagnose-defect` when the cause of one failure is still unknown; use `automate-change` for a repeatable transformation.",
+      "evidence": "Ranked causes with incident counts and sample coverage for a review. For a repair, an owned safeguard that rejects the reproduced mistake and admits a valid neighbor.",
+      "when": "A review seeks repeated failure patterns or documented incidents share a cause.",
+      "terms": [
+        "recurring incident pattern",
+        "recurring review mistakes",
+        "regression safeguard",
+        "rank common failure causes",
+        "postmortem follow-up"
+      ],
+      "exclude": "Diagnosing an isolated failure starts with its unexplained symptoms.",
+      "instead": [
+        "diagnose-defect",
+        "automate-change"
+      ],
+      "reopen": "The same failure recurs despite the safeguard.",
+      "family": "Maintain the product and the team",
+      "cue": "recurring incident pattern",
+      "assets": []
+    },
+    "protect-data-flow": {
+      "when": "A sensitive value can change a response, log, cache, export or agent-visible channel.",
+      "evidence": "A channel inventory and paired observations with permitted-release and sensitivity controls.",
+      "distinguish": "Use `enforce-authority` for permission to perform the operation. Use `audit-data-exposure` for evaluation independence. Use `apply-information-theory` to derive information limits. Use `review-research-ethics` for permission to use data in a study.",
+      "terms": [
+        "sensitive data in logs",
+        "confidentiality leak",
+        "redacted export",
+        "private agent context",
+        "cache reveals secrets",
+        "redaction",
+        "data leakage",
+        "private fields",
+        "indirect disclosure",
+        "hidden field",
+        "infer a secret",
+        "side channel",
+        "secret in error message",
+        "logs reveal"
+      ],
+      "exclude": "Checking whether a caller may modify a record is an authorization decision.",
+      "instead": [
+        "enforce-authority",
+        "audit-data-exposure",
+        "review-research-ethics"
+      ],
+      "reopen": "A new output channel exposes a sensitive field to another audience.",
+      "family": "Check low-level behavior",
+      "cue": "permitted disclosure",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "prove-complexity-bounds": {
+      "when": "A resource bound, optimality argument or hardness reduction must cover a class of algorithms.",
+      "evidence": "Access model, cost and error budgets, matching strategy, obstruction and unresolved gap.",
+      "distinguish": "Use `design-algorithms` for an implementation choice and `apply-information-theory` for information in a transcript. Use `prove-uniform-bounds` to track dependence on a regulator.",
+      "terms": [
+        "algorithmic lower bound",
+        "query complexity",
+        "hardness reduction",
+        "asymptotic runtime proof",
+        "best possible space usage",
+        "oracle calls",
+        "worst case lower bound",
+        "worst case queries",
+        "query budget",
+        "number of probes",
+        "decision tree depth"
+      ],
+      "exclude": "Selecting a practical algorithm for one application is an implementation decision.",
+      "instead": [
+        "design-algorithms",
+        "apply-information-theory",
+        "prove-uniform-bounds"
+      ],
+      "reopen": "The allowed access model expands from sequential reads to random queries.",
+      "family": "Develop and test mathematical results",
+      "cue": "computational complexity",
+      "assets": []
+    },
+    "prove-uniform-bounds": {
+      "when": "A single analytic estimate must hold as a cutoff, volume, resolution or other parameter varies.",
+      "evidence": "Quantifiers, a shared family, rate and constant dependencies, a valid denominator bound, the first loss and any gap to the target.",
+      "distinguish": "Use `test-scaling-laws` for extrapolating measurements, `prove-complexity-bounds` for algorithmic resources and `develop-mathematical-theory` for general proofs. Use `analyze-quantum-spectra` to establish the spectral input. Use `calibrate-lattice-models` for existence of a common fit among supplied lattice runs. Use `establish-continuum-limits` to derive convergence or test branch agreement.",
+      "terms": [
+        "cutoff-independent constant",
+        "uniform estimate across scales",
+        "vanishing denominator",
+        "volume-dependent error",
+        "rate for a family of systems"
+      ],
+      "exclude": "Fitting a rate to measured learning curves is an extrapolation question.",
+      "instead": [
+        "test-scaling-laws",
+        "establish-continuum-limits",
+        "prove-complexity-bounds"
+      ],
+      "reopen": "The parameter range expands beyond the proven denominator bound.",
+      "family": "Develop and test mathematical results",
+      "cue": "scale-independent estimates",
+      "assets": [
+        "bounds.py"
+      ]
+    },
+    "qualify-agent-workflows": {
+      "distinguish": "Use `qualify-release` when judging a specific artifact. Use `run-experiment-campaigns` to account for a scientific search. Use `evaluate-reasoning-agents` to attribute a model or scaffold gain.",
+      "evidence": "Matched or randomized trials against the incumbent, all assignments, scope and loading evidence, independently graded outcomes and limits.",
+      "when": "A skill or routing edit could change decisions, a recurring task is delegated with less supervision, or its model, tools, grader, authority or workload changes.",
+      "terms": [
+        "delegate with less supervision",
+        "skill routing change",
+        "agent instruction trial",
+        "missed escalation",
+        "agent versus deterministic script",
+        "which skills",
+        "skill selection",
+        "routing quality",
+        "delegation safety"
+      ],
+      "exclude": "Separating the effects of a model and its tools on a score is an attribution study.",
+      "instead": [
+        "evaluate-reasoning-agents",
+        "qualify-release",
+        "run-experiment-campaigns"
+      ],
+      "reopen": "The worker's permissions, guide selection or eligible workload changes.",
+      "family": "Choose and delegate work",
+      "cue": "delegate with less supervision",
+      "assets": [
+        "route_trials.py",
+        "summarize_trials.py"
+      ]
+    },
+    "qualify-release": {
+      "distinguish": "Use `gate-integration` for the source combination and `evaluate-canary` once exposure has begun.",
+      "evidence": "An identified candidate, mapped claims and checks, and the limits of what can be promoted.",
+      "when": "A release claim needs evidence for its built artifact, configuration, target, or migration state.",
+      "terms": [
+        "does CI cover the binary",
+        "release artifact provenance",
+        "production build flags",
+        "deployment migration state",
+        "shipping image digest"
+      ],
+      "exclude": "Deciding whether to expand an active rollout depends on observations from exposed users.",
+      "instead": [
+        "evaluate-canary",
+        "gate-integration"
+      ],
+      "reopen": "A rebuild changes the candidate digest after the package was tested.",
+      "family": "Carry a guarantee from design into production",
+      "cue": "does CI cover the binary",
+      "assets": []
+    },
+    "reconcile-data": {
+      "when": "An import, transformation or publication may omit, duplicate, misassign or silently exclude source units.",
+      "evidence": "An independent population at a fixed snapshot, bidirectional differences by identity and an explicit disposition for each exception.",
+      "distinguish": "Use `validate-boundaries` for individual decoding, `engineer-databases` for store semantics and `verify-incremental-computation` for a stale derived result.",
+      "terms": [
+        "missing source records",
+        "duplicate imports",
+        "misassigned rows",
+        "source-to-destination reconciliation",
+        "silent exclusions",
+        "repeated IDs",
+        "omitted IDs",
+        "duplicate records",
+        "import manifest",
+        "source revision",
+        "exactly once",
+        "missing from archive"
+      ],
+      "exclude": "A stale projection with complete inputs calls for checking recomputation.",
+      "instead": [
+        "verify-incremental-computation",
+        "validate-boundaries",
+        "engineer-databases"
+      ],
+      "reopen": "A changed identity rule merges previously distinct source records.",
+      "family": "Check low-level behavior",
+      "cue": "source coverage",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "record-decisions": {
+      "distinguish": "Use `founder-brief` to surface the subset currently needing the builder's attention. Use `design-retries` for uncertain delivery on resumption.",
+      "evidence": "A dated decision with its authority, scope, evidence, exclusions and conditions for reopening it.",
+      "when": "Several workers will reuse a standing decision or a maintainer needs to reconstruct a consequential choice.",
+      "terms": [
+        "architecture decision record",
+        "why we chose this approach",
+        "standing decision",
+        "technical decision history",
+        "handoff rationale"
+      ],
+      "exclude": "Selecting open decisions for a founder's attention is a briefing task.",
+      "instead": [
+        "founder-brief",
+        "design-retries"
+      ],
+      "reopen": "The owner withdraws approval or a cited constraint no longer holds.",
+      "family": "Maintain the product and the team",
+      "cue": "architecture decision record",
+      "assets": []
+    },
+    "recover-disk-space": {
+      "distinguish": "A request merely mentioning disk usage does not authorize cleanup. Use `measure-performance` for a benchmark of storage consumption.",
+      "evidence": "The affected volume and measured space, evidence for attribution, reclaimed or retained paths, and what can resume.",
+      "when": "A worker observes a full-volume error or low-space warning, or storage diagnosis or release of finished job artifacts is explicitly requested.",
+      "terms": [
+        "no space left on device",
+        "low disk space warning",
+        "ENOSPC write failure",
+        "find storage growth",
+        "reclaim finished build artifacts"
+      ],
+      "exclude": "Comparing disk consumption across benchmark runs is a performance measurement.",
+      "instead": [
+        "measure-performance"
+      ],
+      "reopen": "A build previously considered finished resumes writing into a proposed cleanup directory.",
+      "family": "Maintain the product and the team",
+      "cue": "no space left on device",
+      "assets": [
+        "diagnose.py",
+        "reclaim.py"
+      ]
+    },
+    "rehearse-recovery": {
+      "distinguish": "Use `evaluate-canary` to decide what to do about live rollout exposure. Use `engineer-databases` for database log coverage and recovery dependencies. Use `verify-failure-atomicity` when the question concerns durability at an individual crash point.",
+      "evidence": "Elapsed restoration time, reconciled data and external effects, and a verdict for each recovery objective.",
+      "when": "A restore or failover drill needs to establish how soon the user journey works and what acknowledged data survived.",
+      "terms": [
+        "backup restore drill",
+        "failover exercise",
+        "recovery time objective (RTO)",
+        "recovery point objective (RPO)",
+        "acknowledged data loss"
+      ],
+      "exclude": "A crash test checks which writes survive an interrupted commit.",
+      "instead": [
+        "verify-failure-atomicity",
+        "engineer-databases",
+        "evaluate-canary"
+      ],
+      "reopen": "A new dependency joins the restore path after the last drill.",
+      "family": "Operate a production service",
+      "cue": "backup restore drill",
+      "assets": []
+    },
+    "render-3d-scenes": {
+      "distinguish": "Use `draft-engineering-drawings` for sheet dimensions and `design-responsive-interactions` for how the controls respond during manipulation.",
+      "evidence": "A reproducible scene and camera, independently checked landmarks and visibility, and inspection of the target output under relevant viewing conditions.",
+      "when": "A 3D image or viewer must preserve model geometry, make features legible or select the intended surface across camera changes.",
+      "terms": [
+        "3D viewer",
+        "camera projection",
+        "surface picking",
+        "occluded geometry",
+        "wrong object selected"
+      ],
+      "exclude": "Verifying fabrication dimensions on a printed plan is a drafting task.",
+      "instead": [
+        "draft-engineering-drawings",
+        "design-responsive-interactions"
+      ],
+      "reopen": "The model transform or camera projection changes how landmarks appear.",
+      "family": "Draw, render and interact with a model",
+      "cue": "3D viewer",
+      "assets": []
+    },
+    "reproduce-research": {
+      "when": "Verify an independent reproduction or locate a discrepancy in scientific results.",
+      "evidence": "Replay level, identity of inputs and code, tolerances, first divergence and remaining limitations.",
+      "distinguish": "Use `verify-journey` for a product workflow and `analyze-research-evidence` for inference.",
+      "terms": [
+        "replicate a published finding",
+        "regenerate a paper figure",
+        "independent reimplementation",
+        "conflicting replication results",
+        "replay a scientific analysis"
+      ],
+      "exclude": "Interpreting uncertainty in an existing effect estimate is a statistical inference task.",
+      "instead": [
+        "analyze-research-evidence",
+        "verify-journey"
+      ],
+      "reopen": "The recovered dataset has a different checksum from the one used in the replay.",
+      "family": "Conduct scientific research",
+      "cue": "replicate a published finding",
+      "assets": []
+    },
+    "review-readability": {
+      "distinguish": "Use `enforce-lint-rules` when repeated source guidance has a mechanically detectable cause.",
+      "evidence": "A reader's concrete misunderstanding, the traced value and mutations, and the explanation or change that resolves it.",
+      "when": "An engineer needs to understand a confusing code path, who owns a value, or how a simplification affects maintainability.",
+      "terms": [
+        "confusing code path",
+        "trace value mutations",
+        "unclear variable ownership",
+        "misleading variable names",
+        "simplify nested logic"
+      ],
+      "exclude": "A recurring source rule with a mechanical check belongs in a lint diagnostic.",
+      "instead": [
+        "enforce-lint-rules"
+      ],
+      "reopen": "A new callback can mutate the value outside the path a reader would follow.",
+      "family": "Verify and review",
+      "cue": "confusing code path",
+      "assets": []
+    },
+    "review-research-ethics": {
+      "when": "A proposed study, change in data use or scientific release needs a decision about consent, oversight, affected people or permitted scope.",
+      "evidence": "Action-specific decisions, support for each permitted use, exposure limits and accountable owners of unresolved questions.",
+      "distinguish": "Use `audit-data-exposure` for evaluation independence and `protect-data-flow` for the implementation of disclosure limits. Use `prepare-research-submissions` for venue requirements.",
+      "terms": [
+        "secondary data use",
+        "participant consent",
+        "ethics board approval",
+        "research oversight",
+        "release of participant data"
+      ],
+      "exclude": "Checking whether a held-out set leaked into training concerns evaluation independence.",
+      "instead": [
+        "audit-data-exposure",
+        "protect-data-flow",
+        "prepare-research-submissions"
+      ],
+      "reopen": "A proposed recipient or research purpose falls outside the documented approval.",
+      "family": "Review and publish research",
+      "cue": "permitted study use",
+      "assets": []
+    },
+    "run-experiment-campaigns": {
+      "when": "Coordinate a research sweep, retries, compute reservations or independent confirmation.",
+      "evidence": "Assignments, all attempts, commitments, exposures, selected versions and outstanding work.",
+      "distinguish": "Use `coordinate-workers` for parallel ownership and `design-retries` before an uncertain resend.",
+      "terms": [
+        "coordinate a parameter sweep",
+        "reserve compute for experiments",
+        "track failed research runs",
+        "schedule independent confirmation",
+        "account for retried trials"
+      ],
+      "exclude": "Determining whether a timed-out job submission already succeeded is a retry decision.",
+      "instead": [
+        "design-retries",
+        "coordinate-workers"
+      ],
+      "reopen": "A delayed run finishes after its replacement has already consumed compute.",
+      "family": "Conduct scientific research",
+      "cue": "coordinate a parameter sweep",
+      "assets": []
+    },
+    "solve-constraints": {
+      "when": "Find a feasible assignment or replay an impossibility proof for a precise encoding.",
+      "evidence": "An assignment checked on the original domain or a checked refutation with encoding assumptions.",
+      "distinguish": "Use `verify-exhaustive-search` for partition coverage and `certify-optimization` to bound an objective.",
+      "terms": [
+        "satisfying assignment",
+        "feasibility witness",
+        "SAT or SMT encoding",
+        "unsatisfiable constraints",
+        "constraint-based counterexample",
+        "Boolean clauses",
+        "feasible assignment"
+      ],
+      "exclude": "Proving that a feasible solution is best requires a bound on the objective.",
+      "instead": [
+        "certify-optimization",
+        "verify-exhaustive-search"
+      ],
+      "reopen": "The encoding changes how domain values map to solver variables.",
+      "family": "Verify a scientific result",
+      "cue": "feasibility",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "stress-test-generalization": {
+      "when": "A trained method must transfer across sites, periods, environments or mixtures.",
+      "evidence": "Held-out shifts, degradation by group, sensitivity to weights and missing regimes.",
+      "distinguish": "Use `develop-learning-theory` for a mathematical guarantee and `audit-data-exposure` for independence.",
+      "terms": [
+        "distribution shift",
+        "transfer to another hospital",
+        "temporal drift",
+        "out-of-distribution performance",
+        "subgroup degradation",
+        "unseen domain",
+        "new environments",
+        "distribution change",
+        "out of sample robustness",
+        "new combinations"
+      ],
+      "exclude": "Deriving a sample complexity bound is a learning theory question.",
+      "instead": [
+        "develop-learning-theory",
+        "audit-data-exposure"
+      ],
+      "reopen": "The deployment population includes a site or regime absent from the transfer study.",
+      "family": "Choose and evaluate learning methods",
+      "cue": "distribution shift",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "study-adaptive-systems": {
+      "when": "Can the learning rule itself generate this change of policy or topology?",
+      "evidence": "Joint update, reachable trajectory and frozen or forced controls.",
+      "distinguish": "Use `study-evolutionary-dynamics` for replacement and `study-training-dynamics` for optimizer behavior.",
+      "terms": [
+        "learning changes policy",
+        "endogenous network rewiring",
+        "behavior alters future choices",
+        "memory-driven adaptation",
+        "freeze the learning rule"
+      ],
+      "exclude": "A change in population composition through lineage replacement is an evolutionary question.",
+      "instead": [
+        "study-evolutionary-dynamics",
+        "study-training-dynamics"
+      ],
+      "reopen": "The apparent policy switch coincides with an externally imposed change in objectives.",
+      "family": "Investigate adaptation and incentives",
+      "cue": "changing rules",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "study-data-value": {
+      "when": "The benefit of a training source, label, filter, mixture or curriculum is uncertain.",
+      "evidence": "Controlled addition or replacement and a matched alternative use of the same budget.",
+      "distinguish": "Use `challenge-baselines` for fair tuning and `audit-data-exposure` for lineage.",
+      "terms": [
+        "marginal value of labels",
+        "training mixture ablation",
+        "synthetic data benefit",
+        "filtering training examples",
+        "curriculum comparison"
+      ],
+      "exclude": "Tracing overlap between training and evaluation records concerns independence.",
+      "instead": [
+        "audit-data-exposure",
+        "challenge-baselines"
+      ],
+      "reopen": "A change in labeling cost alters what the same budget could buy.",
+      "family": "Choose and evaluate learning methods",
+      "cue": "training data contribution",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "study-evolutionary-dynamics": {
+      "when": "Did the population change through replacement or within lineages?",
+      "evidence": "Parent links, contribution counts, exact decomposition and a neutral control.",
+      "distinguish": "Use `study-adaptive-systems` for updates within a persistent system.",
+      "terms": [
+        "lineage replacement",
+        "selection versus drift",
+        "Price equation",
+        "ancestry tracking",
+        "inherited trait change"
+      ],
+      "exclude": "An update inside one persistent agent is an adaptation question.",
+      "instead": [
+        "study-adaptive-systems"
+      ],
+      "reopen": "A revised ancestry map changes the offspring counts attributed to each parent.",
+      "family": "Investigate adaptation and incentives",
+      "cue": "lineage replacement",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "study-generative-models": {
+      "when": "A sampler or generator must deliver diverse, valid outputs under conditioning.",
+      "evidence": "Within-condition fidelity, mode coverage and draw budget including rejected outputs.",
+      "distinguish": "Use `validate-probabilistic-inference` for a specified posterior and `validate-benchmarks` for the judge. Use `apply-information-theory` for divergence identities.",
+      "terms": [
+        "mode collapse",
+        "conditional sample diversity",
+        "generator likelihood",
+        "sampling guidance",
+        "missing output modes"
+      ],
+      "exclude": "Checking samples against a specified posterior is an inference validation task.",
+      "instead": [
+        "validate-probabilistic-inference",
+        "validate-benchmarks",
+        "apply-information-theory"
+      ],
+      "reopen": "A new rejection filter changes which generated samples reach the user.",
+      "family": "Choose and evaluate learning methods",
+      "cue": "likelihood and sample coverage",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "study-observer-effects": {
+      "when": "Does measuring or publishing a score change future behavior or sampling?",
+      "evidence": "Hidden and disclosed paths, feedback timing and a separate outcome.",
+      "distinguish": "Use `validate-benchmarks` for score validity and `audit-data-exposure` for evaluation independence.",
+      "terms": [
+        "people react to rankings",
+        "score disclosure feedback",
+        "measurement changes behavior",
+        "selective observation",
+        "metric gaming"
+      ],
+      "exclude": "Validating a score against the capability it claims to measure is a benchmark question.",
+      "instead": [
+        "validate-benchmarks",
+        "audit-data-exposure"
+      ],
+      "reopen": "A private score becomes visible before participants choose their next action.",
+      "family": "Investigate adaptation and incentives",
+      "cue": "measurement feedback",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "study-post-training": {
+      "when": "Fine-tuning or preference optimization changes rewards or behavior.",
+      "evidence": "Training signal, policy contrast and independent outcomes including regressions.",
+      "distinguish": "Use `study-training-dynamics` to check optimizer updates and `evaluate-sequential-decisions` to value a policy over trajectories.",
+      "terms": [
+        "supervised fine-tuning",
+        "preference optimization",
+        "reward hacking",
+        "RLHF regressions",
+        "policy behavior after feedback"
+      ],
+      "exclude": "Checking an optimizer's update formula concerns training dynamics.",
+      "instead": [
+        "study-training-dynamics",
+        "evaluate-sequential-decisions"
+      ],
+      "reopen": "A changed reward model ranks the same responses differently.",
+      "family": "Choose and evaluate learning methods",
+      "cue": "tuning on feedback",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "study-training-dynamics": {
+      "when": "A learning rule, schedule or change to the trainer appears to alter convergence or stability.",
+      "evidence": "Reconstruct an actual update, isolate the first discrepancy and test rival explanations on matched trajectories.",
+      "distinguish": "Use `challenge-baselines` for tuning parity and `verify-numerics` for arithmetic fidelity. Use `study-post-training` to compare learned behavior with the reward signal. Use `study-adaptive-systems` for endogenous policy changes.",
+      "terms": [
+        "loss spikes after resume",
+        "optimizer convergence",
+        "gradient accumulation",
+        "learning rate schedule",
+        "distributed training instability"
+      ],
+      "exclude": "Checking whether competing methods received comparable tuning budgets is a baseline review.",
+      "instead": [
+        "challenge-baselines",
+        "verify-numerics",
+        "study-post-training"
+      ],
+      "reopen": "The training run resumes without the optimizer moments assumed by the update analysis.",
+      "family": "Investigate machine learning results",
+      "cue": "optimizer behavior",
+      "assets": []
+    },
+    "summit-training-data-test-questions": {
+      "distinguish": "Use `validate-assessment-items` for independent solves of ordinary assessment items. Summit reserves live answer verification for its contributor.",
+      "evidence": "The requested full AI-authored item with its figure when applicable, key, worked solution and rubric, or the requested contributor-support result.",
+      "when": "Someone requests a complete Summit-format biology or medicine item, topic ideas, or assistance with a contributor-authored entry.",
+      "terms": [
+        "AfterQuery Summit biology",
+        "Summit medicine question",
+        "contributor draft for Summit",
+        "Summit difficulty return",
+        "Summit import formatting"
+      ],
+      "exclude": "Checking the answer key of an ordinary exam question is an item review.",
+      "instead": [
+        "validate-assessment-items"
+      ],
+      "reopen": "A portal revision changes the permitted assistance or required submission fields.",
+      "family": "Build assessments, benchmarks, and simulations",
+      "cue": "AfterQuery Summit biology",
+      "assets": [
+        "preflight.py"
+      ]
+    },
+    "test-contract": {
+      "distinguish": "Use `verify-journey` to run and observe the actual product journey.",
+      "evidence": "Independent expectations, a deliberately wrong behavior the test catches, and a valid alternative it permits.",
+      "when": "A behavioral regression test must detect a caller-visible failure and tolerate a legitimate implementation change.",
+      "terms": [
+        "behavioral regression test",
+        "test mirrors implementation",
+        "independent test oracle",
+        "mutation survives",
+        "refactor breaks tests"
+      ],
+      "exclude": "Checking delivery through the deployed product is an end-to-end exercise.",
+      "instead": [
+        "verify-journey"
+      ],
+      "reopen": "A new valid implementation fails the test despite preserving the promised result.",
+      "family": "Verify and review",
+      "cue": "behavioral regression test",
+      "assets": []
+    },
+    "test-critical-phenomena": {
+      "when": "Does a sharp threshold persist across sizes and sweep protocols?",
+      "evidence": "Reserved-size forecasts, a smooth rival, settling and reverse-sweep checks.",
+      "distinguish": "Use `test-scaling-laws` for learning curves and `establish-continuum-limits` for convergence under refinement.",
+      "terms": [
+        "finite-size scaling",
+        "phase transition or crossover",
+        "hysteresis under reverse sweeps",
+        "threshold sharpens with size",
+        "metastable states"
+      ],
+      "exclude": "Predicting model accuracy at larger training budgets is a learning curve question.",
+      "instead": [
+        "test-scaling-laws",
+        "establish-continuum-limits"
+      ],
+      "reopen": "Longer settling times erase the gap between forward and reverse sweeps.",
+      "family": "Investigate organization across scales",
+      "cue": "finite-size transitions",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "test-emergent-geometry": {
+      "when": "Emergent metric geometry, identification of missing distances or consistency of a partial metric is at issue.",
+      "evidence": "Operational distances, sharp completion intervals, alternative geometries and independent probes.",
+      "distinguish": "Use `identify-quantum-subsystems` to justify the choice of sites and `check-field-reconstruction` for relativistic locality.",
+      "terms": [
+        "missing pairwise distances",
+        "partial metric completion",
+        "triangle inequality violation",
+        "alternative geometries",
+        "distance bounds from observations"
+      ],
+      "exclude": "Justifying which physical subsystems count as sites concerns the observable algebras.",
+      "instead": [
+        "identify-quantum-subsystems",
+        "check-field-reconstruction"
+      ],
+      "reopen": "A new distance measurement rules out a previously admissible geometry.",
+      "family": "Develop and test mathematical results",
+      "cue": "inferred metrics",
+      "assets": [
+        "geometry.py"
+      ]
+    },
+    "test-emergent-mechanisms": {
+      "when": "Which interaction can explain an emergent pattern?",
+      "evidence": "Matched removal and restoration, a common driver and a discriminating intervention.",
+      "distinguish": "Use `test-model-mechanisms` for learned circuits and `identify-causal-effects` for empirical effects.",
+      "terms": [
+        "collective pattern",
+        "local interaction removal",
+        "shared external driver",
+        "restore coupling",
+        "rival microscopic rules",
+        "mechanism behind synchrony",
+        "common cause of synchronization",
+        "local copying",
+        "alternative mechanism",
+        "emergent pattern"
+      ],
+      "exclude": "Locating a circuit in a neural network concerns the model's internal mechanism.",
+      "instead": [
+        "test-model-mechanisms",
+        "identify-causal-effects"
+      ],
+      "reopen": "A common external signal can reproduce the pattern after the interaction is removed.",
+      "family": "Investigate organization across scales",
+      "cue": "rival micro-level explanations",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "test-model-mechanisms": {
+      "when": "A neural feature, head or circuit is proposed to mediate behavior.",
+      "evidence": "Test rival predictions with controlled interventions, readout checks, rescue and transfer.",
+      "distinguish": "Use `design-research-studies` for general experimental design and `evaluate-reasoning-agents` for external tool contributions.",
+      "terms": [
+        "activation patching",
+        "attention head ablation",
+        "mechanistic interpretability",
+        "causal neural circuit",
+        "feature intervention"
+      ],
+      "exclude": "Attributing a gain to external search requires comparing agents with and without that tool.",
+      "instead": [
+        "evaluate-reasoning-agents",
+        "design-research-studies"
+      ],
+      "reopen": "A matched intervention on an unrelated feature reproduces the proposed circuit effect.",
+      "family": "Investigate machine learning results",
+      "cue": "internal circuits",
+      "assets": []
+    },
+    "test-scaling-laws": {
+      "when": "A quality forecast or compute allocation depends on extrapolating a learning curve.",
+      "evidence": "Competing fits, held-out scale predictions, residuals and the decision that survives uncertainty.",
+      "distinguish": "Use `analyze-research-evidence` for general inference and `measure-performance` for measured costs. Use `prove-uniform-bounds` to prove a rate across the whole family. Use `test-critical-phenomena` for finite-size crossovers.",
+      "terms": [
+        "learning curve extrapolation",
+        "forecast quality at larger scale",
+        "compute-optimal allocation",
+        "power law fit",
+        "held-out scale prediction",
+        "predict training loss",
+        "training curves at scale",
+        "compute budget frontier",
+        "out of range prediction"
+      ],
+      "exclude": "Proving a rate for every scale requires a uniform estimate.",
+      "instead": [
+        "prove-uniform-bounds",
+        "measure-performance",
+        "test-critical-phenomena"
+      ],
+      "reopen": "A result at a larger scale falls outside the forecast interval.",
+      "family": "Investigate machine learning results",
+      "cue": "scaling extrapolation",
+      "assets": []
+    },
+    "test-simulation-fidelity": {
+      "distinguish": "Use `test-contract` when judging the regression test itself. Use `validate-scientific-ml` to test a learned solver or physical law. Use `verify-computational-models` for model reachability. Use `model-agent-interactions` for scheduled updates.",
+      "evidence": "A comparison with an independent reference through the simulator's user interface, with fidelity limits.",
+      "when": "A training or test simulator must represent consequential events of an external procedure or system.",
+      "terms": [
+        "simulator realism",
+        "digital twin validation",
+        "training environment mismatch",
+        "simulated tool behavior",
+        "procedure timing discrepancy"
+      ],
+      "exclude": "Proving a state unreachable within a formal model is a model checking task.",
+      "instead": [
+        "verify-computational-models",
+        "validate-scientific-ml",
+        "model-agent-interactions"
+      ],
+      "reopen": "The reference procedure changes when an operator can observe or perform an action.",
+      "family": "Build assessments, benchmarks, and simulations",
+      "cue": "simulator realism",
+      "assets": []
+    },
+    "test-stateful-features": {
+      "distinguish": "Use `verify-protocol` to reason about safety and progress across protocol interleavings.",
+      "evidence": "Generated or recorded action histories, independent observed properties, and a reproducible reduced failure if found.",
+      "when": "Sequences of user operations, repeats, or reordered actions can break a promise in a running product.",
+      "terms": [
+        "bugs after repeated actions",
+        "replay user sequences",
+        "stateful property testing",
+        "undo and redo interactions",
+        "order-dependent feature failures"
+      ],
+      "exclude": "Proving progress across concurrent protocol interleavings requires a protocol model.",
+      "instead": [
+        "verify-protocol"
+      ],
+      "reopen": "A new user action can interrupt a sequence that previously ran to completion.",
+      "family": "Verify and review",
+      "cue": "bugs after repeated actions",
+      "assets": []
+    },
+    "trace-cascades": {
+      "when": "Which failures spread beyond the initial shock?",
+      "evidence": "Activation waves, blocked nodes, thresholds and controls that separate propagation from common exposure.",
+      "distinguish": "Use `analyze-interaction-networks` for possible paths and `identify-causal-effects` to infer effects from observations.",
+      "terms": [
+        "cascading failures",
+        "overload propagation",
+        "shared shock",
+        "threshold contagion",
+        "chain reaction across dependencies",
+        "failure propagation",
+        "failures propagate",
+        "failure spreads",
+        "downstream outage",
+        "dependency chain"
+      ],
+      "exclude": "A timed path analysis asks whether a signal could arrive by the deadline.",
+      "instead": [
+        "analyze-interaction-networks",
+        "identify-causal-effects"
+      ],
+      "reopen": "A new failover rule redistributes the load from a failed service.",
+      "family": "Investigate interconnection and resilience",
+      "cue": "propagation",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "validate-assessment-items": {
+      "distinguish": "Use `audit-assessment-blueprints` for the distribution of cases across a form or campaign. Check assignment restrictions before solving or sharing. Use `summit-training-data-test-questions` for Summit authoring boundaries.",
+      "evidence": "The item revision, independent resolution, plausible alternate answer, and accept, revise, or exclude decision.",
+      "when": "One exam item, benchmark request, answer key, or scoring rubric may be ambiguous or unfair.",
+      "terms": [
+        "ambiguous exam question",
+        "incorrect answer key",
+        "unfair grading rubric",
+        "multiple defensible answers",
+        "underspecified benchmark prompt"
+      ],
+      "exclude": "Balancing topic coverage across a whole exam is a blueprint question.",
+      "instead": [
+        "audit-assessment-blueprints",
+        "summit-training-data-test-questions"
+      ],
+      "reopen": "A wording change makes another answer defensible under the scoring rubric.",
+      "family": "Build assessments, benchmarks, and simulations",
+      "cue": "ambiguous exam question",
+      "assets": []
+    },
+    "validate-benchmarks": {
+      "when": "A benchmark score or ranking must support a specific capability claim.",
+      "evidence": "Shortcut controls, task coverage, independent grader errors and paired ranking sensitivity.",
+      "distinguish": "Use `audit-data-exposure` for independence and `evaluate-reasoning-agents` for model and scaffold attribution. Use `study-observer-effects` for feedback from publishing a score.",
+      "terms": [
+        "benchmark score validity",
+        "grader bias",
+        "shortcut solutions",
+        "ranking sensitivity",
+        "what the test actually measures",
+        "leaderboard reversal",
+        "benchmark validity",
+        "grading errors"
+      ],
+      "exclude": "Checking whether evaluation examples entered training is a data exposure question.",
+      "instead": [
+        "audit-data-exposure",
+        "evaluate-reasoning-agents",
+        "study-observer-effects"
+      ],
+      "reopen": "A new grading rubric changes which responses earn credit.",
+      "family": "Investigate machine learning results",
+      "cue": "score validity",
+      "assets": []
+    },
+    "validate-boundaries": {
+      "distinguish": "Use `model-domain` when the problem is the internal state model after input is accepted.",
+      "evidence": "A defined boundary and normalization policy with valid, invalid, and ambiguous inputs exercised through actual entry points.",
+      "when": "External values from an API, import, persisted record, or message must be interpreted by domain logic.",
+      "terms": [
+        "malformed API input",
+        "parse external records",
+        "inconsistent normalization",
+        "ambiguous serialized values",
+        "decode incoming messages"
+      ],
+      "exclude": "Legal transitions between accepted states concern the internal domain model.",
+      "instead": [
+        "model-domain"
+      ],
+      "reopen": "A new entry point interprets a missing field differently.",
+      "family": "Design the change",
+      "cue": "malformed API input",
+      "assets": []
+    },
+    "validate-probabilistic-inference": {
+      "when": "A posterior, predictive distribution or approximate sampler must support a decision.",
+      "evidence": "Conditioning, independent reference, approximation error, predictive checks and sensitivity of the action.",
+      "distinguish": "Use `verify-numerics` for arithmetic error and `analyze-research-evidence` for uncertainty across experiments. Use `study-generative-models` to measure conditional sample quality and diversity.",
+      "terms": [
+        "posterior predictive checks",
+        "MCMC convergence",
+        "variational approximation",
+        "conditioning error",
+        "simulation-based calibration",
+        "posterior odds",
+        "conditional probability",
+        "update a prior",
+        "conditional odds",
+        "Bayes rule",
+        "posterior probability",
+        "calibrated forecast"
+      ],
+      "exclude": "Measuring diversity in generated samples alone concerns generator quality.",
+      "instead": [
+        "study-generative-models",
+        "verify-numerics",
+        "analyze-research-evidence"
+      ],
+      "reopen": "The conditioning data, prior or decision threshold changes.",
+      "family": "Develop and test mathematical results",
+      "cue": "posterior or predictive calculations",
+      "assets": []
+    },
+    "validate-scientific-ml": {
+      "when": "A learned simulator, inverse model or proposed law must agree with the underlying phenomenon.",
+      "evidence": "Physical observable, independent reference, invariants, resolution checks and limits of identification.",
+      "distinguish": "Use `test-simulation-fidelity` for simulator behavior and `verify-numerics` for arithmetic fidelity. Use `verify-differential-equations` for solution error.",
+      "terms": [
+        "learned solver accuracy",
+        "surrogate model conservation",
+        "neural operator validation",
+        "physical consistency of predictions",
+        "learned inverse problem"
+      ],
+      "exclude": "Bounding discretization error in a fixed equation solver concerns solution accuracy.",
+      "instead": [
+        "verify-differential-equations",
+        "test-simulation-fidelity",
+        "verify-numerics"
+      ],
+      "reopen": "The learned solver is applied at a resolution outside the validated range.",
+      "family": "Choose and evaluate learning methods",
+      "cue": "learned solver validity",
+      "assets": [
+        "balance.py",
+        "example.py"
+      ]
+    },
+    "validate-workflow": {
+      "distinguish": "Use `verify-developer-docs` for the specific published instructions and `verify-journey` for one product journey. Use `design-user-experience` to design or revise the experience.",
+      "evidence": "The cohort, task and starting state, observed completions and failures, and remaining gaps in user evidence.",
+      "when": "A first-time user or integrator needs to complete a task or recover from interruption, or a release's effect on user success is being assessed.",
+      "terms": [
+        "first-time user success",
+        "onboarding drop-off",
+        "integrator setup friction",
+        "recover after interruption",
+        "task completion by cohort"
+      ],
+      "exclude": "A single journey replay checks whether saving a change survives a reload.",
+      "instead": [
+        "verify-journey",
+        "verify-developer-docs",
+        "design-user-experience"
+      ],
+      "reopen": "The onboarding flow changes the permissions a new user starts with.",
+      "family": "Design the change",
+      "cue": "first-time user success",
+      "assets": []
+    },
+    "verify-atomics": {
+      "when": "A shared-memory result depends on fences, publication, ordering or lock-free reclamation.",
+      "evidence": "A memory-model argument and a forbidden observation mapped to actual operations.",
+      "distinguish": "Use `verify-protocol` for higher-level interleavings, retries and progress.",
+      "terms": [
+        "weak memory ordering",
+        "acquire-release synchronization",
+        "memory fence",
+        "lock-free publication",
+        "stale read after publication",
+        "memory barrier",
+        "release acquire",
+        "atomic flag"
+      ],
+      "exclude": "Checking whether a buffer outlives its owner is a lifetime question.",
+      "instead": [
+        "verify-memory-safety",
+        "verify-protocol"
+      ],
+      "reopen": "A load or store on the publication path switches to a weaker ordering.",
+      "family": "Check low-level behavior",
+      "cue": "shared-memory ordering",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "verify-coarse-graining": {
+      "when": "Can a smaller model preserve the effects of each action?",
+      "evidence": "A quotient and state map or conflicting states and a distinguishing action or observation.",
+      "distinguish": "Use `design-representations` for static encodings and `control-renormalization-flows` for repeated scale changes.",
+      "terms": [
+        "Markov lumpability",
+        "merge equivalent states",
+        "reduced model preserves interventions",
+        "quotient dynamics",
+        "valid macroscopic transition law",
+        "summarize states",
+        "group states",
+        "aggregate states",
+        "state summary",
+        "predictive equivalence"
+      ],
+      "exclude": "Choosing a static encoding for symmetric inputs concerns representation design.",
+      "instead": [
+        "design-representations",
+        "control-renormalization-flows"
+      ],
+      "reopen": "A newly allowed intervention distinguishes two states merged by the reduction.",
+      "family": "Study interacting systems",
+      "cue": "faithful reductions",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "verify-computational-models": {
+      "when": "Establish reachability and quantitative guarantees for a specified computational model.",
+      "evidence": "An exact model bound or counterpolicy, horizon, observation assumptions and implementation gaps.",
+      "distinguish": "Use `test-simulation-fidelity` for external validity and `verify-protocol` for interleaved protocol actions. Use `verify-regulation` for a strategy restricted to available observations. Use `analyze-collective-dynamics` for population events on a fixed schedule. Use `analyze-stochastic-dynamics` for recurrence and eventual hitting.",
+      "terms": [
+        "bounded reachability",
+        "probabilistic model checking",
+        "probability of failure by a deadline",
+        "adversarial scheduler",
+        "transition system counterexample",
+        "absorbing state",
+        "maximum probability",
+        "target reachability",
+        "ever reach",
+        "transition graph"
+      ],
+      "exclude": "Comparing a simulator with real events concerns external validity.",
+      "instead": [
+        "test-simulation-fidelity",
+        "verify-protocol",
+        "analyze-stochastic-dynamics"
+      ],
+      "reopen": "A controller gains an observation that changes which policies are possible.",
+      "family": "Verify a scientific result",
+      "cue": "model reachability",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "verify-contracts": {
+      "distinguish": "Use `maintain-proofs` to reassess an existing proof after a premise changes. Use `compose-guarantees` to show that separate proofs imply an end-to-end promise. Use `verify-numerics` when the question concerns machine arithmetic error. Use `develop-mathematical-theory` for discovery of mathematical statements.",
+      "evidence": "A precise contract, obligations, verified implementation or model and controls, with the claimed scope.",
+      "when": "A caller-visible guarantee needs a proof or verification plan linking its stated assumptions to the implementation.",
+      "terms": [
+        "proof obligation",
+        "formal software specification",
+        "implementation theorem",
+        "prove a function meets its contract",
+        "link theorem to shipped code"
+      ],
+      "exclude": "Checking whether an existing proof survives a changed premise is proof maintenance.",
+      "instead": [
+        "maintain-proofs",
+        "compose-guarantees",
+        "verify-numerics"
+      ],
+      "reopen": "The shipped adapter now accepts inputs outside the theorem's assumptions.",
+      "family": "Verify and review",
+      "cue": "proof obligation",
+      "assets": []
+    },
+    "verify-developer-docs": {
+      "distinguish": "Use `validate-workflow` for the broader first-time customer experience. A spelling fix that leaves the executable claim untouched needs only ordinary doc checks.",
+      "evidence": "A clean replay against the documented release, the first failed step or observed result, and missing prerequisites.",
+      "when": "A published tutorial, quickstart, recovery guide, or changed executable example promises a result in a named environment.",
+      "terms": [
+        "replay a quickstart",
+        "broken tutorial command",
+        "test an installation guide",
+        "missing example prerequisites",
+        "follow a recovery runbook"
+      ],
+      "exclude": "Measuring whether a first-time customer can complete onboarding is a broader workflow check.",
+      "instead": [
+        "validate-workflow"
+      ],
+      "reopen": "The documented release changes a command default used by the example.",
+      "family": "Maintain the product and the team",
+      "cue": "replay a quickstart",
+      "assets": []
+    },
+    "verify-differential-equations": {
+      "when": "Verify a proposed ODE or PDE solution against its equation, data and error tolerance.",
+      "evidence": "Boundary and initial checks, stability estimate and a solution enclosure in the requested norm.",
+      "distinguish": "Use `validate-scientific-ml` to compare learned solvers and `analyze-dynamical-systems` for long-time behavior.",
+      "terms": [
+        "ODE solution error",
+        "PDE residual",
+        "boundary condition mismatch",
+        "initial value problem",
+        "solution enclosure"
+      ],
+      "exclude": "Long-term attraction to an equilibrium is a stability question.",
+      "instead": [
+        "analyze-dynamical-systems",
+        "validate-scientific-ml"
+      ],
+      "reopen": "Changed boundary data invalidate the error estimate for the proposed solution.",
+      "family": "Verify a scientific result",
+      "cue": "solution error",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "verify-exhaustive-search": {
+      "when": "Verify coverage, pruning and exact counts in a finite or distributed search.",
+      "evidence": "A verified partition, justified omissions, independently replayed counts or a missed case.",
+      "distinguish": "Use `solve-constraints` for one logical encoding and `reconcile-data` for observed source units.",
+      "terms": [
+        "missing search cases",
+        "enumeration count",
+        "overlapping search partitions",
+        "unsound pruning",
+        "coverage of finite domain",
+        "enumerate every case",
+        "disjoint shards",
+        "cover all assignments"
+      ],
+      "exclude": "Checking one constraint encoding for satisfiability is a feasibility task.",
+      "instead": [
+        "solve-constraints",
+        "reconcile-data"
+      ],
+      "reopen": "A changed pruning rule skips branches outside the original justification.",
+      "family": "Verify a scientific result",
+      "cue": "finite coverage",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "verify-failure-atomicity": {
+      "when": "A persistent change may be interrupted between writes, durability barriers, recovery steps or acknowledgment.",
+      "evidence": "A crash-point inventory with independent readback of each allowed state and repeat recovery.",
+      "distinguish": "Use `rehearse-recovery` for a timed restoration drill.",
+      "terms": [
+        "crash halfway through a write",
+        "torn checkpoint",
+        "durability after acknowledgment",
+        "interrupted migration",
+        "idempotent crash recovery",
+        "interrupted write",
+        "power outage",
+        "crash recovery",
+        "interruption during save",
+        "partial write",
+        "fsync",
+        "rename after flush",
+        "durable commit",
+        "recover after restart"
+      ],
+      "exclude": "Timing a full backup restoration is an operational recovery drill.",
+      "instead": [
+        "rehearse-recovery"
+      ],
+      "reopen": "An acknowledgment moves ahead of the durability barrier protecting the write.",
+      "family": "Check low-level behavior",
+      "cue": "crash consistency",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "verify-incremental-computation": {
+      "when": "A cache, index, projection, checkpoint or compiler pass reuses earlier work after an input changes.",
+      "evidence": "A clean reference at matching cutoffs, observed publications, a stale-result control and the work recomputed.",
+      "distinguish": "Use `reconcile-data` for missing inputs and `assess-impact` for code dependencies. Check both source coverage and replay for a derived dataset.",
+      "terms": [
+        "cache invalidation",
+        "stale materialized view",
+        "checkpoint replay",
+        "clean rebuild mismatch",
+        "late updates after deletion",
+        "reused results",
+        "cached features",
+        "stale cache",
+        "cached sum",
+        "partial refresh",
+        "cache correctness",
+        "invalidation after edits",
+        "stale after update",
+        "dependency missing from cache key"
+      ],
+      "exclude": "Missing inputs in the original feed call for an inventory comparison.",
+      "instead": [
+        "reconcile-data",
+        "assess-impact"
+      ],
+      "reopen": "A new dependency can change the result without invalidating the cached entry.",
+      "family": "Check low-level behavior",
+      "cue": "cached or incremental results",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "verify-journey": {
+      "distinguish": "Use `test-contract` when the question is whether a test can detect an incorrect outcome. Use `design-user-experience` for how the product presents the action and result.",
+      "evidence": "The journey on a known revision, external readback of the effect, and explicit passed, failed or unexercised paths.",
+      "when": "An end-to-end feature or integration must produce a real caller-visible effect through its public surface.",
+      "terms": [
+        "end-to-end verification",
+        "public API readback",
+        "save button did nothing",
+        "recipient never got the message",
+        "real product walkthrough"
+      ],
+      "exclude": "Judging whether a regression test catches a missing effect concerns test design.",
+      "instead": [
+        "test-contract",
+        "design-user-experience"
+      ],
+      "reopen": "A new client or integration changes the path from the public action to the recipient.",
+      "family": "Verify and review",
+      "cue": "end-to-end verification",
+      "assets": []
+    },
+    "verify-memory-safety": {
+      "when": "A buffer crosses an unsafe or foreign boundary, or another owner can cancel, reclaim or mutate it.",
+      "evidence": "A lifetime and ownership argument connected to the actual adapter, with a delayed-use control.",
+      "distinguish": "Use `design-rust-systems` for choosing and designing a Rust component.",
+      "terms": [
+        "use after free",
+        "dangling foreign pointer",
+        "buffer lifetime",
+        "unsafe aliasing",
+        "callback after cancellation",
+        "out of bounds",
+        "dangling pointer",
+        "borrowed view",
+        "borrow a slice",
+        "borrow from a buffer",
+        "native buffer",
+        "outlives the owner",
+        "double free",
+        "uninitialized memory",
+        "zero copy"
+      ],
+      "exclude": "Choosing a Rust component boundary for a new native library is a systems design decision.",
+      "instead": [
+        "design-rust-systems"
+      ],
+      "reopen": "A foreign caller starts retaining a borrowed pointer after the call returns.",
+      "family": "Check low-level behavior",
+      "cue": "ownership and lifetimes",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "verify-numerics": {
+      "when": "A representation, rounding mode, tolerance or reduction order can change a result or decision.",
+      "evidence": "An independent reference and a bound or tested error including threshold-adjacent decisions.",
+      "distinguish": "Use `verify-contracts` for the theorem and implementation link. Use `validate-probabilistic-inference` to check posterior approximations. Use `analyze-quantum-spectra` for the spectral question itself. Use `certify-numerical-computation` for rigorous enclosures.",
+      "terms": [
+        "floating-point rounding",
+        "quantization flips a decision",
+        "integer overflow",
+        "reduction order sensitivity",
+        "precision near a threshold",
+        "reduction order",
+        "floating point",
+        "rounding error"
+      ],
+      "exclude": "A rigorous enclosure over a continuous interval needs a bound on approximation error.",
+      "instead": [
+        "certify-numerical-computation",
+        "verify-contracts",
+        "validate-probabilistic-inference"
+      ],
+      "reopen": "A target device changes the precision or order of accumulation.",
+      "family": "Check low-level behavior",
+      "cue": "numeric fidelity",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "verify-protocol": {
+      "distinguish": "Use `design-retries` for the identity and effect of one retried operation and `design-concurrency` for competing distinct operations. Use `compose-guarantees` to combine assumptions from several owners. Use `verify-atomics` when the question concerns atomic visibility.",
+      "evidence": "Explicit protocol states and assumptions, checked schedules or model bounds, and any adapter behavior still unverified.",
+      "when": "A multi-step protocol must preserve safety or progress across interleavings, message loss, crashes, or ownership transfer.",
+      "terms": [
+        "worker lease expires",
+        "lost messages",
+        "crash recovery interleavings",
+        "safety and liveness",
+        "ownership handoff"
+      ],
+      "exclude": "Checking visibility across atomic loads and stores is a memory ordering question.",
+      "instead": [
+        "verify-atomics",
+        "design-retries",
+        "design-concurrency"
+      ],
+      "reopen": "A new recovery path lets an earlier owner resume after its lease expires.",
+      "family": "Carry a guarantee from design into production",
+      "cue": "worker lease expires",
+      "assets": []
+    },
+    "verify-regulation": {
+      "when": "Decide whether any policy can keep a system in bounds using only the measurements and actions available by each deadline.",
+      "evidence": "A strategy on observation histories or an obstruction covering every legal action, with the horizon and information constraints.",
+      "distinguish": "Use `verify-robust-control` for an already specified controller and `apply-information-theory` for coding limits. Use `verify-system-viability` for indefinite containment in a safety game.",
+      "terms": [
+        "are the sensors sufficient",
+        "control under partial observation",
+        "requisite variety",
+        "same reading needs conflicting actions",
+        "regulation feasibility"
+      ],
+      "exclude": "Checking disturbance limits for one specified controller is a robustness decision.",
+      "instead": [
+        "verify-robust-control",
+        "apply-information-theory",
+        "verify-system-viability"
+      ],
+      "reopen": "A measurement used to select an action now arrives after its deadline.",
+      "family": "Study feedback and regulation",
+      "cue": "regulation feasibility",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "verify-robust-control": {
+      "when": "Check a fixed regulator against uncertainty, disturbances, timing and actuator limits.",
+      "evidence": "A justified invariant envelope and peak demand or a replayable violating input, with uncertainty and timing assumptions.",
+      "distinguish": "Use `design-feedback-control` to construct a law and `analyze-dynamical-systems` to prove attraction.",
+      "terms": [
+        "disturbance rejection",
+        "actuator saturation",
+        "worst-case feedback delay",
+        "robust invariant set",
+        "controller safety margin"
+      ],
+      "exclude": "Choosing a new feedback gain is a controller design task.",
+      "instead": [
+        "design-feedback-control",
+        "analyze-dynamical-systems"
+      ],
+      "reopen": "Sensor latency can exceed the delay covered by the invariant set.",
+      "family": "Study feedback and regulation",
+      "cue": "disturbance bounds",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "verify-system-viability": {
+      "when": "From which states can a controller keep the system safe indefinitely?",
+      "evidence": "A controlled invariant region, a policy inside it and descending counterexamples outside it.",
+      "distinguish": "Use `verify-regulation` for a deadline under limited observation and `verify-robust-control` for a supplied law.",
+      "terms": [
+        "viability kernel",
+        "controlled invariant set",
+        "safety game",
+        "avoid failure forever",
+        "inevitable exit"
+      ],
+      "exclude": "Checking the disturbance tolerance of a supplied controller is a robustness question.",
+      "instead": [
+        "verify-robust-control",
+        "verify-regulation"
+      ],
+      "reopen": "The admissible control actions shrink or the disturbance set grows.",
+      "family": "Investigate interconnection and resilience",
+      "cue": "indefinite containment",
+      "assets": [
+        "check.py"
+      ]
+    },
+    "write-research-papers": {
+      "when": "Draft or restructure a scientific argument, abstract, figure narrative or theory paper around the evidence.",
+      "evidence": "A reader-facing draft with traceable claims, exhibits, competing interpretations and limitations.",
+      "distinguish": "Use `audit-paper-claims` to check support for existing text and `prepare-research-submissions` to assemble a venue-specific package.",
+      "terms": [
+        "draft a scientific abstract",
+        "structure a theory paper",
+        "rewrite the results section",
+        "explain a figure in a paper",
+        "organize a manuscript argument"
+      ],
+      "exclude": "Checking existing statements against their sources is a claim audit.",
+      "instead": [
+        "audit-paper-claims",
+        "prepare-research-submissions"
+      ],
+      "reopen": "A revised primary result changes the conclusion presented in the abstract.",
+      "family": "Review and publish research",
+      "cue": "manuscript argument",
+      "assets": []
+    }
+  },
+  "aliases": {
+    "comment-code": "enforce-lint-rules"
+  },
+  "facts": {
+    "source-coverage": {
+      "skill": "reconcile-data",
+      "question": "Do source identities, revisions or delivery counts need independent reconciliation?"
+    },
+    "reuse": {
+      "skill": "verify-incremental-computation",
+      "question": "Does this result reuse a cache, checkpoint or prior computation?"
+    },
+    "historical-prediction": {
+      "skill": "audit-data-exposure",
+      "question": "Does a prediction depend on what was knowable at the time?"
+    },
+    "holdout": {
+      "skill": "audit-data-exposure",
+      "question": "Could evaluation data have informed training or selection?"
+    },
+    "study-permission": {
+      "skill": "review-research-ethics",
+      "question": "Are study permissions or oversight at issue?"
+    },
+    "uncertain-send": {
+      "skill": "design-retries",
+      "question": "Could an external operation already have taken effect?"
+    },
+    "combined-acceptance": {
+      "skill": "gate-integration",
+      "question": "Is someone deciding whether to accept a combined change?"
+    },
+    "release-artifact": {
+      "skill": "qualify-release",
+      "question": "Is the shipped artifact or configuration being qualified?"
+    },
+    "measured-comparison": {
+      "skill": "measure-performance",
+      "question": "Is a decision based on measured speed, resource use or cost?"
+    },
+    "benchmark-validity": {
+      "skill": "validate-benchmarks",
+      "question": "Is the meaning of a benchmark score in question?"
+    },
+    "load-limit": {
+      "skill": "map-service-capacity",
+      "question": "Must we establish sustainable admission or capacity?"
+    },
+    "live-exposure": {
+      "skill": "evaluate-canary",
+      "question": "Is a decision about exposure on an existing live rollout required?"
+    },
+    "delegate": {
+      "skill": "coordinate-workers",
+      "question": "Are assignments being distributed or reconciled?"
+    },
+    "joint-promise": {
+      "skill": "compose-guarantees",
+      "question": "Do independently owned results have to establish one promise?"
+    },
+    "api-design": {
+      "skill": "design-interface",
+      "question": "Does an interface shape or recovery contract need to be settled?"
+    },
+    "shipped-source": {
+      "skill": "enforce-lint-rules",
+      "question": "Is first-party shipped source changing?"
+    },
+    "routing-change": {
+      "skill": "qualify-agent-workflows",
+      "question": "Is the task changing specialist selection or delegation policy?"
+    },
+    "shared-mutable-resource": {
+      "skill": null,
+      "question": "Will the assigned workers share mutable services, queues or storage?"
+    },
+    "mixed-versions": {
+      "skill": null,
+      "question": "Can versions coexist or must persisted records survive this boundary change?"
+    },
+    "retire-contract": {
+      "skill": null,
+      "question": "Does the interface decision include retirement of an old contract?"
+    },
+    "derived-claim": {
+      "skill": null,
+      "question": "Does the study claim depend on a cached result matching an independent rebuild?"
+    },
+    "publish-claim": {
+      "skill": null,
+      "question": "Will the result be used to support a manuscript claim?"
+    },
+    "statistical-selection": {
+      "skill": null,
+      "question": "Were multiple comparisons or repeated looks used to select this result?"
+    },
+    "interrupted-write": {
+      "skill": null,
+      "question": "Did a user-visible journey leave an uncertain write at the destination?"
+    },
+    "checked-approximation": {
+      "skill": null,
+      "question": "Could the proposed optimization change a numeric decision?"
+    },
+    "production-replacement": {
+      "skill": null,
+      "question": "Does the optimization replace a component with an existing observable contract?"
+    }
+  },
+  "companions": [
+    {
+      "source": "coordinate-workers",
+      "fact": "shared-mutable-resource",
+      "target": "isolate-workspaces"
+    },
+    {
+      "source": "design-interface",
+      "fact": "mixed-versions",
+      "target": "assess-impact"
+    },
+    {
+      "source": "migrate-interface",
+      "fact": "mixed-versions",
+      "target": "assess-impact"
+    },
+    {
+      "source": "design-interface",
+      "fact": "retire-contract",
+      "target": "migrate-interface"
+    },
+    {
+      "source": "audit-data-exposure",
+      "fact": "derived-claim",
+      "target": "verify-incremental-computation"
+    },
+    {
+      "source": "analyze-research-evidence",
+      "fact": "derived-claim",
+      "target": "verify-incremental-computation"
+    },
+    {
+      "source": "audit-data-exposure",
+      "fact": "publish-claim",
+      "target": "audit-paper-claims"
+    },
+    {
+      "source": "validate-benchmarks",
+      "fact": "publish-claim",
+      "target": "audit-paper-claims"
+    },
+    {
+      "source": "analyze-research-evidence",
+      "fact": "publish-claim",
+      "target": "audit-paper-claims"
+    },
+    {
+      "source": "measure-performance",
+      "fact": "publish-claim",
+      "target": "audit-paper-claims"
+    },
+    {
+      "source": "test-scaling-laws",
+      "fact": "statistical-selection",
+      "target": "control-statistical-error"
+    },
+    {
+      "source": "validate-benchmarks",
+      "fact": "statistical-selection",
+      "target": "control-statistical-error"
+    },
+    {
+      "source": "analyze-research-evidence",
+      "fact": "statistical-selection",
+      "target": "control-statistical-error"
+    },
+    {
+      "source": "verify-journey",
+      "fact": "interrupted-write",
+      "target": "design-retries"
+    },
+    {
+      "source": "optimize-kernels",
+      "fact": "checked-approximation",
+      "target": "verify-numerics"
+    },
+    {
+      "source": "design-algorithms",
+      "fact": "checked-approximation",
+      "target": "verify-numerics"
+    },
+    {
+      "source": "optimize-kernels",
+      "fact": "production-replacement",
+      "target": "check-refinement"
+    },
+    {
+      "source": "design-algorithms",
+      "fact": "production-replacement",
+      "target": "check-refinement"
+    }
+  ],
+  "before": [
+    {
+      "first": "reconcile-data",
+      "then": "verify-incremental-computation"
+    },
+    {
+      "first": "audit-data-exposure",
+      "then": "verify-incremental-computation"
+    },
+    {
+      "first": "verify-incremental-computation",
+      "then": "measure-performance"
+    },
+    {
+      "first": "validate-benchmarks",
+      "then": "measure-performance"
+    },
+    {
+      "first": "verify-numerics",
+      "then": "measure-performance"
+    },
+    {
+      "first": "audit-data-exposure",
+      "then": "validate-benchmarks"
+    },
+    {
+      "first": "compose-guarantees",
+      "then": "coordinate-workers"
+    },
+    {
+      "first": "isolate-workspaces",
+      "then": "coordinate-workers"
+    },
+    {
+      "first": "design-interface",
+      "then": "coordinate-workers"
+    },
+    {
+      "first": "assess-impact",
+      "then": "migrate-interface"
+    },
+    {
+      "first": "design-retries",
+      "then": "gate-integration"
+    },
+    {
+      "first": "coordinate-workers",
+      "then": "gate-integration"
+    },
+    {
+      "first": "measure-performance",
+      "then": "gate-integration"
+    },
+    {
+      "first": "gate-integration",
+      "then": "qualify-release"
+    },
+    {
+      "first": "qualify-release",
+      "then": "evaluate-canary"
+    },
+    {
+      "first": "control-statistical-error",
+      "then": "analyze-research-evidence"
+    },
+    {
+      "first": "analyze-research-evidence",
+      "then": "audit-paper-claims"
+    },
+    {
+      "first": "measure-performance",
+      "then": "audit-paper-claims"
+    }
+  ],
+  "startup": {
+    "Study governance and publication": [
+      "review-research-ethics",
+      "challenge-research",
+      "write-research-papers",
+      "audit-paper-claims",
+      "prepare-research-submissions"
+    ],
+    "ML evaluation": [
+      "study-training-dynamics",
+      "test-scaling-laws",
+      "test-model-mechanisms",
+      "validate-benchmarks",
+      "evaluate-reasoning-agents"
+    ],
+    "Learning methods": [
+      "design-representations",
+      "study-generative-models",
+      "study-post-training",
+      "study-data-value"
+    ],
+    "Inference and transfer": [
+      "identify-causal-effects",
+      "evaluate-sequential-decisions",
+      "stress-test-generalization",
+      "validate-scientific-ml"
+    ],
+    "Mathematical physics": [
+      "prove-uniform-bounds",
+      "analyze-quantum-spectra"
+    ],
+    "Reconstruction": [
+      "calibrate-lattice-models",
+      "audit-fermion-algebra",
+      "check-field-reconstruction",
+      "identify-quantum-subsystems"
+    ],
+    "Limits": [
+      "control-renormalization-flows",
+      "establish-continuum-limits",
+      "test-emergent-geometry"
+    ],
+    "Proof and computation": [
+      "formalize-mathematics",
+      "perform-symbolic-computation",
+      "solve-constraints",
+      "verify-exhaustive-search",
+      "certify-optimization"
+    ],
+    "Quantitative checks": [
+      "certify-numerical-computation",
+      "analyze-dynamical-systems",
+      "verify-differential-equations",
+      "verify-computational-models",
+      "control-statistical-error"
+    ],
+    "Cybernetics": [
+      "identify-system-dynamics",
+      "verify-regulation",
+      "design-feedback-control",
+      "verify-robust-control"
+    ],
+    "Interacting systems": [
+      "model-agent-interactions",
+      "analyze-interaction-networks",
+      "verify-coarse-graining",
+      "analyze-collective-dynamics"
+    ],
+    "Resilience": [
+      "compose-dynamical-systems",
+      "analyze-stochastic-dynamics",
+      "trace-cascades",
+      "verify-system-viability"
+    ],
+    "Adaptation": [
+      "study-adaptive-systems",
+      "study-evolutionary-dynamics",
+      "analyze-strategic-interactions",
+      "study-observer-effects"
+    ],
+    "Organization across scales": [
+      "measure-predictive-complexity",
+      "test-emergent-mechanisms",
+      "test-critical-phenomena",
+      "analyze-nonequilibrium-systems"
+    ],
+    "Theory": [
+      "develop-learning-theory",
+      "validate-probabilistic-inference",
+      "apply-information-theory",
+      "prove-complexity-bounds",
+      "discover-conjectures"
+    ],
+    "Derived data": [
+      "reconcile-data",
+      "verify-incremental-computation"
+    ],
+    "Systems engineering": [
+      "verify-memory-safety",
+      "verify-atomics",
+      "verify-failure-atomicity",
+      "enforce-authority",
+      "protect-data-flow",
+      "design-algorithms",
+      "verify-numerics",
+      "optimize-kernels"
+    ]
+  }
+}

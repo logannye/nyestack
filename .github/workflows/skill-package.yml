@@ -37,6 +37,8 @@ jobs:
           set -euo pipefail
           git ls-files -z -- 'skills/*.py' 'examples/*.py' |
             xargs -0 python3 -B skills/engineering-mode/scripts/lint_source.py --
+      - name: Check the decision registry and generated discovery views
+        run: python3 -IB skills/engineering-mode/scripts/registry.py check
       - name: Run the repository unit tests
         run: |
           command -v lsof
@@ -122,6 +124,7 @@ jobs:
             python3 -IB "$GITHUB_WORKSPACE/tests/test_interaction_workflow.py" --skills "$HOME/$client/skills"
             python3 -IB "$GITHUB_WORKSPACE/tests/test_resilience_workflow.py" --skills "$HOME/$client/skills"
             python3 -IB "$GITHUB_WORKSPACE/tests/test_adaptation_workflow.py" --skills "$HOME/$client/skills"
+            python3 -IB "$GITHUB_WORKSPACE/tests/routing/test_planner.py" --skills "$HOME/$client/skills"
             python3 -IB "$GITHUB_WORKSPACE/tests/routing/test_qualification.py" --skills "$HOME/$client/skills"
             python3 -IB "$GITHUB_WORKSPACE/tests/test_organization_workflow.py" --skills "$HOME/$client/skills"
             python3 -IB "$GITHUB_WORKSPACE/tests/test_science_workflow.py" --skills "$HOME/$client/skills"
