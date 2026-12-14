@@ -15,6 +15,8 @@ Start with the smallest assertion that would change the decision. Protect it bef
 | Does the residual bound the actual solution error? | [verify-differential-equations](../../verify-differential-equations/SKILL.md) · polynomial candidates for a one-dimensional Dirichlet Poisson problem |
 | What outcomes can this model produce under all allowed choices? | [verify-computational-models](../../verify-computational-models/SKILL.md) · finite-state probability of ever hitting a target by a deadline |
 
+For [feedback and regulation](cybernetics.md), choose among four further specialists. Replay a single problem here or use `loop` to give them one shared system. Ordinary bundles may intentionally compare different systems.
+
 ## Replay a certificate
 
 Install engineering-mode and each selected specialist together from the same revision. For a one-off check, use the command in the specialist’s guide. The following example uses a global Codex installation.

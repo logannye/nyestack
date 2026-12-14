@@ -133,6 +133,7 @@ class SkillRoutesTests(unittest.TestCase):
                      "test-model-mechanisms", "validate-benchmarks", "evaluate-reasoning-agents",
                      "develop-learning-theory", "validate-probabilistic-inference", "apply-information-theory",
                      "prove-complexity-bounds", "discover-conjectures",
+                     "identify-system-dynamics", "verify-regulation", "design-feedback-control", "verify-robust-control",
                      "formalize-mathematics", "solve-constraints", "certify-optimization",
                      "certify-numerical-computation", "perform-symbolic-computation",
                      "control-statistical-error", "verify-exhaustive-search", "analyze-dynamical-systems",
@@ -154,6 +155,10 @@ class SkillRoutesTests(unittest.TestCase):
         """An agent comparing these common cases can find the neighboring guide by exact name."""
         idx = json.loads(INDEX.read_text(), object_pairs_hook=unique_object)
         pairs = [
+            ("identify-system-dynamics", "analyze-dynamical-systems"),
+            ("verify-regulation", "apply-information-theory"),
+            ("design-feedback-control", "verify-robust-control"),
+            ("verify-robust-control", "design-feedback-control"),
             ("formalize-mathematics", "verify-contracts"),
             ("certify-numerical-computation", "verify-numerics"),
             ("verify-exhaustive-search", "solve-constraints"),

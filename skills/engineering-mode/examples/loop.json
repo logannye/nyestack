@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "system": {
+    "version": 1, "kind": "linear",
+    "A": [["3/2"]], "B": [[1]], "C": [[1]], "K": [[1]],
+    "delay": 0, "state": [2], "action": [3],
+    "noise": ["1/8"], "disturbance": ["1/4"]
+  },
+  "checks": [
+    {
+      "id": "plant", "skill": "identify-system-dynamics",
+      "claim": {
+        "samples": [{"x": [1], "u": [-1], "next": ["1/2"]}, {"x": [0], "u": [1], "next": [1]}],
+        "fit": "unique", "observable": true, "reachable": true
+      }
+    },
+    {
+      "id": "signals", "skill": "verify-regulation",
+      "claim": {
+        "cases": [{"x": [2], "v": [0]}, {"x": [-2], "v": [0]}],
+        "menu": [[-2], [2]], "possible": true
+      }
+    },
+    {
+      "id": "law", "skill": "design-feedback-control",
+      "claim": {"mode": "verify", "target": [["1/2"]]}
+    },
+    {
+      "id": "limits", "skill": "verify-robust-control",
+      "claim": {"invariant": true, "vertices": [{"A": [["7/4"]], "B": [[1]]}]}
+    }
+  ]
+}

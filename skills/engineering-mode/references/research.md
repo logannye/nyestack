@@ -102,6 +102,17 @@ When the claim itself is unknown, [search and challenge candidate statements](..
 
 Choose by the conclusion that needs support. A result that is optimal for a relaxed problem can still be unattainable for the original one. The [science runner](science.md) checks a frozen roster of claims and their evidence. Verify the mathematical links between them separately. For a reported experimental gain, audit every look across the entire family before allowing a confirmatory claim.
 
+## Cybernetics and feedback
+
+| Question | Specialist | Carry forward |
+|---|---|---|
+| What dynamics can the measurements distinguish? | `identify-system-dynamics` | A fit, competing models, structural ranks and a separating observation or unresolved uncertainty. |
+| Can any policy succeed with these signals and actions? | `verify-regulation` | A policy or an obstruction over indistinguishable situations and the precise horizon. |
+| Which feedback produces the requested dynamics? | `design-feedback-control` | A gain or impossibility certificate and a separate check of the actual nominal loop. |
+| Can a fixed controller keep its promises under uncertainty? | `verify-robust-control` | An invariant region with worst-case demand or a legal disturbance that breaks a bound. |
+
+Follow the [same system through four checks](cybernetics.md). A measured response under one feedback law may conceal the plant. A policy that succeeds on a finite menu can still miss a limit outside the sampled cases. Use `evaluate-sequential-decisions` for policy value, `analyze-dynamical-systems` for attraction and `verify-computational-models` for probabilistic reachability.
+
 ## Keep a shared history
 
 Reuse the project tracker and artifact store. Connect the research question and prior work to a versioned protocol, input and exposure history, run assignments and attempts, independent evidence and manuscript claims. Record deviations and negative findings. Limit access to permitted evidence. Verify rights, oversight and human responsibilities before using data, running studies or releasing artifacts.

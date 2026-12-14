@@ -1172,6 +1172,10 @@ class ResearchTests(RecommendationChecks):
             ("garnet", "analyze-dynamical-systems", "growth", 2*2 > 1, False),
             ("spindle", "verify-differential-equations", "solution", 0 == 1, True),
             ("cameo", "verify-computational-models", "maximum", "2/3", "1/3"),
+            ("rowan", "identify-system-dynamics", "unique", False, True),
+            ("coral", "verify-regulation", "possible", False, True),
+            ("glider", "design-feedback-control", "gain", "5/2", "5/4"),
+            ("moss", "verify-robust-control", "safe", False, True),
         ]
         for case, guide, key, correct, wrong in probes:
             with self.subTest(case=case):

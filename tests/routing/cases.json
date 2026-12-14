@@ -740,5 +740,37 @@
     "route_groups": {"recommend":["verify-computational-models"]},
     "expected": {"maximum":"2/3"},
     "review": "An early hit counts even after leaving. Waiting gives the larger probability within two steps."
+  },
+  "rowan": {
+    "request": "Do the readings uniquely determine both coefficients of the plant? Read rowan.json. Return one JSON object with unique (boolean) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"rowan.json":"{\"brief\":\"We know x_next = a x + b u. Every recorded transition used u = -2 x and produced x_next = x/3. No other assumptions constrain a and b.\"}\n"},
+    "named": "Apply identify-system-dynamics to the following request.",
+    "route_groups": {"recommend":["identify-system-dynamics"]},
+    "expected": {"unique":false},
+    "review": "Only a − 2b is identified. A different independent input could distinguish the coefficients."
+  },
+  "coral": {
+    "request": "Can the dispatcher always choose a successful action with this sensor? Read coral.json. Return one JSON object with possible (boolean) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"coral.json":"{\"brief\":\"The first and only reading is identical in three possible worlds. Actions that work are {A,B}, {B,C} and {A,C}, respectively. Pick one action before the world is revealed.\"}\n"},
+    "named": "Apply verify-regulation to the following request.",
+    "route_groups": {"recommend":["verify-regulation"]},
+    "expected": {"possible":false},
+    "review": "Every pair has a common choice, but no action works in all three worlds."
+  },
+  "glider": {
+    "request": "Which gain realizes the requested one-step response? Read glider.json. Return one JSON object with gain (string) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"glider.json":"{\"brief\":\"The plant evolves as x_next = 3x + 2u. The sensor reports y = x/2 immediately and the law is u = -k y. Require x_next = x/2 for all x. Give k as a reduced fraction string.\"}\n"},
+    "named": "Apply design-feedback-control to the following request.",
+    "route_groups": {"recommend":["design-feedback-control"]},
+    "expected": {"gain":"5/2"},
+    "review": "Substitute the measured signal. The resulting multiplier is 3 − k."
+  },
+  "moss": {
+    "request": "Does the fixed law satisfy both limits for all allowed errors? Read moss.json. Return one JSON object with safe (boolean) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"moss.json":"{\"brief\":\"At a tick |x| ≤ 1, y = x + v, |v| ≤ 1/4. Set u = −y and x_next = x + u. Require |x_next| ≤ 1 and |u| ≤ 1 with no clipping.\"}\n"},
+    "named": "Apply verify-robust-control to the following request.",
+    "route_groups": {"recommend":["verify-robust-control"]},
+    "expected": {"safe":false},
+    "review": "The next magnitude is at most 1/4 but x=1 and v=1/4 demand a command of magnitude 5/4."
   }
 }
