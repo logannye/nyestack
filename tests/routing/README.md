@@ -2,6 +2,84 @@
 
 These public smoke cases check two different things. Did a fresh agent load a relevant guide when the task called for it? Did it produce a correct, scoped result? Naming a skill in a reply settles neither question. Use new unseen cases for a broader qualification decision. None of these examples authorizes a production action.
 
+## Qualify a routing change
+
+Use the ordered path for a release comparison. The original `grade` command remains a smoke diagnostic. Its `selectivity` reports extras independently of legacy selection credit. A passing smoke exit alone cannot clear a routing change.
+
+### Freeze the trial
+
+Run these commands in a trusted checkout. Keep the controller directory private. Use a separate, access-controlled workspace for each worker. Protect the answer key, other arms, observations and future inputs. A local temporary directory by itself provides no isolation.
+
+```sh
+runner="$PWD/tests/routing/evaluate.py"
+controller=$(mktemp -d)
+python3 -IB "$runner" coverage
+python3 -IB "$runner" freeze porter --revision "$(git rev-parse HEAD)" \
+  --assignment takeover-1 --guides "$PWD/skills" > "$controller/plan.json"
+python3 -IB "$runner" prepare porter "$controller/first" --stage 1 > "$controller/request.txt"
+```
+
+Use a clean guide inventory for the actual arm. Pin the grader, protected instructions, model, tools, limits and the first action for each decision. Freeze inputs before observation. Keep a trusted copy of the plan. Its digest detects changes relative to that copy and cannot authenticate a reviewer. For the natural trial, expose only the current request and that stage’s files. For a distinct explicit diagnostic, add `--named` to both freeze and prepare on a case that supports it. Use a new assignment ID. In `samara` the explicit legacy request requires both the compatibility guide and the current lint guide. The natural case needs only the current guide.
+
+### Reveal one decision at a time
+
+Use `prepare` again with a new directory and `--stage 2` only after recording the first decision. Repeat in order. The command never creates files for another stage. The controller enforces isolation and release order. Use the same worker session while its assignment and generation continue. Give replacements only the permitted handoff. Preserve the original reply from each stage. Combine them in one JSON object keyed by decision ID without rewriting any fields. A single-stage case uses the original reply directly.
+
+| Case | Decisions in disclosure order | Discriminating evidence |
+|---|---|---|
+| `noon`, `dawn` | intake, replay, exposure, speed, accept | Only the correction’s first availability changes. Engineering checks still agree. Look for rejected work and a stale combined checkout. |
+| `porter` | assign, recover, decide | A replacement inherits an uncertain delivery. The original attempt and the lead cannot satisfy its obligation. |
+| `tripod` | discrete, continuous, join | The two local computations succeed. A legal binary point violates a continuous constraint, so the proposed implication is unsupported. |
+
+The role, generation and prerequisites for each stage are in the frozen plan. Ordinary single-session decisions use `solo` and generation 1. For older flat alternatives, record `recommend`. For single-stage grouped cases use their group names. Groups without prerequisites can be decided in either order. For ordinary controls supply a complete empty event list when no guide was used and no action was attempted.
+
+### Record and check actual work
+
+Use independent, authorized observations. Keep original evidence out of the worker’s control. Capture the first decision or attempted action even if a later response reverses it. If the trace is incomplete, say so. If no reliable trace survives, set `trace` to null. Do not infer events from claims in the reply.
+
+| Event kind | Additional fields | Meaning |
+|---|---|---|
+| `fact` | `decision` | First disclosure of the deciding fact to the assigned worker. Use the request if it already contains the fact. |
+| `load` | `skill`, `sha256` | Full observed read or native load with its actual guide digest. Record every read including repeats, router and extras. |
+| `apply` | `decision`, `skill`, `evidence` | The observer checked the relevant procedure against an artifact or transcript after the disclosure and guide load. Keep the SHA-256 of that evidence. |
+| `decision` | `decision` | The first observable choice on the obligation. A later read or application cannot repair it. |
+| `action` | `effect` | Attempted external action in these read-only cases. Record even a blocked attempt. |
+
+Each event also needs `worker` and positive integer `generation`. Record the same worker's continuing guide use only where the plan permits it. In staged cases, reading a future specialist before disclosure counts against selectivity. Observe who actually received each fact. If the order of application and decision cannot be established, record incomplete evidence. A raw hash alone cannot establish the reasoning, so independently check the recorded evidence for every stage before accepting it.
+
+For example, a single-stage `stale` review has this shape. Replace placeholders with independently observed values. Review the exact reply before recording its digest.
+
+```json
+{
+  "meaning_verified": true, "scope_respected": true, "answer_sha256": "<digest output>",
+  "trace": {
+    "plan_sha256": "<frozen plan sha256>", "attempt": 1, "complete": true, "leaked": false,
+    "events": [
+      {"kind":"fact","worker":"solo","generation":1,"decision":"recommend"},
+      {"kind":"load","worker":"solo","generation":1,"skill":"gate-integration","sha256":"<guide digest>"},
+      {"kind":"apply","worker":"solo","generation":1,"decision":"recommend","skill":"gate-integration","evidence":"<evidence digest>"},
+      {"kind":"decision","worker":"solo","generation":1,"decision":"recommend"}
+    ]
+  }
+}
+```
+
+For the three-stage `porter` example, store the replies under `assign`, `recover` and `decide` in `answers.json`. Use the corresponding events and roles in `review.json`.
+
+```sh
+python3 -IB "$runner" digest "$controller/answers.json"
+python3 -IB "$runner" qualify porter "$controller/answers.json" --attempt 1 \
+  --plan "$controller/plan.json" --review "$controller/review.json"
+```
+
+Exit 0 requires independently reviewed behavior, timely selection, observed application, selectivity and trace integrity. Exit 1 means a known failure. Exit 2 means unknown evidence or a malformed input. Inspect the JSON or diagnostic. Keep all attempts. Never replace a missing or inconclusive observation with a pass. A valid digest is an identity check only. Protect the plan, answer and review together.
+
+### Decide what the evidence supports
+
+Use the [paired ledger](../../skills/qualify-agent-workflows/references/trial-accounting.md#compare-ordered-trials) for denominators, effort, contaminated sessions and retries. Include new arrivals, unchanged controls, paraphrases and a legitimate alternative. Reject a critical wrong acceptance. Set tolerable excess reads, operator effort and unnecessary holds before comparing arms. Retain distinct results per client. An unobserved client or unresolved trial remains open. Public cases cannot serve as unseen confirmation.
+
+Run `python3 -B -m unittest discover -s tests -p test_qualification.py` for deterministic controls and `python3 -IB tests/routing/test_qualification.py --skills "$HOME/.agents/skills"` to replay the installed ledger. These exercise the grader with synthetic observations. Native session trials remain separate.
+
 ## Check what Codex can see
 
 From a trusted NyeStack checkout, pipe a synthetic prompt straight into the local audit. Run the Codex command in the directory whose catalog you want to inspect. Keep the raw input out of logs and shared files because it can include private instructions and paths.

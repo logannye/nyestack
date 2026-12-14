@@ -336,6 +336,10 @@ class SkillGateTests(unittest.TestCase):
         self.policy = release / ".nyestack" / "skill-policy.json"
         self.guides = release / "skills"
         for path, names in [
+            ("skills/qualify-agent-workflows/scripts/route_trials.py",
+             ["enforce-lint-rules", "qualify-agent-workflows", "qualify-release"]),
+            ("tests/routing/cases.json", ["qualify-agent-workflows", "test-contract"]),
+            ("tests/test_workflow_trials.py", ["qualify-agent-workflows"]),
             ("skills/engineering-mode/scripts/science.py",
              ["certify-results", "enforce-lint-rules", "qualify-release", "test-contract"]),
             ("skills/formalize-mathematics/scripts/export_lean.py",
@@ -431,12 +435,13 @@ class SkillGateTests(unittest.TestCase):
                 self.file("README.md", doc)
                 self.file(route, json.dumps(rows))
                 self.git("add", ".")
-                head = self.commit("Check distribution\n\n" + self.note("qualify-release", "test-contract"))
+                notes = self.note("qualify-release", "test-contract", "qualify-agent-workflows")
+                head = self.commit("Check distribution\n\n" + notes)
                 accepted = self.call(*self.scope("check", head), "--head", head)
                 self.assertEqual(accepted.returncode == 0, allowed, accepted.stdout + accepted.stderr)
                 if allowed:
                     observed = json.loads(accepted.stdout)["observations"]
-                    self.assertEqual(set(observed), {"route-index", "skill-catalog"})
+                    self.assertEqual(set(observed), {"route-index", "skill-catalog", "handoff"})
 
     def test_semantic_assignment_on_unmatched_paths_is_mandatory(self):
         """An assigned recovery decision keeps its skill even when the change only touches documentation."""
