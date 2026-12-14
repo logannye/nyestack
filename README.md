@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 139 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 143 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
 
@@ -109,7 +109,7 @@ The skills CLI requires Node.js 22.20 or later and Git. Choose a personal instal
 
 ### Install globally for Codex and Claude Code
 
-Run this once to install all 139 skills for both agents. Rerun it to update the collection from GitHub.
+Run this once to install all 143 skills for both agents. Rerun it to update the collection from GitHub.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
@@ -472,6 +472,22 @@ python3 -IB skills/engineering-mode/scripts/science.py resilience \
 ```sh
 python3 -IB skills/engineering-mode/scripts/science.py adaptation \
   skills/engineering-mode/examples/adaptation.json skills/engineering-mode/examples/outcomes.json
+```
+
+### Investigate organization across scales
+
+| Skill | Question |
+|---|---|
+| [measure-predictive-complexity](skills/measure-predictive-complexity/SKILL.md) | Which histories predict different futures? |
+| [test-emergent-mechanisms](skills/test-emergent-mechanisms/SKILL.md) | Which interaction can explain an emergent pattern? |
+| [test-critical-phenomena](skills/test-critical-phenomena/SKILL.md) | Does a sharp threshold persist across sizes and sweep protocols? |
+| [analyze-nonequilibrium-systems](skills/analyze-nonequilibrium-systems/SKILL.md) | Does a stationary system carry hidden currents? |
+
+[Replay a three-site ring](skills/engineering-mode/references/organization.md) from the repository root. A binary sensor distinguishes two next-step forecasts while hiding a steady clockwise current. Giving the third site its own label reveals the current without changing the dynamics.
+
+```sh
+python3 -IB skills/engineering-mode/scripts/science.py organization \
+  skills/engineering-mode/examples/organization.json skills/engineering-mode/examples/sweeps.json
 ```
 
 ### Check low-level behavior

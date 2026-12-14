@@ -146,6 +146,17 @@ Follow the [delayed review queue](resilience.md) from a local shock through the 
 
 Follow [one evaluation through two rounds](adaptation.md). A team can reach an equilibrium at every step while the independent outcome deteriorates. Keep the behavior rule, audit and ancestry records distinct.
 
+## Organization across scales
+
+| Question | Specialist | Carry forward |
+|---|---|---|
+| Which histories predict different futures? | `measure-predictive-complexity` | Supported histories, exact forecast classes and a separating continuation at a stated horizon. |
+| Which interaction can explain an emergent pattern? | `test-emergent-mechanisms` | Matched removal and restoration, a common driver and a discriminating intervention. |
+| Does a sharp threshold persist across sizes and sweep protocols? | `test-critical-phenomena` | Reserved-size forecasts, a smooth rival, settling and reverse-sweep checks. |
+| Does a stationary system carry hidden currents? | `analyze-nonequilibrium-systems` | State and sensor pair fluxes, balance residuals and a reversal witness. |
+
+Follow a [three-site ring](organization.md) from a reserved-size sweep to competing explanations and two different sensors. The binary sensor distinguishes two forecasts while concealing every one-step current.
+
 ## Keep a shared history
 
 Reuse the project tracker and artifact store. Connect the research question and prior work to a versioned protocol, input and exposure history, run assignments and attempts, independent evidence and manuscript claims. Record deviations and negative findings. Limit access to permitted evidence. Verify rights, oversight and human responsibilities before using data, running studies or releasing artifacts.

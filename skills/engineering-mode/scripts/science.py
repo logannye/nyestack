@@ -36,7 +36,14 @@ ADAPTATION = {
     "analyze-strategic-interactions": "unilateral deviations and social welfare in a finite game",
     "study-observer-effects": "hidden and disclosed rule orbits and independent outcomes",
 }
+ORGANIZATION = {
+    "measure-predictive-complexity": "finite histories grouped by conditional word laws",
+    "test-emergent-mechanisms": "matched interaction, removal, restoration and common drive",
+    "test-critical-phenomena": "held-out finite-size forecasts and sweep sensitivity",
+    "analyze-nonequilibrium-systems": "stationarity, probability currents and detailed balance",
+}
 KINDS = {
+    **ORGANIZATION,
     **ADAPTATION,
     **RESILIENCE,
     **CYBERNETICS,
@@ -141,7 +148,7 @@ def replay(skill, problem, evidence):
     if not isinstance(skill, str) or skill not in KINDS:
         raise ValueError("skill: choose a supported science checker from --help")
     identity = {}
-    if skill in CYBERNETICS or skill in INTERACTIONS or skill in RESILIENCE or skill in ADAPTATION:
+    if any(skill in family for family in (CYBERNETICS, INTERACTIONS, RESILIENCE, ADAPTATION, ORGANIZATION)):
         fields(problem, "problem", "system", "claim")
         if not isinstance(problem["system"], dict):
             raise ValueError("problem.system: supply the versioned system object")
@@ -269,7 +276,7 @@ def network(plan, evidence):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("skill", choices=[*KINDS, "bundle", "loop", "network", "resilience", "adaptation"])
+    parser.add_argument("skill", choices=[*KINDS, "bundle", "loop", "network", "resilience", "adaptation", "organization"])
     parser.add_argument("problem", type=Path, help="frozen claim or bundle plan (JSON)")
     parser.add_argument("evidence", type=Path, help="witness or evidence by check ID (JSON)")
     parser.add_argument("--expect", action="append", help="require this independently saved problem SHA-256")
@@ -288,7 +295,7 @@ def main():
         result = loop(problem, evidence)
     elif args.skill == "network":
         result = network(problem, evidence)
-    elif args.skill in ("resilience", "adaptation"):
+    elif args.skill in ("resilience", "adaptation", "organization"):
         digest = load_model(args.skill)
         result = sys.modules[args.skill].study(problem, evidence)
         result["study_sha256"] = digest

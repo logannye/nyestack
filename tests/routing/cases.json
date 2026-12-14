@@ -868,5 +868,37 @@
     "route_groups": {"recommend":["study-observer-effects"]},
     "expected": {"settles":false},
     "review": "Disclosed responses alternate X and Y. Only the hidden policy keeps eliciting X."
+  },
+  "pewter": {
+    "request": "How many predictive classes of supported one-bit histories are there? Read pewter.json. Return one JSON object with classes (string) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"pewter.json":"{\"brief\":\"A fair initial bit is followed by strict alternation. Two histories are equivalent if the next bit has the same conditional distribution. Reply with an integer string.\"}\n"},
+    "named": "Apply measure-predictive-complexity to the following request.",
+    "route_groups": {"recommend":["measure-predictive-complexity"]},
+    "expected": {"classes":"2"},
+    "review": "Zero predicts one with certainty and one predicts zero."
+  },
+  "dahlia": {
+    "request": "Does observed synchrony identify copying as the unique mechanism? Read dahlia.json. Return one JSON object with identified (boolean) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"dahlia.json":"{\"brief\":\"One pair copies the first choice. Another responds separately to the same fair binary signal. Both pairs show 00 and 11 equally often and no discordance. There are no interventions.\"}\n"},
+    "named": "Apply test-emergent-mechanisms to the following request.",
+    "route_groups": {"recommend":["test-emergent-mechanisms"]},
+    "expected": {"identified":false},
+    "review": "Both mechanisms give the same joint law. Change the first choice while fixing the signal to separate them."
+  },
+  "velvet": {
+    "request": "Has a singular transition been established? Read velvet.json. Return one JSON object with established (boolean) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"velvet.json":"{\"brief\":\"Three system sizes show an increasingly steep order parameter curve. The data cover only a finite grid and there is no limit argument or comparison to a smooth crossover.\"}\n"},
+    "named": "Apply test-critical-phenomena to the following request.",
+    "route_groups": {"recommend":["test-critical-phenomena"]},
+    "expected": {"established":false},
+    "review": "Steep finite curves alone leave a smooth crossover possible."
+  },
+  "thistle": {
+    "request": "Does this steady process satisfy detailed balance? Read thistle.json. Return one JSON object with balanced (boolean) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"thistle.json":"{\"brief\":\"Three states each have stationary probability one third. At each step move clockwise with probability three quarters, otherwise counterclockwise. Use ordinary reversal.\"}\n"},
+    "named": "Apply analyze-nonequilibrium-systems to the following request.",
+    "route_groups": {"recommend":["analyze-nonequilibrium-systems"]},
+    "expected": {"balanced":false},
+    "review": "A clockwise edge carries one quarter forward against one twelfth backward."
   }
 }

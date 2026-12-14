@@ -23,6 +23,8 @@ For [interconnection and resilience](resilience.md), use `resilience` to constru
 
 For [adaptation and incentives](adaptation.md), use `adaptation` to compare hidden and disclosed rules. Check the joint updates, deviations and population change against an independent outcome.
 
+For [organization across scales](organization.md), use `organization` to connect the held-out sweep to a moving pair, its competing mechanisms and the currents visible through a sensor.
+
 ## Replay a certificate
 
 Install engineering-mode and each selected specialist together from the same revision. For a one-off check, use the command in the specialist’s guide. The following example uses a global Codex installation.

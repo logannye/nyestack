@@ -1188,6 +1188,10 @@ class ResearchTests(RecommendationChecks):
             ("flax", "study-evolutionary-dynamics", "between", "-3", "-1"),
             ("marble", "analyze-strategic-interactions", "profitable", False, True),
             ("teapot", "study-observer-effects", "settles", False, True),
+            ("pewter", "measure-predictive-complexity", "classes", "2", "1"),
+            ("dahlia", "test-emergent-mechanisms", "identified", False, True),
+            ("velvet", "test-critical-phenomena", "established", False, True),
+            ("thistle", "analyze-nonequilibrium-systems", "balanced", False, True),
         ]
         for case, guide, key, correct, wrong in probes:
             with self.subTest(case=case):

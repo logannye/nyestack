@@ -88,7 +88,9 @@
         "skills/verify-system-viability/references/Viability.lean",
         "tests/check_viability.py",
         "skills/study-evolutionary-dynamics/references/Attribution.lean",
-        "tests/check_attribution.py"
+        "tests/check_attribution.py",
+        "skills/analyze-nonequilibrium-systems/references/Currents.lean",
+        "tests/check_currents.py"
       ],
       "check": "handoff"
     },
@@ -131,7 +133,9 @@
         "skills/engineering-mode/scripts/resilience.py",
         "tests/test_resilience_workflow.py",
         "skills/engineering-mode/scripts/adaptation.py",
-        "tests/test_adaptation_workflow.py"
+        "tests/test_adaptation_workflow.py",
+        "skills/engineering-mode/scripts/organization.py",
+        "tests/test_organization_workflow.py"
       ],
       "check": "handoff"
     },
@@ -667,7 +671,9 @@
         "skills/engineering-mode/scripts/resilience.py",
         "tests/test_resilience*.py",
         "skills/engineering-mode/scripts/adaptation.py",
-        "tests/test_adaptation*.py"
+        "tests/test_adaptation*.py",
+        "skills/engineering-mode/scripts/organization.py",
+        "tests/test_organization*.py"
       ],
       "check": "handoff"
     },
@@ -895,6 +901,63 @@
         "skills/engineering-mode/examples/adaptation.json",
         "skills/engineering-mode/examples/adaptation-study.json",
         "skills/engineering-mode/examples/outcomes.json"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "measure-predictive-complexity",
+      "paths": [
+        "skills/measure-predictive-complexity/*",
+        "tests/test_organization_prediction.py",
+        "skills/engineering-mode/scripts/organization.py",
+        "skills/engineering-mode/references/organization.md",
+        "tests/test_organization_workflow.py",
+        "skills/engineering-mode/examples/organization.json",
+        "skills/engineering-mode/examples/organization-study.json",
+        "skills/engineering-mode/examples/sweeps.json"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "test-emergent-mechanisms",
+      "paths": [
+        "skills/test-emergent-mechanisms/*",
+        "tests/test_organization_mechanism.py",
+        "skills/engineering-mode/scripts/organization.py",
+        "skills/engineering-mode/references/organization.md",
+        "tests/test_organization_workflow.py",
+        "skills/engineering-mode/examples/organization.json",
+        "skills/engineering-mode/examples/organization-study.json",
+        "skills/engineering-mode/examples/sweeps.json"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "test-critical-phenomena",
+      "paths": [
+        "skills/test-critical-phenomena/*",
+        "tests/test_organization_critical.py",
+        "skills/engineering-mode/scripts/organization.py",
+        "skills/engineering-mode/references/organization.md",
+        "tests/test_organization_workflow.py",
+        "skills/engineering-mode/examples/organization.json",
+        "skills/engineering-mode/examples/organization-study.json",
+        "skills/engineering-mode/examples/sweeps.json"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "analyze-nonequilibrium-systems",
+      "paths": [
+        "skills/analyze-nonequilibrium-systems/*",
+        "tests/test_organization_currents.py",
+        "skills/engineering-mode/scripts/organization.py",
+        "skills/engineering-mode/references/organization.md",
+        "tests/test_organization_workflow.py",
+        "skills/engineering-mode/examples/organization.json",
+        "skills/engineering-mode/examples/organization-study.json",
+        "skills/engineering-mode/examples/sweeps.json",
+        "tests/check_currents.py"
       ],
       "check": "handoff"
     }

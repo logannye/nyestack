@@ -7,7 +7,7 @@
   "analyze-collective-dynamics": {
     "when": "How likely is the population to reach and maintain agreement?",
     "evidence": "An observable, a horizon and separate probabilities for entry, endpoint and persistence.",
-    "distinguish": "Use `verify-computational-models` for general reachability and `coordinate-workers` for operational assignments. Use `study-evolutionary-dynamics` for lineage replacement."
+    "distinguish": "Use `verify-computational-models` for general reachability and `coordinate-workers` for operational assignments. Use `study-evolutionary-dynamics` for lineage replacement. Use `test-emergent-mechanisms` for rival explanations of collective patterns."
   },
   "analyze-dynamical-systems": {
     "when": "Establish stability, invariance or failure under repeated or continuous dynamics.",
@@ -18,6 +18,11 @@
     "when": "Which signals could reach a participant in time?",
     "evidence": "An ordered path or a frontier with waiting and timing assumptions.",
     "distinguish": "Use `model-agent-interactions` for actual state updates and `identify-causal-effects` for causal claims. Use `trace-cascades` for propagation through thresholds."
+  },
+  "analyze-nonequilibrium-systems": {
+    "when": "Does a stationary system carry hidden currents?",
+    "evidence": "State and sensor pair fluxes, balance residuals and a reversal witness.",
+    "distinguish": "Use `analyze-stochastic-dynamics` for recurrence and `verify-coarse-graining` to justify a reduced Markov model."
   },
   "analyze-quantum-spectra": {
     "when": "A quantum Hamiltonian, energy gap, resolvent or projected observable must be interpreted for a specified state or sector.",
@@ -32,7 +37,7 @@
   "analyze-stochastic-dynamics": {
     "when": "Which states recur and what happens in the long run under a fixed random law?",
     "evidence": "Closed classes, periods, stationary or first-passage evidence with its boundary conditions.",
-    "distinguish": "Use `verify-computational-models` for finite deadlines and `verify-system-viability` for indefinite containment against every successor."
+    "distinguish": "Use `verify-computational-models` for finite deadlines and `verify-system-viability` for indefinite containment against every successor. Use `analyze-nonequilibrium-systems` for stationary currents."
   },
   "analyze-strategic-interactions": {
     "when": "Could a participant profit by deviating alone?",
@@ -42,7 +47,7 @@
   "apply-information-theory": {
     "when": "A coding rate, channel or limit on what can be inferred depends on information available to each participant.",
     "evidence": "Joint law, side information, error criterion, units, converse and achievable code.",
-    "distinguish": "Use `prove-complexity-bounds` for computational resources and `protect-data-flow` to decide permitted disclosure. Use `study-generative-models` to compare delivered distributions. Use `identify-quantum-subsystems` to test a proposed tensor factorization. Use `verify-regulation` to check which signals suffice for a control decision."
+    "distinguish": "Use `prove-complexity-bounds` for computational resources and `protect-data-flow` to decide permitted disclosure. Use `study-generative-models` to compare delivered distributions. Use `identify-quantum-subsystems` to test a proposed tensor factorization. Use `verify-regulation` to check which signals suffice for a control decision. Use `measure-predictive-complexity` for distinct predictive histories."
   },
   "architect-systems": {
     "distinguish": "Use `map-service-capacity` for sizing a fixed layout, `measure-performance` for a measured gain and `enforce-architecture` to enforce a chosen boundary. Use `compare-designs` to evaluate defined alternatives on a common workload. Use `engineer-databases` for the storage mechanism behind a promise.",
@@ -369,6 +374,11 @@
     "evidence": "Useful work, limiting resource, effect and uncertainty on identified revisions. For repeated tuning, retain rejected attempts and independent confirmation.",
     "when": "Comparing measured speed, throughput, resources or cost across options, reviewing saved results or tuning a system."
   },
+  "measure-predictive-complexity": {
+    "when": "Which histories predict different futures?",
+    "evidence": "Supported histories, exact forecast classes and a separating continuation at a stated horizon.",
+    "distinguish": "Use `apply-information-theory` for entropy and `prove-complexity-bounds` for computational cost."
+  },
   "migrate-interface": {
     "distinguish": "Use `assess-impact` for compatibility investigation before a migration is planned. Use `engineer-databases` for a live backfill, lock or storage rewrite. Use `design-interface` for the new shape and failure behavior.",
     "evidence": "A migration sequence, compatibility checks, rollback conditions, and evidence needed to retire the old path.",
@@ -544,10 +554,20 @@
     "evidence": "Independent expectations, a deliberately wrong behavior the test catches, and a valid alternative it permits.",
     "when": "A behavioral regression test must detect a caller-visible failure and tolerate a legitimate implementation change."
   },
+  "test-critical-phenomena": {
+    "when": "Does a sharp threshold persist across sizes and sweep protocols?",
+    "evidence": "Reserved-size forecasts, a smooth rival, settling and reverse-sweep checks.",
+    "distinguish": "Use `test-scaling-laws` for learning curves and `establish-continuum-limits` for convergence under refinement."
+  },
   "test-emergent-geometry": {
     "when": "Emergent metric geometry, identification of missing distances or consistency of a partial metric is at issue.",
     "evidence": "Operational distances, sharp completion intervals, alternative geometries and independent probes.",
     "distinguish": "Use `identify-quantum-subsystems` to justify the choice of sites and `check-field-reconstruction` for relativistic locality."
+  },
+  "test-emergent-mechanisms": {
+    "when": "Which interaction can explain an emergent pattern?",
+    "evidence": "Matched removal and restoration, a common driver and a discriminating intervention.",
+    "distinguish": "Use `test-model-mechanisms` for learned circuits and `identify-causal-effects` for empirical effects."
   },
   "test-model-mechanisms": {
     "when": "A neural feature, head or circuit is proposed to mediate behavior.",
@@ -557,7 +577,7 @@
   "test-scaling-laws": {
     "when": "A quality forecast or compute allocation depends on extrapolating a learning curve.",
     "evidence": "Competing fits, held-out scale predictions, residuals and the decision that survives uncertainty.",
-    "distinguish": "Use `analyze-research-evidence` for general inference and `measure-performance` for measured costs. Use `prove-uniform-bounds` to prove a rate across the whole family."
+    "distinguish": "Use `analyze-research-evidence` for general inference and `measure-performance` for measured costs. Use `prove-uniform-bounds` to prove a rate across the whole family. Use `test-critical-phenomena` for finite-size crossovers."
   },
   "test-simulation-fidelity": {
     "distinguish": "Use `test-contract` when judging the regression test itself. Use `validate-scientific-ml` to test a learned solver or physical law. Use `verify-computational-models` for model reachability. Use `model-agent-interactions` for scheduled updates.",
