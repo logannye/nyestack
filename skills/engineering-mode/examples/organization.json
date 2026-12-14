@@ -1,0 +1,17 @@
+{
+  "system": {
+    "version": 1, "kind": "ring",
+    "sweep": {
+      "version": 1, "kind": "sweep", "sizes": [4, 8, 16],
+      "controls": [-1, 0, 1], "slopes": [1, 2, 4], "settle": [1, 2]
+    },
+    "control": 1, "symbols": [0, 1, 1], "history": 1, "horizon": 1,
+    "coupling": "1/2", "threshold": "3/4"
+  },
+  "claim": {
+    "sweep": {"winner": "smooth", "robust": true},
+    "prediction": {"classes": 2},
+    "mechanism": {"pattern": true, "necessary": true, "separates": true},
+    "currents": {"balanced": false, "visible": false}
+  }
+}
