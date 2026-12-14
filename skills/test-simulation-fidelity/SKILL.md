@@ -7,6 +7,8 @@ description: Check whether a simulator reproduces the consequential behavior of 
 
 Name the decision the simulation supports. An operator practicing a handoff, an agent selecting a tool, and a planner predicting capacity can need different aspects of the same system to be faithful. Identify what each actor can observe, what actions they can take, and which discrepancies could change their choices. Include visual, sensory, or physical fidelity when the intended use depends on it.
 
+Use `verify-computational-models` for a property of the mathematical transition system. Preserve the separate comparison with measured behavior.
+
 ## Establish an independent reference
 
 Choose a dated procedure, standard, expert-adjudicated scenario, or measured trace collected under known conditions. Record its version, context, units, uncertainty, and scope. A documented procedure can establish how a workflow *should* behave. Observations are needed for a claim about how a real system *does* behave. If sources disagree, retain the disagreement and identify the claim that depends on resolving it. With only a product specification, report conformance to that specification and leave external fidelity open.

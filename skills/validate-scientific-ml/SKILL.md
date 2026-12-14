@@ -7,6 +7,8 @@ description: Validate learned solvers, surrogate models, physical laws and inver
 
 Write the intended scientific claim, domain, units, coordinates and observable that would change a decision. Specify initial and boundary conditions, forcing, measurement process and uncertainty. Identify what the predictor can observe at use time. Separate agreement with a training simulator, agreement with an equation and agreement with the physical world.
 
+For a claim about the solution of an equation, use `verify-differential-equations` to turn residual and boundary defects into a solution bound. For a rigorous numerical range use `certify-numerical-computation`.
+
 ## Construct a test the model could fail
 
 1. Write a dimensional balance and list the required symmetries, sign constraints, fluxes and invariants. Derive a simple analytic limit, manufactured solution or independently computed reference. Include a perturbation that violates the claimed property and a neighbor that satisfies it. A constant solution can pass while dynamics fail.

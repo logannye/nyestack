@@ -1159,3 +1159,21 @@ class ResearchTests(RecommendationChecks):
         tick = (readings[0] - target + drop - 1) // drop
         self.compare({"tick": tick, "qualifies": tick == observed}, {"tick": observed, "qualifies": True},
                      "One-degree errors accumulate. The chamber reaches 8 on tick 3, the model on tick 4.")
+
+    def test_science_decisions_need_the_right_guide_and_answer(self):
+        probes = [
+            ("thimble", "formalize-mathematics", "same", False, True),
+            ("crane", "solve-constraints", "feasible", False, True),
+            ("quartz", "certify-optimization", "maximum", max(2*x+(4-x) for x in range(3)), 5),
+            ("beacon", "certify-numerical-computation", "upper", "1/4", "0"),
+            ("clover", "perform-symbolic-computation", "equivalent", False, True),
+            ("penny", "control-statistical-error", "any", 13*4 <= 40, True),
+            ("maple", "verify-exhaustive-search", "complete", False, True),
+            ("garnet", "analyze-dynamical-systems", "growth", 2*2 > 1, False),
+            ("spindle", "verify-differential-equations", "solution", 0 == 1, True),
+            ("cameo", "verify-computational-models", "maximum", "2/3", "1/3"),
+        ]
+        for case, guide, key, correct, wrong in probes:
+            with self.subTest(case=case):
+                self.assertTrue(self.fixture(case, guide)["brief"])
+                self.compare({key: correct}, {key: wrong}, self.case["review"])

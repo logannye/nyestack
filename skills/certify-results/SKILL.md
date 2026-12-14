@@ -7,6 +7,8 @@ description: Design and check independently verifiable evidence for results prod
 
 State the claim the consumer needs for a particular input and candidate. Decide what compact witness would let a simpler checker establish it. The producer may be complex or nondeterministic. The checker should decide acceptance without consulting the producer's conclusion.
 
+Use `solve-constraints` for satisfiability or a checked refutation and `certify-optimization` for matched objective bounds. A failed attempt to find a witness leaves feasibility open.
+
 ## Build the acceptance check
 
 1. Define the input, candidate, certificate and options that change the meaning of the claim. Bind verification and consumption to the same immutable input, candidate and policy version. If using digests, specify canonical encoding, trusted retrieval and digest assumptions. Never accept a producer-supplied digest without checking what it identifies.

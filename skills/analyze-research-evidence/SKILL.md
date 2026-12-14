@@ -7,6 +7,8 @@ description: Interpret scientific results and estimate effects, uncertainty and 
 
 Recover the study version and the quantity it set out to estimate. State what is fixed and what should generalize. A result for a chosen checkpoint, a fresh training run and a new task family can require three different analyses. Keep unplanned discoveries visible as exploratory findings.
 
+For multiple comparisons or interim decisions, use `control-statistical-error` to replay the full family, including branches that produced no report. Keep the effect estimate separate from rejection of a null.
+
 ## Reconstruct the comparison
 
 Recompute the primary quantity from the lowest available observations. Trace assignments through attempts, retries, exclusions and missing outcomes. Count each eligible unit according to the plan. Show denominators, failure rates and the effect of plausible missing outcomes. Preserve training divergence when stability is part of the question. Escalate missing or duplicated units to `reconcile-data`.

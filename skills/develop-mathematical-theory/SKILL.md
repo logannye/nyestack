@@ -11,6 +11,8 @@ If the statement is still hidden in examples, use `discover-conjectures` to sepa
 
 When one constant must survive a changing cutoff, use [uniform estimates](../prove-uniform-bounds/SKILL.md). For a quantum Hamiltonian use [spectral analysis](../analyze-quantum-spectra/SKILL.md) to distinguish an eigenvalue from its weight in a specified vector. A family of such weights can require both checks.
 
+For a mechanized theorem, give `formalize-mathematics` the original statement before sharing a proposed proof. Check the definitions, quantifier order and any extra assumptions independently.
+
 ## Work from both ends
 
 Test the smallest legal cases, degenerate inputs, equality and limiting regimes. Look for a pair of indistinguishable inputs requiring different outputs, a symmetry the claim breaks or a parameter that makes the claimed bound vacuous. Verify that a proposed witness satisfies every premise. Recheck numerical leads by exact calculation or a justified enclosure.

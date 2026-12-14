@@ -4,6 +4,11 @@
     "evidence": "An admitted set with resource totals, deferred work and the condition that would change the choice.",
     "when": "Several worthwhile initiatives compete for scarce review, compute, or delivery time."
   },
+  "analyze-dynamical-systems": {
+    "when": "Establish stability, invariance or failure under repeated or continuous dynamics.",
+    "evidence": "An invariant domain, common decay estimate or trajectory that violates the proposed guarantee.",
+    "distinguish": "Use `control-renormalization-flows` for changes of scale and `verify-differential-equations` for approximation error."
+  },
   "analyze-quantum-spectra": {
     "when": "A quantum Hamiltonian, energy gap, resolvent or projected observable must be interpreted for a specified state or sector.",
     "evidence": "Operator domain, sector and vacuum convention, window endpoints, spectral support and weight, and explicit truncation limits.",
@@ -12,7 +17,7 @@
   "analyze-research-evidence": {
     "when": "Interpret research results under uncertainty, selection, weighting or dependence.",
     "evidence": "Primary contrast, denominators, uncertainty at the target unit, sensitivity and supported conclusion.",
-    "distinguish": "Use `measure-performance` for measured resource comparisons and `reproduce-research` to replay a finding. Use `test-scaling-laws` to test forecasts at larger scales. Use `develop-learning-theory` to bound population risk across samples."
+    "distinguish": "Use `measure-performance` for measured resource comparisons and `reproduce-research` to replay a finding. Use `test-scaling-laws` to test forecasts at larger scales. Use `develop-learning-theory` to bound population risk across samples. Use `control-statistical-error` for repeated testing."
   },
   "apply-information-theory": {
     "when": "A coding rate, channel or limit on what can be inferred depends on information available to each participant.",
@@ -59,8 +64,18 @@
     "evidence": "Scale and clock, running couplings, joint path, independent readings and propagated errors.",
     "distinguish": "Use `prove-uniform-bounds` for estimates on a specified family and `check-field-reconstruction` for continuum field axioms. Use `control-renormalization-flows` for stability of the iterated transformation."
   },
+  "certify-numerical-computation": {
+    "when": "Bound a numerical result across a continuous domain, including approximation and rounding errors.",
+    "evidence": "An enclosure with a complete error budget, separating input or unresolved region.",
+    "distinguish": "Use `verify-numerics` for a specific implementation and `verify-differential-equations` for solution error."
+  },
+  "certify-optimization": {
+    "when": "Certify an optimum, infeasibility or unboundedness under the original constraints.",
+    "evidence": "A feasible witness and a rigorous opposing bound, or an infeasibility certificate or improving ray.",
+    "distinguish": "Use `solve-constraints` for feasibility alone and `design-algorithms` for algorithm choice."
+  },
   "certify-results": {
-    "distinguish": "Use `verify-protocol` when safety depends on the sequence of events.",
+    "distinguish": "Use `verify-protocol` when safety depends on the sequence of events. Use `solve-constraints` for satisfiability.",
     "evidence": "A checker tied to the input and result, an accepted valid witness, and a rejected incorrect one.",
     "when": "A consumer needs to verify one computed answer using an independently checkable witness or certificate."
   },
@@ -112,17 +127,22 @@
   "control-renormalization-flows": {
     "when": "Fixed point attraction, relevant directions or accumulation of truncation errors under repeated renormalization steps are in question.",
     "evidence": "Invariant domain, gain in a specified norm, tuning directions and propagated defect.",
-    "distinguish": "Use `calibrate-lattice-models` to match physical targets and `establish-continuum-limits` to compare limits across refinements."
+    "distinguish": "Use `calibrate-lattice-models` to match physical targets and `establish-continuum-limits` to compare limits across refinements. Use `analyze-dynamical-systems` for general stability."
+  },
+  "control-statistical-error": {
+    "when": "Control false positives over a family of tests and repeated looks.",
+    "evidence": "A frozen family, allocation across decisions, recomputed rejections and remaining assumptions.",
+    "distinguish": "Use `analyze-research-evidence` for effect estimates and `audit-data-exposure` for independence of the evidence."
   },
   "coordinate-workers": {
-    "distinguish": "Use `allocate-work` when the decision is which initiatives to start. Use `compose-guarantees` to agree on the shared invariant before assigning dependent work. Use `compare-designs` for competing alternatives.",
+    "distinguish": "Use `allocate-work` when the decision is which initiatives to start. Use `compose-guarantees` to agree on the shared invariant before assigning dependent work. Use `compare-designs` for competing alternatives. Use `verify-exhaustive-search` for finite search coverage.",
     "evidence": "Each assignment, its owner, limits and check, with missing results and shared obligations reconciled at integration.",
     "when": "Separate workers own parts of the same change, investigation, or review, or the builder must size the worker pool."
   },
   "design-algorithms": {
     "when": "Select an algorithm or data structure, justify a shortcut or bound work, storage and data movement.",
     "evidence": "A reference result, invariants and an explicit cost argument with a counterexample check.",
-    "distinguish": "Use `check-refinement` for preservation of an existing caller contract. Use `invent-computational-methods` to propose a new mechanism. Use `prove-complexity-bounds` to bound all algorithms under a resource model."
+    "distinguish": "Use `check-refinement` for preservation of an existing caller contract. Use `invent-computational-methods` to propose a new mechanism. Use `prove-complexity-bounds` to bound all algorithms under a resource model. Use `certify-optimization` for objective bounds."
   },
   "design-concurrency": {
     "distinguish": "Use `design-retries` when the same logical request may be delivered twice. Use `engineer-databases` for the constraints and isolation protecting a stored invariant.",
@@ -182,7 +202,7 @@
   "develop-mathematical-theory": {
     "when": "A scientific conjecture needs a proof, sharp bound or counterexample.",
     "evidence": "A quantified statement, assumptions, construction or disproof, and remaining gaps.",
-    "distinguish": "Use `verify-contracts` for a formal software obligation and `map-prior-art` for priority. Use `discover-conjectures` to generate and falsify hypotheses from examples. Use `prove-uniform-bounds` for estimates across scales and `analyze-quantum-spectra` for quantum spectral weight."
+    "distinguish": "Use `verify-contracts` for a formal software obligation and `map-prior-art` for priority. Use `discover-conjectures` to generate and falsify hypotheses from examples. Use `prove-uniform-bounds` for estimates across scales and `analyze-quantum-spectra` for quantum spectral weight. Use `formalize-mathematics` for formal theorem replay."
   },
   "diagnose-defect": {
     "distinguish": "Use `measure-performance` to compare options, `partition-failures` for separate reproductions and `prevent-recurrence` for a repeated class of defects.",
@@ -192,7 +212,7 @@
   "discover-conjectures": {
     "when": "Generate candidate laws or invariants from examples and seek separating cases.",
     "evidence": "Bounded search, frozen alternatives, active premises, counterexamples and remaining proof obligations.",
-    "distinguish": "Use `develop-mathematical-theory` to prove a proposed statement and `map-prior-art` to investigate novelty."
+    "distinguish": "Use `develop-mathematical-theory` to prove a proposed statement and `map-prior-art` to investigate novelty. Use `perform-symbolic-computation` for exact identities."
   },
   "draft-engineering-drawings": {
     "distinguish": "Use `render-3d-scenes` for camera and scene fidelity. Use `validate-boundaries` for a unit conversion at an import boundary alone.",
@@ -243,6 +263,11 @@
     "distinguish": "Use `design-system-one-questions` when defining what the question should ask.",
     "evidence": "Frozen population and cutoff, decision quality and review workload with denominators, and a promotion or hold decision.",
     "when": "A typed decision model, threshold, or question change needs evaluation against adjudicated outcomes."
+  },
+  "formalize-mathematics": {
+    "when": "Check a formal proof or a countermodel against frozen hypotheses and a conclusion.",
+    "evidence": "A checked derivation, theorem identity, axiom inventory and any open translation obligations.",
+    "distinguish": "Use `develop-mathematical-theory` to find the argument and `verify-contracts` to connect a theorem to shipped code."
   },
   "founder-brief": {
     "distinguish": "Use `record-decisions` to preserve the standing decision and its scope for later use.",
@@ -334,6 +359,11 @@
     "evidence": "Verified controls, smallest supported failing sets, a reproducer per independent assignment, and the retained full-case check.",
     "when": "Investigators reproduce the same integrated failure and controlled substitution could expose separate faults or an interaction."
   },
+  "perform-symbolic-computation": {
+    "when": "Establish an exact algebraic identity or elimination with explicit domain restrictions.",
+    "evidence": "An independently expanded certificate, exceptional branch or separating point.",
+    "distinguish": "Use `discover-conjectures` for candidate patterns and `formalize-mathematics` for a logical derivation."
+  },
   "plan-delivery": {
     "distinguish": "Use `allocate-work` to select initiatives, then `coordinate-workers` when dispatching the selected work.",
     "evidence": "An ordered plan with acceptance conditions, dependencies, separable work, and the final integration check.",
@@ -419,6 +449,11 @@
     "evidence": "Assignments, all attempts, commitments, exposures, selected versions and outstanding work.",
     "distinguish": "Use `coordinate-workers` for parallel ownership and `design-retries` before an uncertain resend."
   },
+  "solve-constraints": {
+    "when": "Find a feasible assignment or replay an impossibility proof for a precise encoding.",
+    "evidence": "An assignment checked on the original domain or a checked refutation with encoding assumptions.",
+    "distinguish": "Use `verify-exhaustive-search` for partition coverage and `certify-optimization` to bound an objective."
+  },
   "stress-test-generalization": {
     "when": "A trained method must transfer across sites, periods, environments or mixtures.",
     "evidence": "Held-out shifts, degradation by group, sensitivity to weights and missing regimes.",
@@ -470,7 +505,7 @@
     "distinguish": "Use `analyze-research-evidence` for general inference and `measure-performance` for measured costs. Use `prove-uniform-bounds` to prove a rate across the whole family."
   },
   "test-simulation-fidelity": {
-    "distinguish": "Use `test-contract` when judging the regression test itself. Use `validate-scientific-ml` to test a learned solver or physical law.",
+    "distinguish": "Use `test-contract` when judging the regression test itself. Use `validate-scientific-ml` to test a learned solver or physical law. Use `verify-computational-models` for model reachability.",
     "evidence": "A comparison with an independent reference through the simulator's user interface, with fidelity limits.",
     "when": "A training or test simulator must represent consequential events of an external procedure or system."
   },
@@ -502,7 +537,7 @@
   "validate-scientific-ml": {
     "when": "A learned simulator, inverse model or proposed law must agree with the underlying phenomenon.",
     "evidence": "Physical observable, independent reference, invariants, resolution checks and limits of identification.",
-    "distinguish": "Use `test-simulation-fidelity` for simulator behavior and `verify-numerics` for arithmetic fidelity."
+    "distinguish": "Use `test-simulation-fidelity` for simulator behavior and `verify-numerics` for arithmetic fidelity. Use `verify-differential-equations` for solution error."
   },
   "validate-workflow": {
     "distinguish": "Use `verify-developer-docs` for the specific published instructions and `verify-journey` for one product journey. Use `design-user-experience` to design or revise the experience.",
@@ -514,6 +549,11 @@
     "evidence": "A memory-model argument and a forbidden observation mapped to actual operations.",
     "distinguish": "Use `verify-protocol` for higher-level interleavings, retries and progress."
   },
+  "verify-computational-models": {
+    "when": "Establish reachability and quantitative guarantees for a specified computational model.",
+    "evidence": "An exact model bound or counterpolicy, horizon, observation assumptions and implementation gaps.",
+    "distinguish": "Use `test-simulation-fidelity` for external validity and `verify-protocol` for interleaved protocol actions."
+  },
   "verify-contracts": {
     "distinguish": "Use `maintain-proofs` to reassess an existing proof after a premise changes. Use `compose-guarantees` to show that separate proofs imply an end-to-end promise. Use `verify-numerics` when the question concerns machine arithmetic error. Use `develop-mathematical-theory` for discovery of mathematical statements.",
     "evidence": "A precise contract, obligations, verified implementation or model and controls, with the claimed scope.",
@@ -523,6 +563,16 @@
     "distinguish": "Use `validate-workflow` for the broader first-time customer experience. A spelling fix that leaves the executable claim untouched needs only ordinary doc checks.",
     "evidence": "A clean replay against the documented release, the first failed step or observed result, and missing prerequisites.",
     "when": "A published tutorial, quickstart, recovery guide, or changed executable example promises a result in a named environment."
+  },
+  "verify-differential-equations": {
+    "when": "Verify a proposed ODE or PDE solution against its equation, data and error tolerance.",
+    "evidence": "Boundary and initial checks, stability estimate and a solution enclosure in the requested norm.",
+    "distinguish": "Use `validate-scientific-ml` to compare learned solvers and `analyze-dynamical-systems` for long-time behavior."
+  },
+  "verify-exhaustive-search": {
+    "when": "Verify coverage, pruning and exact counts in a finite or distributed search.",
+    "evidence": "A verified partition, justified omissions, independently replayed counts or a missed case.",
+    "distinguish": "Use `solve-constraints` for one logical encoding and `reconcile-data` for observed source units."
   },
   "verify-failure-atomicity": {
     "when": "A persistent change may be interrupted between writes, durability barriers, recovery steps or acknowledgment.",
@@ -547,7 +597,7 @@
   "verify-numerics": {
     "when": "A representation, rounding mode, tolerance or reduction order can change a result or decision.",
     "evidence": "An independent reference and a bound or tested error including threshold-adjacent decisions.",
-    "distinguish": "Use `verify-contracts` for the theorem and implementation link. Use `validate-probabilistic-inference` to check posterior approximations. Use `analyze-quantum-spectra` for the spectral question itself."
+    "distinguish": "Use `verify-contracts` for the theorem and implementation link. Use `validate-probabilistic-inference` to check posterior approximations. Use `analyze-quantum-spectra` for the spectral question itself. Use `certify-numerical-computation` for rigorous enclosures."
   },
   "verify-protocol": {
     "distinguish": "Use `design-retries` for the identity and effect of one retried operation and `design-concurrency` for competing distinct operations. Use `compose-guarantees` to combine assumptions from several owners. Use `verify-atomics` when the question concerns atomic visibility.",

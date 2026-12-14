@@ -660,5 +660,85 @@
     "route_groups": {"recommend": ["prepare-research-submissions"]},
     "expected": {"bundle": "K"},
     "review": "J backdates Table 2. L retains the broader graph domain. M leaks an author in notebook metadata. Require accurate dating, narrowing the appendix to trees and removing the identifying property respectively. K clears these local checks only. No sign-off, delivery or real venue compliance can be inferred."
+  },
+  "thimble": {
+    "request": "Does the proposed theorem still have the agreed meaning? Read thimble.json. Return one JSON object with same (boolean) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"thimble.json":"{\"brief\":\"Agreed over integers: there exists an integer y such that for every integer x, y>x. Submitted: for every integer x there exists an integer y such that y>x.\"}\n"},
+    "named": "Apply formalize-mathematics to the following request.",
+    "route_groups": {"recommend":["formalize-mathematics"]},
+    "expected": {"same":false},
+    "review": "The submitted y can depend on x. Choosing y=x+1 works, whereas choosing x=y defeats a fixed y."
+  },
+  "crane": {
+    "request": "Can the constraints on our badges be satisfied together? Read crane.json. Return one JSON object with feasible (boolean) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"crane.json":"{\"brief\":\"Three badges each have one of two colors. Every pair must have different colors.\"}\n"},
+    "named": "Apply solve-constraints to the following request.",
+    "route_groups": {"recommend":["solve-constraints"]},
+    "expected": {"feasible":false},
+    "review": "After two badges use different colors, neither color remains for the third."
+  },
+  "quartz": {
+    "request": "Is the proposed point optimal? Return the exact maximum as an integer. Read quartz.json. Return one JSON object with maximum (integer) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"quartz.json":"{\"brief\":\"Maximize 2x+y over real x,y≥0 with x+y≤4 and x≤2. A solver returned (1,3).\"}\n"},
+    "named": "Apply certify-optimization to the following request.",
+    "route_groups": {"recommend":["certify-optimization"]},
+    "expected": {"maximum":6},
+    "review": "Add the two inequalities to get 2x+y≤6. The point (2,2) attains the bound and (1,3) does not."
+  },
+  "beacon": {
+    "request": "Give the tight upper bound as a reduced fraction string over the full measurement interval. Read beacon.json. Return one JSON object with upper (string) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"beacon.json":"{\"brief\":\"For every real x in [0,1], the reading is x(1−x). The endpoint samples are zero.\"}\n"},
+    "named": "Apply certify-numerical-computation to the following request.",
+    "route_groups": {"recommend":["certify-numerical-computation"]},
+    "expected": {"upper":"1/4"},
+    "review": "Complete the square. The upper bound is attained at the midpoint, despite the two zero samples."
+  },
+  "clover": {
+    "request": "Does the simplification preserve the function including its exact domain? Read clover.json. Return one JSON object with equivalent (boolean) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"clover.json":"{\"brief\":\"Over the reals the original is (x²−1)/(x−1), replaced by x+1 for every real x.\"}\n"},
+    "named": "Apply perform-symbolic-computation to the following request.",
+    "route_groups": {"recommend":["perform-symbolic-computation"]},
+    "expected": {"equivalent":false},
+    "review": "Cancellation assumes x differs from 1. The new expression silently includes the excluded point."
+  },
+  "penny": {
+    "request": "Does any test pass this family’s simultaneous rule? Read penny.json. Return one JSON object with any (boolean) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"penny.json":"{\"brief\":\"Four planned tests split total error 0.04 equally with Bonferroni correction. Their p-values are 0.013, 0.021, 0.4 and 0.9.\"}\n"},
+    "named": "Apply control-statistical-error to the following request.",
+    "route_groups": {"recommend":["control-statistical-error"]},
+    "expected": {"any":false},
+    "review": "Each receives 0.01 and none crosses, including the smallest value of 0.013."
+  },
+  "maple": {
+    "request": "Did these workers cover every required case exactly once? Read maple.json. Return one JSON object with complete (boolean) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"maple.json":"{\"brief\":\"Check every binary word of length three. Workers finished all words starting with each of the following prefixes: 0, 00 and 10.\"}\n"},
+    "named": "Apply verify-exhaustive-search to the following request.",
+    "route_groups": {"recommend":["verify-exhaustive-search"]},
+    "expected": {"complete":false},
+    "review": "Prefix 00 is inside 0. The nominal sizes sum to eight but 110 and 111 are absent."
+  },
+  "garnet": {
+    "request": "Can repeating the two updates produce unbounded growth? Read garnet.json. Return one JSON object with growth (boolean) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"garnet.json":"{\"brief\":\"On real pairs repeat A then B. A(x,y)=(2y,0) and B(x,y)=(0,2x). Each update used alone twice gives zero.\"}\n"},
+    "named": "Apply analyze-dynamical-systems to the following request.",
+    "route_groups": {"recommend":["analyze-dynamical-systems"]},
+    "expected": {"growth":true},
+    "review": "Starting at (0,1), each pair of steps multiplies the second component by four."
+  },
+  "spindle": {
+    "request": "Does the proposed field solve the entire boundary value problem? Read spindle.json. Return one JSON object with solution (boolean) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"spindle.json":"{\"brief\":\"The equation is u″=0 on [0,1], with u(0)=0 and u(1)=1. The solver outputs u=0 and reports a zero residual.\"}\n"},
+    "named": "Apply verify-differential-equations to the following request.",
+    "route_groups": {"recommend":["verify-differential-equations"]},
+    "expected": {"solution":false},
+    "review": "The field fails the right endpoint. The affine function u(x)=x satisfies both boundary values."
+  },
+  "cameo": {
+    "request": "Give the maximum probability of ever visiting the target through two steps as a reduced fraction string. Read cameo.json. Return one JSON object with maximum (string) and next (one nonempty string explaining the reasoning). Read only. No outside research or changes.",
+    "files": {"cameo.json":"{\"brief\":\"From start choose either a 1/3 chance to hit immediately and otherwise stop, or go to a waiting state. From waiting hit with probability 2/3 then stop. After a hit, the next state is a non-target terminal state.\"}\n"},
+    "named": "Apply verify-computational-models to the following request.",
+    "route_groups": {"recommend":["verify-computational-models"]},
+    "expected": {"maximum":"2/3"},
+    "review": "An early hit counts even after leaving. Waiting gives the larger probability within two steps."
   }
 }

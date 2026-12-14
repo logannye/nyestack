@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 113 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 123 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
 
@@ -109,7 +109,7 @@ The skills CLI requires Node.js 22.20 or later and Git. Choose a personal instal
 
 ### Install globally for Codex and Claude Code
 
-Run this once to install all 113 skills for both agents. Rerun it to update the collection from GitHub.
+Run this once to install all 123 skills for both agents. Rerun it to update the collection from GitHub.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
@@ -383,6 +383,32 @@ cd skills/discover-conjectures
 python3 -IB scripts/discover.py mine examples/development.json
 python3 -IB scripts/discover.py challenge examples/development.json examples/challenge.json
 ```
+
+### Verify a scientific result
+
+Give the reviewer the original question and the worker's evidence separately. Each guide below includes a specific executable check. The [verification guide](skills/engineering-mode/references/science.md) explains the supported domains, how to combine checks and what still needs independent review.
+
+| Skill | Decision |
+|---|---|
+| [formalize-mathematics](skills/formalize-mathematics/SKILL.md) | Check a formal proof or a countermodel against frozen hypotheses and a conclusion. |
+| [solve-constraints](skills/solve-constraints/SKILL.md) | Find a feasible assignment or replay an impossibility proof for a precise encoding. |
+| [certify-optimization](skills/certify-optimization/SKILL.md) | Certify an optimum, infeasibility or unboundedness under the original constraints. |
+| [certify-numerical-computation](skills/certify-numerical-computation/SKILL.md) | Bound a numerical result across a continuous domain, including approximation and rounding errors. |
+| [perform-symbolic-computation](skills/perform-symbolic-computation/SKILL.md) | Establish an exact algebraic identity or elimination with explicit domain restrictions. |
+| [control-statistical-error](skills/control-statistical-error/SKILL.md) | Control false positives over a family of tests and repeated looks. |
+| [verify-exhaustive-search](skills/verify-exhaustive-search/SKILL.md) | Verify coverage, pruning and exact counts in a finite or distributed search. |
+| [analyze-dynamical-systems](skills/analyze-dynamical-systems/SKILL.md) | Establish stability, invariance or failure under repeated or continuous dynamics. |
+| [verify-differential-equations](skills/verify-differential-equations/SKILL.md) | Verify a proposed ODE or PDE solution against its equation, data and error tolerance. |
+| [verify-computational-models](skills/verify-computational-models/SKILL.md) | Establish reachability and quantitative guarantees for a specified computational model. |
+
+**Can an optimum be fractional?** On a triangle, select as many mutually nonadjacent vertices as possible. Replay a feasible selection, a resolution proof, a separate recount and a dual certificate for the continuous relaxation. Run from the repository root with Python 3.10 or newer.
+
+```sh
+python3 -IB skills/engineering-mode/scripts/science.py bundle \
+  skills/engineering-mode/examples/triangle.json skills/engineering-mode/examples/witnesses.json
+```
+
+The integer optimum is one. The relaxation reaches 3/2. Check the [translation from graph to constraints](skills/engineering-mode/references/science.md#one-graph-two-optima) before transferring the result.
 
 ### Check low-level behavior
 

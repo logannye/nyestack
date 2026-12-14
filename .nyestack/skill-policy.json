@@ -50,7 +50,8 @@
         "tests/routing/*",
         "tests/test_systems.py",
         "tests/test_attestation.py",
-        "tests/test_collect_imports.py"
+        "tests/test_collect_imports.py",
+        "tests/test_science*.py"
       ],
       "check": "route-index"
     },
@@ -77,7 +78,9 @@
         "skills/control-renormalization-flows/references/*.lean",
         "skills/establish-continuum-limits/references/*.lean",
         "skills/test-emergent-geometry/references/*.lean",
-        "tests/check_physics_limits.py"
+        "tests/check_physics_limits.py",
+        "skills/formalize-mathematics/scripts/export_lean.py",
+        "tests/check_science_proofs.py"
       ],
       "check": "handoff"
     },
@@ -562,6 +565,85 @@
         "tests/test_physics_limits.py",
         "tests/check_physics_limits.py",
         "skills/establish-continuum-limits/scripts/three_states.py"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "formalize-mathematics",
+      "paths": [
+        "skills/formalize-mathematics/*",
+        "tests/check_science_proofs.py"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "solve-constraints",
+      "paths": [
+        "skills/solve-constraints/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "certify-optimization",
+      "paths": [
+        "skills/certify-optimization/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "certify-numerical-computation",
+      "paths": [
+        "skills/certify-numerical-computation/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "perform-symbolic-computation",
+      "paths": [
+        "skills/perform-symbolic-computation/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "control-statistical-error",
+      "paths": [
+        "skills/control-statistical-error/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "verify-exhaustive-search",
+      "paths": [
+        "skills/verify-exhaustive-search/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "analyze-dynamical-systems",
+      "paths": [
+        "skills/analyze-dynamical-systems/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "verify-differential-equations",
+      "paths": [
+        "skills/verify-differential-equations/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "verify-computational-models",
+      "paths": [
+        "skills/verify-computational-models/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "certify-results",
+      "paths": [
+        "skills/engineering-mode/scripts/science.py",
+        "skills/engineering-mode/references/science.md"
       ],
       "check": "handoff"
     }

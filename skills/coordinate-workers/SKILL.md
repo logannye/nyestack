@@ -32,3 +32,5 @@ When sizing a pool or when ready changes start to accumulate, use the [parallel 
 For example, settle a shared field rename with `design-interface` before splitting API and UI work. Both local suites can pass against incompatible fixtures. Load the UI against the integrated API and confirm the expected value is visible. Include any supported older clients in the check.
 
 Return the integrator's name, the combined revision and checks when relevant, and unresolved dependencies or slices. Keep an affected acceptance claim open when a required guide or check was unavailable.
+
+For a parallel mathematical search use `verify-exhaustive-search` to check the partition against the original domain. A full set of receipts can still omit a case.
