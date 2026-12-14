@@ -8,6 +8,10 @@ Run `python3 -IB tests/routing/test_planner.py --report` for deterministic devel
 
 On this public development corpus the regression floors are 152 of 173 positive stages for the request alone and 172 of 173 with the files disclosed at that stage, using up to four suggestions. All 11 ordinary controls must stay quiet and all 154 named diagnostics must recover their assigned groups. Inspect misses and extra suggestions when modifying the registry. Keep the public cases out of unseen evaluation. A replay cannot establish whether a live agent selected, opened or applied a guide.
 
+## Check resumable routing
+
+Run `python3 -B -m unittest discover -s tests -p 'test_session*.py' -v`. The session tests exercise later disclosure, a quiet control, real dispatch, lost replies, stale assignments, blocked handoff and independent review. The serial model explores two decisions, one prerequisite and up to seven events. The storage tests separately interrupt a process around commit and exercise competing writers. These are bounded controller checks. Keep fresh model trials and the protected gate separate.
+
 ## Qualify a routing change
 
 Use the ordered path for a release comparison. The original `grade` command remains a smoke diagnostic. Its `selectivity` reports extras independently of legacy selection credit. A passing smoke exit alone cannot clear a routing change.

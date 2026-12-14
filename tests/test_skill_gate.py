@@ -338,6 +338,11 @@ class SkillGateTests(unittest.TestCase):
         for path, names in [
             ("skills/qualify-agent-workflows/scripts/route_trials.py",
              ["enforce-lint-rules", "qualify-agent-workflows", "qualify-release"]),
+            ("skills/engineering-mode/scripts/session.py",
+             ["enforce-lint-rules", "qualify-agent-workflows", "qualify-release", "test-contract", "verify-protocol"]),
+            ("skills/engineering-mode/scripts/session_store.py",
+             ["enforce-lint-rules", "qualify-agent-workflows", "qualify-release", "test-contract",
+              "verify-failure-atomicity", "verify-protocol"]),
             ("skills/engineering-mode/scripts/route.py",
              ["enforce-lint-rules", "qualify-agent-workflows", "qualify-release", "test-contract"]),
             ("skills/engineering-mode/references/decision-registry.json",

@@ -44,6 +44,10 @@ python3 -IB "$router" plan --fact historical-prediction --fact derived-claim --j
 
 The second command puts the prediction cutoff check before the cache check. Adding a measurement or release decision requires separate evidence. See [worker dispatch](docs/required-skills.md#at-worker-dispatch) for handing off a confirmed plan.
 
+### Resume work across agents
+
+A [routing session](skills/engineering-mode/references/route-sessions.md) tracks the decisions that still need work, who owns each one and what a reviewer observed. After a worker stops, the controller can revoke the assignment, reopen dependent decisions and retain unrelated reviews. Refresh the session on new facts or a change of stage. Check the combined candidate independently before accepting it.
+
 ### Qualify a routing change
 
 Run `python3 -IB tests/routing/evaluate.py coverage` to find specialists missing from the public exercises. The [ordered trials](tests/routing/README.md#qualify-a-routing-change) check who used which guide, what was known at the time and what the worker actually decided. The forecast exercise pairs identical engineering results with two different information cutoffs. The [paired ledger](skills/qualify-agent-workflows/references/trial-accounting.md#compare-ordered-trials) preserves earlier failures and unattempted assignments. Public fixtures exercise the grader. Use unseen cases in fresh sessions for a delegation decision.

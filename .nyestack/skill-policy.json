@@ -45,6 +45,9 @@
         "skills/engineering-mode/references/required-instructions.md",
         "skills/engineering-mode/scripts/registry.py",
         "skills/engineering-mode/scripts/route.py",
+        "skills/engineering-mode/scripts/session.py",
+        "skills/engineering-mode/scripts/session_store.py",
+        "skills/engineering-mode/references/route-sessions.md",
         "skills/engineering-mode/references/skill-routes.json",
         "tests/routing/*",
         "tests/test_workflow_trials.py"
@@ -113,6 +116,9 @@
       "skill": "verify-protocol",
       "paths": [
         "skills/verify-protocol/references/tlc/*",
+        "skills/engineering-mode/scripts/session.py",
+        "skills/engineering-mode/scripts/session_store.py",
+        "tests/routing/test_session_protocol.py",
         "tests/check_formal_examples.py",
         ".github/workflows/formal-examples.yml",
         "examples/verification/formal/Plan.tla",
@@ -183,7 +189,9 @@
     {
       "skill": "verify-failure-atomicity",
       "paths": [
-        "skills/verify-failure-atomicity/*"
+        "skills/verify-failure-atomicity/*",
+        "skills/engineering-mode/scripts/session_store.py",
+        "tests/routing/test_session_store.py"
       ],
       "check": "handoff"
     },

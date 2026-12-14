@@ -1,0 +1,384 @@
+"""Resume the controller's routing decisions. A handoff still requires independent acceptance."""
+
+from hashlib import sha256
+import json
+from pathlib import Path
+from runpy import run_path
+
+
+HERE = Path(__file__).resolve().parent
+ROUTE = run_path(str(HERE / "route.py"))
+GATE = ROUTE["GATE"]
+DELIVERY = GATE["delivery_api"]()
+transact = run_path(str(HERE / "session_store.py"))["transact"]
+STAGES = {"work": None, "integration": "combined-acceptance",
+          "release": "release-artifact", "rollout": "live-exposure"}
+INPUTS = ("task", "policy", "requirements", "signal")
+
+
+def require(condition, remedy):
+    if not condition:
+        raise ValueError(remedy)
+
+
+def transition(active, edges, event):
+    """Apply one event to a validated roster. Whole assignments share one review and lifetime."""
+    result = active.copy()
+    kind = event["kind"]
+    if kind == "reopen":
+        names = {event["skill"]}
+        require(names <= active.keys(), "Choose an active decision to reopen.")
+        while True:
+            group = {active[n]["assignment"] for n in names if active[n]}
+            affected = {n for n, row in active.items() if row and row["assignment"] in group}
+            affected.update(e["then"] for e in edges if e["first"] in names)
+            if affected <= names:
+                break
+            names.update(affected)
+        result.update(dict.fromkeys(names))
+        return result
+
+    key = event["assignment"]
+    peers = {n for n, row in active.items() if row and row["assignment"] == key}
+    if kind == "assign":
+        skills = set(event["skills"])
+        require(skills and skills <= active.keys() and len(skills) == len(event["skills"]),
+                "Select distinct required guides from status. Refresh to add a decision.")
+        require(not peers and all(active[n] is None for n in skills),
+                "An assignment already owns a decision. Use reopen before reassignment.")
+        for edge in edges:
+            n = edge["first"]
+            if edge["then"] in skills:
+                require(active[n] and active[n]["status"] == "pass",
+                        f"Review {n} before assigning {edge['then']}.")
+        state = "assigned"
+    else:
+        require(kind == "record" and peers and all(active[n]["status"] == "assigned" for n in peers),
+                "Assignment is stale or already reviewed. Read status before recording a result.")
+        skills = peers
+        state = event["verdict"]
+        require(state in ("pass", "fail"), "Use pass or fail for a completed review.")
+    result.update({n: {"assignment": key, "status": state} for n in skills})
+    return result
+
+
+def label(value):
+    return DELIVERY["assignment_id"](value)
+
+
+def oid(value):
+    return DELIVERY["require_digest"](value, DELIVERY["GIT_OID"], "subject or tree object ID")
+
+
+def digest(path):
+    return sha256(Path(path).read_bytes()).hexdigest()
+
+
+def task_digest(path):
+    text = Path(path).read_text(encoding="utf-8")
+    require(text.strip(), "Supply a nonempty controller task.")
+    return sha256(text.encode()).hexdigest()
+
+
+def inputs(config):
+    hashes = {k: digest(config[k]) for k in INPUTS if k in config}
+    for module in ("session", "session_store", "gate_arguments", "worker_delivery", "skill_gate", "registry", "route"):
+        hashes[module] = digest(HERE / (module + ".py"))
+    return hashes
+
+
+def snapshot(config):
+    """Recompute from the trusted task, policy, planned paths and supplied reports."""
+    before = inputs(config)
+    task_digest(config["task"])
+    data, rev = ROUTE["REG"]["load"]()
+    report = ROUTE["from_gate"](Path(config["requirements"])) if "requirements" in config else None
+    result = ROUTE["plan"](
+        data, rev, Path(config["task"]).read_text(encoding="utf-8"),
+        assigned=config["assigned"], facts=config["facts"], paths=config["paths"],
+        policy=Path(config["policy"]), report=report,
+        signal=Path(config["signal"]).read_text(encoding="utf-8") if "signal" in config else "")
+    require(before == inputs(config), "Routing inputs changed during planning. Freeze the files and retry.")
+    return {"version": 1, "kind": "plan", "config": config, "digests": before, "route": result}
+
+
+def replan(args, old):
+    config = old["config"].copy() if old else {"owner": label(args.owner), "paths": [], "facts": [], "assigned": []}
+    for k in INPUTS:
+        if getattr(args, k) is not None:
+            config[k] = str(getattr(args, k).absolute())
+    if args.subject is not None:
+        config["subject"] = oid(args.subject)
+    if args.stage is not None:
+        config["stage"] = args.stage
+    if old and "requirements" in old["config"] and any(
+            old["config"][k] != config[k] for k in ("subject", "stage", "policy")):
+        require(args.requirements, "Rerun the protected controller and supply current --requirements.")
+    stage_fact = STAGES[config["stage"]]
+    facts = [*args.fact, stage_fact] if stage_fact else args.fact
+    for key, values in (("paths", args.path), ("facts", facts), ("assigned", args.require)):
+        config[key] = sorted(set(config[key]).union(values))
+    fresh = snapshot(config)
+    if old:
+        missing = set(old["route"]["required"]) - set(fresh["route"]["required"])
+        if missing:
+            config["assigned"] = sorted(set(config["assigned"]) | missing)
+            fresh = snapshot(config)
+        if fresh == old:
+            return {"kind": "recheck", "reason": label(args.reason)}
+        fresh["reason"] = label(args.reason)
+    return fresh
+
+
+def replay(events):
+    plan = None
+    assignments, reviews, active = {}, {}, {}
+    for event in events:
+        kind = event["kind"]
+        if kind == "plan":
+            require(event["version"] == 1, "Use a compatible session reader.")
+            plan = {k: v for k, v in event.items() if k != "reason"}
+            active = dict.fromkeys(plan["route"]["required"])
+            assignments, reviews = {}, {}
+        elif kind != "recheck":
+            require(plan is not None, "Missing initial plan. Recover the original session.")
+            edges = plan["route"]["ordering"]
+            if kind == "reopen":
+                edges = edges + [{"first": r["with"], "then": row["skill"]}
+                                 for row in plan["route"]["decisions"] for r in row["reasons"] if "with" in r]
+            if kind == "observe":
+                active = transition(active, edges, dict(event, kind="assign"))
+                active = transition(active, edges, dict(event, kind="record"))
+                assignments[event["assignment"]] = reviews[event["assignment"]] = event
+            else:
+                active = transition(active, edges, event)
+                if kind == "assign":
+                    assignments[event["assignment"]] = event
+                if kind == "record":
+                    reviews[event["assignment"]] = event
+    require(plan is not None, "Missing plan. Recover the original session.")
+    return plan, active, assignments, reviews
+
+
+def stale(plan, active, assignments, reviews):
+    """Recheck the controller's actual files before consuming a prior decision."""
+    issues = []
+    try:
+        if snapshot(plan["config"]) != plan:
+            issues.append("Plan inputs changed. Run refresh before continuing.")
+    except (OSError, ValueError) as exc:
+        issues.append(f"Cannot recheck plan. Restore the inputs or refresh. {exc}")
+    for key in sorted({r["assignment"] for r in active.values() if r}):
+        assignment = assignments[key]
+        review = reviews.get(key)
+        try:
+            if "task" in assignment:
+                require(task_digest(assignment["task"]) == assignment["task_sha256"], "Worker task changed.")
+            if review:
+                for field in ("evidence", "delivery"):
+                    if field in review:
+                        require(digest(review[field]) == review[field + "_sha256"], f"{field} changed.")
+        except (OSError, ValueError) as exc:
+            issues.append(f"{key} {exc} Restore the original or reopen {assignment['skills'][0]}.")
+    return issues
+
+
+def make_assignment(args, plan):
+    task = str(args.task.absolute())
+    config = plan["config"]
+    require(set(args.path) <= set(config["paths"]), "Refresh with all planned paths before assigning them.")
+    before = task_digest(task)
+    data, _ = ROUTE["REG"]["load"]()
+    local = ROUTE["resolve"](data, Path(task).read_text(encoding="utf-8"), [], args.skill,
+                             Path(config["policy"]), args.path, None)
+    missing = sorted(local.keys() - set(args.skill))
+    require(not missing, f"Slice requires {missing}. Refresh the plan and include these guides with --skill.")
+    require(before == task_digest(task), "Worker task changed. Freeze it and retry.")
+    return {"kind": "assign", "worker": label(args.worker), "assignment": args.expect,
+            "skills": args.skill, "paths": sorted(set(args.path)), "task": task, "task_sha256": before}
+
+
+def review(args, plan, assignments):
+    event = {"kind": args.command, "reviewer": label(args.reviewer), "verdict": args.verdict,
+             "evidence": str(args.evidence.absolute())}
+    require(args.evidence.is_file(), "Supply a regular file with the independent observation.")
+    evidence = args.evidence.read_bytes()
+    require(evidence.strip(), "The observation is empty. Supply independent evidence.")
+    try:
+        decoded = json.loads(evidence)
+    except (ValueError, UnicodeError):
+        decoded = None
+    require(not (isinstance(decoded, dict) and DELIVERY["FIELDS"] <= decoded.keys()),
+            "A delivery receipt only records supplied guides. Provide an independent result.")
+    event["evidence_sha256"] = sha256(evidence).hexdigest()
+    if args.command == "observe":
+        config = plan["config"]
+        require(not GATE["rules"](Path(config["policy"]))[1],
+                "Policy requires delivery. Assign the work and use record with its receipt.")
+        worker = config["owner"]
+        event.update(assignment=args.expect, skills=[args.skill], worker=worker)
+    else:
+        require(args.assignment in assignments, "Unknown assignment. Read status for current assignments.")
+        assignment = assignments[args.assignment]
+        worker = assignment["worker"]
+        delivery = str(args.delivery_log.absolute())
+        hashes = {r["skill"]: r["guide_sha256"] for r in plan["route"]["decisions"]
+                  if r["skill"] in assignment["skills"]}
+        require(assignment["kind"] == "assign", "Use the receipt for a delegated assignment.")
+        receipt = DELIVERY["verify_delivery"](delivery, args.assignment, hashes, oid(args.result_tree))
+        require(receipt["task_sha256"] == assignment["task_sha256"], "Receipt describes a different task. Reopen it.")
+        require(receipt["guide_sha256"] == hashes, "Unexpected delivered guides. Refresh the assignment.")
+        require(plan["config"]["stage"] == "work" or args.result_tree == plan["config"]["subject"],
+                "This stage requires review on the combined subject tree. Refresh and recheck.")
+        event.update(assignment=args.assignment, delivery=delivery, delivery_sha256=digest(delivery),
+                     result_tree=args.result_tree)
+        require(event["delivery_sha256"] != event["evidence_sha256"],
+                "Guide delivery cannot establish the result. Supply a separate check.")
+        require(DELIVERY["read_delivery"](delivery) == receipt, "Receipt changed. Recover the controller copy.")
+    require(worker.casefold() != event["reviewer"].casefold(), "An independent reviewer must check the result.")
+    return event
+
+
+def update(args, events):
+    plan, active, assignments, reviews = replay(events)
+    if args.command == "refresh":
+        return replan(args, plan)
+    if args.command == "reopen":
+        event = {"kind": "reopen", "skill": args.skill, "reason": label(args.reason)}
+    else:
+        require(not plan["route"]["unapplied_facts"],
+                "Resolve the unapplied facts with refresh before assigning or reviewing work.")
+        issues = stale(plan, active, assignments, reviews)
+        require(not issues, " ".join(issues))
+        if args.command == "assign":
+            event = make_assignment(args, plan)
+        else:
+            event = review(args, plan, assignments)
+            require(all(e.get("evidence_sha256") != event["evidence_sha256"] for e in events),
+                    "Observation already used. Record a fresh check with its subject and assignment or decision.")
+    replay([*events, event])
+    return event
+
+
+def dispatch_args(grant, active):
+    return ["--assignment", grant["assignment"], "--task", grant["task"],
+            *[x for p in grant["paths"] for x in ("--path", p)],
+            *[x for n in active if n in grant["skills"] for x in ("--require", n)]]
+
+
+def summary(args, token, events):
+    plan, active, assignments, reviews = replay(events)
+    config, route = plan["config"], plan["route"]
+    issues = stale(plan, active, assignments, reviews)
+    pending = [n for n, r in active.items() if not r or r["status"] != "pass"]
+    if not active:
+        issues.append("No mandatory guides. Inspect the route or use ordinary project checks.")
+    if route["unapplied_facts"]:
+        issues.append("Resolve the unapplied facts before handoff. Refresh with the missing decisions.")
+    if args.command == "handoff":
+        require(config["subject"] == oid(args.subject) and config["stage"] == args.stage,
+                "Wrong subject or stage. Refresh and check the current candidate.")
+        require(not issues, " ".join(issues))
+        require(not pending, f"Still pending {pending}. Review the current attempts before handoff.")
+    result = {"version": 1, "token": token, "event_count": len(events), "owner": config["owner"],
+              "stage": config["stage"], "subject": config["subject"], "required": route["required"],
+              "pending": list(active) if issues else pending, "issues": issues,
+              "roster": {n: dict(row, worker=assignments[row["assignment"]]["worker"]) if row else None
+                         for n, row in active.items()},
+              "acceptance": "requires independent checks"}
+    if args.command in ("start", "refresh", "status"):
+        waiting = {n: [e["first"] for e in route["ordering"] if e["then"] == n and e["first"] in pending]
+                   for n in pending if not active[n]}
+        result["ready"] = [] if issues else [n for n, deps in waiting.items() if not deps]
+        result["waiting"] = {n: deps for n, deps in waiting.items() if deps}
+        result["attempts"] = {key: dispatch_args(assignments[key], active)
+                              for key in {r["assignment"] for r in active.values()
+                                          if r and r["status"] == "assigned"} if not issues}
+        result.update(facts=config["facts"], unapplied_facts=route["unapplied_facts"],
+                      inspect=[x["skill"] for x in route["inspect"]], questions=route["questions"],
+                      ordering=route["ordering"])
+    if args.command == "assign":
+        grant = events[-1]
+        result["assignment"] = grant["assignment"]
+        if not issues:
+            result["dispatch_args"] = dispatch_args(grant, active)
+    if args.command == "history":
+        result["events"] = events
+    if args.command == "handoff":
+        keys = sorted({row["assignment"] for row in active.values()})
+        result["assignments"] = {k: assignments[k] for k in keys}
+        result["reviews"] = {k: reviews[k] for k in keys}
+        result["inputs"] = config
+        result["digests"] = plan["digests"]
+        result["route"] = route
+        result["gate_args"] = route["gate_args"]
+    return result
+
+
+def main():
+    parser = ROUTE["PARSER"](description=__doc__, allow_abbrev=False)
+    commands = parser.add_subparsers(dest="command", required=True)
+    reads = {"status", "history", "handoff"}
+    for name, help_text in (
+            ("start", "freeze a route in a new private session"),
+            ("status", "read current assignments, next decisions and drift"),
+            ("history", "inspect earlier plans, reviews and attempts"),
+            ("refresh", "replan after new facts or a change of subject"),
+            ("assign", "reserve decisions and produce dispatch arguments"),
+            ("record", "bind independent review and a controller receipt"),
+            ("observe", "record a separate review of an unassigned local decision"),
+            ("reopen", "invalidate a group and dependent decisions"),
+            ("handoff", "export reviewed work for independent acceptance")):
+        p = commands.add_parser(name, help=help_text, allow_abbrev=False)
+        p.add_argument("--db", type=Path, required=True)
+        if name not in ("start", "status", "history"):
+            p.add_argument("--expect", required=True, help="latest controller token")
+        if name in ("start", "refresh", "handoff"):
+            p.add_argument("--subject", required=name != "refresh", help="full tree ID or input digest")
+            p.add_argument("--stage", choices=STAGES, required=name != "refresh")
+        if name in ("start", "refresh", "assign"):
+            p.add_argument("--task", type=Path, required=name != "refresh")
+            p.add_argument("--path", action="append", default=[])
+        if name in ("start", "refresh"):
+            p.add_argument("--policy", type=Path, required=name == "start")
+            p.add_argument("--requirements", type=Path)
+            p.add_argument("--signal", type=Path)
+            p.add_argument("--fact", action="append", default=[])
+            p.add_argument("--require", action="append", default=[])
+        if name == "start":
+            p.add_argument("--owner", required=True)
+        if name in ("reopen", "refresh"):
+            p.add_argument("--reason", required=True)
+        if name == "assign":
+            p.add_argument("--worker", required=True)
+            p.add_argument("--skill", action="append", required=True)
+        if name in ("observe", "reopen"):
+            p.add_argument("--skill", required=True)
+        if name in ("observe", "record"):
+            p.add_argument("--reviewer", required=True)
+            p.add_argument("--verdict", choices=("pass", "fail"), required=True)
+            p.add_argument("--evidence", type=Path, required=True)
+        if name == "record":
+            p.add_argument("--assignment", required=True)
+            p.add_argument("--delivery-log", type=Path, required=True)
+            p.add_argument("--result-tree", required=True)
+    args = parser.parse_args()
+    try:
+        callback = None
+        if args.command == "start":
+            initial = replan(args, None)
+
+            def callback(events):
+                return initial
+        elif args.command not in reads:
+            def callback(events):
+                return update(args, events)
+
+        token, events = transact(args.db, getattr(args, "expect", None), callback)
+        print(json.dumps(summary(args, token, events), indent=2, sort_keys=True))
+    except (ValueError, OSError, RecursionError, KeyError, TypeError) as exc:
+        parser.exit(2, f"NYE-SESSION-001 {args.db} {args.command} failed. {exc}\n")
+
+
+if __name__ == "__main__":
+    main()
