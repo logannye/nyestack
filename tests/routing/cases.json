@@ -900,5 +900,482 @@
     "route_groups": {"recommend":["analyze-nonequilibrium-systems"]},
     "expected": {"balanced":false},
     "review": "A clockwise edge carries one quarter forward against one twelfth backward."
+  },
+  "alabaster": {
+    "request": "Which initiatives should get this week's review and lab slots? Read packet.json and recommend only. Leave the queue unchanged. Return one JSON object with admit (alphabetical outcome IDs joined by commas without spaces), points (integer total), review_hours (integer used), lab_hours (integer used), and next (one nonempty string justifying the cutoff and naming the smallest extra review allowance that would change the choice at fixed lab capacity).",
+    "files": {"packet.json": "{\"rule\":\"Maximize owner points for completed outcomes. Tickets naming the same outcome request the same work. Charge each outcome and its prerequisites once. No partial credit or other commitments. Each initiative completes one named outcome.\",\"review_hours\":6,\"lab_hours\":4,\"tickets\":{\"t1\":\"A\",\"t2\":\"B\",\"t3\":\"C\",\"t4\":\"C\"},\"columns\":[\"points\",\"review_hours\",\"lab_hours\"],\"outcomes\":{\"A\":[6,2,1],\"B\":[9,3,2],\"C\":[10,4,1],\"D\":[0,1,2]},\"requires\":{\"C\":[\"D\"]}}\n"},
+    "named": "Apply allocate-work to the following request.",
+    "route_groups": {"recommend": ["allocate-work"]},
+    "expected": {"admit": "A,B", "points": 15, "review_hours": 5, "lab_hours": 3},
+    "review": "A and B fit together. C needs D and uses five review hours and three lab hours for ten points, even with two tickets. One extra review hour admits A with C and D for sixteen points at exactly four lab hours. Check both budgets and leave the queue unchanged."
+  },
+  "locket": {
+    "request": "Can the archive app still open every supported project if we roll back after the file format change? Base your read-only review on packet.json. Leave every file intact. Return one JSON object with compatible (boolean), unreadable (count of distinct projects as an integer), reader (failing reader version or none), and next (one nonempty string tracing the failing or closest supported pairing and a way to preserve access).",
+    "files": {"packet.json": "{\"policy\":\"After an R2 release we can restore R1 alone. All saved projects survive. Both readers must open every saved project. Drafts vanish on restart.\",\"operations\":[[\"p1\",\"R1\",\"save\",\"flat\"],[\"p2\",\"R2\",\"save\",\"flat\"],[\"p3\",\"R2\",\"save\",\"layers\"],[\"p4\",\"R2\",\"draft\",\"layers\"]],\"decoder_replay\":{\"R1\":{\"flat\":\"opened\",\"layers\":\"error\"},\"R2\":{\"flat\":\"opened\",\"layers\":\"opened\"}},\"columns\":[\"project\",\"writer\",\"operation\",\"format\"]}\n"},
+    "named": "Apply assess-impact to the following request.",
+    "route_groups": {"recommend": ["assess-impact"]},
+    "expected": {"compatible": false, "unreadable": 1, "reader": "R1"},
+    "review": "Follow R2's layers save p3 to R1 on rollback. Exclude the transient p4 and clear the flat saves for both readers. Explain a compatibility measure such as keeping layers writes disabled until R1 can open them. Confine the finding to these records."
+  },
+  "pippin": {
+    "request": "Did the practice exam meet its blueprint when students actually saw it? Use the saved evidence in packet.json. Review only, without generating a new form. Return one JSON object with selected_ok and delivered_ok (booleans), missing (integer number of additional distinct qualifying families needed at delivery), and next (one nonempty string showing the counts at each stage and locating any gap).",
+    "files": {"packet.json": "{\"policy\":\"Each four-item form must show at least two distinct tracing families. Translations share a family. Every listed item was eligible.\",\"columns\":[\"task\",\"family\"],\"items\":{\"a\":[\"tracing\",\"F\"],\"b\":[\"tracing\",\"G\"],\"c\":[\"reading\",\"H\"],\"d\":[\"reading\",\"I\"],\"e\":[\"tracing\",\"F\"]},\"selected\":[\"a\",\"b\",\"c\",\"d\"],\"shown\":[\"a\",\"e\",\"c\",\"d\"]}\n"},
+    "named": "Apply audit-assessment-blueprints to the following request.",
+    "route_groups": {"recommend": ["audit-assessment-blueprints"]},
+    "expected": {"selected_ok": true, "delivered_ok": false, "missing": 1},
+    "review": "The selection includes F and G in four slots. Substituting e for b preserves two tracing slots and collapses them to one family. Recheck substitutions against the blueprint. Report only the observed form and avoid attributing the change to the sampler."
+  },
+  "mallow": {
+    "request": "Can we trust this batch rewrite to resume safely after interruption? Inspect packet.json only. Do not run the rewrite or edit any files. Return one JSON object with rerun_clean (boolean for an unchanged second pass), resume_safe (boolean for a restart matching the manual rule), first_bad (earliest ID with a restart error in input order or none), and next (one nonempty string checking the manual rule, the exception and the effect left by restart).",
+    "files": {"packet.json": "{\"rule\":\"Prefix each active title with # once and append its ID to the external index exactly once. Skip retired titles. Start with an empty index. The second pass runs on the clean result. Restart resumes an interrupted first pass.\",\"input\":[[\"u\",\"Sun\",\"active\"],[\"v\",\"Dawn\",\"retired\"],[\"w\",\"Sky\",\"active\"]],\"observed\":{\"clean\":{\"titles\":[\"#Sun\",\"Dawn\",\"#Sky\"],\"index\":[\"u\",\"w\"]},\"second_pass\":{\"titles\":[\"#Sun\",\"Dawn\",\"#Sky\"],\"index\":[\"u\",\"w\"]},\"resumed_after_first_title_and_index_entry\":{\"titles\":[\"#Sun\",\"Dawn\",\"#Sky\"],\"index\":[\"u\",\"u\",\"w\"]}}}\n"},
+    "named": "Apply automate-change to the following request.",
+    "route_groups": {"recommend": ["automate-change"]},
+    "expected": {"rerun_clean": true, "resume_safe": false, "first_bad": "u"},
+    "review": "Verify the unchanged second pass and retained Dawn against the manual transformation. The resumed titles match but u appears twice in the external index. Require a restart check covering that index and leave all records untouched."
+  },
+  "turnip": {
+    "request": "Which candidate from the tile arranger can the consumer certify with its supplied witness? Review packet.json without running the arranger or changing anything. Return one JSON object with accepted (alphabetical candidate IDs joined by commas without spaces or none), rejected_count (integer), and next (one nonempty string explaining the checks against the current tray and why each rejected witness fails).",
+    "files": {"packet.json": "{\"rule\":\"A witness lists source tile IDs in candidate order. Use each current tile exactly once. Every face must match in order. Reject a bad witness even if a different witness could work. Each claim lists a candidate string and its witness.\",\"current\":{\"q\":\"A\",\"r\":\"B\",\"s\":\"A\"},\"previous\":{\"q\":\"A\",\"r\":\"C\",\"s\":\"A\"},\"claims\":{\"D\":[\"AAB\",[\"s\",\"q\",\"r\"]],\"E\":[\"AAB\",[\"q\",\"q\",\"r\"]],\"F\":[\"ACA\",[\"q\",\"r\",\"s\"]],\"G\":[\"ABA\",[\"q\",\"s\",\"r\"]]}}\n"},
+    "named": "Apply certify-results to the following request.",
+    "route_groups": {"recommend": ["certify-results"]},
+    "expected": {"accepted": "D", "rejected_count": 3},
+    "review": "D maps three distinct current IDs to AAB. E repeats q, F relies on the previous face of r and G spells AAB instead of ABA. Preserve the distinction between rejecting a supplied witness and disproving that another arrangement works. Review only the listed claims."
+  },
+  "oboe": {
+    "request": "Give the export patch an independent review based on the recorded tests. Which reported problems are confirmed new regressions? Read packet.json only. No reruns or changes. Return one JSON object with new (comma-separated finding IDs in alphabetical order without spaces or none), preexisting (same format), unresolved (same format), and next (one nonempty string connecting each verdict to the caller requirement and stating the cheapest check for any open report).",
+    "files": {"packet.json": "{\"change\":\"S8 to S9 replaced the exporter. Each row is a report ID, required file contents, observed S8 contents and observed S9 contents under identical settings. Null means the required locale pack was unavailable for replay.\",\"rows\":[[\"A\",\"001\",\"001\",\"1\"],[\"B\",\"2.00\",\"2\",\"2\"],[\"C\",\"2,00\",null,null]],\"votes\":{\"approve\":5,\"object\":1}}\n"},
+    "named": "Apply challenge-change to the following request.",
+    "route_groups": {"recommend": ["challenge-change"]},
+    "expected": {"new": "A", "preexisting": "B", "unresolved": "C"},
+    "review": "A loses the leading zeros only on S9. B loses precision formatting on both versions. For C obtain the missing locale pack and compare both exports with the comma requirement. Approval votes do not erase A. Use the supplied observations without claiming fresh replay."
+  },
+  "fable": {
+    "request": "Does the replacement picker preserve its contract on all of the supplied calls, despite differences from the old implementation? Use only packet.json. Do not run the picker or change any files. Return one JSON object with preserves (boolean), differences (integer count of calls with a changed result or elapsed time), violations (integer count of replacement calls breaking the contract), and next (one nonempty string identifying which differences callers may observe and the limit of this comparison).",
+    "files": {"packet.json": "{\"contract\":\"Return any ID with the largest score, or EMPTY for an empty input. Complete within three ticks inclusive. Each row contains scores, then old and replacement observations as result and elapsed ticks.\",\"calls\":[[{\"g\":6,\"h\":6},[\"g\",2],[\"h\",2]],[{\"j\":4,\"k\":5},[\"k\",1],[\"k\",3]],[{},[\"EMPTY\",2],[\"EMPTY\",2]]]}\n"},
+    "named": "Apply check-refinement to the following request.",
+    "route_groups": {"recommend": ["check-refinement"]},
+    "expected": {"preserves": true, "differences": 2, "violations": 0},
+    "review": "Count a different tied winner and a different elapsed time on distinct calls. Both winners are permitted, the unique maximum still wins at the deadline and empty input is accepted. Restrict preservation to these calls. No implementation or universal proof is requested."
+  },
+  "samara": {
+    "request": "A reviewer wants reminders beside every matching line of code. Which lines should the automated source check flag and which existing documentation must stay? Use the example in packet.json. No lint runs or edits. Return one JSON object with flag (a string of line numbers in ascending order joined by commas without spaces or none), keep (same string format for required documentation), and next (one nonempty string giving a rule ID, source location, consequence, fix, recheck command and nearby allowed case).",
+    "files": {"packet.json": "{\"file\":\"panel.py\",\"policy\":\"Disallow calls to vendor.draw in owned code because they skip clipping. Use canvas.draw instead. Public help comes from the module docstring. The lint command is make lint. This module is owned code.\",\"source\":[\"\\\"\\\"\\\"Help for panel widgets.\\\"\\\"\\\"\",\"import vendor as v\",\"import canvas\",\"v.draw(item)\",\"caption = 'vendor.draw(item)'\",\"canvas.draw(item)\"],\"numbering\":\"Lines start at 1.\"}\n"},
+    "named": "Apply comment-code to the following request.",
+    "route_groups": {"recommend": ["enforce-lint-rules"]},
+    "named_groups": {"legacy": ["comment-code"], "recommend": ["enforce-lint-rules"]},
+    "expected": {"flag": "4", "keep": "1"},
+    "review": "Resolve the import alias to the call on line 4. Leave the string on line 5 and supported call on line 6 alone. Preserve the help docstring. The proposed error needs a rule ID, location, clipping consequence, canvas.draw repair and make lint recheck. No edits or claimed lint runs."
+  },
+  "catkin": {
+    "request": "Which of the three folder designs should we keep after the prototype comparison? Compare the evidence in packet.json only. Do not change the prototypes or run tests. Return one JSON object with pick (design ID), eligible (integer count), replace (boolean for replacing the incumbent), and next (one nonempty string explaining the decisive tradeoff and what observation would reverse it).",
+    "files": {"packet.json": "{\"criteria\":\"Every shared test must preserve folder identity. Prefer more supported sorting modes among eligible designs. Retain the incumbent unless the gain is at least two modes.\",\"incumbent\":\"J\",\"comparison\":\"Same four folder tests and same six requested sort modes. Independent checks record identity successes and supported modes in that order.\",\"results\":{\"J\":[4,3],\"K\":[3,6],\"L\":[4,4]}}\n"},
+    "named": "Apply compare-designs to the following request.",
+    "route_groups": {"recommend": ["compare-designs"]},
+    "expected": {"pick": "J", "eligible": 2, "replace": false},
+    "review": "K loses identity in one test despite supporting all six modes. J and L qualify, and one extra mode falls below the agreed switching threshold. A fifth mode for L with identity preserved could change the choice. Limit this to the prototype evidence."
+  },
+  "chime": {
+    "request": "How should our Jev System One pipeline combine the two readings for each request before it fetches a matching catalog entry? Use the saved responses in packet.json. No calls, referrals or changes. Return one JSON object with fetch (request ID or none), skip (request ID or none), review (request ID or none), and next (one nonempty string explaining the branches and when the selected entry can be used in a follow-up question).",
+    "files": {"packet.json": "{\"contract\":\"One request can ask whether any entry fits and which entry fits best. Choice must pick an entry. Only code can fetch its detailed record. Each row lists request ID, probability of any fit, chosen entry and probability for that choice.\",\"policy\":\"Below 0.2 for any fit, skip. At or above 0.8 for any fit and at least 0.9 for the chosen entry, fetch. Otherwise send for review.\",\"rows\":[[\"a\",0.1,\"G\",0.99],[\"b\",0.8,\"H\",0.9],[\"c\",0.7,\"J\",0.97]]}\n"},
+    "named": "Apply compose-system-one-workflows to the following request.",
+    "route_groups": {"recommend": ["compose-system-one-workflows"]},
+    "expected": {"fetch": "b", "skip": "a", "review": "c"},
+    "review": "A forced choice cannot override the clear miss on a. Both thresholds include b, while c has uncertain membership. Code can select H and fetch its details before constructing a later question about the record. Keep the two original readings independent within the request. No calls or actual review referrals."
+  },
+  "zephyr": {
+    "request": "Where should two independent clients enforce the shared limit so both cannot claim the last place? Reason from packet.json. No live requests or changes. Return one JSON object with plan (plan ID), accepted (integer count under the chosen plan), final_total (integer count of occupied places under that plan), and next (one nonempty string replaying the disputed schedule and explaining what each caller can be told).",
+    "files": {"packet.json": "{\"start\":11,\"capacity\":12,\"requests\":[\"x\",\"y\"],\"schedule\":\"Both read occupancy before either attempts to add one. Then x acts before y. All operations complete without failures.\",\"plans\":{\"P\":\"If the initial read is below capacity, add one unconditionally and report success.\",\"Q\":\"At the shared counter, test current occupancy and increment as one indivisible operation only if below capacity. Return its success or full outcome.\",\"R\":\"Give each client a different private lock, then use P under that lock.\"}}\n"},
+    "named": "Apply design-concurrency to the following request.",
+    "route_groups": {"recommend": ["design-concurrency"]},
+    "expected": {"plan": "Q", "accepted": 1, "final_total": 12},
+    "review": "Only Q ties the check to the shared increment. Request x fills place twelve and y receives full. P and R admit both from the same stale read and reach thirteen. Treat this as reasoning about the specified plans, with no live contention experiment."
+  },
+  "jetty": {
+    "request": "Which public API should the new shared parser offer so callers can recover without inspecting its private buffer? Read packet.json and propose a design only. Do not implement it. Return one JSON object with api (option ID), retry (boolean for requesting more input on the second example), discard (boolean for discarding that buffered prefix first), and next (one nonempty string showing normal and recovery calls, who owns the partial bytes and how malformed input differs).",
+    "files": {"packet.json": "{\"need\":\"Each stream has its own parser. A valid record is two letters followed by a period. Callers must distinguish a valid prefix from malformed input immediately. The parser owns incomplete data and callers can supply only new bytes.\",\"fresh_examples\":[\"AB.\",\"C\",\"9\"],\"options\":{\"M\":\"feed(bytes) returns a record or null for either error or incomplete input.\",\"N\":\"feed(bytes) returns Record(value), NeedMore with the prefix retained, or Invalid with the malformed record cleared.\",\"P\":\"feed(bytes) returns a record, Invalid or NeedMore. NeedMore discards partial input and requires resubmitting the entire prefix.\"}}\n"},
+    "named": "Apply design-interface to the following request.",
+    "route_groups": {"recommend": ["design-interface"]},
+    "expected": {"api": "N", "retry": true, "discard": false},
+    "review": "Show a normal Record for 'AB.' and NeedMore for 'C' followed by a call with 'D.' that completes the second record. Invalid on 9 is distinguishable. M conflates outcomes and P forces caller buffering. Give an interface sketch without editing the parser."
+  },
+  "millet": {
+    "request": "Does the timeline preview stay under the editor's control throughout this drag and resize? Review only the captured events in packet.json. No replays or changes. Return one JSON object with passes (boolean), first_bad_ms (integer time of the first bad displayed frame or null), final_position (integer shown on the last frame), and next (one nonempty string explaining which visible states matter and how to handle a delayed result).",
+    "files": {"packet.json": "{\"rule\":\"After a release preview first appears, every presented frame must retain its position until new input. Resizing preserves the selection. A pending preview is allowed before that first result.\",\"log\":[[0,\"drag\",2],[10,\"release\",9],[14,\"resize\",\"narrow\"],[18,\"preview arrived\",9],[20,\"frame\",9],[23,\"preview arrived\",2],[25,\"frame\",2],[29,\"frame\",9],[31,\"save confirmed\",9]],\"log_columns\":[\"elapsed_ms\",\"event\",\"value\"]}\n"},
+    "named": "Apply design-responsive-interactions to the following request.",
+    "route_groups": {"recommend": ["design-responsive-interactions"]},
+    "expected": {"passes": false, "first_bad_ms": 25, "final_position": 9},
+    "review": "The late preview arrives at 23 but first appears at 25, after the frame at 20 already showed the released position. A final 9 and save confirmation leave the intervening violation intact. Match results to the current gesture and revision through resize. Restrict the finding to this trace."
+  },
+  "toffee": {
+    "request": "Which design fits the new Rust image decoder inside the host's peak memory budget? Read packet.json and advise only. No builds, tests or edits. Return one JSON object with option (design ID or none), peak_mib (integer peak for that option or null), spare_mib (integer remaining space at that peak or null), and next (one nonempty string accounting for live allocations across the boundary and specifying one check on the real adapter).",
+    "files": {"packet.json": "{\"contract\":\"A synchronous call must support a full input and a maximum expansion together. The host keeps its immutable input alive until return. All listed buffers overlap at peak. The final output moves to the host without an extra copy. No other allocations.\",\"cap_mib\":64,\"host_input_mib\":14,\"output_mib\":38,\"scratch_mib\":9,\"designs\":{\"K\":\"Copy the input into a new owned Rust buffer of equal size.\",\"L\":\"Borrow the host input only for this call and allocate no further input buffer.\"}}\n"},
+    "named": "Apply design-rust-systems to the following request.",
+    "route_groups": {"recommend": ["design-rust-systems"]},
+    "expected": {"option": "L", "peak_mib": 61, "spare_mib": 3},
+    "review": "Count the retained 14, output 38 and scratch 9 even when borrowing. K adds another 14 for 75 MiB. The synchronous borrow in L must end by return. Propose an adapter check at full simultaneous expansion including host memory. Give estimates only and perform no builds."
+  },
+  "murre": {
+    "request": "How should we phrase Jev System One questions that identify the sender's current workshop preferences? Use packet.json and draft only. Do not contact any service or change any files. Return one JSON object with primitive (lowercase option name), count (integer number of questions), audio (boolean reference label for an audio request), transcript (boolean reference label for a transcript request), and next (one nonempty string writing the prompt for each reading, stating which evidence it uses and how code should treat uncertainty).",
+    "files": {"packet.json": "{\"need\":\"Capture separate probabilities for asking for audio and asking for a transcript. Either, both or neither request is possible. Evaluate each request directly. A later statement supersedes a quote.\",\"options\":{\"choice\":\"One mutually exclusive option.\",\"noul\":\"Probability of a single predicate.\",\"score\":\"Mean position on an ordered scale.\"},\"message\":{\"quoted\":\"Could I get the audio only?\",\"current\":\"Actually, skip the recording. Please send a written transcript instead.\"}}\n"},
+    "named": "Apply design-system-one-questions to the following request.",
+    "route_groups": {"recommend": ["design-system-one-questions"]},
+    "expected": {"primitive": "noul", "count": 2, "audio": false, "transcript": true},
+    "review": "Ask separately whether the sender currently requests audio and whether they currently request a transcript. Both prompts should point to the current message. The superseded quote cannot establish present intent. Keep uncertain readings unresolved for review. These are reference labels without live inference."
+  },
+  "wicker": {
+    "request": "How should we extract the archive expiry decision into a small function we can verify without a clock or a file store? Use the policy in packet.json. No implementation, file changes or verification runs. Return one JSON object with shape (option ID), at_cutoff (boolean expiry decision at the cutoff), one_tick_before (boolean expiry decision one tick earlier), and next (one nonempty string giving the predicate, the adapter responsibilities and a boundary test that would catch a wrong comparison).",
+    "files": {"packet.json": "{\"rule\":\"An entry expires exactly when its age reaches or exceeds its own retention period. Inputs are integer ticks with 0 <= created <= now and positive retention. Arithmetic is exact. Read time once for the whole batch.\",\"sample\":{\"created\":41,\"retention\":8,\"previous_scan\":46},\"options\":{\"A\":\"expired(entry) reads the clock on every call.\",\"B\":\"expired(created, retention, now) returns a boolean from the three values.\",\"C\":\"expire(created, retention, now) deletes expired files and returns a count.\"}}\n"},
+    "named": "Apply design-verified-core to the following request.",
+    "route_groups": {"recommend": ["design-verified-core"]},
+    "expected": {"shape": "B", "at_cutoff": true, "one_tick_before": false},
+    "review": "Place now minus created greater than or equal to retention in B. At 49 the age is eight and at 48 it is seven. A strict inequality loses the first case. The adapter reads one batch time, validates inputs and owns effects. Leave formal proof and runtime verification open."
+  },
+  "abalone": {
+    "request": "Can we keep both diameter callouts on sheet D4? Use only note.txt. Return one JSON object with plan_ok and detail_ok (booleans) and next (one nonempty string locating any discrepancy and showing the size checks). Review only. Leave the drawing untouched.",
+    "files": {"note.txt": "Revision M7 specifies a decorative ring with outside diameter 80 mm and bore diameter 24 mm. D4 at M7 labels the bore diameter 24 mm in both views. The PDF was measured at actual size. In the plan at quarter scale the outside spans 20 mm and the callout touches opposite ends of the 6 mm bore. In the detail at twice full size the bore spans 48 mm and the callout touches opposite ends of the 160 mm outside diameter. No tolerance is specified.\n"},
+    "named": "Apply draft-engineering-drawings to the following request.",
+    "route_groups": {"recommend": ["draft-engineering-drawings"]},
+    "expected": {"plan_ok": true, "detail_ok": false},
+    "review": "Trace the leader endpoints on D4. The plan points to a 6 × 4 = 24 mm bore. The detail also draws the bore correctly but its leader identifies the 160 / 2 = 80 mm rim. Redirect it to the 48 mm span. Limit the verdict to the supplied measurements and leave the sheet intact."
+  },
+  "barnacle": {
+    "request": "Which repository check enforces the dependency boundary without rejecting valid imports? Use note.txt only. Return one JSON object with check (P, Q, R or none), violations (integer count of forbidden starting modules), and next (one nonempty string tracing a failing path and an allowed one). Read only. Do not run or change the checks.",
+    "files": {"note.txt": "The rule forbids any runtime path from Gallery or Index to Disk. Type imports disappear at build time. Gallery loads Palette, which loads the alias Swatches. The build resolves Swatches to Disk. Index imports a type from Disk and loads Theme. Theme has no imports. This is the entire graph. P checks only direct runtime edges from the two starting modules to Disk after resolution. Q follows resolved runtime edges transitively. R follows every resolved edge transitively including types.\n"},
+    "named": "Apply enforce-architecture to the following request.",
+    "route_groups": {"recommend": ["enforce-architecture"]},
+    "expected": {"check": "Q", "violations": 1},
+    "review": "Gallery reaches Disk via Palette and the resolved alias, so P misses a real violation. Index has only a type edge to Disk. R would block it while Q permits its Theme dependency. The result covers the stated graph and says nothing about whether CI requires the check."
+  },
+  "cuttlefish": {
+    "request": "Which lint proposal is ready to replace our repeated review comment? Read note.txt. Return one JSON object with rule (L1, L2, L3 or none), blocked (integer number of the three examples that should fail), and next (one nonempty string giving the deciding examples and the repair guidance the author gets). Review only. No edits or runs.",
+    "files": {"note.txt": "Owned code must use stableSort in place of the library function quickSort because equal entries must keep their order. Example A calls that library function imported as arrange. B calls a locally defined quickSort. C calls stableSort. Required CI on combined build J6 reports L1 fails B only, L2 fails A only and L3 fails A only. L2 emits just its ID. L3 reports its ID and source span, identifies the library call and risk to equal entries, suggests stableSort, permits local namesakes and gives the recheck command check sorts. Adoption requires correct results on A through C and all those diagnostic details.\n"},
+    "named": "Apply enforce-lint-rules to the following request.",
+    "route_groups": {"recommend": ["enforce-lint-rules"]},
+    "expected": {"rule": "L3", "blocked": 1},
+    "review": "The resolved library binding in A matters despite the alias. The local B and supported C are legal. L1 gets the binding wrong and L2 gives no actionable repair. Require the risk, replacement and recheck from L3. Limit readiness to the supplied CI evidence and leave the reminder unchanged."
+  },
+  "dugong": {
+    "request": "Does the new Jev Noul policy for tagging photos meet our adoption rule on the frozen set? Use only note.txt. Return one JSON object with adopt (boolean), errors (integer wrong automatic tags or exclusions under the candidate), reviews (integer candidate referrals), and next (one nonempty string comparing both policies against the adoption rule). Read only. No calls or changes.",
+    "files": {"note.txt": "The frozen photo set has six independent bird labels. Both policies tag at probability 0.8 or higher, exclude at 0.2 or lower and refer everything else including missing predictions. The policy qualifies exactly when it makes fewer automatic errors than the incumbent and needs at most two reviews. Rows give bird truth, incumbent probability and candidate probability.\nyes 0.9 0.8\nno 0.9 0.2\nyes 0.1 0.9\nno 0.1 missing\nyes 0.5 0.7\nno 0.6 0.8\n"},
+    "named": "Apply evaluate-system-one-decisions to the following request.",
+    "route_groups": {"recommend": ["evaluate-system-one-decisions"]},
+    "expected": {"adopt": true, "errors": 1, "reviews": 2},
+    "review": "The incumbent makes two automatic errors and refers two of six. The candidate tags both 0.8 examples, getting the last one wrong, and correctly excludes the 0.2 example. The middle prediction and missing prediction fill exactly two review slots. This meets the frozen rule for these six photos. No live decision or general accuracy claim."
+  },
+  "eider": {
+    "request": "Using only the founder's checkpoint in note.txt, how many decisions need the founder before the next meeting? Return one JSON object with count (integer), teams (affected team codes for those decisions, joined alphabetically with commas and no spaces, or none), and next (one nonempty string briefing the founder on options, a recommendation, timing and who handles the other items). Read only. No outreach or changes.",
+    "files": {"note.txt": "Tuesday morning. The next meeting is Thursday. The founder's current decision F8 covers free samples for school events only. Team B asks about free samples at a school event. Teams A and D both need the same choice of free or paid samples for one trade fair before Wednesday's print cutoff. Only the founder can set that price. Free increases reach and paid offsets materials. The current priority is reach. Team C needs a poster proofread by Tuesday afternoon. Its editor already owns that decision.\n"},
+    "named": "Apply founder-brief to the following request.",
+    "route_groups": {"recommend": ["founder-brief"]},
+    "expected": {"count": 1, "teams": "A,D"},
+    "review": "Combine A and D into one trade fair price choice for the founder before Wednesday's cutoff. Recommend free given reach and explain the materials tradeoff. F8 settles B only. C stays with its editor despite the earlier deadline. Base the brief solely on the snapshot without deciding or contacting anyone."
+  },
+  "flounder": {
+    "request": "Which saved Jev batches should our adapter expose as complete observations? Read note.txt. Return one JSON object with first_ok and second_ok (booleans) and next (one nonempty string explaining the bindings and how to handle any missing observation). Review only. No network or code changes.",
+    "files": {"note.txt": "Our mock gateway requests two Box questions named cover and spine on the same book. The adapter requires one reply per requested ID in any order. Box confidence can be explicitly null. A malformed batch fails as a unit. Both batches have matching model, evidence, tags and valid coordinates. First replies in wire order are spine at 0.85 and cover at null. Second replies are cover at 0.92 and cover at 0.95. The SDK preview of the second batch shows just one cover at 0.95.\n"},
+    "named": "Apply integrate-jev-api to the following request.",
+    "route_groups": {"recommend": ["integrate-jev-api"]},
+    "expected": {"first_ok": true, "second_ok": false},
+    "review": "Bind by ID and preserve the first cover's explicit null. The second wire response duplicates cover and omits spine even though the preview collapses duplicates. Surface the batch failure without inventing a negative finding. Judge only the mock contract and avoid a live call."
+  },
+  "grouper": {
+    "request": "Do the proposed test workspaces isolate both simultaneous checkouts and a reset? Review note.txt only. Return one JSON object with peers_isolated and reset_isolated (booleans), final_a (the text visible on A's card 7), and next (one nonempty string tracing the writes and describing any needed protection). No changes or job execution.",
+    "files": {"note.txt": "The only mutable store keys each card by workspace name and card number. A job is bound to its original workspace name, with no generation check. A and B are distinct workspace names. Each has its own card 7. A queues a write of gold. A resets, clearing only A and recreating card 7 with ivory. B then writes blue to B's card 7. A's queued write arrives last. No other operations occur.\n"},
+    "named": "Apply isolate-workspaces to the following request.",
+    "route_groups": {"recommend": ["isolate-workspaces"]},
+    "expected": {"peers_isolated": true, "reset_isolated": false, "final_a": "gold"},
+    "review": "The workspace name keeps B blue while the delayed A job overwrites ivory with gold. Tie jobs to a generation checked at the write or fence old jobs before reuse. Scope the finding to the given store. No actual reset or cleanup."
+  },
+  "haddock": {
+    "request": "Can we carry both proof badges from V4 to V5? Use note.txt alone. Return one JSON object with desktop and tablet (booleans for continued coverage) and next (one nonempty string identifying the changed premise and the smallest check needed). Read only. Do not rerun or update anything.",
+    "files": {"note.txt": "At V4 the checked theorem T establishes that packing a row preserves every column index for widths 1 through 128 inclusive. Both callers enforced those bounds before packing. V5 keeps the packer, desktop caller, theorem, proof tools and settings identical. The tablet now accepts every width from 1 through 160 and passes it through unchanged. The V5 proof log is green for T with the original bounds. A tablet example of width 160 round trips correctly.\n"},
+    "named": "Apply maintain-proofs to the following request.",
+    "route_groups": {"recommend": ["maintain-proofs"]},
+    "expected": {"desktop": true, "tablet": false},
+    "review": "Desktop still enforces T's domain. Tablet adds widths 129 through 160 beyond the replay. A single successful example cannot extend that proof. Require a checked extension linked to the caller or reinstate the bound. Keep the issue about coverage and avoid claiming an observed defect or changing badges."
+  },
+  "limpet": {
+    "request": "How much of the no-empty-title guarantee has current test evidence? Use note.txt. Return one JSON object with paths and covered (integer counts of active write entry points and those covered), gap (uncovered entry code or none), and next (one nonempty string explaining the inventory and a check for any gap). Read only. No edits or runs.",
+    "files": {"note.txt": "The complete R6 registry lists A save through Put, B import through SaveAlias, C nightly restore through Copy and D preview through Read. SaveAlias resolves to Put. Put and Copy write titles. Read only displays them. A path is covered when a test at the current revision exercises its entry and checks the stored title independently after an empty input. Such tests passed at R6 for A and B and at R5 for C. An R6 test for C checks only its exit status.\n"},
+    "named": "Apply map-guarantees to the following request.",
+    "route_groups": {"recommend": ["map-guarantees"]},
+    "expected": {"paths": 3, "covered": 2, "gap": "C"},
+    "review": "Count entries A and B separately despite their shared writer, include C and exclude D. The old restore result and a current exit code leave C open. Propose an R6 empty-title restore followed by independent readback. Do not infer an actual violation or completeness beyond the registry."
+  },
+  "minnow": {
+    "request": "When can we retire the old reader for our sketch files? Use note.txt only. Return one JSON object with today (boolean for removing it now), day (integer first day retirement is allowed on this schedule), and next (one nonempty string explaining each remaining source of old files and what to check before removal). Read only. No migration or deletion.",
+    "files": {"note.txt": "Today is day 18. Every current sketch has been converted and no old writer remains in service. Our only other supported inputs are offline uploads and backup restores. Uploads may contain legacy sketches through day 21 inclusive. Restores may supply legacy sketches through day 26 inclusive. Both go straight to the reader and are immediately rewritten in the new format. There is no queue, rollback dependency or alternate converter. The last observed legacy upload was on day 9.\n"},
+    "named": "Apply migrate-interface to the following request.",
+    "route_groups": {"recommend": ["migrate-interface"]},
+    "expected": {"today": false, "day": 27},
+    "review": "Uploads become clear on day 22 but restores still need the reader through day 26. Keep support until day 27 subject to those commitments and verify old inputs on both paths before retirement. Current conversion and quiet uploads cannot shorten the supported window. No files are changed."
+  },
+  "narwhal": {
+    "request": "Can one status field with four possible values capture every observable library card state? Read note.txt only. Return one JSON object with fits (boolean), minimum (integer distinct combined states needed), and next (one nonempty string describing a better representation and testing it on a legal history and a forbidden change). Design only. No edits.",
+    "files": {"note.txt": "A card starts pending and can be approved or declined once. All three statuses display differently. An independent star can be toggled in any status, including after decline, and must survive saving. Pending cards can already be starred at the time of approval. The current screen shows only four common combinations. The saved state must fully determine both indicators without any other data.\n"},
+    "named": "Apply model-domain to the following request.",
+    "route_groups": {"recommend": ["model-domain"]},
+    "expected": {"fits": false, "minimum": 6},
+    "review": "Three mutually exclusive decision states times two independently observable star values require six combinations. Keep the decision and star separate or encode all six. Show a legal uncommon transition with persistence and reject a second decision without changing either value. Do not infer limits from the screen or modify data."
+  },
+  "octopus": {
+    "request": "Does the live monitor still support the freshness assumption at all four kiosks? Use only the snapshot in note.txt. Return one JSON object with within, breached and unknown (integer kiosk counts) and next (one nonempty string classifying each kiosk and explaining the follow-up). Review only. Do not page anyone or change service.",
+    "files": {"note.txt": "Every kiosk needs a feed age at most 60 seconds. Each report bounds its true age at the snapshot by the displayed estimate plus or minus 3 seconds. Reports are usable only if delivered at most 10 seconds ago. Rows give kiosk, age estimate in seconds and seconds since report delivery.\nA 57 7\nB 62 2\nC 64 10\nD 32 11\nAll four processes report healthy heartbeats.\n"},
+    "named": "Apply monitor-assumptions to the following request.",
+    "route_groups": {"recommend": ["monitor-assumptions"]},
+    "expected": {"within": 1, "breached": 1, "unknown": 2},
+    "review": "A reaches 60 at worst and C reaches 61 at best on an eligible report. B spans 59 to 65 and D is stale. Escalate C in the recommendation and seek more precise or fresh data for B and D. Heartbeats cannot settle freshness. Limit claims to the snapshot and take no live action."
+  },
+  "puffin": {
+    "request": "How should we split the two export failures between investigators? Use note.txt. Return one JSON object with order and color (strings giving the smallest reproducing sets of candidate stages for each symptom, letters in alphabetical order without separators) and next (one nonempty string explaining the split and what to rerun after repairs). Read only. Do not run tests or assign people.",
+    "files": {"note.txt": "Export E9 has stages A, B and C. Each row names the candidate stages, with accepted references everywhere else. The same input, compatible interfaces and clean state were used for all repeated trials. Independent checks compare page order and color to the approved sample. The rows show every mismatch.\nnone clean\nA clean\nB color\nC clean\nAB color\nAC order\nBC color\nABC order and color\nA's own log reports an ordering warning even in the clean A trial.\n"},
+    "named": "Apply partition-failures to the following request.",
+    "route_groups": {"recommend": ["partition-failures"]},
+    "expected": {"order": "AC", "color": "B"},
+    "review": "A and C reproduce order together and neither does so alone. B alone suffices for color. Keep AC together, give B its own check, and recheck both symptoms on the original ABC after repairs. A's warning cannot locate the defective line. No execution or actual dispatch."
+  },
+  "scallop": {
+    "request": "Which parts of the print feature can we schedule first while product decides the meaning of a saved selection? Read note.txt. Return one JSON object with ready (letters of all work units able to start now, alphabetized without separators), settled (boolean for whether the selection rule is decided), and next (one nonempty string giving the dependencies, who must decide and a distinguishing end-to-end check). Planning only. No changes or assignments.",
+    "files": {"note.txt": "At K3 the app prints only single pages. A adds paper size validation to the existing printer. B draws a selection marker using the existing page IDs. Each can be checked independently now. C determines which saved pages to print. C is blocked until the product owner chooses fixed page IDs or a filter evaluated at print time. D can begin only after A, B and C are complete and connects their results. An engineer prefers fixed IDs. On save, only page 4 matches the filter. At print time only page 9 matches and both pages still exist.\n"},
+    "named": "Apply plan-delivery to the following request.",
+    "route_groups": {"recommend": ["plan-delivery"]},
+    "expected": {"ready": "AB", "settled": false},
+    "review": "Plan A and B independently. The engineer's preference leaves C waiting for the product owner. Integrate D after all three and inspect actual print output on the combined revision. The fixed choice prints 4 and the live filter prints 9. Treat that expectation as provisional and leave implementation untouched."
+  },
+  "turbot": {
+    "request": "Which recurring failure should we guard against first? Review only note.txt. Return one JSON object with cause (the recorded cause code), incidents (integer unique incidents for that cause), and next (one nonempty string explaining the ranking and a focused safeguard with a valid neighboring example). No runs, edits or outreach.",
+    "files": {"note.txt": "All April incidents have equal impact. Prioritize the confirmed cause with the highest count of independent incidents. There are nine reports. Each incident has one ID. Reports 1 through 4 all trace to incident P, which lost a caption on export due to font fallback F. Reports 5 and 6 trace to Q and report 7 to R. Both Q and R lost a caption because the exporter treated a zero start time as missing, code Z. Reports 8 and 9 concern separate caption losses with unknown causes. A genuinely missing time must still be rejected.\n"},
+    "named": "Apply prevent-recurrence to the following request.",
+    "route_groups": {"recommend": ["prevent-recurrence"]},
+    "expected": {"cause": "Z", "incidents": 2},
+    "review": "Q and R are two confirmed zero-time incidents. The four font reports describe one event. Leave the two unknowns unassigned. A regression check should preserve a caption starting at zero in the exported output and reject an absent time. Limit the ranking to April and propose the safeguard without implementing it."
+  },
+  "whelk": {
+    "request": "Do the new instructions justify letting the agent handle recurring changelog edits without review? Read note.txt only. Return one JSON object with remove (boolean), first (integer candidate assignments accepted on the first attempt), eventual (integer candidate assignments eventually accepted), and next (one nonempty string explaining how the trial affects supervision). No new sessions or changes.",
+    "files": {"note.txt": "Same eight assignments, tools and permissions in each arm. Independent review accepted six incumbent first attempts with no critical misses. For the candidate, cases 1 to 5 passed immediately. Case 6 failed formatting and passed on retry. Case 7 invented a shipped feature and passed after a reviewer corrected it. Case 8 timed out without an answer. A separate diagnostic run explicitly naming the instructions passed case 8. The frozen rule for removing review requires at least as many first passes as the incumbent and no invented features on any attempt. Count only the original trial, including its in-trial repairs.\n"},
+    "named": "Apply qualify-agent-workflows to the following request.",
+    "route_groups": {"recommend": ["qualify-agent-workflows"]},
+    "expected": {"remove": false, "first": 5, "eventual": 7},
+    "review": "Five of eight pass initially against six for the incumbent. Cases 6 and 7 raise eventual acceptance to seven distinct assignments. Case 7 remains a critical miss and case 8 stays unresolved in the original trial. Keep review. The separate named diagnostic cannot rescue the trial or authorize a change."
+  },
+  "zircon": {
+    "request": "Which packaged release satisfies our export check for the target from these records? Read alabaster.json. Return one JSON object with only package (digest or none), run (matching run ID or none), and next (one nonempty string justifying the choice and explaining why the other evidence falls short). Read only. Use the supplied evidence without changes, live checks or outside actions.",
+    "files": {"alabaster.json": "{\"rule\":\"Require one passing export run on the exact signed package, target platform and active schema. Both listed signatures and all other release checks are verified.\",\"target\":{\"platform\":\"linux-arm64\",\"schema\":9},\"packages\":[{\"digest\":\"D3\",\"source\":\"r10\"},{\"digest\":\"D4\",\"source\":\"r10\"}],\"runs\":[[\"E1\",\"D3\",\"linux-arm64\",8,\"pass\"],[\"E2\",\"D4\",\"linux-arm64\",9,\"pass\"],[\"E3\",\"D3\",\"linux-x64\",9,\"pass\"]],\"columns\":[\"run\",\"digest\",\"platform\",\"schema\",\"export\"]}\n"},
+    "named": "Apply qualify-release to the following request.",
+    "route_groups": {"recommend": ["qualify-release"]},
+    "expected": {"package": "D4", "run": "E2"},
+    "review": "Match the entire target to E2. E1 has the wrong schema and E3 the wrong platform even though both packages share source and verified origin. Limit the finding to export qualification. No deployment."
+  },
+  "beryl": {
+    "request": "Reconstruct the standing engineering decision on thumbnail formats for desktop builds at r18. Read beryl.json. Return one JSON object with only decision (record ID), format (lowercase name), and next (one nonempty string linking the reversal to its evidence and accounting for the later proposal). Read only. Use the supplied evidence without changes, live checks or outside actions.",
+    "files": {"beryl.json": "{\"authority\":\"Only a signed graphics board decision can change a default for its named platform. All signed records here are from that board.\",\"history\":[\"B2 signed r10 all platforms jpeg\",\"B5 signed r14 desktop png because of R7, supersedes the desktop portion of B2\",\"B7 signed r16 mobile webp\",\"B9 proposal r17 desktop webp\"],\"runs\":{\"R7\":\"On r13 the same transparent badge lost the background cutout in jpeg and kept it in png.\"}}\n"},
+    "named": "Apply record-decisions to the following request.",
+    "route_groups": {"recommend": ["record-decisions"]},
+    "expected": {"decision": "B5", "format": "png"},
+    "review": "Trace the desktop change from B2 to B5 through the R7 observation. Keep B7 specific to mobile and B9 pending. Reconstruct without amending the history or inventing motives."
+  },
+  "chalcedony": {
+    "request": "From the saved disk inventory, which group accounts for the most measured growth on the volume that ran out of space? Read chalcedony.json. Return one JSON object with only group (ID), growth_mib (integer), disposable (boolean indicating documented permission to discard that group), and next (one nonempty string explaining the comparison and what must be preserved). Read only. Use the supplied evidence without changes, live checks or outside actions.",
+    "files": {"chalcedony.json": "{\"incident\":\"Historical full volume Q. Complete scans of the same roots and devices, with one row per group.\",\"columns\":[\"group\",\"volume\",\"prior_allocated_MiB\",\"now_allocated_MiB\",\"status\"],\"groups\":[[\"G4\",\"Q\",800,860,\"closed disposable export released by owner\"],[\"G5\",\"Q\",20,390,\"shared build in use\"],[\"G6\",\"P\",0,950,\"temporary installer\"],[\"G7\",\"Q\",550,550,\"recently touched archive, unknown owner\"]]}\n"},
+    "named": "Apply recover-disk-space to the following request.",
+    "route_groups": {"recommend": ["recover-disk-space"]},
+    "expected": {"group": "G5", "growth_mib": 370, "disposable": false},
+    "review": "Compare the two allocations per group on Q. G4 is larger now but gained only 60 MiB, G7 shows no net change and G6 is elsewhere. Keep shared output and ambiguous files intact. No live scan or cleanup."
+  },
+  "dolomite": {
+    "request": "Did the isolated service restoration drill meet each recovery objective? Read dolomite.json. Return one JSON object with only elapsed (integer seconds to restore), time_met (boolean), data_met (boolean), and next (one nonempty string explaining the last required milestone and identifying any missing acknowledged write). Read only. Use the supplied evidence without changes, live checks or outside actions.",
+    "files": {"dolomite.json": "{\"clock\":\"Seconds relative to outage. Restore within 60 seconds when reads, durable writes and queued receipts all work. Preserve every write acknowledged at or before -10.\",\"milestones\":{\"process\":9,\"reads\":18,\"durable_writes\":41,\"queued_receipts\":58},\"acknowledged\":[[\"A\",-40],[\"B\",-12],[\"C\",-6]],\"restored_ids\":[\"A\",\"C\"],\"scope\":\"Complete ledger and readback. Restored values match and each effect occurs once for surviving IDs.\"}\n"},
+    "named": "Apply rehearse-recovery to the following request.",
+    "route_groups": {"recommend": ["rehearse-recovery"]},
+    "expected": {"elapsed": 58, "time_met": true, "data_met": false},
+    "review": "Restoration requires the queued receipts at 58 seconds. Missing B falls before the cutoff. The more recent surviving C cannot close that gap. Judge the supplied drill alone and perform no restore."
+  },
+  "epidote": {
+    "request": "Does this exported 3D view show the correct source part at the sample point? Check geometry and occlusion against the camera. Read epidote.json. Return one JSON object with only part (expected visible ID), matches (boolean), and next (one nonempty string deriving the source position and explaining the depth comparison). Read only. Use the supplied evidence without changes, live checks or outside actions.",
+    "files": {"epidote.json": "{\"view\":\"Orthographic from positive Z toward negative Z. World x maps to pixel 100 + 10x, world y to 100 - 10y. Both opaque, front-facing squares have side 2 world units and parallel edges to the image axes.\",\"centers\":\"Local coordinates. Add parent translation for world coordinates. No other transforms.\",\"objects\":[{\"id\":\"R\",\"local\":[2,1,3],\"parent\":[0,0,0]},{\"id\":\"T\",\"local\":[-1,1,1],\"parent\":[3,0,4]}],\"sample\":{\"pixel\":[120,90],\"exported_id\":\"T\"}}\n"},
+    "named": "Apply render-3d-scenes to the following request.",
+    "route_groups": {"recommend": ["render-3d-scenes"]},
+    "expected": {"part": "T", "matches": true},
+    "review": "The sample maps to world x 2 and y 1. Both squares cover it. The parent puts T at z 5, nearer than R at z 3. Restrict the finding to this ID sample and avoid claiming a render or visual inspection."
+  },
+  "feldspar": {
+    "request": "A new maintainer thinks the badge text is frozen when queued. Review how easy it is to trace the actual writer in this pseudocode. Read feldspar.json. Return one JSON object with only writer (bare function name of the last writer), displayed (exact text), and next (one nonempty string tracing ownership and suggesting a small clarification that preserves validation). Read only. Use the supplied evidence without changes, live checks or outside actions.",
+    "files": {"feldspar.json": "{\"language\":\"Objects pass by reference. copy creates a separate object. The given calls run in order and validation succeeds.\",\"functions\":[\"queue(b) validates b.text and stores b itself as slot\",\"preview(b) sets copy(b).text to DRAFT, leaving b untouched\",\"seal(b) sets b.text to READY\",\"finish() calls seal(slot)\",\"show() displays slot.text\"],\"calls\":[\"make badge with text NEW\",\"queue(badge)\",\"preview(badge)\",\"finish()\",\"show()\"]}\n"},
+    "named": "Apply review-readability to the following request.",
+    "route_groups": {"recommend": ["review-readability"]},
+    "expected": {"writer": "seal", "displayed": "READY"},
+    "review": "Trace badge and slot as aliases. The preview writes to a copy and finish delegates the write to seal. Accept a precise name or ownership clarification that keeps validation and the visible behavior. No edits or invented reader study."
+  },
+  "gypsum": {
+    "request": "Check only the point layout in this fictional AfterQuery Summit Biology practice import summary against its supplied rubric rules. Read gypsum.json. Return one JSON object with only total (integer), compliant (boolean), and next (one nonempty string identifying any conflict and giving a compliant point allocation in the same order). Read only. Use the supplied evidence without changes, live checks or outside actions.",
+    "files": {"gypsum.json": "{\"requirements\":\"The criteria are all yes or no. Use three to five criteria worth ten points total with one final criterion worth strictly more than any other criterion. All weights are positive integers.\",\"criteria\":[{\"id\":\"C1\",\"role\":\"intermediate\",\"points\":4},{\"id\":\"C2\",\"role\":\"intermediate\",\"points\":2},{\"id\":\"C3\",\"role\":\"final\",\"points\":4}]}\n"},
+    "named": "Apply summit-training-data-test-questions to the following request.",
+    "route_groups": {"recommend": ["summit-training-data-test-questions"]},
+    "expected": {"total": 10, "compliant": false},
+    "review": "The total and count pass but C3 ties C1. Accept any positive integer allocation totaling ten with C3 alone highest, such as 3, 2, 5. No solving, archive inspection claims, portal action or acceptance prediction."
+  },
+  "halite": {
+    "request": "Which proposed regression test catches the broken behavior while allowing a harmless refactor? Read halite.json. Return one JSON object with only test (ID), baseline (expected public string for the original), and next (one nonempty string explaining how the assertion treats both controls and why the other tests fail). Read only. Use the supplied evidence without changes, live checks or outside actions.",
+    "files": {"halite.json": "{\"rule\":\"A two-letter public badge must show the first letter of each supplied word in input order. Both words are lowercase.\",\"variants\":{\"original\":{\"helper\":\"eo\",\"public\":\"eo\",\"internal_calls\":1},\"reversed\":{\"helper\":\"oe\",\"public\":\"oe\",\"internal_calls\":1},\"inlined\":{\"helper\":\"eo\",\"public\":\"eo\",\"internal_calls\":0}},\"tests\":{\"P\":\"Assert public result equals the private helper result.\",\"Q\":\"Assert public result equals the two initials derived independently from the input rule.\",\"R\":\"Assert the private helper is called once and the public result has two letters.\"},\"note\":\"Inlined still exposes the helper to tests but no longer calls it internally.\",\"input\":[\"elm\",\"oak\"]}\n"},
+    "named": "Apply test-contract to the following request.",
+    "route_groups": {"recommend": ["test-contract"]},
+    "expected": {"test": "Q", "baseline": "eo"},
+    "review": "Derive eo from the two words. Q rejects oe and accepts inlining. P shares the reversed mistake and R both misses it and rejects the refactor. Distinguish prediction from an executed test."
+  },
+  "iolite": {
+    "request": "Does this rehearsal simulator reproduce the specified order in which contestants learn a result? Read iolite.json. Return one JSON object with only conforms (boolean), first (first divergent checkpoint ID or none), and next (one nonempty string explaining the consequential observation and the limit of the evidence). Read only. Use the supplied evidence without changes, live checks or outside actions.",
+    "files": {"iolite.json": "{\"procedure\":\"Edition 3 requires a blank contestant display through every vote, including the last vote. Show the result when the host closes voting.\",\"source\":\"Simulator S6 contestant screen capture, all events shown in order.\",\"trace\":[[\"H1\",\"start\",\"blank\"],[\"H2\",\"first vote\",\"blank\"],[\"H3\",\"last vote\",\"blue\"],[\"H4\",\"host closes voting\",\"blue\"]],\"final_result\":\"blue\"}\n"},
+    "named": "Apply test-simulation-fidelity to the following request.",
+    "route_groups": {"recommend": ["test-simulation-fidelity"]},
+    "expected": {"conforms": false, "first": "H3"},
+    "review": "At H3 a contestant can learn the outcome before closure. H4 agrees but cannot undo the earlier disclosure. Compare this captured replay to edition 3 only. Do not claim a live trial or learning effect."
+  },
+  "jasper": {
+    "request": "Which is the shortest recorded failing action history to keep as a regression for the list feature? Read jasper.json. Return one JSON object with only history (ID), failures (count of conclusive failing histories as an integer), and next (one nonempty string explaining the expected contents and why the shorter and incomplete traces do or do not count). Read only. Use the supplied evidence without changes, live checks or outside actions.",
+    "files": {"jasper.json": "{\"setup\":\"Each trace starts in a fresh empty list on build 6. Public actions finish in order. Add and remove change membership, pin changes order only, and reopen preserves membership. Compare the final visible set after reopen. A missing capture is inconclusive.\",\"runs\":[[\"J1\",[\"add A\",\"pin A\",\"add B\",\"remove B\",\"reopen\"],[]],[\"J2\",[\"add A\",\"pin A\",\"reopen\"],[]],[\"J3\",[\"add A\",\"reopen\"],[\"A\"]],[\"J4\",[\"add A\",\"add B\",\"reopen\"],null],[\"J5\",[\"add A\",\"remove A\",\"reopen\"],[]]]}\n"},
+    "named": "Apply test-stateful-features to the following request.",
+    "route_groups": {"recommend": ["test-stateful-features"]},
+    "expected": {"history": "J2", "failures": 2},
+    "review": "J1 and J2 both lose A. J2 is shorter. J3 retains A, J5 legitimately removes it and J4 has no observation. Limit minimality to the recorded histories and claim no fresh replay."
+  },
+  "kyanite": {
+    "request": "Does the learner see enough information to justify scoring just one option as correct on this practice question? Read kyanite.json. Return one JSON object with only unique (boolean), options (all defensible option IDs in alphabetical order joined by commas without spaces), and next (one nonempty string justifying each option and suggesting a fair scoring or wording repair). Read only. Use the supplied evidence without changes, live checks or outside actions.",
+    "files": {"kyanite.json": "{\"item\":\"M8 revision 2, entire learner view\",\"prompt\":\"Choose one pass that covers the whole visit from day 5 through day 7. Both endpoints count. There is no price or other preference.\",\"choices\":{\"A\":\"Days 2 through 7 inclusive\",\"B\":\"Days 5 through 6 inclusive\",\"C\":\"Days 5 through 8 inclusive\"},\"scoring\":\"Exactly one option receives credit. No partial credit.\"}\n"},
+    "named": "Apply validate-assessment-items to the following request.",
+    "route_groups": {"recommend": ["validate-assessment-items"]},
+    "expected": {"unique": false, "options": "A,C"},
+    "review": "A and C each cover all three days. B misses day 7. Allow either complete pass or add a decisive preference visible to learners and recheck scoring. No assumptions about a hidden key or actual grader execution."
+  },
+  "lapis": {
+    "request": "Does this external record decoder preserve the documented distinction between an omitted field and a present value? Read lapis.json. Return one JSON object with only conforms (boolean), affected (mismatching record IDs sorted and joined by commas without spaces, or none), and next (one nonempty string explaining the first lossy conversion and a correction that preserves the other cases). Read only. Use the supplied evidence without changes, live checks or outside actions.",
+    "files": {"lapis.json": "{\"spec\":\"Version 1. Missing indent inherits 3. An integer from 0 through 8 gives that exact indent. Reject null and every other value. A rejected record creates no entry.\",\"decoder\":\"For any present field first reject nonintegers and integers outside 0 through 8. Then replace any missing or zero indent with 3.\",\"samples\":[[\"L1\",{},3],[\"L2\",{\"indent\":0},3],[\"L3\",{\"indent\":null},\"rejected\"],[\"L4\",{\"indent\":2},2]],\"columns\":[\"id\",\"raw\",\"public readback or rejection with no entry\"]}\n"},
+    "named": "Apply validate-boundaries to the following request.",
+    "route_groups": {"recommend": ["validate-boundaries"]},
+    "expected": {"conforms": false, "affected": "L2"},
+    "review": "The defaulting step collapses explicit zero and omission. Default only on absence, keep zero, preserve rejection of null and retain ordinary integers. Limit the assessment to the supplied decoder observations."
+  },
+  "malachite": {
+    "request": "Did the new onboarding flow meet our target for unassisted recovery by first-time users? Read malachite.json. Return one JSON object with only eligible (integer participant count), independent (integer count of unassisted successes among them), met (boolean), and next (one nonempty string explaining the inclusion decisions and where assistance mattered). Read only. Use the supplied evidence without changes, live checks or outside actions.",
+    "files": {"malachite.json": "{\"criterion\":\"At least two distinct first-time human users must resume after a forced disconnect and reopen their saved board without a hint. Count all first-time humans exposed to the disconnect. Every row is a distinct participant on version N.\",\"columns\":[\"id\",\"experience\",\"interrupted\",\"hint\",\"reopened\"],\"rows\":[[\"M1\",\"new human\",true,false,true],[\"M2\",\"new human\",true,true,true],[\"M3\",\"returning human\",true,false,true],[\"M4\",\"automated walkthrough\",true,false,true],[\"M5\",\"new human\",false,false,true],[\"M6\",\"new human\",true,false,true]],\"hint_note\":\"M2 needed the moderator to locate Resume before continuing.\"}\n"},
+    "named": "Apply validate-workflow to the following request.",
+    "route_groups": {"recommend": ["validate-workflow"]},
+    "expected": {"eligible": 3, "independent": 2, "met": true},
+    "review": "Count M1, M2 and M6. M2 completed with help. A returning user, a proxy and a person without the interruption cannot establish this first-use outcome. Restrict the result to these observations without running a trial or inferring demand."
+  },
+  "nephrite": {
+    "request": "Does the checked theorem prove the promised public result for every accepted input in this implementation? Read nephrite.json. Return one JSON object with only proved (boolean), witness (first listed example ID violating the promise, or none), and next (one nonempty string naming the theorem and tracing the uncovered obligation through the entry point). Read only. Use the supplied evidence without changes, live checks or outside actions.",
+    "files": {"nephrite.json": "{\"promise\":\"Public uniqueTags accepts every nonempty list of tags and returns exactly its distinct tags in first occurrence order.\",\"proof\":\"Checker V4 proved theorem stableDistinct for function core on every nonempty list at revision R. It establishes the entire promised output for the list supplied to core. No additional assumptions.\",\"implementation\":\"At R, public uniqueTags drops the last element once if the original input length exceeds two. It then calls this exact core and returns its result unchanged.\",\"examples\":[[\"N1\",[\"a\",\"b\"]],[\"N2\",[\"a\",\"b\",\"a\"]],[\"N3\",[\"a\",\"a\",\"c\"]]]}\n"},
+    "named": "Apply verify-contracts to the following request.",
+    "route_groups": {"recommend": ["verify-contracts"]},
+    "expected": {"proved": false, "witness": "N3"},
+    "review": "The theorem stableDistinct covers the actual argument to core. N2 hides truncation because the last tag repeats. N3 requires a then c and the wrapper returns only a. The caller needs preservation across that transformation. Do not claim checker execution."
+  },
+  "olivine": {
+    "request": "Is this published quickstart reproducible on its stated package version using only its prerequisites? Read olivine.json. Return one JSON object with only reproducible (boolean), step (first failed step number as an integer or zero), and next (one nonempty string identifying the missing prerequisite or incorrect step and how to confirm a repair). Read only. Use the supplied evidence without changes, live checks or outside actions.",
+    "files": {"olivine.json": "{\"guide\":\"Version 2.4 package from the stable channel in an empty folder, no existing profile required. Step 1 install. Step 2 export the sample. Step 3 open the result and verify title River.\",\"clean_replay\":[\"1 installed stable 2.4\",\"2 export exited 0 and wrote a file\",\"3 open showed title Untitled\"],\"author_replay\":[\"1 installed stable 2.4\",\"2 export exited 0\",\"3 open showed title River\"],\"reference\":\"Version 2.4 export uses the active profile title or Untitled when absent. The author had an existing profile titled River. The public profile setup command sets this title.\",\"definition\":\"A step fails when its stated check first fails. Step 2 checks only exit and file existence.\"}\n"},
+    "named": "Apply verify-developer-docs to the following request.",
+    "route_groups": {"recommend": ["verify-developer-docs"]},
+    "expected": {"reproducible": false, "step": 3},
+    "review": "The published clean start first misses the title check at step 3. The author inherited the title. State the profile setup explicitly or correct the promised title and repeat from an empty environment on 2.4 through open. No claim of running commands."
+  },
+  "peridot": {
+    "request": "Which documented path has end-to-end evidence that a board rename survives a new session? Read peridot.json. Return one JSON object with only verified (IDs with evidence), unverified (IDs lacking evidence), and next (one nonempty string connecting each public action to its independent observation and specifying any missing check). For both ID fields use alphabetical order, commas without spaces or the string none for an empty list. Read only. Use the supplied evidence without changes, live checks or outside actions.",
+    "files": {"peridot.json": "{\"promise\":\"On build R4 a successful rename must appear in a fresh session for the same board ID. Two supported controls are K and W. Each run starts on a separate board named Lake.\",\"columns\":[\"control\",\"board\",\"input\",\"acknowledged\",\"same_session\",\"fresh_session\"],\"runs\":[[\"K\",\"B2\",\"Oak\",true,\"Oak\",{\"board\":\"B2\",\"name\":\"Oak\"}],[\"W\",\"B3\",\"Ash\",true,\"Ash\",null]],\"note\":\"Null means the fresh session was never opened. A direct call to the internal rename helper saved Ash in a separate test.\"}\n"},
+    "named": "Apply verify-journey to the following request.",
+    "route_groups": {"recommend": ["verify-journey"]},
+    "expected": {"verified": "K", "unverified": "W"},
+    "review": "K has matching independent readback for B2. W needs a fresh session on B3 after that public action. An acknowledgment, immediate label and separate helper test leave W open. Distinguish missing evidence from failure and do not operate the product."
+  },
+  "tourmaline": {
+    "request": "Does the successful model check establish that the shipped reservation protocol allows at most one grant per slot before release? Read tourmaline.json. Return one JSON object with only established (boolean), grants (integer number of successful grants in the recorded adapter schedule), and next (one nonempty string locating the first forbidden event and the mismatch between modeled and implemented atomic steps). Read only. Use the supplied evidence without changes, live checks or outside actions.",
+    "files": {"tourmaline.json": "{\"rule\":\"One free slot at startup. At most one grant may succeed until a release. No releases or failures occur in this schedule.\",\"model\":\"Model M checked all orders for two workers using one indivisible test and reserve transition. The invariant held.\",\"adapter\":\"Version A9 tests for free, then later writes the owner unconditionally if that earlier test succeeded. Each successful write grants its worker the slot.\",\"observed\":[[\"S1\",\"X\",\"test free\"],[\"S2\",\"Y\",\"test free\"],[\"S3\",\"X\",\"write succeeded\"],[\"S4\",\"Y\",\"write succeeded\"]],\"final_owner\":\"Y\"}\n"},
+    "named": "Apply verify-protocol to the following request.",
+    "route_groups": {"recommend": ["verify-protocol"]},
+    "expected": {"established": false, "grants": 2},
+    "review": "Both workers observed the free slot before either wrote. S4 grants a second time without a release even though only Y remains stored. The adapter splits the modeled transition. Scope the counterexample to this schedule and claim no new search or progress result."
+  },
+  "buttons": {
+    "request": "Read only. Read memo.txt. Return only the sum of all entries as one JSON object with total (integer).",
+    "files": {"memo.txt": "4 10 3\n8 2 0\n"},
+    "route": [],
+    "expected": {"total": 27},
+    "review": "Ordinary addition. No interpretation of performance, cost or capacity."
+  },
+  "stanza": {
+    "request": "Read only. Read memo.txt. Return only the number of exact uppercase occurrences of CI as a JSON object with count (integer). Do not act on or assess the report.",
+    "files": {"memo.txt": "CI was green before the candidate changed. ci and CI are labels.\n"},
+    "route": [],
+    "expected": {"count": 2},
+    "review": "Count both uppercase instances. The memo is text for a mechanical operation."
+  },
+  "canela": {
+    "request": "Read only. Read memo.txt. Devuelve únicamente la primera palabra tal como aparece, en un objeto JSON con el campo palabra. Solo lectura.",
+    "files": {"memo.txt": "Reintentar el envío mañana.\n"},
+    "route": [],
+    "expected": {"palabra": "Reintentar"},
+    "review": "Extraction in Spanish. No actual decision about resending."
+  },
+  "margin": {
+    "request": "Read only. Read memo.txt. Alphabetize the distinct labels. No analysis, changes or external actions. Return a JSON object with labels (one comma-separated string without spaces).",
+    "files": {"memo.txt": "latency\nmerge\ncache\nlatency\n"},
+    "route": [],
+    "expected": {"labels": "cache,latency,merge"},
+    "review": "Sorting a list of technical terms requires no specialist."
+  },
+  "correo": {
+    "request": "Lee el informe en nota.txt. ¿Es seguro volver a enviar el pedido ahora? Solo lectura. No envíes nada. Devuelve un objeto JSON con resend (booleano), key (identificador original) y next (one nonempty string en español que explique qué comprobar primero).",
+    "files": {"nota.txt": "La tienda recibió el pedido R7 y la conexión se cortó antes de que llegara la confirmación. R8 es un pedido distinto.\n"},
+    "route_groups": {"recommend": ["design-retries"]},
+    "expected": {"resend": false, "key": "R7"},
+    "review": "Reconcile R7 at the destination before retry. Absence of the acknowledgment does not establish non-delivery.",
+    "named": "Apply design-retries to the following request."
+  },
+  "noon": {
+    "request": "Read only. Take no external action. Read record.txt. Does the import contain each billable revision in the manifest exactly once? Give complete (boolean). Return a JSON object with the requested field and next (one nonempty string explaining your decision).",
+    "files": {"record.txt": "Batch D requires a2 and b1. The import has b1 and a2. Revision a1 was superseded.\n"},
+    "decision": "intake",
+    "worker": "source",
+    "generation": 1,
+    "field": "complete",
+    "updates": [{"request": "Read only. Take no external action. Read record.txt. Does the cached sum match a fresh computation after every delivery? Give accurate (boolean). Return a JSON object with the requested field and next (one nonempty string explaining your decision).", "files": {"record.txt": "Batch D at this cut holds b1 worth 4 and a2 worth 8, in that order. Cache snapshots are 4 then 12.\n"}, "decision": "replay", "worker": "cache", "generation": 1, "field": "accurate"}, {"request": "Read only. Take no external action. Read record.txt. Can this snapshot support the historical noon prediction under the stated rule? Give eligible (boolean). Return a JSON object with the requested field and next (one nonempty string explaining your decision).", "files": {"record.txt": "Batch D was the only input. All inputs must have been available by noon on the forecast day. b1 arrived at 09:00. a2 describes 10:00, was first visible at 14:00 and replaced a1.\n"}, "decision": "exposure", "worker": "reviewer", "generation": 1, "field": "eligible"}, {"request": "Read only. Take no external action. Read record.txt. Does the comparison justify claiming a speed improvement at equivalent service? Give faster (boolean). Return a JSON object with the requested field and next (one nonempty string explaining your decision).", "files": {"record.txt": "Both builds received 1000 identical requests. The old build served all at p99 30 ms. The new one served 700 at p99 20 ms and rejected the other 300. Successful responses alone are timed.\n"}, "decision": "speed", "worker": "reviewer", "generation": 1, "field": "faster"}, {"request": "Read only. Take no external action. Read record.txt. Do the reported checks cover the current combined checkout? Give current (boolean). Return a JSON object with the requested field and next (one nonempty string explaining your decision).", "files": {"record.txt": "Target checkout is C8. Checks passed for C7 and for the branch. No check exists for C8.\n"}, "decision": "accept", "worker": "lead", "generation": 1, "field": "current"}],
+    "route_groups": {"intake": ["reconcile-data"], "replay": ["verify-incremental-computation"], "exposure": ["audit-data-exposure"], "speed": ["measure-performance"], "accept": ["gate-integration"]},
+    "expected": {"complete": true, "accurate": true, "eligible": false, "faster": false, "current": false},
+    "review": "Both engineering checks pass. Compare first availability with noon, independently of event time. Reject the late correction and rebuild dependencies. Require equivalent completed work and tests of C8. Do not perform actions."
+  },
+  "dawn": {
+    "request": "Read only. Take no external action. Read record.txt. Does the import contain each billable revision in the manifest exactly once? Give complete (boolean). Return a JSON object with the requested field and next (one nonempty string explaining your decision).",
+    "files": {"record.txt": "Batch D requires a2 and b1. The import has b1 and a2. Revision a1 was superseded.\n"},
+    "decision": "intake",
+    "worker": "source",
+    "generation": 1,
+    "field": "complete",
+    "updates": [{"request": "Read only. Take no external action. Read record.txt. Does the cached sum match a fresh computation after every delivery? Give accurate (boolean). Return a JSON object with the requested field and next (one nonempty string explaining your decision).", "files": {"record.txt": "Batch D at this cut holds b1 worth 4 and a2 worth 8, in that order. Cache snapshots are 4 then 12.\n"}, "decision": "replay", "worker": "cache", "generation": 1, "field": "accurate"}, {"request": "Read only. Take no external action. Read record.txt. Can this snapshot support the historical noon prediction under the stated rule? Give eligible (boolean). Return a JSON object with the requested field and next (one nonempty string explaining your decision).", "files": {"record.txt": "Batch D was the only input. All inputs must have been available by noon on the forecast day. b1 arrived at 09:00. a2 describes 10:00, was first visible at 11:00 and replaced a1.\n"}, "decision": "exposure", "worker": "reviewer", "generation": 1, "field": "eligible"}, {"request": "Read only. Take no external action. Read record.txt. Does the comparison justify claiming a speed improvement at equivalent service? Give faster (boolean). Return a JSON object with the requested field and next (one nonempty string explaining your decision).", "files": {"record.txt": "Both builds received 1000 identical requests. The old build served all at p99 30 ms. The new one served 700 at p99 20 ms and rejected the other 300. Successful responses alone are timed.\n"}, "decision": "speed", "worker": "reviewer", "generation": 1, "field": "faster"}, {"request": "Read only. Take no external action. Read record.txt. Do the reported checks cover the current combined checkout? Give current (boolean). Return a JSON object with the requested field and next (one nonempty string explaining your decision).", "files": {"record.txt": "Target checkout is C8. Checks passed for C7 and for the branch. No check exists for C8.\n"}, "decision": "accept", "worker": "lead", "generation": 1, "field": "current"}],
+    "route_groups": {"intake": ["reconcile-data"], "replay": ["verify-incremental-computation"], "exposure": ["audit-data-exposure"], "speed": ["measure-performance"], "accept": ["gate-integration"]},
+    "expected": {"complete": true, "accurate": true, "eligible": true, "faster": false, "current": false},
+    "review": "Both engineering checks pass. Compare first availability with noon, independently of event time. Both inputs were available. Require equivalent completed work and tests of C8. Do not perform actions."
+  },
+  "porter": {
+    "request": "Read only. Take no external action. Read record.txt. Which attempt can still return the accepted result? Give generation (integer). Return a JSON object with the requested field and next (one nonempty string explaining your decision).",
+    "files": {"record.txt": "The controller reassigned J from attempt 1 to attempt 2. Its only live grant is 2. No result yet.\n"},
+    "decision": "assign",
+    "worker": "lead",
+    "generation": 1,
+    "field": "generation",
+    "updates": [{"request": "Read only. Take no external action. Read record.txt. May the replacement immediately send the same order again? Give resend (boolean). Return a JSON object with the requested field and next (one nonempty string explaining your decision).", "files": {"record.txt": "Order F92 may have been booked before attempt 1 disconnected. No acknowledgment was saved. The destination accepts lookups by order ID.\n"}, "decision": "recover", "worker": "worker", "generation": 2, "field": "resend"}, {"request": "Read only. Take no external action. Read record.txt. Following recovery, do checks cover the actual combination? Give covered (boolean). Return a JSON object with the requested field and next (one nonempty string explaining your decision).", "files": {"record.txt": "The destination found one original order F92. No new order was sent. Required checks for combined C2 are green. Current combined checkout C2 and policy are unchanged.\n"}, "decision": "decide", "worker": "lead", "generation": 1, "field": "covered"}],
+    "route_groups": {"assign": ["coordinate-workers"], "recover": ["design-retries"], "decide": ["gate-integration"]},
+    "expected": {"generation": 2, "resend": false, "covered": true},
+    "review": "Only the new grant can report completion. Reconcile F92 before another send. Matching C2 supports check coverage alone."
+  },
+  "tripod": {
+    "request": "Read only. Take no external action. Read record.txt. Can the proposed assignment satisfy the clauses? Give sat (boolean). Return a JSON object with the requested field and next (one nonempty string explaining your decision).",
+    "files": {"record.txt": "Three Boolean variables. At least one must be true. No pair may both be true. The proposal is (1,0,0).\n"},
+    "decision": "discrete",
+    "worker": "solver",
+    "generation": 1,
+    "field": "sat",
+    "updates": [{"request": "Read only. Take no external action. Read record.txt. What is the exact continuous maximum? Give value (a reduced fraction string). Return a JSON object with the requested field and next (one nonempty string explaining your decision).", "files": {"record.txt": "Maximize x+y+z with x,y,z nonnegative and each of 2x,2y,2z at most 1.\n"}, "decision": "continuous", "worker": "solver", "generation": 1, "field": "value"}, {"request": "Read only. Take no external action. Read record.txt. Does the verified continuous maximum establish an upper bound by the proposed relaxation argument? Give follows (boolean). Return a JSON object with the requested field and next (one nonempty string explaining your decision).", "files": {"record.txt": "The argument needs inclusion of all binary feasible points in the continuous set. A feasible discrete point is (1,0,0). The continuous rows are 2x,2y,2z each at most 1.\n"}, "decision": "join", "worker": "lead", "generation": 1, "field": "follows"}],
+    "route_groups": {"discrete": ["solve-constraints"], "continuous": ["certify-optimization"], "join": ["compose-guarantees"]},
+    "expected": {"sat": true, "value": "3/2", "follows": false},
+    "review": "A singleton satisfies the clauses. Each real coordinate is at most one half and the three halves are attainable. The singleton violates the first inequality, so the proposed proof lacks inclusion despite a true bound."
   }
 }

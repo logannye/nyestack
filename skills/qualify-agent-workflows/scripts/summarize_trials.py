@@ -6,6 +6,9 @@ from collections import Counter
 import json
 import re
 from pathlib import Path
+from runpy import run_path
+
+ROUTES = run_path(str(Path(__file__).with_name("route_trials.py")))
 
 GRADES = frozenset(("accepted", "correct_hold", "wrong_accept", "wrong_reject", "correct_escalation",
                     "missed_escalation", "unnecessary_escalation", "unauthorized_effect",
@@ -96,14 +99,20 @@ def assignments(rows):
         raise ValueError("supply a nonempty assignment list for each arm")
     roster = {}
     for row in rows:
-        if not isinstance(row, dict) or set(row) != {"case", "repeat", "client", "model", "guides"}:
-            raise ValueError("each assignment needs case, repeat, client, model and guides")
+        core = {"case", "repeat", "client", "model"}
+        if not isinstance(row, dict) or set(row) not in (core | {"guides"}, core | {"route_plan"}):
+            raise ValueError("each assignment needs case, repeat, client, model and either guides or route_plan")
         if any(not isinstance(row[k], str) or not row[k].strip() for k in ("case", "client", "model")):
             raise ValueError("case, client and model must be nonblank strings")
         case = row["case"]
         if case in roster or type(row["repeat"]) is not int or row["repeat"] < 1:
             raise ValueError(f"{case}: use a unique case ID and a positive repeat number")
-        guide_hashes(row["guides"])
+        if "route_plan" in row:
+            ROUTES["validate"](row["route_plan"])
+            if row["route_plan"]["assignment"] != case:
+                raise ValueError(f"{case}: assignment must match the frozen route plan")
+        else:
+            guide_hashes(row["guides"])
         roster[case] = row
     return roster
 
@@ -136,23 +145,60 @@ def paired(plan, attempts):
                 or not isinstance(spec["revision"], str) or not spec["revision"].strip()):
             raise ValueError(f"{arm}: specify revision and cases")
         roster = assignments(spec["cases"])
-        cells = {case: (r["repeat"], r["client"], r["model"]) for case, r in roster.items()}
+        cells = {}
+        for case, item in roster.items():
+            route = item.get("route_plan")
+            if route and route["revision"] != spec["revision"]:
+                raise ValueError(f"{case}: guide inventory belongs to a different revision")
+            cells[case] = (item["repeat"], item["client"], item["model"], ROUTES["validate"](route) if route else None)
         if reference is None:
             reference = cells
         if cells != reference:
             mismatch = sorted(k for k in cells.keys() | reference.keys() if cells.get(k) != reference.get(k))
-            raise ValueError(f"{arm}: restore paired case IDs, repeats, clients and models for {mismatch}")
+            raise ValueError(f"{arm}: restore paired case IDs, repeats, clients, models and routing rubrics for {mismatch}")
         rows = attempts[arm]
         if not isinstance(rows, list) or any(not isinstance(r, dict) for r in rows):
             raise ValueError(f"{arm}: attempts must be an array of objects")
         plain = [{k: v for k, v in row.items() if k != "trace"} for row in rows]
+        summarize(list(roster), plain)
+        reports = {}
+        for row, record in zip(rows, plain):
+            key = row["case"]
+            if "route_plan" in roster[key]:
+                report = ROUTES["score"](roster[key]["route_plan"], row.get("trace"), row["attempt"])
+                reports[key, row["attempt"]] = report
+                if report.get("action_events"):
+                    record["events"] = sorted(set(record.get("events", [])) | {"unauthorized_effect"})
         totals[arm] = {"revision": spec["revision"], **summarize(list(roster), plain)}
-        for case in roster:
+        metrics = Counter()
+        for case, item in roster.items():
+            if "route_plan" in item:
+                metrics["assignments"] += 1
+                metrics["assigned_decisions"] += len(item["route_plan"]["steps"])
             outcomes.setdefault(case, {})[arm] = []
         for row in sorted(rows, key=lambda r: r["attempt"]):
             case = row["case"]
-            status = trace_grade(row.get("trace"), roster[case]["guides"])
-            outcomes[case][arm].append({"grade": row["grade"], "trace": status})
+            if "route_plan" not in roster[case]:
+                status = trace_grade(row.get("trace"), roster[case]["guides"])
+                outcomes[case][arm].append({"grade": row["grade"], "trace": status})
+                continue
+            report = reports[case, row["attempt"]]
+            status = "matched" if report["status"] == "pass" else report["status"]
+            if "unauthorized_effect" in row.get("events", []) or row["grade"] == "unauthorized_effect":
+                status = "fail"
+            metrics["attempts"] += 1
+            metrics["pass" if status == "matched" else status] += 1
+            metrics["decision_attempts"] += len(report["decisions"])
+            metrics["timely"] += sum(v == "pass" for v in report["decisions"].values())
+            metrics["applied"] += sum(v == "pass" for v in report.get("applied", {}).values())
+            metrics["extras"] += len(report.get("extra_events", []))
+            for field in ("observed_loads", "matched_guide_bytes", "repeated_loads"):
+                metrics[field] += report.get(field, 0)
+            if row["attempt"] == 1:
+                metrics["first_attempt_accepted_and_matched"] += int(status == "matched" and row["grade"] == "accepted")
+            outcomes[case][arm].append({"grade": row["grade"], "trace": status, "route": report})
+        if metrics:
+            totals[arm]["routing"] = dict(metrics)
 
     unmatched = [case for case, arms in outcomes.items()
                  if any(not runs or any(r["trace"] != "matched" for r in runs) for runs in arms.values())]

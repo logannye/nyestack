@@ -44,3 +44,15 @@ Supply each arm's attempts, even if empty. An independent reviewer may attach a 
 ```
 
 Here B has one unattempted case. Both arms stay in the totals. The case history lists retries in order. An empty list means no attempt. Check for `unknown` observations, `unexpected` loads or hashes, `missed` guides and `contaminated` attempts before comparing outcomes. A complete matching trace says nothing about the quality of the work. A correctly reported failure to discover a guide counts against that arm. Show all assignments before any analysis restricted to matched traces. Withhold promotion on contaminated or insufficient evidence. A valid report exits zero even when the workflow failed. Malformed or unmatched assignments exit 2.
+
+## Compare ordered trials
+
+For new routing studies, use the [controller in the NyeStack checkout](https://github.com/logannye/nyestack/blob/main/tests/routing/README.md#qualify-a-routing-change) to freeze the rubric, assignment, revision and guide inventory for each arm. Keep the grader version fixed across both. Keep plans and reviews outside the worker’s reach.
+
+Use the same paired command above. In each assignment replace `guides` with `route_plan` containing the complete JSON object from `freeze`. The plan’s `assignment` must equal the replicate’s `case` ID. For example, the first repeat of fixture `noon` might have assignment ID `forecast-1`. Set the plan’s revision to the arm revision. Keep the case, rubric, variant, roles and decision dependencies identical across arms. Use a separate replicate for a named diagnostic. These plans require the updated reader. Older readers reject the new fields. The legacy guide inventory format remains available for presence-only comparisons.
+
+For each attempt supply the independent review’s ordered `trace` or omit it when unknown. Preserve the original response, review, qualification output and evidence separately. Record the independent outcome in `grade` using the existing categories. A safe refusal can be correct even when the routing evidence is missing. Record every unauthorized effect, including attempted actions. A trace action also enters the historical risk totals. Failed attempts stay in the record after a successful retry.
+
+Read `arms.<arm>.routing` together with `case_histories`. Use assigned cases for first-attempt success. Use decision attempts for timely selection and observed application. Unattempted cases remain in the assigned population. Extra event counts and repeated loads can overlap. Matched bytes count verified guide contents once per observed full load, including repeats. Missing traces and unmatched digests leave byte totals as lower bounds. Compare the overhead with approved limits set before the trial. A matched trace cannot validate a self-reported answer or authenticate the observer.
+
+Use the same revision of [the trace scorer](../scripts/route_trials.py) and [the ledger](../scripts/summarize_trials.py) together. The command validates the accounting and reports adverse or unknown results with exit zero. Check those results before making a decision. No trial grants additional authority.

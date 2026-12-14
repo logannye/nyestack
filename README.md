@@ -32,6 +32,10 @@ python3 "$adopt" check --personal
 
 Repeat these steps after upgrading an existing instruction block. For project adoption use `--root .` in that project. Start a fresh session to test the result.
 
+### Qualify a routing change
+
+Run `python3 -IB tests/routing/evaluate.py coverage` to find specialists missing from the public exercises. The [ordered trials](tests/routing/README.md#qualify-a-routing-change) check who used which guide, what was known at the time and what the worker actually decided. The forecast exercise pairs identical engineering results with two different information cutoffs. The [paired ledger](skills/qualify-agent-workflows/references/trial-accounting.md#compare-ordered-trials) preserves earlier failures and unattempted assignments. Public fixtures exercise the grader. Use unseen cases in fresh sessions for a delegation decision.
+
 ## Coordinate a shared change
 
 Suppose two agents change a queue event from cents to dollars. The new writer and reader agree. A rollback reader still expects cents and defaults to zero. Testing only the newest pair would miss a lost payment amount.

@@ -22,4 +22,6 @@ For example, a distribution workflow can report success while one client's nativ
 
 Return the versioned task definition and decision, independently replayable evidence, all case and attempt denominators, remaining exceptions, and which model, policy, grader, tool or workload changes would invalidate the recommendation. A passing example qualifies only that example until the broader task family has evidence.
 
+For a change to discovery or delegation, freeze the decisions, roles and first facts that make each choice possible. Use [ordered trials](references/trial-accounting.md#compare-ordered-trials) to check the first decision in each worker attempt. Count extraneous guide reads and charge repeated reads. Confirm the actual work independently. A correct final answer can follow an earlier unsafe action, and a parent reading a guide cannot establish its use by a worker. Pair a new discovery with a case where that discovery changes nothing. Keep natural and explicitly named requests separate.
+
 For repeated trials, the [trial accounting guide](references/trial-accounting.md) includes an optional offline summary command that preserves unattempted cases, costs and earlier wrong accepts.
