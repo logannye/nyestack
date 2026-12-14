@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "artifacts": {"plan": "resilience.json", "request": "recompute.json", "result": "report.json"},
+  "comparisons": {},
+  "claims": {
+    "review": {
+      "text": "In the delayed review example, admitting two tasks per tick gives a 99/100 chance of ever clearing the waiting queue and eventual overflow with probability one. A controller allowed to admit one task can guarantee containment from the same start.",
+      "uses": ["plan", "request", "result"]
+    }
+  }
+}

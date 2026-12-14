@@ -84,7 +84,9 @@
         "skills/verify-regulation/references/Regulation.lean",
         "tests/check_regulation.py",
         "skills/verify-coarse-graining/references/Projection.lean",
-        "tests/check_projection.py"
+        "tests/check_projection.py",
+        "skills/verify-system-viability/references/Viability.lean",
+        "tests/check_viability.py"
       ],
       "check": "handoff"
     },
@@ -123,7 +125,9 @@
         "skills/engineering-mode/scripts/cybernetics.py",
         "tests/test_cyber_workflow.py",
         "skills/engineering-mode/scripts/interactions.py",
-        "tests/test_interaction_workflow.py"
+        "tests/test_interaction_workflow.py",
+        "skills/engineering-mode/scripts/resilience.py",
+        "tests/test_resilience_workflow.py"
       ],
       "check": "handoff"
     },
@@ -655,7 +659,9 @@
         "skills/engineering-mode/scripts/cybernetics.py",
         "tests/test_cyber*.py",
         "skills/engineering-mode/scripts/interactions.py",
-        "tests/test_interaction*.py"
+        "tests/test_interaction*.py",
+        "skills/engineering-mode/scripts/resilience.py",
+        "tests/test_resilience*.py"
       ],
       "check": "handoff"
     },
@@ -767,6 +773,65 @@
         "skills/engineering-mode/examples/network-study.json",
         "skills/engineering-mode/examples/observations.json",
         "tests/check_projection.py"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "compose-dynamical-systems",
+      "paths": [
+        "skills/compose-dynamical-systems/*",
+        "tests/test_resilience_composition.py",
+        "skills/engineering-mode/scripts/resilience.py",
+        "skills/engineering-mode/references/resilience.md",
+        "tests/test_resilience_workflow.py",
+        "skills/engineering-mode/examples/resilience.json",
+        "skills/engineering-mode/examples/resilience-study.json",
+        "skills/engineering-mode/examples/recompute.json"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "analyze-stochastic-dynamics",
+      "paths": [
+        "skills/analyze-stochastic-dynamics/*",
+        "tests/test_resilience_stochastic.py",
+        "skills/engineering-mode/scripts/resilience.py",
+        "skills/engineering-mode/references/resilience.md",
+        "tests/test_resilience_workflow.py",
+        "skills/engineering-mode/examples/resilience.json",
+        "skills/engineering-mode/examples/resilience-study.json",
+        "skills/engineering-mode/examples/recompute.json",
+        "skills/engineering-mode/scripts/interactions.py"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "trace-cascades",
+      "paths": [
+        "skills/trace-cascades/*",
+        "tests/test_resilience_cascades.py",
+        "skills/engineering-mode/scripts/resilience.py",
+        "skills/engineering-mode/references/resilience.md",
+        "tests/test_resilience_workflow.py",
+        "skills/engineering-mode/examples/resilience.json",
+        "skills/engineering-mode/examples/resilience-study.json",
+        "skills/engineering-mode/examples/recompute.json"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "verify-system-viability",
+      "paths": [
+        "skills/verify-system-viability/*",
+        "tests/test_resilience_viability.py",
+        "skills/engineering-mode/scripts/resilience.py",
+        "skills/engineering-mode/references/resilience.md",
+        "tests/test_resilience_workflow.py",
+        "skills/engineering-mode/examples/resilience.json",
+        "skills/engineering-mode/examples/resilience-study.json",
+        "skills/engineering-mode/examples/recompute.json",
+        "tests/check_viability.py",
+        "skills/engineering-mode/scripts/interactions.py"
       ],
       "check": "handoff"
     }

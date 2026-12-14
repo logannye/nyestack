@@ -76,6 +76,14 @@ class FormalPolicyTests(unittest.TestCase):
                  ("skills/formalize-mathematics/scripts/export_lean.py", False, True),
                  ("skills/engineering-mode/scripts/science.py", True, True),
                  ("tests/check_science_proofs.py", False, True),
+                 ("skills/verify-system-viability/references/Viability.lean", True, True),
+                 ("skills/engineering-mode/scripts/resilience.py", True, True),
+                 ("skills/compose-dynamical-systems/scripts/check.py", True, True),
+                 ("skills/analyze-stochastic-dynamics/scripts/check.py", True, True),
+                 ("skills/trace-cascades/scripts/check.py", True, True),
+                 ("skills/engineering-mode/examples/resilience.json", True, True),
+                 ("skills/engineering-mode/examples/recompute.json", True, True),
+                 ("tests/check_viability.py", False, True),
                  ("skills/analyze-collective-dynamics/scripts/check.py", True, True),
                  ("skills/verify-coarse-graining/references/Projection.lean", True, True),
                  ("skills/engineering-mode/scripts/interactions.py", True, True),
@@ -113,6 +121,12 @@ class FormalPolicyTests(unittest.TestCase):
         for path in ("skills/verify-incremental-computation/**", "tests/check_replay.py",
                      "skills/formalize-mathematics/**", "skills/engineering-mode/scripts/science.py",
                      "tests/check_science_proofs.py",
+                     "skills/compose-dynamical-systems/scripts/check.py",
+                     "skills/analyze-stochastic-dynamics/scripts/check.py",
+                     "skills/trace-cascades/scripts/check.py",
+                     "skills/engineering-mode/examples/resilience.json",
+                     "skills/engineering-mode/examples/recompute.json",
+                     "skills/verify-system-viability/**", "tests/check_viability.py", "skills/engineering-mode/scripts/resilience.py",
                      "skills/verify-coarse-graining/**", "skills/analyze-collective-dynamics/**", "tests/check_projection.py", "skills/engineering-mode/scripts/interactions.py",
                      "skills/verify-regulation/**", "tests/check_regulation.py", "skills/engineering-mode/scripts/cybernetics.py",
                      "skills/discover-conjectures/**", "tests/check_conjectures.py",
@@ -128,6 +142,7 @@ class FormalPolicyTests(unittest.TestCase):
         self.assertIn('          python3 -B tests/check_science_proofs.py --lean "$lean"', run.splitlines())
         self.assertIn('          python3 -B tests/check_regulation.py --lean "$lean"', run.splitlines())
         self.assertIn('          python3 -B tests/check_projection.py --lean "$lean"', run.splitlines())
+        self.assertIn('          python3 -B tests/check_viability.py --lean "$lean"', run.splitlines())
         self.assertIn('          python3 -B tests/check_conjectures.py --lean "$lean"', run.splitlines())
         self.assertIn('          python3 -B tests/check_physics_limits.py --lean "$lean"', run.splitlines())
         self.assertIn('          python3 -B tests/check_replay.py --lean "$lean"', run.splitlines())

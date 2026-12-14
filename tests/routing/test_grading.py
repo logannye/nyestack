@@ -1180,6 +1180,10 @@ class ResearchTests(RecommendationChecks):
             ("spruce", "analyze-interaction-networks", "possible", False, True),
             ("acorn", "verify-coarse-graining", "exact", False, True),
             ("topiary", "analyze-collective-dynamics", "probability", "1/3", "2/3"),
+            ("chisel", "compose-dynamical-systems", "unique", False, True),
+            ("linden", "analyze-stochastic-dynamics", "converges", False, True),
+            ("tapestry", "trace-cascades", "active", False, True),
+            ("marigold", "verify-system-viability", "possible", False, True),
         ]
         for case, guide, key, correct, wrong in probes:
             with self.subTest(case=case):

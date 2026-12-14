@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "system": {
+    "kind": "review", "version": 1,
+    "capacity": 4, "limit": 2, "initial": [1, 2], "admit": [1, 2],
+    "thresholds": [1, 1, 2],
+    "weights": [[0, 1, 1], [0, 0, 1], [0, 0, 0]],
+    "loss": [1, 1, 1],
+    "shocks": [{"weight": 9, "seeds": []}, {"weight": 1, "seeds": [0]}]
+  },
+  "claim": {
+    "action": 1, "active": [[], [0, 1, 2]],
+    "clear": "99/100", "overflow": "1", "fixed": false, "adaptive": true
+  }
+}

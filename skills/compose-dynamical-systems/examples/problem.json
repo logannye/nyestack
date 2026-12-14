@@ -1,0 +1,13 @@
+{
+  "system": {
+    "version": 1,
+    "kind": "linear",
+    "inputs": [3, 2],
+    "stocks": [5],
+    "delays": [{"signal": 0, "value": 1}],
+    "signals": [[1, 0, 0, 0, 0]],
+    "next": [[0, -1, 1, 1, 0]],
+    "boundary": [1, -1]
+  },
+  "claim": {"solution": "unique", "conserved": true, "next": [4], "delays": [3]}
+}

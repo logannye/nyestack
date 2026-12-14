@@ -124,6 +124,17 @@ Follow the [same system through four checks](cybernetics.md). A measured respons
 
 Use the [shared ring study](interactions.md) to test whether a reduction preserves the population event. Recheck the reduction when the schedule, intervention or population size changes. Use `verify-regulation` if a proposed policy relies on distinguishing states that look alike.
 
+## Interconnection and resilience
+
+| Question | Specialist | Carry forward |
+|---|---|---|
+| Do connected components define unique signals and account for every stock? | `compose-dynamical-systems` | Resolved port equations or a singularity witness, delayed state and a balance check. |
+| Which states recur and what happens in the long run under a fixed random law? | `analyze-stochastic-dynamics` | Closed classes, periods, stationary or first-passage evidence with its boundary conditions. |
+| Which failures spread beyond the initial shock? | `trace-cascades` | Activation waves, blocked nodes, thresholds and controls that separate propagation from common exposure. |
+| From which states can a controller keep the system safe indefinitely? | `verify-system-viability` | A controlled invariant region, a policy inside it and descending counterexamples outside it. |
+
+Follow the [delayed review queue](resilience.md) from a local shock through the balance equations to an exact probability and a safety game. Keep the selected action fixed when testing a promise about that action. A different control policy may preserve safety even if the selected one fails.
+
 ## Keep a shared history
 
 Reuse the project tracker and artifact store. Connect the research question and prior work to a versioned protocol, input and exposure history, run assignments and attempts, independent evidence and manuscript claims. Record deviations and negative findings. Limit access to permitted evidence. Verify rights, oversight and human responsibilities before using data, running studies or releasing artifacts.
