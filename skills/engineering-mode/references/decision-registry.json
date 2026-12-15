@@ -132,7 +132,7 @@
     "analyze-quantum-spectra": {
       "when": "A quantum Hamiltonian, energy gap, resolvent or projected observable must be interpreted for a specified state or sector.",
       "evidence": "Operator domain, sector and vacuum convention, window endpoints, spectral support and weight, and explicit truncation limits.",
-      "distinguish": "Use `prove-uniform-bounds` for a constant across a family, `verify-numerics` for arithmetic fidelity and `develop-mathematical-theory` for general proofs. Use `audit-fermion-algebra` for occupation signs and `check-field-reconstruction` for reflected norms and relativistic locality.",
+      "distinguish": "Use `prove-uniform-bounds` for a constant across a family, `verify-numerics` for arithmetic fidelity and `develop-mathematical-theory` for general proofs. Use `audit-fermion-algebra` for occupation signs and `check-field-reconstruction` for reflected norms and relativistic locality. For many-body truncation use `bound-many-body-truncation`.",
       "terms": [
         "Hamiltonian energy gap",
         "spectral weight",
@@ -144,7 +144,8 @@
       "instead": [
         "audit-fermion-algebra",
         "prove-uniform-bounds",
-        "check-field-reconstruction"
+        "check-field-reconstruction",
+        "bound-many-body-truncation"
       ],
       "reopen": "A new probe couples to states outside the original symmetry sector.",
       "family": "Develop and test mathematical results",
@@ -156,7 +157,7 @@
     "analyze-research-evidence": {
       "when": "Interpret research results under uncertainty, selection, weighting or dependence.",
       "evidence": "Primary contrast, denominators, uncertainty at the target unit, sensitivity and supported conclusion.",
-      "distinguish": "Use `measure-performance` for measured resource comparisons and `reproduce-research` to replay a finding. Use `test-scaling-laws` to test forecasts at larger scales. Use `develop-learning-theory` to bound population risk across samples. Use `control-statistical-error` for repeated testing.",
+      "distinguish": "Use `measure-performance` for measured resource comparisons and `reproduce-research` to replay a finding. Use `test-scaling-laws` to test forecasts at larger scales. Use `develop-learning-theory` to bound population risk across samples. Use `control-statistical-error` for repeated testing. For measurement tension use `test-measurement-consistency`.",
       "terms": [
         "uncertainty in an effect estimate",
         "correlated observations",
@@ -168,7 +169,8 @@
       "instead": [
         "reproduce-research",
         "control-statistical-error",
-        "measure-performance"
+        "measure-performance",
+        "test-measurement-consistency"
       ],
       "reopen": "Several observations previously counted as independent turn out to share a sampling unit.",
       "family": "Conduct scientific research",
@@ -178,7 +180,7 @@
     "analyze-stochastic-dynamics": {
       "when": "Which states recur and what happens in the long run under a fixed random law?",
       "evidence": "Closed classes, periods, stationary or first-passage evidence with its boundary conditions.",
-      "distinguish": "Use `verify-computational-models` for finite deadlines and `verify-system-viability` for indefinite containment against every successor. Use `analyze-nonequilibrium-systems` for stationary currents.",
+      "distinguish": "Use `verify-computational-models` for finite deadlines and `verify-system-viability` for indefinite containment against every successor. Use `analyze-nonequilibrium-systems` for stationary currents. For physical waiting times use `validate-rare-event-rates`.",
       "terms": [
         "eventual return probability",
         "Markov chain recurrence",
@@ -192,7 +194,8 @@
       "instead": [
         "verify-computational-models",
         "analyze-nonequilibrium-systems",
-        "verify-system-viability"
+        "verify-system-viability",
+        "validate-rare-event-rates"
       ],
       "reopen": "A new transition opens an escape from a previously closed class.",
       "family": "Investigate interconnection and resilience",
@@ -474,10 +477,13 @@
       "cue": "rigorous enclosures",
       "assets": [
         "check.py"
+      ],
+      "phrases": [
+        "measurement interval"
       ]
     },
     "certify-optimization": {
-      "when": "Certify an optimum, infeasibility or unboundedness under the original constraints.",
+      "when": "Certify an optimum, infeasibility or unboundedness under the original constraints including semidefinite bounds.",
       "evidence": "A feasible witness and a rigorous opposing bound, or an infeasibility certificate or improving ray.",
       "distinguish": "Use `solve-constraints` for feasibility alone and `design-algorithms` for algorithm choice.",
       "terms": [
@@ -507,7 +513,19 @@
       "family": "Verify a scientific result",
       "cue": "optimality",
       "assets": [
-        "check.py"
+        "check.py",
+        "semidefinite.py"
+      ],
+      "extensions": {
+        "semidefinite-certificate": "semidefinite"
+      },
+      "phrases": [
+        "semidefinite dual",
+        "semidefinite bound",
+        "semidefinite certificate",
+        "singular slack matrix",
+        "SDP certificate",
+        "positive semidefinite slack"
       ]
     },
     "certify-results": {
@@ -765,7 +783,7 @@
     "control-renormalization-flows": {
       "when": "Fixed point attraction, relevant directions or accumulation of truncation errors under repeated renormalization steps are in question.",
       "evidence": "Invariant domain, gain in a specified norm, tuning directions and propagated defect.",
-      "distinguish": "Use `calibrate-lattice-models` to match physical targets and `establish-continuum-limits` to compare limits across refinements. Use `analyze-dynamical-systems` for general stability.",
+      "distinguish": "Use `calibrate-lattice-models` to match physical targets and `establish-continuum-limits` to compare limits across refinements. Use `analyze-dynamical-systems` for general stability. For effective theory matching use `match-effective-theories`.",
       "terms": [
         "renormalization group iteration",
         "relevant and irrelevant directions",
@@ -777,7 +795,8 @@
       "instead": [
         "calibrate-lattice-models",
         "establish-continuum-limits",
-        "analyze-dynamical-systems"
+        "analyze-dynamical-systems",
+        "match-effective-theories"
       ],
       "reopen": "A new truncation changes the error amplified at each scale.",
       "family": "Develop and test mathematical results",
@@ -1658,7 +1677,7 @@
     "identify-quantum-subsystems": {
       "when": "A proposed tensor split, choice of physical subalgebras or relational definition of quantum subsystems must be justified.",
       "evidence": "Commutants, centers, joint generation and residual ambiguity under factorization changes.",
-      "distinguish": "Use `audit-fermion-algebra` for occupation signs and `apply-information-theory` for coding and information limits. Use `test-emergent-geometry` for metric identification from partial observations.",
+      "distinguish": "Use `audit-fermion-algebra` for occupation signs and `apply-information-theory` for coding and information limits. Use `test-emergent-geometry` for metric identification from partial observations. For open quantum dynamics use `analyze-open-quantum-dynamics`.",
       "terms": [
         "tensor factorization",
         "observable subalgebras",
@@ -1670,7 +1689,8 @@
       "instead": [
         "audit-fermion-algebra",
         "apply-information-theory",
-        "test-emergent-geometry"
+        "test-emergent-geometry",
+        "analyze-open-quantum-dynamics"
       ],
       "reopen": "A new constraint changes which observables are physically accessible.",
       "family": "Develop and test mathematical results",
@@ -1682,7 +1702,7 @@
     "identify-system-dynamics": {
       "when": "Infer dynamics from observed transitions or test which states, inputs and model parameters the data distinguish.",
       "evidence": "A fitted model or contradiction, rank evidence, hidden directions and a separating probe when available.",
-      "distinguish": "Use `analyze-dynamical-systems` for trajectories of a given model and `identify-causal-effects` for intervention effects.",
+      "distinguish": "Use `analyze-dynamical-systems` for trajectories of a given model and `identify-causal-effects` for intervention effects. For inverse bounds use `bound-inverse-problems`.",
       "terms": [
         "fit a plant from measurements",
         "observability rank",
@@ -1693,7 +1713,8 @@
       "exclude": "Stability of a known transition map can be studied with the model fixed.",
       "instead": [
         "analyze-dynamical-systems",
-        "identify-causal-effects"
+        "identify-causal-effects",
+        "bound-inverse-problems"
       ],
       "reopen": "A sensor is removed from the observation map used to infer hidden state.",
       "family": "Study feedback and regulation",
@@ -2805,7 +2826,7 @@
     "test-critical-phenomena": {
       "when": "Does a sharp threshold persist across sizes and sweep protocols?",
       "evidence": "Reserved-size forecasts, a smooth rival, settling and reverse-sweep checks.",
-      "distinguish": "Use `test-scaling-laws` for learning curves and `establish-continuum-limits` for convergence under refinement.",
+      "distinguish": "Use `test-scaling-laws` for learning curves and `establish-continuum-limits` for convergence under refinement. For equations of state use `validate-equations-of-state`.",
       "terms": [
         "finite-size scaling",
         "phase transition or crossover",
@@ -2818,7 +2839,8 @@
       "exclude": "Predicting model accuracy at larger training budgets is a learning curve question.",
       "instead": [
         "test-scaling-laws",
-        "establish-continuum-limits"
+        "establish-continuum-limits",
+        "validate-equations-of-state"
       ],
       "reopen": "Longer settling times erase the gap between forward and reverse sweeps.",
       "family": "Investigate organization across scales",
@@ -2830,7 +2852,7 @@
     "test-emergent-geometry": {
       "when": "Emergent metric geometry, identification of missing distances or consistency of a partial metric is at issue.",
       "evidence": "Operational distances, sharp completion intervals, alternative geometries and independent probes.",
-      "distinguish": "Use `identify-quantum-subsystems` to justify the choice of sites and `check-field-reconstruction` for relativistic locality.",
+      "distinguish": "Use `identify-quantum-subsystems` to justify the choice of sites and `check-field-reconstruction` for relativistic locality. For spacetime extensions use `verify-spacetime-extensions`.",
       "terms": [
         "missing pairwise distances",
         "partial metric completion",
@@ -2841,7 +2863,8 @@
       "exclude": "Justifying which physical subsystems count as sites concerns the observable algebras.",
       "instead": [
         "identify-quantum-subsystems",
-        "check-field-reconstruction"
+        "check-field-reconstruction",
+        "verify-spacetime-extensions"
       ],
       "reopen": "A new distance measurement rules out a previously admissible geometry.",
       "family": "Develop and test mathematical results",
@@ -2930,7 +2953,7 @@
       ]
     },
     "test-simulation-fidelity": {
-      "distinguish": "Use `test-contract` when judging the regression test itself. Use `validate-scientific-ml` to test a learned solver or physical law. Use `verify-computational-models` for model reachability. Use `model-agent-interactions` for scheduled updates.",
+      "distinguish": "Use `test-contract` when judging the regression test itself. Use `validate-scientific-ml` to test a learned solver or physical law. Use `verify-computational-models` for model reachability. Use `model-agent-interactions` for scheduled updates. For radiative transfer use `verify-radiative-transfer`.",
       "evidence": "A comparison with an independent reference through the simulator's user interface, with fidelity limits.",
       "when": "A training or test simulator must represent consequential events of an external procedure or system.",
       "terms": [
@@ -2944,7 +2967,8 @@
       "instead": [
         "verify-computational-models",
         "validate-scientific-ml",
-        "model-agent-interactions"
+        "model-agent-interactions",
+        "verify-radiative-transfer"
       ],
       "reopen": "The reference procedure changes when an operator can observe or perform an action.",
       "family": "Build assessments, benchmarks, and simulations",
@@ -3073,7 +3097,7 @@
     "validate-probabilistic-inference": {
       "when": "A posterior, predictive distribution or approximate sampler must support a decision.",
       "evidence": "Conditioning, independent reference, approximation error, predictive checks and sensitivity of the action.",
-      "distinguish": "Use `verify-numerics` for arithmetic error and `analyze-research-evidence` for uncertainty across experiments. Use `study-generative-models` to measure conditional sample quality and diversity.",
+      "distinguish": "Use `verify-numerics` for arithmetic error and `analyze-research-evidence` for uncertainty across experiments. Use `study-generative-models` to measure conditional sample quality and diversity. For ensemble sampling use `validate-ensemble-sampling`.",
       "terms": [
         "posterior predictive checks",
         "MCMC convergence",
@@ -3092,7 +3116,8 @@
       "instead": [
         "study-generative-models",
         "verify-numerics",
-        "analyze-research-evidence"
+        "analyze-research-evidence",
+        "validate-ensemble-sampling"
       ],
       "reopen": "The conditioning data, prior or decision threshold changes.",
       "family": "Develop and test mathematical results",
@@ -3178,7 +3203,7 @@
     "verify-coarse-graining": {
       "when": "Can a smaller model preserve the effects of each action?",
       "evidence": "A quotient and state map or conflicting states and a distinguishing action or observation.",
-      "distinguish": "Use `design-representations` for static encodings and `control-renormalization-flows` for repeated scale changes.",
+      "distinguish": "Use `design-representations` for static encodings and `control-renormalization-flows` for repeated scale changes. For kinetic closures use `validate-kinetic-closures`.",
       "terms": [
         "Markov lumpability",
         "merge equivalent states",
@@ -3194,7 +3219,8 @@
       "exclude": "Choosing a static encoding for symmetric inputs concerns representation design.",
       "instead": [
         "design-representations",
-        "control-renormalization-flows"
+        "control-renormalization-flows",
+        "validate-kinetic-closures"
       ],
       "reopen": "A newly allowed intervention distinguishes two states merged by the reduction.",
       "family": "Study interacting systems",
@@ -3278,7 +3304,7 @@
     "verify-differential-equations": {
       "when": "Verify a proposed ODE or PDE solution against its equation, data and error tolerance.",
       "evidence": "Boundary and initial checks, stability estimate and a solution enclosure in the requested norm.",
-      "distinguish": "Use `validate-scientific-ml` to compare learned solvers and `analyze-dynamical-systems` for long-time behavior.",
+      "distinguish": "Use `validate-scientific-ml` to compare learned solvers and `analyze-dynamical-systems` for long-time behavior. For local conservation use `verify-conservative-discretizations`. For relativistic evolution use `verify-relativistic-evolution`.",
       "terms": [
         "ODE solution error",
         "PDE residual",
@@ -3289,7 +3315,9 @@
       "exclude": "Long-term attraction to an equilibrium is a stability question.",
       "instead": [
         "analyze-dynamical-systems",
-        "validate-scientific-ml"
+        "validate-scientific-ml",
+        "verify-conservative-discretizations",
+        "verify-relativistic-evolution"
       ],
       "reopen": "Changed boundary data invalidate the error estimate for the proposed solution.",
       "family": "Verify a scientific result",
@@ -3669,7 +3697,7 @@
     "audit-physical-assumptions": {
       "when": "Separate physical postulates, conventions, idealizations and measurement assumptions from mathematical deductions.",
       "evidence": "A premise register and predictions with measurement map, independent inputs, falsifier and scope.",
-      "distinguish": "Use `audit-paper-claims` to check a report against its cited evidence.",
+      "distinguish": "Use `audit-paper-claims` to check a report against its cited evidence. For instrument response use `validate-observation-models`.",
       "terms": [
         "physical postulates",
         "idealization audit",
@@ -3678,7 +3706,8 @@
       "exclude": "Check a report against its cited evidence.",
       "reopen": "An instrument model, physical regime or idealization changes.",
       "instead": [
-        "audit-paper-claims"
+        "audit-paper-claims",
+        "validate-observation-models"
       ],
       "family": "Formal physics",
       "cue": "postulates and measurements",
@@ -3947,7 +3976,7 @@
     "justify-symmetry-reductions": {
       "when": "Justify a symmetry quotient and recover labeled counts.",
       "evidence": "A group action, orbit coverage, stabilizers and reconstructed witnesses.",
-      "distinguish": "Audit the partition after valid reductions are established with `verify-exhaustive-search`. For a graph width witness or a recognition algorithm use `derive-graph-decompositions`.",
+      "distinguish": "Audit the partition after valid reductions are established with `verify-exhaustive-search`. For a graph width witness or a recognition algorithm use `derive-graph-decompositions`. For gauge orbits use `verify-gauge-reductions`.",
       "terms": [
         "orbit representatives",
         "stabilizer",
@@ -3956,7 +3985,8 @@
       ],
       "instead": [
         "verify-exhaustive-search",
-        "derive-graph-decompositions"
+        "derive-graph-decompositions",
+        "verify-gauge-reductions"
       ],
       "exclude": "Audit the partition after valid reductions are established.",
       "reopen": "A marked point, label or operation changes the stabilizer.",
@@ -4177,7 +4207,7 @@
       ]
     },
     "compare-algebraic-structures": {
-      "when": "Verify morphisms, presentations and equivalences of algebraic structures.",
+      "when": "Verify morphisms, presentations and equivalences of algebraic structures including physical dualities.",
       "evidence": "Well-defined maps, preserved laws, kernel or explicit inverse and a failed converse.",
       "distinguish": "Check a symbolic identity in a given algebra with `perform-symbolic-computation`.",
       "terms": [
@@ -4194,13 +4224,25 @@
       "family": "Algebra and geometry",
       "cue": "algebraic structures",
       "assets": [
-        "example.py"
+        "example.py",
+        "physical_duality.py"
+      ],
+      "extensions": {
+        "physical-duality": "physical-duality"
+      },
+      "phrases": [
+        "physical duality",
+        "duality map",
+        "dual theories",
+        "dual observables",
+        "operator products between theories",
+        "duality between theories"
       ]
     },
     "decompose-representations": {
       "when": "Decompose an action into representations over the specified field.",
       "evidence": "Action, field, submodules, multiplicities, splitting evidence and residual extension.",
-      "distinguish": "Check isomorphism of the underlying abstract groups with `compare-algebraic-structures`.",
+      "distinguish": "Check isomorphism of the underlying abstract groups with `compare-algebraic-structures`. For quantum anomalies use `audit-quantum-symmetries`.",
       "terms": [
         "character multiplicity",
         "irreducible representation",
@@ -4208,7 +4250,8 @@
         "modular representation"
       ],
       "instead": [
-        "compare-algebraic-structures"
+        "compare-algebraic-structures",
+        "audit-quantum-symmetries"
       ],
       "exclude": "Check isomorphism of the underlying abstract groups.",
       "reopen": "Characteristic or restriction destroys semisimplicity.",
@@ -4324,7 +4367,7 @@
     "justify-analytic-transforms": {
       "when": "Justify analytic exchanges, domain changes and remainder terms.",
       "evidence": "Domain, convergence mode, interchange theorem, singularities and boundary terms.",
-      "distinguish": "Obtain a scale-independent bound without an interchange with `prove-uniform-bounds`.",
+      "distinguish": "Obtain a scale-independent bound without an interchange with `prove-uniform-bounds`. For resonance poles use `analyze-scattering-amplitudes`.",
       "terms": [
         "interchange limits",
         "exchange sum and integral",
@@ -4332,7 +4375,8 @@
         "dominated convergence"
       ],
       "instead": [
-        "prove-uniform-bounds"
+        "prove-uniform-bounds",
+        "analyze-scattering-amplitudes"
       ],
       "exclude": "Obtain a scale-independent bound without an interchange.",
       "reopen": "Convergence weakens or the contour crosses a singularity.",
@@ -4345,7 +4389,7 @@
     "prove-regularity-estimates": {
       "when": "Prove a regularity estimate or audit continuation of a solution.",
       "evidence": "Solution class, boundary conditions, norm estimates, compactness and continuation criterion.",
-      "distinguish": "Bound a candidate solution’s numerical error from its residual with `verify-differential-equations`.",
+      "distinguish": "Bound a candidate solution’s numerical error from its residual with `verify-differential-equations`. For nonlinear existence use `prove-nonlinear-existence`.",
       "terms": [
         "continuation criterion",
         "Sobolev estimate",
@@ -4353,7 +4397,8 @@
         "PDE regularity"
       ],
       "instead": [
-        "verify-differential-equations"
+        "verify-differential-equations",
+        "prove-nonlinear-existence"
       ],
       "exclude": "Bound a candidate solution’s numerical error from its residual.",
       "reopen": "The estimate loses a derivative or changes norm.",
@@ -4491,7 +4536,7 @@
     "verify-model-simulations": {
       "when": "Transfer a computation between machines, circuits or access models with explicit costs and error.",
       "evidence": "State correspondence, progress, decoded result and total time, space, uniformity and error in the target model.",
-      "distinguish": "Use `check-refinement` for behavior of an implementation and `prove-complexity-bounds` for a bound within one model.",
+      "distinguish": "Use `check-refinement` for behavior of an implementation and `prove-complexity-bounds` for a bound within one model. For quantum channels use `verify-quantum-channels`. For quantum error correction use `verify-quantum-error-correction`.",
       "terms": [
         "simulation overhead",
         "Turing machine simulation",
@@ -4535,7 +4580,9 @@
       "instead": [
         "check-refinement",
         "prove-complexity-bounds",
-        "verify-computational-models"
+        "verify-computational-models",
+        "verify-quantum-channels",
+        "verify-quantum-error-correction"
       ],
       "reopen": "A primitive operation now costs time proportional to the length of its operands.",
       "family": "Models and algorithm analysis",
@@ -4913,6 +4960,482 @@
       "assets": [
         "example.py"
       ]
+    },
+    "validate-observation-models": {
+      "when": "Predict recorded counts or likelihoods under exposure, censoring and selection.",
+      "evidence": "A calibrated forward law, missed mass, detected normalization and recovery check.",
+      "distinguish": "A model postulate alone belongs with `audit-physical-assumptions`.",
+      "terms": [
+        "source selection function",
+        "survey detection",
+        "instrument response",
+        "intrinsic source population",
+        "injection recovery",
+        "detection efficiency",
+        "detector response"
+      ],
+      "instead": [
+        "audit-physical-assumptions"
+      ],
+      "exclude": "A model postulate alone.",
+      "reopen": "The trigger, exposure, background or event selection changes.",
+      "family": "Measurement and sampling",
+      "cue": "instrument response",
+      "assets": [
+        "example.py"
+      ],
+      "phrases": [
+        "detection threshold",
+        "source population"
+      ]
+    },
+    "bound-inverse-problems": {
+      "when": "Bound a source property over all states compatible with noisy observations.",
+      "evidence": "A feasible region and certified extrema or two indistinguishable sources separated in the target.",
+      "distinguish": "Fitting a dynamical law from trajectories belongs with `identify-system-dynamics`.",
+      "terms": [
+        "inverse problem",
+        "identified set",
+        "compatible with the observations",
+        "blurred image",
+        "observational degeneracy",
+        "mass profiles",
+        "partial identification"
+      ],
+      "instead": [
+        "identify-system-dynamics"
+      ],
+      "exclude": "Fitting a dynamical law from trajectories.",
+      "reopen": "The error set, admissible sources or target functional changes.",
+      "family": "Measurement and sampling",
+      "cue": "inverse bounds",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "test-measurement-consistency": {
+      "when": "Compare measurements of the same estimand with shared errors and correlated nuisances.",
+      "evidence": "Aligned units and estimands, dependence model, calibrated contrast and sensitivity to shared inputs.",
+      "distinguish": "Interpreting the evidence for a study belongs with `analyze-research-evidence`.",
+      "terms": [
+        "measurement consistency",
+        "shared calibration",
+        "shared calibrator",
+        "tension between",
+        "correlated measurements",
+        "shared events",
+        "measurement tension"
+      ],
+      "instead": [
+        "analyze-research-evidence"
+      ],
+      "exclude": "Interpreting the evidence for a study.",
+      "reopen": "New overlap, calibration or reference theory changes the contrast.",
+      "family": "Measurement and sampling",
+      "cue": "measurement tension",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "validate-ensemble-sampling": {
+      "when": "Test whether finite sampling represents the target equilibrium ensemble across sectors.",
+      "evidence": "Sector weights, equilibration checks and observable-specific error including cancellation.",
+      "distinguish": "Checking a posterior calculation belongs with `validate-probabilistic-inference`.",
+      "terms": [
+        "equilibrium magnetization",
+        "topological sector",
+        "ensemble sampling",
+        "sector trapping",
+        "Monte Carlo equilibration",
+        "reweighting overlap",
+        "sign problem"
+      ],
+      "instead": [
+        "validate-probabilistic-inference"
+      ],
+      "exclude": "Checking a posterior calculation.",
+      "reopen": "The sampler, observable, autocorrelation window or sector weights change.",
+      "family": "Measurement and sampling",
+      "cue": "ensemble sampling",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "validate-rare-event-rates": {
+      "when": "Recover a physical transition rate or first passage law from biased path ensembles.",
+      "evidence": "A basin definition, starting law, path likelihood ratios, clock conversion and rate uncertainty.",
+      "distinguish": "Analyzing long-run probabilities of a given process belongs with `analyze-stochastic-dynamics`.",
+      "terms": [
+        "rare event rate",
+        "accelerated paths",
+        "recrossing correction",
+        "physical clock",
+        "biased trajectories",
+        "transition path sampling",
+        "physical waiting times"
+      ],
+      "instead": [
+        "analyze-stochastic-dynamics"
+      ],
+      "exclude": "Analyzing long-run probabilities of a given process.",
+      "reopen": "The clock, bias, stopping rule or crossing definition changes.",
+      "family": "Measurement and sampling",
+      "cue": "physical waiting times",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "verify-quantum-channels": {
+      "when": "Test complete positivity and trace constraints with an entangled reference.",
+      "evidence": "A space and convention ledger, exact channel tests and a witness for any failure.",
+      "distinguish": "Accounting for resources in quantum simulations belongs with `verify-model-simulations`.",
+      "terms": [
+        "physical channel",
+        "Choi matrix",
+        "completely positive",
+        "complete positivity",
+        "Kraus operators",
+        "Bell pair",
+        "transposition on a qubit"
+      ],
+      "instead": [
+        "verify-model-simulations"
+      ],
+      "exclude": "Accounting for resources in quantum simulations.",
+      "reopen": "The tensor order, input domain, conditioning or reference system changes.",
+      "family": "Quantum operations and states",
+      "cue": "quantum channels",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "analyze-open-quantum-dynamics": {
+      "when": "Check whether time-indexed channels support a proposed generator, memory law or divisibility claim.",
+      "evidence": "Initial correlations, family of maps, intermediate evolution test and regime of validity.",
+      "distinguish": "Identifying physical tensor factors belongs with `identify-quantum-subsystems`.",
+      "terms": [
+        "open quantum system",
+        "dephasing semigroup",
+        "Lindblad generator",
+        "coherence revival",
+        "quantum memory kernel",
+        "CP divisibility"
+      ],
+      "instead": [
+        "identify-quantum-subsystems"
+      ],
+      "exclude": "Identifying physical tensor factors.",
+      "reopen": "The preparation, bath, time resolution or approximation changes.",
+      "family": "Quantum operations and states",
+      "cue": "open quantum dynamics",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "verify-quantum-error-correction": {
+      "when": "Check recovery of logical states under a specified code, noise law and decoder.",
+      "evidence": "Correctable set, syndrome collisions, logical action and scope of any threshold inference.",
+      "distinguish": "Charging simulation overhead belongs with `verify-model-simulations`.",
+      "terms": [
+        "logical error",
+        "quantum code",
+        "syndrome decoder",
+        "fault tolerance threshold",
+        "logical operator",
+        "error syndrome",
+        "correctable errors"
+      ],
+      "instead": [
+        "verify-model-simulations"
+      ],
+      "exclude": "Charging simulation overhead.",
+      "reopen": "Noise correlations, syndrome measurement or decoder changes.",
+      "family": "Quantum operations and states",
+      "cue": "quantum error correction",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "bound-many-body-truncation": {
+      "when": "Bound observable and energy errors from discarded many-body states.",
+      "evidence": "An observable-specific bound, retained sector, discarded coupling and independent cutoff checks.",
+      "distinguish": "Estimating spectral weight for a fixed Hamiltonian belongs with `analyze-quantum-spectra`.",
+      "terms": [
+        "bond dimension",
+        "discarded weight",
+        "truncated basis",
+        "variational subspace",
+        "tensor network truncation",
+        "many body truncation"
+      ],
+      "instead": [
+        "analyze-quantum-spectra"
+      ],
+      "exclude": "Estimating spectral weight for a fixed Hamiltonian.",
+      "reopen": "The ansatz, coupling, protected sector or volume changes.",
+      "family": "Quantum operations and states",
+      "cue": "many-body truncation",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "verify-gauge-reductions": {
+      "when": "Check constraints, gauge fixing, residual actions and physical boundary charges.",
+      "evidence": "Orbit coverage and multiplicity, residual stabilizers, charges and a descended observable.",
+      "distinguish": "Justifying symmetry pruning of a finite search belongs with `justify-symmetry-reductions`.",
+      "terms": [
+        "gauge fixing",
+        "pure gauge",
+        "Gribov copies",
+        "gauge orbit",
+        "boundary charge",
+        "gauge reduction",
+        "orbit exactly once"
+      ],
+      "instead": [
+        "justify-symmetry-reductions"
+      ],
+      "exclude": "Justifying symmetry pruning of a finite search.",
+      "reopen": "The gauge group, slice or asymptotic data change.",
+      "family": "Symmetries and interactions",
+      "cue": "gauge orbits",
+      "assets": [
+        "example.py"
+      ],
+      "phrases": [
+        "hit every orbit"
+      ]
+    },
+    "audit-quantum-symmetries": {
+      "when": "Audit whether a classical symmetry survives quantization and supports the claimed selection rule.",
+      "evidence": "A regulated transformation law, local and global obstructions and surviving selection rules.",
+      "distinguish": "Splitting a representation into components belongs with `decompose-representations`.",
+      "terms": [
+        "Ward identity",
+        "gauge anomaly",
+        "anomaly cancellation",
+        "chiral anomaly",
+        "quantum symmetry",
+        "anomaly coefficient"
+      ],
+      "instead": [
+        "decompose-representations"
+      ],
+      "exclude": "Splitting a representation into components.",
+      "reopen": "The matter content, regulator or boundary action changes.",
+      "family": "Symmetries and interactions",
+      "cue": "quantum anomalies",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "match-effective-theories": {
+      "when": "Match effective theories in a common regime with a controlled expansion.",
+      "evidence": "A scheme and basis map, independent matched prediction and truncation budget.",
+      "distinguish": "Controlling accumulated renormalization errors belongs with `control-renormalization-flows`.",
+      "terms": [
+        "effective field theory",
+        "Wilson coefficient",
+        "matching scale",
+        "power counting",
+        "effective theory matching",
+        "low energy matching"
+      ],
+      "instead": [
+        "control-renormalization-flows"
+      ],
+      "exclude": "Controlling accumulated renormalization errors.",
+      "reopen": "The basis, scheme, order or overlap of scales changes.",
+      "family": "Symmetries and interactions",
+      "cue": "effective theory matching",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "analyze-scattering-amplitudes": {
+      "when": "Distinguish threshold effects from resonance poles in scattering data.",
+      "evidence": "Channel conventions, sheet, amplitude constraints and pole sensitivity to backgrounds.",
+      "distinguish": "Justifying analytic continuation of a given function belongs with `justify-analytic-transforms`.",
+      "terms": [
+        "scattering amplitude",
+        "resonance pole",
+        "threshold cusp",
+        "Riemann sheet",
+        "line shape",
+        "partial wave unitarity"
+      ],
+      "instead": [
+        "justify-analytic-transforms"
+      ],
+      "exclude": "Justifying analytic continuation of a given function.",
+      "reopen": "The channel set, thresholds, sheet or background family changes.",
+      "family": "Symmetries and interactions",
+      "cue": "resonance poles",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "prove-nonlinear-existence": {
+      "when": "Prove that a nearby exact nonlinear solution exists from a computed approximation.",
+      "evidence": "Normed domain, residual, inverse defect, tail estimates and a closed contraction or alternative theorem.",
+      "distinguish": "Proving smoothness or continuation of an existing solution belongs with `prove-regularity-estimates`.",
+      "terms": [
+        "Fourier residual",
+        "nearby periodic orbit",
+        "radii polynomial",
+        "Newton Kantorovich",
+        "contraction ball",
+        "validated existence",
+        "approximate inverse"
+      ],
+      "instead": [
+        "prove-regularity-estimates"
+      ],
+      "exclude": "Proving smoothness or continuation of an existing solution.",
+      "reopen": "The norm, inverse estimate, truncation or boundary data change.",
+      "family": "Nonlinear and transport equations",
+      "cue": "nonlinear existence",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "validate-kinetic-closures": {
+      "when": "Test whether retained moments determine a kinetic flux in a stated regime.",
+      "evidence": "A realizable moment class, missing flux and a closure bound or separating pair.",
+      "distinguish": "Checking the general fidelity of a coarse state map belongs with `verify-coarse-graining`.",
+      "terms": [
+        "moment closure",
+        "kinetic closure",
+        "velocity distributions",
+        "heat flux",
+        "moment hierarchy",
+        "Boltzmann moments"
+      ],
+      "instead": [
+        "verify-coarse-graining"
+      ],
+      "exclude": "Checking the general fidelity of a coarse state map.",
+      "reopen": "The distribution class, collision model or scale separation changes.",
+      "family": "Nonlinear and transport equations",
+      "cue": "kinetic closures",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "verify-conservative-discretizations": {
+      "when": "Verify cell balances, interface fluxes and discrete constraints in a conservation scheme.",
+      "evidence": "Oriented interface ledger, source and boundary terms, local residuals and stability conditions.",
+      "distinguish": "Estimating global solution error belongs with `verify-differential-equations`.",
+      "terms": [
+        "finite volume",
+        "face flux",
+        "local conservation",
+        "conservative discretization",
+        "cell balance",
+        "discrete entropy"
+      ],
+      "instead": [
+        "verify-differential-equations"
+      ],
+      "exclude": "Estimating global solution error.",
+      "reopen": "The flux, mesh transfer, time scheme or source changes.",
+      "family": "Nonlinear and transport equations",
+      "cue": "local conservation",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "validate-equations-of-state": {
+      "when": "Check thermodynamic tables against one potential and the relevant stability conditions.",
+      "evidence": "A state and phase domain, derivative identities, stability and interpolation defects.",
+      "distinguish": "Testing finite-size critical behavior belongs with `test-critical-phenomena`.",
+      "terms": [
+        "equation of state",
+        "thermodynamic potential",
+        "pressure table",
+        "Maxwell relation",
+        "thermodynamic consistency",
+        "compressibility"
+      ],
+      "instead": [
+        "test-critical-phenomena"
+      ],
+      "exclude": "Testing finite-size critical behavior.",
+      "reopen": "Composition, interpolation, phase or ensemble changes.",
+      "family": "Nonlinear and transport equations",
+      "cue": "equations of state",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "verify-radiative-transfer": {
+      "when": "Verify transport from emissivity and opacity to emergent radiation.",
+      "evidence": "A ray and frequency convention, transfer balance, limiting solutions and discretization checks.",
+      "distinguish": "Testing general simulation fidelity belongs with `test-simulation-fidelity`.",
+      "terms": [
+        "radiative transfer",
+        "optical depth",
+        "absorbing slab",
+        "emergent intensity",
+        "source function",
+        "Stokes vector"
+      ],
+      "instead": [
+        "test-simulation-fidelity"
+      ],
+      "exclude": "Testing general simulation fidelity.",
+      "reopen": "Opacity, boundary illumination, scattering or angular quadrature changes.",
+      "family": "Nonlinear and transport equations",
+      "cue": "radiative transfer",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "verify-spacetime-extensions": {
+      "when": "Check whether a spacetime admits an extension of the specified regularity.",
+      "evidence": "An atlas, admissible extension class, causal witness and obstruction or extension map.",
+      "distinguish": "Testing reconstruction of a metric from data belongs with `test-emergent-geometry`.",
+      "terms": [
+        "spacetime extension",
+        "cosmic censorship",
+        "geodesic incompleteness",
+        "coordinate singularity",
+        "Cauchy horizon",
+        "inextendibility"
+      ],
+      "instead": [
+        "test-emergent-geometry"
+      ],
+      "exclude": "Testing reconstruction of a metric from data.",
+      "reopen": "Regularity, causal assumptions or the generic data class changes.",
+      "family": "Spacetime",
+      "cue": "spacetime extensions",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "verify-relativistic-evolution": {
+      "when": "Check relativistic initial data, constraint propagation and physical signal extraction.",
+      "evidence": "A constraint and boundary budget plus invariant extraction over a causally safe interval.",
+      "distinguish": "Bounding differential equation solution error belongs with `verify-differential-equations`.",
+      "terms": [
+        "numerical relativity",
+        "Einstein constraints",
+        "Hamiltonian constraint",
+        "relativistic evolution",
+        "gravitational waveform",
+        "constraint propagation"
+      ],
+      "instead": [
+        "verify-differential-equations"
+      ],
+      "exclude": "Bounding differential equation solution error.",
+      "reopen": "Gauge, initial data, extraction radius or outer boundary changes.",
+      "family": "Spacetime",
+      "cue": "relativistic evolution",
+      "assets": [
+        "example.py"
+      ]
     }
   },
   "aliases": {
@@ -5190,6 +5713,94 @@
     "query-lifting": {
       "skill": "prove-communication-bounds",
       "question": "Does a lifting argument require both a query lower bound and a transfer to distributed inputs?"
+    },
+    "observation-model": {
+      "skill": "validate-observation-models",
+      "question": "What would the instrument actually record?"
+    },
+    "inverse-problem": {
+      "skill": "bound-inverse-problems",
+      "question": "What can the observations determine?"
+    },
+    "measurement-consistency": {
+      "skill": "test-measurement-consistency",
+      "question": "Do measurements really disagree?"
+    },
+    "ensemble-sampling": {
+      "skill": "validate-ensemble-sampling",
+      "question": "Did the run represent the intended ensemble?"
+    },
+    "rare-event-rate": {
+      "skill": "validate-rare-event-rates",
+      "question": "Does an accelerated simulation preserve physical time?"
+    },
+    "quantum-channel": {
+      "skill": "verify-quantum-channels",
+      "question": "Is the operation physical with a reference system?"
+    },
+    "open-quantum-dynamics": {
+      "skill": "analyze-open-quantum-dynamics",
+      "question": "Is the proposed noise or memory model valid over time?"
+    },
+    "quantum-correction": {
+      "skill": "verify-quantum-error-correction",
+      "question": "What errors does this protocol actually correct?"
+    },
+    "many-body-truncation": {
+      "skill": "bound-many-body-truncation",
+      "question": "Does a restricted state space preserve the observable?"
+    },
+    "gauge-reduction": {
+      "skill": "verify-gauge-reductions",
+      "question": "Does the reduction preserve the physical states?"
+    },
+    "quantum-symmetry": {
+      "skill": "audit-quantum-symmetries",
+      "question": "Is a symmetry allowed and respected?"
+    },
+    "effective-theory": {
+      "skill": "match-effective-theories",
+      "question": "Do two descriptions agree in their overlap regime?"
+    },
+    "scattering-amplitude": {
+      "skill": "analyze-scattering-amplitudes",
+      "question": "What can an observed line shape establish about a resonance?"
+    },
+    "nonlinear-existence": {
+      "skill": "prove-nonlinear-existence",
+      "question": "Is there a true solution near this computation?"
+    },
+    "kinetic-closure": {
+      "skill": "validate-kinetic-closures",
+      "question": "When do the retained moments predict transport?"
+    },
+    "conservative-discretization": {
+      "skill": "verify-conservative-discretizations",
+      "question": "Does the numerical update respect the physical balance law?"
+    },
+    "equation-of-state": {
+      "skill": "validate-equations-of-state",
+      "question": "Can the thermodynamic inputs describe the same material?"
+    },
+    "radiative-transfer": {
+      "skill": "verify-radiative-transfer",
+      "question": "What radiation reaches the observer before detection?"
+    },
+    "spacetime-extension": {
+      "skill": "verify-spacetime-extensions",
+      "question": "Is a boundary geometric or a coordinate artifact?"
+    },
+    "relativistic-evolution": {
+      "skill": "verify-relativistic-evolution",
+      "question": "Does a computed spacetime solve the intended initial-boundary problem?"
+    },
+    "semidefinite-certificate": {
+      "skill": "certify-optimization",
+      "question": "Can we trust this matrix bound?"
+    },
+    "physical-duality": {
+      "skill": "compare-algebraic-structures",
+      "question": "Which structure survives the proposed duality?"
     }
   },
   "companions": [
@@ -5382,6 +5993,126 @@
       "source": "verify-model-simulations",
       "fact": "quantum-computation",
       "target": "prove-complexity-bounds"
+    },
+    {
+      "source": "certify-optimization",
+      "fact": "semidefinite-certificate",
+      "target": "lift-computational-certificates"
+    },
+    {
+      "source": "compare-algebraic-structures",
+      "fact": "physical-duality",
+      "target": "integrate-formal-theories"
+    },
+    {
+      "source": "validate-observation-models",
+      "fact": "delegate",
+      "target": "compose-guarantees"
+    },
+    {
+      "source": "bound-inverse-problems",
+      "fact": "delegate",
+      "target": "compose-guarantees"
+    },
+    {
+      "source": "test-measurement-consistency",
+      "fact": "delegate",
+      "target": "compose-guarantees"
+    },
+    {
+      "source": "validate-ensemble-sampling",
+      "fact": "delegate",
+      "target": "compose-guarantees"
+    },
+    {
+      "source": "validate-rare-event-rates",
+      "fact": "delegate",
+      "target": "compose-guarantees"
+    },
+    {
+      "source": "verify-quantum-channels",
+      "fact": "delegate",
+      "target": "compose-guarantees"
+    },
+    {
+      "source": "analyze-open-quantum-dynamics",
+      "fact": "delegate",
+      "target": "compose-guarantees"
+    },
+    {
+      "source": "verify-quantum-error-correction",
+      "fact": "delegate",
+      "target": "compose-guarantees"
+    },
+    {
+      "source": "bound-many-body-truncation",
+      "fact": "delegate",
+      "target": "compose-guarantees"
+    },
+    {
+      "source": "verify-gauge-reductions",
+      "fact": "delegate",
+      "target": "compose-guarantees"
+    },
+    {
+      "source": "audit-quantum-symmetries",
+      "fact": "delegate",
+      "target": "compose-guarantees"
+    },
+    {
+      "source": "match-effective-theories",
+      "fact": "delegate",
+      "target": "compose-guarantees"
+    },
+    {
+      "source": "analyze-scattering-amplitudes",
+      "fact": "delegate",
+      "target": "compose-guarantees"
+    },
+    {
+      "source": "prove-nonlinear-existence",
+      "fact": "delegate",
+      "target": "compose-guarantees"
+    },
+    {
+      "source": "validate-kinetic-closures",
+      "fact": "delegate",
+      "target": "compose-guarantees"
+    },
+    {
+      "source": "verify-conservative-discretizations",
+      "fact": "delegate",
+      "target": "compose-guarantees"
+    },
+    {
+      "source": "validate-equations-of-state",
+      "fact": "delegate",
+      "target": "compose-guarantees"
+    },
+    {
+      "source": "verify-radiative-transfer",
+      "fact": "delegate",
+      "target": "compose-guarantees"
+    },
+    {
+      "source": "verify-spacetime-extensions",
+      "fact": "delegate",
+      "target": "compose-guarantees"
+    },
+    {
+      "source": "verify-relativistic-evolution",
+      "fact": "delegate",
+      "target": "compose-guarantees"
+    },
+    {
+      "source": "certify-optimization",
+      "fact": "delegate",
+      "target": "compose-guarantees"
+    },
+    {
+      "source": "compare-algebraic-structures",
+      "fact": "delegate",
+      "target": "compose-guarantees"
     }
   ],
   "before": [
@@ -5548,6 +6279,178 @@
     {
       "first": "formalize-mathematics",
       "then": "integrate-formal-theories"
+    },
+    {
+      "first": "certify-optimization",
+      "then": "lift-computational-certificates"
+    },
+    {
+      "first": "compare-algebraic-structures",
+      "then": "integrate-formal-theories"
+    },
+    {
+      "first": "validate-observation-models",
+      "then": "bound-inverse-problems"
+    },
+    {
+      "first": "validate-observation-models",
+      "then": "test-measurement-consistency"
+    },
+    {
+      "first": "verify-radiative-transfer",
+      "then": "validate-observation-models"
+    },
+    {
+      "first": "validate-ensemble-sampling",
+      "then": "validate-rare-event-rates"
+    },
+    {
+      "first": "verify-quantum-channels",
+      "then": "analyze-open-quantum-dynamics"
+    },
+    {
+      "first": "verify-quantum-channels",
+      "then": "verify-quantum-error-correction"
+    },
+    {
+      "first": "audit-quantum-symmetries",
+      "then": "verify-gauge-reductions"
+    },
+    {
+      "first": "audit-quantum-symmetries",
+      "then": "match-effective-theories"
+    },
+    {
+      "first": "validate-kinetic-closures",
+      "then": "verify-conservative-discretizations"
+    },
+    {
+      "first": "validate-equations-of-state",
+      "then": "verify-relativistic-evolution"
+    },
+    {
+      "first": "verify-conservative-discretizations",
+      "then": "verify-relativistic-evolution"
+    },
+    {
+      "first": "verify-relativistic-evolution",
+      "then": "verify-spacetime-extensions"
+    },
+    {
+      "first": "bound-inverse-problems",
+      "then": "certify-optimization"
+    },
+    {
+      "first": "match-effective-theories",
+      "then": "control-renormalization-flows"
+    },
+    {
+      "first": "bound-many-body-truncation",
+      "then": "analyze-quantum-spectra"
+    },
+    {
+      "first": "prove-nonlinear-existence",
+      "then": "prove-regularity-estimates"
+    },
+    {
+      "first": "validate-kinetic-closures",
+      "then": "verify-coarse-graining"
+    },
+    {
+      "first": "verify-quantum-channels",
+      "then": "verify-model-simulations"
+    },
+    {
+      "first": "verify-relativistic-evolution",
+      "then": "verify-differential-equations"
+    },
+    {
+      "first": "coordinate-workers",
+      "then": "validate-observation-models"
+    },
+    {
+      "first": "coordinate-workers",
+      "then": "bound-inverse-problems"
+    },
+    {
+      "first": "coordinate-workers",
+      "then": "test-measurement-consistency"
+    },
+    {
+      "first": "coordinate-workers",
+      "then": "validate-ensemble-sampling"
+    },
+    {
+      "first": "coordinate-workers",
+      "then": "validate-rare-event-rates"
+    },
+    {
+      "first": "coordinate-workers",
+      "then": "verify-quantum-channels"
+    },
+    {
+      "first": "coordinate-workers",
+      "then": "analyze-open-quantum-dynamics"
+    },
+    {
+      "first": "coordinate-workers",
+      "then": "verify-quantum-error-correction"
+    },
+    {
+      "first": "coordinate-workers",
+      "then": "bound-many-body-truncation"
+    },
+    {
+      "first": "coordinate-workers",
+      "then": "verify-gauge-reductions"
+    },
+    {
+      "first": "coordinate-workers",
+      "then": "audit-quantum-symmetries"
+    },
+    {
+      "first": "coordinate-workers",
+      "then": "match-effective-theories"
+    },
+    {
+      "first": "coordinate-workers",
+      "then": "analyze-scattering-amplitudes"
+    },
+    {
+      "first": "coordinate-workers",
+      "then": "prove-nonlinear-existence"
+    },
+    {
+      "first": "coordinate-workers",
+      "then": "validate-kinetic-closures"
+    },
+    {
+      "first": "coordinate-workers",
+      "then": "verify-conservative-discretizations"
+    },
+    {
+      "first": "coordinate-workers",
+      "then": "validate-equations-of-state"
+    },
+    {
+      "first": "coordinate-workers",
+      "then": "verify-radiative-transfer"
+    },
+    {
+      "first": "coordinate-workers",
+      "then": "verify-spacetime-extensions"
+    },
+    {
+      "first": "coordinate-workers",
+      "then": "verify-relativistic-evolution"
+    },
+    {
+      "first": "coordinate-workers",
+      "then": "certify-optimization"
+    },
+    {
+      "first": "coordinate-workers",
+      "then": "compare-algebraic-structures"
     }
   ],
   "startup": {
@@ -5731,6 +6634,36 @@
       "prove-circuit-lower-bounds",
       "prove-communication-bounds",
       "verify-cryptographic-reductions"
+    ],
+    "Measurement and sampling": [
+      "validate-observation-models",
+      "bound-inverse-problems",
+      "test-measurement-consistency",
+      "validate-ensemble-sampling",
+      "validate-rare-event-rates"
+    ],
+    "Quantum operations and states": [
+      "verify-quantum-channels",
+      "analyze-open-quantum-dynamics",
+      "verify-quantum-error-correction",
+      "bound-many-body-truncation"
+    ],
+    "Symmetries and interactions": [
+      "verify-gauge-reductions",
+      "audit-quantum-symmetries",
+      "match-effective-theories",
+      "analyze-scattering-amplitudes"
+    ],
+    "Nonlinear and transport equations": [
+      "prove-nonlinear-existence",
+      "validate-kinetic-closures",
+      "verify-conservative-discretizations",
+      "validate-equations-of-state",
+      "verify-radiative-transfer"
+    ],
+    "Spacetime": [
+      "verify-spacetime-extensions",
+      "verify-relativistic-evolution"
     ]
   }
 }

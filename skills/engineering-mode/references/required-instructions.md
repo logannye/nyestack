@@ -44,6 +44,11 @@
 - **Models and algorithm analysis** — simulation overhead → `verify-model-simulations` · amortized costs → `derive-amortized-bounds` · algebraic algorithms → `verify-algebraic-algorithms`
 - **Structure and explicit constructions** — automata and words → `analyze-automata-and-words` · graph decompositions → `derive-graph-decompositions` · derandomization → `construct-derandomizations`
 - **Lower bounds and reductions** — proof barriers → `audit-proof-barriers` · circuit lower bounds → `prove-circuit-lower-bounds` · communication complexity → `prove-communication-bounds` · cryptographic reductions → `verify-cryptographic-reductions`
+- **Measurement and sampling** — instrument response → `validate-observation-models` · inverse bounds → `bound-inverse-problems` · measurement tension → `test-measurement-consistency` · ensemble sampling → `validate-ensemble-sampling` · physical waiting times → `validate-rare-event-rates`
+- **Quantum operations and states** — quantum channels → `verify-quantum-channels` · open quantum dynamics → `analyze-open-quantum-dynamics` · quantum error correction → `verify-quantum-error-correction` · many-body truncation → `bound-many-body-truncation`
+- **Symmetries and interactions** — gauge orbits → `verify-gauge-reductions` · quantum anomalies → `audit-quantum-symmetries` · effective theory matching → `match-effective-theories` · resonance poles → `analyze-scattering-amplitudes`
+- **Nonlinear and transport equations** — nonlinear existence → `prove-nonlinear-existence` · kinetic closures → `validate-kinetic-closures` · local conservation → `verify-conservative-discretizations` · equations of state → `validate-equations-of-state` · radiative transfer → `verify-radiative-transfer`
+- **Spacetime** — spacetime extensions → `verify-spacetime-extensions` · relativistic evolution → `verify-relativistic-evolution`
 - Check source coverage and reuse separately. Load both guides when both promises matter.
 
 ### Verify the result

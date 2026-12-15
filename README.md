@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 192 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 212 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
 
@@ -147,7 +147,7 @@ The skills CLI requires Node.js 22.20 or later and Git. Choose a personal instal
 
 ### Install globally for Codex and Claude Code
 
-Run this once to install all 192 skills for both agents. Rerun it to update the collection from GitHub.
+Run this once to install all 212 skills for both agents. Rerun it to update the collection from GitHub.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
@@ -479,6 +479,55 @@ python3 -IB skills/plan-proof-reductions/scripts/plan.py "$sample/reset.json" --
 | [prove-circuit-lower-bounds](skills/prove-circuit-lower-bounds/SKILL.md) | Establish a bound for every competitor in the stated gate class. |
 | [prove-communication-bounds](skills/prove-communication-bounds/SKILL.md) | Bound the communication needed to compute on separate inputs. |
 | [verify-cryptographic-reductions](skills/verify-cryptographic-reductions/SKILL.md) | Check theoretical implications between security games and track success loss. |
+
+### Physics research
+
+Start with the [physics guide](skills/engineering-mode/references/physics.md) for a single decision or a shared research question. Reproduce the survey and kinetic examples, check a [semidefinite bound](skills/certify-optimization/references/semidefinite.md) or test a [physical duality](skills/compare-algebraic-structures/references/physical-duality.md). The planner can assign a guide for a confirmed fact and order the other requested checks.
+
+#### Measurement and sampling
+
+| Skill | Use it to |
+|---|---|
+| [validate-observation-models](skills/validate-observation-models/SKILL.md) | Predict recorded counts or likelihoods under exposure, censoring and selection. |
+| [bound-inverse-problems](skills/bound-inverse-problems/SKILL.md) | Bound a source property over all states compatible with noisy observations. |
+| [test-measurement-consistency](skills/test-measurement-consistency/SKILL.md) | Compare measurements of the same estimand with shared errors and correlated nuisances. |
+| [validate-ensemble-sampling](skills/validate-ensemble-sampling/SKILL.md) | Test whether finite sampling represents the target equilibrium ensemble across sectors. |
+| [validate-rare-event-rates](skills/validate-rare-event-rates/SKILL.md) | Recover a physical transition rate or first passage law from biased path ensembles. |
+
+#### Quantum operations and states
+
+| Skill | Use it to |
+|---|---|
+| [verify-quantum-channels](skills/verify-quantum-channels/SKILL.md) | Test complete positivity and trace constraints with an entangled reference. |
+| [analyze-open-quantum-dynamics](skills/analyze-open-quantum-dynamics/SKILL.md) | Check whether time-indexed channels support a proposed generator, memory law or divisibility claim. |
+| [verify-quantum-error-correction](skills/verify-quantum-error-correction/SKILL.md) | Check recovery of logical states under a specified code, noise law and decoder. |
+| [bound-many-body-truncation](skills/bound-many-body-truncation/SKILL.md) | Bound observable and energy errors from discarded many-body states. |
+
+#### Symmetries and interactions
+
+| Skill | Use it to |
+|---|---|
+| [verify-gauge-reductions](skills/verify-gauge-reductions/SKILL.md) | Check constraints, gauge fixing, residual actions and physical boundary charges. |
+| [audit-quantum-symmetries](skills/audit-quantum-symmetries/SKILL.md) | Audit whether a classical symmetry survives quantization and supports the claimed selection rule. |
+| [match-effective-theories](skills/match-effective-theories/SKILL.md) | Match effective theories in a common regime with a controlled expansion. |
+| [analyze-scattering-amplitudes](skills/analyze-scattering-amplitudes/SKILL.md) | Distinguish threshold effects from resonance poles in scattering data. |
+
+#### Nonlinear and transport equations
+
+| Skill | Use it to |
+|---|---|
+| [prove-nonlinear-existence](skills/prove-nonlinear-existence/SKILL.md) | Prove that a nearby exact nonlinear solution exists from a computed approximation. |
+| [validate-kinetic-closures](skills/validate-kinetic-closures/SKILL.md) | Test whether retained moments determine a kinetic flux in a stated regime. |
+| [verify-conservative-discretizations](skills/verify-conservative-discretizations/SKILL.md) | Verify cell balances, interface fluxes and discrete constraints in a conservation scheme. |
+| [validate-equations-of-state](skills/validate-equations-of-state/SKILL.md) | Check thermodynamic tables against one potential and the relevant stability conditions. |
+| [verify-radiative-transfer](skills/verify-radiative-transfer/SKILL.md) | Verify transport from emissivity and opacity to emergent radiation. |
+
+#### Spacetime
+
+| Skill | Use it to |
+|---|---|
+| [verify-spacetime-extensions](skills/verify-spacetime-extensions/SKILL.md) | Check whether a spacetime admits an extension of the specified regularity. |
+| [verify-relativistic-evolution](skills/verify-relativistic-evolution/SKILL.md) | Check relativistic initial data, constraint propagation and physical signal extraction. |
 
 ### Develop and test mathematical results
 

@@ -113,7 +113,7 @@ class RegistryTests(unittest.TestCase):
                         self.assertLess(ordered.index(edge["first"]), ordered.index(edge["then"]))
 
     def test_public_trials_and_negative_controls(self):
-        legacy = {k: v for k, v in CASES.items() if not k.startswith(("math-", "tcs-"))}
+        legacy = {k: v for k, v in CASES.items() if not k.startswith(("math-", "tcs-", "physics-"))}
         result = replay(legacy)["counts"]
         self.assertEqual(result["named"], result["named_required"])
         for mode, floor in (("request", 159), ("with_record", 179)):
@@ -131,6 +131,13 @@ class RegistryTests(unittest.TestCase):
     def test_computer_science_decisions_with_and_without_records(self):
         cases = {k: v for k, v in CASES.items() if k.startswith("tcs-")}
         self.assertEqual(len(cases), 16)
+        result = replay(cases)["counts"]
+        for field in ("named_required", "positive", "request_at_1", "with_record_at_1"):
+            self.assertEqual(result[field], len(cases), field)
+
+    def test_physics_and_extensions_with_and_without_records(self):
+        cases = {k: v for k, v in CASES.items() if k.startswith("physics-")}
+        self.assertEqual(len(cases), 22)
         result = replay(cases)["counts"]
         for field in ("named_required", "positive", "request_at_1", "with_record_at_1"):
             self.assertEqual(result[field], len(cases), field)

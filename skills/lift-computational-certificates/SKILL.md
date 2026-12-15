@@ -5,6 +5,8 @@ description: Prove how a checked external computation implies the original mathe
 
 # Lift a computational certificate to the source claim
 
+For a [semidefinite bound](../certify-optimization/references/semidefinite.md), prove the map from physical states into the relaxation and the direction of the transferred inequality. A feasible matrix may lack a physical realization.
+
 Write the original target, encoded predicate, decoder and permitted trust assumptions first. Keep certificate data separate from the checker. A trusted computation on a relaxation may answer a different question.
 
 If the checker covers sizes only up to a cutoff, keep its conclusion at that scope until the [descent argument](../analyze-minimal-counterexamples/references/cutoffs.md) or another general proof is established.

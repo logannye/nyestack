@@ -21,3 +21,5 @@ For positive integers n take a two-dimensional Hamiltonian with diagonal entries
 In the combined proof, use one source variable wherever the observer and the operator argument refer to the same preparation. Test the adapter with both coordinates. Record which result changes if the source, sector, units or cutoff family changes. Keep the physical identification of the source in the premise register.
 
 For the mathematical steps in a model, use the [mathematics guide](mathematics.md) to check regularity, interchange of limits and integrals, probabilistic bounds and the final proof. Keep physical interpretation and mathematical assumptions explicit throughout.
+
+For the connection to physical states, instruments and dynamics, use the [physics guide](physics.md). Keep formal equivalence, computational cost and experimental agreement as separate conclusions.

@@ -4,6 +4,7 @@ Start with the smallest assertion that would change the decision. Protect it bef
 
 | Decision | Specialist and executable scope |
 |---|---|
+| Does the physical model support the claimed observable? | [Physics](physics.md) · Selection effects, dynamics, symmetries, conservation and solution bounds. |
 | How do I find a proof or connect a computation to the theorem? | [Mathematical methods](mathematics.md) · Search, proof reductions and certificate lifting. |
 | Does this computational claim survive a change of model or a stronger competitor? | [Theoretical computer science](computer-science.md) · Simulations, constructions, reductions and lower bounds. |
 | Does this derivation prove the exact statement? | [formalize-mathematics](../../formalize-mathematics/SKILL.md) · propositional deductions, Boolean countermodels and export to Lean |

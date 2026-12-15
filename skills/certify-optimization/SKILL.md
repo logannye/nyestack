@@ -1,9 +1,11 @@
 ---
 name: certify-optimization
-description: Establish optimality, an objective bound, infeasibility or unboundedness for a mathematical optimization problem. Check feasibility and independently justified bounds, including any relaxation gap.
+description: Establish optimality, an objective bound, infeasibility or unboundedness for a mathematical optimization problem. Check feasibility and independently justified bounds, including any relaxation gap. Replay semidefinite bounds and dual slacks.
 ---
 
 # Establish the best achievable objective
+
+For matrix inequalities use the [semidefinite certificate extension](references/semidefinite.md). Rebuild the slack from the original coefficients and check what transfers to the physical model.
 
 Freeze the original constraints, objective direction, units, domain and required gap. Record whether the claim concerns a candidate, the optimal value, attainment or uniqueness. A single feasible point usually answers only the first question.
 

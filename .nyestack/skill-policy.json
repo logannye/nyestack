@@ -53,7 +53,9 @@
         "tests/test_workflow_trials.py",
         "skills/engineering-mode/scripts/skill_gate.py",
         "skills/engineering-mode/references/mathematics.md",
-        "skills/engineering-mode/references/computer-science.md"
+        "skills/engineering-mode/references/computer-science.md",
+        "skills/engineering-mode/references/physics.md",
+        "skills/engineering-mode/references/physics-problems.md"
       ],
       "check": "handoff"
     },
@@ -78,7 +80,14 @@
         "tests/check_even_proof.py",
         "tests/check_section_proof.py",
         "tests/test_tcs_*.py",
-        "tests/check_tcs_proofs.py"
+        "tests/check_tcs_proofs.py",
+        "tests/test_physics_workflow.py",
+        "tests/test_physics_extensions.py",
+        "tests/test_physics_observables.py",
+        "tests/test_physics_quanta.py",
+        "tests/test_physics_fields.py",
+        "tests/lean_contract.py",
+        "tests/check_physics_proofs.py"
       ],
       "check": "route-index"
     },
@@ -130,7 +139,11 @@
         "tests/check_section_proof.py",
         "skills/analyze-automata-and-words/references/*.lean",
         "skills/derive-amortized-bounds/references/*.lean",
-        "tests/check_tcs_proofs.py"
+        "tests/check_tcs_proofs.py",
+        "tests/lean_contract.py",
+        "tests/check_physics_proofs.py",
+        "skills/bound-inverse-problems/references/*.lean",
+        "skills/validate-kinetic-closures/references/*.lean"
       ],
       "check": "handoff"
     },
@@ -1379,6 +1392,146 @@
       "skill": "verify-cryptographic-reductions",
       "paths": [
         "skills/verify-cryptographic-reductions/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "validate-observation-models",
+      "paths": [
+        "skills/validate-observation-models/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "bound-inverse-problems",
+      "paths": [
+        "skills/bound-inverse-problems/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "test-measurement-consistency",
+      "paths": [
+        "skills/test-measurement-consistency/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "validate-ensemble-sampling",
+      "paths": [
+        "skills/validate-ensemble-sampling/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "validate-rare-event-rates",
+      "paths": [
+        "skills/validate-rare-event-rates/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "verify-quantum-channels",
+      "paths": [
+        "skills/verify-quantum-channels/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "analyze-open-quantum-dynamics",
+      "paths": [
+        "skills/analyze-open-quantum-dynamics/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "verify-quantum-error-correction",
+      "paths": [
+        "skills/verify-quantum-error-correction/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "bound-many-body-truncation",
+      "paths": [
+        "skills/bound-many-body-truncation/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "verify-gauge-reductions",
+      "paths": [
+        "skills/verify-gauge-reductions/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "audit-quantum-symmetries",
+      "paths": [
+        "skills/audit-quantum-symmetries/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "match-effective-theories",
+      "paths": [
+        "skills/match-effective-theories/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "analyze-scattering-amplitudes",
+      "paths": [
+        "skills/analyze-scattering-amplitudes/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "prove-nonlinear-existence",
+      "paths": [
+        "skills/prove-nonlinear-existence/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "validate-kinetic-closures",
+      "paths": [
+        "skills/validate-kinetic-closures/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "verify-conservative-discretizations",
+      "paths": [
+        "skills/verify-conservative-discretizations/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "validate-equations-of-state",
+      "paths": [
+        "skills/validate-equations-of-state/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "verify-radiative-transfer",
+      "paths": [
+        "skills/verify-radiative-transfer/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "verify-spacetime-extensions",
+      "paths": [
+        "skills/verify-spacetime-extensions/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "verify-relativistic-evolution",
+      "paths": [
+        "skills/verify-relativistic-evolution/*"
       ],
       "check": "handoff"
     }

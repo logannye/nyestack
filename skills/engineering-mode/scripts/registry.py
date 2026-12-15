@@ -60,6 +60,13 @@ VIEWS = {
         "Structure and explicit constructions",
         "Lower bounds and reductions",
     ),
+    "Physics": (
+        "Measurement and sampling",
+        "Quantum operations and states",
+        "Symmetries and interactions",
+        "Nonlinear and transport equations",
+        "Spacetime",
+    ),
     "Mathematics, physical and complex systems": (
         "Develop and test mathematical results",
         "Formal physics",

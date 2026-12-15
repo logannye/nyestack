@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "context": "eb2f7bee575073723d932994a97066699dc3c209768b28db75069cb9ddbaf931",
+  "target": "obstruction",
+  "nodes": {
+    "same-data": {
+      "statement": "Kinetic.sameData. Verify both unit mass lists have count 10, sum 0, squared sum 40.",
+      "skill": "formalize-mathematics",
+      "via": []
+    },
+    "different-flux": {
+      "statement": "Kinetic.differentFlux. Verify exact cubic sums 0 and 120 for the same lists.",
+      "skill": "formalize-mathematics",
+      "via": []
+    },
+    "obstruction": {
+      "statement": "Kinetic.obstruction. No deterministic function of count, velocity sum and sum of squares recovers the sum of cubes for all integer velocity lists with data (10,0,40).",
+      "skill": "integrate-formal-theories",
+      "via": [
+        [
+          "same-data",
+          "different-flux"
+        ]
+      ]
+    }
+  }
+}
