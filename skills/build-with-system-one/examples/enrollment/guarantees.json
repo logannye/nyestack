@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "guarantees": [
+    {
+      "id": "ticket-assignment",
+      "paths": ["src/tickets/*", "formal/*", "tests/*", "config/*", ".nyestack/*"],
+      "skills": [
+        "build-with-system-one",
+        "compose-system-one-workflows",
+        "validate-system-one-signals",
+        "evaluate-system-one-decisions",
+        "verify-contracts",
+        "verify-protocol",
+        "check-refinement",
+        "enforce-authority",
+        "design-retries",
+        "verify-journey"
+      ],
+      "stages": {
+        "merge": [
+          {"id": "guard", "issuer": "lean-checker"},
+          {"id": "delivery", "issuer": "tlc-checker"},
+          {"id": "correspondence", "issuer": "adapter-observer"},
+          {"id": "consumer", "issuer": "ticket-driver"}
+        ]
+      }
+    }
+  ]
+}

@@ -256,9 +256,88 @@ def requested_names(clause):
     return names
 
 
+SYSTEM_ONE_ENTRY = "build-with-system-one"
+SYSTEM_ONE_PARTS = {
+    "prepare-system-one-evidence": r"evidence|inputs?|retriev\w*|candidates?|context|memory|images?|crop\w*|cutoff|history",
+    "design-system-one-questions": r"questions?|prompts?|predicates?|rubrics?|noul|choice|wording",
+    "integrate-jev-api": r"api|sdk|adapter|client|transport|gateway|n8n|wrapper|node|answers?|repl(?:y|ies)|(?:validate|parse|send|check) (?:the )?(?:jev )?(?:requests?|responses?)|pydantic ai|dspy|langchain|integrat\w*",
+    "compose-system-one-workflows": r"combin\w*|compos\w*|routing|route\w*|workflows?|pipeline|n8n|stream\w*|downstream|ranking|branch\w*|display",
+    "validate-system-one-signals": r"signals?|validat\w*|calibrat\w*|quality|confidence|probabilit\w*|vectors?|embeddings?|geometry|tail mass|similarity",
+    "evaluate-system-one-decisions": r"actions?|decisions?|assign(?:ments?|ed|ing)?|auto-assign|triage|thresholds?|abstention|promotion|adoption|review queue|wrong routes?",
+}
+JEV_TRANSPORT = re.compile(
+    r"\b(?:typesafe[_-]sdk|typesafe-ai/sdk|(?:async)?typesafeclient|typesafe (?:ai |python |javascript )?(?:sdk|node)|api\.typesafe\.ai|client\.system_one|"
+    r"client\.systemone|typesafe ai client)\b|/v1/systemone\b"
+)
+SYSTEM_ONE = re.compile(
+    r"\bsystem[ _-]one(?:[ -](?:(?:event|non-decision|stateful|multimodal|future|streaming|vector|image|text|video|audio) )?(?:models?|programming|architectures?|inference|encoder|embeddings?|"
+    r"features?|signals?|provider|pipelines?|rerankers?|rankers?|detectors?|decoders?|questions?|decision|ai|sdk|workflows?|integration|adapter|api|runtime|retrieval|"
+    r"inputs?|outputs?|classifier|predictor|network|service|agent|application|stream\w*)\b|(?=[.,!? ]*$))"
+)
+SYSTEM_ONE_TOKEN = re.compile(r"\bsystem[ _-]one\b")
+BUILD = re.compile(r"\b(?:build|create|ship|implement|develop|design|make|add|wire|deploy|rewrite|construct|write|set up)\b")
+
+
+def system_one_dependencies(names):
+    """Apply the same minimum to paths, direct assignments, confirmed facts and prose."""
+    if SYSTEM_ONE_ENTRY in names or SYSTEM_ONE_PARTS.keys() & names:
+        return (SYSTEM_ONE_ENTRY, "verify-contracts")
+    return ()
+
+
+def system_one_requirements(clauses):
+    """Recognize direct engineering requests. Confirm indirect uses with facts after inspection."""
+    prose = ". ".join(c for c in clauses if not re.match(
+        r"(?:(?:return|reply with|output) (?:only )?(?:one |a )?json|use (?:the )?saved |use (?:only )?\S+\.(?:txt|json)\b)", c
+    ))
+    for name in (SYSTEM_ONE_ENTRY, *SYSTEM_ONE_PARTS):
+        prose = prose.replace(name, " ")
+    prose = re.sub(r'["“](jev(?:-[\d.]+)?|system[ -]one)["”]', r"\1", prose)
+    prose = re.sub(r'“[^”]*”|"[^"]*"|(?<!\w)\'[^\']*\'', " ", prose)
+    prose = re.sub(r"\b(?:without|no|never|not|don't|do not|avoid|instead of)\b[^.;!?]*?(?=\bbut\b|[.;!?]|$)", " ", prose)
+    prose = re.sub(r"\b(?:untouched|unused|unrelated|obsolete)\b[^.;!?]*", " ", prose)
+    # Preserve the model identity when only its decision capability is absent.
+    prose = re.sub(r"\bnon[- ]decision\b|\b(?:name|word|phrase) [\w-]+ (?:as|in) (?:ordinary |plain )?text\b", " ", prose)
+    transport = JEV_TRANSPORT.search(prose)
+    jev = bool(transport or re.search(r"\bjev\b", prose))
+    if not (jev or SYSTEM_ONE.search(prose) or re.search(r"\b(?:with|using|use) system[ -]one\b", prose)):
+        return {}
+    if not (BUILD.search(prose) or re.search(
+        r"\b(?:use|uses|using|integrat\w*|updat\w*|evaluat\w*|validat\w*|review|debug|test|check|fix|repair|"
+        r"improve|audit|refactor|change|migrate|maintain|verify|extend|replace|calibrat\w*|run|adapt|"
+        r"connect|diagnose|trace|train|configure|adoption|phrase|combine|expose|inspect|implementing|building|writing|programming)\b", prose
+    )):
+        return {}
+    parts = {name for name, cue in SYSTEM_ONE_PARTS.items() if re.search(r"\b(?:" + cue + r")\b", prose)}
+    if re.search(r"\b(?:adoption|promot\w*)\b", prose) and not re.search(
+        r"\b(?:phrase|author|write|design|revise|change|questions?|rubrics?)\b", prose
+    ):
+        parts.discard("design-system-one-questions")
+    if transport:
+        parts.add("integrate-jev-api")
+    if not jev:
+        parts.discard("integrate-jev-api")
+    full = re.search(
+        r"\bend[ -]to[ -]end\b|\b(?:service|application|app|feature|pipeline|router|platform|triage|retrieval|search|encoder|architecture|classifier|reranker|"
+        r"product|workflow|system|infrastructure|tool|backend|integration)\b", SYSTEM_ONE_TOKEN.sub("", prose)
+    )
+    if (BUILD.search(prose) and (full or not parts)) or (
+        full and re.search(r"\b(?:use|integrate)\b[^.?!;]{0,60}\b(?:jev|system[ _-]one)\b", prose)
+    ):
+        parts.update(("prepare-system-one-evidence", "compose-system-one-workflows", "validate-system-one-signals"))
+        if jev:
+            parts.update(SYSTEM_ONE_PARTS)
+    if re.search(r"\b(?:interleav\w*|concurrent\w*|races?|redeliver\w*|out.of.order|exactly.once|overlapping writes)\b", prose):
+        parts.update(("compose-system-one-workflows", "verify-protocol"))
+    if re.search(r"\b(?:change|replace|revise)\w* (?:the )?(?:proof|premise|invariant|assumption)\b", prose):
+        parts.add("maintain-proofs")
+    return {name: "System One work affecting this decision" for name in sorted(parts | {SYSTEM_ONE_ENTRY})}
+
+
 def task_requirements(task, catalog=None):
-    """Recognize catalogued directives and three incident descriptions in nearby English task clauses."""
+    """Recognize directives, System One work and incidents in the trusted task."""
     found = {}
+    engineering = []
     for paragraph in re.split(r"\n\s*\n", task.casefold().replace("’", "'")):
         previous = ""
         for clause in task_clauses(paragraph):
@@ -266,6 +345,7 @@ def task_requirements(task, catalog=None):
             if not current or EDITORIAL.search(current):
                 previous = ""
                 continue
+            engineering.append(current)
             for name in requested_names(current):
                 if catalog is None:
                     index = (
@@ -307,11 +387,18 @@ def task_requirements(task, catalog=None):
                             found[name] = reason
                             break
             previous = current
+    for name, reason in system_one_requirements(engineering).items():
+        found.setdefault(name, reason)
+    for name in system_one_dependencies(found.keys()):
+        found.setdefault(name, "required for every System One implementation")
     return found
 
 
 def with_compatibility_guides(root, selected):
-    """Send the current lint guide with older comment-code assignments when the catalog provides it."""
+    """Keep mandatory companions when selection came from the policy or a direct assignment."""
+    selected = selected.copy()
+    for name in system_one_dependencies(selected.keys()):
+        selected.setdefault(name, {})
     if "comment-code" in selected and (root / "enforce-lint-rules").exists():
         return {"enforce-lint-rules": {}, **selected}
     return selected

@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 150 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 153 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
 
@@ -147,7 +147,7 @@ The skills CLI requires Node.js 22.20 or later and Git. Choose a personal instal
 
 ### Install globally for Codex and Claude Code
 
-Run this once to install all 150 skills for both agents. Rerun it to update the collection from GitHub.
+Run this once to install all 153 skills for both agents. Rerun it to update the collection from GitHub.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
@@ -622,13 +622,18 @@ python3 -IB skills/engineering-mode/scripts/science.py organization \
 
 ### Build with System One models
 
-Use this family when software needs a judgment about text or an image. The agent writes the code that calls the model and decides what happens next. The four skills cover question design, service integration, workflow logic, and release evidence. The [Jev documentation review](docs/jev-documentation-review.md) explains the design choices and links to the source inventory.
+Start with one input and follow the model output to its consumer. Keep authority, exact calculations and writes in application code. A complete TypeSafe Jev decision service uses all seven guides. A System One encoder feeding search needs evidence, workflow and signal checks, even when it never answers a question. The [Jev documentation review](docs/jev-documentation-review.md) links to the underlying design guidance.
+
+Every path through this family requires [verify-contracts](skills/verify-contracts/SKILL.md). The [contract examples](skills/build-with-system-one/references/contracts.md) show how to reject stale, missing or mismatched readings, bind evidence to the implementation and enroll checks in a project. [Formal examples](skills/build-with-system-one/references/proofs.md) separate proven invariants, bounded schedules and tests from measured model quality.
 
 | Skill | Use it to |
 |---|---|
+| [build-with-system-one](skills/build-with-system-one/SKILL.md) | Identify the actual capabilities, consumer, applicable guides and checks for every use. |
+| [prepare-system-one-evidence](skills/prepare-system-one-evidence/SKILL.md) | Trace input provenance, permissions, cutoffs and candidate coverage. |
 | [design-system-one-questions](skills/design-system-one-questions/SKILL.md) | Select Noul, Choice, Score, or experimental Box and give each question the evidence it needs. |
 | [integrate-jev-api](skills/integrate-jev-api/SKILL.md) | Implement the native, Python, or JavaScript adapter and distinguish valid readings from failures. |
 | [compose-system-one-workflows](skills/compose-system-one-workflows/SKILL.md) | Batch independent judgments, stage dependent ones, and turn uncertain readings into explicit policy outcomes. |
+| [validate-system-one-signals](skills/validate-system-one-signals/SKILL.md) | Check the meaning and quality of probabilities, locations, rankings, features or streams. |
 | [evaluate-system-one-decisions](skills/evaluate-system-one-decisions/SKILL.md) | Compare outcomes on held-out cases, measure wrong actions and review burden, and decide whether a change merits promotion. |
 
 ### Build assessments, benchmarks, and simulations

@@ -34,6 +34,7 @@ The second command reads a full guide even when the client omits it from the ini
 
 | Observed circumstance | Required route and result |
 |---|---|
+| Any System One implementation, including a Jev wrapper or a non-decision model | Start with `build-with-system-one` and `verify-contracts`. Confirm the capabilities and require every applicable specialist in the [entry guide](../build-with-system-one/SKILL.md). Run the planner even for one decision and again after tracing a new consumer. |
 | One failure or a supplied profile | Use `diagnose-defect`. Match the capture, build and symbols. For a saved trace, report what it supports without new load or edits. Use `partition-failures` if multiple investigators need separate reproducers. |
 | Choosing or revising how a system divides work and state | Use `architect-systems` to trace a caller and competing work, locate the first constraint and predict what limits the proposed design next. Use `map-service-capacity` to size a fixed layout. |
 | A result depends on how a database stores, retrieves or changes data | Use `engineer-databases` for keys, query results and plans, live backfills or recovery. Identify the engine behavior protecting the result and an example that could disprove it. An unchanged data API alone needs no database review. |

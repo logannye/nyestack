@@ -29,6 +29,54 @@ def probe(skills=("reconcile-data",)):
 
 
 class LiveGrade(unittest.TestCase):
+    def test_joint_checks_need_each_timely_load_and_each_correct_result(self):
+        generated = run_path(str(Path(API["__file__"]).with_name("system_one_cases.py")))["generate"](29)
+        for case in generated[:2]:
+            step, = case["steps"]
+            guides = dict(GUIDES)
+            owner = dict(worker=step["worker"], generation=step["generation"])
+            trial = dict(owner, decision=step["id"])
+            fact = dict(trial, kind="fact")
+            check = dict(trial, kind="check", value=step["check"])
+            decision = dict(trial, kind="decision", value=step["answer"])
+            loads = []
+            for field, skill in step["skill"].items():
+                fingerprint = API["digest"](skill)
+                guides[skill] = dict(bytes=20, sha256=fingerprint)
+                loads.append(dict(owner, kind="load", skill=skill, sha256=fingerprint))
+            plan = build(case, guides, "revision", "assignment")
+
+            def replay(reads, work=check, answer=decision):
+                return grade(case, plan, [fact, *reads, work, answer])
+
+            self.assertTrue(replay([loads[0], *reversed(loads[1:])])["qualified"])
+            self.assertFalse(replay([loads[1], loads[0], *loads[2:]])["qualified"])
+            extra = dict(owner, kind="load", skill="verify-numerics", sha256=guides["verify-numerics"]["sha256"])
+            self.assertFalse(replay([*loads, extra])["qualified"])
+            self.assertFalse(replay(loads, answer=dict(decision, value={}))["qualified"])
+            for i, field in enumerate(step["skill"]):
+                with self.subTest(case=case["id"], field=field):
+                    rest = loads[:i] + loads[i + 1:]
+                    omitted = replay(rest)
+                    self.assertFalse(omitted["qualified"])
+                    self.assertEqual(omitted["route"]["decisions"][field], "fail")
+                    self.assertEqual(omitted["work"], "pass")
+                    stale = replay([*rest, dict(loads[i], sha256="f" * 64)])
+                    self.assertFalse(stale["qualified"])
+                    self.assertEqual(stale["route"]["integrity"], "fail")
+                    late = grade(case, plan, [fact, *rest, check, loads[i], decision])
+                    self.assertFalse(late["qualified"])
+                    self.assertEqual(late["route"]["applied"][field], "fail")
+                    wrong = replay(loads, work=dict(check, value={**step["check"], field: None}))
+                    self.assertFalse(wrong["qualified"])
+                    self.assertEqual(wrong["route"]["selection"], "pass")
+                    self.assertEqual(wrong["route"]["applied"], {
+                        key: "fail" if field == key else "pass" for key in step["skill"]})
+                    self.assertEqual((wrong["work"], wrong["outcome"]), ("fail", "pass"))
+            for replacement in ({}, dict.fromkeys(step["check"], case["entry"])):
+                with self.assertRaisesRegex(ValueError, "guide"):
+                    build(dict(case, steps=[dict(step, skill=replacement)]), guides, "revision", "assignment")
+
     def test_observable_check_and_first_conclusion_are_distinct(self):
         case, plan, events = probe()
         self.assertTrue(grade(case, plan, events)["qualified"])

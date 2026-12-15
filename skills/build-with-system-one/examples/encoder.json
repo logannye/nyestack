@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "subject": {
+    "build": "example-v1",
+    "model": "encoder-v3",
+    "adapter": "normalized-v1",
+    "inputs": "encoder-fixtures-v1",
+    "policy": "encoder-v1"
+  },
+  "outputs": {
+    "query": {
+      "kind": "vector",
+      "dimension": 2,
+      "space": "encoder-v3",
+      "metric": "dot"
+    }
+  },
+  "guards": [
+    "visible",
+    "same-space",
+    "finite"
+  ],
+  "cases": [
+    {
+      "id": "success",
+      "evidence": "encoder-positive",
+      "failed": [],
+      "signals": {
+        "query": {
+          "space": "encoder-v3",
+          "metric": "dot",
+          "values": [
+            1,
+            2
+          ]
+        }
+      },
+      "effects": []
+    },
+    {
+      "id": "without-visible",
+      "evidence": "encoder-negative-1",
+      "failed": [
+        "visible"
+      ],
+      "signals": null,
+      "effects": []
+    },
+    {
+      "id": "without-same-space",
+      "evidence": "encoder-negative-2",
+      "failed": [
+        "same-space"
+      ],
+      "signals": null,
+      "effects": []
+    },
+    {
+      "id": "without-finite",
+      "evidence": "encoder-negative-3",
+      "failed": [
+        "finite"
+      ],
+      "signals": null,
+      "effects": []
+    }
+  ]
+}

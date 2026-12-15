@@ -126,6 +126,11 @@ jobs:
             python3 -IB "$GITHUB_WORKSPACE/tests/test_adaptation_workflow.py" --skills "$HOME/$client/skills"
             python3 -IB "$GITHUB_WORKSPACE/tests/routing/test_planner.py" --skills "$HOME/$client/skills"
             python3 -IB "$GITHUB_WORKSPACE/tests/routing/test_solo.py" --skills "$HOME/$client/skills"
+            python3 -IB "$GITHUB_WORKSPACE/tests/routing/test_system_one.py" --skills "$HOME/$client/skills"
+            dir="$HOME/$client/skills/build-with-system-one"
+            for case in triage encoder; do
+              python3 -IB "$dir/scripts/check_contract.py" "$dir/examples/$case.json" "$dir/examples/$case-observations.json"
+            done
             python3 -IB "$GITHUB_WORKSPACE/tests/routing/test_session.py" --skills "$HOME/$client/skills"
             python3 -IB "$GITHUB_WORKSPACE/tests/routing/test_session_journey.py" --skills "$HOME/$client/skills"
             python3 -IB "$GITHUB_WORKSPACE/tests/routing/test_live.py" --skills "$HOME/$client/skills"

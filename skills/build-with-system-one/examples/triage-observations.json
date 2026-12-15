@@ -1,0 +1,73 @@
+{
+  "contract_sha256": "e493d7a816df2e27c34c96098154b56ded37e9a21edaa1a082a215c0d68a038b",
+  "subject": {
+    "build": "example-v1",
+    "model": "jev-synthetic-v1",
+    "adapter": "normalized-v1",
+    "inputs": "triage-fixtures-v1",
+    "policy": "triage-v1"
+  },
+  "cases": [
+    {
+      "id": "success",
+      "evidence": "triage-positive",
+      "signals": {
+        "team": {
+          "mass": {
+            "A": 0.77,
+            "B": 0.23
+          },
+          "value": "A"
+        },
+        "fit": 0.9,
+        "risk": 0.1
+      },
+      "outcome": "use",
+      "effects": [
+        "assign-A"
+      ]
+    },
+    {
+      "id": "without-authorized",
+      "evidence": "triage-negative-1",
+      "signals": null,
+      "outcome": "hold",
+      "effects": []
+    },
+    {
+      "id": "without-current",
+      "evidence": "triage-negative-2",
+      "signals": null,
+      "outcome": "hold",
+      "effects": []
+    },
+    {
+      "id": "without-complete",
+      "evidence": "triage-negative-3",
+      "signals": null,
+      "outcome": "hold",
+      "effects": []
+    },
+    {
+      "id": "without-fit-for-winner",
+      "evidence": "triage-negative-4",
+      "signals": null,
+      "outcome": "hold",
+      "effects": []
+    },
+    {
+      "id": "without-low-risk",
+      "evidence": "triage-negative-5",
+      "signals": null,
+      "outcome": "hold",
+      "effects": []
+    },
+    {
+      "id": "without-vacant",
+      "evidence": "triage-negative-6",
+      "signals": null,
+      "outcome": "hold",
+      "effects": []
+    }
+  ]
+}

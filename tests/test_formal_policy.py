@@ -62,6 +62,14 @@ class FormalPolicyTests(unittest.TestCase):
     def test_scope_distinguishes_real_formal_inputs(self):
         """Deleting or editing any published input selects the proofs; a near-match outside the skill does not."""
         cases = [("skills/verify-contracts/examples/Proof.lean", False, True),
+                 ("skills/build-with-system-one/formal/Policy.lean", True, True),
+                 ("skills/build-with-system-one/formal/Delivery.tla", False, True),
+                 ("skills/build-with-system-one/formal/Delivery.cfg", True, True),
+                 ("skills/build-with-system-one/scripts/policy.py", False, True),
+                 ("skills/build-with-system-one-notes/SKILL.md", False, False),
+                 ("tests/check_system_one_proofs.py", False, True),
+                 ("tests/test_system_one_proofs.py", True, True),
+                 ("tests/test_system_one_enrollment.py", False, True),
                  ("skills/verify-protocol/examples/Fence.cfg", True, True),
                  ("skills/compose-guarantees/references/Startup.lean", True, True),
                  ("skills/compose-guarantees/scripts/predicates.py", False, True),
@@ -137,6 +145,8 @@ class FormalPolicyTests(unittest.TestCase):
         """Cover both push path filters and the Lean invocation in the required PR job."""
         push = WORKFLOW.split("  push:", 1)[1].split("permissions:", 1)[0]
         for path in ("skills/verify-incremental-computation/**", "tests/check_replay.py",
+                     "skills/build-with-system-one/**", "tests/check_system_one_proofs.py",
+                     "tests/test_system_one_proofs.py", "tests/test_system_one_enrollment.py",
                      "skills/formalize-mathematics/**", "skills/engineering-mode/scripts/science.py",
                      "tests/check_science_proofs.py",
                      "skills/measure-predictive-complexity/**", "skills/test-emergent-mechanisms/**",
@@ -163,6 +173,10 @@ class FormalPolicyTests(unittest.TestCase):
             self.assertIn(f"      - '{path}'", push.splitlines())
         self.assertIn("permissions:\n  contents: read\n\njobs:", WORKFLOW)
         run = WORKFLOW.rsplit("if: steps.scope.outputs.required == 'true'", 1)[1]
+        self.assertIn('          python3 -B tests/check_system_one_proofs.py --lean "$lean" '
+                      '--tla-jar "$RUNNER_TEMP/tla2tools.jar"', run.splitlines())
+        for name in ("test_system_one_proofs.py", "test_system_one_enrollment.py"):
+            self.assertIn(f"          python3 -B -m unittest discover -s tests -p {name}", run.splitlines())
         self.assertIn('          python3 -B tests/check_composition_proofs.py --lean "$lean"', run.splitlines())
         self.assertIn('          python3 -B tests/check_selection.py --lean "$lean"', run.splitlines())
         self.assertIn('          python3 -B tests/check_science_proofs.py --lean "$lean"', run.splitlines())

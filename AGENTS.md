@@ -1,4 +1,4 @@
-<!-- nyestack:required-begin v1 policy new line 2cb3f1315c915281a12fa9de4d2747656ca30eadce63be2b991c7df177f9a8b5 -->
+<!-- nyestack:required-begin v1 policy new line 3039a33dabc4d25ac217e575867e3c70a598001f868636c556964ff2c42daa5f -->
 ## Required NyeStack engineering practice
 
 1. Identify the requested outcome, authority, subject and acceptance evidence. Follow project instructions. Use ordinary checks for routine work with no specialist decision. For one clear decision go directly to its guide. For multi-stage or unclear work open `engineering-mode` first.
@@ -7,6 +7,8 @@
 4. Recheck after file inspection, changed facts, failure, new risk, shared resources and stage transitions. For resumable or parallel work use the installed scripts/session.py in a private controller directory. Refresh evidence and reopen affected decisions before handoff.
 
 ### Select by decision
+
+- For every System One model task, including TypeSafe Jev and uses found behind wrappers, start with `build-with-system-one` and apply `verify-contracts`. Run the planner even for a single change. Confirm late discoveries with `--fact system-one` and the applicable facts in the entry guide. For a complete Jev decision application use `--fact jev-build` and all seven guides. For other architectures select by actual capabilities. Inspect suggestions against their conditions. Add other guides when a separate decision needs them. Read every applicable guide before deciding, perform its checks and report concrete evidence. Skip incidental mentions and copy edits.
 
 - Saved speed, resource or cost comparisons require `measure-performance`. Sustainable load requires `map-service-capacity`. Live exposure requires `evaluate-canary`. Skip these for copy edits or arithmetic alone.
 - Before resending an uncertain operation use `design-retries`. For shared promises across components, versions or agents use `compose-guarantees` before dispatch and on the combined change. For parallel work use `coordinate-workers` to assign guides, scope, budget shares, deliverables and checks. Keep one integration owner.
@@ -33,6 +35,7 @@
 - **Derived data** — source coverage → `reconcile-data` · cached or incremental results → `verify-incremental-computation`
 - **Systems engineering** — ownership and lifetimes → `verify-memory-safety` · shared-memory ordering → `verify-atomics` · crash consistency → `verify-failure-atomicity` · authorization → `enforce-authority` · permitted disclosure → `protect-data-flow` · algorithm choice → `design-algorithms` · numeric fidelity → `verify-numerics` · measured hot loops → `optimize-kernels`
 - **Formal physics** — physical models and observables → `formalize-mathematical-physics` · postulates and measurements → `audit-physical-assumptions` · domains and self-adjointness → `verify-operator-theory` · densities and stopping → `verify-stochastic-analysis` · statement fidelity → `verify-theorem-correspondence` · axioms and hypotheses → `audit-proof-dependencies` · joint realization → `integrate-formal-theories`
+- **System One** — System One programming → `build-with-system-one` · System One input evidence → `prepare-system-one-evidence` · Jev question wording → `design-system-one-questions` · Jev SDK adapter → `integrate-jev-api` · System One workflow composition → `compose-system-one-workflows` · System One signal validation → `validate-system-one-signals` · Jev threshold selection → `evaluate-system-one-decisions`
 - Check source coverage and reuse separately. Load both guides when both promises matter.
 
 ### Verify the result
