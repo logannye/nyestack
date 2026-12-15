@@ -8,6 +8,12 @@ Run `python3 -IB tests/routing/test_planner.py --report` for deterministic devel
 
 On this public development corpus the regression floors are 159 of 180 positive stages for the request alone and 179 of 180 with the files disclosed at that stage, using up to four suggestions. All 11 ordinary controls must stay quiet and all 161 named diagnostics must recover their assigned groups. Inspect misses and extra suggestions when modifying the registry. Keep the public cases out of unseen evaluation. A replay cannot establish whether a live agent selected, opened or applied a guide.
 
+## Check single-agent use
+
+Run `python3 -IB tests/routing/test_solo.py` on the source or add `--skills "$HOME/.agents/skills"` for an installation. This exercises a mixed task, ordinary control, standalone compatibility decision, catalog coverage and executable examples. Testing a specialist against its own cue and description checks discoverability within the registry only. It is deliberately separate from public task recall.
+
+The [solo profile](../../skills/qualify-agent-workflows/references/live-qualification.md#single-agent-diagnostic) runs 48 serial, single-turn diagnostics. With `--seed 1297` the same ordered tasks can be run on each arm. The screen tests a full guide load, an intermediate check and a decision, with no specialist on the six ordinary tasks. The grader never treats a correct guess as evidence of timely use. A fresh client can find a specialist without calling the planner. Record planner calls separately.
+
 ## Check resumable routing
 
 Run `python3 -B -m unittest discover -s tests -p 'test_session*.py' -v`. The session tests exercise later disclosure, a quiet control, real dispatch, lost replies, stale assignments, blocked handoff and independent review. The serial model explores two decisions, one prerequisite and up to seven events. The storage tests separately interrupt a process around commit and exercise competing writers. These are bounded controller checks. Keep fresh model trials and the protected gate separate.

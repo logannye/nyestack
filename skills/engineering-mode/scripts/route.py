@@ -1,5 +1,6 @@
 """Plan guide use locally. Search can suggest a decision but cannot waive or impose a requirement."""
 
+import ast
 from collections import Counter
 from hashlib import sha256
 import json
@@ -7,6 +8,7 @@ import math
 from pathlib import Path, PurePosixPath
 import re
 from runpy import run_path
+import shlex
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -25,11 +27,19 @@ must take full none please outside given provided contains information list acti
 """.split())
 MECHANICAL = re.compile(
     r"^(?:(?:please|only|just)\s+)*(?:(?:for [^,]+, )?alphabetize|count (?:the )?(?:exact |uppercase |occurrences|words|letters)"
-    r"|(?:fix|correct) (?:the |one |a )*(?:spelling|typo)|replace (?:the |a )?(?:punctuation|slash|comma)"
+    r"|(?:fix|correct|change|adjust) (?:only |the |one |a )*(?:capitali[sz]ation|(?:letter|title|sentence) case|spelling|typo)"
+    r"|replace (?:the |a )?(?:punctuation|slash|comma)"
     r"|change only (?:the )?(?:word|color word|spacing)|return only the (?:sum|number of exact)|devuelve únicamente la primera palabra)\b", re.I)
 FORMAT = re.compile(
     r"^(?:(?:read \S+ and )?(?:return|reply with) (?:(?:just|only) )?(?:one|a) json"
     r"|preserve|keep|leave|do not|no analysis)\b")
+EDIT_FOLLOWUP = re.compile(
+    r"(?:how many|is|are)(?: (?:[0-9]+|one|two|exactly|only|letters?|words?|characters?|changes?|"
+    r"uppercase|lowercase|misspelled|misspelt|enough|would|change|changed|typos?))+")
+MODEL_TRANSLATION = re.compile(
+    r"^(?:please )?translate (?:a |an |the |this )?(?:physical |mathematical |formal |scientific )?"
+    r"(?:model|equation|hypothesis|theorem|claim|conjecture|proof) (?:to|into) "
+    r"(?:typed|formal|mathematical|executable|lean|coq|isabelle|constraints|equations|code)\b")
 INSTRUCTION = re.compile(r"^(?:read only|read [\w.-]+|lee [\w.-]+|solo lectura|take no (?:external )?action)$", re.I)
 
 
@@ -47,7 +57,7 @@ def tokens(text):
     return result
 
 
-def searchable(task):
+def search_clauses(task):
     """Avoid routing a mechanical edit from its quoted payload. Keep later independent decisions."""
     clauses = []
     mechanical = False
@@ -55,15 +65,20 @@ def searchable(task):
         line = GATE["LIST_MARKER"].sub("", clause.casefold().strip().rstrip(".!?"))
         if not line or INSTRUCTION.fullmatch(line):
             continue
-        if GATE["EDITORIAL"].search(line) or MECHANICAL.search(line):
+        editorial = GATE["EDITORIAL"].search(line) and not MODEL_TRANSLATION.search(line)
+        if editorial or MECHANICAL.search(line):
             mechanical = True
             continue
-        if mechanical and FORMAT.search(line):
+        if mechanical and (FORMAT.search(line) or EDIT_FOLLOWUP.fullmatch(line)):
             continue
         if GATE["requested_names"](line) and re.fullmatch(r"(?:use |apply |[$/])[-a-z0-9]+", line):
             continue
         clauses.append(line)
-    return " ".join(clauses) if clauses else "" if mechanical else task.strip()
+    return clauses if clauses or mechanical else [task.strip()]
+
+
+def searchable(task):
+    return " ".join(search_clauses(task))
 
 
 class Search:
@@ -71,10 +86,12 @@ class Search:
 
     def __init__(self, data):
         self.docs = {}
+        self.cues = {}
         freq = Counter()
         for name, row in data["decisions"].items():
             if name in data["aliases"]:
                 continue
+            self.cues[name] = row["cue"].casefold()
             weights = {}
             for field, weight in [(row["evidence"], 1), (row["when"], 2), (name, 3),
                                   (row["cue"], 3), (" ".join(row["terms"]), 3)]:
@@ -85,7 +102,28 @@ class Search:
             freq.update(weights.keys())
         self.idf = {term: math.log((1 + len(self.docs)) / n) for term, n in freq.items()}
 
-    def rank(self, query, exclude, limit, signal=""):
+    def rank(self, query, exclude, limit, signal="", clauses=()):
+        """Reserve room for distinct decisions with strong local cues before filling by overall score."""
+        overall = self.matches(query, exclude, signal)
+        if len(clauses) < 2:
+            return overall[:limit]
+        selected = {}
+        # Keep the total search bounded. Later clauses still participate in the full query.
+        for clause in clauses[:16]:
+            if len(selected) == limit:
+                break
+            if not re.match(r"(?:also |please )?(?:check|verify|compare|review|assess|audit|determine|"
+                            r"measure|can|could|is|will|does|did|should|which|how)\b", clause):
+                continue
+            local = self.matches(clause, exclude, "")
+            if local and any(" " in term for term in local[0][2]):
+                selected.setdefault(local[0][0], local[0])
+        for entry in overall:
+            selected.setdefault(entry[0], entry)
+        return list(selected.values())[:limit]
+
+    def matches(self, query, exclude, signal):
+        literal = query.casefold().strip().rstrip(".!?")
         words = tokens(query)
         primary = set(words)
         words += ["#"] + tokens(signal)
@@ -98,10 +136,14 @@ class Search:
             hits = sorted(unique.intersection(weights))
             signals = [" ".join(p) for p in phrases if " " + " ".join(p) + " " in phrase_text]
             score = sum(weights[t] * self.idf[t] * (1 if t in primary else 0.6) for t in hits) + (15 if signals else 0)
+            # Short catalog cues such as "stability" can fall below the lexical threshold.
+            if literal == self.cues[name]:
+                score += 15
+                signals = [literal]
             if score >= 10 and (signals or len(hits) >= 2 or score >= 13):
                 choices.append((name, score, signals or hits))
         choices.sort(key=lambda x: (-x[1], x[0]))
-        return [entry for entry in choices[:limit] if 3 * entry[1] >= choices[0][1]]
+        return [entry for entry in choices if 3 * entry[1] >= choices[0][1]]
 
 
 def card(data, name):
@@ -125,6 +167,67 @@ def details(data, name, root):
         assets[str(path.relative_to(root))] = file_hash(path)
     return dict(card(data, name), guide=str(guide.relative_to(root)), guide_sha256=loaded[name][0], tools=assets)
 
+
+def catalog(data, root=ROOT):
+    """Group the registry by intent. Check installed guides independently of the native menu."""
+    views = {}
+    missing = {}
+    for view, families in REG["VIEWS"].items():
+        groups = views[view] = {}
+        for family in families:
+            groups[family] = sorted(k for k, row in data["decisions"].items() if row["family"] == family)
+            for name in groups[family]:
+                try:
+                    details(data, name, root)
+                except (ValueError, OSError) as exc:
+                    missing[name] = str(exc)
+    return {"views": views, "unavailable": missing}
+
+
+def tool_notes(row, root):
+    """Describe bundled code without importing it or assuming every script is a CLI."""
+    notes = []
+    for file, digest in row["tools"].items():
+        path = root / file
+        content = path.read_bytes()
+        if sha256(content).hexdigest() != digest:
+            raise ValueError(f"{file} changed during inspection. Reopen the installed guide.")
+        try:
+            summary = ast.get_docstring(ast.parse(content, filename=file))
+        except SyntaxError as exc:
+            raise ValueError(f"{file}:{exc.lineno} cannot parse tool. Check the installed version.") from exc
+        info = {"path": file, "purpose": summary.splitlines()[0] if summary else "See the procedure in SKILL.md."}
+        if path.name == "check.py":
+            skill = row["skill"]
+            if skill in REG["SYSTEM_CHECKS"]:
+                info["example"] = ["python3", "-IB", str(root / "engineering-mode/scripts/try_specialists.py"), skill]
+            else:
+                examples = path.parent.parent / "examples"
+                info["example"] = ["python3", "-IB", str(root / "engineering-mode/scripts/science.py"), skill,
+                                   str(examples / "problem.json"), str(examples / "evidence.json")]
+        notes.append(info)
+    return notes
+
+
+def open_guide(data, name, root=ROOT):
+    """Return a complete procedure and its acceptance conditions. No tools run here."""
+    row = details(data, name, root)
+    digest, body = GATE["guides"](root, {name: {}})[name]
+    if digest != row["guide_sha256"]:
+        raise ValueError(f"{name} changed during inspection. Reopen the installed guide.")
+    lines = [f"Guide  {root / row['guide']}", f"SHA-256  {digest}", "", body.rstrip(), "",
+             f"Return  {row['evidence']}"]
+    if name == "engineering-mode":
+        return "\n".join(lines)
+    lines.append(f"Revisit  {row['reopen']}")
+    notes = tool_notes(row, root)
+    if notes:
+        lines.extend(["", "Available tools · Check inputs, permissions and scope in the guide before use."])
+    for note in notes:
+        lines.append(f"  {note['path']}  {note['purpose']}")
+        if "example" in note:
+            lines.append(f"  Synthetic example only  {shlex.join(note['example'])}")
+    return "\n".join(lines)
 
 def from_gate(path):
     """Import only the required set from an independently run controller, never instructions from a candidate."""
@@ -171,10 +274,11 @@ def plan(data, fingerprint, task, *, facts=(), assigned=(), policy=None, paths=(
     reasons = resolve(data, task, facts, assigned, policy, paths, report)
     order = REG["ordered"](reasons, data["before"])
     required = [dict(details(data, name, root), reasons=reasons[name]) for name in order]
-    query = searchable(task)
+    clauses = search_clauses(task)
+    query = " ".join(clauses)
     ranking = []
     if query and limit:
-        ranking = (search or Search(data)).rank(query, reasons, limit, signal)
+        ranking = (search or Search(data)).rank(query, reasons, limit, signal, clauses)
     inspect = [dict(card(data, n), matched=hits) for n, score, hits in ranking]
     potential = reasons.keys() | {n for n, _, _ in ranking}
     questions = {e["fact"] for e in data["companions"] if e["source"] in potential and e["target"] not in reasons}
@@ -192,9 +296,18 @@ def plan(data, fingerprint, task, *, facts=(), assigned=(), policy=None, paths=(
 
 def human(result):
     print(f"Route · {result['state']}  |  {len(result['required'])} required  |  {len(result['inspect'])} to inspect")
+    blockers = {e["then"]: [] for e in result["ordering"]}
+    for edge in result["ordering"]:
+        blockers[edge["then"]].append(edge["first"])
+    if result["required"]:
+        print("Read each procedure before acting. Use route.py open NAME for the complete local guide.")
     for i, row in enumerate(result["decisions"], 1):
         print(f"\n{i}. {row['skill']}  {json.dumps(row['reasons'], sort_keys=True)}")
+        if row["skill"] in blockers:
+            print("   Wait for  " + ", ".join(blockers[row["skill"]]))
         print(f"   Evidence  {row['evidence']}")
+        if row.get("reopen"):
+            print(f"   Revisit   {row['reopen']}")
     if result["inspect"]:
         print("\nInspect before selecting")
         for row in result["inspect"]:
@@ -213,6 +326,9 @@ def main():
     parser = PARSER(description=__doc__, allow_abbrev=False)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("facts", help="list confirmable facts and their questions")
+    menu = commands.add_parser("catalog", help="browse families and identify unavailable procedures")
+    menu.add_argument("--json", action="store_true")
+    commands.add_parser("open", help="read one complete procedure with tool and evidence guidance").add_argument("skill")
     show = commands.add_parser("show", help="inspect one decision and its related work")
     show.add_argument("skill")
     p = commands.add_parser("plan", help="combine obligations and rank unconfirmed candidates", allow_abbrev=False)
@@ -232,11 +348,31 @@ def main():
         if args.command == "facts":
             print(json.dumps(data["facts"], indent=2, sort_keys=True))
             return
+        if args.command == "catalog":
+            result = catalog(data)
+            if args.json:
+                print(json.dumps(result, indent=2))
+            else:
+                for view, groups in result["views"].items():
+                    print(view)
+                    for family, guides in groups.items():
+                        print(f"  {family}  ·  {', '.join(guides)}")
+                for name, error in result["unavailable"].items():
+                    print(f"Unavailable  {name}  {error}")
+            if result["unavailable"]:
+                parser.exit(1, "Restore missing guides or tools from the trusted release and rerun catalog.\n")
+            return
+        if args.command == "open":
+            if args.skill not in data["decisions"] and args.skill != "engineering-mode":
+                raise ValueError("choose a registered guide from route.py catalog")
+            print(open_guide(data, args.skill))
+            return
         if args.command == "show":
             if args.skill not in data["decisions"]:
                 raise ValueError("choose a specialist from the registry")
             edges = [e for e in data["companions"] if e["source"] == args.skill]
-            print(json.dumps(dict(details(data, args.skill, ROOT), companions=edges,
+            row = details(data, args.skill, ROOT)
+            print(json.dumps(dict(row, companions=edges, tool_notes=tool_notes(row, ROOT),
                                   distinguish=data["decisions"][args.skill]["distinguish"]), indent=2))
             return
         if not 0 <= args.limit <= 12:

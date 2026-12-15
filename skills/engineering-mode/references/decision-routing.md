@@ -18,11 +18,44 @@ python3 -IB "$router" plan --fact historical-prediction --fact derived-claim \
 
 This requests five guides. Check availability at prediction time and source coverage before checking reuse. Verify the comparison on valid inputs before accepting the combined work. No rollout decision follows from that sequence.
 
+## One Codex agent
+
+Start in the project that needs the work. Read the applicable instructions and find the normal verification command. Use ordinary checks for mechanical edits. For a clear specialist decision, open its guide directly. For mixed or unclear work use the planner. In an unfamiliar project the following commands require only Python 3.10+ and a trusted global installation.
+
+```sh
+router="$HOME/.agents/skills/engineering-mode/scripts/route.py"
+python3 -IB "$router" catalog
+python3 -IB "$router" plan --query "Could an older app still open exports written by the updated service?"
+python3 -IB "$router" plan --fact compatibility-review
+python3 -IB "$router" open assess-impact
+```
+
+The catalog groups 149 specialists in 23 families and seven views. It checks guide identities and listed script availability in this installation. A partial installation returns 1 and identifies gaps. It cannot verify what a client loaded or authenticate locally modified files.
+
+The first plan suggests compatibility review. Confirm the underlying decision before passing a fact. A standalone compatibility question needs no new interface design. If you are designing an API and versions can coexist, use both `--fact api-design` and `--fact mixed-versions`. The latter is conditional and cannot settle the decision by itself.
+
+Use `show NAME` for selection metadata and tool descriptions. Use `open NAME` to read the complete guide and its required evidence, even if the client omitted the name. Resolve relative links from the printed guide location. A tool description comes from the installed module's docstring without importing it. Review its instructions and bounds before execution. A synthetic example checks the installation. It cannot establish that a project passes. A missing guide or prerequisite blocks the governed action. Continue unrelated permitted work.
+
+### From a question to a check
+
+Suppose a forecast relies on cached rows. Resolve three questions separately. Which revisions were available at prediction time? Are any required records missing? Is reuse equivalent to a clean rebuild at the same cutoff? Where all three matter, run
+
+```sh
+python3 -IB "$router" plan --fact historical-prediction --fact source-coverage --fact derived-claim
+python3 -IB "$router" open audit-data-exposure
+python3 -IB "$router" open reconcile-data
+python3 -IB "$router" open verify-incremental-computation
+```
+
+Compare the actual permitted revisions with an independent inventory. Then compare reuse with recomputation, including an eligible change and a correction received after the cutoff. Matching answers on an incomplete feed leave the forecast unsupported. A request to capitalize the heading alone needs none of those procedures.
+
+If the task spans sessions, [checkpoint it](route-sessions.md#resume-one-agents-work). Never convert a progress note into a favorable review. Report the subject, evidence, failed checks and unresolved prerequisites.
+
 ## Read the plan
 
 - `required` is additive. Explicit assignments, protected path matches, recognized task directives and incidents, imported requirements and confirmed facts all count. Some facts need a specific active decision. The planner follows those relationships to closure. Ordering constraints only sequence active work. The compatibility name `comment-code` also opens `enforce-lint-rules`.
 - `decisions` gives each reason, guide and tool hashes, expected evidence, exclusions and conditions to revisit. Read the actual guides in full and carry out their checks. A digest identifies bytes. It cannot establish that a check ran.
-- `inspect` ranks possible decisions. Check the matched terms against the task. Answer relevant `questions` from observations and rerun with confirmed `--fact` IDs or `--require NAME`. Review each independent decision separately if a strong match obscures another. The English search weights rarer terms and multiword phrases, downweights file terms, breaks ties by name and omits scores below one third of the strongest match. These scores are heuristic. The default limit of four and `--limit 0` affect suggestions only.
+- `inspect` ranks possible decisions. Check the matched terms against the task. Answer relevant `questions` from observations and rerun with confirmed `--fact` IDs or `--require NAME`. Review each independent decision separately if a strong match obscures another. The English search weights rarer terms and multiword phrases, downweights file terms, breaks ties by name and filters scores below one third of the strongest match in each search. Up to 16 opening clauses are also checked individually for strong decision phrases. One distinct leading match from each such question gets priority. All clauses still contribute to the overall search. Use separate queries for a long list of decisions. These scores are heuristic. The default limit of four and `--limit 0` affect suggestions only.
 - `clarify` calls for inspection, including any `unapplied_facts` missing a prerequisite. Keep known requirements. `ordinary` suggests routine work such as a spelling correction. Confirm that reading against the actual task. A missed match, an unavailable guide or a planner failure cannot waive an obligation.
 
 ## Assign work
