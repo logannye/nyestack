@@ -36,6 +36,8 @@ python3 -IB "$router" plan --fact jev-build --fact system-one-protocol
 python3 -IB "$router" plan --fact system-one --fact system-one-evidence
 ```
 
+Use the scope of the actual decision. Applying a fixed rule to supplied records can exercise the entire model pipeline without changing a shared guarantee. Add `compose-guarantees` when components make interdependent promises, and `reconcile-data` when source or delivery coverage needs an independent check. A shared input or a revision number alone establishes neither obligation. Keep every mandatory project check.
+
 ## Turn the design into a checked implementation
 
 1. Give each caller promise a stable ID, accepted inputs, explicit assumptions, permitted effects and executable postconditions. Record all writers, including fallback and recovery paths. Use `compose-guarantees` when components share the promise. Check that the constraints permit a useful result.

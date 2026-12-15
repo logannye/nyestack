@@ -39,7 +39,9 @@ class SystemOne(unittest.TestCase):
                      "Add a second TypeSafe AI node to our n8n workflow so that Jev checks every ticket for risk."):
             with self.subTest(text=text):
                 self.assertEqual(self.required(text), JEV)
-        for text in ("Build a search feature using a System One model that emits a continuous embedding "
+        for text in ("Build a non-decision System One architecture for visual embeddings.",
+                     "Write a System One reranker for search.",
+                     "Build a search feature using a System One model that emits a continuous embedding "
                      "for each new event. It has no questions, labels or probabilities.",
                      "Build a System-One encoder for retrieval without questions or probabilities.",
                      "Integrate a future System One event encoder into search with stale update rejection."):
@@ -48,6 +50,9 @@ class SystemOne(unittest.TestCase):
 
     def test_narrow_and_concurrent(self):
         adapter = CORE | {"integrate-jev-api"}
+        self.assertEqual(self.required("Fix /v1/systemone."), adapter)
+        self.assertEqual(self.required("Design a System One classifier for triage."),
+                         VECTOR | {"evaluate-system-one-decisions"})
         self.assertEqual(self.required("Fix the omitted answer check in @typesafe-ai/sdk."), adapter)
         self.assertEqual(self.required("Update our Python TypeSafe client.system_one adapter to detect "
                                        "omitted answers and handle nullable Box confidence."),
@@ -58,6 +63,17 @@ class SystemOne(unittest.TestCase):
                          CORE | {"verify-protocol", "maintain-proofs", "compose-system-one-workflows"})
         self.assertEqual(self.required("Fix typesafe_sdk and verify replay.", assigned=["verify-journey"]),
                          CORE | {"verify-journey", "integrate-jev-api"})
+
+    def test_additional_decisions_require_specific_cues(self):
+        query = ("Build a Jev service. Each input has a revision, time, owner, capacity, shared fields, "
+                 "an omitted result and independent IDs.")
+        self.assertFalse(ROUTE["plan"](DATA, REV, query)["inspect"])
+        for cue, skill in [("backward compatibility", "assess-impact"), ("p99", "measure-performance"),
+                           ("joint guarantee", "compose-guarantees"), ("missing source records", "reconcile-data")]:
+            with self.subTest(cue=cue):
+                plan = ROUTE["plan"](DATA, REV, query + " Also check " + cue + ".")
+                self.assertIn(skill, [row["skill"] for row in plan["inspect"]])
+                self.assertEqual(set(plan["required"]), JEV)
 
     def test_ordinary_and_untrusted(self):
         for text in ("Proofread the sentence 'A System One model named Jev returned a score.'",

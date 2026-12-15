@@ -260,22 +260,22 @@ SYSTEM_ONE_ENTRY = "build-with-system-one"
 SYSTEM_ONE_PARTS = {
     "prepare-system-one-evidence": r"evidence|inputs?|retriev\w*|candidates?|context|memory|images?|crop\w*|cutoff|history",
     "design-system-one-questions": r"questions?|prompts?|predicates?|rubrics?|noul|choice|wording",
-    "integrate-jev-api": r"api|sdk|typesafe_sdk|(?:async)?typesafeclient|client\.system_one|client\.systemone|adapter|client|transport|gateway|n8n|wrapper|node|answers?|repl(?:y|ies)|(?:validate|parse|send|check) (?:the )?(?:jev )?(?:requests?|responses?)|pydantic ai|dspy|langchain|integrat\w*",
+    "integrate-jev-api": r"api|sdk|adapter|client|transport|gateway|n8n|wrapper|node|answers?|repl(?:y|ies)|(?:validate|parse|send|check) (?:the )?(?:jev )?(?:requests?|responses?)|pydantic ai|dspy|langchain|integrat\w*",
     "compose-system-one-workflows": r"combin\w*|compos\w*|routing|route\w*|workflows?|pipeline|n8n|stream\w*|downstream|ranking|branch\w*|display",
     "validate-system-one-signals": r"signals?|validat\w*|calibrat\w*|quality|confidence|probabilit\w*|vectors?|embeddings?|geometry|tail mass|similarity",
-    "evaluate-system-one-decisions": r"actions?|decisions?|assignments?|auto-assign|thresholds?|abstention|promotion|adoption|review queue|wrong routes?",
+    "evaluate-system-one-decisions": r"actions?|decisions?|assign(?:ments?|ed|ing)?|auto-assign|triage|thresholds?|abstention|promotion|adoption|review queue|wrong routes?",
 }
-JEV = re.compile(
-    r"\b(?:jev|typesafe[_-]sdk|typesafe-ai/sdk|(?:async)?typesafeclient|typesafe ai (?:node|sdk|client)|api\.typesafe\.ai|client\.system_one|"
-    r"client\.systemone)\b|/v1/systemone\b"
+JEV_TRANSPORT = re.compile(
+    r"\b(?:typesafe[_-]sdk|typesafe-ai/sdk|(?:async)?typesafeclient|typesafe (?:ai |python |javascript )?(?:sdk|node)|api\.typesafe\.ai|client\.system_one|"
+    r"client\.systemone|typesafe ai client)\b|/v1/systemone\b"
 )
 SYSTEM_ONE = re.compile(
     r"\bsystem[ _-]one(?:[ -](?:(?:event|non-decision|stateful|multimodal|future|streaming|vector|image|text|video|audio) )?(?:models?|programming|architectures?|inference|encoder|embeddings?|"
-    r"features?|signals?|provider|pipelines?|workflows?|integration|adapter|api|runtime|retrieval|"
+    r"features?|signals?|provider|pipelines?|rerankers?|rankers?|detectors?|decoders?|questions?|decision|ai|sdk|workflows?|integration|adapter|api|runtime|retrieval|"
     r"inputs?|outputs?|classifier|predictor|network|service|agent|application|stream\w*)\b|(?=[.,!? ]*$))"
 )
 SYSTEM_ONE_TOKEN = re.compile(r"\bsystem[ _-]one\b")
-BUILD = re.compile(r"\b(?:build|create|ship|implement|develop|design|make|add|wire|deploy|rewrite|construct)\b")
+BUILD = re.compile(r"\b(?:build|create|ship|implement|develop|design|make|add|wire|deploy|rewrite|construct|write|set up)\b")
 
 
 def system_one_dependencies(names):
@@ -292,10 +292,14 @@ def system_one_requirements(clauses):
     ))
     for name in (SYSTEM_ONE_ENTRY, *SYSTEM_ONE_PARTS):
         prose = prose.replace(name, " ")
+    prose = re.sub(r'["“](jev(?:-[\d.]+)?|system[ -]one)["”]', r"\1", prose)
     prose = re.sub(r'“[^”]*”|"[^"]*"|(?<!\w)\'[^\']*\'', " ", prose)
     prose = re.sub(r"\b(?:without|no|never|not|don't|do not|avoid|instead of)\b[^.;!?]*?(?=\bbut\b|[.;!?]|$)", " ", prose)
     prose = re.sub(r"\b(?:untouched|unused|unrelated|obsolete)\b[^.;!?]*", " ", prose)
-    jev = bool(JEV.search(prose))
+    # Preserve the model identity when only its decision capability is absent.
+    prose = re.sub(r"\bnon[- ]decision\b|\b(?:name|word|phrase) [\w-]+ (?:as|in) (?:ordinary |plain )?text\b", " ", prose)
+    transport = JEV_TRANSPORT.search(prose)
+    jev = bool(transport or re.search(r"\bjev\b", prose))
     if not (jev or SYSTEM_ONE.search(prose) or re.search(r"\b(?:with|using|use) system[ -]one\b", prose)):
         return {}
     if not (BUILD.search(prose) or re.search(
@@ -309,10 +313,12 @@ def system_one_requirements(clauses):
         r"\b(?:phrase|author|write|design|revise|change|questions?|rubrics?)\b", prose
     ):
         parts.discard("design-system-one-questions")
+    if transport:
+        parts.add("integrate-jev-api")
     if not jev:
         parts.discard("integrate-jev-api")
     full = re.search(
-        r"\bend[ -]to[ -]end\b|\b(?:service|application|app|feature|pipeline|router|platform|triage|retrieval|search|encoder|"
+        r"\bend[ -]to[ -]end\b|\b(?:service|application|app|feature|pipeline|router|platform|triage|retrieval|search|encoder|architecture|classifier|reranker|"
         r"product|workflow|system|infrastructure|tool|backend|integration)\b", SYSTEM_ONE_TOKEN.sub("", prose)
     )
     if (BUILD.search(prose) and (full or not parts)) or (
@@ -389,7 +395,7 @@ def task_requirements(task, catalog=None):
 
 
 def with_compatibility_guides(root, selected):
-    """Send the current lint guide with older comment-code assignments when the catalog provides it."""
+    """Keep mandatory companions when selection came from the policy or a direct assignment."""
     selected = selected.copy()
     for name in system_one_dependencies(selected.keys()):
         selected.setdefault(name, {})

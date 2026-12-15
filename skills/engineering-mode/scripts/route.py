@@ -32,7 +32,7 @@ MECHANICAL = re.compile(
     r"|change only (?:the )?(?:word|color word|spacing)|return only the (?:sum|number of exact)|devuelve únicamente la primera palabra)\b", re.I)
 FORMAT = re.compile(
     r"^(?:(?:read \S+ and )?(?:return|reply with) (?:(?:just|only) )?(?:one|a) json"
-    r"|preserve|keep|leave|do not|no analysis)\b")
+    r"|(?:check|answer|output) fields? (?:[\w-]+ )?(?:is|are|must)|preserve|keep|leave|do not|no analysis)\b")
 EDIT_FOLLOWUP = re.compile(
     r"(?:how many|is|are)(?: (?:[0-9]+|one|two|exactly|only|letters?|words?|characters?|changes?|"
     r"uppercase|lowercase|misspelled|misspelt|enough|would|change|changed|typos?))+")
@@ -91,6 +91,7 @@ class Search:
     def __init__(self, data):
         self.docs = {}
         self.cues = {}
+        self.distinct = {}
         freq = Counter()
         for name, row in data["decisions"].items():
             if name in data["aliases"]:
@@ -103,6 +104,8 @@ class Search:
                     weights[term] = weight
             phrases = [tokens(t) for t in [row["cue"], *row["terms"]]]
             self.docs[name] = weights, [p for p in phrases if len(p) > 1]
+            self.distinct[name] = {t for term in [row["cue"], *row["terms"]]
+                                   if term.isalnum() for t in tokens(term)}
             freq.update(weights.keys())
         self.idf = {term: math.log((1 + len(self.docs)) / n) for term, n in freq.items()}
 
@@ -139,6 +142,11 @@ class Search:
                 continue
             hits = sorted(unique.intersection(weights))
             signals = [" ".join(p) for p in phrases if " " + " ".join(p) + " " in phrase_text]
+            # A confirmed model task already covers inputs, output checks and control flow.
+            # Scattered words in a replay record do not establish another specialist decision.
+            if (GATE["SYSTEM_ONE_ENTRY"] in exclude and not signals and literal != self.cues[name]
+                    and not self.distinct[name].intersection(unique)):
+                continue
             score = sum(weights[t] * self.idf[t] * (1 if t in primary else 0.6) for t in hits) + (15 if signals else 0)
             # Short catalog cues such as "stability" can fall below the lexical threshold.
             if literal == self.cues[name]:
