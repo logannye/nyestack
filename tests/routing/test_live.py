@@ -39,7 +39,7 @@ class LiveSuite(unittest.TestCase):
 
     def simulate(self, client, path, packet, prior, timeout):
         self.assertEqual(client, self.client)
-        self.assertEqual(timeout, 150)
+        self.assertEqual(timeout, 90 if self.plan.get("profile") == "solo" else 150)
         self.assertNotIn("check", packet["steps"][0])
         self.assertNotIn("answer", packet["steps"][0])
         self.assertNotIn("skill", packet["steps"][0])
@@ -84,6 +84,25 @@ class LiveSuite(unittest.TestCase):
         receipt.write_text(json.dumps(bad))
         with self.assertRaisesRegex(ValueError, "changed result"):
             self.report()
+
+    def test_solo_profile_is_frozen_and_no_delegation_occurs(self):
+        self.folder = self.root / "solo"
+        self.seal = API["freeze"](self.folder, 1297, "fixture", {"codex": self.client}, "solo")
+        self.plan = API["load"](self.folder, self.seal)
+        self.cases = self.plan["cases"]
+        self.assertEqual(len(self.cases), 48)
+        self.assertEqual(len({c["id"] for c in self.cases}), 48)
+        for case in self.cases:
+            step, = case["steps"]
+            self.assertEqual((step["worker"], step["generation"]), ("solo", 1))
+            self.assertNotIn(step["skill"] or "engineering-mode", step["prompt"])
+        self.assertEqual(sum(c["steps"][0]["skill"] is None for c in self.cases), 6)
+        self.assertEqual(self.report()["passed"], 0)
+        with redirect_stdout(StringIO()):
+            API["run"](self.folder, self.seal, self.plan, "codex", self.simulate)
+        self.assertEqual(len(self.launched), 48)
+        self.assertEqual(self.report()["passed"], 48)
+        self.assertTrue(self.report()["qualified"])
 
     def test_staged_disclosure_and_untrusted_paths(self):
         case = next(c for c in self.cases if c["id"] == "systems")

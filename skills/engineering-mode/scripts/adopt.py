@@ -96,14 +96,17 @@ def directory(raw, existing=False):
     return path.resolve()
 
 
-def targets(root, personal):
+def targets(root, personal, codex_only=False):
     """Identify the shared project rule or independent personal roots, including an active Codex override."""
     if personal:
         codex = directory(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
-        claude = directory(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
+        if not codex_only:
+            claude = directory(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
     else:
         codex = claude = directory(root, existing=True)
-    files = [(codex / "AGENTS.md", b"policy"), (claude / "CLAUDE.md", b"policy" if personal else b"import")]
+    files = [(codex / "AGENTS.md", b"policy")]
+    if not codex_only:
+        files.append((claude / "CLAUDE.md", b"policy" if personal else b"import"))
     override = codex / "AGENTS.override.md"
     text, _ = read_file(override)
     if text and text.strip():
@@ -111,11 +114,11 @@ def targets(root, personal):
     return files
 
 
-def plan(root, personal, remove):
+def plan(root, personal, remove, codex_only=False):
     """Check every input before editing, so a conflict in either client cannot partially apply the plan."""
     rule = TEMPLATE.read_bytes().replace(b"\r\n", b"\n").rstrip(b"\n") + b"\n"
     changes = []
-    for path, role in targets(root, personal):
+    for path, role in targets(root, personal, codex_only):
         before, mode = read_file(path)
         try:
             after = managed_edit(before, role, rule if role == b"policy" else b"@AGENTS.md\n", remove)
@@ -164,12 +167,13 @@ def main():
     """Preview by default, distinguish drift from invalid configuration, and touch files only on explicit apply/remove."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("preview", "apply", "check", "remove"), default="preview", nargs="?")
+    parser.add_argument("--codex-only", action="store_true", help="manage only AGENTS.md and an active Codex override")
     location = parser.add_mutually_exclusive_group(required=True)
     location.add_argument("--root", help="existing project directory for AGENTS.md and the CLAUDE.md import")
     location.add_argument("--personal", action="store_true", help="use CODEX_HOME and CLAUDE_CONFIG_DIR or their defaults")
     args = parser.parse_args()
     try:
-        changes = plan(args.root, args.personal, args.action == "remove")
+        changes = plan(args.root, args.personal, args.action == "remove", args.codex_only)
         if args.action == "preview":
             for change in changes:
                 before = (change.before or b"").decode().splitlines(keepends=True)

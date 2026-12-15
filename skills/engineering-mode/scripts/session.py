@@ -87,7 +87,47 @@ def inputs(config):
     return hashes
 
 
-def snapshot(config):
+def watched_inputs(config, skills):
+    """Bind declared local dependencies when work is checkpointed, assigned or observed."""
+    pins = {}
+    for name, paths in config.get("watch", {}).items():
+        if name in skills:
+            for path in paths:
+                file = Path(path)
+                require(file.is_file() and not file.is_symlink(),
+                        f"{path} unavailable for {name}. Restore a regular input file and recheck.")
+                with file.open("rb") as stream:
+                    fingerprint = sha256()
+                    for block in iter(lambda: stream.read(1024 * 1024), b""):
+                        fingerprint.update(block)
+                pins[path] = fingerprint.hexdigest()
+    return pins
+
+
+def bind_support(route, config):
+    """Only the controller declares support. Do not infer dependencies from text or suggestions."""
+    names = set(route["required"])
+    for name in config.get("watch", {}):
+        require(name in names, f"Cannot watch inactive {name}. Confirm or require the decision.")
+    for pair in config.get("support", []):
+        consumer, sep, provider = pair.partition("=")
+        require(sep and consumer in names and provider in names and consumer != provider,
+                f"Invalid support {pair}. Use CONSUMER=PROVIDER with two distinct required guides.")
+        edge = {"first": provider, "then": consumer}
+        if edge not in route["ordering"]:
+            route["ordering"].append(edge)
+    if config.get("support"):
+        try:
+            order = ROUTE["REG"]["ordered"](names, route["ordering"])
+        except ValueError as exc:
+            raise ValueError("Support cycle. Check --support and the existing prerequisite order.") from exc
+        route["required"] = order
+        by_name = {row["skill"]: row for row in route["decisions"]}
+        route["decisions"] = [by_name[name] for name in order]
+        route["gate_args"] = [arg for name in order for arg in ("--require", name)]
+
+
+def snapshot(config, retain=()):
     """Recompute from the trusted task, policy, planned paths and supplied reports."""
     before = inputs(config)
     task_digest(config["task"])
@@ -99,7 +139,13 @@ def snapshot(config):
         policy=Path(config["policy"]), report=report,
         signal=Path(config["signal"]).read_text(encoding="utf-8") if "signal" in config else "")
     require(before == inputs(config), "Routing inputs changed during planning. Freeze the files and retry.")
-    return {"version": 1, "kind": "plan", "config": config, "digests": before, "route": result}
+    missing = set(retain) - set(result["required"])
+    if missing:
+        config = dict(config, assigned=sorted(set(config["assigned"]) | missing))
+        return snapshot(config)
+    bind_support(result, config)
+    version = 2 if config.get("support") or config.get("watch") else 1
+    return {"version": version, "kind": "plan", "config": config, "digests": before, "route": result}
 
 
 def replan(args, old):
@@ -118,12 +164,18 @@ def replan(args, old):
     facts = [*args.fact, stage_fact] if stage_fact else args.fact
     for key, values in (("paths", args.path), ("facts", facts), ("assigned", args.require)):
         config[key] = sorted(set(config[key]).union(values))
-    fresh = snapshot(config)
+    if args.support or args.watch:
+        require(config["stage"] == "work", "Declare inputs and support during work, before promotion.")
+        config["support"] = sorted(set(config.get("support", [])).union(args.support))
+        watch = dict(config.get("watch", {}))
+        for value in args.watch:
+            name, _, raw = value.partition("=")
+            require(raw and name, "Use --watch SKILL=FILE for an independently pinned input.")
+            watch[name] = sorted(set(watch.get(name, [])) | {str(Path(raw).absolute())})
+        config["watch"] = watch
+        watched_inputs(config, watch)
+    fresh = snapshot(config, old["route"]["required"] if old else ())
     if old:
-        missing = set(old["route"]["required"]) - set(fresh["route"]["required"])
-        if missing:
-            config["assigned"] = sorted(set(config["assigned"]) | missing)
-            fresh = snapshot(config)
         if fresh == old:
             return {"kind": "recheck", "reason": label(args.reason)}
         fresh["reason"] = label(args.reason)
@@ -136,11 +188,11 @@ def replay(events):
     for event in events:
         kind = event["kind"]
         if kind == "plan":
-            require(event["version"] == 1, "Use a compatible session reader.")
+            require(event["version"] in (1, 2), "Use a compatible session reader.")
             plan = {k: v for k, v in event.items() if k != "reason"}
             active = dict.fromkeys(plan["route"]["required"])
             assignments, reviews = {}, {}
-        elif kind != "recheck":
+        elif kind not in ("recheck", "checkpoint"):
             require(plan is not None, "Missing initial plan. Recover the original session.")
             edges = plan["route"]["ordering"]
             if kind == "reopen":
@@ -172,6 +224,9 @@ def stale(plan, active, assignments, reviews):
         assignment = assignments[key]
         review = reviews.get(key)
         try:
+            if "input_sha256" in assignment:
+                require(watched_inputs(plan["config"], assignment["skills"]) == assignment["input_sha256"],
+                        "Watched input changed.")
             if "task" in assignment:
                 require(task_digest(assignment["task"]) == assignment["task_sha256"], "Worker task changed.")
             if review:
@@ -243,6 +298,14 @@ def update(args, events):
     plan, active, assignments, reviews = replay(events)
     if args.command == "refresh":
         return replan(args, plan)
+    if args.command == "checkpoint":
+        require(plan["config"]["stage"] == "work" and args.skill in active and active[args.skill] is None,
+                "Checkpoint an open local decision at the work stage.")
+        require(0 < len(args.next.strip()) <= 500 and args.next.isprintable(),
+                "Give a short, single-line next check without sensitive data.")
+        require(not stale(plan, active, assignments, reviews), "Read status and resolve stale evidence first.")
+        return dict(kind="checkpoint", skill=args.skill, next_check=args.next,
+                    input_sha256=watched_inputs(plan["config"], [args.skill]))
     if args.command == "reopen":
         event = {"kind": "reopen", "skill": args.skill, "reason": label(args.reason)}
     else:
@@ -256,6 +319,8 @@ def update(args, events):
             event = review(args, plan, assignments)
             require(all(e.get("evidence_sha256") != event["evidence_sha256"] for e in events),
                     "Observation already used. Record a fresh check with its subject and assignment or decision.")
+    if args.command in ("observe", "assign") and plan["config"].get("watch"):
+        event["input_sha256"] = watched_inputs(plan["config"], event["skills"])
     replay([*events, event])
     return event
 
@@ -286,10 +351,30 @@ def summary(args, token, events):
               "roster": {n: dict(row, worker=assignments[row["assignment"]]["worker"]) if row else None
                          for n, row in active.items()},
               "acceptance": "requires independent checks"}
-    if args.command in ("start", "refresh", "status"):
+    if args.command in ("start", "refresh", "status", "checkpoint", "reopen"):
         waiting = {n: [e["first"] for e in route["ordering"] if e["then"] == n and e["first"] in pending]
                    for n in pending if not active[n]}
         result["ready"] = [] if issues else [n for n, deps in waiting.items() if not deps]
+        if config.get("support") or config.get("watch"):
+            result.update(support=config["support"], watch=config["watch"])
+        result["next_checks"] = {row["skill"]: row["evidence"] for row in route["decisions"]
+                                 if row["skill"] in result["ready"]}
+        # Progress notes never change review state. A changed plan or reopen retires old notes.
+        notes = {}
+        for event in reversed(events):
+            if event["kind"] in ("plan", "reopen"):
+                break
+            if event["kind"] == "checkpoint" and active[event["skill"]] is None:
+                name = event["skill"]
+                if name in notes:
+                    continue
+                try:
+                    unchanged = event["input_sha256"] == watched_inputs(config, [name])
+                except (ValueError, OSError):
+                    unchanged = False
+                notes[name] = {"inputs_unchanged": unchanged, "next_check": event["next_check"] if unchanged
+                               else "Inputs changed or unavailable. Recheck from the source."}
+        result["checkpoints"] = notes
         result["waiting"] = {n: deps for n, deps in waiting.items() if deps}
         result["attempts"] = {key: dispatch_args(assignments[key], active)
                               for key in {r["assignment"] for r in active.values()
@@ -326,6 +411,7 @@ def main():
             ("refresh", "replan after new facts or a change of subject"),
             ("assign", "reserve decisions and produce dispatch arguments"),
             ("record", "bind independent review and a controller receipt"),
+            ("checkpoint", "save an unfinished local decision without a verdict"),
             ("observe", "record a separate review of an unassigned local decision"),
             ("reopen", "invalidate a group and dependent decisions"),
             ("handoff", "export reviewed work for independent acceptance")):
@@ -340,6 +426,10 @@ def main():
             p.add_argument("--task", type=Path, required=name != "refresh")
             p.add_argument("--path", action="append", default=[])
         if name in ("start", "refresh"):
+            p.add_argument("--support", action="append", default=[], metavar="CONSUMER=PROVIDER",
+                           help="require current evidence for a premise of this decision")
+            p.add_argument("--watch", action="append", default=[], metavar="SKILL=FILE",
+                           help="recheck a declared local input before reusing a review")
             p.add_argument("--policy", type=Path, required=name == "start")
             p.add_argument("--requirements", type=Path)
             p.add_argument("--signal", type=Path)
@@ -352,7 +442,9 @@ def main():
         if name == "assign":
             p.add_argument("--worker", required=True)
             p.add_argument("--skill", action="append", required=True)
-        if name in ("observe", "reopen"):
+        if name == "checkpoint":
+            p.add_argument("--next", required=True, help="next check to perform, never an approval")
+        if name in ("observe", "reopen", "checkpoint"):
             p.add_argument("--skill", required=True)
         if name in ("observe", "record"):
             p.add_argument("--reviewer", required=True)

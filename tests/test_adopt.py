@@ -43,6 +43,24 @@ class AdoptionTests(unittest.TestCase):
         self.assertEqual(completed.returncode, code, (args, completed.stderr))
         return completed
 
+    def test_codex_only_respects_personal_and_project_scope(self):
+        self.c.write_text("Keep project instructions.")
+        self.cli("apply", "--codex-only")
+        self.assertEqual(self.c.read_text(), "Keep project instructions.")
+        self.assertIn(self.rule.read_bytes(), self.a.read_bytes())
+        self.cli("remove", "--codex-only")
+        self.assertFalse(self.a.exists())
+        self.env["CLAUDE_CONFIG_DIR"] = str(self.c)
+        override = self.home / ".codex" / "AGENTS.override.md"
+        override.parent.mkdir()
+        override.write_text("Custom instruction.")
+        self.cli("apply", "--codex-only", personal=True)
+        self.assertIn(self.rule.read_bytes(), override.read_bytes())
+        self.cli("check", "--codex-only", personal=True)
+        self.cli("remove", "--codex-only", personal=True)
+        self.assertEqual(override.read_text(), "Custom instruction.")
+        self.assertEqual(self.c.read_text(), "Keep project instructions.")
+
     def test_default_preview_then_install_and_remove(self):
         """A fresh project starts unchanged and can be reverted without leaving synthetic instruction files."""
         preview = self.cli()

@@ -29,7 +29,9 @@
         "agreement breaks down",
         "phase synchronization",
         "population fragmentation",
-        "group accuracy by deadline"
+        "group accuracy by deadline",
+        "unanimous answers",
+        "reach unanimity"
       ],
       "exclude": "A lineage study asks which group displaced another.",
       "instead": [
@@ -87,7 +89,9 @@
         "contact order",
         "temporal reachability",
         "temporal path",
-        "chronological reachability"
+        "chronological reachability",
+        "message reach",
+        "time respecting path"
       ],
       "exclude": "Whether a recipient changes state after contact depends on the local update rule.",
       "instead": [
@@ -180,7 +184,9 @@
         "Markov chain recurrence",
         "absorption time",
         "stationary distribution",
-        "periodic closed classes"
+        "periodic closed classes",
+        "approach equilibrium",
+        "converge to equilibrium"
       ],
       "exclude": "A finite-horizon check asks whether failure occurs by a deadline.",
       "instead": [
@@ -281,7 +287,15 @@
         "mixed versions",
         "old records fail to load",
         "event schema change",
-        "rollback reader"
+        "rollback reader",
+        "older app",
+        "older client",
+        "previous version",
+        "legacy consumer",
+        "old reader",
+        "backwards compatible",
+        "read after rollback",
+        "decode new records"
       ],
       "exclude": "Scheduling the retirement of an old endpoint is a migration decision.",
       "instead": [
@@ -781,7 +795,12 @@
         "repeated interim analyses",
         "optional stopping",
         "repeated looks",
-        "false discoveries"
+        "false discoveries",
+        "Bonferroni correction",
+        "significance threshold",
+        "family error",
+        "simultaneous tests",
+        "multiple hypotheses"
       ],
       "exclude": "Estimating the size of a single prespecified effect is an evidence analysis.",
       "instead": [
@@ -879,7 +898,9 @@
         "nominal closed-loop stability",
         "delayed sensor feedback",
         "pole placement",
-        "design a controller"
+        "design a controller",
+        "one step response",
+        "closed loop gain"
       ],
       "exclude": "Worst-case limits for a fixed controller under disturbances require a robustness check.",
       "instead": [
@@ -904,7 +925,12 @@
         "caller error handling",
         "API recovery semantics",
         "API contract",
-        "compatibility boundary"
+        "compatibility boundary",
+        "design an export",
+        "request time",
+        "which filter",
+        "caller contract",
+        "selected filter"
       ],
       "exclude": "A compatibility review asks which older readers can still consume the result.",
       "instead": [
@@ -954,7 +980,12 @@
         "choose sampling units",
         "distinguish competing hypotheses",
         "study stopping rules",
-        "target precision"
+        "target precision",
+        "plan an experiment",
+        "experimental design",
+        "study design",
+        "design a trial",
+        "how to test a hypothesis"
       ],
       "exclude": "Deciding which open question deserves investigation comes before experimental design.",
       "instead": [
@@ -1071,7 +1102,14 @@
         "first use",
         "user confusion",
         "navigation labels",
-        "help users recover"
+        "help users recover",
+        "keyboard navigation",
+        "keyboard users",
+        "tab order",
+        "screen reader",
+        "keyboard focus",
+        "form layout",
+        "unreachable controls"
       ],
       "exclude": "Renaming a field in a machine-only API is an interface decision.",
       "instead": [
@@ -1157,7 +1195,15 @@
         "find the first divergence",
         "explain a stalled profile",
         "trace a failing request",
-        "isolate the root cause"
+        "isolate the root cause",
+        "scrolling stall",
+        "first broken step",
+        "reproduce a crash",
+        "timed out",
+        "time out",
+        "keeps failing",
+        "unexpected crash",
+        "stack trace"
       ],
       "exclude": "Separating independent faults from interactions calls for controlled substitutions.",
       "instead": [
@@ -1246,7 +1292,11 @@
         "delegated access",
         "revoked privileges",
         "tenant isolation",
-        "queued job authorization"
+        "queued job authorization",
+        "on behalf of",
+        "permission to act",
+        "grant expires",
+        "allowed requests"
       ],
       "exclude": "A disclosure review asks what a recipient can infer from a response.",
       "instead": [
@@ -1297,7 +1347,10 @@
         "point in time restore",
         "replication lag",
         "index scan",
-        "database migration"
+        "database migration",
+        "vector search",
+        "database index",
+        "query planner"
       ],
       "exclude": "Choosing which service owns a record can leave the database design unchanged.",
       "instead": [
@@ -1368,7 +1421,10 @@
         "gains from tool use",
         "reasoning with retries",
         "best-of-N selection",
-        "search budget confound"
+        "search budget confound",
+        "model plans better",
+        "model itself",
+        "tools versus model"
       ],
       "exclude": "Whether a grader rewards incorrect answers concerns the validity of the benchmark.",
       "instead": [
@@ -1449,7 +1505,10 @@
         "proof term",
         "formal statement",
         "trusted kernel",
-        "theorem assumptions"
+        "theorem assumptions",
+        "replay this proof",
+        "verify this proof",
+        "proof checker"
       ],
       "exclude": "Finding a mathematical argument for an open conjecture is a theory development task.",
       "instead": [
@@ -1549,7 +1608,19 @@
         "changing the outcome",
         "assignment bias",
         "natural experiment",
-        "causal impact"
+        "causal impact",
+        "randomized invitations",
+        "randomized encouragement",
+        "encouragement design",
+        "complier average",
+        "invitation effect",
+        "invitation randomized",
+        "attended if invited",
+        "encouragement effect",
+        "intervention effect",
+        "intervention cause",
+        "causal effect",
+        "effect of attending"
       ],
       "exclude": "Evaluating a policy that adapts to past actions requires a trajectory model.",
       "instead": [
@@ -1784,7 +1855,12 @@
         "elapsed time",
         "work per second",
         "timing comparison",
-        "before and after measurements"
+        "before and after measurements",
+        "median time",
+        "cold start",
+        "cold cache",
+        "benchmark duration",
+        "energy per job"
       ],
       "exclude": "Sizing a service to sustain a target load is a capacity decision.",
       "instead": [
@@ -2109,7 +2185,9 @@
         "uniform estimate across scales",
         "vanishing denominator",
         "volume-dependent error",
-        "rate for a family of systems"
+        "rate for a family of systems",
+        "bounded ratio",
+        "independent of refinement"
       ],
       "exclude": "Fitting a rate to measured learning curves is an extrapolation question.",
       "instead": [
@@ -2154,6 +2232,7 @@
         "live_grade.py",
         "live_trials.py",
         "route_trials.py",
+        "solo_cases.py",
         "summarize_trials.py",
         "swarm_case.py",
         "trial_cases.py"
@@ -2196,7 +2275,11 @@
         "import manifest",
         "source revision",
         "exactly once",
-        "missing from archive"
+        "missing from archive",
+        "source completeness",
+        "complete import",
+        "missing rows",
+        "duplicate rows"
       ],
       "exclude": "A stale projection with complete inputs calls for checking recomputation.",
       "instead": [
@@ -2307,7 +2390,12 @@
         "regenerate a paper figure",
         "independent reimplementation",
         "conflicting replication results",
-        "replay a scientific analysis"
+        "replay a scientific analysis",
+        "results reproducible",
+        "reproduce results",
+        "reproducible study",
+        "replicate a study",
+        "reproducibility"
       ],
       "exclude": "Interpreting uncertainty in an existing effect estimate is a statistical inference task.",
       "instead": [
@@ -2421,7 +2509,9 @@
         "new environments",
         "distribution change",
         "out of sample robustness",
-        "new combinations"
+        "new combinations",
+        "combine familiar parts",
+        "unseen combinations"
       ],
       "exclude": "Deriving a sample complexity bound is a learning theory question.",
       "instead": [
@@ -2626,7 +2716,10 @@
         "test mirrors implementation",
         "independent test oracle",
         "mutation survives",
-        "refactor breaks tests"
+        "refactor breaks tests",
+        "regression test",
+        "valid alternative output",
+        "false rejection"
       ],
       "exclude": "Checking delivery through the deployed product is an end-to-end exercise.",
       "instead": [
@@ -2646,7 +2739,9 @@
         "phase transition or crossover",
         "hysteresis under reverse sweeps",
         "threshold sharpens with size",
-        "metastable states"
+        "metastable states",
+        "singular transition",
+        "thermodynamic singularity"
       ],
       "exclude": "Predicting model accuracy at larger training budgets is a learning curve question.",
       "instead": [
@@ -2982,7 +3077,10 @@
         "stale read after publication",
         "memory barrier",
         "release acquire",
-        "atomic flag"
+        "atomic flag",
+        "thread payload",
+        "thread visibility",
+        "relaxed load"
       ],
       "exclude": "Checking whether a buffer outlives its owner is a lifetime question.",
       "instead": [
@@ -3130,7 +3228,10 @@
         "coverage of finite domain",
         "enumerate every case",
         "disjoint shards",
-        "cover all assignments"
+        "cover all assignments",
+        "covered every case",
+        "cover every required case",
+        "missed combinations"
       ],
       "exclude": "Checking one constraint encoding for satisfiability is a feasibility task.",
       "instead": [
@@ -3193,7 +3294,10 @@
         "cache correctness",
         "invalidation after edits",
         "stale after update",
-        "dependency missing from cache key"
+        "dependency missing from cache key",
+        "running totals",
+        "partial rebuild",
+        "cached results"
       ],
       "exclude": "Missing inputs in the original feed call for an inventory comparison.",
       "instead": [
@@ -3216,7 +3320,11 @@
         "public API readback",
         "save button did nothing",
         "recipient never got the message",
-        "real product walkthrough"
+        "real product walkthrough",
+        "save journey",
+        "reopen saved",
+        "after reload",
+        "end to end test"
       ],
       "exclude": "Judging whether a regression test catches a missing effect concerns test design.",
       "instead": [
@@ -3318,7 +3426,9 @@
         "control under partial observation",
         "requisite variety",
         "same reading needs conflicting actions",
-        "regulation feasibility"
+        "regulation feasibility",
+        "successful action",
+        "sensor ambiguity"
       ],
       "exclude": "Checking disturbance limits for one specified controller is a robustness decision.",
       "instead": [
@@ -3342,7 +3452,9 @@
         "actuator saturation",
         "worst-case feedback delay",
         "robust invariant set",
-        "controller safety margin"
+        "controller safety margin",
+        "allowed errors",
+        "worst case disturbances"
       ],
       "exclude": "Choosing a new feedback gain is a controller design task.",
       "instead": [
@@ -3662,6 +3774,10 @@
     "joint-theory": {
       "skill": "integrate-formal-theories",
       "question": "Do multiple formal modules need one joint instantiation?"
+    },
+    "compatibility-review": {
+      "skill": "assess-impact",
+      "question": "Is the decision whether existing consumers can still read or use a changed output?"
     }
   },
   "companions": [

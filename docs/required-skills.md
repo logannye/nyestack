@@ -17,6 +17,10 @@ For your own defaults use `--personal` instead of `--root .`. Preview, apply, ch
 
 After a skills update, repeat the preview, apply and check at each adopted scope you manage. In a fresh session, check the effective rule and run an [unhinted routing exercise](../tests/routing/README.md). Check for overlapping personal and project instructions. The adopter updates its own intact block and preserves surrounding text. To restore the earlier rule, preview and apply the previous trusted release's template with its adopter.
 
+### Codex alone
+
+Add `--codex-only` to preview, apply, check or remove to manage only the Codex instruction files, including an active override. This option skips the Claude instruction targets. A shared project AGENTS.md can still be referenced from another client. Use [single-agent routing](../skills/engineering-mode/references/decision-routing.md#one-codex-agent) for direct work. A local review cannot bypass protected checks or required delivery.
+
 ## At worker dispatch
 
 For mixed assignments use the [decision planner](../skills/engineering-mode/references/decision-routing.md) before dispatch. Run `route.py plan` with the trusted task, policy, write paths and confirmed facts. Pass file observations separately through `--signal`. Resolve open questions and pass the plan’s `gate_args` array directly as arguments with the same inputs. Recommendations are for inspection. Retain earlier requirements and recheck the policy against the actual changes at acceptance.

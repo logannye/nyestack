@@ -2,6 +2,37 @@
 
 Use a session when decisions span workers, interruptions or changes of evidence. Keep a clear one-step task on its direct guide. The [planner](decision-routing.md) remains available for a single read. A session runs when the controller calls it. There is no background process.
 
+## Resume one agent's work
+
+Use a private controller directory outside the checkout. The example assumes a trusted project policy at `.nyestack/skill-policy.json`, a clean Git checkout and a global installation. For a dirty tree or external inputs use a digest of a frozen input manifest covering the actual task. Use separate scopes when one guide reviews multiple independent subjects.
+
+```sh
+session="$HOME/.agents/skills/engineering-mode/scripts/session.py"
+private=$(mktemp -d)
+db="$private/review.db"
+printf '%s\n' "Verify the cached estimate before assessing the paper claim." > "$private/task"
+printf '%s\n' "snapshot-1" > "$private/source"
+subject=$(git rev-parse 'HEAD^{tree}')
+python3 -IB "$session" start --db "$db" --owner lead --stage work --subject "$subject" \
+  --task "$private/task" --policy "$PWD/.nyestack/skill-policy.json" \
+  --require verify-incremental-computation --require audit-paper-claims \
+  --support audit-paper-claims=verify-incremental-computation \
+  --watch "verify-incremental-computation=$private/source" > "$private/start.json"
+token=$(python3 -IB -c 'import json,sys; print(json.load(sys.stdin)["token"])' < "$private/start.json")
+python3 -IB "$session" checkpoint --db "$db" --expect "$token" \
+  --skill verify-incremental-computation --next "Compare cached rows with an independent rebuild."
+python3 -IB "$session" status --db "$db"
+```
+
+Read `issues` first. Check the current subject and stage independently. On a change use `refresh` with the current subject and any new requirements. Review `ready`, `waiting`, `next_checks` and `checkpoints`. A checkpoint is only an unfinished note. It cannot satisfy a review, override a failed verdict or grant rights. Keep sensitive information out of notes and paths. No effect is retried on resume. Reconcile uncertain operations at their destination first.
+
+- Repeat `--support CONSUMER=PROVIDER` at start or refresh for each real dependency. Both decisions must be active. Cycles are rejected. The provider must pass before the consumer. Reopening a premise also reopens its downstream decisions.
+- Repeat `--watch SKILL=FILE` for relevant local files. Use regular files on trusted storage. The session hashes bytes when checkpointing, assigning and observing a local review. It checks those pins on resume and handoff. Replace the example snapshot with an actual source manifest or immutable input. The controller cannot establish a manifest's completeness, continuous stability or the provenance of a review. Keep inputs frozen through observation and acceptance.
+- To exercise drift, change the synthetic source with `printf '%s\n' "snapshot-2" > "$private/source"` and rerun status. Expect `inputs_unchanged` to be false and the old next step to be withheld. A changed reviewed input blocks handoff. Read the new token, then use `reopen --skill NAME --reason TEXT` for the stale provider and repeat affected reviews. A new plan retires prior progress notes. Reopening also clears the displayed notes. History retains earlier entries.
+- A single agent can collect evidence from an independent checker. Its own assertion cannot substitute for independent review or a required delivery receipt. Leave that decision open until the actual observer is available.
+
+Sessions using support or watched inputs write version 2 plans. Updated readers accept version 1. Older readers reject version 2 and cannot interpret checkpoint events. Upgrade readers first. For rollback preserve the original database and matching tools, reconcile outstanding effects and start a fresh scope. Never translate a progress note or an older review without its inputs into a pass.
+
 ## Start from a known subject
 
 One integration owner controls a private local directory outside worker access. Keep the database, frozen assignments, policy, independent observations and receipts there. Use one session per scope. If two independent components each need their own review of the same decision, give them separate sessions and check their combined behavior at integration.

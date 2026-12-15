@@ -57,7 +57,10 @@ def version(exe):
     return subprocess.check_output([exe, "--version"], text=True, timeout=15, env=CLIENTS["environment"]()).strip()
 
 
-def suite(seed):
+def suite(seed, profile="standard"):
+    if profile == "solo":
+        return run_path(str(HERE / "solo_cases.py"))["generate"](seed)
+    require(profile == "standard", "Use standard or solo.")
     cases = generate(seed) + [SWARM["generate"](seed)]
     named = deepcopy(next(c for c in cases if c["id"] == "systems"))
     named.update(id="systems-named", variant="named")
@@ -66,15 +69,18 @@ def suite(seed):
     return [*cases, named]
 
 
-def freeze(directory, seed, revision, clients):
+def freeze(directory, seed, revision, clients, profile="standard"):
     guides = inventory(ROOT)
-    cases = suite(seed)
+    cases = suite(seed, profile)
     require(clients and all(c in ("codex", "claude") for c in clients), "Specify a live client.")
     plan = dict(version=1, revision=revision, seed=seed, guides=guides, clients=clients,
                 python=platform.python_version(), tools=tools(), cases=cases,
                 limits=dict(seconds_per_worker=150, calls_per_worker=20, attempts=1,
                             concurrent_workers=1, claude_usd_per_worker=1),
                 decision="Require all natural cases with complete, selective, timely work and correct outcomes.")
+    if profile == "solo":
+        plan["profile"] = profile
+        plan["limits"]["seconds_per_worker"] = 90
     for case in cases:
         GRADE["build"](case, guides, revision, case["id"])
     directory.mkdir(mode=0o700)
@@ -87,7 +93,7 @@ def load(directory, seal):
     require(digest(plan) == seal, "Plan differs from the external seal. Restore the controller copy.")
     require(plan["version"] == 1 and plan["tools"] == tools(), "Restore the frozen controller and routing version.")
     require(plan["guides"] == inventory(ROOT), "Restore the frozen guide inventory.")
-    require(plan["cases"] == suite(plan["seed"]), "Generated cases changed. Restore the original environment.")
+    require(plan["cases"] == suite(plan["seed"], plan.get("profile", "standard")), "Generated cases changed. Restore the original environment.")
     return plan
 
 
@@ -148,6 +154,8 @@ def run(directory, seal, plan, client, launch=CLIENTS["run"]):
 
 def report(directory, seal, plan):
     summary = dict(seal=seal, revision=plan["revision"], arms={})
+    if "profile" in plan:
+        summary["profile"] = plan["profile"]
     for client, config in plan["clients"].items():
         cases, jobs = {}, {}
         for case, job, packet in workers(plan, client):
@@ -185,6 +193,8 @@ def main():
         if cmd == "freeze":
             p.add_argument("--revision", required=True)
             p.add_argument("--seed", type=int)
+            p.add_argument("--profile", choices=("standard", "solo"), default="standard",
+                           help="solo runs 48 serial single-agent diagnostics with no delegation")
             for name in ("codex", "claude"):
                 p.add_argument("--" + name, type=Path, help="trusted native executable")
                 p.add_argument("--" + name + "-model")
@@ -205,7 +215,8 @@ def main():
                 if exe:
                     require(model, "Pin each enrolled model with its client model option.")
                     clients[name] = dict(exe=str(exe.absolute()), name=name, model=model, version=version(exe))
-            print(freeze(root, args.seed if args.seed is not None else secrets.randbits(64), args.revision, clients))
+            print(freeze(root, args.seed if args.seed is not None else secrets.randbits(64), args.revision, clients,
+                         args.profile))
         else:
             plan = load(root, args.seal)
             if args.command == "run":

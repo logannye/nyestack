@@ -19,6 +19,14 @@ The operational question is whether these workers can handle the selected decisi
 
 These are six natural cases, nine natural decisions and one two-decision diagnostic. Each client gets nine processes including both builders and the lead. The control and the two members of a matched pair do not represent independent specialist families. A fresh seed provides unseen values under public templates. Do not call this a blinded sample of all engineering work.
 
+## Single-agent diagnostic
+
+For the Codex-only screen, add `--profile solo --seed 1297` to the freeze command below, omit the Claude options and run only the Codex arm. Use a fresh directory for each configuration. Check the frozen revision, model, client, guide hashes and roster before running. The run uses the signed-in subscription. Each of 48 serial assignments receives one fresh process, one attempt, at most 20 tool calls and a 90 second timeout. No delegation is involved. Resume only an unattempted assignment after reconciling interruptions.
+
+The 24 pairs cover small tasks, package boundaries, user-facing behavior, persistent services, empirical research and formal claims. Each category has eight synthetic requests. Six ordinary tasks need no guide. The other 42 require a specific specialist before the intermediate calculation. Score the first submitted integer check and boolean decision separately. A successful response without the timely guide fails the application criterion. The strict screen requires all 48. Keep counts, extra loads and missing observations visible even if the screen fails.
+
+The seed varies order only. These public cases are development diagnostics. They use short records in the prompt and a restricted local protocol. They cannot establish performance on unseen repositories, unrestricted tools, long-session recovery or reduced supervision. Use the standard profile separately for staged facts and a named diagnostic.
+
 ## Freeze a roster
 
 Use Python 3 with the complete installed stack. Set `codex_bin` and `claude_bin` to the trusted native executables and set the two model variables to available model IDs. For one client omit both options for the other one. Record any aliases and service-side uncertainty. A freeze checks versions and binds the guide hashes, routing scripts, scoring code, role sequence, case instances, prompts, limits and declared revision. It never inspects private credentials.

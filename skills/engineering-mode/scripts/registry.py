@@ -19,6 +19,52 @@ CORE = {"when", "evidence", "distinguish"}
 RECHECK = "python3 -IB skills/engineering-mode/scripts/registry.py check"
 
 
+VIEWS = {
+    "Direction and coordination": (
+        "Choose and delegate work",
+        "Maintain the product and the team",
+    ),
+    "Product and implementation": (
+        "Design the change",
+        "Build and integrate",
+        "Draw, render and interact with a model",
+    ),
+    "Systems and assurance": (
+        "Check low-level behavior",
+        "Verify and review",
+        "Carry a guarantee from design into production",
+    ),
+    "Operations and applications": (
+        "Operate a production service",
+        "Build assessments, benchmarks, and simulations",
+        "Build with System One models",
+    ),
+    "Study design and publication": (
+        "Conduct scientific research",
+        "Review and publish research",
+    ),
+    "Learning and empirical inference": (
+        "Investigate machine learning results",
+        "Choose and evaluate learning methods",
+    ),
+    "Mathematics, physical and complex systems": (
+        "Develop and test mathematical results",
+        "Formal physics",
+        "Verify a scientific result",
+        "Study feedback and regulation",
+        "Study interacting systems",
+        "Investigate interconnection and resilience",
+        "Investigate adaptation and incentives",
+        "Investigate organization across scales",
+    ),
+}
+SYSTEM_CHECKS = {
+    "verify-memory-safety", "verify-atomics", "verify-failure-atomicity", "enforce-authority",
+    "protect-data-flow", "design-algorithms", "verify-numerics", "optimize-kernels",
+    "reconcile-data", "verify-incremental-computation",
+}
+
+
 def ensure(ok, location, remedy):
     if not ok:
         raise ValueError(f"NYE-ROUTE-001 {FILE.name}/{location}: {remedy}. Recheck with {RECHECK}")
@@ -80,6 +126,9 @@ def validate(data):
                "use other current specialists for nearby decisions")
         ensure(all(re.fullmatch(r"[A-Za-z0-9_-]+\.py", p) for p in row["assets"]), loc + "/assets",
                "use plain Python file names relative to the specialist scripts folder")
+    families = [family for group in VIEWS.values() for family in group]
+    ensure(len(set(families)) == len(families) and set(families) == {r["family"] for r in rows.values()},
+           "decisions/family", "map each family once in VIEWS so catalog can find every guide")
     for key, row in facts.items():
         fields(row, {"skill", "question"}, f"facts/{key}")
         ensure(NAME.fullmatch(key) and text(row["question"]) and
@@ -152,9 +201,8 @@ def render(data):
     index = {name: {k: v for k, v in row.items() if k in CORE} for name, row in rows.items()}
     groups = []
     for title, members in data["startup"].items():
-        entries = [f"`{name}` for {rows[name]['cue']}" for name in members]
-        label = title if title.startswith("ML ") else title.lower()
-        groups.append(f"- For {label}, use " + ", ".join(entries[:-1]) + " and " + entries[-1] + ".")
+        entries = [f"{rows[name]['cue']} → `{name}`" for name in members]
+        groups.append(f"- **{title}** — " + " · ".join(entries))
     policy = (REF / "routing-policy.md").read_text(encoding="utf-8")
     ensure(policy.count("{{discovery}}") == 1, "startup", "restore the single {{discovery}} slot in routing-policy.md")
     return {INDEX: json.dumps(index, indent=2, ensure_ascii=False) + "\n",

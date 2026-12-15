@@ -13,6 +13,20 @@ from the page and check that it contains the rows shown by the current filter.
 
 `engineering-mode` picks the skills that fit the job. When you already know what you need, you can go straight to a specialist. For example, ask `$verify-journey` to check an export someone has already built.
 
+## Use one Codex agent across projects
+
+After installing the library, preview the [personal instructions](docs/required-skills.md). Use the following commands to manage Codex alone. Review the preview before applying. Start a fresh session afterward.
+
+```sh
+scripts="$HOME/.agents/skills/engineering-mode/scripts"
+python3 -IB "$scripts/adopt.py" preview --personal --codex-only
+python3 -IB "$scripts/adopt.py" apply --personal --codex-only
+python3 -IB "$scripts/adopt.py" check --personal --codex-only
+python3 -IB "$scripts/route.py" catalog
+```
+
+Ask a normal question like “Could an older app still open these exports?” The [single-agent walkthrough](skills/engineering-mode/references/decision-routing.md#one-codex-agent) shows how to go from a suggestion to a full procedure, use the bundled checkers and tell when a claim must stay open. For a long investigation, [save the next check and track its inputs](skills/engineering-mode/references/route-sessions.md#resume-one-agents-work). Use the [48-case diagnostic](skills/qualify-agent-workflows/references/live-qualification.md#single-agent-diagnostic) to test one Codex configuration at a time.
+
 ## Let the agent discover the right skills
 
 Adopt the [shared project or personal instructions](docs/required-skills.md) to use ordinary requests. Ask “Which build should we keep based on these timings?” and the agent can go straight to `measure-performance`. If the question is how many requests the current service can sustain, use `map-service-capacity`. If you need to decide whether search and index rebuilds should share a worker pool, use `architect-systems`. To check whether a rebuild can overwrite newer data, use `engineer-databases`. If users are already exposed and the decision is whether to expand the rollout, use `evaluate-canary`. Proofreading a sentence about throughput needs none of these.

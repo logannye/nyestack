@@ -8,7 +8,10 @@ import tempfile
 import unittest
 
 
-SCRIPT = Path(__file__).resolve().parents[2] / "skills/engineering-mode/scripts/session.py"
+SKILLS = Path(__file__).resolve().parents[2] / "skills"
+if len(sys.argv) == 3 and sys.argv[1] == "--skills":
+    SKILLS = Path(sys.argv[2]).resolve()
+SCRIPT = SKILLS / "engineering-mode/scripts/session.py"
 API = "design-interface"
 IMPACT = "assess-impact"
 MIGRATE = "migrate-interface"
@@ -136,6 +139,63 @@ class RouteSession(unittest.TestCase):
         self.assertEqual(self.handoff()["pending"], [])
         self.assertEqual([e["verdict"] for e in self.cli("history")["events"] if "verdict" in e], ["fail", "pass"])
 
+    def test_checkpoint_input_drift_and_transitive_support_on_resume(self):
+        source, estimate, sentence = "verify-incremental-computation", "analyze-research-evidence", "audit-paper-claims"
+        inputs = self.root / "snapshot = historical"
+        inputs.write_text("first correction")
+        state = self.start("--require", source, "--require", estimate, "--require", sentence, "--require", API,
+                           "--support", f"{estimate}={source}", "--watch", f"{source}={inputs}")
+        self.assertEqual(state["waiting"][estimate], [source])
+        self.assertEqual(state["waiting"][sentence], [estimate])
+        self.assertIn(source, state["next_checks"])
+        self.observe(estimate, reject=True)
+        before = self.token
+        self.cli("checkpoint", "--skill", source, "--next", "Rebuild from the historical snapshot.")
+        self.cli("checkpoint", "--skill", source, "--next", "Stale replacement", token=before, reject=True)
+        resumed = self.cli("status")
+        self.assertIn(source, resumed["pending"])
+        self.assertTrue(resumed["checkpoints"][source]["inputs_unchanged"])
+        self.handoff(reject=True)
+        inputs.write_text("another correction")
+        note = self.cli("status")["checkpoints"][source]
+        self.assertFalse(note["inputs_unchanged"])
+        self.assertNotIn("historical", note["next_check"])
+        for skill in (source, estimate, sentence, API):
+            self.observe(skill)
+        self.assertEqual(self.handoff()["pending"], [])
+        inputs.write_text("late revision with same rounded result")
+        self.assertIn("Watched input changed", self.handoff(reject=True))
+        self.assertEqual(self.cli("status")["ready"], [])
+        refreshed = self.cli("reopen", "--skill", source, "--reason", "late revision")
+        self.assertCountEqual(refreshed["pending"], [source, estimate, sentence])
+        self.assertEqual(refreshed["roster"][API]["status"], "pass")
+        self.assertEqual(refreshed["ready"], [source])
+        for skill in (source, estimate, sentence):
+            self.observe(skill)
+        self.handoff()
+        inputs.unlink()
+        self.assertTrue(self.cli("status")["issues"])
+        self.handoff(reject=True)
+
+    def test_support_cannot_silently_drop_an_obligation(self):
+        self.task.write_text("Use assess-impact.")
+        self.start("--require", GATE, "--support", f"{GATE}={IMPACT}")
+        self.task.write_text("Review the data.")
+        new = self.cli("refresh", "--reason", "edited request")
+        self.assertIn(IMPACT, new["required"])
+        self.assertEqual(new["waiting"][GATE], [IMPACT])
+        for edge in (f"{IMPACT}={GATE}", f"{GATE}={GATE}", f"{GATE}=unknown", "invalid"):
+            self.cli("refresh", "--reason", "bad support", "--support", edge, reject=True)
+        self.assertEqual(self.cli("status")["event_count"], 2)
+
+    def test_failed_notes_and_overwriting_an_observation(self):
+        self.start("--require", API, "--watch", f"{API}={self.task}")
+        self.cli("checkpoint", "--skill", API, "--next", " ", reject=True)
+        self.cli("checkpoint", "--skill", PERF, "--next", "not in scope", reject=True)
+        self.observe(API)
+        self.cli("checkpoint", "--skill", API, "--next", "new work", reject=True)
+        self.assertFalse(self.handoff()["pending"])
+
     def test_changed_report_policy_and_stage(self):
         report = self.root / "requirements.json"
         packet = {"scope": "a" * 64, "required": [API], "reasons": {API: {}}}
@@ -161,4 +221,4 @@ class RouteSession(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main()
+    unittest.main(argv=[sys.argv[0]] if sys.argv[1:2] == ["--skills"] else None)

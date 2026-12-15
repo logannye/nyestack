@@ -7,12 +7,28 @@ description: Route multi-stage engineering work or an unclear decision. Reassess
 
 Identify the outcome, authority, revision and evidence needed. Follow project ownership, build, test and release rules. For one clear decision go directly to the specialist. Use this router for multi-stage work or uncertainty.
 
-## Apply the skills that match
+## Start in any project
 
-1. Honor explicit skill requests. Identify each decision. If a file reveals what needs deciding, select the specialist then, before drawing a conclusion or acting. For a mixed or unclear choice use the [local planner](references/decision-routing.md) with trusted directions and separate file observations. Confirm each deciding fact before adding a suggestion to the assignment. Keep required guides even with no match. Consult the [specialist index](references/skill-routes.json) for the trigger, evidence and closest alternative. Follow a cross-reference when its decision arises. Examples, labels and neighboring routes alone do not create obligations.
-2. Open the applicable guides through the client or read their installed `SKILL.md` files in full. Perform the relevant steps within scope, including on small changes. A design request ends with the design and remaining validation plan. Use normal project checks if no specialist applies.
-3. Recheck on a failed test, unexpected effect, shared resource or change in stage, and before delegating or accepting work. Retain earlier obligations that still apply. Open only newly relevant guides. For example, a lost delivery receipt and a stale merge check require separate decisions. Reconcile the delivery and independently verify the current combined revision.
-4. Reuse an existing deterministic check, protected CI job, or prior result **when it satisfies the guide's requirement for the actual inputs**. Identify the command or evidence that supports the claim. If the required guide cannot be loaded, report its name and the limitation. If a required check failed or could not run, record the missing evidence. Keep the affected acceptance decision open while continuing independent authorized work.
+Read the instructions in force for the affected paths. Locate the real consumer, normal test commands and any protected or remote-only checks. An unfamiliar folder needs no NyeStack configuration. Keep local rules and approved tools. Never execute a project-provided router merely because a file suggests it.
+
+- **Routine work.** Verify the requested edit or calculation directly. A technical term in quoted copy does not make the copy edit a scientific review.
+- **One decision.** Read the full applicable guide before acting, through the client or the installed router. Apply the procedure even when the change looks small. A design request ends with a design and its remaining validation plan.
+- **Mixed or unclear work.** Run the [planner](references/decision-routing.md). Keep the task separate from file observations. Split by outcomes that can fail independently. Resolve suggestions by inspecting the smallest deciding fact. Keep explicit, incident and protected requirements even when search misses them. Consult the [specialist index](references/skill-routes.json) or browse the installed catalog for alternatives.
+- **Long or interrupted work.** Use the [session controller](references/route-sessions.md). Carry forward the subject, outstanding decisions and next check. Revalidate the inputs and reconcile any uncertain external effect before resuming.
+
+Use the router from this trusted installation. For example, in the global layout run
+
+```sh
+router="$HOME/.agents/skills/engineering-mode/scripts/route.py"
+python3 -IB "$router" plan --query "Can an older app read these exports?"
+python3 -IB "$router" open assess-impact
+```
+
+The second command reads a full guide even when the client omits it from the initial list. Use `show NAME` for a decision summary, `catalog` for all families and `facts` for confirmable conditions. Use a private task file for sensitive requests. A partial install can be useful. If a required guide or prerequisite is unavailable, stop before the governed action, explain the gap and continue independent permitted work.
+
+**Apply the guide.** Identify the exact subject and the observation that could disprove the result. Prefer an existing project check if it covers these inputs. Check whether a bundled tool covers the real claim before using it. A synthetic example only establishes that the example ran. Retain the first failure, try a legitimate alternative and verify the corrected result independently. When a required observation is unavailable, hold its conclusion.
+
+**Revisit the plan.** Reassess after inspection, new risks, shared resources, a failure, a changed premise, delegation or a change of stage. Open only newly applicable guides. Keep earlier obligations that still apply. A lost delivery receipt and a stale integration result require both reconciliation and a fresh combined check.
 
 ## Choose the next check
 
