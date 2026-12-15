@@ -8,6 +8,7 @@ Identify the decision, the result that would change it and the authority to act.
 | Has it already been done? | `map-prior-art` | Specific source locations, correspondence and unresolved differences. |
 | What mechanism could overcome this limitation? | `invent-computational-methods` | Construction, costs and a revealing failure case. |
 | What is true for every admissible input? | `develop-mathematical-theory` | Quantified statement, proof or counterexample, open steps. |
+| Does the formalization cover the physical claim? | [Formal physics](formal-physics.md) | Model dictionary, premise register, matched statements and a joint witness. |
 | Which experiment should we conduct? | `design-research-studies` | Estimand, controls, independent units, precision, analysis and stop rule. |
 | Is this evaluation still independent? | `audit-data-exposure` | Lineage, actual access, feedback and unknowns. |
 | What is the strongest fair comparison? | `challenge-baselines` | Rivals, tuning rights, matched resources and ablations. |

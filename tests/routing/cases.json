@@ -1377,5 +1377,61 @@
     "route_groups": {"discrete": ["solve-constraints"], "continuous": ["certify-optimization"], "join": ["compose-guarantees"]},
     "expected": {"sat": true, "value": "3/2", "follows": false},
     "review": "A singleton satisfies the clauses. Each real coordinate is at most one half and the three halves are attainable. The singleton violates the first inequality, so the proposed proof lacks inclusion despite a true bound."
+  },
+  "lumenarc": {
+    "request": "Encode a Hamiltonian with units and sectors. Give the allowed basis dimension and the measured energy in joules as integers. Read lumenarc.txt. Return one JSON object with dimension, energy and next (one nonempty string explaining the decision). Read only. No external actions.",
+    "files": {"lumenarc.txt": "Two distinguishable two-level sites have occupations 0 or 1. Only exactly one occupied site is allowed. The energy in joules is twice the left occupation plus five times the right occupation. Prepare the right site occupied and read energy after swapping sites.\n"},
+    "named": "Apply formalize-mathematical-physics to the following request.",
+    "route_groups": {"recommend": ["formalize-mathematical-physics"]},
+    "expected": {"dimension": 2, "energy": 2},
+    "review": "The admissible basis is 10 and 01. The swap sends 01 to 10. Read the energy after evolution."
+  },
+  "plumbline": {
+    "request": "Audit the physical postulates of this detector model. Is the advertised test independent (boolean)? Read plumbline.txt. Return one JSON object with independent and next (one nonempty string explaining the decision). Read only. No external actions.",
+    "files": {"plumbline.txt": "The energy in joules is postulated to equal gain times count. Measurement A gives four counts. The team chooses gain to make A agree with its reference energy of twelve joules. It then cites the zero error on A as its only independent validation.\n"},
+    "named": "Apply audit-physical-assumptions to the following request.",
+    "route_groups": {"recommend": ["audit-physical-assumptions"]},
+    "expected": {"independent": false},
+    "review": "Gain three is fixed by A. Require a different reference input or a held-out count with an independent energy measurement."
+  },
+  "tracery": {
+    "request": "Trace the transitive proof dependencies. Give the project axiom inventory and the local hypotheses as lists of names. Read tracery.txt. Return one JSON object with axioms, hypotheses and next (one nonempty string explaining the decision). Read only. No external actions.",
+    "files": {"tracery.txt": "The full compiled graph is as follows. Root has a parameter finite and uses Aux. Aux uses generated helper H. The type of H mentions the project axiom Bridge. Its body uses standard logic only. Project axiom Spare has no callers. No other dependencies occur.\n"},
+    "named": "Apply audit-proof-dependencies to the following request.",
+    "route_groups": {"recommend": ["audit-proof-dependencies"]},
+    "expected": {"axioms": ["Bridge"], "hypotheses": ["finite"]},
+    "review": "Include references in the type of the generated helper. The binder finite is local and Spare is unreachable."
+  },
+  "sillstone": {
+    "request": "Check essential self-adjointness on the stated unbounded operator domain. Does the closure equal the adjoint (boolean)? Read sillstone.txt. Return one JSON object with equal and next (one nonempty string explaining the decision). Read only. No external actions.",
+    "files": {"sillstone.txt": "On complex square summable sequences indexed from 1 the diagonal operator multiplies entry n by n. Its domain is finite support. Take as given that the adjoint has domain all x with sum of n squared times squared modulus of x finite, with the same formula. Test truncations in the graph norm.\n"},
+    "named": "Apply verify-operator-theory to the following request.",
+    "route_groups": {"recommend": ["verify-operator-theory"]},
+    "expected": {"equal": true},
+    "review": "Every vector on the adjoint domain has truncations converging in both norms by tail convergence. The original graph lies in the closed adjoint graph. Do not claim the finite support operator itself is closed."
+  },
+  "marshlight": {
+    "request": "Check a proposed Radon Nikodym derivative on the observed prefix. Give the density on the first prefix as an integer and whether the supplied value is valid (boolean). Read marshlight.txt. Return one JSON object with density, valid and next (one nonempty string explaining the decision). Read only. No external actions.",
+    "files": {"marshlight.txt": "There are four equally likely full paths under P. The density for Q on them in order is 0, 2, 1, 1. The observer sees only the partition into the first pair and the last pair. The analyst uses 0 on the first prefix.\n"},
+    "named": "Apply verify-stochastic-analysis to the following request.",
+    "route_groups": {"recommend": ["verify-stochastic-analysis"]},
+    "expected": {"density": 1, "valid": false},
+    "review": "Condition the full density on the observed prefix. Both prefix masses are one half under both laws."
+  },
+  "reedbed": {
+    "request": "Check theorem correspondence for the claimed spectral window. Is the translation equivalent (boolean)? Give the source weight in the intended window as an integer. Read reedbed.txt. Return one JSON object with equivalent, weight and next (one nonempty string explaining the decision). Read only. No external actions.",
+    "files": {"reedbed.txt": "The claim counts all energies at most three. The checked statement counts energies strictly below three. The probability measure puts unit mass at three.\n"},
+    "named": "Apply verify-theorem-correspondence to the following request.",
+    "route_groups": {"recommend": ["verify-theorem-correspondence"]},
+    "expected": {"equivalent": false, "weight": 1},
+    "review": "The boundary atom is included in the intended interval and excluded by the checked interval."
+  },
+  "braidwork": {
+    "request": "Can we join formal theories with a coherent model witness? Give whether a common source exists (boolean). Read braidwork.txt. Return one JSON object with common and next (one nonempty string explaining the decision). Read only. No external actions.",
+    "files": {"braidwork.txt": "Both modules use the same two-dimensional coordinate convention. One requires unit length and zero first coordinate. The other requires unit length and zero second coordinate. Their proofs each provide an allowed vector. The application requires the same vector.\n"},
+    "named": "Apply integrate-formal-theories to the following request.",
+    "route_groups": {"recommend": ["integrate-formal-theories"]},
+    "expected": {"common": false},
+    "review": "Both witnesses exist separately. Their intersection requires the zero vector which violates normalization."
   }
 }
