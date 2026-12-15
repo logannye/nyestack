@@ -110,11 +110,12 @@ class Solo(unittest.TestCase):
         self.assertIn("registered", self.cli("open", "../engineering-mode", code=2))
 
     def test_rehearsal_entry_points(self):
-        for skill in ("verify-incremental-computation", "certify-optimization"):
+        for skill, script in [("verify-incremental-computation", "try_specialists.py"),
+                              ("certify-optimization", "science.py")]:
             row = json.loads(self.cli("show", skill))
             example = row["tool_notes"][0]["example"]
             self.assertEqual(example[:2], ["python3", "-IB"])
-            self.assertTrue(Path(example[2]).is_relative_to(ROOT))
+            self.assertTrue(Path(example[2]).samefile(SCRIPT.with_name(script)), example[2])
             result = json.loads(self.cli(*example[3:], script=example[2]))
             if skill == "certify-optimization":
                 self.assertEqual(result["status"], "verified")
