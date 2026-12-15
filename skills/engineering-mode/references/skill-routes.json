@@ -412,7 +412,7 @@
   "perform-symbolic-computation": {
     "when": "Establish an exact algebraic identity or elimination with explicit domain restrictions.",
     "evidence": "An independently expanded certificate, exceptional branch or separating point.",
-    "distinguish": "Use `discover-conjectures` for candidate patterns and `formalize-mathematics` for a logical derivation."
+    "distinguish": "Use `discover-conjectures` for candidate patterns and `formalize-mathematics` for a logical derivation. Use `verify-algebraic-algorithms` for turning the identity into a recursive cost bound."
   },
   "plan-delivery": {
     "distinguish": "Use `allocate-work` to select initiatives, then `coordinate-workers` when dispatching the selected work.",
@@ -437,7 +437,7 @@
   "prove-complexity-bounds": {
     "when": "A resource bound, optimality argument or hardness reduction must cover a class of algorithms.",
     "evidence": "Access model, cost and error budgets, matching strategy, obstruction and unresolved gap.",
-    "distinguish": "Use `design-algorithms` for an implementation choice and `apply-information-theory` for information in a transcript. Use `prove-uniform-bounds` to track dependence on a regulator."
+    "distinguish": "Use `verify-model-simulations` to change machines, `derive-amortized-bounds` for a sequence and `prove-communication-bounds` for split inputs. A single decision tree stays here. Use `design-algorithms` for implementation choices. Use `apply-information-theory` for transcript information and `prove-uniform-bounds` for dependence on a regulator. Check method limitations with `audit-proof-barriers`, gate classes with `prove-circuit-lower-bounds` and security games with `verify-cryptographic-reductions`."
   },
   "prove-uniform-bounds": {
     "when": "A single analytic estimate must hold as a cutoff, volume, resolution or other parameter varies.",
@@ -758,5 +758,200 @@
     "distinguish": "Use `evaluate-system-one-decisions` for the adjacent decision. Measuring wrong actions and review burden requires the decision guide.",
     "evidence": "A signal contract with units and revision, independent reference, boundary failures and measured quality in scope.",
     "when": "A System One reading needs validation in its own units, from probability or geometry to a ranked list or embedding."
+  },
+  "resolve-problem-status": {
+    "when": "Reconcile formulations, reported solutions and the exact remaining open cases.",
+    "evidence": "Dated sources, implication directions, parameter coverage, disputes and the residual question.",
+    "distinguish": "Check the novelty of a contribution against existing work with `map-prior-art`."
+  },
+  "plan-proof-reductions": {
+    "when": "Show which sets of intermediate lemmas suffice to prove a target.",
+    "evidence": "Conditional argument, alternative routes, shared leaves and remaining obligations.",
+    "distinguish": "Join already verified formal modules on one subject with `integrate-formal-theories`."
+  },
+  "map-formal-prerequisites": {
+    "when": "Locate the first missing definition, import or adapter for a theorem.",
+    "evidence": "Pinned import probe, elaborated types, conversions, side conditions and missing prerequisites.",
+    "distinguish": "Search tactics for an already stated leaf with fixed imports with `search-formal-proofs`."
+  },
+  "synthesize-auxiliary-lemmas": {
+    "when": "Invent an intermediate claim that repairs a blocked inference.",
+    "evidence": "Conditional parent step, legal instances, separating counterexample and outstanding lemma.",
+    "distinguish": "Search for a pattern when the proposed law itself is unknown with `discover-conjectures`."
+  },
+  "transfer-proof-methods": {
+    "when": "Transport a proof technique across domains and isolate its first obstruction.",
+    "evidence": "Object dictionary, translated inference, separating example and necessary repair.",
+    "distinguish": "Determine whether a published conclusion already implies the claim with `map-prior-art`."
+  },
+  "search-formal-proofs": {
+    "when": "Construct a replayable proof term for a fixed formal goal within a budget.",
+    "evidence": "Pinned declaration and candidate proof or residual goals with attempts and resource limits.",
+    "distinguish": "Check a supplied proof against a frozen target with `formalize-mathematics`."
+  },
+  "lift-computational-certificates": {
+    "when": "Prove that a computation certifies the original mathematical claim.",
+    "evidence": "Encoding theorem in the required direction, checker assurance, certificate, replay and any trust gap.",
+    "distinguish": "Verify finite partition coverage for an agreed encoding with `verify-exhaustive-search`."
+  },
+  "justify-symmetry-reductions": {
+    "when": "Justify a symmetry quotient and recover labeled counts.",
+    "evidence": "A group action, orbit coverage, stabilizers and reconstructed witnesses.",
+    "distinguish": "Audit the partition after valid reductions are established with `verify-exhaustive-search`. For a graph width witness or a recognition algorithm use `derive-graph-decompositions`."
+  },
+  "prove-extremal-bounds": {
+    "when": "Match a construction to a universal obstruction for a sharp extremal bound.",
+    "evidence": "Feasible construction, opposing bound, integer rounding and remaining gap.",
+    "distinguish": "Check a fixed optimization instance against its certificate with `certify-optimization`."
+  },
+  "analyze-minimal-counterexamples": {
+    "when": "Justify minimality and extend a reduced solution to the original object.",
+    "evidence": "Well-founded order, preserved class and extension argument or failed move.",
+    "distinguish": "Invent an invariant for a missing implication with `synthesize-auxiliary-lemmas`."
+  },
+  "certify-game-strategies": {
+    "when": "Certify a strategy against every legal reply with the right information.",
+    "evidence": "Observable histories, legal strategy, opponent coverage and draw or termination argument.",
+    "distinguish": "Bound deadline reachability for an already specified stochastic model with `verify-computational-models`."
+  },
+  "prove-arithmetic-reductions": {
+    "when": "Prove a divisibility, congruence or descent reduction on integers.",
+    "evidence": "Exact reduction, all residue classes, nonunits and exceptional primes.",
+    "distinguish": "Check an algebraic identity on a fixed coefficient domain with `perform-symbolic-computation`."
+  },
+  "analyze-local-global-obstructions": {
+    "when": "Audit local obstructions and lifts to global rational or integral points.",
+    "evidence": "Place inventory, compatible lifts, descent cover and missing global implication.",
+    "distinguish": "Justify a modular transformation at a single modulus with `prove-arithmetic-reductions`."
+  },
+  "bound-arithmetic-sums": {
+    "when": "Control main terms, cancellation and errors in arithmetic sums.",
+    "evidence": "Summation ranges, main term, exceptional contributions and a uniform error bound.",
+    "distinguish": "Track a general estimate as scales vary with `prove-uniform-bounds`."
+  },
+  "bound-diophantine-approximation": {
+    "when": "Test whether approximation quality yields irrationality or transcendence.",
+    "evidence": "Height control, nonvanishing, independence and a separating asymptotic inequality.",
+    "distinguish": "Enclose a particular real quantity to a requested tolerance with `certify-numerical-computation`."
+  },
+  "audit-sieve-arguments": {
+    "when": "Decide what a sieve estimate implies about primes or surviving integers.",
+    "evidence": "Sifted set, weights, distribution range, error and proof of the claimed prime conclusion or gap.",
+    "distinguish": "Estimate a component sum for a specified range with `bound-arithmetic-sums`."
+  },
+  "compare-algebraic-structures": {
+    "when": "Verify morphisms, presentations and equivalences of algebraic structures.",
+    "evidence": "Well-defined maps, preserved laws, kernel or explicit inverse and a failed converse.",
+    "distinguish": "Check a symbolic identity in a given algebra with `perform-symbolic-computation`."
+  },
+  "decompose-representations": {
+    "when": "Decompose an action into representations over the specified field.",
+    "evidence": "Action, field, submodules, multiplicities, splitting evidence and residual extension.",
+    "distinguish": "Check isomorphism of the underlying abstract groups with `compare-algebraic-structures`."
+  },
+  "analyze-geometric-fibers": {
+    "when": "Check how a geometric property behaves under specialization.",
+    "evidence": "Base and morphism, fiber calculation, exceptional locus and valid scope.",
+    "distinguish": "Check a particular algebraic map without a family with `compare-algebraic-structures`."
+  },
+  "trace-homological-arguments": {
+    "when": "Trace homology, differentials and unresolved extensions through a diagram.",
+    "evidence": "Degrees, maps, exactness, convergence, filtrations and extension evidence.",
+    "distinguish": "Join proved modules at the final theorem with `integrate-formal-theories`."
+  },
+  "certify-geometric-realizations": {
+    "when": "Certify simultaneous coordinates, distances and boundary constraints.",
+    "evidence": "Realized witness, normalization, constraint inventory and certified margins.",
+    "distinguish": "Bound one scalar expression on a fixed interval with `certify-numerical-computation`."
+  },
+  "verify-topological-invariants": {
+    "when": "Prove invariance and determine what an invariant can distinguish.",
+    "evidence": "Allowed moves, invariance proof, separating pair and limits of the converse.",
+    "distinguish": "Calculate homology through a chain of maps with `trace-homological-arguments`."
+  },
+  "justify-analytic-transforms": {
+    "when": "Justify analytic exchanges, domain changes and remainder terms.",
+    "evidence": "Domain, convergence mode, interchange theorem, singularities and boundary terms.",
+    "distinguish": "Obtain a scale-independent bound without an interchange with `prove-uniform-bounds`."
+  },
+  "prove-regularity-estimates": {
+    "when": "Prove a regularity estimate or audit continuation of a solution.",
+    "evidence": "Solution class, boundary conditions, norm estimates, compactness and continuation criterion.",
+    "distinguish": "Bound a candidate solution’s numerical error from its residual with `verify-differential-equations`."
+  },
+  "analyze-orbits-and-recurrence": {
+    "when": "Determine which orbits, exceptional sets and return times a dynamical argument covers.",
+    "evidence": "Invariant domain, return argument, exceptional trajectories and quantifier scope.",
+    "distinguish": "Establish decay or stability under perturbations with `analyze-dynamical-systems`."
+  },
+  "prove-probabilistic-bounds": {
+    "when": "Prove probability inequalities under explicit dependence assumptions.",
+    "evidence": "Joint law, dependence, moment bounds, tail event and separating coupling.",
+    "distinguish": "Check filtration, stopping or change of measure assumptions for a process with `verify-stochastic-analysis`. Use `construct-derandomizations` for deterministic construction and enumeration."
+  },
+  "analyze-definability": {
+    "when": "Check definability and transfer in a fixed language and model class.",
+    "evidence": "Signature, parameters, formula or indistinguishable pair and limits of transfer.",
+    "distinguish": "Show that an effective procedure decides membership with `prove-decidability-reductions`."
+  },
+  "verify-relative-consistency": {
+    "when": "Check a relative consistency or independence argument in its stated metatheory.",
+    "evidence": "Object and background theories, transfer direction, preservation and assumptions for each side.",
+    "distinguish": "Inspect the actual axioms of a compiled proof with `audit-proof-dependencies`."
+  },
+  "prove-decidability-reductions": {
+    "when": "Verify an effective decision procedure or undecidability reduction.",
+    "evidence": "Total computable translation, both directions and the resulting decidability implication.",
+    "distinguish": "Bound resource consumption for a specified computation model with `prove-complexity-bounds`. Check word actions, synchronization and state counts with `analyze-automata-and-words`."
+  },
+  "verify-model-simulations": {
+    "when": "Transfer a computation between machines, circuits or access models with explicit costs and error.",
+    "evidence": "State correspondence, progress, decoded result and total time, space, uniformity and error in the target model.",
+    "distinguish": "Use `check-refinement` for behavior of an implementation and `prove-complexity-bounds` for a bound within one model."
+  },
+  "derive-amortized-bounds": {
+    "when": "Bound the total cost of an operation sequence by charging, a potential or a competitive comparison.",
+    "evidence": "Legal sequence, charges including boundaries and restarts, comparator rules and the resulting inequality or violating trace.",
+    "distinguish": "Choose a data structure with `design-algorithms`. Use `prove-probabilistic-bounds` for an expectation over inputs."
+  },
+  "verify-algebraic-algorithms": {
+    "when": "Turn a tensor decomposition, degeneration or arithmetic identity into a recursive algorithm with a cost bound.",
+    "evidence": "Coefficient domain, checked identity, exact or limiting rank, reconstruction, recursion, padding and exponent.",
+    "distinguish": "Check a fixed identity with `perform-symbolic-computation`. Transfer to a bit machine with `verify-model-simulations`."
+  },
+  "analyze-automata-and-words": {
+    "when": "Prove a synchronization, recognition, word separation or factorization bound for an automaton or language.",
+    "evidence": "Transition action, alphabet and word conventions, witness or obstruction, length and state counts, and the covered family.",
+    "distinguish": "Use `prove-decidability-reductions` for total decisions and `prove-extremal-bounds` to match a worst-case obstruction."
+  },
+  "derive-graph-decompositions": {
+    "when": "Derive a structural decomposition, recognize a graph class or reconstruct a solution from a width witness.",
+    "evidence": "Input promise, width convention, construction or rejection proof, reconstruction and cost with parameter dependence.",
+    "distinguish": "Use `justify-symmetry-reductions` for canonical labels and `design-algorithms` for an implementation choice."
+  },
+  "construct-derandomizations": {
+    "when": "Construct a hitting set or pseudorandom generator and account for deterministic simulation of the randomized algorithm.",
+    "evidence": "Target class, hitting or fooling argument, seed length, uniform construction, evaluation cost, error and advice.",
+    "distinguish": "Use `prove-probabilistic-bounds` for an existence argument and `verify-algebraic-algorithms` for the arithmetic recursion."
+  },
+  "audit-proof-barriers": {
+    "when": "Test whether a proposed proof for P versus NP or another separation relativizes, algebrizes or meets a natural proofs barrier.",
+    "evidence": "Exact limitation theorem, quantifiers, assumptions, model, step-by-step classification and first unresolved or escaping step.",
+    "distinguish": "Use `transfer-proof-methods` for failure of one attempted transfer and `prove-circuit-lower-bounds` for a restricted lower bound."
+  },
+  "prove-circuit-lower-bounds": {
+    "when": "Prove a circuit lower bound by a separating measure, random restrictions or a hard family for a fixed gate basis.",
+    "evidence": "Function family and explicitness, competitor class, class-wide upper bound on the measure and hard-instance separation.",
+    "distinguish": "Use `audit-proof-barriers` for a method limitation and `prove-communication-bounds` for a protocol lower bound."
+  },
+  "prove-communication-bounds": {
+    "when": "Bound communication between parties holding separate inputs via protocol trees, rectangles, discrepancy or lifting.",
+    "evidence": "Input partition, transcript model, output and randomness conventions, cost measure, bound and lifting premises.",
+    "distinguish": "Use `prove-complexity-bounds` for ordinary decision-tree queries and `apply-information-theory` for information content."
+  },
+  "verify-cryptographic-reductions": {
+    "when": "Justify a theoretical security implication between games, adversary classes and input ensembles.",
+    "evidence": "Distributions and quantifiers, reduction, advantage loss, running time, assumptions and exact conditional conclusion.",
+    "distinguish": "Use `prove-probabilistic-bounds` for a probability estimate and `prove-complexity-bounds` for worst-case hardness."
   }
 }

@@ -14,6 +14,8 @@ Start with what must stay bounded, on which family and in which order of limits.
 
 If simple power counting stalls, [choose a repair](references/rates.md) for moving peaks, exceptional sets, borderline sums, competing errors or a change of norm.
 
+For a parameterized or fine-grained complexity claim, track which constants and exponents survive the [chain of reductions](../prove-complexity-bounds/references/reduction-chains.md).
+
 ## Check a derivation
 
 From this skill directory, run the [worked example](examples/example.json) with Python 3.10 or newer.

@@ -51,7 +51,9 @@
         "skills/engineering-mode/references/skill-routes.json",
         "tests/routing/*",
         "tests/test_workflow_trials.py",
-        "skills/engineering-mode/scripts/skill_gate.py"
+        "skills/engineering-mode/scripts/skill_gate.py",
+        "skills/engineering-mode/references/mathematics.md",
+        "skills/engineering-mode/references/computer-science.md"
       ],
       "check": "handoff"
     },
@@ -70,7 +72,13 @@
         "tests/test_systems.py",
         "tests/test_attestation.py",
         "tests/test_collect_imports.py",
-        "tests/test_science*.py"
+        "tests/test_science*.py",
+        "tests/test_math_*.py",
+        "tests/check_math_proofs.py",
+        "tests/check_even_proof.py",
+        "tests/check_section_proof.py",
+        "tests/test_tcs_*.py",
+        "tests/check_tcs_proofs.py"
       ],
       "check": "route-index"
     },
@@ -113,7 +121,16 @@
         "skills/build-with-system-one/formal/*.lean",
         "skills/build-with-system-one/scripts/*.py",
         "tests/check_system_one_proofs.py",
-        "tests/test_system_one_proofs.py"
+        "tests/test_system_one_proofs.py",
+        "skills/lift-computational-certificates/references/*.lean",
+        "tests/check_math_proofs.py",
+        "skills/verify-relative-consistency/references/*.lean",
+        "skills/prove-arithmetic-reductions/references/*.lean",
+        "tests/check_even_proof.py",
+        "tests/check_section_proof.py",
+        "skills/analyze-automata-and-words/references/*.lean",
+        "skills/derive-amortized-bounds/references/*.lean",
+        "tests/check_tcs_proofs.py"
       ],
       "check": "handoff"
     },
@@ -1089,6 +1106,279 @@
       "skill": "evaluate-system-one-decisions",
       "paths": [
         "skills/evaluate-system-one-decisions/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "analyze-definability",
+      "paths": [
+        "skills/analyze-definability/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "analyze-geometric-fibers",
+      "paths": [
+        "skills/analyze-geometric-fibers/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "analyze-local-global-obstructions",
+      "paths": [
+        "skills/analyze-local-global-obstructions/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "analyze-minimal-counterexamples",
+      "paths": [
+        "skills/analyze-minimal-counterexamples/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "analyze-orbits-and-recurrence",
+      "paths": [
+        "skills/analyze-orbits-and-recurrence/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "audit-sieve-arguments",
+      "paths": [
+        "skills/audit-sieve-arguments/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "bound-arithmetic-sums",
+      "paths": [
+        "skills/bound-arithmetic-sums/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "bound-diophantine-approximation",
+      "paths": [
+        "skills/bound-diophantine-approximation/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "certify-game-strategies",
+      "paths": [
+        "skills/certify-game-strategies/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "certify-geometric-realizations",
+      "paths": [
+        "skills/certify-geometric-realizations/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "compare-algebraic-structures",
+      "paths": [
+        "skills/compare-algebraic-structures/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "decompose-representations",
+      "paths": [
+        "skills/decompose-representations/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "justify-analytic-transforms",
+      "paths": [
+        "skills/justify-analytic-transforms/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "justify-symmetry-reductions",
+      "paths": [
+        "skills/justify-symmetry-reductions/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "lift-computational-certificates",
+      "paths": [
+        "skills/lift-computational-certificates/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "map-formal-prerequisites",
+      "paths": [
+        "skills/map-formal-prerequisites/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "plan-proof-reductions",
+      "paths": [
+        "skills/plan-proof-reductions/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "prove-arithmetic-reductions",
+      "paths": [
+        "skills/prove-arithmetic-reductions/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "prove-decidability-reductions",
+      "paths": [
+        "skills/prove-decidability-reductions/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "prove-extremal-bounds",
+      "paths": [
+        "skills/prove-extremal-bounds/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "prove-probabilistic-bounds",
+      "paths": [
+        "skills/prove-probabilistic-bounds/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "prove-regularity-estimates",
+      "paths": [
+        "skills/prove-regularity-estimates/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "resolve-problem-status",
+      "paths": [
+        "skills/resolve-problem-status/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "search-formal-proofs",
+      "paths": [
+        "skills/search-formal-proofs/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "synthesize-auxiliary-lemmas",
+      "paths": [
+        "skills/synthesize-auxiliary-lemmas/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "trace-homological-arguments",
+      "paths": [
+        "skills/trace-homological-arguments/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "transfer-proof-methods",
+      "paths": [
+        "skills/transfer-proof-methods/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "verify-relative-consistency",
+      "paths": [
+        "skills/verify-relative-consistency/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "verify-topological-invariants",
+      "paths": [
+        "skills/verify-topological-invariants/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "verify-model-simulations",
+      "paths": [
+        "skills/verify-model-simulations/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "derive-amortized-bounds",
+      "paths": [
+        "skills/derive-amortized-bounds/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "verify-algebraic-algorithms",
+      "paths": [
+        "skills/verify-algebraic-algorithms/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "analyze-automata-and-words",
+      "paths": [
+        "skills/analyze-automata-and-words/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "derive-graph-decompositions",
+      "paths": [
+        "skills/derive-graph-decompositions/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "construct-derandomizations",
+      "paths": [
+        "skills/construct-derandomizations/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "audit-proof-barriers",
+      "paths": [
+        "skills/audit-proof-barriers/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "prove-circuit-lower-bounds",
+      "paths": [
+        "skills/prove-circuit-lower-bounds/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "prove-communication-bounds",
+      "paths": [
+        "skills/prove-communication-bounds/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "verify-cryptographic-reductions",
+      "paths": [
+        "skills/verify-cryptographic-reductions/*"
       ],
       "check": "handoff"
     }

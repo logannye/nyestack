@@ -7,6 +7,8 @@ description: Audit whether a finite search, enumeration or parallel case split c
 
 Freeze the domain, variable order, predicate and result type before assigning work. Distinguish a count of assignments from a count of objects. An encoding with multiple auxiliary extensions may preserve existence while changing the count.
 
+When the claim ranges beyond the search domain, check the [cutoff or induction step](../analyze-minimal-counterexamples/references/cutoffs.md) separately. Retain the finite result if the extension fails.
+
 ## Establish coverage, then correctness
 
 1. Give each shard a canonical subset of the original space. Prove their union covers it. For additive counts establish disjointness or explicitly remove overlap. Equal total sizes alone can hide a duplicated case and an omission.

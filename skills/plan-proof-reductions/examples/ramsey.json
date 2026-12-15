@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "context": "0d662e697dc13596951e42eab0613b0a27ea9591dd9621300dde6fe25ad33919",
+  "target": "threshold",
+  "nodes": {
+    "threshold": {
+      "statement": "Every two-coloring of the edges of the complete graph on six vertices forces a monochromatic triangle. For every smaller order there is a two-coloring avoiding one.",
+      "skill": "integrate-formal-theories",
+      "via": [["lower", "fan"], ["lower", "exhaustion"]]
+    },
+    "lower": {
+      "statement": "Two-color the edges of the complete graph on five vertices by cycle edges versus diagonals. Prove the absence of a monochromatic triangle and restrict to every smaller order.",
+      "skill": "prove-extremal-bounds",
+      "via": []
+    },
+    "fan": {
+      "statement": "In every two-coloring of the edges of the complete graph on six vertices, force a monochromatic triangle using three equally colored edges out of one vertex.",
+      "skill": "search-formal-proofs",
+      "via": []
+    },
+    "exhaustion": {
+      "statement": "Prove that every two-coloring of the edges of the complete graph on six vertices has a monochromatic triangle by complete enumeration and an encoding lemma.",
+      "skill": "lift-computational-certificates",
+      "via": []
+    }
+  }
+}

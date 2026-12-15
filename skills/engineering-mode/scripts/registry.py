@@ -47,6 +47,19 @@ VIEWS = {
         "Investigate machine learning results",
         "Choose and evaluate learning methods",
     ),
+    "Mathematical research and proof methods": (
+        "Mathematical research",
+        "Finite structures and games",
+        "Number theory",
+        "Algebra and geometry",
+        "Analysis and dynamics",
+        "Logic and foundations",
+    ),
+    "Theoretical computer science": (
+        "Models and algorithm analysis",
+        "Structure and explicit constructions",
+        "Lower bounds and reductions",
+    ),
     "Mathematics, physical and complex systems": (
         "Develop and test mathematical results",
         "Formal physics",
@@ -114,18 +127,32 @@ def validate(data):
     for name, row in rows.items():
         loc = f"decisions/{name}"
         ensure(NAME.fullmatch(name) and name != "engineering-mode", loc, "use a specialist directory ID")
-        fields(row, CORE | {"terms", "instead", "exclude", "reopen", "family", "cue", "assets"}, loc)
+        optional = {"phrases", "extensions"}.intersection(row) if isinstance(row, dict) else set()
+        fields(row, CORE | {"terms", "instead", "exclude", "reopen", "family", "cue", "assets"} | optional, loc)
         for key in CORE | {"exclude", "reopen", "family", "cue"}:
             ensure(text(row[key]), loc + "/" + key, "give a nonempty single line")
             for neighbor in re.findall(r"`([^`]+)`", row[key]):
                 ensure(neighbor in rows, loc + "/" + key, f"replace unknown reference {neighbor}")
         for key in ("terms", "instead", "assets"):
             ensure(strings(row[key]), loc + "/" + key, "use distinct nonempty strings")
+        if "phrases" in row:
+            ensure(strings(row["phrases"]) and row["phrases"] and
+                   all(len(s.split()) >= 2 for s in row["phrases"]) and
+                   set(row["phrases"]).isdisjoint(row["terms"]), loc + "/phrases",
+                   "supply distinct multiword cues outside terms, or remove the optional field")
         ensure(len({v.casefold().strip() for v in row["terms"]}) >= 3, loc + "/terms", "give three distinct search cues")
         ensure(row["instead"] and set(row["instead"]) <= active - {name}, loc + "/instead",
                "use other current specialists for nearby decisions")
         ensure(all(re.fullmatch(r"[A-Za-z0-9_-]+\.py", p) for p in row["assets"]), loc + "/assets",
                "use plain Python file names relative to the specialist scripts folder")
+        if "extensions" in row:
+            entries = row["extensions"]
+            ensure(isinstance(entries, dict) and entries, loc + "/extensions", "map each fact to its reference stem")
+            for fact, stem in entries.items():
+                ensure(isinstance(facts.get(fact), dict) and facts[fact].get("skill") == name
+                       and text(stem) and NAME.fullmatch(stem)
+                       and stem.replace("-", "_") + ".py" in row["assets"], loc + "/extensions/" + fact,
+                       "use a fact owned by this guide, a plain reference stem and its listed Python example")
     families = [family for group in VIEWS.values() for family in group]
     ensure(len(set(families)) == len(families) and set(families) == {r["family"] for r in rows.values()},
            "decisions/family", "map each family once in VIEWS so catalog can find every guide")
@@ -216,6 +243,11 @@ def check_catalog(data, root):
     for name, row in rows.items():
         files = sorted(p.name for p in (root / name / "scripts").glob("*.py"))
         ensure(files == row["assets"], f"decisions/{name}/assets", f"list the shipped tools {files}")
+        for fact, stem in row.get("extensions", {}).items():
+            relative = f"references/{stem}.md"
+            ensure((root / name / relative).is_file()
+                   and f"]({relative})" in (root / name / "SKILL.md").read_text(encoding="utf-8"),
+                   f"decisions/{name}/extensions/{fact}", f"restore {name}/{relative} and link it from SKILL.md")
 
 
 def main():

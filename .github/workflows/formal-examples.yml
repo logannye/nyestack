@@ -44,6 +44,16 @@ on:
       - 'skills/verify-regulation/**'
       - 'skills/engineering-mode/scripts/cybernetics.py'
       - 'tests/check_regulation.py'
+      - 'skills/search-formal-proofs/**'
+      - 'skills/lift-computational-certificates/**'
+      - 'tests/check_math_proofs.py'
+      - 'skills/analyze-automata-and-words/**'
+      - 'skills/derive-amortized-bounds/**'
+      - 'tests/check_tcs_proofs.py'
+      - 'skills/prove-arithmetic-reductions/**'
+      - 'tests/check_even_proof.py'
+      - 'skills/verify-relative-consistency/**'
+      - 'tests/check_section_proof.py'
       - 'skills/discover-conjectures/**'
       - 'tests/check_conjectures.py'
       - 'skills/control-renormalization-flows/**'
@@ -114,6 +124,10 @@ jobs:
                 skills/test-critical-phenomena skills/analyze-nonequilibrium-systems \
                 skills/engineering-mode/scripts/organization.py skills/engineering-mode/examples/organization.json \
                 skills/engineering-mode/examples/sweeps.json tests/check_currents.py \
+                skills/search-formal-proofs skills/lift-computational-certificates tests/check_math_proofs.py \
+                skills/analyze-automata-and-words skills/derive-amortized-bounds tests/check_tcs_proofs.py \
+                skills/prove-arithmetic-reductions tests/check_even_proof.py \
+                skills/verify-relative-consistency tests/check_section_proof.py \
                 skills/discover-conjectures tests/check_conjectures.py \
                 skills/control-renormalization-flows skills/establish-continuum-limits \
                 skills/test-emergent-geometry tests/check_physics_limits.py \
@@ -172,5 +186,9 @@ jobs:
           python3 -B tests/check_viability.py --lean "$lean"
           python3 -B tests/check_attribution.py --lean "$lean"
           python3 -B tests/check_currents.py --lean "$lean"
+          python3 -B tests/check_math_proofs.py --lean "$lean"
+          python3 -B tests/check_tcs_proofs.py --lean "$lean"
+          python3 -B tests/check_even_proof.py --lean "$lean"
+          python3 -B tests/check_section_proof.py --lean "$lean"
           python3 -B tests/check_conjectures.py --lean "$lean"
           python3 -B tests/check_physics_limits.py --lean "$lean"

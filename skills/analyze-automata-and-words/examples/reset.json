@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "target": "quadratic-bound",
+  "nodes": {
+    "quadratic-bound": {
+      "skill": "integrate-formal-theories",
+      "statement": "Every complete deterministic synchronizing automaton on n >= 1 states over a finite alphabet has one word of length at most (n-1)^2 resetting all states. Instantiate the results on the same automaton, using a distinguished state and an enumeration of the other n-1 states for the pair route.",
+      "via": [
+        [
+          "short-pairs",
+          "compose-pairs"
+        ],
+        [
+          "find-potential",
+          "spend-potential"
+        ]
+      ]
+    },
+    "short-pairs": {
+      "skill": "analyze-automata-and-words",
+      "statement": "For every automaton in the target, each pair can be merged by some word of length at most n-1.",
+      "via": []
+    },
+    "compose-pairs": {
+      "skill": "formalize-mathematics",
+      "statement": "For a distinguished state and m additional listed states covering the state type, a word of length at most d per pair implies one reset word of length at most m*d.",
+      "via": []
+    },
+    "spend-potential": {
+      "skill": "derive-amortized-bounds",
+      "statement": "Given a natural-valued potential on word prefixes with initial value at most B, if each non-reset prefix has a positive-length continuation that decreases the potential by at least the continuation length, then there is a common reset word of length at most B.",
+      "via": []
+    },
+    "find-potential": {
+      "skill": "synthesize-auxiliary-lemmas",
+      "statement": "Construct an explicit potential from automaton structure for every synchronizing n-state automaton. Prove initial value at most (n-1)^2 and the progress premise of Synchronization.fromPotential. Avoid assuming the desired length bound or taking the unknown optimal cost as the estimate. A restricted class should receive a distinct statement.",
+      "via": []
+    }
+  },
+  "context": "5f0b8d31cd6439e4c883061396876f6e29f2eced8a44ed6499a7e3555b11ffcc"
+}

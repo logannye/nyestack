@@ -82,7 +82,11 @@ class Solo(unittest.TestCase):
         directory = json.loads(self.cli("catalog", "--json"))
         self.assertEqual(directory["unavailable"], {})
         groups = [g for view in directory["views"].values() for g in view.values()]
-        self.assertEqual((len(directory["views"]), len(groups)), (7, 23))
+        self.assertEqual((len(directory["views"]), len(groups)), (9, 32))
+        methods = directory["views"]["Mathematical research and proof methods"]
+        self.assertEqual({key: len(items) for key, items in methods.items()}, {
+            "Mathematical research": 7, "Finite structures and games": 4, "Number theory": 5,
+            "Algebra and geometry": 6, "Analysis and dynamics": 4, "Logic and foundations": 3})
         self.assertCountEqual([name for group in groups for name in group], DATA["decisions"])
         for name in ["engineering-mode", *DATA["decisions"]]:
             with self.subTest(skill=name):

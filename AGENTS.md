@@ -1,4 +1,4 @@
-<!-- nyestack:required-begin v1 policy new line 3039a33dabc4d25ac217e575867e3c70a598001f868636c556964ff2c42daa5f -->
+<!-- nyestack:required-begin v1 policy new line 285bc2f5854e5591caf3ae2aeaf611c88ed4f4174042f284d7aa0c6867d89e19 -->
 ## Required NyeStack engineering practice
 
 1. Identify the requested outcome, authority, subject and acceptance evidence. Follow project instructions. Use ordinary checks for routine work with no specialist decision. For one clear decision go directly to its guide. For multi-stage or unclear work open `engineering-mode` first.
@@ -36,6 +36,15 @@
 - **Systems engineering** — ownership and lifetimes → `verify-memory-safety` · shared-memory ordering → `verify-atomics` · crash consistency → `verify-failure-atomicity` · authorization → `enforce-authority` · permitted disclosure → `protect-data-flow` · algorithm choice → `design-algorithms` · numeric fidelity → `verify-numerics` · measured hot loops → `optimize-kernels`
 - **Formal physics** — physical models and observables → `formalize-mathematical-physics` · postulates and measurements → `audit-physical-assumptions` · domains and self-adjointness → `verify-operator-theory` · densities and stopping → `verify-stochastic-analysis` · statement fidelity → `verify-theorem-correspondence` · axioms and hypotheses → `audit-proof-dependencies` · joint realization → `integrate-formal-theories`
 - **System One** — System One programming → `build-with-system-one` · System One input evidence → `prepare-system-one-evidence` · Jev question wording → `design-system-one-questions` · Jev SDK adapter → `integrate-jev-api` · System One workflow composition → `compose-system-one-workflows` · System One signal validation → `validate-system-one-signals` · Jev threshold selection → `evaluate-system-one-decisions`
+- **Mathematical research** — problem status → `resolve-problem-status` · proof reductions → `plan-proof-reductions` · library prerequisites → `map-formal-prerequisites` · auxiliary lemmas → `synthesize-auxiliary-lemmas` · proof transfer → `transfer-proof-methods` · formal proof search → `search-formal-proofs` · certificate lifting → `lift-computational-certificates`
+- **Finite structures and games** — symmetry reduction → `justify-symmetry-reductions` · extremal bounds → `prove-extremal-bounds` · minimal counterexamples → `analyze-minimal-counterexamples` · game strategies → `certify-game-strategies`
+- **Number theory** — arithmetic descent → `prove-arithmetic-reductions` · local and global points → `analyze-local-global-obstructions` · arithmetic sums → `bound-arithmetic-sums` · Diophantine approximation → `bound-diophantine-approximation` · sieve arguments → `audit-sieve-arguments`
+- **Algebra and geometry** — algebraic structures → `compare-algebraic-structures` · representation decomposition → `decompose-representations` · geometric fibers → `analyze-geometric-fibers` · homological arguments → `trace-homological-arguments` · geometric realization → `certify-geometric-realizations` · topological invariants → `verify-topological-invariants`
+- **Analysis and dynamics** — analytic transforms → `justify-analytic-transforms` · regularity estimates → `prove-regularity-estimates` · orbit recurrence → `analyze-orbits-and-recurrence` · probabilistic bounds → `prove-probabilistic-bounds`
+- **Logic and foundations** — definability → `analyze-definability` · relative consistency → `verify-relative-consistency` · decidability reductions → `prove-decidability-reductions`
+- **Models and algorithm analysis** — simulation overhead → `verify-model-simulations` · amortized costs → `derive-amortized-bounds` · algebraic algorithms → `verify-algebraic-algorithms`
+- **Structure and explicit constructions** — automata and words → `analyze-automata-and-words` · graph decompositions → `derive-graph-decompositions` · derandomization → `construct-derandomizations`
+- **Lower bounds and reductions** — proof barriers → `audit-proof-barriers` · circuit lower bounds → `prove-circuit-lower-bounds` · communication complexity → `prove-communication-bounds` · cryptographic reductions → `verify-cryptographic-reductions`
 - Check source coverage and reuse separately. Load both guides when both promises matter.
 
 ### Verify the result

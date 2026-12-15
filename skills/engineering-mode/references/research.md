@@ -59,6 +59,10 @@ For a learned solver, check a manufactured solution before attributing a discrep
 
 ## Mathematical research
 
+Use the [mathematics guide](mathematics.md) to check the status of a problem, split alternative proof routes and select a method for an unresolved step. Carry the same statement through discovery, formalization and review.
+
+The [computer science guide](computer-science.md) separates model simulation, algorithmic cost and lower bounds. Its reset-word example shows how a failed lemma changes the next assignment.
+
 | Question | Specialist | Carry forward |
 |---|---|---|
 | How many examples suffice for a learning guarantee? | `develop-learning-theory` | Learning game, quantified risk, upper and lower bounds and the first informative sample size. |

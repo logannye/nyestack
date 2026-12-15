@@ -1,6 +1,6 @@
 ---
 name: develop-mathematical-theory
-description: Refine a proposed mathematical statement, construct a counterexample or develop a general proof in theoretical or computational research. Use verify-contracts for guarantees about shipped code.
+description: Refine a proposed mathematical statement, construct a counterexample or develop a general proof in theoretical or computational research. Use verify-contracts for guarantees about shipped code. For rewriting, distinguish weak and strong normalization.
 ---
 
 # Discover the statement that survives
@@ -23,6 +23,8 @@ State the decisive lemma. Derive it, cite its exact source and check its hypothe
 
 For a formalization, map each quantifier and premise to the exact checked declaration. List any bridge still needed from the application, including representation, attainability and degenerate cases. Replay in a clean pinned environment, inspect transitive axioms and try one false strengthening that must fail for the mathematical reason expected. Keep a theorem conditional when the bridge is open. An executable solver needs separate correspondence evidence.
 
+For rewriting and type systems, use the [normalization reference](references/normalization.md) to check the reduction positions, substitution and the scope of a termination claim.
+
 ## A constant field and a conserved quantity
 
 Suppose two cells have volumes 1 and 2. An update swaps their densities. Every constant field stays fixed. Yet densities (1, 0) become (0, 1), so total mass rises from 1 to 2. This refutes the conjecture that preserving constants guarantees conservation.
@@ -30,3 +32,5 @@ Suppose two cells have volumes 1 and 2. An update swaps their densities. Every c
 For real column densities x, fixed linear update A and volume vector v, the update conserves mass for every x if and only if vᵀA = vᵀ. Sufficiency follows by multiplying by x. Necessity follows by testing each coordinate vector, which isolates one column. Preserving constants instead requires A to map the all-ones vector to itself.
 
 An update sending (a, b) to (b, (a + b)/2) satisfies both conditions for these volumes. If the update becomes nonlinear, the basis tests alone no longer suffice.
+
+For an open problem, check the current formulation and the next unresolved implication in the [mathematics guide](../engineering-mode/references/mathematics.md).

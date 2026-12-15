@@ -30,3 +30,5 @@ python3 -IB scripts/discover.py challenge examples/development.json examples/cha
 Both “ends in 7” and “odd and indivisible by 3” predict a square congruent to 1 modulo 24 on the first table. Test 27 to isolate the shortcut. Its square leaves remainder 9. The second pattern suggests a stronger question. Is it also necessary? The [Lean proof](references/Square.lean) answers both directions for every natural number.
 
 Return the search space and coverage, frozen candidates, supporting examples, refutations, untested regions and the next proof obligation. Label finite evidence explicitly even when all probes agree.
+
+For an established target, try the auxiliary lemma and reduction methods in the [mathematics guide](../engineering-mode/references/mathematics.md).
