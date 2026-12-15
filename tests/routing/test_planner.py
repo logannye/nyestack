@@ -108,7 +108,7 @@ class RegistryTests(unittest.TestCase):
     def test_public_trials_and_negative_controls(self):
         result = replay()["counts"]
         self.assertEqual(result["named"], result["named_required"])
-        for mode, floor in (("request", 152), ("with_record", 172)):
+        for mode, floor in (("request", 159), ("with_record", 179)):
             self.assertEqual(result[mode + "_ordinary_quiet"], result["ordinary"])
             self.assertGreaterEqual(result[mode + "_at_4"], floor)
 
@@ -180,6 +180,40 @@ class InstalledPlanner(unittest.TestCase):
         self.assertEqual(result["registry_sha256"], REV)
         self.assertEqual(result["required"], [r["skill"] for r in result["decisions"]])
         return result
+
+    def test_physics_claim_survives_routing_and_installation(self):
+        cases = {
+            "physics-model": ("formalize-mathematical-physics", "Encode a Hamiltonian with units and sectors"),
+            "physical-premises": ("audit-physical-assumptions", "Which physical postulates depend on measurement?"),
+            "scientific-statement": ("verify-theorem-correspondence", "Look for quantifier reversal in theorem correspondence"),
+            "dependency-closure": ("audit-proof-dependencies", "Trace transitive proof dependencies and axiom inventory"),
+            "operator-domain": ("verify-operator-theory", "Check essential self-adjointness on an unbounded operator domain"),
+            "path-law": ("verify-stochastic-analysis", "Check a stopped martingale under a Radon Nikodym derivative"),
+            "joint-theory": ("integrate-formal-theories", "Join formal theories using a coherent model witness"),
+        }
+        replay = {"scientific-statement", "operator-domain", "path-law", "joint-theory"}
+        for fact, (name, request) in cases.items():
+            with self.subTest(fact=fact):
+                result = self.plan("--query", request)
+                self.assertEqual(result["required"], [])
+                self.assertIn(name, [r["skill"] for r in result["inspect"]])
+                expected = {name, "formalize-mathematics"} if fact in replay else {name}
+                self.assertEqual(set(self.plan("--fact", fact)["required"]), expected)
+        args = [arg for fact in reversed(cases) for arg in ("--fact", fact)]
+        joint = self.plan(*args)
+        order = joint["required"]
+        self.assertEqual(set(order), {v[0] for v in cases.values()} | {"formalize-mathematics"})
+        self.assertEqual(order[-1], "integrate-formal-theories")
+        for name in ("audit-physical-assumptions", "formalize-mathematical-physics"):
+            self.assertLess(order.index(name), order.index("verify-theorem-correspondence"))
+        self.assertLess(order.index("verify-theorem-correspondence"), order.index("audit-proof-dependencies"))
+        for row in joint["decisions"]:
+            file = Path(row["skill"]) / "SKILL.md"
+            self.assertEqual(row["guide"], str(file))
+            self.assertEqual(sha256((REPO / "skills" / file).read_bytes()).hexdigest(), row["guide_sha256"])
+        self.assertEqual(self.plan("--query", "Fix the spelling of Tuesday")["required"], [])
+        adjacent = self.plan("--query", "Use analyze-quantum-spectra to examine a finite matrix")
+        self.assertEqual(adjacent["required"], ["analyze-quantum-spectra"])
 
     def test_fact_chain_and_guide_integrity(self):
         task = ("Check whether cached training features include every source revision exactly once "

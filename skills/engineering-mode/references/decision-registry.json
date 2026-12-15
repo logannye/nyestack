@@ -3399,6 +3399,132 @@
       "family": "Review and publish research",
       "cue": "manuscript argument",
       "assets": []
+    },
+    "formalize-mathematical-physics": {
+      "when": "Translate a physical model into typed states, observables, constraints and dynamics before proving a quantitative claim.",
+      "evidence": "A dictionary of physical symbols, units, admissible states and trajectories, and a well-typed target with an inhabited example.",
+      "distinguish": "Use `develop-mathematical-theory` to find a new argument once the mathematical problem is fixed.",
+      "terms": [
+        "physics to Lean",
+        "encode a Hamiltonian",
+        "units and sectors"
+      ],
+      "exclude": "Find a new argument once the mathematical problem is fixed.",
+      "reopen": "The measurement or model is redefined.",
+      "instead": [
+        "develop-mathematical-theory"
+      ],
+      "family": "Formal physics",
+      "cue": "physical models and observables",
+      "assets": []
+    },
+    "audit-proof-dependencies": {
+      "when": "Trace a compiled declaration through definitions, local hypotheses, generated lemmas and foundational axioms.",
+      "evidence": "A versioned dependency graph with local parameters, logical axioms, imported trust and invalidation paths.",
+      "distinguish": "Use `maintain-proofs` to reassess a previously checked implementation after a change.",
+      "terms": [
+        "transitive proof dependencies",
+        "axiom inventory",
+        "proof dependency graph"
+      ],
+      "exclude": "Reassess a previously checked implementation after a change.",
+      "reopen": "An import, premise or theorem body changes.",
+      "instead": [
+        "maintain-proofs"
+      ],
+      "family": "Formal physics",
+      "cue": "axioms and hypotheses",
+      "assets": []
+    },
+    "verify-operator-theory": {
+      "when": "Check domains and spectral claims for operators, adjoints, quadratic forms and limiting Hamiltonians.",
+      "evidence": "Domains and inclusions, proof of the precise operator property and a cutoff challenge.",
+      "distinguish": "Use `analyze-quantum-spectra` to estimate spectral weight once the operator realization is fixed.",
+      "terms": [
+        "unbounded operator domain",
+        "essential self-adjointness",
+        "quadratic form inequality"
+      ],
+      "exclude": "Estimate spectral weight once the operator realization is fixed.",
+      "reopen": "An extension, domain, boundary condition or topology changes.",
+      "instead": [
+        "analyze-quantum-spectra"
+      ],
+      "family": "Formal physics",
+      "cue": "domains and self-adjointness",
+      "assets": []
+    },
+    "verify-stochastic-analysis": {
+      "when": "Verify Radon Nikodym densities, stopping arguments, conditional expectations and stochastic integrals.",
+      "evidence": "A probability measure, filtration and support conditions with a checked density or stopping argument.",
+      "distinguish": "Use `analyze-stochastic-dynamics` to classify recurrence and communicating states of a specified process.",
+      "terms": [
+        "Radon Nikodym derivative",
+        "stopped martingale",
+        "stochastic integration"
+      ],
+      "exclude": "Classify recurrence and communicating states of a specified process.",
+      "reopen": "The reference law, null sets, horizon or filtration changes.",
+      "instead": [
+        "analyze-stochastic-dynamics"
+      ],
+      "family": "Formal physics",
+      "cue": "densities and stopping",
+      "assets": []
+    },
+    "audit-physical-assumptions": {
+      "when": "Separate physical postulates, conventions, idealizations and measurement assumptions from mathematical deductions.",
+      "evidence": "A premise register and predictions with measurement map, independent inputs, falsifier and scope.",
+      "distinguish": "Use `audit-paper-claims` to check a report against its cited evidence.",
+      "terms": [
+        "physical postulates",
+        "idealization audit",
+        "falsifiable measurement"
+      ],
+      "exclude": "Check a report against its cited evidence.",
+      "reopen": "An instrument model, physical regime or idealization changes.",
+      "instead": [
+        "audit-paper-claims"
+      ],
+      "family": "Formal physics",
+      "cue": "postulates and measurements",
+      "assets": []
+    },
+    "verify-theorem-correspondence": {
+      "when": "Compare a formal theorem with an independent scientific statement, including quantifiers, conventions and nested limits.",
+      "evidence": "Independent source and elaborated statements, both implication directions where required and a distinguishing control.",
+      "distinguish": "Use `formalize-mathematics` to verify a proof against an already agreed specification.",
+      "terms": [
+        "statement fidelity",
+        "quantifier reversal",
+        "theorem correspondence"
+      ],
+      "exclude": "Verify a proof against an already agreed specification.",
+      "reopen": "A binder, definition, constant dependence or target population changes.",
+      "instead": [
+        "formalize-mathematics"
+      ],
+      "family": "Formal physics",
+      "cue": "statement fidelity",
+      "assets": []
+    },
+    "integrate-formal-theories": {
+      "when": "Compose separately verified mathematical modules through explicit representation maps and a common instantiation.",
+      "evidence": "A compiled composition proof with interface equalities, a joint consistency test and all residual hypotheses.",
+      "distinguish": "Use `compose-guarantees` to review an implementation spanning several operational owners.",
+      "terms": [
+        "compose formal theories",
+        "coherent model witness",
+        "gluing proof modules"
+      ],
+      "exclude": "Review an implementation spanning several operational owners.",
+      "reopen": "Any supplying model, map or consumer changes.",
+      "instead": [
+        "compose-guarantees"
+      ],
+      "family": "Formal physics",
+      "cue": "joint realization",
+      "assets": []
     }
   },
   "aliases": {
@@ -3508,6 +3634,34 @@
     "production-replacement": {
       "skill": null,
       "question": "Does the optimization replace a component with an existing observable contract?"
+    },
+    "physics-model": {
+      "skill": "formalize-mathematical-physics",
+      "question": "Does a physical model need a mathematical representation?"
+    },
+    "dependency-closure": {
+      "skill": "audit-proof-dependencies",
+      "question": "Do compiled proof dependencies need tracing?"
+    },
+    "operator-domain": {
+      "skill": "verify-operator-theory",
+      "question": "Is an operator domain, extension or spectral calculus at issue?"
+    },
+    "path-law": {
+      "skill": "verify-stochastic-analysis",
+      "question": "Does the claim rely on a change of measure or a stochastic integral?"
+    },
+    "physical-premises": {
+      "skill": "audit-physical-assumptions",
+      "question": "Do physical premises or predictions need auditing?"
+    },
+    "scientific-statement": {
+      "skill": "verify-theorem-correspondence",
+      "question": "Does the formal statement need comparison with a scientific claim?"
+    },
+    "joint-theory": {
+      "skill": "integrate-formal-theories",
+      "question": "Do multiple formal modules need one joint instantiation?"
     }
   },
   "companions": [
@@ -3600,6 +3754,26 @@
       "source": "design-algorithms",
       "fact": "production-replacement",
       "target": "check-refinement"
+    },
+    {
+      "source": "verify-operator-theory",
+      "target": "formalize-mathematics",
+      "fact": "operator-domain"
+    },
+    {
+      "source": "verify-stochastic-analysis",
+      "target": "formalize-mathematics",
+      "fact": "path-law"
+    },
+    {
+      "source": "verify-theorem-correspondence",
+      "target": "formalize-mathematics",
+      "fact": "scientific-statement"
+    },
+    {
+      "source": "integrate-formal-theories",
+      "target": "formalize-mathematics",
+      "fact": "joint-theory"
     }
   ],
   "before": [
@@ -3674,6 +3848,42 @@
     {
       "first": "measure-performance",
       "then": "audit-paper-claims"
+    },
+    {
+      "first": "formalize-mathematical-physics",
+      "then": "integrate-formal-theories"
+    },
+    {
+      "first": "audit-physical-assumptions",
+      "then": "integrate-formal-theories"
+    },
+    {
+      "first": "verify-operator-theory",
+      "then": "integrate-formal-theories"
+    },
+    {
+      "first": "verify-stochastic-analysis",
+      "then": "integrate-formal-theories"
+    },
+    {
+      "first": "verify-theorem-correspondence",
+      "then": "integrate-formal-theories"
+    },
+    {
+      "first": "audit-proof-dependencies",
+      "then": "integrate-formal-theories"
+    },
+    {
+      "first": "formalize-mathematical-physics",
+      "then": "verify-theorem-correspondence"
+    },
+    {
+      "first": "audit-physical-assumptions",
+      "then": "verify-theorem-correspondence"
+    },
+    {
+      "first": "verify-theorem-correspondence",
+      "then": "audit-proof-dependencies"
     }
   ],
   "startup": {
@@ -3782,6 +3992,15 @@
       "design-algorithms",
       "verify-numerics",
       "optimize-kernels"
+    ],
+    "Formal physics": [
+      "formalize-mathematical-physics",
+      "audit-physical-assumptions",
+      "verify-operator-theory",
+      "verify-stochastic-analysis",
+      "verify-theorem-correspondence",
+      "audit-proof-dependencies",
+      "integrate-formal-theories"
     ]
   }
 }

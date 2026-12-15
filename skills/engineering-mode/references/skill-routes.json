@@ -708,5 +708,40 @@
     "when": "Draft or restructure a scientific argument, abstract, figure narrative or theory paper around the evidence.",
     "evidence": "A reader-facing draft with traceable claims, exhibits, competing interpretations and limitations.",
     "distinguish": "Use `audit-paper-claims` to check support for existing text and `prepare-research-submissions` to assemble a venue-specific package."
+  },
+  "formalize-mathematical-physics": {
+    "when": "Translate a physical model into typed states, observables, constraints and dynamics before proving a quantitative claim.",
+    "evidence": "A dictionary of physical symbols, units, admissible states and trajectories, and a well-typed target with an inhabited example.",
+    "distinguish": "Use `develop-mathematical-theory` to find a new argument once the mathematical problem is fixed."
+  },
+  "audit-proof-dependencies": {
+    "when": "Trace a compiled declaration through definitions, local hypotheses, generated lemmas and foundational axioms.",
+    "evidence": "A versioned dependency graph with local parameters, logical axioms, imported trust and invalidation paths.",
+    "distinguish": "Use `maintain-proofs` to reassess a previously checked implementation after a change."
+  },
+  "verify-operator-theory": {
+    "when": "Check domains and spectral claims for operators, adjoints, quadratic forms and limiting Hamiltonians.",
+    "evidence": "Domains and inclusions, proof of the precise operator property and a cutoff challenge.",
+    "distinguish": "Use `analyze-quantum-spectra` to estimate spectral weight once the operator realization is fixed."
+  },
+  "verify-stochastic-analysis": {
+    "when": "Verify Radon Nikodym densities, stopping arguments, conditional expectations and stochastic integrals.",
+    "evidence": "A probability measure, filtration and support conditions with a checked density or stopping argument.",
+    "distinguish": "Use `analyze-stochastic-dynamics` to classify recurrence and communicating states of a specified process."
+  },
+  "audit-physical-assumptions": {
+    "when": "Separate physical postulates, conventions, idealizations and measurement assumptions from mathematical deductions.",
+    "evidence": "A premise register and predictions with measurement map, independent inputs, falsifier and scope.",
+    "distinguish": "Use `audit-paper-claims` to check a report against its cited evidence."
+  },
+  "verify-theorem-correspondence": {
+    "when": "Compare a formal theorem with an independent scientific statement, including quantifiers, conventions and nested limits.",
+    "evidence": "Independent source and elaborated statements, both implication directions where required and a distinguishing control.",
+    "distinguish": "Use `formalize-mathematics` to verify a proof against an already agreed specification."
+  },
+  "integrate-formal-theories": {
+    "when": "Compose separately verified mathematical modules through explicit representation maps and a common instantiation.",
+    "evidence": "A compiled composition proof with interface equalities, a joint consistency test and all residual hypotheses.",
+    "distinguish": "Use `compose-guarantees` to review an implementation spanning several operational owners."
   }
 }

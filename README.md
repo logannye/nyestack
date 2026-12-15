@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 143 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 150 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
 
@@ -133,7 +133,7 @@ The skills CLI requires Node.js 22.20 or later and Git. Choose a personal instal
 
 ### Install globally for Codex and Claude Code
 
-Run this once to install all 143 skills for both agents. Rerun it to update the collection from GitHub.
+Run this once to install all 150 skills for both agents. Rerun it to update the collection from GitHub.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
@@ -407,6 +407,30 @@ cd skills/discover-conjectures
 python3 -IB scripts/discover.py mine examples/development.json
 python3 -IB scripts/discover.py challenge examples/development.json examples/challenge.json
 ```
+
+### Formalize a physical theory
+
+For a claim about a Hamiltonian, first specify its domain and which states an experiment can prepare. Compare the statement with the resulting theorem and trace the assumptions used by the proof. A valid statement about each finite cutoff can still lack a single bound that works at all cutoffs.
+
+| Skill | When to use it |
+| --- | --- |
+| [formalize-mathematical-physics](skills/formalize-mathematical-physics/SKILL.md) | Translate a preparation, evolution and readout into a typed model with units and a realizable example. |
+| [audit-physical-assumptions](skills/audit-physical-assumptions/SKILL.md) | Separate postulates and fitted inputs from predictions with independent measurements. |
+| [verify-operator-theory](skills/verify-operator-theory/SKILL.md) | Check domains, adjoints, forms and the operator used for spectral calculus. |
+| [verify-stochastic-analysis](skills/verify-stochastic-analysis/SKILL.md) | Check densities, null sets, conditional laws, stopping and integrability. |
+| [verify-theorem-correspondence](skills/verify-theorem-correspondence/SKILL.md) | Compare the checked theorem with the original claim, including quantifier order and limits. |
+| [audit-proof-dependencies](skills/audit-proof-dependencies/SKILL.md) | Trace compiled proof dependencies and distinguish logical axioms from local premises. |
+| [integrate-formal-theories](skills/integrate-formal-theories/SKILL.md) | Join proofs on one model and test for incompatible assumptions. |
+
+For example, if a proof uses both an unbounded generator and a path law, confirm those facts and check how the two representations are joined.
+
+```sh
+python3 -IB skills/engineering-mode/scripts/route.py plan \
+  --fact physics-model --fact operator-domain --fact path-law \
+  --fact scientific-statement --fact dependency-closure --fact joint-theory
+```
+
+The planner selects guides. A theorem still needs a replay in the chosen proof assistant and a separate check of its physical interpretation.
 
 ### Verify a scientific result
 
