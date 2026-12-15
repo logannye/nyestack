@@ -47,6 +47,14 @@ VIEWS = {
         "Investigate machine learning results",
         "Choose and evaluate learning methods",
     ),
+    "Mathematical research and proof methods": (
+        "Mathematical research",
+        "Finite structures and games",
+        "Number theory",
+        "Algebra and geometry",
+        "Analysis and dynamics",
+        "Logic and foundations",
+    ),
     "Mathematics, physical and complex systems": (
         "Develop and test mathematical results",
         "Formal physics",

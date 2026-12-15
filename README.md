@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 153 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 182 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
 
@@ -147,7 +147,7 @@ The skills CLI requires Node.js 22.20 or later and Git. Choose a personal instal
 
 ### Install globally for Codex and Claude Code
 
-Run this once to install all 153 skills for both agents. Rerun it to update the collection from GitHub.
+Run this once to install all 182 skills for both agents. Rerun it to update the collection from GitHub.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
@@ -373,6 +373,75 @@ python3 -IB skills/evaluate-sequential-decisions/scripts/example.py
 In the first study, experience affects who sees a hint. The observed difference and the effect under conditional random assignment have opposite signs. In the second, one action was never taken after a warning. The example computes how much that missing outcome could change the decision.
 
 For a learned solver with uncertain reference densities, the [mass balance checker](skills/validate-scientific-ml/references/balance.md) computes exact bounds and returns a worst-case state.
+
+### Work on a mathematical problem
+
+Start with [one mathematical decision](skills/engineering-mode/references/mathematics.md). For example, ask “I have a construction at five vertices and an obstruction at seven. What remains to prove the exact Ramsey number?” Give a single agent the missing step. If several agents join, keep one target, share common lemmas and check the final implication separately.
+
+From the repository root, try the read-only planner. It lists the five-cycle witness once even though two upper-bound arguments need it. Add `--lanes 3` to partition the same jobs. The [snapshot walkthrough](skills/plan-proof-reductions/references/plan.md) explains how to return work, keep a failed route and resume.
+
+```sh
+python3 -IB skills/plan-proof-reductions/scripts/plan.py skills/plan-proof-reductions/examples/ramsey.json
+```
+
+#### Mathematical research
+
+| Skill | When to use it |
+|---|---|
+| [resolve-problem-status](skills/resolve-problem-status/SKILL.md) | Reconcile formulations, reported solutions and the exact remaining open cases. |
+| [plan-proof-reductions](skills/plan-proof-reductions/SKILL.md) | Show which sets of intermediate lemmas suffice to prove a target. |
+| [map-formal-prerequisites](skills/map-formal-prerequisites/SKILL.md) | Locate the first missing definition, import or adapter for a theorem. |
+| [synthesize-auxiliary-lemmas](skills/synthesize-auxiliary-lemmas/SKILL.md) | Invent an intermediate claim that repairs a blocked inference. |
+| [transfer-proof-methods](skills/transfer-proof-methods/SKILL.md) | Transport a proof technique across domains and isolate its first obstruction. |
+| [search-formal-proofs](skills/search-formal-proofs/SKILL.md) | Construct a replayable proof term for a fixed formal goal within a budget. |
+| [lift-computational-certificates](skills/lift-computational-certificates/SKILL.md) | Prove that a computation certifies the original mathematical claim. |
+
+#### Finite structures and games
+
+| Skill | When to use it |
+|---|---|
+| [justify-symmetry-reductions](skills/justify-symmetry-reductions/SKILL.md) | Justify a symmetry quotient and recover labeled counts. |
+| [prove-extremal-bounds](skills/prove-extremal-bounds/SKILL.md) | Match a construction to a universal obstruction for a sharp extremal bound. |
+| [analyze-minimal-counterexamples](skills/analyze-minimal-counterexamples/SKILL.md) | Justify minimality and extend a reduced solution to the original object. |
+| [certify-game-strategies](skills/certify-game-strategies/SKILL.md) | Certify a strategy against every legal reply with the right information. |
+
+#### Number theory
+
+| Skill | When to use it |
+|---|---|
+| [prove-arithmetic-reductions](skills/prove-arithmetic-reductions/SKILL.md) | Prove a divisibility, congruence or descent reduction on integers. |
+| [analyze-local-global-obstructions](skills/analyze-local-global-obstructions/SKILL.md) | Audit local obstructions and lifts to global rational or integral points. |
+| [bound-arithmetic-sums](skills/bound-arithmetic-sums/SKILL.md) | Control main terms, cancellation and errors in arithmetic sums. |
+| [bound-diophantine-approximation](skills/bound-diophantine-approximation/SKILL.md) | Test whether approximation quality yields irrationality or transcendence. |
+| [audit-sieve-arguments](skills/audit-sieve-arguments/SKILL.md) | Decide what a sieve estimate implies about primes or surviving integers. |
+
+#### Algebra and geometry
+
+| Skill | When to use it |
+|---|---|
+| [compare-algebraic-structures](skills/compare-algebraic-structures/SKILL.md) | Verify morphisms, presentations and equivalences of algebraic structures. |
+| [decompose-representations](skills/decompose-representations/SKILL.md) | Decompose an action into representations over the specified field. |
+| [analyze-geometric-fibers](skills/analyze-geometric-fibers/SKILL.md) | Check how a geometric property behaves under specialization. |
+| [trace-homological-arguments](skills/trace-homological-arguments/SKILL.md) | Trace homology, differentials and unresolved extensions through a diagram. |
+| [certify-geometric-realizations](skills/certify-geometric-realizations/SKILL.md) | Certify simultaneous coordinates, distances and boundary constraints. |
+| [verify-topological-invariants](skills/verify-topological-invariants/SKILL.md) | Prove invariance and determine what an invariant can distinguish. |
+
+#### Analysis and dynamics
+
+| Skill | When to use it |
+|---|---|
+| [justify-analytic-transforms](skills/justify-analytic-transforms/SKILL.md) | Justify analytic exchanges, domain changes and remainder terms. |
+| [prove-regularity-estimates](skills/prove-regularity-estimates/SKILL.md) | Prove a regularity estimate or audit continuation of a solution. |
+| [analyze-orbits-and-recurrence](skills/analyze-orbits-and-recurrence/SKILL.md) | Determine which orbits, exceptional sets and return times a dynamical argument covers. |
+| [prove-probabilistic-bounds](skills/prove-probabilistic-bounds/SKILL.md) | Prove probability inequalities under explicit dependence assumptions. |
+
+#### Logic and foundations
+
+| Skill | When to use it |
+|---|---|
+| [analyze-definability](skills/analyze-definability/SKILL.md) | Check definability and transfer in a fixed language and model class. |
+| [verify-relative-consistency](skills/verify-relative-consistency/SKILL.md) | Check a relative consistency or independence argument in its stated metatheory. |
+| [prove-decidability-reductions](skills/prove-decidability-reductions/SKILL.md) | Verify an effective decision procedure or undecidability reduction. |
 
 ### Develop and test mathematical results
 

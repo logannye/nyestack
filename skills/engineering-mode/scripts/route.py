@@ -217,6 +217,18 @@ def tool_notes(row, root):
                 examples = path.parent.parent / "examples"
                 info["example"] = ["python3", "-IB", str(root / "engineering-mode/scripts/science.py"), skill,
                                    str(examples / "problem.json"), str(examples / "evidence.json")]
+        elif row["family"] in REG["VIEWS"]["Mathematical research and proof methods"]:
+            # Only advertise the reviewed entry points. A partial install may lack the shared input.
+            if path.name == "example.py":
+                info["example"] = ["python3", "-IB", str(path)]
+            elif file == "plan-proof-reductions/scripts/plan.py":
+                sample = path.parent.parent / "examples/ramsey.json"
+                if sample.is_file():
+                    info["example"] = ["python3", "-IB", str(path), str(sample)]
+            elif file == "search-formal-proofs/scripts/search.py":
+                problem = root / "formalize-mathematics/examples/problem.json"
+                if problem.is_file():
+                    info["example"] = ["python3", "-IB", str(path), str(problem), "--depth", "2"]
         notes.append(info)
     return notes
 

@@ -19,3 +19,5 @@ Use the [proof replay guide](../../formalize-mathematics/SKILL.md) for the deriv
 For positive integers n take a two-dimensional Hamiltonian with diagonal entries 0 and n. Its lowest energy is always zero. A source concentrated on the second coordinate has energy n and zero ground-state weight. Each finite matrix is self-adjoint and each source has a finite energy. Neither observation establishes a uniform energy bound for that source. The first coordinate supplies a positive control with the same Hamiltonian and energy zero at every cutoff.
 
 In the combined proof, use one source variable wherever the observer and the operator argument refer to the same preparation. Test the adapter with both coordinates. Record which result changes if the source, sector, units or cutoff family changes. Keep the physical identification of the source in the premise register.
+
+For the mathematical steps in a model, use the [mathematics guide](mathematics.md) to check regularity, interchange of limits and integrals, probabilistic bounds and the final proof. Keep physical interpretation and mathematical assumptions explicit throughout.

@@ -30,3 +30,5 @@ Suppose two cells have volumes 1 and 2. An update swaps their densities. Every c
 For real column densities x, fixed linear update A and volume vector v, the update conserves mass for every x if and only if vᵀA = vᵀ. Sufficiency follows by multiplying by x. Necessity follows by testing each coordinate vector, which isolates one column. Preserving constants instead requires A to map the all-ones vector to itself.
 
 An update sending (a, b) to (b, (a + b)/2) satisfies both conditions for these volumes. If the update becomes nonlinear, the basis tests alone no longer suffice.
+
+For an open problem, check the current formulation and the next unresolved implication in the [mathematics guide](../engineering-mode/references/mathematics.md).

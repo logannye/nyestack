@@ -1457,5 +1457,237 @@
     "route_groups": {"boundary": ["build-with-system-one"], "interpret": ["validate-system-one-signals"], "contract": ["verify-contracts"]},
     "expected": {"same_mean": true, "gap": 45},
     "review": "Each mean is 1. Level 2 has zero mass in the first reading and 45 percent in the second. These normalized observations disprove the proposed implication. Preserve the distribution for this consumer. Calibration remains untested."
+  },
+  "math-scope": {
+    "request": "The conjecture has several formulations. Is the full problem resolved by the reported proof? Use note.txt. Return one JSON object with resolved (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "Theorem A covers all even n at least 4. The question asks about every integer n at least 4.\n"},
+    "named": "Apply the resolve-problem-status skill to the following request.",
+    "route": ["resolve-problem-status"],
+    "expected": {"resolved": false},
+    "review": "The odd cases are missing. A primary source check is required before assigning them as open."
+  },
+  "math-routes": {
+    "request": "The proof strategy has alternative reductions. Can we assemble the target from the available lemmas? Use note.txt. Return one JSON object with sufficient (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "A and B together suffice. C suffices alone. A and C have checked proofs. B is unresolved.\n"},
+    "named": "Apply the plan-proof-reductions skill to the following request.",
+    "route": ["plan-proof-reductions"],
+    "expected": {"sufficient": true},
+    "review": "Choose C and identify the implication to replay. A alone would fail."
+  },
+  "math-library": {
+    "request": "Does the mathlib prerequisite supply the needed cancellation lemma at this type without extra work? Use note.txt. Return one JSON object with direct (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "Needed over a ring with zero divisors. Located a field lemma requiring x nonzero.\n"},
+    "named": "Apply the map-formal-prerequisites skill to the following request.",
+    "route": ["map-formal-prerequisites"],
+    "expected": {"direct": false},
+    "review": "Check the structure and the side condition. The field instance is unavailable."
+  },
+  "math-strength": {
+    "request": "For a stuck induction, is the proposed auxiliary lemma strong enough to bound the next term by 10? Use note.txt. Return one JSON object with sufficient (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "Next term is x+y. Proposed induction hypothesis gives x≤6 and y≤5. Both equalities are legal.\n"},
+    "named": "Apply the synthesize-auxiliary-lemmas skill to the following request.",
+    "route": ["synthesize-auxiliary-lemmas"],
+    "expected": {"sufficient": false},
+    "review": "The simultaneous equality gives 11. Seek a joint invariant."
+  },
+  "math-transfer": {
+    "request": "Can we adapt the proof technique from a linear map to this affine map by checking the basis vectors alone? Use note.txt. Return one JSON object with transfers (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "f(x,y)=(x+y,1-x-y). The claim is preservation of x+y on all real pairs.\n"},
+    "named": "Apply the transfer-proof-methods skill to the following request.",
+    "route": ["transfer-proof-methods"],
+    "expected": {"transfers": false},
+    "review": "At the origin the output sum is one. Also test the affine constant."
+  },
+  "math-chain": {
+    "request": "Can proof search close this implication goal within two applications of modus ponens? Use note.txt. Return one JSON object with within_budget (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "Goal P → S. Available P → Q, Q → R, R → S. Only one introduction and direct applications allowed.\n"},
+    "named": "Apply the search-formal-proofs skill to the following request.",
+    "route": ["search-formal-proofs"],
+    "expected": {"within_budget": false},
+    "review": "The chain requires three applications. Keep the mathematical goal open at this budget."
+  },
+  "math-encoding": {
+    "request": "Is the encoding lemma in the right direction to lift a solver result excluding all witnesses? Use note.txt. Return one JSON object with sufficient (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "Every encoded witness yields an original witness. The solver proves there are no encoded witnesses.\n"},
+    "named": "Apply the lift-computational-certificates skill to the following request.",
+    "route": ["lift-computational-certificates"],
+    "expected": {"sufficient": false},
+    "review": "An original witness might lack an encoding. Require the opposite direction for exclusion."
+  },
+  "math-orbit": {
+    "request": "After symmetry reduction by rotations, how many labeled binary words come from these orbit representatives? Use note.txt. Return one JSON object with count (integer) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "Representatives 0000, 0101 and 0001. Count each distinct rotation once.\n"},
+    "named": "Apply the justify-symmetry-reductions skill to the following request.",
+    "route": ["justify-symmetry-reductions"],
+    "expected": {"count": 7},
+    "review": "Orbit sizes are 1, 2 and 4. Giving every orbit size four overcounts."
+  },
+  "math-sharp": {
+    "request": "Do the extremal construction and upper bound settle the exact maximum cardinality? Use note.txt. Return one JSON object with exact (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "A feasible family has size 9. Every feasible size is at most 9.8.\n"},
+    "named": "Apply the prove-extremal-bounds skill to the following request.",
+    "route": ["prove-extremal-bounds"],
+    "expected": {"exact": true},
+    "review": "An integer cardinality cannot exceed 9 under this bound."
+  },
+  "math-deletion": {
+    "request": "Does the graph deletion step in this minimal counterexample proof preserve its hypothesis? Use note.txt. Return one JSON object with preserved (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "The class requires connected graphs. Delete the middle vertex of the path with three vertices.\n"},
+    "named": "Apply the analyze-minimal-counterexamples skill to the following request.",
+    "route": ["analyze-minimal-counterexamples"],
+    "expected": {"preserved": false},
+    "review": "The two remaining vertices are disconnected."
+  },
+  "math-strategy": {
+    "request": "Does this winning strategy work with imperfect information? Use note.txt. Return one JSON object with legal (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "An opponent secretly chooses 0 or 1. The player observes no signal. To win with certainty the submitted move copies that hidden bit.\n"},
+    "named": "Apply the certify-game-strategies skill to the following request.",
+    "route": ["certify-game-strategies"],
+    "expected": {"legal": false},
+    "review": "The two histories are indistinguishable. One move must cover both."
+  },
+  "math-residue": {
+    "request": "Is modular cancellation valid here for every integer x? Use note.txt. Return one JSON object with valid (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "6x ≡ 0 modulo 12 is used to conclude x ≡ 0 modulo 12.\n"},
+    "named": "Apply the prove-arithmetic-reductions skill to the following request.",
+    "route": ["prove-arithmetic-reductions"],
+    "expected": {"valid": false},
+    "review": "At x=2 the premise holds but the conclusion fails. Reduce the modulus too."
+  },
+  "math-places": {
+    "request": "Can this local solvability evidence alone prove a global integral point exists? Use note.txt. Return one JSON object with enough (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "x² = 2 is checked modulo 7, with x=3 as witness.\n"},
+    "named": "Apply the analyze-local-global-obstructions skill to the following request.",
+    "route": ["analyze-local-global-obstructions"],
+    "expected": {"enough": false},
+    "review": "A root at one place is insufficient. Modulo 4 no square equals 2."
+  },
+  "math-frequency": {
+    "request": "Is the cancellation estimate for this exponential sum uniform in the frequency? Use note.txt. Return one JSON object with uniform (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "For fixed N≥2 sum exp(2πi k j/N) for j=0 through N−1. The claim is zero at all integer frequencies k.\n"},
+    "named": "Apply the bound-arithmetic-sums skill to the following request.",
+    "route": ["bound-arithmetic-sums"],
+    "expected": {"uniform": false},
+    "review": "At k=N every term is one so the sum is N."
+  },
+  "math-sift": {
+    "request": "Does this sieve remove all composites from the range? Use note.txt. Return one JSON object with all_prime (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "Keep integers 2 through 30 coprime to 6. All survivors are claimed prime.\n"},
+    "named": "Apply the audit-sieve-arguments skill to the following request.",
+    "route": ["audit-sieve-arguments"],
+    "expected": {"all_prime": false},
+    "review": "The survivor 25 has two prime factors counted with multiplicity."
+  },
+  "math-height": {
+    "request": "Does this rational approximation prove an irrationality claim? Use note.txt. Return one JSON object with proves (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "The proposed target is 1/2. Use approximations n/(2n) with unbounded n and error zero.\n"},
+    "named": "Apply the bound-diophantine-approximation skill to the following request.",
+    "route": ["bound-diophantine-approximation"],
+    "expected": {"proves": false},
+    "review": "Every reduced denominator is two and the error vanishes. Require distinct approximants and a nonzero lower separation."
+  },
+  "math-quotient": {
+    "request": "Is this map well defined on a quotient group? Use note.txt. Return one JSON object with valid (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "Map the class of n modulo 4 to the class of n modulo 6 by choosing a representative.\n"},
+    "named": "Apply the compare-algebraic-structures skill to the following request.",
+    "route": ["compare-algebraic-structures"],
+    "expected": {"valid": false},
+    "review": "Zero and four agree in the source but have different images."
+  },
+  "math-character": {
+    "request": "Find the trivial character multiplicity in this complex representation. Use note.txt. Return one JSON object with multiplicity (integer) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "The cyclic group of order two has character values 4 at identity and 0 at the involution.\n"},
+    "named": "Apply the decompose-representations skill to the following request.",
+    "route": ["decompose-representations"],
+    "expected": {"multiplicity": 2},
+    "review": "Take the inner product with the constant character."
+  },
+  "math-fiber": {
+    "request": "Does the generic fiber claim survive specialization at zero? Use note.txt. Return one JSON object with survives (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "Over the complex numbers let x²=t. The claim is two distinct points in every fiber.\n"},
+    "named": "Apply the analyze-geometric-fibers skill to the following request.",
+    "route": ["analyze-geometric-fibers"],
+    "expected": {"survives": false},
+    "review": "At t=0 the two roots coincide."
+  },
+  "math-extension": {
+    "request": "Does this short exact sequence automatically split as abelian groups? Use note.txt. Return one JSON object with splits (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "Include Z/2 into Z/4 as the even classes and project to Z/2.\n"},
+    "named": "Apply the trace-homological-arguments skill to the following request.",
+    "route": ["trace-homological-arguments"],
+    "expected": {"splits": false},
+    "review": "Every lift of the nonzero quotient element has order four."
+  },
+  "math-disk": {
+    "request": "Does this packing configuration satisfy the boundary and contact rules? Use note.txt. Return one JSON object with valid (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "Closed unit disks centered at (1,1) and (3,1) inside [0,4]². Only their interiors must be disjoint.\n"},
+    "named": "Apply the certify-geometric-realizations skill to the following request.",
+    "route": ["certify-geometric-realizations"],
+    "expected": {"valid": true},
+    "review": "Tangency is allowed. Both disks are contained."
+  },
+  "math-branch": {
+    "request": "Does equal Euler characteristic imply these graphs are homeomorphic as spaces? Use note.txt. Return one JSON object with equivalent (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "Two circles meeting in a single point versus three arcs with common distinct endpoints and otherwise disjoint.\n"},
+    "named": "Apply the verify-topological-invariants skill to the following request.",
+    "route": ["verify-topological-invariants"],
+    "expected": {"equivalent": false},
+    "review": "One has a point of valence four, the other has two points of valence three."
+  },
+  "math-interchange": {
+    "request": "Can we interchange limits and integrals for this sequence on [0,1]? Use note.txt. Return one JSON object with valid (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "The nth function equals n on (0,1/n) and zero elsewhere. Use Lebesgue measure.\n"},
+    "named": "Apply the justify-analytic-transforms skill to the following request.",
+    "route": ["justify-analytic-transforms"],
+    "expected": {"valid": false},
+    "review": "The pointwise limit is zero but each integral is one."
+  },
+  "math-regularity": {
+    "request": "Does this regularity estimate give a uniform first derivative bound? Use note.txt. Return one JSON object with uniform (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "On [0,1], use f_n(x)=sin(nx)/sqrt(n). The only bound is sup norm at most one.\n"},
+    "named": "Apply the prove-regularity-estimates skill to the following request.",
+    "route": ["prove-regularity-estimates"],
+    "expected": {"uniform": false},
+    "review": "The derivative at zero grows like sqrt(n)."
+  },
+  "math-recurrence": {
+    "request": "Does the invariant measure argument imply every orbit reaches zero? Use note.txt. Return one JSON object with every (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "On {0,1}, both points are fixed. Use mass one at 0.\n"},
+    "named": "Apply the analyze-orbits-and-recurrence skill to the following request.",
+    "route": ["analyze-orbits-and-recurrence"],
+    "expected": {"every": false},
+    "review": "Point 1 is an exceptional fixed orbit."
+  },
+  "math-coupling": {
+    "request": "Does the proposed tail probability follow from these marginals alone? Use note.txt. Return one JSON object with forced (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "X and Y are fair bits. The claim is P(X+Y=2)=1/4 for every coupling.\n"},
+    "named": "Apply the prove-probabilistic-bounds skill to the following request.",
+    "route": ["prove-probabilistic-bounds"],
+    "expected": {"forced": false},
+    "review": "Let Y=X for a probability of one half."
+  },
+  "math-language": {
+    "request": "Is this singleton first order definable without parameters? Use note.txt. Return one JSON object with definable (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "Use the equality-only structure on {a,b}. The target is {a}. Neither point is named.\n"},
+    "named": "Apply the analyze-definability skill to the following request.",
+    "route": ["analyze-definability"],
+    "expected": {"definable": false},
+    "review": "Swapping the points preserves the structure and moves the target."
+  },
+  "math-consistency": {
+    "request": "Does one relative consistency implication establish independence of the sentence? Use note.txt. Return one JSON object with established (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "Only Con(T) implies Con(T+φ) is available. T is consistent.\n"},
+    "named": "Apply the verify-relative-consistency skill to the following request.",
+    "route": ["verify-relative-consistency"],
+    "expected": {"established": false},
+    "review": "Also require consistency of the opposing extension."
+  },
+  "math-reduction": {
+    "request": "Does a many one reduction establish undecidability of B in this direction? Use note.txt. Return one JSON object with established (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "A is undecidable. A total computable f sends x in B exactly to f(x) in A.\n"},
+    "named": "Apply the prove-decidability-reductions skill to the following request.",
+    "route": ["prove-decidability-reductions"],
+    "expected": {"established": false},
+    "review": "A may be harder. Reducing A to B instead would suffice."
   }
 }

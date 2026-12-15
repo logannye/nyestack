@@ -120,6 +120,7 @@ jobs:
           cmp "$arena/.agents-balance.json" "$arena/.claude-balance.json"
           cat "$arena/.agents-balance.json"
           for client in .agents .claude; do
+            python3 -IB "$GITHUB_WORKSPACE/tests/test_math_workflow.py" --skills "$HOME/$client/skills"
             python3 -IB "$GITHUB_WORKSPACE/tests/test_cyber_workflow.py" --skills "$HOME/$client/skills"
             python3 -IB "$GITHUB_WORKSPACE/tests/test_interaction_workflow.py" --skills "$HOME/$client/skills"
             python3 -IB "$GITHUB_WORKSPACE/tests/test_resilience_workflow.py" --skills "$HOME/$client/skills"

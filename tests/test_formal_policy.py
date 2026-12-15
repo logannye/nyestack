@@ -78,6 +78,13 @@ class FormalPolicyTests(unittest.TestCase):
                  ("tests/check_selection.py", False, True),
                  ("skills/discover-conjectures/references/Square.lean", True, True),
                  ("skills/discover-conjectures/examples/challenge.json", False, True),
+                 ("skills/lift-computational-certificates/references/Ramsey33.lean", True, True),
+                 ("tests/check_math_proofs.py", False, True),
+                 ("skills/search-formal-proofs/scripts/search.py", False, True),
+                 ("skills/prove-arithmetic-reductions/references/Even.lean", True, True),
+                 ("tests/check_even_proof.py", False, True),
+                 ("skills/verify-relative-consistency/references/Section.lean", True, True),
+                 ("tests/check_section_proof.py", False, True),
                  ("tests/check_conjectures.py", False, True),
                  ("tests/check_physics_limits.py", False, True),
                  ("skills/control-renormalization-flows/references/Flow.lean", True, True),
@@ -149,6 +156,9 @@ class FormalPolicyTests(unittest.TestCase):
                      "tests/test_system_one_proofs.py", "tests/test_system_one_enrollment.py",
                      "skills/formalize-mathematics/**", "skills/engineering-mode/scripts/science.py",
                      "tests/check_science_proofs.py",
+                     "skills/search-formal-proofs/**", "skills/lift-computational-certificates/**",
+                     "skills/verify-relative-consistency/**", "skills/prove-arithmetic-reductions/**",
+                     "tests/check_math_proofs.py", "tests/check_section_proof.py", "tests/check_even_proof.py",
                      "skills/measure-predictive-complexity/**", "skills/test-emergent-mechanisms/**",
                      "skills/test-critical-phenomena/**", "skills/analyze-nonequilibrium-systems/**",
                      "skills/engineering-mode/scripts/organization.py", "skills/engineering-mode/examples/organization.json",
@@ -175,6 +185,8 @@ class FormalPolicyTests(unittest.TestCase):
         run = WORKFLOW.rsplit("if: steps.scope.outputs.required == 'true'", 1)[1]
         self.assertIn('          python3 -B tests/check_system_one_proofs.py --lean "$lean" '
                       '--tla-jar "$RUNNER_TEMP/tla2tools.jar"', run.splitlines())
+        for name in ("math_proofs", "section_proof", "even_proof"):
+            self.assertIn(f'          python3 -B tests/check_{name}.py --lean "$lean"', run.splitlines())
         for name in ("test_system_one_proofs.py", "test_system_one_enrollment.py"):
             self.assertIn(f"          python3 -B -m unittest discover -s tests -p {name}", run.splitlines())
         self.assertIn('          python3 -B tests/check_composition_proofs.py --lean "$lean"', run.splitlines())

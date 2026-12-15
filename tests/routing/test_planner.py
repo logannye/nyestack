@@ -22,12 +22,12 @@ REG = API["REG"]
 DATA, REV = REG["load"]()
 
 
-def replay():
+def replay(cases=CASES):
     """Each staged disclosure counts once. No candidate is credited as a required assignment."""
     search = API["Search"](DATA)
     counts = Counter()
     missed = []
-    for key, case in CASES.items():
+    for key, case in cases.items():
         if "named" in case:
             named = API["plan"](DATA, REV, case["named"] + "\n" + case["request"], limit=0)
             required = case.get("named_groups", case.get("route_groups", {"recommend": case.get("route")}))
@@ -106,11 +106,20 @@ class RegistryTests(unittest.TestCase):
                         self.assertLess(ordered.index(edge["first"]), ordered.index(edge["then"]))
 
     def test_public_trials_and_negative_controls(self):
-        result = replay()["counts"]
+        legacy = {k: v for k, v in CASES.items() if not k.startswith("math-")}
+        result = replay(legacy)["counts"]
         self.assertEqual(result["named"], result["named_required"])
         for mode, floor in (("request", 159), ("with_record", 179)):
             self.assertEqual(result[mode + "_ordinary_quiet"], result["ordinary"])
             self.assertGreaterEqual(result[mode + "_at_4"], floor)
+
+    def test_math_specialists_with_and_without_records(self):
+        cases = {k: v for k, v in CASES.items() if k.startswith("math-")}
+        names = [row["route"][0] for row in cases.values()]
+        self.assertEqual(len(set(names)), 29)
+        result = replay(cases)["counts"]
+        for field in ("named_required", "positive", "request_at_1", "with_record_at_1"):
+            self.assertEqual(result[field], len(cases), field)
 
     def test_rank_is_stable_and_separates_automatic_and_possible(self):
         task = "Will stale cache entries or held-out training samples invalidate our source revisions?"

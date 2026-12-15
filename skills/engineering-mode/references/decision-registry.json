@@ -3167,7 +3167,8 @@
         "formal software specification",
         "implementation theorem",
         "prove a function meets its contract",
-        "link theorem to shipped code"
+        "link theorem to shipped code",
+        "checked theorem"
       ],
       "exclude": "Checking whether an existing proof survives a changed premise is proof maintenance.",
       "instead": [
@@ -3707,6 +3708,624 @@
       "family": "Build with System One models",
       "cue": "System One signal validation",
       "assets": []
+    },
+    "resolve-problem-status": {
+      "when": "Reconcile formulations, reported solutions and the exact remaining open cases.",
+      "evidence": "Dated sources, implication directions, parameter coverage, disputes and the residual question.",
+      "distinguish": "Check the novelty of a contribution against existing work with `map-prior-art`.",
+      "terms": [
+        "open conjecture",
+        "partial resolution",
+        "competing formulations",
+        "versions of conjecture",
+        "unsolved problem",
+        "whether conjecture open"
+      ],
+      "instead": [
+        "map-prior-art"
+      ],
+      "exclude": "Check the novelty of a contribution against existing work.",
+      "reopen": "A correction or new variant changes the known range.",
+      "family": "Mathematical research",
+      "cue": "problem status",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "plan-proof-reductions": {
+      "when": "Show which sets of intermediate lemmas suffice to prove a target.",
+      "evidence": "Conditional argument, alternative routes, shared leaves and remaining obligations.",
+      "distinguish": "Join already verified formal modules on one subject with `integrate-formal-theories`.",
+      "terms": [
+        "proof strategy",
+        "alternative reductions",
+        "lemma graph",
+        "proof dependencies to schedule",
+        "split the proof"
+      ],
+      "instead": [
+        "integrate-formal-theories"
+      ],
+      "exclude": "Join already verified formal modules on one subject.",
+      "reopen": "A lemma changes or a competing proof route becomes available.",
+      "family": "Mathematical research",
+      "cue": "proof reductions",
+      "assets": [
+        "plan.py"
+      ]
+    },
+    "map-formal-prerequisites": {
+      "when": "Locate the first missing definition, import or adapter for a theorem.",
+      "evidence": "Pinned import probe, elaborated types, conversions, side conditions and missing prerequisites.",
+      "distinguish": "Search tactics for an already stated leaf with fixed imports with `search-formal-proofs`.",
+      "terms": [
+        "mathlib",
+        "formal prerequisites",
+        "missing lemma imports",
+        "formal library gap",
+        "dependency adapter"
+      ],
+      "instead": [
+        "search-formal-proofs"
+      ],
+      "exclude": "Search tactics for an already stated leaf with fixed imports.",
+      "reopen": "The toolchain, library, type or available hypotheses change.",
+      "family": "Mathematical research",
+      "cue": "library prerequisites",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "synthesize-auxiliary-lemmas": {
+      "when": "Invent an intermediate claim that repairs a blocked inference.",
+      "evidence": "Conditional parent step, legal instances, separating counterexample and outstanding lemma.",
+      "distinguish": "Search for a pattern when the proposed law itself is unknown with `discover-conjectures`.",
+      "terms": [
+        "induction strengthening",
+        "missing invariant",
+        "intermediate lemma",
+        "stuck induction"
+      ],
+      "instead": [
+        "discover-conjectures"
+      ],
+      "exclude": "Search for a pattern when the proposed law itself is unknown.",
+      "reopen": "The new lemma fails in a base case or cannot discharge the parent.",
+      "family": "Mathematical research",
+      "cue": "auxiliary lemmas",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "transfer-proof-methods": {
+      "when": "Transport a proof technique across domains and isolate its first obstruction.",
+      "evidence": "Object dictionary, translated inference, separating example and necessary repair.",
+      "distinguish": "Determine whether a published conclusion already implies the claim with `map-prior-art`.",
+      "terms": [
+        "transfer a proof",
+        "adapt proof technique",
+        "donor theorem",
+        "method barrier"
+      ],
+      "instead": [
+        "map-prior-art"
+      ],
+      "exclude": "Determine whether a published conclusion already implies the claim.",
+      "reopen": "A change of setting invalidates an operation used by the donor.",
+      "family": "Mathematical research",
+      "cue": "proof transfer",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "search-formal-proofs": {
+      "when": "Construct a replayable proof term for a fixed formal goal within a budget.",
+      "evidence": "Pinned declaration and candidate proof or residual goals with attempts and resource limits.",
+      "distinguish": "Check a supplied proof against a frozen target with `formalize-mathematics`.",
+      "terms": [
+        "tactic search",
+        "close this Lean goal",
+        "proof term",
+        "proof search depth"
+      ],
+      "instead": [
+        "formalize-mathematics"
+      ],
+      "exclude": "Check a supplied proof against a frozen target.",
+      "reopen": "Local hypotheses, imports, automation or the search budget change.",
+      "family": "Mathematical research",
+      "cue": "formal proof search",
+      "assets": [
+        "search.py"
+      ]
+    },
+    "lift-computational-certificates": {
+      "when": "Prove that a computation certifies the original mathematical claim.",
+      "evidence": "Encoding theorem in the required direction, checker assurance, certificate, replay and any trust gap.",
+      "distinguish": "Verify finite partition coverage for an agreed encoding with `verify-exhaustive-search`.",
+      "terms": [
+        "encoding lemma",
+        "computational certificate",
+        "checker soundness",
+        "lift a solver result"
+      ],
+      "instead": [
+        "verify-exhaustive-search"
+      ],
+      "exclude": "Verify finite partition coverage for an agreed encoding.",
+      "reopen": "The encoding, domain, checker or interpretation changes.",
+      "family": "Mathematical research",
+      "cue": "certificate lifting",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "justify-symmetry-reductions": {
+      "when": "Justify a symmetry quotient and recover labeled counts.",
+      "evidence": "A group action, orbit coverage, stabilizers and reconstructed witnesses.",
+      "distinguish": "Audit the partition after valid reductions are established with `verify-exhaustive-search`.",
+      "terms": [
+        "orbit representatives",
+        "stabilizer",
+        "canonical labeling",
+        "Burnside counting"
+      ],
+      "instead": [
+        "verify-exhaustive-search"
+      ],
+      "exclude": "Audit the partition after valid reductions are established.",
+      "reopen": "A marked point, label or operation changes the stabilizer.",
+      "family": "Finite structures and games",
+      "cue": "symmetry reduction",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "prove-extremal-bounds": {
+      "when": "Match a construction to a universal obstruction for a sharp extremal bound.",
+      "evidence": "Feasible construction, opposing bound, integer rounding and remaining gap.",
+      "distinguish": "Check a fixed optimization instance against its certificate with `certify-optimization`.",
+      "terms": [
+        "extremal construction",
+        "Ramsey bounds",
+        "extremal combinatorics",
+        "extremal graph"
+      ],
+      "instead": [
+        "certify-optimization"
+      ],
+      "exclude": "Check a fixed optimization instance against its certificate.",
+      "reopen": "Equality conditions or admissible constructions change.",
+      "family": "Finite structures and games",
+      "cue": "extremal bounds",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "analyze-minimal-counterexamples": {
+      "when": "Justify minimality and extend a reduced solution to the original object.",
+      "evidence": "Well-founded order, preserved class and extension argument or failed move.",
+      "distinguish": "Invent an invariant for a missing implication with `synthesize-auxiliary-lemmas`.",
+      "terms": [
+        "minimal counterexample",
+        "reducible configuration",
+        "graph deletion",
+        "extend a coloring"
+      ],
+      "instead": [
+        "synthesize-auxiliary-lemmas"
+      ],
+      "exclude": "Invent an invariant for a missing implication.",
+      "reopen": "A reduction leaves the class or cannot extend back.",
+      "family": "Finite structures and games",
+      "cue": "minimal counterexamples",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "certify-game-strategies": {
+      "when": "Certify a strategy against every legal reply with the right information.",
+      "evidence": "Observable histories, legal strategy, opponent coverage and draw or termination argument.",
+      "distinguish": "Bound deadline reachability for an already specified stochastic model with `verify-computational-models`.",
+      "terms": [
+        "winning strategy",
+        "imperfect information",
+        "game tree",
+        "legal moves"
+      ],
+      "instead": [
+        "verify-computational-models"
+      ],
+      "exclude": "Bound deadline reachability for an already specified stochastic model.",
+      "reopen": "Observation, repetition or payoff rules change.",
+      "family": "Finite structures and games",
+      "cue": "game strategies",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "prove-arithmetic-reductions": {
+      "when": "Prove a divisibility, congruence or descent reduction on integers.",
+      "evidence": "Exact reduction, all residue classes, nonunits and exceptional primes.",
+      "distinguish": "Check an algebraic identity on a fixed coefficient domain with `perform-symbolic-computation`.",
+      "terms": [
+        "modular cancellation",
+        "congruence classes",
+        "prime powers",
+        "valuation",
+        "integer descent"
+      ],
+      "instead": [
+        "perform-symbolic-computation"
+      ],
+      "exclude": "Check an algebraic identity on a fixed coefficient domain.",
+      "reopen": "A divisor shares a factor with the modulus.",
+      "family": "Number theory",
+      "cue": "arithmetic descent",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "analyze-local-global-obstructions": {
+      "when": "Audit local obstructions and lifts to global rational or integral points.",
+      "evidence": "Place inventory, compatible lifts, descent cover and missing global implication.",
+      "distinguish": "Justify a modular transformation at a single modulus with `prove-arithmetic-reductions`.",
+      "terms": [
+        "local solvability",
+        "global rational point",
+        "p-adic lift",
+        "Diophantine obstruction"
+      ],
+      "instead": [
+        "prove-arithmetic-reductions"
+      ],
+      "exclude": "Justify a modular transformation at a single modulus.",
+      "reopen": "A denominator, place or integrality restriction changes.",
+      "family": "Number theory",
+      "cue": "local and global points",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "bound-arithmetic-sums": {
+      "when": "Control main terms, cancellation and errors in arithmetic sums.",
+      "evidence": "Summation ranges, main term, exceptional contributions and a uniform error bound.",
+      "distinguish": "Track a general estimate as scales vary with `prove-uniform-bounds`.",
+      "terms": [
+        "exponential sum",
+        "character sums",
+        "partial summation",
+        "analytic number theory"
+      ],
+      "instead": [
+        "prove-uniform-bounds"
+      ],
+      "exclude": "Track a general estimate as scales vary.",
+      "reopen": "The frequency or modulus begins to grow with the range.",
+      "family": "Number theory",
+      "cue": "arithmetic sums",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "bound-diophantine-approximation": {
+      "when": "Test whether approximation quality yields irrationality or transcendence.",
+      "evidence": "Height control, nonvanishing, independence and a separating asymptotic inequality.",
+      "distinguish": "Enclose a particular real quantity to a requested tolerance with `certify-numerical-computation`.",
+      "terms": [
+        "irrationality measure",
+        "rational approximation",
+        "denominator growth",
+        "transcendence measure"
+      ],
+      "instead": [
+        "certify-numerical-computation"
+      ],
+      "exclude": "Enclose a particular real quantity to a requested tolerance.",
+      "reopen": "Denominators or exceptional dependencies invalidate separation.",
+      "family": "Number theory",
+      "cue": "Diophantine approximation",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "audit-sieve-arguments": {
+      "when": "Decide what a sieve estimate implies about primes or surviving integers.",
+      "evidence": "Sifted set, weights, distribution range, error and proof of the claimed prime conclusion or gap.",
+      "distinguish": "Estimate a component sum for a specified range with `bound-arithmetic-sums`.",
+      "terms": [
+        "sieve weights",
+        "almost primes",
+        "parity barrier",
+        "level of distribution"
+      ],
+      "instead": [
+        "bound-arithmetic-sums"
+      ],
+      "exclude": "Estimate a component sum for a specified range.",
+      "reopen": "The cutoff, sign of a weight or permitted factors change.",
+      "family": "Number theory",
+      "cue": "sieve arguments",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "compare-algebraic-structures": {
+      "when": "Verify morphisms, presentations and equivalences of algebraic structures.",
+      "evidence": "Well-defined maps, preserved laws, kernel or explicit inverse and a failed converse.",
+      "distinguish": "Check a symbolic identity in a given algebra with `perform-symbolic-computation`.",
+      "terms": [
+        "group presentation",
+        "well defined on a quotient",
+        "isomorphism of rings",
+        "generators and relations"
+      ],
+      "instead": [
+        "perform-symbolic-computation"
+      ],
+      "exclude": "Check a symbolic identity in a given algebra.",
+      "reopen": "The coefficient ring, relations or direction of a map change.",
+      "family": "Algebra and geometry",
+      "cue": "algebraic structures",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "decompose-representations": {
+      "when": "Decompose an action into representations over the specified field.",
+      "evidence": "Action, field, submodules, multiplicities, splitting evidence and residual extension.",
+      "distinguish": "Check isomorphism of the underlying abstract groups with `compare-algebraic-structures`.",
+      "terms": [
+        "character multiplicity",
+        "irreducible representation",
+        "semisimple",
+        "modular representation"
+      ],
+      "instead": [
+        "compare-algebraic-structures"
+      ],
+      "exclude": "Check isomorphism of the underlying abstract groups.",
+      "reopen": "Characteristic or restriction destroys semisimplicity.",
+      "family": "Algebra and geometry",
+      "cue": "representation decomposition",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "analyze-geometric-fibers": {
+      "when": "Check how a geometric property behaves under specialization.",
+      "evidence": "Base and morphism, fiber calculation, exceptional locus and valid scope.",
+      "distinguish": "Check a particular algebraic map without a family with `compare-algebraic-structures`.",
+      "terms": [
+        "generic fiber",
+        "special fiber",
+        "base change",
+        "specialization locus"
+      ],
+      "instead": [
+        "compare-algebraic-structures"
+      ],
+      "exclude": "Check a particular algebraic map without a family.",
+      "reopen": "A bad prime or a singular fiber enters the requested locus.",
+      "family": "Algebra and geometry",
+      "cue": "geometric fibers",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "trace-homological-arguments": {
+      "when": "Trace homology, differentials and unresolved extensions through a diagram.",
+      "evidence": "Degrees, maps, exactness, convergence, filtrations and extension evidence.",
+      "distinguish": "Join proved modules at the final theorem with `integrate-formal-theories`.",
+      "terms": [
+        "spectral sequence",
+        "chain complex",
+        "short exact sequence",
+        "extension problem"
+      ],
+      "instead": [
+        "integrate-formal-theories"
+      ],
+      "exclude": "Join proved modules at the final theorem.",
+      "reopen": "The grading, coefficients or splitting assumption changes.",
+      "family": "Algebra and geometry",
+      "cue": "homological arguments",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "certify-geometric-realizations": {
+      "when": "Certify simultaneous coordinates, distances and boundary constraints.",
+      "evidence": "Realized witness, normalization, constraint inventory and certified margins.",
+      "distinguish": "Bound one scalar expression on a fixed interval with `certify-numerical-computation`.",
+      "terms": [
+        "packing configuration",
+        "geometric realization",
+        "tangent disks",
+        "Gram matrix"
+      ],
+      "instead": [
+        "certify-numerical-computation"
+      ],
+      "exclude": "Bound one scalar expression on a fixed interval.",
+      "reopen": "Dimension, allowed motions or strict contact rules change.",
+      "family": "Algebra and geometry",
+      "cue": "geometric realization",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "verify-topological-invariants": {
+      "when": "Prove invariance and determine what an invariant can distinguish.",
+      "evidence": "Allowed moves, invariance proof, separating pair and limits of the converse.",
+      "distinguish": "Calculate homology through a chain of maps with `trace-homological-arguments`.",
+      "terms": [
+        "homotopy invariant",
+        "homeomorphism",
+        "knot invariant",
+        "topological equivalence",
+        "Euler characteristic",
+        "homeomorphic",
+        "topological graph"
+      ],
+      "instead": [
+        "trace-homological-arguments"
+      ],
+      "exclude": "Calculate homology through a chain of maps.",
+      "reopen": "The equivalence relation or permitted moves change.",
+      "family": "Algebra and geometry",
+      "cue": "topological invariants",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "justify-analytic-transforms": {
+      "when": "Justify analytic exchanges, domain changes and remainder terms.",
+      "evidence": "Domain, convergence mode, interchange theorem, singularities and boundary terms.",
+      "distinguish": "Obtain a scale-independent bound without an interchange with `prove-uniform-bounds`.",
+      "terms": [
+        "interchange limits",
+        "exchange sum and integral",
+        "contour shift",
+        "dominated convergence"
+      ],
+      "instead": [
+        "prove-uniform-bounds"
+      ],
+      "exclude": "Obtain a scale-independent bound without an interchange.",
+      "reopen": "Convergence weakens or the contour crosses a singularity.",
+      "family": "Analysis and dynamics",
+      "cue": "analytic transforms",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "prove-regularity-estimates": {
+      "when": "Prove a regularity estimate or audit continuation of a solution.",
+      "evidence": "Solution class, boundary conditions, norm estimates, compactness and continuation criterion.",
+      "distinguish": "Bound a candidate solution’s numerical error from its residual with `verify-differential-equations`.",
+      "terms": [
+        "continuation criterion",
+        "Sobolev estimate",
+        "loss of derivatives",
+        "PDE regularity"
+      ],
+      "instead": [
+        "verify-differential-equations"
+      ],
+      "exclude": "Bound a candidate solution’s numerical error from its residual.",
+      "reopen": "The estimate loses a derivative or changes norm.",
+      "family": "Analysis and dynamics",
+      "cue": "regularity estimates",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "analyze-orbits-and-recurrence": {
+      "when": "Determine which orbits, exceptional sets and return times a dynamical argument covers.",
+      "evidence": "Invariant domain, return argument, exceptional trajectories and quantifier scope.",
+      "distinguish": "Establish decay or stability under perturbations with `analyze-dynamical-systems`.",
+      "terms": [
+        "periodic orbit",
+        "invariant measure",
+        "ergodic theorem",
+        "recurrence times",
+        "Collatz"
+      ],
+      "instead": [
+        "analyze-dynamical-systems"
+      ],
+      "exclude": "Establish decay or stability under perturbations.",
+      "reopen": "An exceptional orbit enters the domain.",
+      "family": "Analysis and dynamics",
+      "cue": "orbit recurrence",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "prove-probabilistic-bounds": {
+      "when": "Prove probability inequalities under explicit dependence assumptions.",
+      "evidence": "Joint law, dependence, moment bounds, tail event and separating coupling.",
+      "distinguish": "Check filtration, stopping or change of measure assumptions for a process with `verify-stochastic-analysis`.",
+      "terms": [
+        "coupling inequality",
+        "tail probability",
+        "concentration inequality",
+        "mixing sequence"
+      ],
+      "instead": [
+        "verify-stochastic-analysis"
+      ],
+      "exclude": "Check filtration, stopping or change of measure assumptions for a process.",
+      "reopen": "A conditioning step changes the dependence structure.",
+      "family": "Analysis and dynamics",
+      "cue": "probabilistic bounds",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "analyze-definability": {
+      "when": "Check definability and transfer in a fixed language and model class.",
+      "evidence": "Signature, parameters, formula or indistinguishable pair and limits of transfer.",
+      "distinguish": "Show that an effective procedure decides membership with `prove-decidability-reductions`.",
+      "terms": [
+        "first order definable",
+        "automorphism orbit",
+        "elementary extension",
+        "definable with parameters"
+      ],
+      "instead": [
+        "prove-decidability-reductions"
+      ],
+      "exclude": "Show that an effective procedure decides membership.",
+      "reopen": "A constant, parameter or quantifier is added.",
+      "family": "Logic and foundations",
+      "cue": "definability",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "verify-relative-consistency": {
+      "when": "Check a relative consistency or independence argument in its stated metatheory.",
+      "evidence": "Object and background theories, transfer direction, preservation and assumptions for each side.",
+      "distinguish": "Inspect the actual axioms of a compiled proof with `audit-proof-dependencies`.",
+      "terms": [
+        "forcing extension",
+        "independence from ZFC",
+        "consistency strength",
+        "metatheory"
+      ],
+      "instead": [
+        "audit-proof-dependencies"
+      ],
+      "exclude": "Inspect the actual axioms of a compiled proof.",
+      "reopen": "A model construction requires stronger background assumptions.",
+      "family": "Logic and foundations",
+      "cue": "relative consistency",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "prove-decidability-reductions": {
+      "when": "Verify an effective decision procedure or undecidability reduction.",
+      "evidence": "Total computable translation, both directions and the resulting decidability implication.",
+      "distinguish": "Bound resource consumption for a specified computation model with `prove-complexity-bounds`.",
+      "terms": [
+        "many one reduction",
+        "undecidability",
+        "halting problem",
+        "semidecision"
+      ],
+      "instead": [
+        "prove-complexity-bounds"
+      ],
+      "exclude": "Bound resource consumption for a specified computation model.",
+      "reopen": "The translation can diverge or omits negative instances.",
+      "family": "Logic and foundations",
+      "cue": "decidability reductions",
+      "assets": [
+        "example.py"
+      ]
     }
   },
   "aliases": {
@@ -3888,6 +4507,34 @@
     "system-one-protocol": {
       "skill": "compose-system-one-workflows",
       "question": "Can overlapping updates, deliveries or retries affect consumption?"
+    },
+    "problem-status": {
+      "skill": "resolve-problem-status",
+      "question": "Does the exact variant or status of the conjecture need reconciliation?"
+    },
+    "proof-reduction": {
+      "skill": "plan-proof-reductions",
+      "question": "Must we design sufficient alternative proof routes?"
+    },
+    "formal-prerequisites": {
+      "skill": "map-formal-prerequisites",
+      "question": "Are imports, adaptations or foundational prerequisites unresolved?"
+    },
+    "auxiliary-lemma": {
+      "skill": "synthesize-auxiliary-lemmas",
+      "question": "Is an intermediate invariant or induction strengthening missing?"
+    },
+    "proof-transfer": {
+      "skill": "transfer-proof-methods",
+      "question": "Is an argument being transferred to a different domain?"
+    },
+    "proof-search": {
+      "skill": "search-formal-proofs",
+      "question": "Is a candidate proof needed for a fixed declaration?"
+    },
+    "certificate-lift": {
+      "skill": "lift-computational-certificates",
+      "question": "Must an external computation be lifted into a theorem?"
     }
   },
   "companions": [
@@ -4050,6 +4697,26 @@
       "source": "compose-system-one-workflows",
       "fact": "system-one-protocol",
       "target": "verify-protocol"
+    },
+    {
+      "source": "search-formal-proofs",
+      "target": "formalize-mathematics",
+      "fact": "proof-search"
+    },
+    {
+      "source": "lift-computational-certificates",
+      "target": "formalize-mathematics",
+      "fact": "certificate-lift"
+    },
+    {
+      "source": "resolve-problem-status",
+      "target": "map-prior-art",
+      "fact": "problem-status"
+    },
+    {
+      "source": "plan-proof-reductions",
+      "target": "compose-guarantees",
+      "fact": "delegate"
     }
   ],
   "before": [
@@ -4160,6 +4827,62 @@
     {
       "first": "verify-theorem-correspondence",
       "then": "audit-proof-dependencies"
+    },
+    {
+      "first": "resolve-problem-status",
+      "then": "plan-proof-reductions"
+    },
+    {
+      "first": "plan-proof-reductions",
+      "then": "map-formal-prerequisites"
+    },
+    {
+      "first": "plan-proof-reductions",
+      "then": "search-formal-proofs"
+    },
+    {
+      "first": "map-formal-prerequisites",
+      "then": "search-formal-proofs"
+    },
+    {
+      "first": "resolve-problem-status",
+      "then": "search-formal-proofs"
+    },
+    {
+      "first": "plan-proof-reductions",
+      "then": "lift-computational-certificates"
+    },
+    {
+      "first": "map-formal-prerequisites",
+      "then": "lift-computational-certificates"
+    },
+    {
+      "first": "resolve-problem-status",
+      "then": "verify-theorem-correspondence"
+    },
+    {
+      "first": "verify-theorem-correspondence",
+      "then": "search-formal-proofs"
+    },
+    {
+      "first": "verify-theorem-correspondence",
+      "then": "lift-computational-certificates"
+    },
+    {
+      "first": "search-formal-proofs",
+      "then": "formalize-mathematics"
+    },
+    {
+      "first": "lift-computational-certificates",
+      "then": "formalize-mathematics"
+    },
+    {
+      "first": "formalize-mathematics",
+      "then": "audit-proof-dependencies"
+    },
+    {
+      "first": "formalize-mathematics",
+      "then": "integrate-formal-theories"
     }
   ],
   "startup": {
@@ -4286,6 +5009,47 @@
       "compose-system-one-workflows",
       "validate-system-one-signals",
       "evaluate-system-one-decisions"
+    ],
+    "Mathematical research": [
+      "resolve-problem-status",
+      "plan-proof-reductions",
+      "map-formal-prerequisites",
+      "synthesize-auxiliary-lemmas",
+      "transfer-proof-methods",
+      "search-formal-proofs",
+      "lift-computational-certificates"
+    ],
+    "Finite structures and games": [
+      "justify-symmetry-reductions",
+      "prove-extremal-bounds",
+      "analyze-minimal-counterexamples",
+      "certify-game-strategies"
+    ],
+    "Number theory": [
+      "prove-arithmetic-reductions",
+      "analyze-local-global-obstructions",
+      "bound-arithmetic-sums",
+      "bound-diophantine-approximation",
+      "audit-sieve-arguments"
+    ],
+    "Algebra and geometry": [
+      "compare-algebraic-structures",
+      "decompose-representations",
+      "analyze-geometric-fibers",
+      "trace-homological-arguments",
+      "certify-geometric-realizations",
+      "verify-topological-invariants"
+    ],
+    "Analysis and dynamics": [
+      "justify-analytic-transforms",
+      "prove-regularity-estimates",
+      "analyze-orbits-and-recurrence",
+      "prove-probabilistic-bounds"
+    ],
+    "Logic and foundations": [
+      "analyze-definability",
+      "verify-relative-consistency",
+      "prove-decidability-reductions"
     ]
   }
 }

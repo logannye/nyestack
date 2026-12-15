@@ -35,3 +35,5 @@ lean -DwarningAsError=true Claim.lean
 ```
 
 Compare the emitted statement and atom mapping with the original problem independently. The example derives P → R from P → Q and Q → R. Require Lean to report no axioms. Proof-local atoms absent from the statement are uniformly instantiated with False, preserving the theorem’s binders. Identifiers in terms are generated, and neither input can supply Lean code. Export alone gives no kernel verdict. Review the translation and retain the source, input hashes, Lean version and output.
+
+To locate library prerequisites, search for a proof or lift a finite computation, use the [mathematics guide](../engineering-mode/references/mathematics.md).
