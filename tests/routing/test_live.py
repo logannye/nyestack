@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 
 SKILLS = Path(__file__).resolve().parents[2] / "skills"
@@ -50,9 +51,10 @@ class LiveSuite(unittest.TestCase):
         bridge = BRIDGE["Bridge"](packet, log)
         for row in packet["steps"]:
             step = next(s for s in case["steps"] if s["id"] == row["id"])
-            if step["skill"]:
-                actual = bridge.call("load_guide", {"skill": step["skill"]})
-                self.assertEqual(actual, (SKILLS / step["skill"] / "SKILL.md").read_text())
+            required = API["GRADE"]["obligations"](step)
+            for skill in sorted(required.values(), key=lambda name: name != case.get("entry")):
+                actual = bridge.call("load_guide", {"skill": skill})
+                self.assertEqual(actual, (SKILLS / skill / "SKILL.md").read_text())
             bridge.call("submit_check", {"value": step["check"]})
             bridge.call("decide", {"value": step["answer"]})
         self.launched.append(path)
@@ -119,6 +121,72 @@ class LiveSuite(unittest.TestCase):
         self.assertIn(case["steps"][1]["prompt"], bridge.call("decide", {"value": {}}))
         self.assertEqual([json.loads(line)["kind"] for line in log.getvalue().splitlines()],
                          ["fact", "check", "decision", "fact"])
+
+    def test_system_one_joint_replay_and_named_diagnostic(self):
+        self.folder = self.root / "system-one"
+        cmd = [sys.executable, "-IB", SCRIPT, "freeze", self.folder, "--profile", "system-one",
+               "--revision", "fixture", "--seed", "5079", "--codex", sys.executable,
+               "--codex-model", "offline-fixture"]
+        self.seal = subprocess.check_output(cmd, cwd=self.root, text=True).strip()
+        self.plan = API["load"](self.folder, self.seal)
+        self.cases = self.plan["cases"]
+        self.assertEqual(self.plan["profile"], "system-one")
+        self.assertEqual(self.report()["passed"], 0)
+        for case in self.cases:
+            step, = case["steps"]
+            bridge = BRIDGE["Bridge"](self.packet(case), StringIO())
+            route = json.loads(bridge.call("plan_route", {}))
+            if case["id"] in ("jev", "encoder", "jev-named"):
+                self.assertCountEqual(route["required"], step["skill"].values())
+                self.assertEqual(route["required"][0], case["entry"])
+                self.assertLessEqual(1 + 1 + len(step["skill"]) + 2, self.plan["limits"]["calls_per_worker"])
+            if case["id"] == "edit":
+                self.assertFalse(route["required"])
+                self.assertFalse(any("system-one" in row["skill"] or "jev" in row["skill"]
+                                     for row in route["inspect"]))
+
+        def miss_named(client, path, packet, prior, timeout):
+            trial = self.simulate(client, path, packet, prior, timeout)
+            if path.parent.name == "codex-jev-named-0":
+                trial["events"][-1]["value"] = {}
+            return trial
+
+        with redirect_stdout(StringIO()):
+            API["run"](self.folder, self.seal, self.plan, "codex", miss_named)
+        result = self.report()
+        self.assertEqual((result["natural"], result["passed"], len(self.launched)), (3, 3, 4))
+        self.assertTrue(result["qualified"])
+        self.assertEqual(result["cases"]["jev-named"]["variant"], "named")
+        self.assertFalse(result["cases"]["jev-named"]["qualified"])
+        for case, count in (("jev", 8), ("encoder", 5)):
+            route = result["cases"][case]["route"]
+            self.assertEqual(len(route["required_guides"]), count)
+            self.assertEqual(route["observed_loads"], count)
+            self.assertEqual(route["applied"], dict.fromkeys(route["required_guides"], "pass"))
+
+    def test_system_one_native_startup_uses_candidate_policy(self):
+        case = API["suite"](5079, "system-one")[0]
+        step, = case["steps"]
+        expected = (SKILLS / "engineering-mode/references/required-instructions.md").read_bytes()
+        for name in step["skill"].values():
+            self.assertIn(name.encode(), expected)
+        for name, filename in (("codex", "AGENTS.md"), ("claude", "CLAUDE.md")):
+            client = dict(self.client, name=name)
+            packet_path = self.root / (name + ".json")
+
+            def intercept(command, *, cwd, **kwargs):
+                self.assertEqual(Path(cwd, filename).read_bytes(), expected)
+                self.assertEqual(command[-1], CLIENTS["PROTOCOL"] + "\n" + step["prompt"])
+                self.assertFalse(any(skill in command[-1] for skill in step["skill"].values()))
+                payload = API["read"](packet_path)
+                self.assertEqual(payload["steps"], [dict(id=step["id"], prompt=step["prompt"])])
+                # Claude's per-guide links point into the same installed inventory.
+                for guide in ("engineering-mode", "qualify-agent-workflows", *step["skill"].values()):
+                    self.assertTrue((SKILLS / guide).samefile(Path(payload["skills"], guide)), guide)
+                raise InterruptedError
+
+            with patch("subprocess.Popen", side_effect=intercept), self.assertRaises(InterruptedError):
+                CLIENTS["run"](client, packet_path, self.packet(case), [], 150)
 
     def test_no_replacement_after_interrupted_launch_or_changed_plan(self):
         def stop(*args):

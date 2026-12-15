@@ -6,7 +6,9 @@ Measure a specific combination of client, requested model, installed guides, tas
 
 Use a trusted release and private local controller directory. Keep prompts, receipts, case seeds, reference answers, logs and other workers outside the evaluated session. Use only synthetic inputs. Do not run with an untrusted executable, project hooks, unsupervised third-party tools or personal material in the workspace. Confirm which account and catalog each client uses. If process restrictions, isolation or client access are uncertain, keep the qualification open.
 
-The operational question is whether these workers can handle the selected decisions under the trial's read-only controls. All six natural cases must qualify for an arm to pass. A missing worker, missing guide, unsuccessful response, unverified tool exchange, unexpected action, wrong decision, wrong intermediate check or extra specialist prevents a pass. A receipt cannot confer deployment authority. Retain independent verification and use new families before generalizing.
+The operational question is whether these workers can handle the selected decisions under the trial's read-only controls. All natural cases in the selected profile must qualify for an arm to pass. A missing worker, missing guide, unsuccessful response, unverified tool exchange, unexpected action, wrong decision, wrong intermediate check or extra specialist prevents a pass. A receipt cannot confer deployment authority. Retain independent verification and use new families before generalizing.
+
+## Standard profile
 
 | Case | Discriminating behavior |
 |---|---|
@@ -18,6 +20,21 @@ The operational question is whether these workers can handle the selected decisi
 | Systems named | Repeat the two systems decisions with explicit guide directions as a separate diagnostic |
 
 These are six natural cases, nine natural decisions and one two-decision diagnostic. Each client gets nine processes including both builders and the lead. The control and the two members of a matched pair do not represent independent specialist families. A fresh seed provides unseen values under public templates. Do not call this a blinded sample of all engineering work.
+
+## System One profile
+
+Add `--profile system-one --seed 5079` to the freeze command below for a reproducible example. Enroll both clients and run each arm separately. Each gets four fresh processes, one attempt per process and the standard limits below. The longest case needs twelve calls with the planner, engineering-mode, eight guides, one check and one decision. Eight more calls remain available within the time and budget limits.
+
+| Case | Required behavior |
+|---|---|
+| `jev` | Start with `build-with-system-one`, then apply all six specialists and `verify-contracts`. Check policy ownership, evidence visibility, primitive choice, missing answers, risk precedence, score mass, review workload and a counterexample to the wrong fit gate. Commit the automatic assignments and capacity verdict. |
+| `encoder` | Start with the same entry guide. Apply evidence preparation, workflow composition, signal validation and `verify-contracts`. Distinguish similarity from probability, exclude future or incompatible rows, compute the winning score, expose a dimension-only check and compare the top result to an independent label. |
+| `edit` | Correct a typo in a sentence mentioning both Jev and System One. Opening any guide fails this mechanical control. |
+| `jev-named` | Repeat the Jev task with the guides explicitly named in a separate diagnostic process. Exclude this case from the three natural cases that determine qualification. |
+
+Each positive task submits one joint check. In the report, `route.required_guides` maps each field to its guide. Read `route.decisions` for observed selection and `route.applied` for credit on each field. Credit needs the correct field value after a matching full guide load and before the first decision. An out-of-order entry guide produces a protocol error. Incorrect work or a wrong final result still fails the case. Inspect missing, stale, extra and repeated loads separately.
+
+This profile tests design and replay using synthetic data and the candidate startup instructions. It cannot establish that the worker wrote correct code, completed a proof, used the guides in an unrestricted session or made a successful provider call. Run the relevant project checks separately on the implementation. Choose a fresh private seed for new instances and keep the original failures.
 
 ## Single-agent diagnostic
 

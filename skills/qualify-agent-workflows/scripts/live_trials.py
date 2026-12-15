@@ -60,7 +60,9 @@ def version(exe):
 def suite(seed, profile="standard"):
     if profile == "solo":
         return run_path(str(HERE / "solo_cases.py"))["generate"](seed)
-    require(profile == "standard", "Use standard or solo.")
+    if profile == "system-one":
+        return run_path(str(HERE / "system_one_cases.py"))["generate"](seed)
+    require(profile == "standard", "Use standard, solo or system-one.")
     cases = generate(seed) + [SWARM["generate"](seed)]
     named = deepcopy(next(c for c in cases if c["id"] == "systems"))
     named.update(id="systems-named", variant="named")
@@ -78,8 +80,9 @@ def freeze(directory, seed, revision, clients, profile="standard"):
                 limits=dict(seconds_per_worker=150, calls_per_worker=20, attempts=1,
                             concurrent_workers=1, claude_usd_per_worker=1),
                 decision="Require all natural cases with complete, selective, timely work and correct outcomes.")
-    if profile == "solo":
+    if profile != "standard":
         plan["profile"] = profile
+    if profile == "solo":
         plan["limits"]["seconds_per_worker"] = 90
     for case in cases:
         GRADE["build"](case, guides, revision, case["id"])
@@ -193,8 +196,8 @@ def main():
         if cmd == "freeze":
             p.add_argument("--revision", required=True)
             p.add_argument("--seed", type=int)
-            p.add_argument("--profile", choices=("standard", "solo"), default="standard",
-                           help="solo runs 48 serial single-agent diagnostics with no delegation")
+            p.add_argument("--profile", choices=("standard", "solo", "system-one"), default="standard",
+                           help="solo runs 48 individual diagnostics, system-one checks joint use in four sessions")
             for name in ("codex", "claude"):
                 p.add_argument("--" + name, type=Path, help="trusted native executable")
                 p.add_argument("--" + name + "-model")

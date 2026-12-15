@@ -50,7 +50,8 @@
         "skills/engineering-mode/references/route-sessions.md",
         "skills/engineering-mode/references/skill-routes.json",
         "tests/routing/*",
-        "tests/test_workflow_trials.py"
+        "tests/test_workflow_trials.py",
+        "skills/engineering-mode/scripts/skill_gate.py"
       ],
       "check": "handoff"
     },
@@ -108,7 +109,11 @@
         "skills/study-evolutionary-dynamics/references/Attribution.lean",
         "tests/check_attribution.py",
         "skills/analyze-nonequilibrium-systems/references/Currents.lean",
-        "tests/check_currents.py"
+        "tests/check_currents.py",
+        "skills/build-with-system-one/formal/*.lean",
+        "skills/build-with-system-one/scripts/*.py",
+        "tests/check_system_one_proofs.py",
+        "tests/test_system_one_proofs.py"
       ],
       "check": "handoff"
     },
@@ -127,7 +132,12 @@
         "examples/verification/model/*.py",
         "skills/engineering-mode/scripts/gate_arguments.py",
         "skills/engineering-mode/scripts/verification_gate.py",
-        "tests/check_gate_correspondence.py"
+        "tests/check_gate_correspondence.py",
+        "skills/build-with-system-one/formal/*.tla",
+        "skills/build-with-system-one/formal/*.cfg",
+        "skills/build-with-system-one/scripts/policy.py",
+        "tests/check_system_one_proofs.py",
+        "tests/test_system_one_proofs.py"
       ],
       "check": "handoff"
     },
@@ -1030,6 +1040,55 @@
       "skill": "integrate-formal-theories",
       "paths": [
         "skills/integrate-formal-theories/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "build-with-system-one",
+      "paths": [
+        "skills/build-with-system-one/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "prepare-system-one-evidence",
+      "paths": [
+        "skills/prepare-system-one-evidence/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "design-system-one-questions",
+      "paths": [
+        "skills/design-system-one-questions/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "integrate-jev-api",
+      "paths": [
+        "skills/integrate-jev-api/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "compose-system-one-workflows",
+      "paths": [
+        "skills/compose-system-one-workflows/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "validate-system-one-signals",
+      "paths": [
+        "skills/validate-system-one-signals/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "evaluate-system-one-decisions",
+      "paths": [
+        "skills/evaluate-system-one-decisions/*"
       ],
       "check": "handoff"
     }

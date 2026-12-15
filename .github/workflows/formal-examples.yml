@@ -4,6 +4,10 @@ on:
   pull_request:
   push:
     paths:
+      - 'skills/build-with-system-one/**'
+      - 'tests/check_system_one_proofs.py'
+      - 'tests/test_system_one_proofs.py'
+      - 'tests/test_system_one_enrollment.py'
       - 'skills/design-algorithms/**'
       - 'tests/check_selection.py'
       - 'skills/formalize-mathematics/**'
@@ -93,6 +97,8 @@ jobs:
             test "$(git rev-parse HEAD^2)" = "$HEAD_SHA"
             # Include removals and both sides of moves. An error cannot certify an unchanged tree.
             if git diff --quiet --no-ext-diff --no-renames "$BASE_SHA" "$GITHUB_SHA" -- \
+                skills/build-with-system-one tests/check_system_one_proofs.py tests/test_system_one_proofs.py \
+                tests/test_system_one_enrollment.py \
                 skills/verify-incremental-computation tests/check_replay.py \
                 skills/formalize-mathematics skills/engineering-mode/scripts/science.py tests/check_science_proofs.py \
                 skills/verify-regulation skills/engineering-mode/scripts/cybernetics.py tests/check_regulation.py \
@@ -150,6 +156,9 @@ jobs:
           "$lean" --version
           java -version
           python3 -B tests/check_formal_examples.py --lean "$lean" --tla-jar "$RUNNER_TEMP/tla2tools.jar"
+          python3 -B tests/check_system_one_proofs.py --lean "$lean" --tla-jar "$RUNNER_TEMP/tla2tools.jar"
+          python3 -B -m unittest discover -s tests -p test_system_one_proofs.py
+          python3 -B -m unittest discover -s tests -p test_system_one_enrollment.py
           python3 -B examples/verification/formal/replay.py --lean "$lean" --java "$(command -v java)" \
             --tla-jar "$RUNNER_TEMP/tla2tools.jar" | tee "$RUNNER_TEMP/plan-formal-results.json"
           diff -u examples/verification/formal/results.json "$RUNNER_TEMP/plan-formal-results.json"

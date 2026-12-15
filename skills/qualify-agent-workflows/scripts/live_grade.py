@@ -28,6 +28,13 @@ def json_value(value):
     return type(value) in (int, bool, str, type(None)) or (type(value) is float and math.isfinite(value))
 
 
+def obligations(step):
+    """A joint decision binds each intermediate field to one required guide."""
+    if isinstance(step["skill"], dict):
+        return step["skill"]
+    return {} if step["skill"] is None else {step["id"]: step["skill"]}
+
+
 def build(case, inventory, revision, assignment):
     """Bind prompts, ordered roles and answer keys to a version 1 routing plan."""
     require(isinstance(case, dict) and isinstance(case.get("steps"), list) and case["steps"],
@@ -48,8 +55,16 @@ def build(case, inventory, revision, assignment):
             require(len(case["steps"]) == 1, f"{where}: isolate the ordinary control")
             continue
         require(step["check"] and step["answer"], f"{where}: empty checks cannot show application or outcome")
-        rules[name] = dict(worker=step["worker"], generation=step["generation"],
-                           any_of=[step["skill"]], after=previous)
+        required = obligations(step)
+        if isinstance(step["skill"], dict):
+            require(len(case["steps"]) == 1 and set(required) == set(step["check"]),
+                    f"{where}: isolate a joint decision and map every check field to a required guide")
+            require(all(TRIAL["text"](g) for g in required.values()) and
+                    len(set(required.values())) == len(required) and case.get("entry") in required.values(),
+                    f"{where}: choose distinct guides and a required entry guide")
+        for field, skill in required.items():
+            rules[field] = dict(worker=step["worker"], generation=step["generation"],
+                                any_of=[skill], after=previous)
         previous = name
     plan = dict(version=1, assignment=assignment, revision=revision, case=case["id"],
                 variant=case.get("variant", "natural"), rubric=digest(case), guides=deepcopy(inventory), steps=rules)
@@ -99,8 +114,12 @@ def grade(case, plan, events, complete=True, leaked=False):
             emitted.append(event)
             if not same_owner or ("fact", current["id"]) not in seen:
                 violations.append(index)
-            elif event["skill"] == current["skill"] and plan["guides"][event["skill"]]["sha256"] == event["sha256"]:
-                loaded.add(current["id"])
+            elif event["skill"] in obligations(current).values():
+                if (isinstance(current["skill"], dict) and event["skill"] != case["entry"]
+                        and (current["id"], case["entry"]) not in loaded):
+                    violations.append(index)
+                if plan["guides"][event["skill"]]["sha256"] == event["sha256"]:
+                    loaded.add((current["id"], event["skill"]))
             continue
 
         name = event["decision"]
@@ -111,28 +130,39 @@ def grade(case, plan, events, complete=True, leaked=False):
             violations.append(index)
             continue
         seen.add(key)
+        required = obligations(current)
+        base = dict(worker=current["worker"], generation=current["generation"])
         if kind == "fact":
-            if current["skill"] is not None:
-                emitted.append(event)
+            for field in required:
+                emitted.append(dict(base, decision=field, kind="fact"))
             continue
         value = event["value"]
         target = current["check" if kind == "check" else "answer"]
         correct = json_value(value) and digest(value) == digest(target)
         row = results[name]
-        base = dict(decision=name, worker=current["worker"], generation=current["generation"])
         if kind == "check":
             row["work"] = "pass" if correct else "fail"
-            if correct and name in loaded:
-                emitted.append(dict(base, kind="apply", skill=current["skill"], evidence=digest(value)))
+            for field, skill in required.items():
+                joint = isinstance(current["skill"], dict)
+                if (name, skill) not in loaded:
+                    continue
+                if joint and (type(value) is not dict or field not in value):
+                    continue
+                part = value[field] if joint else value
+                expected = target[field] if joint else target
+                if json_value(part) and digest(part) == digest(expected):
+                    emitted.append(dict(base, decision=field, kind="apply", skill=skill, evidence=digest(part)))
         else:
             row["outcome"] = "pass" if correct else "fail"
             if complete and ("check", name) not in seen:
                 row["work"] = "fail"
-            if current["skill"] is not None:
-                emitted.append(dict(base, kind="decision"))
+            for field in required:
+                emitted.append(dict(base, decision=field, kind="decision"))
             cursor += 1
 
     route = TRIAL["score"](plan, trace, 1)
+    if isinstance(case["steps"][0]["skill"], dict):
+        route["required_guides"] = obligations(case["steps"][0])
     work = TRIAL["combine"]([r["work"] for r in results.values()])
     outcome = TRIAL["combine"]([r["outcome"] for r in results.values()])
     return dict(route=route, work=work, outcome=outcome, steps=results, protocol_errors=violations,

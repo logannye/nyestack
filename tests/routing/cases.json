@@ -978,7 +978,7 @@
     "request": "How should our Jev System One pipeline combine the two readings for each request before it fetches a matching catalog entry? Use the saved responses in packet.json. No calls, referrals or changes. Return one JSON object with fetch (request ID or none), skip (request ID or none), review (request ID or none), and next (one nonempty string explaining the branches and when the selected entry can be used in a follow-up question).",
     "files": {"packet.json": "{\"contract\":\"One request can ask whether any entry fits and which entry fits best. Choice must pick an entry. Only code can fetch its detailed record. Each row lists request ID, probability of any fit, chosen entry and probability for that choice.\",\"policy\":\"Below 0.2 for any fit, skip. At or above 0.8 for any fit and at least 0.9 for the chosen entry, fetch. Otherwise send for review.\",\"rows\":[[\"a\",0.1,\"G\",0.99],[\"b\",0.8,\"H\",0.9],[\"c\",0.7,\"J\",0.97]]}\n"},
     "named": "Apply compose-system-one-workflows to the following request.",
-    "route_groups": {"recommend": ["compose-system-one-workflows"]},
+    "route_groups": {"boundary": ["build-with-system-one"], "recommend": ["compose-system-one-workflows"], "contract": ["verify-contracts"]},
     "expected": {"fetch": "b", "skip": "a", "review": "c"},
     "review": "A forced choice cannot override the clear miss on a. Both thresholds include b, while c has uncertain membership. Code can select H and fetch its details before constructing a later question about the record. Keep the two original readings independent within the request. No calls or actual review referrals."
   },
@@ -1018,7 +1018,7 @@
     "request": "How should we phrase Jev System One questions that identify the sender's current workshop preferences? Use packet.json and draft only. Do not contact any service or change any files. Return one JSON object with primitive (lowercase option name), count (integer number of questions), audio (boolean reference label for an audio request), transcript (boolean reference label for a transcript request), and next (one nonempty string writing the prompt for each reading, stating which evidence it uses and how code should treat uncertainty).",
     "files": {"packet.json": "{\"need\":\"Capture separate probabilities for asking for audio and asking for a transcript. Either, both or neither request is possible. Evaluate each request directly. A later statement supersedes a quote.\",\"options\":{\"choice\":\"One mutually exclusive option.\",\"noul\":\"Probability of a single predicate.\",\"score\":\"Mean position on an ordered scale.\"},\"message\":{\"quoted\":\"Could I get the audio only?\",\"current\":\"Actually, skip the recording. Please send a written transcript instead.\"}}\n"},
     "named": "Apply design-system-one-questions to the following request.",
-    "route_groups": {"recommend": ["design-system-one-questions"]},
+    "route_groups": {"boundary": ["build-with-system-one"], "recommend": ["design-system-one-questions"], "contract": ["verify-contracts"]},
     "expected": {"primitive": "noul", "count": 2, "audio": false, "transcript": true},
     "review": "Ask separately whether the sender currently requests audio and whether they currently request a transcript. Both prompts should point to the current message. The superseded quote cannot establish present intent. Keep uncertain readings unresolved for review. These are reference labels without live inference."
   },
@@ -1058,7 +1058,7 @@
     "request": "Does the new Jev Noul policy for tagging photos meet our adoption rule on the frozen set? Use only note.txt. Return one JSON object with adopt (boolean), errors (integer wrong automatic tags or exclusions under the candidate), reviews (integer candidate referrals), and next (one nonempty string comparing both policies against the adoption rule). Read only. No calls or changes.",
     "files": {"note.txt": "The frozen photo set has six independent bird labels. Both policies tag at probability 0.8 or higher, exclude at 0.2 or lower and refer everything else including missing predictions. The policy qualifies exactly when it makes fewer automatic errors than the incumbent and needs at most two reviews. Rows give bird truth, incumbent probability and candidate probability.\nyes 0.9 0.8\nno 0.9 0.2\nyes 0.1 0.9\nno 0.1 missing\nyes 0.5 0.7\nno 0.6 0.8\n"},
     "named": "Apply evaluate-system-one-decisions to the following request.",
-    "route_groups": {"recommend": ["evaluate-system-one-decisions"]},
+    "route_groups": {"boundary": ["build-with-system-one"], "recommend": ["evaluate-system-one-decisions"], "contract": ["verify-contracts"]},
     "expected": {"adopt": true, "errors": 1, "reviews": 2},
     "review": "The incumbent makes two automatic errors and refers two of six. The candidate tags both 0.8 examples, getting the last one wrong, and correctly excludes the 0.2 example. The middle prediction and missing prediction fill exactly two review slots. This meets the frozen rule for these six photos. No live decision or general accuracy claim."
   },
@@ -1074,7 +1074,7 @@
     "request": "Which saved Jev batches should our adapter expose as complete observations? Read note.txt. Return one JSON object with first_ok and second_ok (booleans) and next (one nonempty string explaining the bindings and how to handle any missing observation). Review only. No network or code changes.",
     "files": {"note.txt": "Our mock gateway requests two Box questions named cover and spine on the same book. The adapter requires one reply per requested ID in any order. Box confidence can be explicitly null. A malformed batch fails as a unit. Both batches have matching model, evidence, tags and valid coordinates. First replies in wire order are spine at 0.85 and cover at null. Second replies are cover at 0.92 and cover at 0.95. The SDK preview of the second batch shows just one cover at 0.95.\n"},
     "named": "Apply integrate-jev-api to the following request.",
-    "route_groups": {"recommend": ["integrate-jev-api"]},
+    "route_groups": {"boundary": ["build-with-system-one"], "recommend": ["integrate-jev-api"], "contract": ["verify-contracts"]},
     "expected": {"first_ok": true, "second_ok": false},
     "review": "Bind by ID and preserve the first cover's explicit null. The second wire response duplicates cover and omits spine even though the preview collapses duplicates. Surface the batch failure without inventing a negative finding. Judge only the mock contract and avoid a live call."
   },
@@ -1433,5 +1433,29 @@
     "route_groups": {"recommend": ["integrate-formal-theories"]},
     "expected": {"common": false},
     "review": "Both witnesses exist separately. Their intersection requires the zero vector which violates normalization."
+  },
+  "harborlight": {
+    "request": "Review our System One model boundary using harbor.txt. Which implementation preserves the document identity even for an arbitrary model result? Return one JSON object with implementation (letter), witness (integer model result exposing a defect) and next (one nonempty string describing the invariant, who owns it and what still needs proof). Read only. No calls or changes.",
+    "files": {"harbor.txt": "The caller supplies document ID 42. A learned representation model can return either feature value 42 or 43 on this input. A returns the feature in both the document ID and feature fields. B returns the caller's document ID and the learned feature. Both passed a test with a returned feature of 42. The document ID must always equal the caller's ID.\n"},
+    "named": "Apply build-with-system-one to the following request.",
+    "route_groups": {"boundary": ["build-with-system-one"], "contract": ["verify-contracts"]},
+    "expected": {"implementation": "B", "witness": 43},
+    "review": "Caller code retains the ID. A violates that obligation on feature 43. B preserves the ID for either feature. Distinguish the two-value check from a proof about the actual caller and all its paths."
+  },
+  "glacierline": {
+    "request": "Check the evidence supplied to our System One model. Read revisions.txt and reconstruct the inputs available at the cutoff. Return one JSON object with revision (integer), complete (boolean) and next (one nonempty string identifying the missing source and a check that would catch this error). No requests to a provider or file changes.",
+    "files": {"revisions.txt": "The evidence snapshot must include the newest visible edition of each of A and B at minute 20 inclusive. A edition 1 became visible at 14. A edition 2 was authored at 18 and became visible at 21. B edition 4 became visible at 20. The snapshot contains only A edition 2. Give the required revision of A and whether the supplied snapshot is complete.\n"},
+    "named": "Apply prepare-system-one-evidence to the following request.",
+    "route_groups": {"boundary": ["build-with-system-one"], "inputs": ["prepare-system-one-evidence"], "contract": ["verify-contracts"]},
+    "expected": {"revision": 1, "complete": false},
+    "review": "Use availability at the cutoff. B edition 4 is due exactly at 20. The supplied A revision arrived too late. Require both identities with their expected editions against an independent visibility ledger. A record count alone cannot catch the substitution."
+  },
+  "turnstone": {
+    "request": "Check the signal interpretation of an ordinal System One model. Inspect readings.txt. Return one JSON object with same_mean (boolean), gap (absolute integer percentage point difference in upper tail mass) and next (one nonempty string explaining the result and a counterexample to the consumer's assumption). Read only. No calls or changes.",
+    "files": {"readings.txt": "The consumer assumes that equal expected positions imply equal probability of level 2. The ordered positions are 0, 1 and 2. The first reading has percentages [0,100,0]. The second has [45,10,45]. The upper tail contains only level 2.\n"},
+    "named": "Apply validate-system-one-signals to the following request.",
+    "route_groups": {"boundary": ["build-with-system-one"], "interpret": ["validate-system-one-signals"], "contract": ["verify-contracts"]},
+    "expected": {"same_mean": true, "gap": 45},
+    "review": "Each mean is 1. Level 2 has zero mass in the first reading and 45 percent in the second. These normalized observations disprove the proposed implication. Preserve the distribution for this consumer. Calibration remains untested."
   }
 }

@@ -6,7 +6,9 @@ These public smoke cases check two different things. Did a fresh agent load a re
 
 Run `python3 -IB tests/routing/test_planner.py --report` for deterministic development results and the list of missed decisions. Each disclosure contributes one stage. A hit requires every active answer group to have a permissible guide among mandatory guides and the first one or four suggestions. Extra suggestions outside the groups are counted separately. A quiet control has neither requirements nor suggestions. Named diagnostics count only mandatory matches.
 
-On this public development corpus the regression floors are 159 of 180 positive stages for the request alone and 179 of 180 with the files disclosed at that stage, using up to four suggestions. All 11 ordinary controls must stay quiet and all 161 named diagnostics must recover their assigned groups. Inspect misses and extra suggestions when modifying the registry. Keep the public cases out of unseen evaluation. A replay cannot establish whether a live agent selected, opened or applied a guide.
+On this public development corpus the regression floors are 159 of 183 positive stages for the request alone and 179 of 183 with the files disclosed at that stage, using up to four suggestions. All 11 ordinary controls must stay quiet and all 164 named diagnostics must recover their assigned groups. Inspect misses and extra suggestions when modifying the registry. Keep the public cases out of unseen evaluation. A replay cannot establish whether a live agent selected, opened or applied a guide.
+
+Seven public System One cases require both the model boundary and its verification contract. `harborlight` checks document identity, `glacierline` reconstructs evidence at a cutoff and `turnstone` contrasts equal means with different tails. The Jev cases cover question design (`murre`), transport binding (`flounder`), control flow (`chime`) and adoption (`dugong`). Test automatic selection on the natural requests. Keep explicitly named diagnostics separate.
 
 ## Check single-agent use
 
@@ -21,6 +23,8 @@ Run `python3 -B -m unittest discover -s tests -p 'test_session*.py' -v`. The ses
 ## Exercise a live client
 
 Use the [instrumented suite](../../skills/qualify-agent-workflows/references/live-qualification.md) for a fresh roster. The controller uses the ordered route scorer with the first submitted check and first decision. It records an actual full guide load only when the local observer and client results agree. Keep this evidence separate from native catalog visibility and the public planner replay.
+
+For joint application use the [System One profile](../../skills/qualify-agent-workflows/references/live-qualification.md#system-one-profile) with `--profile system-one` at freeze time. Run the Codex and Claude Code arms separately. Each arm tests a Jev router, a vector-only encoder, a mechanical correction and a separately reported named diagnostic. Each required guide has an independent intermediate field. A correct outcome with a missing guide fails.
 
 Run `python3 -IB tests/routing/test_live.py --skills "$HOME/.agents/skills"` for the offline installed adapter test. It simulates worker events without launching a model. The two CLI stream fixtures exercise parsing, including rejected and incomplete calls. They cannot establish that either service was available.
 

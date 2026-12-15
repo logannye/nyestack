@@ -1,6 +1,8 @@
 # Jev adapter reference
 
-Reviewed on 2026-12-03 against TypeSafe's native OpenAPI 0.2.0, Python SDK documentation through 0.7.6, and JavaScript SDK documentation through 0.7.0. Check the installed client, endpoint and [model changelog](https://docs.typesafe.ai/changelog) when implementing.
+Reviewed on 2026-12-15 against TypeSafe's native OpenAPI 0.2.0, [Python SDK documentation](https://docs.typesafe.ai/sdk/python/changelog) through 0.7.6 and [JavaScript SDK documentation](https://docs.typesafe.ai/sdk/javascript/changelog) through 0.7.0. Check the installed client, endpoint and [model changelog](https://docs.typesafe.ai/changelog) when implementing.
+
+Before sending evidence, check the account's [data policies](https://docs.typesafe.ai/legal) and the application's own logs. Verify retention separately from training use. Keep credentials, sensitive inputs and unredacted replies out of ordinary diagnostic fixtures.
 
 ## Request and response shapes
 
@@ -20,6 +22,17 @@ The native schema requires integer `input_tokens` and `output_tokens`. Both docu
 | `box` | Read `answers[id].box.{top,bottom,left,right}` as normalized edges from the image's upper left. Validate edge order and usable area for the downstream operation. Confidence may be null. Carry the image identity, dimensions and transforms if mapping back to a source or cropping. A box alone does not establish presence. |
 
 See the [primitive reference](https://docs.typesafe.ai/primitives), [Score guidance](https://docs.typesafe.ai/primitives/score), [native schema](https://api.typesafe.ai/openapi.json), and [Box reference](https://docs.typesafe.ai/primitives/box).
+
+## Framework wrappers
+
+Capture a synthetic request at the transport boundary and replay its reply through the installed wrapper. Compare the native fields with the values the application actually reads.
+
+| Wrapper | What to verify |
+|---|---|
+| [Pydantic AI](https://docs.typesafe.ai/cookbooks/pydantic_ai_quickstart) | Import a Score enum from a Python file when a notebook loses level descriptions. Check the emitted anchors in order. A rounded enum loses the distribution and Boolean fields share a threshold. Preserve probabilities for distinct action policies. |
+| [DSPy](https://docs.typesafe.ai/cookbooks/dspy_quickstart) | Check where each signature field lands in state, instructions or criteria. Preserve the native Noul probability separately from DSPy's derived confidence and Boolean value. For [tuned questions](https://docs.typesafe.ai/cookbooks/question_tuning), version any fitted combiner and feature order with the criteria. |
+| [n8n](https://docs.typesafe.ai/cookbooks/n8n_quickstart) | Disable Simplify when the next node needs the distribution or usage. Exercise every [triage path](https://docs.typesafe.ai/cookbooks/n8n_support_triage) with a clear team match and a risk flag. All required checks must survive branching. |
+| [LangChain](https://docs.typesafe.ai/cookbooks/langchain_safety_gate) | Inspect the actual tool arguments after middleware. In a mock ledger with $49 refundable, reject $85 even if the gate agrees with the user's intent. Admit a permitted $24.50 refund under the same conditions. Recheck authority and balance at commit. |
 
 ## Limits and media
 

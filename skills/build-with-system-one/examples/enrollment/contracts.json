@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "coverage": {"merge": ["src/*", "formal/*", "tests/*", "config/*", ".nyestack/*"]},
+  "contracts": {
+    "ticket-assignment": {
+      "owner": "Ticket service maintainers",
+      "promise": "One Ticket instance assigns at most once. At commit the operation is authorized and the current reading passes the winner-specific eligibility rule.",
+      "assumptions": [
+        "A trusted caller binds the principal, ticket, operation, model and configuration to the scope and revision.",
+        "All corrections, revocations and assignments for a scope use one live instance and its lock.",
+        "Input scores are normalized integer basis points or absent. No model accuracy or durability is assumed."
+      ],
+      "stages": {
+        "merge": {
+          "requires": {},
+          "checks": {
+            "guard": {
+              "scope": "Check the exact eligibility equivalence on all typed inputs and reject a strict cutoff.",
+              "rule": {
+                "kind": "proof",
+                "theorem": "SystemOne.eligible_exact",
+                "statement_sha256": "7d3f9bddfff56e1157a13caa060f234f735155f9d29ee0ddac467ea4c0384d7b",
+                "axioms": ["propext", "Quot.sound"],
+                "toolchain": "leanprover/lean4:v4.29.1"
+              }
+            },
+            "delivery": {
+              "scope": "Check Delivery.Safe over one ticket, two revisions, two queues, revocation and repeated delivery. Require 16 states and four guard counterexamples.",
+              "rule": {"kind": "bounded"}
+            },
+            "correspondence": {
+              "scope": "Compare 6048 Lean and Python guard results and the 16 TLC states with reachable assignment histories through Ticket.commit.",
+              "rule": {"kind": "refinement"}
+            },
+            "consumer": {
+              "scope": "Read the assignment log after legal, malformed, stale, unauthorized, conflicting and concurrent deliveries through the public recipient.",
+              "rule": {"kind": "test"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

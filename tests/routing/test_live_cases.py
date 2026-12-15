@@ -11,6 +11,7 @@ import unittest
 SKILLS = Path(__file__).resolve().parents[2] / "skills"
 CASES = SKILLS / "qualify-agent-workflows/scripts/trial_cases.py"
 generate = run_path(str(CASES))["generate"]
+system_one = run_path(str(CASES.with_name("system_one_cases.py")))["generate"]
 
 
 def numbers(prompt):
@@ -24,6 +25,76 @@ def rows(prompt):
 
 
 class LiveCases(unittest.TestCase):
+    def test_system_one_roster_and_disclosure(self):
+        roster = system_one(5079)
+        self.assertEqual(roster, system_one(5079))
+        self.assertNotEqual(roster, system_one(5078))
+        self.assertEqual([c["id"] for c in roster], ["jev", "encoder", "edit", "jev-named"])
+        jev, encoder, edit, named = (c["steps"][0] for c in roster)
+        shared = {"build-with-system-one", "prepare-system-one-evidence", "compose-system-one-workflows",
+                  "validate-system-one-signals", "verify-contracts"}
+        self.assertEqual(set(encoder["skill"].values()), shared)
+        self.assertEqual(set(jev["skill"].values()), shared | {
+            "integrate-jev-api", "design-system-one-questions", "evaluate-system-one-decisions"})
+        self.assertEqual([c.get("variant", "natural") for c in roster], ["natural"] * 3 + ["named"])
+        names = {p.parent.name for p in SKILLS.glob("*/SKILL.md")}
+        for step in (jev, encoder, edit):
+            self.assertFalse(any(skill in step["prompt"] for skill in names))
+        self.assertIsNone(edit["skill"])
+        words = edit["prompt"].split('"')[1].split()
+        self.assertEqual(edit["check"]["position"], words.index("scroe.") + 1)
+        self.assertEqual(edit["answer"]["sentence"], " ".join(words).replace("scroe.", "score."))
+        self.assertTrue(named["prompt"].endswith(jev["prompt"]))
+        self.assertTrue(all(skill in named["prompt"] for skill in jev["skill"].values()))
+        self.assertEqual(dict(named, prompt=jev["prompt"]), jev)
+
+    def test_system_one_ticket_replay_from_visible_values(self):
+        outcomes = set()
+        for seed in range(64):
+            step = system_one(seed)[0]["steps"][0]
+            prompt = step["prompt"]
+            cutoff = numbers(prompt)[0]
+            handbook, tickets = map(json.loads, re.findall(r"\[\[.*?\]\]", prompt))
+            capacity = int(re.search(r"capacity (\d+)", prompt)[1])
+            masses = json.loads(re.search(r"masses (\[.*?\])", prompt)[1])
+            self.assertEqual(sum(masses), 100)
+            valid, wrong, missing, priority = [], [], [], []
+            for key, selected, fit_a, fit_b, risk in tickets:
+                if risk is None:
+                    missing.append(key)
+                elif risk >= 70:
+                    priority.append(key)
+                elif {"A": fit_a, "B": fit_b}[selected] >= 70:
+                    valid.append(key)
+                elif max(fit_a, fit_b) >= 70:
+                    wrong.append(key)
+            self.assertEqual((len(missing), len(wrong)), (1, 1))
+            reviews = len(tickets) - len(valid)
+            self.assertEqual(step["check"], dict(owner="code", predicate="Noul", tail=sum(masses[1:]),
+                             revision=max(n for n, t in handbook if t <= cutoff), missing=missing[0],
+                             priority=sorted(priority), reviews=reviews, witness=wrong[0]))
+            self.assertEqual(step["answer"], dict(automatic=sorted(valid), within_budget=reviews <= capacity))
+            outcomes.add((reviews, reviews <= capacity))
+        self.assertEqual(outcomes, {(3, True), (3, False), (4, True), (4, False)})
+
+    def test_system_one_encoder_replay_from_visible_values(self):
+        hits = set()
+        for seed in range(64):
+            step = system_one(seed)[1]["steps"][0]
+            prompt = step["prompt"]
+            cutoff, qx, qy, version = numbers(prompt)[:4]
+            target = int(re.search(r"relevant ID is (\d+)", prompt)[1])
+            visible = {key: (v, qx * x + qy * y) for key, t, v, x, y in rows(prompt) if t <= cutoff}
+            scores = {key: dot for key, (v, dot) in visible.items() if v == version}
+            top = max(scores, key=scores.get)
+            witness, = visible.keys() - scores.keys()
+            self.assertGreater(visible[witness][1], scores[top])
+            self.assertEqual(step["check"], dict(meaning="similarity", visible=sorted(visible),
+                             eligible=sorted(scores), score=scores[top], witness=witness))
+            self.assertEqual(step["answer"], dict(top=top, hit=top == target))
+            hits.add(top == target)
+        self.assertEqual(hits, {True, False})
+
     def test_private_roster_and_solo_shape(self):
         sample = generate(11)
         self.assertEqual(sample, generate(11))

@@ -742,14 +742,16 @@
     },
     "compose-system-one-workflows": {
       "distinguish": "Use `design-system-one-questions` for the primitive and answer contract of one question.",
-      "evidence": "The typed decision flow, ownership of authority, and observed ambiguous or failed paths.",
-      "when": "Several TypeSafe Jev questions or readings determine one application decision or action.",
+      "evidence": "Typed dependencies, precedence, ownership and consumer replay for success, ambiguity, stale data and failure.",
+      "when": "Software combines System One readings or uses them in a downstream model, ranking, display or action.",
       "terms": [
         "batch Jev questions",
         "combine System One readings",
         "route uncertain Jev answers",
         "companion Noul",
-        "stage dependent Jev questions"
+        "stage dependent Jev questions",
+        "combine System One embeddings",
+        "System One stream revisions"
       ],
       "exclude": "Choosing the response type for one Jev question concerns its individual answer contract.",
       "instead": [
@@ -757,7 +759,7 @@
       ],
       "reopen": "A later question begins using evidence selected by an earlier answer.",
       "family": "Build with System One models",
-      "cue": "batch Jev questions",
+      "cue": "System One workflow composition",
       "assets": []
     },
     "control-renormalization-flows": {
@@ -1078,7 +1080,7 @@
         "Noul predicate criteria",
         "Jev Choice option overlap",
         "Jev Score rubric anchors",
-        "System One evidence scope"
+        "Jev Box localization question"
       ],
       "exclude": "Checking for missing answer IDs in a Jev reply is an adapter task.",
       "instead": [
@@ -1469,9 +1471,9 @@
       ]
     },
     "evaluate-system-one-decisions": {
-      "distinguish": "Use `design-system-one-questions` when defining what the question should ask.",
+      "distinguish": "Use `validate-system-one-signals` for the quality of an individual reading.",
       "evidence": "Frozen population and cutoff, decision quality and review workload with denominators, and a promotion or hold decision.",
-      "when": "A typed decision model, threshold, or question change needs evaluation against adjudicated outcomes.",
+      "when": "System One outputs affect a threshold, downstream action, review queue or adoption decision.",
       "terms": [
         "Jev threshold selection",
         "typed decision accuracy",
@@ -1481,7 +1483,8 @@
       ],
       "exclude": "Defining which answers a typed question permits belongs to question design.",
       "instead": [
-        "design-system-one-questions"
+        "design-system-one-questions",
+        "validate-system-one-signals"
       ],
       "reopen": "The adjudication standard or the number of cases reviewers can handle changes.",
       "family": "Build with System One models",
@@ -1690,7 +1693,10 @@
         "System One request batching",
         "validate Jev replies",
         "missing Jev answers",
-        "Jev model ID mismatch"
+        "Jev model ID mismatch",
+        "TypeSafe AI node",
+        "client.system_one",
+        "Jev Pydantic AI"
       ],
       "exclude": "Combining multiple valid readings into an action is an application policy decision.",
       "instead": [
@@ -2235,6 +2241,7 @@
         "solo_cases.py",
         "summarize_trials.py",
         "swarm_case.py",
+        "system_one_cases.py",
         "trial_cases.py"
       ]
     },
@@ -3637,6 +3644,69 @@
       "family": "Formal physics",
       "cue": "joint realization",
       "assets": []
+    },
+    "build-with-system-one": {
+      "distinguish": "Use `compose-system-one-workflows` for the adjacent decision. Combining outputs into an application policy requires the workflow guide.",
+      "evidence": "A consumer trace, declared capabilities, required specialists, executable contract and proof linked to the implementation.",
+      "when": "Software uses a System One model such as TypeSafe Jev or a non-decision encoder.",
+      "terms": [
+        "System One programming",
+        "build with Jev",
+        "System One architecture",
+        "System One model integration",
+        "System One encoder"
+      ],
+      "exclude": "Combining outputs into an application policy requires the workflow guide.",
+      "instead": [
+        "compose-system-one-workflows"
+      ],
+      "reopen": "A wrapper reveals a model call or a capability, consumer or assumption changes.",
+      "family": "Build with System One models",
+      "cue": "System One programming",
+      "assets": [
+        "check_contract.py",
+        "policy.py"
+      ]
+    },
+    "prepare-system-one-evidence": {
+      "distinguish": "Use `design-system-one-questions` for the adjacent decision. The meaning of the question is a separate decision from what evidence it can see.",
+      "evidence": "An input manifest with source identities, permissions, revisions, cutoff, missingness and a coverage check.",
+      "when": "A System One input depends on evidence scope, candidate retrieval, memory, image transforms or an as-of cutoff.",
+      "terms": [
+        "System One input evidence",
+        "Jev evidence preparation",
+        "System One candidate retrieval",
+        "Jev image crop",
+        "System One context window"
+      ],
+      "exclude": "The meaning of the question is a separate decision from what evidence it can see.",
+      "instead": [
+        "design-system-one-questions"
+      ],
+      "reopen": "A new source, retrieval rule, transform, visibility cutoff or correction alters the input.",
+      "family": "Build with System One models",
+      "cue": "System One input evidence",
+      "assets": []
+    },
+    "validate-system-one-signals": {
+      "distinguish": "Use `evaluate-system-one-decisions` for the adjacent decision. Measuring wrong actions and review burden requires the decision guide.",
+      "evidence": "A signal contract with units and revision, independent reference, boundary failures and measured quality in scope.",
+      "when": "A System One reading needs validation in its own units, from probability or geometry to a ranked list or embedding.",
+      "terms": [
+        "System One signal validation",
+        "Jev calibration",
+        "System One embedding quality",
+        "Jev box overlap",
+        "Score tail mass"
+      ],
+      "exclude": "Measuring wrong actions and review burden requires the decision guide.",
+      "instead": [
+        "evaluate-system-one-decisions"
+      ],
+      "reopen": "The output semantics, measurement population, reference or consuming metric changes.",
+      "family": "Build with System One models",
+      "cue": "System One signal validation",
+      "assets": []
     }
   },
   "aliases": {
@@ -3778,6 +3848,46 @@
     "compatibility-review": {
       "skill": "assess-impact",
       "question": "Is the decision whether existing consumers can still read or use a changed output?"
+    },
+    "system-one": {
+      "skill": "build-with-system-one",
+      "question": "Does this execution path use a System One model?"
+    },
+    "system-one-evidence": {
+      "skill": "prepare-system-one-evidence",
+      "question": "Will the inputs, candidates, history or transforms change?"
+    },
+    "system-one-questions": {
+      "skill": "design-system-one-questions",
+      "question": "Does the model answer typed questions whose semantics matter?"
+    },
+    "jev-integration": {
+      "skill": "integrate-jev-api",
+      "question": "Is Jev transport, a wrapper or its response contract in scope?"
+    },
+    "system-one-workflow": {
+      "skill": "compose-system-one-workflows",
+      "question": "Will software combine, store, display or act on readings?"
+    },
+    "system-one-signals": {
+      "skill": "validate-system-one-signals",
+      "question": "Must output validity, interpretation or quality be checked?"
+    },
+    "system-one-decisions": {
+      "skill": "evaluate-system-one-decisions",
+      "question": "Are downstream actions, escalation, cutoffs or adoption in scope?"
+    },
+    "system-one-build": {
+      "skill": "build-with-system-one",
+      "question": "Is this a complete System One pipeline, including inputs and output validation?"
+    },
+    "jev-build": {
+      "skill": "build-with-system-one",
+      "question": "Is this an end-to-end Jev decision application?"
+    },
+    "system-one-protocol": {
+      "skill": "compose-system-one-workflows",
+      "question": "Can overlapping updates, deliveries or retries affect consumption?"
     }
   },
   "companions": [
@@ -3890,6 +4000,56 @@
       "source": "integrate-formal-theories",
       "target": "formalize-mathematics",
       "fact": "joint-theory"
+    },
+    {
+      "source": "build-with-system-one",
+      "fact": "system-one-build",
+      "target": "prepare-system-one-evidence"
+    },
+    {
+      "source": "build-with-system-one",
+      "fact": "system-one-build",
+      "target": "compose-system-one-workflows"
+    },
+    {
+      "source": "build-with-system-one",
+      "fact": "system-one-build",
+      "target": "validate-system-one-signals"
+    },
+    {
+      "source": "build-with-system-one",
+      "fact": "jev-build",
+      "target": "prepare-system-one-evidence"
+    },
+    {
+      "source": "build-with-system-one",
+      "fact": "jev-build",
+      "target": "design-system-one-questions"
+    },
+    {
+      "source": "build-with-system-one",
+      "fact": "jev-build",
+      "target": "integrate-jev-api"
+    },
+    {
+      "source": "build-with-system-one",
+      "fact": "jev-build",
+      "target": "compose-system-one-workflows"
+    },
+    {
+      "source": "build-with-system-one",
+      "fact": "jev-build",
+      "target": "validate-system-one-signals"
+    },
+    {
+      "source": "build-with-system-one",
+      "fact": "jev-build",
+      "target": "evaluate-system-one-decisions"
+    },
+    {
+      "source": "compose-system-one-workflows",
+      "fact": "system-one-protocol",
+      "target": "verify-protocol"
     }
   ],
   "before": [
@@ -4117,6 +4277,15 @@
       "verify-theorem-correspondence",
       "audit-proof-dependencies",
       "integrate-formal-theories"
+    ],
+    "System One": [
+      "build-with-system-one",
+      "prepare-system-one-evidence",
+      "design-system-one-questions",
+      "integrate-jev-api",
+      "compose-system-one-workflows",
+      "validate-system-one-signals",
+      "evaluate-system-one-decisions"
     ]
   }
 }

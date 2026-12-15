@@ -16,7 +16,7 @@ def tool(name, description, **properties):
 
 TOOLS = [
     tool("load_guide", "Read one complete installed SKILL.md by skill name.", skill={"type": "string"}),
-    tool("plan_route", "Run the installed decision planner on the current task. Returns candidates only."),
+    tool("plan_route", "Run the installed decision planner for required guides, candidates and open questions."),
     tool("submit_check", "Record the requested intermediate check object before deciding.", value={"type": "object"}),
     tool("decide", "Commit the answer object once and receive the next task if any.", value={"type": "object"}),
 ]

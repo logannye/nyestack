@@ -7,6 +7,8 @@
 
 ### Select by decision
 
+- For every System One model task, including TypeSafe Jev and uses found behind wrappers, start with `build-with-system-one` and apply `verify-contracts`. Run the planner even for a single change. Confirm late discoveries with `--fact system-one` and the applicable facts in the entry guide. For a complete Jev decision application use `--fact jev-build` and all seven guides. For other architectures select by actual capabilities. Read every applicable guide before deciding, perform its checks and report concrete evidence. Skip incidental mentions and copy edits.
+
 - Saved speed, resource or cost comparisons require `measure-performance`. Sustainable load requires `map-service-capacity`. Live exposure requires `evaluate-canary`. Skip these for copy edits or arithmetic alone.
 - Before resending an uncertain operation use `design-retries`. For shared promises across components, versions or agents use `compose-guarantees` before dispatch and on the combined change. For parallel work use `coordinate-workers` to assign guides, scope, budget shares, deliverables and checks. Keep one integration owner.
 - For a shared API use `design-interface` to settle open choices, `assess-impact` for compatibility, overlapping versions or persisted records and `migrate-interface` for replacement or retirement.

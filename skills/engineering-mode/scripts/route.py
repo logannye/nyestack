@@ -69,6 +69,10 @@ def search_clauses(task):
         if editorial or MECHANICAL.search(line):
             mechanical = True
             continue
+        if mechanical:
+            line = re.sub(r'^("[^"]*"|“[^”]*”)\s*', "", line)
+            if not line:
+                continue
         if mechanical and (FORMAT.search(line) or EDIT_FOLLOWUP.fullmatch(line)):
             continue
         if GATE["requested_names"](line) and re.fullmatch(r"(?:use |apply |[$/])[-a-z0-9]+", line):
@@ -266,6 +270,8 @@ def resolve(data, task, facts, assigned, policy, paths, report):
     closure = REG["expand"](data, reasons, facts)
     for name, why in closure.items():
         reasons.setdefault(name, []).extend(why)
+    for name in GATE["system_one_dependencies"](reasons.keys()):
+        reasons.setdefault(name, [{"task": "entry and contract checks for every System One use"}])
     return reasons
 
 

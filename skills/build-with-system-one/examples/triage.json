@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "subject": {
+    "build": "example-v1",
+    "model": "jev-synthetic-v1",
+    "adapter": "normalized-v1",
+    "inputs": "triage-fixtures-v1",
+    "policy": "triage-v1"
+  },
+  "outputs": {
+    "team": {
+      "kind": "choice",
+      "levels": [
+        "A",
+        "B"
+      ]
+    },
+    "fit": {
+      "kind": "noul"
+    },
+    "risk": {
+      "kind": "noul"
+    }
+  },
+  "guards": [
+    "authorized",
+    "current",
+    "complete",
+    "fit-for-winner",
+    "low-risk",
+    "vacant"
+  ],
+  "cases": [
+    {
+      "id": "success",
+      "evidence": "triage-positive",
+      "failed": [],
+      "signals": {
+        "team": {
+          "mass": {
+            "A": 0.77,
+            "B": 0.23
+          },
+          "value": "A"
+        },
+        "fit": 0.9,
+        "risk": 0.1
+      },
+      "effects": [
+        "assign-A"
+      ]
+    },
+    {
+      "id": "without-authorized",
+      "evidence": "triage-negative-1",
+      "failed": [
+        "authorized"
+      ],
+      "signals": null,
+      "effects": []
+    },
+    {
+      "id": "without-current",
+      "evidence": "triage-negative-2",
+      "failed": [
+        "current"
+      ],
+      "signals": null,
+      "effects": []
+    },
+    {
+      "id": "without-complete",
+      "evidence": "triage-negative-3",
+      "failed": [
+        "complete"
+      ],
+      "signals": null,
+      "effects": []
+    },
+    {
+      "id": "without-fit-for-winner",
+      "evidence": "triage-negative-4",
+      "failed": [
+        "fit-for-winner"
+      ],
+      "signals": null,
+      "effects": []
+    },
+    {
+      "id": "without-low-risk",
+      "evidence": "triage-negative-5",
+      "failed": [
+        "low-risk"
+      ],
+      "signals": null,
+      "effects": []
+    },
+    {
+      "id": "without-vacant",
+      "evidence": "triage-negative-6",
+      "failed": [
+        "vacant"
+      ],
+      "signals": null,
+      "effects": []
+    }
+  ]
+}

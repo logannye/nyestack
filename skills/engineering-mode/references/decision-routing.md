@@ -30,7 +30,9 @@ python3 -IB "$router" plan --fact compatibility-review
 python3 -IB "$router" open assess-impact
 ```
 
-The catalog groups 149 specialists in 23 families and seven views. It checks guide identities and listed script availability in this installation. A partial installation returns 1 and identifies gaps. It cannot verify what a client loaded or authenticate locally modified files.
+For System One work start with `build-with-system-one`. The required set always includes `verify-contracts`. A task naming Jev or a System One encoder can establish use. Confirm an indirect call after tracing the real consumer, for example with `--fact system-one-build` for an encoder pipeline or `--fact jev-build` for an entire Jev application. For smaller changes use the [specific facts](../../build-with-system-one/SKILL.md). Use `--fact system-one-protocol` for concurrent delivery. A search hint cannot select a mandatory guide. Natural language can miss aliases or overmatch. Use a trusted path policy and explicit requirements to cover known sources.
+
+The catalog groups 152 specialists in 23 families and seven views. It checks guide identities and listed script availability in this installation. A partial installation returns 1 and identifies gaps. It cannot verify what a client loaded or authenticate locally modified files.
 
 The first plan suggests compatibility review. Confirm the underlying decision before passing a fact. A standalone compatibility question needs no new interface design. If you are designing an API and versions can coexist, use both `--fact api-design` and `--fact mixed-versions`. The latter is conditional and cannot settle the decision by itself.
 
