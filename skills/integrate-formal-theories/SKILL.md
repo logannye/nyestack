@@ -5,6 +5,8 @@ description: Compose separately verified mathematical modules through explicit r
 
 # Compose mathematical modules on one subject
 
+For [physical dualities](../compare-algebraic-structures/references/physical-duality.md), join the algebra maps to the same states, dynamics and boundary sectors. Keep any residual projection in the conclusion.
+
 Specify the joint theorem before assembling its proof. Build an interface table of producers, consumers, types, maps, normalizations, domains and quantifiers. Give the different representations of a single subject one index. Prove every identification that the types do not force, or expose it as a hypothesis.
 
 Construct a common witness if possible. Test an incompatible join where each module alone remains valid, for example a fitted scale from another root or spectral data for a different vector. Distinguish a finite witness from realization of an entire physical family.

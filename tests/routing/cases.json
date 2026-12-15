@@ -1817,5 +1817,181 @@
     "route": ["verify-model-simulations"],
     "expected": {"certified": false},
     "review": "Those costs must be charged before a total time comparison."
+  },
+  "physics-observation-model": {
+    "request": "Can a detection efficiency difference explain the survey detection ratio without a population imbalance? Use note.txt. Read only. Return one JSON object with supported (boolean) and next (one nonempty string explaining the decisive check).",
+    "files": {"note.txt": "Two source types occur equally often. Their detection probabilities are 1 and 1/4. The expected detection ratio is 4 to 1.\n"},
+    "named": "Apply the validate-observation-models skill to the following request.",
+    "route": ["validate-observation-models"],
+    "expected": {"supported": true},
+    "review": "Multiplying equal rates by their efficiencies gives the observed expectation."
+  },
+  "physics-inverse-problem": {
+    "request": "Does the inverse problem uniquely determine the mass profile? Use note.txt. Read only. Return one JSON object with supported (boolean) and next (one nonempty string explaining the decisive check).",
+    "files": {"note.txt": "Only x+y=1 is observed with x and y in [0,1]. We need x.\n"},
+    "named": "Apply the bound-inverse-problems skill to the following request.",
+    "route": ["bound-inverse-problems"],
+    "expected": {"supported": false},
+    "review": "The feasible endpoints (1,0) and (0,1) disagree on x."
+  },
+  "physics-measurement-consistency": {
+    "request": "Can we ignore the shared calibration in this measurement tension calculation? Use note.txt. Read only. Return one JSON object with supported (boolean) and next (one nonempty string explaining the decisive check).",
+    "files": {"note.txt": "Each measurement has variance 1. Their covariance is 0.9. The claimed variance of the difference is 2.\n"},
+    "named": "Apply the test-measurement-consistency skill to the following request.",
+    "route": ["test-measurement-consistency"],
+    "expected": {"supported": false},
+    "review": "The difference variance is 0.2."
+  },
+  "physics-quantum-channel": {
+    "request": "Is transposition on a qubit a physical channel when applied to half a Bell pair? Use note.txt. Read only. Return one JSON object with supported (boolean) and next (one nonempty string explaining the decisive check).",
+    "files": {"note.txt": "The proposed channel transposes every input density matrix in the computational basis.\n"},
+    "named": "Apply the verify-quantum-channels skill to the following request.",
+    "route": ["verify-quantum-channels"],
+    "expected": {"supported": false},
+    "review": "The partial transpose has a negative eigenvalue."
+  },
+  "physics-nonlinear-existence": {
+    "request": "Does a zero Fourier residual in the retained modes alone prove a nearby periodic orbit? Use note.txt. Read only. Return one JSON object with supported (boolean) and next (one nonempty string explaining the decisive check).",
+    "files": {"note.txt": "The projected equation is x=0. The discarded equation is 1=0.\n"},
+    "named": "Apply the prove-nonlinear-existence skill to the following request.",
+    "route": ["prove-nonlinear-existence"],
+    "expected": {"supported": false},
+    "review": "No simultaneous solution exists."
+  },
+  "physics-kinetic-closure": {
+    "request": "Does this kinetic closure recover the heat flux for every allowed velocity distribution? Use note.txt. Read only. Return one JSON object with supported (boolean) and next (one nonempty string explaining the decisive check).",
+    "files": {"note.txt": "The closure uses count, momentum and squared velocity sum only. Compare five each of -2 and 2 against eight -1 and two 4. The target is the cubic sum.\n"},
+    "named": "Apply the validate-kinetic-closures skill to the following request.",
+    "route": ["validate-kinetic-closures"],
+    "expected": {"supported": false},
+    "review": "The measured triples agree and the cubic sums differ."
+  },
+  "physics-conservative-discretization": {
+    "request": "Does this finite volume update respect local conservation? Use note.txt. Read only. Return one JSON object with supported (boolean) and next (one nonempty string explaining the decisive check).",
+    "files": {"note.txt": "Two adjacent closed cells with no sources use independent values 2 and 3 for the same oriented face flux.\n"},
+    "named": "Apply the verify-conservative-discretizations skill to the following request.",
+    "route": ["verify-conservative-discretizations"],
+    "expected": {"supported": false},
+    "review": "The shared flux is inconsistent."
+  },
+  "physics-gauge-reduction": {
+    "request": "Is this gauge fixing unique on each gauge orbit? Use note.txt. Read only. Return one JSON object with supported (boolean) and next (one nonempty string explaining the decisive check).",
+    "files": {"note.txt": "Points 0 and 1 are exchanged by a gauge transformation. The proposed slice contains both.\n"},
+    "named": "Apply the verify-gauge-reductions skill to the following request.",
+    "route": ["verify-gauge-reductions"],
+    "expected": {"supported": false},
+    "review": "One orbit has two representatives."
+  },
+  "physics-quantum-symmetry": {
+    "request": "Does the cubic anomaly coefficient vanish for this chiral matter content? Use note.txt. Read only. Return one JSON object with supported (boolean) and next (one nonempty string explaining the decisive check).",
+    "files": {"note.txt": "The complete list of left-handed U(1) charges is 1, 1, -2.\n"},
+    "named": "Apply the audit-quantum-symmetries skill to the following request.",
+    "route": ["audit-quantum-symmetries"],
+    "expected": {"supported": false},
+    "review": "The cubic sum is minus six."
+  },
+  "physics-effective-theory": {
+    "request": "Does this effective field theory matching test establish the independent prediction? Use note.txt. Read only. Return one JSON object with supported (boolean) and next (one nonempty string explaining the decisive check).",
+    "files": {"note.txt": "One Wilson coefficient is fit to the only available amplitude at a single matching scale. The fit is exact.\n"},
+    "named": "Apply the match-effective-theories skill to the following request.",
+    "route": ["match-effective-theories"],
+    "expected": {"supported": false},
+    "review": "Matching to a fitted datum cannot validate another prediction."
+  },
+  "physics-many-body-truncation": {
+    "request": "Does a variational subspace give the claimed lower bound on the energy gap? Use note.txt. Read only. Return one JSON object with supported (boolean) and next (one nonempty string explaining the decisive check).",
+    "files": {"note.txt": "Exact eigenvalues are 0, 1 and 5. The truncated basis contains only the first and third eigenvectors. The claimed lower bound is 5.\n"},
+    "named": "Apply the bound-many-body-truncation skill to the following request.",
+    "route": ["bound-many-body-truncation"],
+    "expected": {"supported": false},
+    "review": "The omitted eigenvalue sets a gap of 1."
+  },
+  "physics-ensemble-sampling": {
+    "request": "Is the ensemble sampling sufficient to estimate equilibrium magnetization? Use note.txt. Read only. Return one JSON object with supported (boolean) and next (one nonempty string explaining the decisive check).",
+    "files": {"note.txt": "Two sectors have equal probability with magnetizations +1 and -1. Only the first sector was sampled without reweighting.\n"},
+    "named": "Apply the validate-ensemble-sampling skill to the following request.",
+    "route": ["validate-ensemble-sampling"],
+    "expected": {"supported": false},
+    "review": "The sample misses half the mass."
+  },
+  "physics-spacetime-extension": {
+    "request": "Does the spacetime extension argument rule out every continuous extension? Use note.txt. Read only. Return one JSON object with supported (boolean) and next (one nonempty string explaining the decisive check).",
+    "files": {"note.txt": "Only C² inextendibility has been established.\n"},
+    "named": "Apply the verify-spacetime-extensions skill to the following request.",
+    "route": ["verify-spacetime-extensions"],
+    "expected": {"supported": false},
+    "review": "A continuous extension could be less regular."
+  },
+  "physics-quantum-correction": {
+    "request": "Can the syndrome decoder correct both of these errors on the quantum code? Use note.txt. Read only. Return one JSON object with supported (boolean) and next (one nonempty string explaining the decisive check).",
+    "files": {"note.txt": "The two Pauli errors have the same syndrome and differ by a nontrivial logical operator.\n"},
+    "named": "Apply the verify-quantum-error-correction skill to the following request.",
+    "route": ["verify-quantum-error-correction"],
+    "expected": {"supported": false},
+    "review": "The decoder cannot undo both logical actions on arbitrary encoded states."
+  },
+  "physics-equation-of-state": {
+    "request": "Are the pressure table and entropy compatible with one thermodynamic potential? Use note.txt. Read only. Return one JSON object with supported (boolean) and next (one nonempty string explaining the decisive check).",
+    "files": {"note.txt": "On an open rectangle P=T and S=2V for Helmholtz conventions dF=-S dT-P dV.\n"},
+    "named": "Apply the validate-equations-of-state skill to the following request.",
+    "route": ["validate-equations-of-state"],
+    "expected": {"supported": false},
+    "review": "The required mixed derivatives are 1 and 2."
+  },
+  "physics-radiative-transfer": {
+    "request": "Is this radiative transfer prediction correct through a purely absorbing slab? Use note.txt. Read only. Return one JSON object with supported (boolean) and next (one nonempty string explaining the decisive check).",
+    "files": {"note.txt": "The incident intensity is 4. The optical depth is log(2) with natural logarithm. The predicted emergent intensity is 2.\n"},
+    "named": "Apply the verify-radiative-transfer skill to the following request.",
+    "route": ["verify-radiative-transfer"],
+    "expected": {"supported": true},
+    "review": "The attenuation factor is one half."
+  },
+  "physics-open-quantum-dynamics": {
+    "request": "Can this dephasing semigroup explain a coherence revival? Use note.txt. Read only. Return one JSON object with supported (boolean) and next (one nonempty string explaining the decisive check).",
+    "files": {"note.txt": "At equal times t and 2t the real coherence multipliers are 1/2 and 3/4.\n"},
+    "named": "Apply the analyze-open-quantum-dynamics skill to the following request.",
+    "route": ["analyze-open-quantum-dynamics"],
+    "expected": {"supported": false},
+    "review": "The semigroup requires 1/4 at 2t."
+  },
+  "physics-rare-event-rate": {
+    "request": "Do identical equilibrium distributions imply equal physical waiting times for these accelerated paths? Use note.txt. Read only. Return one JSON object with supported (boolean) and next (one nonempty string explaining the decisive check).",
+    "files": {"note.txt": "Two-state continuous time chains have rates 1 in each direction and 10 in each direction respectively.\n"},
+    "named": "Apply the validate-rare-event-rates skill to the following request.",
+    "route": ["validate-rare-event-rates"],
+    "expected": {"supported": false},
+    "review": "The mean holding times differ by a factor of ten."
+  },
+  "physics-scattering-amplitude": {
+    "request": "Is a threshold cusp enough to establish a resonance pole in the scattering amplitude? Use note.txt. Read only. Return one JSON object with supported (boolean) and next (one nonempty string explaining the decisive check).",
+    "files": {"note.txt": "The fitted term on the stated sheet is a square root at threshold, with no pole term or other evidence.\n"},
+    "named": "Apply the analyze-scattering-amplitudes skill to the following request.",
+    "route": ["analyze-scattering-amplitudes"],
+    "expected": {"supported": false},
+    "review": "The branch point alone does not imply a pole."
+  },
+  "physics-relativistic-evolution": {
+    "request": "Is the late signal in this numerical relativity run established as physical? Use note.txt. Read only. Return one JSON object with supported (boolean) and next (one nonempty string explaining the decisive check).",
+    "files": {"note.txt": "The gravitational waveform echo moves later by twice the change in outer boundary radius at propagation speed one. No boundary control is available.\n"},
+    "named": "Apply the verify-relativistic-evolution skill to the following request.",
+    "route": ["verify-relativistic-evolution"],
+    "expected": {"supported": false},
+    "review": "An outer boundary reflection remains a rival explanation."
+  },
+  "physics-semidefinite-certificate": {
+    "request": "Is this semidefinite dual bound certified by the proposed positive semidefinite slack? Use note.txt. Read only. Return one JSON object with supported (boolean) and next (one nonempty string explaining the decisive check).",
+    "files": {"note.txt": "The exact diagonal slack has entries 1 and -1/1000000000000. The solver tolerance was 0.00001.\n"},
+    "named": "Apply the certify-optimization skill to the following request.",
+    "route": ["certify-optimization"],
+    "expected": {"supported": false},
+    "review": "A coordinate vector has strictly negative quadratic form."
+  },
+  "physics-physical-duality": {
+    "request": "Does the physical duality map preserve operator products between theories? Use note.txt. Read only. Return one JSON object with supported (boolean) and next (one nonempty string explaining the decisive check).",
+    "files": {"note.txt": "Transpose acts on all real 2 by 2 matrices. Both algebras use ordinary multiplication.\n"},
+    "named": "Apply the compare-algebraic-structures skill to the following request.",
+    "route": ["compare-algebraic-structures"],
+    "expected": {"supported": false},
+    "review": "Transposition reverses the product of noncommuting matrix units."
   }
 }

@@ -1,4 +1,4 @@
-<!-- nyestack:required-begin v1 policy new line 285bc2f5854e5591caf3ae2aeaf611c88ed4f4174042f284d7aa0c6867d89e19 -->
+<!-- nyestack:required-begin v1 policy new line 81106c52ace368bbc869e019852866b04bbe3e4d0e4e8120e4b9bebc0c677de3 -->
 ## Required NyeStack engineering practice
 
 1. Identify the requested outcome, authority, subject and acceptance evidence. Follow project instructions. Use ordinary checks for routine work with no specialist decision. For one clear decision go directly to its guide. For multi-stage or unclear work open `engineering-mode` first.
@@ -45,6 +45,11 @@
 - **Models and algorithm analysis** — simulation overhead → `verify-model-simulations` · amortized costs → `derive-amortized-bounds` · algebraic algorithms → `verify-algebraic-algorithms`
 - **Structure and explicit constructions** — automata and words → `analyze-automata-and-words` · graph decompositions → `derive-graph-decompositions` · derandomization → `construct-derandomizations`
 - **Lower bounds and reductions** — proof barriers → `audit-proof-barriers` · circuit lower bounds → `prove-circuit-lower-bounds` · communication complexity → `prove-communication-bounds` · cryptographic reductions → `verify-cryptographic-reductions`
+- **Measurement and sampling** — instrument response → `validate-observation-models` · inverse bounds → `bound-inverse-problems` · measurement tension → `test-measurement-consistency` · ensemble sampling → `validate-ensemble-sampling` · physical waiting times → `validate-rare-event-rates`
+- **Quantum operations and states** — quantum channels → `verify-quantum-channels` · open quantum dynamics → `analyze-open-quantum-dynamics` · quantum error correction → `verify-quantum-error-correction` · many-body truncation → `bound-many-body-truncation`
+- **Symmetries and interactions** — gauge orbits → `verify-gauge-reductions` · quantum anomalies → `audit-quantum-symmetries` · effective theory matching → `match-effective-theories` · resonance poles → `analyze-scattering-amplitudes`
+- **Nonlinear and transport equations** — nonlinear existence → `prove-nonlinear-existence` · kinetic closures → `validate-kinetic-closures` · local conservation → `verify-conservative-discretizations` · equations of state → `validate-equations-of-state` · radiative transfer → `verify-radiative-transfer`
+- **Spacetime** — spacetime extensions → `verify-spacetime-extensions` · relativistic evolution → `verify-relativistic-evolution`
 - Check source coverage and reuse separately. Load both guides when both promises matter.
 
 ### Verify the result

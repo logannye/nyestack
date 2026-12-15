@@ -108,7 +108,7 @@ class Search:
             if name in data["aliases"]:
                 continue
             self.cues[name] = row["cue"].casefold()
-            if row["family"] in REG["VIEWS"]["Theoretical computer science"]:
+            if any(row["family"] in REG["VIEWS"][view] for view in ("Theoretical computer science", "Physics")):
                 self.specialized[name] = row["when"].casefold().rstrip(".!?")
             weights = {}
             for field, weight in [(row["evidence"], 1), (row["when"], 2), (name, 3),
@@ -254,7 +254,8 @@ def tool_notes(row, root):
         elif any(file == ext["example"] for ext in row.get("extensions", {}).values()):
             info["example"] = ["python3", "-IB", str(path)]
         elif (row["family"] in REG["VIEWS"]["Mathematical research and proof methods"]
-              or row["family"] in REG["VIEWS"]["Theoretical computer science"]):
+              or row["family"] in REG["VIEWS"]["Theoretical computer science"]
+              or row["family"] in REG["VIEWS"]["Physics"]):
             # Only advertise the reviewed entry points. A partial install may lack the shared input.
             if path.name == "example.py":
                 info["example"] = ["python3", "-IB", str(path)]

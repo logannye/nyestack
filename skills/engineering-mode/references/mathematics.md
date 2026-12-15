@@ -96,3 +96,5 @@ The examples are small, inspectable exercises. Each guide gives its scope and th
 | [analyze-definability](../../analyze-definability/SKILL.md) | Check definability and transfer in a fixed language and model class. | Signature, parameters, formula or indistinguishable pair and limits of transfer. |
 | [verify-relative-consistency](../../verify-relative-consistency/SKILL.md) | Check a relative consistency or independence argument in its stated metatheory. | Object and background theories, transfer direction, preservation and assumptions for each side. |
 | [prove-decidability-reductions](../../prove-decidability-reductions/SKILL.md) | Verify an effective decision procedure or undecidability reduction. | Total computable translation, both directions and the resulting decidability implication. |
+
+For the connection to physical states, instruments and dynamics, use the [physics guide](physics.md). Keep formal equivalence, computational cost and experimental agreement as separate conclusions.

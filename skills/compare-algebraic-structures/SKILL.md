@@ -1,9 +1,11 @@
 ---
 name: compare-algebraic-structures
-description: Decide whether groups, rings, modules or other algebraic structures admit a proposed map, embedding, quotient or isomorphism. Check generators, relations, kernels and inverse witnesses.
+description: Decide whether groups, rings, modules or other algebraic structures admit a proposed map, embedding, quotient or isomorphism. Check generators, relations, kernels and inverse witnesses. Test physical dualities on specified sectors.
 ---
 
 # Establish the exact algebraic comparison
+
+For a proposed [physical duality](references/physical-duality.md), test the state pairing, products, dynamics and boundaries in each direction.
 
 Declare both structures, operations, units, scalar action, base ring and the kind of morphism required. Record whether an isomorphism must preserve a filtration, grading, topology, marked subgroup or other data. Comparing the underlying sets alone forgets these conditions.
 

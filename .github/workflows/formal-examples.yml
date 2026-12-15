@@ -50,6 +50,10 @@ on:
       - 'skills/analyze-automata-and-words/**'
       - 'skills/derive-amortized-bounds/**'
       - 'tests/check_tcs_proofs.py'
+      - 'tests/lean_contract.py'
+      - 'tests/check_physics_proofs.py'
+      - 'skills/bound-inverse-problems/**'
+      - 'skills/validate-kinetic-closures/**'
       - 'skills/prove-arithmetic-reductions/**'
       - 'tests/check_even_proof.py'
       - 'skills/verify-relative-consistency/**'
@@ -130,6 +134,7 @@ jobs:
                 skills/verify-relative-consistency tests/check_section_proof.py \
                 skills/discover-conjectures tests/check_conjectures.py \
                 skills/control-renormalization-flows skills/establish-continuum-limits \
+                skills/bound-inverse-problems skills/validate-kinetic-closures tests/lean_contract.py tests/check_physics_proofs.py \
                 skills/test-emergent-geometry tests/check_physics_limits.py \
                 skills/design-algorithms tests/check_selection.py \
                 skills/compose-guarantees tests/check_composition_proofs.py tests/test_composition.py tests/test_formal_policy.py \
@@ -188,6 +193,7 @@ jobs:
           python3 -B tests/check_currents.py --lean "$lean"
           python3 -B tests/check_math_proofs.py --lean "$lean"
           python3 -B tests/check_tcs_proofs.py --lean "$lean"
+          python3 -B tests/check_physics_proofs.py --lean "$lean"
           python3 -B tests/check_even_proof.py --lean "$lean"
           python3 -B tests/check_section_proof.py --lean "$lean"
           python3 -B tests/check_conjectures.py --lean "$lean"
