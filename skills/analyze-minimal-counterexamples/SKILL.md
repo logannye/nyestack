@@ -1,11 +1,13 @@
 ---
 name: analyze-minimal-counterexamples
-description: Analyze a least obstruction in a proof by contradiction or induction. Check well-founded descent, class preservation, reducible configurations and extension of solutions to the original object.
+description: Analyze a least obstruction in a proof by contradiction or induction. Check well-founded descent, class preservation, reducible configurations and extension of solutions to the original object. Check cutoff arguments that extend finite evidence to all sizes.
 ---
 
 # Find what a smallest counterexample must avoid
 
 Write the exact theorem and its negation. A smallest failure of a proposed proof step may still satisfy the theorem. Keep the assertion being attacked visible beside each witness.
+
+For a claim beyond a verified range, follow the [cutoff and induction example](references/cutoffs.md). Test separately whether the finite cases hold and whether every larger failure yields a smaller one.
 
 1. **Order the candidates.** Choose a well-founded measure such as a lexicographic tuple of natural numbers. Show a counterexample would give a minimal one. State which parameters stay fixed and check the base cases, including empty and disconnected objects where admitted.
 2. **Make one reduction explicit.** Identify the local configuration, boundary data and permitted operation. Show the reduced object is smaller, still lies in the class and satisfies every premise needed for minimality. For instance, deleting an internal vertex of a tree may disconnect it. If the argument invokes a stronger statement, prove that statement by its own induction.

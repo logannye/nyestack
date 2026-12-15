@@ -80,6 +80,10 @@ class FormalPolicyTests(unittest.TestCase):
                  ("skills/discover-conjectures/examples/challenge.json", False, True),
                  ("skills/lift-computational-certificates/references/Ramsey33.lean", True, True),
                  ("tests/check_math_proofs.py", False, True),
+                 ("skills/analyze-automata-and-words/references/ResetRoutes.lean", True, True),
+                 ("skills/derive-amortized-bounds/references/Sumset.lean", False, True),
+                 ("tests/check_tcs_proofs.py", False, True),
+                 ("skills/analyze-automata-and-words-notes/SKILL.md", False, False),
                  ("skills/search-formal-proofs/scripts/search.py", False, True),
                  ("skills/prove-arithmetic-reductions/references/Even.lean", True, True),
                  ("tests/check_even_proof.py", False, True),
@@ -157,6 +161,7 @@ class FormalPolicyTests(unittest.TestCase):
                      "skills/formalize-mathematics/**", "skills/engineering-mode/scripts/science.py",
                      "tests/check_science_proofs.py",
                      "skills/search-formal-proofs/**", "skills/lift-computational-certificates/**",
+                     "skills/analyze-automata-and-words/**", "skills/derive-amortized-bounds/**", "tests/check_tcs_proofs.py",
                      "skills/verify-relative-consistency/**", "skills/prove-arithmetic-reductions/**",
                      "tests/check_math_proofs.py", "tests/check_section_proof.py", "tests/check_even_proof.py",
                      "skills/measure-predictive-complexity/**", "skills/test-emergent-mechanisms/**",
@@ -185,7 +190,7 @@ class FormalPolicyTests(unittest.TestCase):
         run = WORKFLOW.rsplit("if: steps.scope.outputs.required == 'true'", 1)[1]
         self.assertIn('          python3 -B tests/check_system_one_proofs.py --lean "$lean" '
                       '--tla-jar "$RUNNER_TEMP/tla2tools.jar"', run.splitlines())
-        for name in ("math_proofs", "section_proof", "even_proof"):
+        for name in ("math_proofs", "section_proof", "even_proof", "tcs_proofs"):
             self.assertIn(f'          python3 -B tests/check_{name}.py --lean "$lean"', run.splitlines())
         for name in ("test_system_one_proofs.py", "test_system_one_enrollment.py"):
             self.assertIn(f"          python3 -B -m unittest discover -s tests -p {name}", run.splitlines())

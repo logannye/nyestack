@@ -1689,5 +1689,133 @@
     "route": ["prove-decidability-reductions"],
     "expected": {"established": false},
     "review": "A may be harder. Reducing A to B instead would suffice."
+  },
+  "tcs-squares": {
+    "request": "Does the repeated squaring argument transfer to bit complexity? Use note.txt. Return one JSON object with supported (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "Starting at 2, perform n exact squarings at unit cost. We want the final binary integer in polynomial bit time.\n"},
+    "named": "Apply the verify-model-simulations skill to the following request.",
+    "route": ["verify-model-simulations"],
+    "expected": {"supported": false},
+    "review": "The output alone takes 2^n + 1 bits."
+  },
+  "tcs-restarts": {
+    "request": "Does the proposed amortized analysis account for every scan advance? Use note.txt. Return one JSON object with supported (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "The four scans advance by 3,7,10,13. The argument charges at most 32 because each individual scan is monotone.\n"},
+    "named": "Apply the derive-amortized-bounds skill to the following request.",
+    "route": ["derive-amortized-bounds"],
+    "expected": {"supported": false},
+    "review": "The rows count 33 successes. Restarts need a separate charge."
+  },
+  "tcs-reset": {
+    "request": "Do pairwise merges in a synchronizing automaton establish this reset word length? Use note.txt. Return one JSON object with established (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "For every pair there is a word of length at most three. We need one word of length at most three for every state.\n"},
+    "named": "Apply the analyze-automata-and-words skill to the following request.",
+    "route": ["analyze-automata-and-words"],
+    "expected": {"established": false},
+    "review": "A word per pair need not be a single common word within that budget."
+  },
+  "tcs-oracles": {
+    "request": "Can an argument that relativizes prove P ≠ NP? Use note.txt. Return one JSON object with possible (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "The purported proof works unchanged relative to any shared oracle. Some shared oracle makes the classes equal.\n"},
+    "named": "Apply the audit-proof-barriers skill to the following request.",
+    "route": ["audit-proof-barriers"],
+    "expected": {"possible": false},
+    "review": "The equality oracle contradicts this universal separation."
+  },
+  "tcs-width": {
+    "request": "Does checking a supplied clique-width expression settle recognition? Use note.txt. Return one JSON object with established (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "An expression of width at most k is checked in polynomial time. The proposed recognizer only gets the unlabeled graph.\n"},
+    "named": "Apply the derive-graph-decompositions skill to the following request.",
+    "route": ["derive-graph-decompositions"],
+    "expected": {"established": false},
+    "review": "Supply a discovery algorithm and a justified negative branch for raw graphs."
+  },
+  "tcs-degeneration": {
+    "request": "Does this border rank witness also supply an exact bilinear algorithm? Use note.txt. Return one JSON object with established (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "Only a limiting identity is available. One coefficient has a pole at the evaluation point.\n"},
+    "named": "Apply the verify-algebraic-algorithms skill to the following request.",
+    "route": ["verify-algebraic-algorithms"],
+    "expected": {"established": false},
+    "review": "Direct substitution is singular. Interpolation or a separate exact identity needs justification."
+  },
+  "tcs-seeds": {
+    "request": "Does existence of a hitting set prove derandomization within the time limit? Use note.txt. Return one JSON object with established (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "For each length there exists a small good set. The uniform algorithm has no advice or construction procedure.\n"},
+    "named": "Apply the construct-derandomizations skill to the following request.",
+    "route": ["construct-derandomizations"],
+    "expected": {"established": false},
+    "review": "Require an efficient deterministic construction and charge enumeration and testing."
+  },
+  "tcs-gates": {
+    "request": "Does this circuit lower bound still hold for the larger gate basis? Use note.txt. Return one JSON object with necessary (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "The argument needs binary fan-in. The hard function is parity of five bits. Unbounded parity gates are now legal. Is a depth of at least three still necessary?\n"},
+    "named": "Apply the prove-circuit-lower-bounds skill to the following request.",
+    "route": ["prove-circuit-lower-bounds"],
+    "expected": {"necessary": false},
+    "review": "A single new gate computes the target at depth one."
+  },
+  "tcs-rectangle": {
+    "request": "Can this monochromatic rectangle be a leaf of a deterministic protocol tree? Use note.txt. Return one JSON object with legal (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "The proposed leaf consists of all four diagonal entries in the two-bit equality matrix and nothing else.\n"},
+    "named": "Apply the prove-communication-bounds skill to the following request.",
+    "route": ["prove-communication-bounds"],
+    "expected": {"legal": false},
+    "review": "Taking the row of one and the column of another gives an excluded off-diagonal pair."
+  },
+  "tcs-ensemble": {
+    "request": "Does worst-case hardness establish a one-way function in this security game? Use note.txt. Return one JSON object with established (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "The assumption guarantees one difficult input at each length. The challenge uses the uniform input distribution.\n"},
+    "named": "Apply the verify-cryptographic-reductions skill to the following request.",
+    "route": ["verify-cryptographic-reductions"],
+    "expected": {"established": false},
+    "review": "A single rare input gives no negligible inversion bound under uniform inputs."
+  },
+  "tcs-chain": {
+    "request": "Does this fine-grained reduction certify a truly subcubic saving? Use note.txt. Return one JSON object with certified (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "Each call has work bounded by n^2.9. There can be n^0.1 calls, with quadratic total preprocessing.\n"},
+    "named": "Apply the prove-complexity-bounds skill to the following request.",
+    "route": ["prove-complexity-bounds"],
+    "expected": {"certified": false},
+    "review": "The resulting upper exponent is exactly three. This accounting leaves a strict improvement open."
+  },
+  "tcs-cutoff": {
+    "request": "Can the finite cases and descent lemma rule out all larger counterexamples? Use note.txt. Return one JSON object with established (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "Every legal object through size six was verified. Every legal failure above six produces a strictly smaller legal failure. Sizes are natural numbers.\n"},
+    "named": "Apply the analyze-minimal-counterexamples skill to the following request.",
+    "route": ["analyze-minimal-counterexamples"],
+    "expected": {"established": true},
+    "review": "A minimal failure can be neither in the verified range nor above it."
+  },
+  "tcs-curve": {
+    "request": "Does this geometric construction establish the promised cost for a simple closed curve? Use note.txt. Return one JSON object with established (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "A fast method crosses itself. Another is simple and closed but exceeds the budget.\n"},
+    "named": "Apply the certify-geometric-realizations skill to the following request.",
+    "route": ["certify-geometric-realizations"],
+    "expected": {"established": false},
+    "review": "One construction must satisfy both geometry and cost."
+  },
+  "tcs-exceptions": {
+    "request": "Does this effective arithmetic claim follow from finiteness alone? Use note.txt. Return one JSON object with established (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "There are finitely many exceptions for each input. No computable bound or stopping rule is given.\n"},
+    "named": "Apply the prove-arithmetic-reductions skill to the following request.",
+    "route": ["prove-arithmetic-reductions"],
+    "expected": {"established": false},
+    "review": "A finite set for each input need not be uniformly computable."
+  },
+  "tcs-rewrite": {
+    "request": "Does weak normalization here imply strong normalization? Use note.txt. Return one JSON object with strong (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "A term can reduce to a normal form but also has a legal self-loop in its annotation.\n"},
+    "named": "Apply the develop-mathematical-theory skill to the following request.",
+    "route": ["develop-mathematical-theory"],
+    "expected": {"strong": false},
+    "review": "The self-loop permits an infinite reduction even though a normal form exists."
+  },
+  "tcs-qubits": {
+    "request": "Does a quantum query saving certify lower total time? Use note.txt. Return one JSON object with certified (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "One phase query suffices. The oracle implementation, state preparation and readout costs are unspecified.\n"},
+    "named": "Apply the verify-model-simulations skill to the following request.",
+    "route": ["verify-model-simulations"],
+    "expected": {"certified": false},
+    "review": "Those costs must be charged before a total time comparison."
   }
 }

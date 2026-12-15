@@ -52,7 +52,8 @@
         "tests/routing/*",
         "tests/test_workflow_trials.py",
         "skills/engineering-mode/scripts/skill_gate.py",
-        "skills/engineering-mode/references/mathematics.md"
+        "skills/engineering-mode/references/mathematics.md",
+        "skills/engineering-mode/references/computer-science.md"
       ],
       "check": "handoff"
     },
@@ -75,7 +76,9 @@
         "tests/test_math_*.py",
         "tests/check_math_proofs.py",
         "tests/check_even_proof.py",
-        "tests/check_section_proof.py"
+        "tests/check_section_proof.py",
+        "tests/test_tcs_*.py",
+        "tests/check_tcs_proofs.py"
       ],
       "check": "route-index"
     },
@@ -124,7 +127,10 @@
         "skills/verify-relative-consistency/references/*.lean",
         "skills/prove-arithmetic-reductions/references/*.lean",
         "tests/check_even_proof.py",
-        "tests/check_section_proof.py"
+        "tests/check_section_proof.py",
+        "skills/analyze-automata-and-words/references/*.lean",
+        "skills/derive-amortized-bounds/references/*.lean",
+        "tests/check_tcs_proofs.py"
       ],
       "check": "handoff"
     },
@@ -1303,6 +1309,76 @@
       "skill": "verify-topological-invariants",
       "paths": [
         "skills/verify-topological-invariants/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "verify-model-simulations",
+      "paths": [
+        "skills/verify-model-simulations/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "derive-amortized-bounds",
+      "paths": [
+        "skills/derive-amortized-bounds/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "verify-algebraic-algorithms",
+      "paths": [
+        "skills/verify-algebraic-algorithms/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "analyze-automata-and-words",
+      "paths": [
+        "skills/analyze-automata-and-words/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "derive-graph-decompositions",
+      "paths": [
+        "skills/derive-graph-decompositions/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "construct-derandomizations",
+      "paths": [
+        "skills/construct-derandomizations/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "audit-proof-barriers",
+      "paths": [
+        "skills/audit-proof-barriers/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "prove-circuit-lower-bounds",
+      "paths": [
+        "skills/prove-circuit-lower-bounds/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "prove-communication-bounds",
+      "paths": [
+        "skills/prove-communication-bounds/*"
+      ],
+      "check": "handoff"
+    },
+    {
+      "skill": "verify-cryptographic-reductions",
+      "paths": [
+        "skills/verify-cryptographic-reductions/*"
       ],
       "check": "handoff"
     }

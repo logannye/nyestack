@@ -4,6 +4,8 @@ Start with the next disputed inference. For one well-defined decision, read the 
 
 ## Choose a starting point
 
+For [theoretical computer science](computer-science.md), identify the machine, accessible information and resource budget before translating a result. The worked example tests two proposed proofs of a reset-word bound.
+
 - **An open problem from a list.** Identify a dated primary formulation, equivalent versions and the exact residual cases. Verify claimed solutions against the original quantifiers and any corrections. Leave unverified cases unassessed. Use [prior art](../../map-prior-art/SKILL.md) separately for priority and novelty.
 - **A pattern without a statement.** Start with [conjecture discovery](../../discover-conjectures/SKILL.md). Once a target is fixed, look for an auxiliary lemma at the first failed inference. For the Fibonacci update, two samples narrow the candidates. Expanding the polynomial identity proves why one candidate works on every pair.
 - **A proposed proof.** Use [theory development](../../develop-mathematical-theory/SKILL.md) to check its implications. Try boundary cases, conflicting witnesses and the converse. Pin the declaration before formal search. For a computed answer, prove the bridge back to the source claim.

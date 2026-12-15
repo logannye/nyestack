@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 182 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 192 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
 
@@ -147,7 +147,7 @@ The skills CLI requires Node.js 22.20 or later and Git. Choose a personal instal
 
 ### Install globally for Codex and Claude Code
 
-Run this once to install all 182 skills for both agents. Rerun it to update the collection from GitHub.
+Run this once to install all 192 skills for both agents. Rerun it to update the collection from GitHub.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
@@ -442,6 +442,43 @@ python3 -IB skills/plan-proof-reductions/scripts/plan.py skills/plan-proof-reduc
 | [analyze-definability](skills/analyze-definability/SKILL.md) | Check definability and transfer in a fixed language and model class. |
 | [verify-relative-consistency](skills/verify-relative-consistency/SKILL.md) | Check a relative consistency or independence argument in its stated metatheory. |
 | [prove-decidability-reductions](skills/prove-decidability-reductions/SKILL.md) | Verify an effective decision procedure or undecidability reduction. |
+
+### Theoretical computer science
+
+Start with the [computer science guide](skills/engineering-mode/references/computer-science.md). It covers ten specialist decisions and six worked extensions on reduction chains, finite cutoffs, geometric construction cost, effective arithmetic, normalization and quantum computation.
+
+From the source checkout, try a question and resume an investigation. The saved example rules out one approach to a reset-word bound. The remaining job is to construct a potential. The general conjecture remains unresolved in the example.
+
+```sh
+python3 -IB skills/engineering-mode/scripts/route.py plan --query "Does a proof of P ≠ NP relativize?"
+sample=skills/analyze-automata-and-words/examples
+python3 -IB skills/plan-proof-reductions/scripts/plan.py "$sample/reset.json" --records "$sample/reviewed.json"
+```
+
+#### Models and algorithm analysis
+
+| Skill | When to use it |
+|---|---|
+| [verify-model-simulations](skills/verify-model-simulations/SKILL.md) | Transfer an algorithm to another machine and prove its overhead. |
+| [derive-amortized-bounds](skills/derive-amortized-bounds/SKILL.md) | Account for a sequence of operations, restarts and comparator costs. |
+| [verify-algebraic-algorithms](skills/verify-algebraic-algorithms/SKILL.md) | Turn a finite identity or degeneration into a recursive cost bound. |
+
+#### Structure and explicit constructions
+
+| Skill | When to use it |
+|---|---|
+| [analyze-automata-and-words](skills/analyze-automata-and-words/SKILL.md) | Prove a word, state or synchronization bound. |
+| [derive-graph-decompositions](skills/derive-graph-decompositions/SKILL.md) | Find or exclude a structural witness and reconstruct a solution. |
+| [construct-derandomizations](skills/construct-derandomizations/SKILL.md) | Build and charge for deterministic hitting sets or generators. |
+
+#### Lower bounds and reductions
+
+| Skill | When to use it |
+|---|---|
+| [audit-proof-barriers](skills/audit-proof-barriers/SKILL.md) | Check whether a limitation theorem applies to a proof method. |
+| [prove-circuit-lower-bounds](skills/prove-circuit-lower-bounds/SKILL.md) | Establish a bound for every competitor in the stated gate class. |
+| [prove-communication-bounds](skills/prove-communication-bounds/SKILL.md) | Bound the communication needed to compute on separate inputs. |
+| [verify-cryptographic-reductions](skills/verify-cryptographic-reductions/SKILL.md) | Check theoretical implications between security games and track success loss. |
 
 ### Develop and test mathematical results
 

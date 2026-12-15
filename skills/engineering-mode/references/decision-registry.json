@@ -1186,7 +1186,25 @@
       "reopen": "The proposed statement now includes a boundary case excluded by the proof.",
       "family": "Conduct scientific research",
       "cue": "prove a conjecture",
-      "assets": []
+      "assets": [
+        "normalization.py"
+      ],
+      "phrases": [
+        "strong normalization",
+        "weak normalization",
+        "weakly normalizing",
+        "strongly normalizing",
+        "term rewriting",
+        "reduction contexts",
+        "reducibility candidates",
+        "beta reduction",
+        "normalisation theorem",
+        "normalization proof",
+        "confluence proof"
+      ],
+      "extensions": {
+        "normalization": "normalization"
+      }
     },
     "diagnose-defect": {
       "distinguish": "Use `measure-performance` to compare options, `partition-failures` for separate reproductions and `prevent-recurrence` for a repeated class of defects.",
@@ -2033,7 +2051,7 @@
     "perform-symbolic-computation": {
       "when": "Establish an exact algebraic identity or elimination with explicit domain restrictions.",
       "evidence": "An independently expanded certificate, exceptional branch or separating point.",
-      "distinguish": "Use `discover-conjectures` for candidate patterns and `formalize-mathematics` for a logical derivation.",
+      "distinguish": "Use `discover-conjectures` for candidate patterns and `formalize-mathematics` for a logical derivation. Use `verify-algebraic-algorithms` for turning the identity into a recursive cost bound.",
       "terms": [
         "exact algebraic identity",
         "polynomial elimination",
@@ -2044,7 +2062,8 @@
       "exclude": "Finding a plausible formula from examples is a conjecture search.",
       "instead": [
         "discover-conjectures",
-        "formalize-mathematics"
+        "formalize-mathematics",
+        "verify-algebraic-algorithms"
       ],
       "reopen": "The allowed domain expands to include zeros of a canceled factor.",
       "family": "Verify a scientific result",
@@ -2157,7 +2176,7 @@
     "prove-complexity-bounds": {
       "when": "A resource bound, optimality argument or hardness reduction must cover a class of algorithms.",
       "evidence": "Access model, cost and error budgets, matching strategy, obstruction and unresolved gap.",
-      "distinguish": "Use `design-algorithms` for an implementation choice and `apply-information-theory` for information in a transcript. Use `prove-uniform-bounds` to track dependence on a regulator.",
+      "distinguish": "Use `verify-model-simulations` to change machines, `derive-amortized-bounds` for a sequence and `prove-communication-bounds` for split inputs. A single decision tree stays here. Use `design-algorithms` for implementation choices. Use `apply-information-theory` for transcript information and `prove-uniform-bounds` for dependence on a regulator. Check method limitations with `audit-proof-barriers`, gate classes with `prove-circuit-lower-bounds` and security games with `verify-cryptographic-reductions`.",
       "terms": [
         "algorithmic lower bound",
         "query complexity",
@@ -2169,18 +2188,59 @@
         "worst case queries",
         "query budget",
         "number of probes",
-        "decision tree depth"
+        "decision tree depth",
+        "SETH",
+        "APSP",
+        "evasiveness",
+        "coNP",
+        "P versus NP"
       ],
       "exclude": "Selecting a practical algorithm for one application is an implementation decision.",
       "instead": [
         "design-algorithms",
         "apply-information-theory",
-        "prove-uniform-bounds"
+        "prove-uniform-bounds",
+        "verify-model-simulations",
+        "derive-amortized-bounds",
+        "audit-proof-barriers",
+        "prove-circuit-lower-bounds",
+        "prove-communication-bounds",
+        "verify-cryptographic-reductions"
       ],
       "reopen": "The allowed access model expands from sequential reads to random queries.",
       "family": "Develop and test mathematical results",
       "cue": "computational complexity",
-      "assets": []
+      "assets": [
+        "reduction_chains.py"
+      ],
+      "phrases": [
+        "reduction chain",
+        "fine grained reduction",
+        "gap reduction",
+        "parameterized reduction",
+        "parallel reduction",
+        "completeness soundness",
+        "promise thresholds",
+        "Unique Games",
+        "size blowup",
+        "exponent saving",
+        "truly subcubic",
+        "truly subquadratic",
+        "exact edit distance",
+        "query bound",
+        "edge query",
+        "decision tree complexity",
+        "proof system",
+        "complexity class",
+        "polynomial time preprocessing",
+        "subcubic algorithm",
+        "conditional lower bound",
+        "parameterized complexity",
+        "approximation preserving reduction"
+      ],
+      "extensions": {
+        "reduction-chain": "reduction-chains"
+      }
     },
     "prove-uniform-bounds": {
       "when": "A single analytic estimate must hold as a cutoff, volume, resolution or other parameter varies.",
@@ -2622,6 +2682,11 @@
       "cue": "likelihood and sample coverage",
       "assets": [
         "example.py"
+      ],
+      "phrases": [
+        "music generator",
+        "image generator",
+        "generated samples"
       ]
     },
     "study-observer-effects": {
@@ -2858,7 +2923,11 @@
       "reopen": "A result at a larger scale falls outside the forecast interval.",
       "family": "Investigate machine learning results",
       "cue": "scaling extrapolation",
-      "assets": []
+      "assets": [],
+      "phrases": [
+        "larger model",
+        "larger training run"
+      ]
     },
     "test-simulation-fidelity": {
       "distinguish": "Use `test-contract` when judging the regression test itself. Use `validate-scientific-ml` to test a learned solver or physical law. Use `verify-computational-models` for model reachability. Use `model-agent-interactions` for scheduled updates.",
@@ -2949,7 +3018,12 @@
       "reopen": "A wording change makes another answer defensible under the scoring rubric.",
       "family": "Build assessments, benchmarks, and simulations",
       "cue": "ambiguous exam question",
-      "assets": []
+      "assets": [],
+      "phrases": [
+        "practice assessment",
+        "correct option",
+        "scoring an option"
+      ]
     },
     "validate-benchmarks": {
       "when": "A benchmark score or ranking must support a specific capability claim.",
@@ -3626,7 +3700,12 @@
       ],
       "family": "Formal physics",
       "cue": "statement fidelity",
-      "assets": []
+      "assets": [],
+      "phrases": [
+        "system wide premise",
+        "formal reduction relation",
+        "replay against a separate statement"
+      ]
     },
     "integrate-formal-theories": {
       "when": "Compose separately verified mathematical modules through explicit representation maps and a common instantiation.",
@@ -3730,6 +3809,11 @@
       "cue": "problem status",
       "assets": [
         "example.py"
+      ],
+      "phrases": [
+        "conjecture still open",
+        "problem still open",
+        "conjecture solved"
       ]
     },
     "plan-proof-reductions": {
@@ -3863,7 +3947,7 @@
     "justify-symmetry-reductions": {
       "when": "Justify a symmetry quotient and recover labeled counts.",
       "evidence": "A group action, orbit coverage, stabilizers and reconstructed witnesses.",
-      "distinguish": "Audit the partition after valid reductions are established with `verify-exhaustive-search`.",
+      "distinguish": "Audit the partition after valid reductions are established with `verify-exhaustive-search`. For a graph width witness or a recognition algorithm use `derive-graph-decompositions`.",
       "terms": [
         "orbit representatives",
         "stabilizer",
@@ -3871,7 +3955,8 @@
         "Burnside counting"
       ],
       "instead": [
-        "verify-exhaustive-search"
+        "verify-exhaustive-search",
+        "derive-graph-decompositions"
       ],
       "exclude": "Audit the partition after valid reductions are established.",
       "reopen": "A marked point, label or operation changes the stabilizer.",
@@ -3879,6 +3964,10 @@
       "cue": "symmetry reduction",
       "assets": [
         "example.py"
+      ],
+      "phrases": [
+        "graph canonization",
+        "graph isomorphism"
       ]
     },
     "prove-extremal-bounds": {
@@ -3900,6 +3989,10 @@
       "cue": "extremal bounds",
       "assets": [
         "example.py"
+      ],
+      "phrases": [
+        "extremal example",
+        "competing configurations"
       ]
     },
     "analyze-minimal-counterexamples": {
@@ -3920,8 +4013,21 @@
       "family": "Finite structures and games",
       "cue": "minimal counterexamples",
       "assets": [
+        "cutoffs.py",
         "example.py"
-      ]
+      ],
+      "phrases": [
+        "finite cutoff",
+        "cutoff lemma",
+        "descent lemma",
+        "finite cases",
+        "larger counterexample",
+        "extend finite checks",
+        "all sizes by induction"
+      ],
+      "extensions": {
+        "finite-cutoff": "cutoffs"
+      }
     },
     "certify-game-strategies": {
       "when": "Certify a strategy against every legal reply with the right information.",
@@ -3963,8 +4069,28 @@
       "family": "Number theory",
       "cue": "arithmetic descent",
       "assets": [
+        "effective_arithmetic.py",
         "example.py"
-      ]
+      ],
+      "phrases": [
+        "effective arithmetic",
+        "effective bound",
+        "exceptional indices",
+        "computable exceptional set",
+        "effective exceptional set",
+        "algebraic number representation",
+        "square root sum",
+        "separation bound",
+        "classical factoring",
+        "discrete logarithm",
+        "shortest lattice vector",
+        "digit budget",
+        "carry constraints",
+        "digit square"
+      ],
+      "extensions": {
+        "effective-arithmetic": "effective-arithmetic"
+      }
     },
     "analyze-local-global-obstructions": {
       "when": "Audit local obstructions and lifts to global rational or integral points.",
@@ -4142,7 +4268,9 @@
         "packing configuration",
         "geometric realization",
         "tangent disks",
-        "Gram matrix"
+        "Gram matrix",
+        "quasigeodesic",
+        "quasigeodesics"
       ],
       "instead": [
         "certify-numerical-computation"
@@ -4152,8 +4280,22 @@
       "family": "Algebra and geometry",
       "cue": "geometric realization",
       "assets": [
+        "construction_cost.py",
         "example.py"
-      ]
+      ],
+      "phrases": [
+        "geometric construction",
+        "simultaneous embedding",
+        "common subgraph",
+        "shared edges",
+        "simple closed curve",
+        "curve simplicity",
+        "exact coordinates",
+        "construction cost"
+      ],
+      "extensions": {
+        "geometric-construction": "construction-cost"
+      }
     },
     "verify-topological-invariants": {
       "when": "Prove invariance and determine what an invariant can distinguish.",
@@ -4246,7 +4388,7 @@
     "prove-probabilistic-bounds": {
       "when": "Prove probability inequalities under explicit dependence assumptions.",
       "evidence": "Joint law, dependence, moment bounds, tail event and separating coupling.",
-      "distinguish": "Check filtration, stopping or change of measure assumptions for a process with `verify-stochastic-analysis`.",
+      "distinguish": "Check filtration, stopping or change of measure assumptions for a process with `verify-stochastic-analysis`. Use `construct-derandomizations` for deterministic construction and enumeration.",
       "terms": [
         "coupling inequality",
         "tail probability",
@@ -4254,7 +4396,8 @@
         "mixing sequence"
       ],
       "instead": [
-        "verify-stochastic-analysis"
+        "verify-stochastic-analysis",
+        "construct-derandomizations"
       ],
       "exclude": "Check filtration, stopping or change of measure assumptions for a process.",
       "reopen": "A conditioning step changes the dependence structure.",
@@ -4262,6 +4405,12 @@
       "cue": "probabilistic bounds",
       "assets": [
         "example.py"
+      ],
+      "phrases": [
+        "permutation distribution",
+        "expected comparisons",
+        "mean cost",
+        "random permutation"
       ]
     },
     "analyze-definability": {
@@ -4283,6 +4432,10 @@
       "cue": "definability",
       "assets": [
         "example.py"
+      ],
+      "phrases": [
+        "existential definition",
+        "existential definability"
       ]
     },
     "verify-relative-consistency": {
@@ -4309,7 +4462,7 @@
     "prove-decidability-reductions": {
       "when": "Verify an effective decision procedure or undecidability reduction.",
       "evidence": "Total computable translation, both directions and the resulting decidability implication.",
-      "distinguish": "Bound resource consumption for a specified computation model with `prove-complexity-bounds`.",
+      "distinguish": "Bound resource consumption for a specified computation model with `prove-complexity-bounds`. Check word actions, synchronization and state counts with `analyze-automata-and-words`.",
       "terms": [
         "many one reduction",
         "undecidability",
@@ -4317,12 +4470,446 @@
         "semidecision"
       ],
       "instead": [
-        "prove-complexity-bounds"
+        "prove-complexity-bounds",
+        "analyze-automata-and-words"
       ],
       "exclude": "Bound resource consumption for a specified computation model.",
       "reopen": "The translation can diverge or omits negative instances.",
       "family": "Logic and foundations",
       "cue": "decidability reductions",
+      "assets": [
+        "example.py"
+      ],
+      "phrases": [
+        "negative answer terminates",
+        "Skolem problem",
+        "branching vector addition",
+        "linear logic decidability",
+        "reachability procedure"
+      ]
+    },
+    "verify-model-simulations": {
+      "when": "Transfer a computation between machines, circuits or access models with explicit costs and error.",
+      "evidence": "State correspondence, progress, decoded result and total time, space, uniformity and error in the target model.",
+      "distinguish": "Use `check-refinement` for behavior of an implementation and `prove-complexity-bounds` for a bound within one model.",
+      "terms": [
+        "simulation overhead",
+        "Turing machine simulation",
+        "machine model",
+        "simulate a circuit",
+        "machine simulation",
+        "simulate a machine",
+        "uniform circuit",
+        "uniform quantum",
+        "quantum computation",
+        "quantum Fourier transform",
+        "quantum gates",
+        "uniform family",
+        "quantum algorithm",
+        "quantum query",
+        "quantum speedup",
+        "BQP",
+        "bit model",
+        "bit complexity",
+        "bit operations",
+        "word RAM",
+        "unit cost arithmetic",
+        "repeated squaring",
+        "configuration enumeration",
+        "polynomial space",
+        "logarithmic space",
+        "deterministic simulation",
+        "alternation depth",
+        "parallel computation",
+        "parallel DFS",
+        "uniform implementation",
+        "decision tree simulation",
+        "real time digit",
+        "machine tapes",
+        "cellular automata",
+        "oracle simulation",
+        "state preparation",
+        "quantum readout"
+      ],
+      "exclude": "A finite-state reachability check alone concerns the given transition system.",
+      "instead": [
+        "check-refinement",
+        "prove-complexity-bounds",
+        "verify-computational-models"
+      ],
+      "reopen": "A primitive operation now costs time proportional to the length of its operands.",
+      "family": "Models and algorithm analysis",
+      "cue": "simulation overhead",
+      "assets": [
+        "example.py",
+        "quantum_computation.py"
+      ],
+      "phrases": [
+        "quantum circuit",
+        "oracle query advantage",
+        "quantum access",
+        "amplitude amplification"
+      ],
+      "extensions": {
+        "quantum-computation": "quantum-computation"
+      }
+    },
+    "derive-amortized-bounds": {
+      "when": "Bound the total cost of an operation sequence by charging, a potential or a competitive comparison.",
+      "evidence": "Legal sequence, charges including boundaries and restarts, comparator rules and the resulting inequality or violating trace.",
+      "distinguish": "Choose a data structure with `design-algorithms`. Use `prove-probabilistic-bounds` for an expectation over inputs.",
+      "terms": [
+        "amortized",
+        "amortised",
+        "amortization",
+        "amortisation",
+        "amortized analysis",
+        "potential method",
+        "potential function",
+        "potential bound",
+        "charging argument",
+        "competitive ratio",
+        "competitive analysis",
+        "online algorithm",
+        "offline optimum",
+        "offline comparator",
+        "aggregate cost",
+        "access sequence",
+        "splay tree",
+        "dynamic optimality",
+        "row restarts",
+        "sort X+Y",
+        "X+Y sorting",
+        "sumset sorting",
+        "telescoping cost",
+        "accounting method"
+      ],
+      "exclude": "An average over random permutations needs a distributional argument.",
+      "instead": [
+        "design-algorithms",
+        "prove-probabilistic-bounds",
+        "prove-complexity-bounds"
+      ],
+      "reopen": "The scan restarts or the offline comparator starts with a different tree.",
+      "family": "Models and algorithm analysis",
+      "cue": "amortized costs",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "verify-algebraic-algorithms": {
+      "when": "Turn a tensor decomposition, degeneration or arithmetic identity into a recursive algorithm with a cost bound.",
+      "evidence": "Coefficient domain, checked identity, exact or limiting rank, reconstruction, recursion, padding and exponent.",
+      "distinguish": "Check a fixed identity with `perform-symbolic-computation`. Transfer to a bit machine with `verify-model-simulations`.",
+      "terms": [
+        "tensor decomposition",
+        "tensor rank",
+        "border rank",
+        "bilinear algorithm",
+        "matrix multiplication exponent",
+        "matrix multiplication tensor",
+        "Strassen",
+        "tensor degeneration",
+        "degeneration overhead",
+        "rank decomposition",
+        "arithmetic recurrence",
+        "recursive multiplication",
+        "arithmetic circuit size",
+        "coefficient handling",
+        "Fourier transform complexity",
+        "FFT lower bound",
+        "multiplication exponent"
+      ],
+      "exclude": "Timing an existing matrix kernel needs a performance experiment.",
+      "instead": [
+        "perform-symbolic-computation",
+        "verify-model-simulations",
+        "measure-performance"
+      ],
+      "reopen": "The argument substitutes a singular parameter value or changes the coefficient field.",
+      "family": "Models and algorithm analysis",
+      "cue": "algebraic algorithms",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "analyze-automata-and-words": {
+      "when": "Prove a synchronization, recognition, word separation or factorization bound for an automaton or language.",
+      "evidence": "Transition action, alphabet and word conventions, witness or obstruction, length and state counts, and the covered family.",
+      "distinguish": "Use `prove-decidability-reductions` for total decisions and `prove-extremal-bounds` to match a worst-case obstruction.",
+      "terms": [
+        "automaton",
+        "DFA",
+        "NFA",
+        "finite automata",
+        "synchronization bound",
+        "automata theory",
+        "regular expression height",
+        "synchronizing automata",
+        "synchronising automata",
+        "Cerny",
+        "reset word",
+        "common reset",
+        "synchronizing word",
+        "pairwise synchronization",
+        "pair merging",
+        "separating words",
+        "star height",
+        "regular language",
+        "language invariant",
+        "syntactic monoid",
+        "uncompletable words",
+        "uniquely decipherable",
+        "codeword length",
+        "word combinatorics",
+        "digit automata",
+        "subset construction"
+      ],
+      "exclude": "A simulation on an infinite cellular background requires separate encoding and fidelity arguments.",
+      "instead": [
+        "prove-decidability-reductions",
+        "prove-extremal-bounds",
+        "verify-model-simulations"
+      ],
+      "reopen": "A word chosen separately for each pair must now be common to every state.",
+      "family": "Structure and explicit constructions",
+      "cue": "automata and words",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "derive-graph-decompositions": {
+      "when": "Derive a structural decomposition, recognize a graph class or reconstruct a solution from a width witness.",
+      "evidence": "Input promise, width convention, construction or rejection proof, reconstruction and cost with parameter dependence.",
+      "distinguish": "Use `justify-symmetry-reductions` for canonical labels and `design-algorithms` for an implementation choice.",
+      "terms": [
+        "treewidth",
+        "cliquewidth",
+        "clique width",
+        "tree decomposition",
+        "branch decomposition",
+        "rank width",
+        "bounded width",
+        "leaf power",
+        "graph recognition",
+        "graph class recognition",
+        "width expression",
+        "width witness",
+        "bag separator",
+        "tree decompositions",
+        "modular decomposition",
+        "nice decomposition",
+        "graph separator"
+      ],
+      "exclude": "Relabeling a graph up to symmetry does not require a width decomposition.",
+      "instead": [
+        "justify-symmetry-reductions",
+        "design-algorithms",
+        "prove-complexity-bounds"
+      ],
+      "reopen": "The algorithm must find an expression previously supplied as part of its input.",
+      "family": "Structure and explicit constructions",
+      "cue": "graph decompositions",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "construct-derandomizations": {
+      "when": "Construct a hitting set or pseudorandom generator and account for deterministic simulation of the randomized algorithm.",
+      "evidence": "Target class, hitting or fooling argument, seed length, uniform construction, evaluation cost, error and advice.",
+      "distinguish": "Use `prove-probabilistic-bounds` for an existence argument and `verify-algebraic-algorithms` for the arithmetic recursion.",
+      "terms": [
+        "method of conditional expectations",
+        "derandomize",
+        "derandomise",
+        "derandomization",
+        "derandomisation",
+        "derandomizing",
+        "derandomising",
+        "hitting set",
+        "pseudorandom generator",
+        "pseudorandomness",
+        "seed enumeration",
+        "enumerate seeds",
+        "random bits",
+        "recycling randomness",
+        "polynomial identity testing",
+        "deterministic PIT",
+        "PIT algorithm",
+        "fool circuits",
+        "hardness versus randomness",
+        "BPP",
+        "one sided error"
+      ],
+      "exclude": "A probabilistic existence bound alone can leave construction open.",
+      "instead": [
+        "prove-probabilistic-bounds",
+        "verify-algebraic-algorithms",
+        "prove-complexity-bounds"
+      ],
+      "reopen": "A separate table for each input length is replaced by one uniform program.",
+      "family": "Structure and explicit constructions",
+      "cue": "derandomization",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "audit-proof-barriers": {
+      "when": "Test whether a proposed proof for P versus NP or another separation relativizes, algebrizes or meets a natural proofs barrier.",
+      "evidence": "Exact limitation theorem, quantifiers, assumptions, model, step-by-step classification and first unresolved or escaping step.",
+      "distinguish": "Use `transfer-proof-methods` for failure of one attempted transfer and `prove-circuit-lower-bounds` for a restricted lower bound.",
+      "terms": [
+        "relativize",
+        "relativizes",
+        "relativise",
+        "relativization",
+        "relativisation",
+        "relativizing",
+        "relativizing argument",
+        "prove separation",
+        "algebrize",
+        "algebrizes",
+        "algebrization",
+        "algebrisation",
+        "natural proofs",
+        "naturalness barrier",
+        "oracle separation",
+        "shared oracle",
+        "oracle worlds",
+        "oracle barrier",
+        "black box barrier",
+        "proof barrier",
+        "relativised",
+        "relativized",
+        "algebrizing",
+        "algebrising",
+        "natural proof",
+        "nonrelativizing",
+        "Razborov Rudich"
+      ],
+      "exclude": "Failure of one construction does not rule out the surrounding method.",
+      "instead": [
+        "transfer-proof-methods",
+        "prove-circuit-lower-bounds",
+        "prove-complexity-bounds"
+      ],
+      "reopen": "The obstruction assumes hardness against a stronger class than the premise supplies.",
+      "family": "Lower bounds and reductions",
+      "cue": "proof barriers",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "prove-circuit-lower-bounds": {
+      "when": "Prove a circuit lower bound by a separating measure, random restrictions or a hard family for a fixed gate basis.",
+      "evidence": "Function family and explicitness, competitor class, class-wide upper bound on the measure and hard-instance separation.",
+      "distinguish": "Use `audit-proof-barriers` for a method limitation and `prove-communication-bounds` for a protocol lower bound.",
+      "terms": [
+        "circuit lower bound",
+        "circuit complexity",
+        "bounded fan in",
+        "fan in two circuits",
+        "fan in circuits",
+        "fan in gates",
+        "circuit depth",
+        "parity lower bound",
+        "gate basis",
+        "threshold circuits",
+        "parity gate",
+        "random restrictions",
+        "switching lemma",
+        "AC0",
+        "ACC0",
+        "TC0",
+        "constant depth circuits",
+        "Boolean circuits",
+        "monotone circuits",
+        "De Morgan formulas",
+        "formula lower bound",
+        "circuit size lower bound",
+        "hard function family"
+      ],
+      "exclude": "A small circuit construction gives an upper bound.",
+      "instead": [
+        "audit-proof-barriers",
+        "prove-communication-bounds",
+        "prove-complexity-bounds"
+      ],
+      "reopen": "An unbounded parity gate becomes legal or uniformity changes.",
+      "family": "Lower bounds and reductions",
+      "cue": "circuit lower bounds",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "prove-communication-bounds": {
+      "when": "Bound communication between parties holding separate inputs via protocol trees, rectangles, discrepancy or lifting.",
+      "evidence": "Input partition, transcript model, output and randomness conventions, cost measure, bound and lifting premises.",
+      "distinguish": "Use `prove-complexity-bounds` for ordinary decision-tree queries and `apply-information-theory` for information content.",
+      "terms": [
+        "communication complexity",
+        "communication lower bound",
+        "log rank",
+        "two party communication",
+        "monochromatic rectangle",
+        "transcript rectangle",
+        "rectangle cover",
+        "protocol tree",
+        "communication matrix",
+        "discrepancy method",
+        "query to communication",
+        "communication protocol lower bound",
+        "communication game",
+        "deterministic transcript",
+        "distributed inputs",
+        "protocol leaf",
+        "protocol leaves",
+        "lifting theorem"
+      ],
+      "exclude": "Queries to a single input or service latency alone do not define a multi-party protocol.",
+      "instead": [
+        "prove-complexity-bounds",
+        "apply-information-theory"
+      ],
+      "reopen": "Public randomness or a different input partition changes the allowed transcripts.",
+      "family": "Lower bounds and reductions",
+      "cue": "communication complexity",
+      "assets": [
+        "example.py"
+      ]
+    },
+    "verify-cryptographic-reductions": {
+      "when": "Justify a theoretical security implication between games, adversary classes and input ensembles.",
+      "evidence": "Distributions and quantifiers, reduction, advantage loss, running time, assumptions and exact conditional conclusion.",
+      "distinguish": "Use `prove-probabilistic-bounds` for a probability estimate and `prove-complexity-bounds` for worst-case hardness.",
+      "terms": [
+        "one way function",
+        "one wayness",
+        "oneway function",
+        "onewayness",
+        "cryptographic reduction",
+        "security reduction",
+        "security game",
+        "average case hardness",
+        "inversion success",
+        "input ensemble",
+        "hybrid argument",
+        "distinguishing advantage",
+        "negligible advantage",
+        "public key cryptography",
+        "adversary advantage",
+        "hardcore predicate",
+        "game hopping"
+      ],
+      "exclude": "An implementation or access-control review needs the corresponding engineering guide.",
+      "instead": [
+        "prove-probabilistic-bounds",
+        "prove-complexity-bounds",
+        "enforce-authority"
+      ],
+      "reopen": "Worst-case hardness replaces a claim about samples from the required ensemble.",
+      "family": "Lower bounds and reductions",
+      "cue": "cryptographic reductions",
       "assets": [
         "example.py"
       ]
@@ -4535,6 +5122,74 @@
     "certificate-lift": {
       "skill": "lift-computational-certificates",
       "question": "Must an external computation be lifted into a theorem?"
+    },
+    "model-simulation": {
+      "skill": "verify-model-simulations",
+      "question": "Must the result survive a change of computation model with a stated overhead?"
+    },
+    "amortized-cost": {
+      "skill": "derive-amortized-bounds",
+      "question": "Is the guarantee about a whole operation sequence or a comparison with an offline optimum?"
+    },
+    "algebraic-algorithm": {
+      "skill": "verify-algebraic-algorithms",
+      "question": "Does a finite identity or limiting construction have to yield a recursive cost bound?"
+    },
+    "automata-words": {
+      "skill": "analyze-automata-and-words",
+      "question": "Do transition actions or word factorizations need a state or length bound?"
+    },
+    "graph-decomposition": {
+      "skill": "derive-graph-decompositions",
+      "question": "Must a graph decomposition be constructed, excluded or used to recover a solution?"
+    },
+    "derandomization": {
+      "skill": "construct-derandomizations",
+      "question": "Must the deterministic construction hit or fool a class within a given budget?"
+    },
+    "proof-barrier": {
+      "skill": "audit-proof-barriers",
+      "question": "Is a limitation theorem being applied to an entire proof method?"
+    },
+    "circuit-lower-bound": {
+      "skill": "prove-circuit-lower-bounds",
+      "question": "Is a lower bound claimed against every circuit in a given class?"
+    },
+    "communication-bound": {
+      "skill": "prove-communication-bounds",
+      "question": "Do separate input holders have to exchange a bounded number of bits?"
+    },
+    "cryptographic-reduction": {
+      "skill": "verify-cryptographic-reductions",
+      "question": "Does a theoretical implication need a game transformation and advantage bound?"
+    },
+    "reduction-chain": {
+      "skill": "prove-complexity-bounds",
+      "question": "Must a reduction preserve a gap, exponent, parallel budget or parameter bound?"
+    },
+    "finite-cutoff": {
+      "skill": "analyze-minimal-counterexamples",
+      "question": "Does a finite verification need a cutoff or descent theorem for all sizes?"
+    },
+    "geometric-construction": {
+      "skill": "certify-geometric-realizations",
+      "question": "Must the same construction meet geometric constraints and a cost bound?"
+    },
+    "effective-arithmetic": {
+      "skill": "prove-arithmetic-reductions",
+      "question": "Does a number-theoretic argument require effective bounds or a computable exceptional set?"
+    },
+    "normalization": {
+      "skill": "develop-mathematical-theory",
+      "question": "Does the claim concern termination of reductions or existence of normal forms?"
+    },
+    "quantum-computation": {
+      "skill": "verify-model-simulations",
+      "question": "Does a quantum resource comparison require access, precision, preparation and readout costs?"
+    },
+    "query-lifting": {
+      "skill": "prove-communication-bounds",
+      "question": "Does a lifting argument require both a query lower bound and a transfer to distributed inputs?"
     }
   },
   "companions": [
@@ -4717,6 +5372,16 @@
       "source": "plan-proof-reductions",
       "target": "compose-guarantees",
       "fact": "delegate"
+    },
+    {
+      "source": "prove-communication-bounds",
+      "fact": "query-lifting",
+      "target": "prove-complexity-bounds"
+    },
+    {
+      "source": "verify-model-simulations",
+      "fact": "quantum-computation",
+      "target": "prove-complexity-bounds"
     }
   ],
   "before": [
@@ -5050,6 +5715,22 @@
       "analyze-definability",
       "verify-relative-consistency",
       "prove-decidability-reductions"
+    ],
+    "Models and algorithm analysis": [
+      "verify-model-simulations",
+      "derive-amortized-bounds",
+      "verify-algebraic-algorithms"
+    ],
+    "Structure and explicit constructions": [
+      "analyze-automata-and-words",
+      "derive-graph-decompositions",
+      "construct-derandomizations"
+    ],
+    "Lower bounds and reductions": [
+      "audit-proof-barriers",
+      "prove-circuit-lower-bounds",
+      "prove-communication-bounds",
+      "verify-cryptographic-reductions"
     ]
   }
 }

@@ -1,11 +1,13 @@
 ---
 name: prove-complexity-bounds
-description: Prove a computational upper or lower bound, check optimality or test a hardness reduction. Use when the model of computation, resource budget or class of competing algorithms determines the claim.
+description: Prove a computational upper or lower bound, check optimality or test a hardness reduction. Use when the model of computation, resource budget or class of competing algorithms determines the claim. Check fine-grained, gap, parallel and parameterized reduction chains.
 ---
 
 # Bound the resources a problem requires
 
 Write the problem before naming the algorithm. Specify the input encoding and size parameters, promise, valid outputs and permitted error. Fix the operations and what they cost. Include preprocessing, advice, precision, parallelism and access to earlier answers wherever these could change the bound.
+
+Use the [computer science guide](../engineering-mode/references/computer-science.md) for specialized arguments. Keep ordinary query budgets here. When a proof splits the input between parties, check [communication](../prove-communication-bounds/SKILL.md). A fast geometric construction must realize [the same valid output](../certify-geometric-realizations/references/construction-cost.md) within budget. For arithmetic, charge [effective bounds and representation](../prove-arithmetic-reductions/references/effective-arithmetic.md).
 
 ## Match the quantifiers
 
@@ -16,6 +18,8 @@ An upper bound needs one permitted strategy that works across the claimed inputs
 - **Reduction.** To transfer hardness from A to B, solve A using a hypothetical solver for B. Verify the promise, answer translation and total error across all calls. Substitute transformed sizes and call counts, including construction and decoding costs. Show the resulting bound contradicts the exact source bound or hypothesis. Label dependence on an unproved hypothesis explicitly.
 
 Compare upper and lower bounds under identical rules. Report the proven interval, any gap and the model change that would invalidate the argument. Use `design-algorithms` to choose an implementation and `apply-information-theory` when the key step bounds information in a transcript.
+
+For a sequence of reductions, use the [composition worksheet](references/reduction-chains.md) to propagate sizes, gaps, query batches, parameter dependence and conditional error. When the solver changes machines, justify the [model simulation](../verify-model-simulations/SKILL.md), including the [quantum access model](../verify-model-simulations/references/quantum-computation.md) where applicable. Check the [recursive construction](../verify-algebraic-algorithms/SKILL.md) before using an exponent from a fixed algebraic identity.
 
 ## A sharp query budget
 

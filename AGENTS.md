@@ -1,4 +1,4 @@
-<!-- nyestack:required-begin v1 policy new line da12d3373f3423e8a235a4628f888bcaa42004be8d5831fb0a13a644b4b052cd -->
+<!-- nyestack:required-begin v1 policy new line 285bc2f5854e5591caf3ae2aeaf611c88ed4f4174042f284d7aa0c6867d89e19 -->
 ## Required NyeStack engineering practice
 
 1. Identify the requested outcome, authority, subject and acceptance evidence. Follow project instructions. Use ordinary checks for routine work with no specialist decision. For one clear decision go directly to its guide. For multi-stage or unclear work open `engineering-mode` first.
@@ -42,6 +42,9 @@
 - **Algebra and geometry** — algebraic structures → `compare-algebraic-structures` · representation decomposition → `decompose-representations` · geometric fibers → `analyze-geometric-fibers` · homological arguments → `trace-homological-arguments` · geometric realization → `certify-geometric-realizations` · topological invariants → `verify-topological-invariants`
 - **Analysis and dynamics** — analytic transforms → `justify-analytic-transforms` · regularity estimates → `prove-regularity-estimates` · orbit recurrence → `analyze-orbits-and-recurrence` · probabilistic bounds → `prove-probabilistic-bounds`
 - **Logic and foundations** — definability → `analyze-definability` · relative consistency → `verify-relative-consistency` · decidability reductions → `prove-decidability-reductions`
+- **Models and algorithm analysis** — simulation overhead → `verify-model-simulations` · amortized costs → `derive-amortized-bounds` · algebraic algorithms → `verify-algebraic-algorithms`
+- **Structure and explicit constructions** — automata and words → `analyze-automata-and-words` · graph decompositions → `derive-graph-decompositions` · derandomization → `construct-derandomizations`
+- **Lower bounds and reductions** — proof barriers → `audit-proof-barriers` · circuit lower bounds → `prove-circuit-lower-bounds` · communication complexity → `prove-communication-bounds` · cryptographic reductions → `verify-cryptographic-reductions`
 - Check source coverage and reuse separately. Load both guides when both promises matter.
 
 ### Verify the result

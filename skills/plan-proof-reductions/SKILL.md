@@ -7,6 +7,8 @@ description: Break a conjecture into alternative proof strategies, shared lemmas
 
 Write the target before the strategy. Name the exact definitions and allowed assumptions. Try a direct argument, an obstruction and a reduction to a known special case. Rank branches by what success or failure would teach, what can be checked and which other branches reuse the work.
 
+The [reset-word walkthrough](../engineering-mode/references/computer-science.md#work-a-proof-plan-alone-or-across-workers) demonstrates a refuted intermediate lemma, a surviving conditional route and an unresolved construction.
+
 1. List sufficient sets of premises. In “A and B, or C” both A and B belong to one branch. Show how their conclusions imply the target, with any conversions and exceptional cases. Write a conditional proof first when feasible. Record a speculative implication as its own open obligation.
 2. Share one node only when the statement, context and allowed assumptions agree. Separate existential witnesses may differ. Check parameter dependence and direction of implication. A repeated goal on a path needs a well-founded induction argument, including the smaller case, measure and base. Encapsulate that argument in one lemma.
 3. Try to break each branch by removing a premise or changing the order of quantifiers. A counterexample to an auxiliary lemma closes that branch. Save the original target and other branches. Use [lemma synthesis](../synthesize-auxiliary-lemmas/SKILL.md) at the first blocked inference.

@@ -1,6 +1,6 @@
 ---
 name: prove-arithmetic-reductions
-description: Reduce an integer claim by congruences, prime valuations, factorization or infinite descent. Prove that the surviving classes cover every legal input and lift witnesses back to the original equation.
+description: Reduce an integer claim by congruences, prime valuations, factorization or infinite descent. Prove that the surviving classes cover every legal input and lift witnesses back to the original equation. Check effective bounds, computable exceptions and algebraic input costs.
 ---
 
 # Reduce an integer problem without dropping solutions
@@ -15,6 +15,8 @@ First write the original statement with its quantifiers. Put positivity, nonzero
 4. Close the finite-to-infinite step. Explain why the predicate is periodic with the chosen period or why a bound covers every possible exception. Use [finite coverage](../verify-exhaustive-search/SKILL.md) for an enumeration and [symbolic computation](../perform-symbolic-computation/SKILL.md) for an identity. If local tests are being used to assert global existence, check [local and global obstructions](../analyze-local-global-obstructions/SKILL.md).
 
 Return the reduction, coverage argument, directions proved, witnesses or exclusions and first unresolved branch. For parallel work pin the original domain and modulus with each branch ID. Have one reader check the union and reconstruct a lift independently. A change to the normalization reopens dependent counts. See the [mathematics guide](../engineering-mode/references/mathematics.md).
+
+When the reduction is meant to yield an algorithm, use the [effective arithmetic checklist](references/effective-arithmetic.md) to distinguish a finite exception set, a computable cutoff and the bit cost of using it.
 
 ## A lost pair of residues
 

@@ -14,6 +14,8 @@ Specify the probability spaces, random variables, event, normalization and class
 
 Return the law class, event, proved inequality, range, witness and any unproved limit in the [mathematics workflow](../engineering-mode/references/mathematics.md). If separate workers derive a bound and a construction, independently check every dependence restriction on the construction before claiming equality.
 
+If the argument uses positive probability to establish a good set of seeds, check [deterministic construction](../construct-derandomizations/SKILL.md) before claiming an efficient uniform algorithm.
+
 ## A sharp bound for three fair bits
 
 Let X and Y be independent fair bits. Taking Z to be their sum modulo two makes every pair independent. For any fixed pair of bit values there is exactly one compatible triple of even parity, each with probability 1/4. The same argument works for odd parity. Compare these laws with three mutually independent bits.

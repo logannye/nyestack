@@ -7,6 +7,8 @@ description: Prove how a checked external computation implies the original mathe
 
 Write the original target, encoded predicate, decoder and permitted trust assumptions first. Keep certificate data separate from the checker. A trusted computation on a relaxation may answer a different question.
 
+If the checker covers sizes only up to a cutoff, keep its conclusion at that scope until the [descent argument](../analyze-minimal-counterexamples/references/cutoffs.md) or another general proof is established.
+
 - For existence, decode one witness and verify every original constraint. For exclusion, prove that every original counterexample would yield an encoded counterexample. For a count, establish the multiplicity of each fiber, including auxiliary variables and stabilizers. For an optimum, supply feasibility and an opposing bound over the full admissible set.
 - Check the certificate with a small independently justified verifier. Inspect exact units, rounding and omitted branches. Use [symmetry reductions](../justify-symmetry-reductions/SKILL.md) and [finite coverage](../verify-exhaustive-search/SKILL.md) where needed. Delete a class or corrupt the witness and reproduce the rejection.
 - Formalize the required direction of the bridge. Prove checker soundness and verify the supplied data inside the prover, or reconstruct a proof that bypasses the external computation. Mark any external trust and unresolved link explicitly. Reopen the proof if the encoding or checker changes.

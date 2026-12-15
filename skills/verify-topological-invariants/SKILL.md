@@ -7,6 +7,8 @@ description: Check whether a topological invariant survives the permitted equiva
 
 Name the objects, marked data and equivalence relation. For an embedding, specify whether equivalence can move the ambient space, reverse orientation or move the boundary. Distinguish homeomorphism of underlying spaces from homotopy equivalence and from an ambient isotopy.
 
+For a concrete drawing or curve, verify [shared edges, simplicity and construction cost](../certify-geometric-realizations/references/construction-cost.md) on the actual output. An invariant alone may miss a detour on one shared edge.
+
 1. **Define the invariant on the intended objects.** State any finiteness, compactness, regularity, orientation and coefficient assumptions. Check well-definedness under choices of chart, basepoint, triangulation or presentation. If a combinatorial model is used, exhibit its connection to the space.
 2. **Prove preservation.** Transport the defining data by a general equivalence or verify invariance under generating moves and justify that they suffice. Include inverse moves. If the moves reach only a restricted class, state that restriction. Use [homological arguments](../trace-homological-arguments/SKILL.md) for induced maps and coefficient changes.
 3. **Compute and compare.** Compare values in the correct target up to allowed automorphisms, sign or conjugation. Unequal values obstruct equivalence. Equal values settle the question only with a completeness theorem on this class or a separate construction. Test a pair sharing a coarse invariant and a harmless change of presentation.

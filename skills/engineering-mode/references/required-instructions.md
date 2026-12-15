@@ -41,6 +41,9 @@
 - **Algebra and geometry** — algebraic structures → `compare-algebraic-structures` · representation decomposition → `decompose-representations` · geometric fibers → `analyze-geometric-fibers` · homological arguments → `trace-homological-arguments` · geometric realization → `certify-geometric-realizations` · topological invariants → `verify-topological-invariants`
 - **Analysis and dynamics** — analytic transforms → `justify-analytic-transforms` · regularity estimates → `prove-regularity-estimates` · orbit recurrence → `analyze-orbits-and-recurrence` · probabilistic bounds → `prove-probabilistic-bounds`
 - **Logic and foundations** — definability → `analyze-definability` · relative consistency → `verify-relative-consistency` · decidability reductions → `prove-decidability-reductions`
+- **Models and algorithm analysis** — simulation overhead → `verify-model-simulations` · amortized costs → `derive-amortized-bounds` · algebraic algorithms → `verify-algebraic-algorithms`
+- **Structure and explicit constructions** — automata and words → `analyze-automata-and-words` · graph decompositions → `derive-graph-decompositions` · derandomization → `construct-derandomizations`
+- **Lower bounds and reductions** — proof barriers → `audit-proof-barriers` · circuit lower bounds → `prove-circuit-lower-bounds` · communication complexity → `prove-communication-bounds` · cryptographic reductions → `verify-cryptographic-reductions`
 - Check source coverage and reuse separately. Load both guides when both promises matter.
 
 ### Verify the result

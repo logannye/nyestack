@@ -14,6 +14,8 @@ State the target numbers, permitted coefficients and relations, degree bounds, a
 
 Return the height range, nonvanishing witness, two inequalities with constants, exceptions and resulting exponent or open gap. If separate workers prove upper and lower bounds, compare the reduced heights and the exact expression on both sides before joining them. See the [mathematics guide](../engineering-mode/references/mathematics.md).
 
+For an algorithm that needs to tell two values apart, use [effective arithmetic](../prove-arithmetic-reductions/references/effective-arithmetic.md) to turn a separation estimate into a stopping rule and a bit bound.
+
 ## Quadratic separation and matching approximants
 
 For 0 ≤ p/q ≤ 2 the absolute difference from √2 is

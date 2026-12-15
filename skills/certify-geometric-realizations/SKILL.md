@@ -1,11 +1,13 @@
 ---
 name: certify-geometric-realizations
-description: Verify a proposed point configuration, packing, embedding or tiling in its original geometry, including contacts, strict inequalities and degeneracies.
+description: Verify a proposed point configuration, packing, embedding or tiling in its original geometry, including contacts, strict inequalities and degeneracies. Check geometric construction costs and common-edge constraints.
 ---
 
 # Certify a geometric witness
 
 State the ambient dimension, metric, allowed motions, labels, scale and boundary conventions. Identify what a single witness proves. A feasible packing gives a lower bound on the maximum count. Use [extremal bounds](../prove-extremal-bounds/SKILL.md) for the opposing inequality.
+
+For an efficient construction, check the [construction and its cost](references/construction-cost.md) on the same output. Include curve simplicity, shared edges, coordinate precision and output size where required.
 
 1. **Preserve the problem under normalization.** Write the map fixing position, scale or orientation and justify its inverse on all relevant cases. Keep a separate case for any zero length or vanishing determinant used as a divisor. Record whether reflections are permitted.
 2. **Recover one configuration.** Supply exact coordinates or a proof that a single realization exists satisfying every constraint simultaneously. For a Euclidean Gram matrix verify positive semidefiniteness, the rank bound and reconstruction of the required distances. Pairwise compatible intervals can describe incompatible points. When only some distances are given, [test metric completions](../test-emergent-geometry/SKILL.md) before asserting embeddability.

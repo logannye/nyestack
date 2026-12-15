@@ -9,6 +9,7 @@ from pathlib import Path, PurePosixPath
 import re
 from runpy import run_path
 import shlex
+import unicodedata
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -28,6 +29,7 @@ must take full none please outside given provided contains information list acti
 MECHANICAL = re.compile(
     r"^(?:(?:please|only|just)\s+)*(?:(?:for [^,]+, )?alphabetize|count (?:the )?(?:exact |uppercase |occurrences|words|letters)"
     r"|(?:fix|correct|change|adjust) (?:only |the |one |a )*(?:capitali[sz]ation|(?:letter|title|sentence) case|spelling|typo)"
+    r"|(?:fix|adjust) (?:the )?alignment of (?:the )?[^.!?\n]{1,100}\b(?:heading|caption|title)$"
     r"|replace (?:the |a )?(?:punctuation|slash|comma)"
     r"|change only (?:the )?(?:word|color word|spacing)|return only the (?:sum|number of exact)|devuelve únicamente la primera palabra)\b", re.I)
 FORMAT = re.compile(
@@ -37,16 +39,23 @@ EDIT_FOLLOWUP = re.compile(
     r"(?:how many|is|are)(?: (?:[0-9]+|one|two|exactly|only|letters?|words?|characters?|changes?|"
     r"uppercase|lowercase|misspelled|misspelt|enough|would|change|changed|typos?))+")
 MODEL_TRANSLATION = re.compile(
-    r"^(?:please )?translate (?:a |an |the |this )?(?:physical |mathematical |formal |scientific )?"
-    r"(?:model|equation|hypothesis|theorem|claim|conjecture|proof) (?:to|into) "
-    r"(?:typed|formal|mathematical|executable|lean|coq|isabelle|constraints|equations|code)\b")
+    r"^(?:please )?translate (?:a |an |the |this )?(?:physical |mathematical |formal |scientific |parallel |sequential )?"
+    r"(?:model|equation|hypothesis|theorem|claim|conjecture|proof|computation|machine|circuit|algorithm) (?:to|into) "
+    r"(?:a |an |the )?(?:typed|formal|mathematical|executable|lean|coq|isabelle|constraints|equations|code|"
+    r"uniform circuits?|circuits?|turing machine|word ram)\b")
 INSTRUCTION = re.compile(r"^(?:read only|read [\w.-]+|lee [\w.-]+|solo lectura|take no (?:external )?action)$", re.I)
 
 
 def tokens(text):
-    """Conservative English suffix normalization for retrieval only."""
+    """Fold accents and preserve short mathematical expressions for retrieval only."""
+    text = re.sub(r"\bx\s*\+\s*y\b", "xplusy", text.casefold())
+    text = re.sub(r"\bp\s*(?:≠|!=|=|vs\.?|versus)\s*np\b", "pvsnp", text)
+    text = re.sub(r"\b(ac|acc|tc|nc)\s*\^\s*([0-9])\b", r"\1\2", text)
+    text = re.sub(r"β(?=[ -]reduction)", "beta", text)
+    if not text.isascii():
+        text = "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
     result = []
-    for word in re.findall(r"[a-z][a-z0-9]+|[0-9]+[a-z]+", text.casefold()):
+    for word in re.findall(r"[a-z][a-z0-9]+|[0-9]+[a-z]+", text):
         if word in STOP:
             continue
         if len(word) > 5 and word.endswith("ies"):
@@ -92,11 +101,15 @@ class Search:
         self.docs = {}
         self.cues = {}
         self.distinct = {}
+        self.specialized = {}
+        self.phrases = {}
         freq = Counter()
         for name, row in data["decisions"].items():
             if name in data["aliases"]:
                 continue
             self.cues[name] = row["cue"].casefold()
+            if row["family"] in REG["VIEWS"]["Theoretical computer science"]:
+                self.specialized[name] = row["when"].casefold().rstrip(".!?")
             weights = {}
             for field, weight in [(row["evidence"], 1), (row["when"], 2), (name, 3),
                                   (row["cue"], 3), (" ".join(row["terms"]), 3)]:
@@ -104,6 +117,8 @@ class Search:
                     weights[term] = weight
             phrases = [tokens(t) for t in [row["cue"], *row["terms"]]]
             self.docs[name] = weights, [p for p in phrases if len(p) > 1]
+            # A specialist can extend its scope without ranking for each word of the new topic.
+            self.phrases[name] = [tokens(p) for p in row.get("phrases", [])]
             self.distinct[name] = {t for term in [row["cue"], *row["terms"]]
                                    if term.isalnum() for t in tokens(term)}
             freq.update(weights.keys())
@@ -142,12 +157,24 @@ class Search:
                 continue
             hits = sorted(unique.intersection(weights))
             signals = [" ".join(p) for p in phrases if " " + " ".join(p) + " " in phrase_text]
+            exact = [" ".join(p) for p in self.phrases[name] if " " + " ".join(p) + " " in phrase_text]
+            signals.extend(exact)
+            # Words such as "tree", "cost", "protocol" and "model" recur in ordinary engineering.
+            # Require a technical phrase, an explicit term or the actual catalog question.
+            if (name in self.specialized and not signals and literal not in (self.cues[name], self.specialized[name])
+                    and not self.distinct[name].intersection(unique)):
+                continue
             # A confirmed model task already covers inputs, output checks and control flow.
             # Scattered words in a replay record do not establish another specialist decision.
             if (GATE["SYSTEM_ONE_ENTRY"] in exclude and not signals and literal != self.cues[name]
                     and not self.distinct[name].intersection(unique)):
                 continue
-            score = sum(weights[t] * self.idf[t] * (1 if t in primary else 0.6) for t in hits) + (15 if signals else 0)
+            score = sum(weights[t] * self.idf[t] * (1 if t in primary else 0.6) for t in hits)
+            if signals or (name in self.specialized and self.distinct[name].intersection(primary)):
+                score += 15
+            if exact:
+                score += 3 * sum(self.idf.get(t, math.log(1 + len(self.docs))) * (1 if t in primary else 0.6)
+                                 for t in set(" ".join(exact).split()) - set(hits))
             # Short catalog cues such as "stability" can fall below the lexical threshold.
             if literal == self.cues[name]:
                 score += 15
@@ -177,7 +204,14 @@ def details(data, name, root):
     for asset in data["decisions"].get(name, {}).get("assets", []):
         path = guide.parent / "scripts" / asset
         assets[str(path.relative_to(root))] = file_hash(path)
-    return dict(card(data, name), guide=str(guide.relative_to(root)), guide_sha256=loaded[name][0], tools=assets)
+    result = dict(card(data, name), guide=str(guide.relative_to(root)), guide_sha256=loaded[name][0], tools=assets)
+    for fact, stem in data["decisions"].get(name, {}).get("extensions", {}).items():
+        ref = guide.parent / "references" / (stem + ".md")
+        result.setdefault("extensions", {})[fact] = {
+            "reference": str(ref.relative_to(root)), "sha256": file_hash(ref),
+            "example": f"{name}/scripts/{stem.replace('-', '_')}.py",
+        }
+    return result
 
 
 def catalog(data, root=ROOT):
@@ -217,7 +251,10 @@ def tool_notes(row, root):
                 examples = path.parent.parent / "examples"
                 info["example"] = ["python3", "-IB", str(root / "engineering-mode/scripts/science.py"), skill,
                                    str(examples / "problem.json"), str(examples / "evidence.json")]
-        elif row["family"] in REG["VIEWS"]["Mathematical research and proof methods"]:
+        elif any(file == ext["example"] for ext in row.get("extensions", {}).values()):
+            info["example"] = ["python3", "-IB", str(path)]
+        elif (row["family"] in REG["VIEWS"]["Mathematical research and proof methods"]
+              or row["family"] in REG["VIEWS"]["Theoretical computer science"]):
             # Only advertise the reviewed entry points. A partial install may lack the shared input.
             if path.name == "example.py":
                 info["example"] = ["python3", "-IB", str(path)]
@@ -244,6 +281,8 @@ def open_guide(data, name, root=ROOT):
     if name == "engineering-mode":
         return "\n".join(lines)
     lines.append(f"Revisit  {row['reopen']}")
+    for fact, ext in row.get("extensions", {}).items():
+        lines.append(f"Reference  {root / ext['reference']}  [--fact {fact}]")
     notes = tool_notes(row, root)
     if notes:
         lines.extend(["", "Available tools · Check inputs, permissions and scope in the guide before use."])
@@ -332,6 +371,9 @@ def human(result):
         if row["skill"] in blockers:
             print("   Wait for  " + ", ".join(blockers[row["skill"]]))
         print(f"   Evidence  {row['evidence']}")
+        for fact, ext in row.get("extensions", {}).items():
+            if fact in result["facts"]:
+                print(f"   Read  {ext['reference']}  [--fact {fact}]")
         if row.get("reopen"):
             print(f"   Revisit   {row['reopen']}")
     if result["inspect"]:

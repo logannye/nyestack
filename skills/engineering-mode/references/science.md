@@ -5,6 +5,7 @@ Start with the smallest assertion that would change the decision. Protect it bef
 | Decision | Specialist and executable scope |
 |---|---|
 | How do I find a proof or connect a computation to the theorem? | [Mathematical methods](mathematics.md) · Search, proof reductions and certificate lifting. |
+| Does this computational claim survive a change of model or a stronger competitor? | [Theoretical computer science](computer-science.md) · Simulations, constructions, reductions and lower bounds. |
 | Does this derivation prove the exact statement? | [formalize-mathematics](../../formalize-mathematics/SKILL.md) · propositional deductions, Boolean countermodels and export to Lean |
 | Can these constraints hold together? | [solve-constraints](../../solve-constraints/SKILL.md) · Boolean clauses, assignment checks, resolution and small proof-producing searches |
 | Is any better solution possible? | [certify-optimization](../../certify-optimization/SKILL.md) · rational linear programs with primal and dual witnesses |

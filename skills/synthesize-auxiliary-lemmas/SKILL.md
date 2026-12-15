@@ -7,6 +7,8 @@ description: Find a missing invariant, induction strengthening or auxiliary cons
 
 Freeze the precise failed inference, context and goal. Work backwards from a proof of the next step assuming one missing fact. In parallel, or in a separate pass, work forwards from the available hypotheses. Compare what can be produced with what is needed. Use [conjecture discovery](../discover-conjectures/SKILL.md) if even the target pattern is unknown.
 
+To extend verified cases, try a [cutoff lemma](../analyze-minimal-counterexamples/references/cutoffs.md). Strengthening the induction hypothesis may also strengthen the base cases. Recheck both.
+
 1. Vary one feature at a time. Strengthen an induction hypothesis, retain a slack variable, track a conserved quantity, lift a quotient, introduce a dual witness or pass to a minimal obstruction. State the quantifiers and the smaller-instance measure.
 2. Try to derive the parent with the proposed lemma as an explicit premise. Strip the goal from the premise and check whether any real work was saved. Verify the base cases, attainability and closure of the strengthened assumptions.
 3. Generate legal examples separating the candidates, including a case where the new predicate holds. Shrink failures while preserving the original domain. Keep a refuted auxiliary statement separate from the original claim.

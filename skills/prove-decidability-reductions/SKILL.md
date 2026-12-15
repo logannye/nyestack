@@ -14,6 +14,8 @@ Write the input languages A and B with effective representations, validity rules
 
 Record the encoding version, reduction direction, totality proof, two implications and oracle assumptions. If workers divide the implications, require the same transformation and domain for both. Use [analyze-definability](../analyze-definability/SKILL.md) when a translation must fit a logical fragment. See the [mathematics guide](../engineering-mode/references/mathematics.md).
 
+For an arithmetic stopping rule, check [effective exceptional sets](../prove-arithmetic-reductions/references/effective-arithmetic.md). For a universality claim specify the [simulation](../verify-model-simulations/SKILL.md) from initialization through decoding. When several reductions carry time or gap claims, check the [composed bounds](../prove-complexity-bounds/references/reduction-chains.md).
+
 ## Does an automaton accept any nonempty word?
 
 Reduce this question for a finite deterministic automaton to reachability of an accepting state. Create a fresh source with edges to every one-symbol successor of the original start. Keep every transition edge. A nonempty accepted word supplies a path from the fresh source. Conversely, each edge of such a path has a witnessing symbol, including the first. Searching with a visited set halts even if no accepting state is reachable.
