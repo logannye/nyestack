@@ -135,6 +135,8 @@ python3 -IB "$HOME/.agents/skills/engineering-mode/scripts/try_specialists.py" d
 python3 -B examples/verification/verify.py
 ```
 
+When adding a skill or resource, follow the [capability contribution procedure](docs/capabilities.md). It defines the consumer, the evidence and a control that must fail before a new output can be trusted. [Target replay](docs/target-replay.md) covers named compiled declarations and bounded model outcomes.
+
 NyeStack's [enrolled guarantees](.nyestack/guarantees.json) cover Python diagnostics and [source coverage](.nyestack/contracts.json). On a matching change, the protected job inspects the combined tree with code from the trusted base. It checks the full Python inventory in `skills/` and `examples/`, its total byte budget and the policy assignments for shipped files. An unclassified format blocks the merge. The package and formal jobs run candidate content with read-only permissions. Other repositories can use the same [adoption guide](docs/required-skills.md#enroll-a-verifiable-promise).
 
 The [verification design and runnable evidence](examples/verification/README.md) cover shared work, stale decisions, and capacity limits. The distributed scheduler and rollout service remain designs. The [Rosalind comparison](docs/rosalind-pilot.md) reports what two stack versions actually achieved on the same six handoffs.

@@ -150,8 +150,16 @@ def main():
         tmp = Path(tmp)
         context = tmp / "context.json"
         config_files = ["gate_arguments.py", "lint_source.py", "skill_gate.py", "verification_gate.py", Path(__file__).name]
+        migration = run_path(str(HERE / "successor.py"))
+        inventory_fact, future, approval = None, False, {}
+        marker = migration["CAPS"]["CONTRACTS"]
+        base = migration["INV"]["read_tree"](args.repo, args.base, marker)[1]
+        if marker in base:
+            approval, inventory_fact, future = migration["inspect"](args.repo, args.base, args.candidate)
+            config_files.extend(["successor.py", "inventory.py", "formal.py", "registry.py",
+                                 "science.py", "capabilities.py"])
         configs = {name: digest((HERE / name).read_bytes()) for name in config_files}
-        context.write_text(json.dumps({"target": args.target, "generation": 1,
+        context.write_text(json.dumps({**approval, "target": args.target, "generation": 1,
                                       "config_sha256": digest(json.dumps(configs, sort_keys=True).encode())}))
         common = ["--repo", str(args.repo), "--base", args.base, "--head", args.head,
                   "--candidate", args.candidate, "--stage", "merge", "--context", str(context)]
@@ -164,16 +172,29 @@ def main():
                 raise ValueError("The expected out-of-scope decision was not confirmed. Inspect the trusted plan and verifier.")
             print("Not applicable for the configured paths on this candidate.", plan["plan_sha256"])
             return
-        joint = [{"guarantee": "source-coverage", "check": name, "issuer": RULE["issuer"]}
-                 for name in ("classified-paths", "lint-bytes")]
         enrolled = "composition" in plan
-        if obligations != ([RULE, *joint] if enrolled else [RULE]):
+        supported = [RULE]
+        if enrolled:
+            group = plan["composition"]["contracts"]["source-coverage"]["stages"]["merge"]
+            checks = set(group["checks"])
+            expected = {"classified-paths", "lint-bytes"}
+            if migration["REQUIRED"] in checks:
+                if not future or not inventory_fact:
+                    raise ValueError("Missing trusted resource observation. Restore the controller and rerun.")
+                expected.add(migration["REQUIRED"])
+            if checks != expected:
+                raise ValueError("Unsupported verifier obligations. Install independent observation before enrollment.")
+            supported.extend({"guarantee": "source-coverage", "check": name, "issuer": RULE["issuer"]}
+                             for name in sorted(expected))
+        if obligations != supported:
             raise ValueError(f"Unsupported verifier obligations {obligations!r}. Configure their independent observation before merging.")
         observed = observe(args.repo, args.candidate)
         raw = json.dumps(observed, sort_keys=True).encode()
         facts = {"all-shipped-python": {"report_sha256": digest(raw)}}
         if enrolled:
             facts.update(coverage(args.repo, args.candidate, observed))
+            if inventory_fact:
+                facts[migration["REQUIRED"]] = inventory_fact
         flags = []
         for index, rule in enumerate(obligations):
             evidence = raw
@@ -195,11 +216,12 @@ def main():
         if checked["verdict"] != "pass" or checked["plan_sha256"] != plan["plan_sha256"]:
             raise ValueError("The trusted decision did not accept the observation. Inspect the plan and rerun.")
         print(json.dumps({**checked, "candidate": args.candidate, "files_checked": len(observed["files"]),
-                          "evidence_sha256": digest(raw), "check": RULE["check"]}, sort_keys=True))
+                          "evidence_sha256": digest(raw), "check": RULE["check"],
+                          "resource_inventory": inventory_fact, "approved_transition": approval}, sort_keys=True))
 
 
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, KeyError, RecursionError, subprocess.SubprocessError) as exc:
+    except (OSError, TypeError, ValueError, KeyError, RecursionError, subprocess.SubprocessError) as exc:
         sys.exit(f"NyeStack repository verification held: {exc}")

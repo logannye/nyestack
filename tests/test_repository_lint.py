@@ -48,8 +48,10 @@ class RepositoryGuaranteeTests(unittest.TestCase):
         return subprocess.run(args, text=True, capture_output=True, env=self.env, timeout=30)
 
     def enroll(self):
-        for name in ("contracts.json", "skill-policy.json", "guarantees.json"):
-            self.put(".nyestack/" + name, (ROOT / ".nyestack" / name).read_text())
+        # Preserve the deployed two-guarantee reader as a compatibility fixture.
+        for name in ("contracts.json", "guarantees.json"):
+            self.put(".nyestack/" + name, (ROOT / "tests/baselines" / ("948c475-" + name)).read_text())
+        self.put(".nyestack/skill-policy.json", (ROOT / ".nyestack/skill-policy.json").read_text())
         rules = json.loads((ROOT / ".nyestack/skill-policy.json").read_text())["rules"]
         for skill in {r["skill"] for r in rules} | {"gate-integration"}:
             self.put(f"skills/{skill}/SKILL.md", skill)

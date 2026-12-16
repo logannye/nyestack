@@ -10,10 +10,8 @@ def reserve (free requested : Nat) : Option Nat :=
 /-- Specify every successful decision and its balance. This rules out an always-reject implementation. -/
 theorem reserve_exact (free requested remaining : Nat) :
     reserve free requested = some remaining ↔ requested ≤ free ∧ remaining + requested = free := by
-  by_cases fits : requested ≤ free
-  · simp [reserve, fits]
-    omega
-  · simp [reserve, fits]
+  unfold reserve
+  split <;> simp_all <;> omega
 
 /-- Exercise the inclusive boundary on a concrete allowed request. -/
 example : reserve 3 3 = some 0 := by decide

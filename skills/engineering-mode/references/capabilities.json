@@ -1,0 +1,2453 @@
+{
+  "controls": {},
+  "families": {
+    "Algebra and geometry": {
+      "accept": "A certified relabeling preserving the operation",
+      "record": "Definitions, maps, coefficient domain and a checked transport or witness",
+      "reject": "A map preserves size while violating an operation"
+    },
+    "Analysis and dynamics": {
+      "accept": "Explicit parameter dependence within the stated bound",
+      "record": "Quantifiers, domains, convergence hypotheses and error terms",
+      "reject": "A constant asserted uniform depends on the index"
+    },
+    "Build and integrate": {
+      "accept": "An old record decoded by a validated compatibility path",
+      "record": "Interface change, effects, overlap, supported versions and joint replay",
+      "reject": "Both new components work while a queued old record breaks"
+    },
+    "Build assessments, benchmarks, and simulations": {
+      "accept": "A different correct solution passes the blind grader",
+      "record": "Blueprint, independent key, eligible items, controls and scoring rule",
+      "reject": "A correct answer leaks through the scoring fixture"
+    },
+    "Build with System One models": {
+      "accept": "A new transport carrying the same checked observation",
+      "record": "Preserve the model contract, adapter identity and independently observed outcomes",
+      "reject": "A valid response is bound to the wrong evidence version"
+    },
+    "Carry a guarantee from design into production": {
+      "accept": "The model theorem remains available for its stated subject",
+      "record": "Goal, provider implications, verified core, adapter links and release observation",
+      "reject": "A model theorem is promoted after a port changes"
+    },
+    "Check low-level behavior": {
+      "accept": "An unchanged trace used for the original build and scope",
+      "record": "Existing specialist certificate bound to exact operations and their implementation",
+      "reject": "A good local trace copied to another build"
+    },
+    "Choose and delegate work": {
+      "accept": "A late artifact undergoes a fresh independent review",
+      "record": "Assignment, owner, isolation, admissible work and independent result",
+      "reject": "A stale worker replaces a current result"
+    },
+    "Choose and evaluate learning methods": {
+      "accept": "A disclosed exploratory analysis of those same records",
+      "record": "Target population, comparator, causal or predictive estimand and uncertainty",
+      "reject": "Overlapping tuning records are called untouched evaluation"
+    },
+    "Conduct scientific research": {
+      "accept": "A negative diagnostic retained with its full denominator",
+      "record": "Question, design, inputs, attempts, support, limitations and claim lineage",
+      "reject": "A selected result loses discarded trials"
+    },
+    "Controller": {
+      "accept": "An imported helper covered by the root replay",
+      "record": "Full expected claims, inputs, verifier IDs and actual observations",
+      "reject": "A proof added beside a registered target never runs"
+    },
+    "Design the change": {
+      "accept": "An alternative layout satisfies the same task and evidence",
+      "record": "Decision, intended observable effects, rejected alternatives and constraints",
+      "reject": "A schema passes while the actual consumer loses a field"
+    },
+    "Develop and test mathematical results": {
+      "accept": "The exact finite certificate retained at its bound",
+      "record": "Frozen hypothesis set, theorem type, bounds, witness or obstruction",
+      "reject": "A finite family is extended to an unlimited claim"
+    },
+    "Draw, render and interact with a model": {
+      "accept": "Different view preserving calibrated geometry",
+      "record": "Model identity, coordinates, units, projection and observed user task",
+      "reject": "Valid dimensions applied in the wrong units"
+    },
+    "Finite structures and games": {
+      "accept": "Different valid representative of the same orbit",
+      "record": "Generator, coverage, symmetry justification and explicit strategy or extremizer",
+      "reject": "A quotient omits a boundary orbit"
+    },
+    "Formal physics": {
+      "accept": "A verified common realization or explicit conditional theorem",
+      "record": "Dictionary from physical quantity to formal object, domain and joint assumptions",
+      "reject": "Two valid component theories assume incompatible states"
+    },
+    "Investigate adaptation and incentives": {
+      "accept": "Recorded outcome attributed to the measured system only",
+      "record": "Population, rule, strategy, observer effect and closed-loop history",
+      "reject": "A latent measurement effect credited to adaptation"
+    },
+    "Investigate interconnection and resilience": {
+      "accept": "Unchanged isolated subsystem certificate",
+      "record": "Component law, coupling, environment, horizon and joint dynamics",
+      "reject": "Component viability reused after a coupling change"
+    },
+    "Investigate machine learning results": {
+      "accept": "Result scoped to the complete observed system",
+      "record": "Matched baseline, training and evaluation lineage, attribution and uncertainty",
+      "reject": "Evaluation success credited to the model after scaffold changes"
+    },
+    "Investigate organization across scales": {
+      "accept": "An aggregate with checked applicability on its finite domain",
+      "record": "Level of description, size range, closure, currents and rival explanations",
+      "reject": "An aggregate hides a counterexample at another scale"
+    },
+    "Logic and foundations": {
+      "accept": "An explicit relative result under the larger theory",
+      "record": "Formal language, theory, interpretation, witnesses and assumptions",
+      "reject": "A different axiom set imported under the same name"
+    },
+    "Lower bounds and reductions": {
+      "accept": "The bound applied to the restricted model",
+      "record": "Machine model, reduction, quantifiers, cost and obstruction",
+      "reject": "A restricted-model lower bound imported as unrestricted"
+    },
+    "Maintain the product and the team": {
+      "accept": "A scoped retrospective with unchanged evidence",
+      "record": "Decision owner, rationale, observations, permissions and reopening events",
+      "reject": "An old incident finding authorizes a new irreversible action"
+    },
+    "Mathematical research": {
+      "accept": "A conditional lemma retained while a premise is open",
+      "record": "Fixed target, alternative proof routes, dependencies, terms and witnesses",
+      "reject": "A scheduled subgoal with a digest but no evidence is promoted"
+    },
+    "Measurement and sampling": {
+      "accept": "Exact bound conditional on the stated calibration",
+      "record": "Calibration, sensor map, sampling law and inverse uncertainty",
+      "reject": "A count bound becomes a calibrated physical estimate"
+    },
+    "Models and algorithm analysis": {
+      "accept": "An explicitly scoped operation count",
+      "record": "Cost model, input map, computational operations and proof",
+      "reject": "Preprocessing omitted from an end-to-end bound"
+    },
+    "Nonlinear and transport equations": {
+      "accept": "A verified residual claim with stability still open",
+      "record": "Boundary and initial conditions, model, residual, norm and convergence argument",
+      "reject": "A small residual treated as a solution error bound"
+    },
+    "Number theory": {
+      "accept": "A new consequence restricted to even inputs",
+      "record": "Domain, divisibility and local conditions, exact constants and witness",
+      "reject": "A proof for even integers is applied to all inputs"
+    },
+    "Operate a production service": {
+      "accept": "A historical finding labeled with its actual window",
+      "record": "Build, deployment, authorized cohort, observation window and rollback trigger",
+      "reject": "A previous cohort observation treated as live health"
+    },
+    "Quantum operations and states": {
+      "accept": "A certified isometry with the mapped observable",
+      "record": "Hilbert spaces, channels, truncation and error budget",
+      "reject": "A reduced trace is reused with a different subsystem map"
+    },
+    "Review and publish research": {
+      "accept": "Unrelated claims survive a local correction",
+      "record": "Exact exhibit, support links, disclosure, uncertainty and approval status",
+      "reject": "A corrected table leaves unsupported wording in the abstract"
+    },
+    "Spacetime": {
+      "accept": "A justified overlap map on a narrower region",
+      "record": "Geometric domain, coordinate conventions, initial constraints and scope",
+      "reject": "Coordinate validity assumed beyond the verified chart"
+    },
+    "Structure and explicit constructions": {
+      "accept": "A verified instance or an inductive family with a base case",
+      "record": "Instance generator, checked construction and quantified extension argument",
+      "reject": "One example becomes a general construction"
+    },
+    "Study feedback and regulation": {
+      "accept": "The nominal result reused with matching disturbance assumptions",
+      "record": "Plant, controller, sampled dynamics, disturbance class and stability certificate",
+      "reject": "Nominal stability is claimed under unmodeled disturbance"
+    },
+    "Study interacting systems": {
+      "accept": "An independent local outcome retains its original scope",
+      "record": "Shared model identity, event map and transfer certificate",
+      "reject": "All local facts pass but the partition splits the event"
+    },
+    "Symmetries and interactions": {
+      "accept": "An invariant observable with a verified transport",
+      "record": "Symmetry action, conserved quantity, matching assumptions and domain",
+      "reject": "A projection discards an observable needed by the consumer"
+    },
+    "Verify a scientific result": {
+      "accept": "Two standalone verified formulas with no equality claim",
+      "record": "Independent problem, certificate, coverage and relation to the final claim",
+      "reject": "Different formulas submitted as two proofs of the same assertion"
+    },
+    "Verify and review": {
+      "accept": "A different implementation satisfying the same protected contract",
+      "record": "Caller promise, protected oracle, target, negative control and observation",
+      "reject": "A changed implementation retains an old proof link"
+    }
+  },
+  "legacy": [
+    "allocate-work",
+    "analyze-automata-and-words",
+    "analyze-definability",
+    "analyze-geometric-fibers",
+    "analyze-local-global-obstructions",
+    "analyze-minimal-counterexamples",
+    "analyze-open-quantum-dynamics",
+    "analyze-orbits-and-recurrence",
+    "analyze-quantum-spectra",
+    "analyze-research-evidence",
+    "analyze-scattering-amplitudes",
+    "apply-information-theory",
+    "architect-systems",
+    "assess-impact",
+    "audit-assessment-blueprints",
+    "audit-data-exposure",
+    "audit-fermion-algebra",
+    "audit-paper-claims",
+    "audit-physical-assumptions",
+    "audit-proof-barriers",
+    "audit-proof-dependencies",
+    "audit-quantum-symmetries",
+    "audit-sieve-arguments",
+    "automate-change",
+    "bound-arithmetic-sums",
+    "bound-diophantine-approximation",
+    "bound-inverse-problems",
+    "bound-many-body-truncation",
+    "build-with-system-one",
+    "calibrate-lattice-models",
+    "certify-game-strategies",
+    "certify-geometric-realizations",
+    "certify-results",
+    "challenge-baselines",
+    "challenge-change",
+    "challenge-research",
+    "check-field-reconstruction",
+    "check-refinement",
+    "comment-code",
+    "compare-algebraic-structures",
+    "compare-designs",
+    "compose-guarantees",
+    "compose-system-one-workflows",
+    "construct-derandomizations",
+    "control-renormalization-flows",
+    "coordinate-workers",
+    "decompose-representations",
+    "derive-amortized-bounds",
+    "derive-graph-decompositions",
+    "design-concurrency",
+    "design-interface",
+    "design-representations",
+    "design-research-studies",
+    "design-responsive-interactions",
+    "design-retries",
+    "design-rust-systems",
+    "design-system-one-questions",
+    "design-user-experience",
+    "design-verified-core",
+    "develop-learning-theory",
+    "develop-mathematical-theory",
+    "diagnose-defect",
+    "discover-conjectures",
+    "draft-engineering-drawings",
+    "enforce-architecture",
+    "enforce-lint-rules",
+    "engineer-databases",
+    "engineering-mode",
+    "establish-continuum-limits",
+    "evaluate-canary",
+    "evaluate-reasoning-agents",
+    "evaluate-sequential-decisions",
+    "evaluate-system-one-decisions",
+    "formalize-mathematical-physics",
+    "founder-brief",
+    "frame-research-questions",
+    "gate-integration",
+    "identify-causal-effects",
+    "identify-quantum-subsystems",
+    "integrate-formal-theories",
+    "integrate-jev-api",
+    "invent-computational-methods",
+    "isolate-workspaces",
+    "justify-analytic-transforms",
+    "justify-symmetry-reductions",
+    "lift-computational-certificates",
+    "maintain-proofs",
+    "map-formal-prerequisites",
+    "map-guarantees",
+    "map-prior-art",
+    "map-service-capacity",
+    "match-effective-theories",
+    "measure-performance",
+    "migrate-interface",
+    "model-domain",
+    "monitor-assumptions",
+    "partition-failures",
+    "plan-delivery",
+    "plan-proof-reductions",
+    "prepare-research-submissions",
+    "prepare-system-one-evidence",
+    "prevent-recurrence",
+    "prove-arithmetic-reductions",
+    "prove-circuit-lower-bounds",
+    "prove-communication-bounds",
+    "prove-complexity-bounds",
+    "prove-decidability-reductions",
+    "prove-extremal-bounds",
+    "prove-nonlinear-existence",
+    "prove-probabilistic-bounds",
+    "prove-regularity-estimates",
+    "prove-uniform-bounds",
+    "qualify-agent-workflows",
+    "qualify-release",
+    "record-decisions",
+    "recover-disk-space",
+    "rehearse-recovery",
+    "render-3d-scenes",
+    "reproduce-research",
+    "resolve-problem-status",
+    "review-readability",
+    "review-research-ethics",
+    "run-experiment-campaigns",
+    "search-formal-proofs",
+    "stress-test-generalization",
+    "study-data-value",
+    "study-generative-models",
+    "study-post-training",
+    "study-training-dynamics",
+    "summit-training-data-test-questions",
+    "synthesize-auxiliary-lemmas",
+    "test-contract",
+    "test-emergent-geometry",
+    "test-measurement-consistency",
+    "test-model-mechanisms",
+    "test-scaling-laws",
+    "test-simulation-fidelity",
+    "test-stateful-features",
+    "trace-homological-arguments",
+    "transfer-proof-methods",
+    "validate-assessment-items",
+    "validate-benchmarks",
+    "validate-boundaries",
+    "validate-ensemble-sampling",
+    "validate-equations-of-state",
+    "validate-kinetic-closures",
+    "validate-observation-models",
+    "validate-probabilistic-inference",
+    "validate-rare-event-rates",
+    "validate-scientific-ml",
+    "validate-system-one-signals",
+    "validate-workflow",
+    "verify-algebraic-algorithms",
+    "verify-conservative-discretizations",
+    "verify-cryptographic-reductions",
+    "verify-developer-docs",
+    "verify-gauge-reductions",
+    "verify-journey",
+    "verify-model-simulations",
+    "verify-operator-theory",
+    "verify-quantum-channels",
+    "verify-quantum-error-correction",
+    "verify-radiative-transfer",
+    "verify-relative-consistency",
+    "verify-relativistic-evolution",
+    "verify-spacetime-extensions",
+    "verify-stochastic-analysis",
+    "verify-theorem-correspondence",
+    "verify-topological-invariants",
+    "write-research-papers"
+  ],
+  "resources": {
+    "examples/fleet/README.md": "reference",
+    "examples/fleet/allocate-work/amendment.txt": "input",
+    "examples/fleet/allocate-work/issues.csv": "input",
+    "examples/fleet/allocate-work/mandate.txt": "input",
+    "examples/fleet/allocate-work/request.md": "reference",
+    "examples/fleet/answers.md": "reference",
+    "examples/fleet/check.py": "example",
+    "examples/fleet/evaluate-canary/request.md": "reference",
+    "examples/fleet/isolate-workspaces/interrupted_lab.py": "example",
+    "examples/fleet/isolate-workspaces/replay.py": "example",
+    "examples/fleet/isolate-workspaces/request.md": "reference",
+    "examples/fleet/isolate-workspaces/workspace_lab.py": "example",
+    "examples/fleet/map-service-capacity/request.md": "reference",
+    "examples/fleet/partition-failures/report_contract.json": "input",
+    "examples/fleet/partition-failures/request.md": "reference",
+    "examples/fleet/partition-failures/run.py": "example",
+    "examples/fleet/partition-failures/variants.py": "example",
+    "examples/fleet/qualify-agent-workflows/receipts.json": "evidence",
+    "examples/fleet/qualify-agent-workflows/request.md": "reference",
+    "examples/fleet/rehearse-recovery/request.md": "reference",
+    "examples/verification/DESIGN.md": "reference",
+    "examples/verification/README.md": "reference",
+    "examples/verification/VERIFICATION.md": "reference",
+    "examples/verification/capacity/README.md": "reference",
+    "examples/verification/capacity/results.json": "generated",
+    "examples/verification/capacity/simulate.py": "example",
+    "examples/verification/capacity/test_capacity.py": "example",
+    "examples/verification/capacity/workload.json": "input",
+    "examples/verification/capacity/workload.sha256": "digest",
+    "examples/verification/formal/Acceptance.lean": "target",
+    "examples/verification/formal/Plan.cfg": "model-config",
+    "examples/verification/formal/Plan.tla": "model",
+    "examples/verification/formal/README.md": "reference",
+    "examples/verification/formal/replay.py": "example",
+    "examples/verification/formal/results.json": "generated",
+    "examples/verification/model/README.md": "reference",
+    "examples/verification/model/check.py": "example",
+    "examples/verification/model/plan-epoch-results.json": "generated",
+    "examples/verification/model/plan_epoch.py": "example",
+    "examples/verification/model/results.json": "generated",
+    "examples/verification/model/storage-results.json": "generated",
+    "examples/verification/model/storage_replay.py": "example",
+    "examples/verification/planner/bench.py": "example",
+    "examples/verification/planner/plan.py": "example",
+    "examples/verification/planner/policy.json": "policy",
+    "examples/verification/planner/results.json": "generated",
+    "examples/verification/planner/test_plan.py": "example",
+    "examples/verification/planner/timings.json": "input",
+    "examples/verification/rosalind/pilot.md": "reference",
+    "examples/verification/rosalind/replay.json": "input",
+    "examples/verification/rosalind/replay.py": "example",
+    "examples/verification/runtime/README.md": "reference",
+    "examples/verification/runtime/feature-map.json": "input",
+    "examples/verification/runtime/replay.py": "example",
+    "examples/verification/runtime/results.json": "generated",
+    "examples/verification/test_observer.py": "example",
+    "examples/verification/verify.py": "example",
+    "skills/allocate-work/SKILL.md": "guide",
+    "skills/analyze-automata-and-words/SKILL.md": "guide",
+    "skills/analyze-automata-and-words/examples/reset.json": "input",
+    "skills/analyze-automata-and-words/examples/reviewed.json": "input",
+    "skills/analyze-automata-and-words/references/ResetRoutes.lean": "target",
+    "skills/analyze-automata-and-words/scripts/example.py": "example",
+    "skills/analyze-collective-dynamics/SKILL.md": "guide",
+    "skills/analyze-collective-dynamics/examples/evidence.json": "evidence",
+    "skills/analyze-collective-dynamics/examples/problem.json": "input",
+    "skills/analyze-collective-dynamics/references/method.md": "reference",
+    "skills/analyze-collective-dynamics/scripts/check.py": "checker",
+    "skills/analyze-definability/SKILL.md": "guide",
+    "skills/analyze-definability/scripts/example.py": "example",
+    "skills/analyze-dynamical-systems/SKILL.md": "guide",
+    "skills/analyze-dynamical-systems/examples/evidence.json": "evidence",
+    "skills/analyze-dynamical-systems/examples/problem.json": "input",
+    "skills/analyze-dynamical-systems/references/method.md": "reference",
+    "skills/analyze-dynamical-systems/scripts/check.py": "checker",
+    "skills/analyze-geometric-fibers/SKILL.md": "guide",
+    "skills/analyze-geometric-fibers/scripts/example.py": "example",
+    "skills/analyze-interaction-networks/SKILL.md": "guide",
+    "skills/analyze-interaction-networks/examples/evidence.json": "evidence",
+    "skills/analyze-interaction-networks/examples/problem.json": "input",
+    "skills/analyze-interaction-networks/references/method.md": "reference",
+    "skills/analyze-interaction-networks/scripts/check.py": "checker",
+    "skills/analyze-local-global-obstructions/SKILL.md": "guide",
+    "skills/analyze-local-global-obstructions/scripts/example.py": "example",
+    "skills/analyze-minimal-counterexamples/SKILL.md": "guide",
+    "skills/analyze-minimal-counterexamples/references/cutoffs.md": "reference",
+    "skills/analyze-minimal-counterexamples/scripts/cutoffs.py": "tool",
+    "skills/analyze-minimal-counterexamples/scripts/example.py": "example",
+    "skills/analyze-nonequilibrium-systems/SKILL.md": "guide",
+    "skills/analyze-nonequilibrium-systems/examples/evidence.json": "evidence",
+    "skills/analyze-nonequilibrium-systems/examples/problem.json": "input",
+    "skills/analyze-nonequilibrium-systems/references/Currents.lean": "target",
+    "skills/analyze-nonequilibrium-systems/references/method.md": "reference",
+    "skills/analyze-nonequilibrium-systems/scripts/check.py": "checker",
+    "skills/analyze-open-quantum-dynamics/SKILL.md": "guide",
+    "skills/analyze-open-quantum-dynamics/scripts/example.py": "example",
+    "skills/analyze-orbits-and-recurrence/SKILL.md": "guide",
+    "skills/analyze-orbits-and-recurrence/scripts/example.py": "example",
+    "skills/analyze-quantum-spectra/SKILL.md": "guide",
+    "skills/analyze-quantum-spectra/examples/example.json": "input",
+    "skills/analyze-quantum-spectra/examples/visible.json": "input",
+    "skills/analyze-quantum-spectra/references/finite-spectra.md": "reference",
+    "skills/analyze-quantum-spectra/scripts/spectrum.py": "tool",
+    "skills/analyze-research-evidence/SKILL.md": "guide",
+    "skills/analyze-scattering-amplitudes/SKILL.md": "guide",
+    "skills/analyze-scattering-amplitudes/scripts/example.py": "example",
+    "skills/analyze-stochastic-dynamics/SKILL.md": "guide",
+    "skills/analyze-stochastic-dynamics/examples/evidence.json": "evidence",
+    "skills/analyze-stochastic-dynamics/examples/problem.json": "input",
+    "skills/analyze-stochastic-dynamics/references/method.md": "reference",
+    "skills/analyze-stochastic-dynamics/scripts/check.py": "checker",
+    "skills/analyze-strategic-interactions/SKILL.md": "guide",
+    "skills/analyze-strategic-interactions/examples/evidence.json": "evidence",
+    "skills/analyze-strategic-interactions/examples/problem.json": "input",
+    "skills/analyze-strategic-interactions/references/method.md": "reference",
+    "skills/analyze-strategic-interactions/scripts/check.py": "checker",
+    "skills/apply-information-theory/SKILL.md": "guide",
+    "skills/architect-systems/SKILL.md": "guide",
+    "skills/assess-impact/SKILL.md": "guide",
+    "skills/assess-impact/scripts/collect_imports.py": "tool",
+    "skills/audit-assessment-blueprints/SKILL.md": "guide",
+    "skills/audit-data-exposure/SKILL.md": "guide",
+    "skills/audit-fermion-algebra/SKILL.md": "guide",
+    "skills/audit-fermion-algebra/examples/example.json": "input",
+    "skills/audit-fermion-algebra/references/method.md": "reference",
+    "skills/audit-fermion-algebra/scripts/fermions.py": "tool",
+    "skills/audit-paper-claims/SKILL.md": "guide",
+    "skills/audit-paper-claims/examples/attempts.json": "input",
+    "skills/audit-paper-claims/examples/history.json": "input",
+    "skills/audit-paper-claims/examples/losses.json": "input",
+    "skills/audit-paper-claims/examples/prefix.md": "reference",
+    "skills/audit-paper-claims/examples/review-with-history.json": "input",
+    "skills/audit-paper-claims/examples/review.json": "input",
+    "skills/audit-paper-claims/examples/study.json": "input",
+    "skills/audit-paper-claims/examples/transfer.json": "input",
+    "skills/audit-paper-claims/examples/transfer.md": "reference",
+    "skills/audit-paper-claims/references/history.md": "reference",
+    "skills/audit-paper-claims/references/records.md": "reference",
+    "skills/audit-paper-claims/scripts/check_research.py": "checker",
+    "skills/audit-physical-assumptions/SKILL.md": "guide",
+    "skills/audit-proof-barriers/SKILL.md": "guide",
+    "skills/audit-proof-barriers/scripts/example.py": "example",
+    "skills/audit-proof-dependencies/SKILL.md": "guide",
+    "skills/audit-quantum-symmetries/SKILL.md": "guide",
+    "skills/audit-quantum-symmetries/scripts/example.py": "example",
+    "skills/audit-sieve-arguments/SKILL.md": "guide",
+    "skills/audit-sieve-arguments/scripts/example.py": "example",
+    "skills/automate-change/SKILL.md": "guide",
+    "skills/bound-arithmetic-sums/SKILL.md": "guide",
+    "skills/bound-arithmetic-sums/scripts/example.py": "example",
+    "skills/bound-diophantine-approximation/SKILL.md": "guide",
+    "skills/bound-diophantine-approximation/scripts/example.py": "example",
+    "skills/bound-inverse-problems/SKILL.md": "guide",
+    "skills/bound-inverse-problems/references/Survey.lean": "target",
+    "skills/bound-inverse-problems/scripts/example.py": "example",
+    "skills/bound-many-body-truncation/SKILL.md": "guide",
+    "skills/bound-many-body-truncation/scripts/example.py": "example",
+    "skills/build-with-system-one/SKILL.md": "guide",
+    "skills/build-with-system-one/examples/encoder-observations.json": "input",
+    "skills/build-with-system-one/examples/encoder.json": "input",
+    "skills/build-with-system-one/examples/enrollment/contracts.json": "input",
+    "skills/build-with-system-one/examples/enrollment/guarantees.json": "input",
+    "skills/build-with-system-one/examples/triage-observations.json": "input",
+    "skills/build-with-system-one/examples/triage.json": "input",
+    "skills/build-with-system-one/formal/Delivery.cfg": "model-config",
+    "skills/build-with-system-one/formal/Delivery.tla": "model",
+    "skills/build-with-system-one/formal/Policy.lean": "target",
+    "skills/build-with-system-one/references/contracts.md": "reference",
+    "skills/build-with-system-one/references/proofs.md": "reference",
+    "skills/build-with-system-one/scripts/check_contract.py": "checker",
+    "skills/build-with-system-one/scripts/policy.py": "example",
+    "skills/calibrate-lattice-models/SKILL.md": "guide",
+    "skills/calibrate-lattice-models/examples/example.json": "input",
+    "skills/calibrate-lattice-models/references/method.md": "reference",
+    "skills/calibrate-lattice-models/scripts/match.py": "tool",
+    "skills/calibrate-lattice-models/scripts/one_link.py": "tool",
+    "skills/certify-game-strategies/SKILL.md": "guide",
+    "skills/certify-game-strategies/scripts/example.py": "example",
+    "skills/certify-geometric-realizations/SKILL.md": "guide",
+    "skills/certify-geometric-realizations/references/construction-cost.md": "reference",
+    "skills/certify-geometric-realizations/scripts/construction_cost.py": "tool",
+    "skills/certify-geometric-realizations/scripts/example.py": "example",
+    "skills/certify-numerical-computation/SKILL.md": "guide",
+    "skills/certify-numerical-computation/examples/evidence.json": "evidence",
+    "skills/certify-numerical-computation/examples/problem.json": "input",
+    "skills/certify-numerical-computation/references/method.md": "reference",
+    "skills/certify-numerical-computation/scripts/check.py": "checker",
+    "skills/certify-optimization/SKILL.md": "guide",
+    "skills/certify-optimization/examples/evidence.json": "evidence",
+    "skills/certify-optimization/examples/problem.json": "input",
+    "skills/certify-optimization/references/method.md": "reference",
+    "skills/certify-optimization/references/semidefinite.md": "reference",
+    "skills/certify-optimization/scripts/check.py": "checker",
+    "skills/certify-optimization/scripts/semidefinite.py": "tool",
+    "skills/certify-results/SKILL.md": "guide",
+    "skills/challenge-baselines/SKILL.md": "guide",
+    "skills/challenge-change/SKILL.md": "guide",
+    "skills/challenge-research/SKILL.md": "guide",
+    "skills/challenge-research/references/sharpness.md": "reference",
+    "skills/check-field-reconstruction/SKILL.md": "guide",
+    "skills/check-field-reconstruction/examples/example.json": "input",
+    "skills/check-field-reconstruction/references/method.md": "reference",
+    "skills/check-field-reconstruction/scripts/reflection.py": "tool",
+    "skills/check-refinement/SKILL.md": "guide",
+    "skills/comment-code/SKILL.md": "guide",
+    "skills/compare-algebraic-structures/SKILL.md": "guide",
+    "skills/compare-algebraic-structures/references/physical-duality.md": "reference",
+    "skills/compare-algebraic-structures/scripts/example.py": "example",
+    "skills/compare-algebraic-structures/scripts/physical_duality.py": "tool",
+    "skills/compare-designs/SKILL.md": "guide",
+    "skills/compose-dynamical-systems/SKILL.md": "guide",
+    "skills/compose-dynamical-systems/examples/evidence.json": "evidence",
+    "skills/compose-dynamical-systems/examples/problem.json": "input",
+    "skills/compose-dynamical-systems/references/method.md": "reference",
+    "skills/compose-dynamical-systems/scripts/check.py": "checker",
+    "skills/compose-guarantees/SKILL.md": "guide",
+    "skills/compose-guarantees/references/Startup.lean": "target",
+    "skills/compose-guarantees/references/composition.md": "reference",
+    "skills/compose-guarantees/references/contracts.md": "reference",
+    "skills/compose-guarantees/references/systems.md": "reference",
+    "skills/compose-guarantees/scripts/attest.py": "helper",
+    "skills/compose-guarantees/scripts/composition.py": "helper",
+    "skills/compose-guarantees/scripts/predicates.py": "helper",
+    "skills/compose-guarantees/scripts/systems.py": "helper",
+    "skills/compose-system-one-workflows/SKILL.md": "guide",
+    "skills/compose-system-one-workflows/references/recipes.md": "reference",
+    "skills/construct-derandomizations/SKILL.md": "guide",
+    "skills/construct-derandomizations/scripts/example.py": "example",
+    "skills/control-renormalization-flows/SKILL.md": "guide",
+    "skills/control-renormalization-flows/examples/example.json": "input",
+    "skills/control-renormalization-flows/references/Flow.lean": "target",
+    "skills/control-renormalization-flows/references/method.md": "reference",
+    "skills/control-renormalization-flows/scripts/flow.py": "tool",
+    "skills/control-statistical-error/SKILL.md": "guide",
+    "skills/control-statistical-error/examples/evidence.json": "evidence",
+    "skills/control-statistical-error/examples/problem.json": "input",
+    "skills/control-statistical-error/references/method.md": "reference",
+    "skills/control-statistical-error/scripts/check.py": "checker",
+    "skills/coordinate-workers/SKILL.md": "guide",
+    "skills/coordinate-workers/references/parallel-capacity.md": "reference",
+    "skills/decompose-representations/SKILL.md": "guide",
+    "skills/decompose-representations/scripts/example.py": "example",
+    "skills/derive-amortized-bounds/SKILL.md": "guide",
+    "skills/derive-amortized-bounds/references/Sumset.lean": "target",
+    "skills/derive-amortized-bounds/scripts/example.py": "example",
+    "skills/derive-graph-decompositions/SKILL.md": "guide",
+    "skills/derive-graph-decompositions/scripts/example.py": "example",
+    "skills/design-algorithms/SKILL.md": "guide",
+    "skills/design-algorithms/references/Selection.lean": "target",
+    "skills/design-algorithms/scripts/check.py": "checker",
+    "skills/design-concurrency/SKILL.md": "guide",
+    "skills/design-feedback-control/SKILL.md": "guide",
+    "skills/design-feedback-control/examples/evidence.json": "evidence",
+    "skills/design-feedback-control/examples/problem.json": "input",
+    "skills/design-feedback-control/references/method.md": "reference",
+    "skills/design-feedback-control/scripts/check.py": "checker",
+    "skills/design-interface/SKILL.md": "guide",
+    "skills/design-representations/SKILL.md": "guide",
+    "skills/design-representations/scripts/example.py": "example",
+    "skills/design-research-studies/SKILL.md": "guide",
+    "skills/design-responsive-interactions/SKILL.md": "guide",
+    "skills/design-retries/SKILL.md": "guide",
+    "skills/design-rust-systems/SKILL.md": "guide",
+    "skills/design-system-one-questions/SKILL.md": "guide",
+    "skills/design-system-one-questions/references/jev-contracts.md": "reference",
+    "skills/design-user-experience/SKILL.md": "guide",
+    "skills/design-user-experience/references/field-guide.md": "reference",
+    "skills/design-verified-core/SKILL.md": "guide",
+    "skills/develop-learning-theory/SKILL.md": "guide",
+    "skills/develop-mathematical-theory/SKILL.md": "guide",
+    "skills/develop-mathematical-theory/references/normalization.md": "reference",
+    "skills/develop-mathematical-theory/scripts/normalization.py": "tool",
+    "skills/diagnose-defect/SKILL.md": "guide",
+    "skills/discover-conjectures/SKILL.md": "guide",
+    "skills/discover-conjectures/examples/challenge.json": "input",
+    "skills/discover-conjectures/examples/development.json": "input",
+    "skills/discover-conjectures/references/Square.lean": "target",
+    "skills/discover-conjectures/references/search.md": "reference",
+    "skills/discover-conjectures/scripts/discover.py": "tool",
+    "skills/draft-engineering-drawings/SKILL.md": "guide",
+    "skills/enforce-architecture/SKILL.md": "guide",
+    "skills/enforce-authority/SKILL.md": "guide",
+    "skills/enforce-authority/scripts/check.py": "checker",
+    "skills/enforce-lint-rules/SKILL.md": "guide",
+    "skills/engineer-databases/SKILL.md": "guide",
+    "skills/engineer-databases/references/evolution-and-operations.md": "reference",
+    "skills/engineer-databases/references/model-and-transactions.md": "reference",
+    "skills/engineer-databases/references/query-and-storage.md": "reference",
+    "skills/engineering-mode/SKILL.md": "guide",
+    "skills/engineering-mode/examples/adaptation-study.json": "input",
+    "skills/engineering-mode/examples/adaptation.json": "input",
+    "skills/engineering-mode/examples/feedback-study.json": "input",
+    "skills/engineering-mode/examples/loop.json": "input",
+    "skills/engineering-mode/examples/network-study.json": "input",
+    "skills/engineering-mode/examples/network.json": "input",
+    "skills/engineering-mode/examples/observations.json": "evidence",
+    "skills/engineering-mode/examples/organization-study.json": "input",
+    "skills/engineering-mode/examples/organization.json": "input",
+    "skills/engineering-mode/examples/outcomes.json": "input",
+    "skills/engineering-mode/examples/recompute.json": "input",
+    "skills/engineering-mode/examples/replay.json": "input",
+    "skills/engineering-mode/examples/resilience-study.json": "input",
+    "skills/engineering-mode/examples/resilience.json": "input",
+    "skills/engineering-mode/examples/study.json": "input",
+    "skills/engineering-mode/examples/sweeps.json": "input",
+    "skills/engineering-mode/examples/triangle.json": "input",
+    "skills/engineering-mode/examples/witnesses.json": "evidence",
+    "skills/engineering-mode/references/adaptation.md": "reference",
+    "skills/engineering-mode/references/capabilities.json": "policy",
+    "skills/engineering-mode/references/computer-science.md": "reference",
+    "skills/engineering-mode/references/cybernetics.md": "reference",
+    "skills/engineering-mode/references/decision-registry.json": "policy",
+    "skills/engineering-mode/references/decision-routing.md": "reference",
+    "skills/engineering-mode/references/formal-physics.md": "reference",
+    "skills/engineering-mode/references/formal-targets.json": "policy",
+    "skills/engineering-mode/references/interactions.md": "reference",
+    "skills/engineering-mode/references/lattice-checks.md": "reference",
+    "skills/engineering-mode/references/mathematics.md": "reference",
+    "skills/engineering-mode/references/organization.md": "reference",
+    "skills/engineering-mode/references/physics-limits.md": "reference",
+    "skills/engineering-mode/references/physics-problems.md": "reference",
+    "skills/engineering-mode/references/physics.md": "reference",
+    "skills/engineering-mode/references/required-instructions.md": "generated",
+    "skills/engineering-mode/references/research.md": "reference",
+    "skills/engineering-mode/references/resilience.md": "reference",
+    "skills/engineering-mode/references/route-sessions.md": "reference",
+    "skills/engineering-mode/references/routing-policy.md": "reference",
+    "skills/engineering-mode/references/science.md": "reference",
+    "skills/engineering-mode/references/skill-routes.json": "generated",
+    "skills/engineering-mode/references/spectral-weight.md": "reference",
+    "skills/engineering-mode/references/verification-gate.md": "reference",
+    "skills/engineering-mode/references/verification-quickstart.md": "reference",
+    "skills/engineering-mode/scripts/adaptation.py": "helper",
+    "skills/engineering-mode/scripts/adopt.py": "tool",
+    "skills/engineering-mode/scripts/capabilities.py": "generator",
+    "skills/engineering-mode/scripts/cybernetics.py": "helper",
+    "skills/engineering-mode/scripts/formal.py": "checker",
+    "skills/engineering-mode/scripts/gate_arguments.py": "helper",
+    "skills/engineering-mode/scripts/interactions.py": "helper",
+    "skills/engineering-mode/scripts/inventory.py": "tool",
+    "skills/engineering-mode/scripts/lint_source.py": "checker",
+    "skills/engineering-mode/scripts/organization.py": "helper",
+    "skills/engineering-mode/scripts/registry.py": "generator",
+    "skills/engineering-mode/scripts/resilience.py": "helper",
+    "skills/engineering-mode/scripts/route.py": "controller",
+    "skills/engineering-mode/scripts/science.py": "tool",
+    "skills/engineering-mode/scripts/session.py": "controller",
+    "skills/engineering-mode/scripts/session_store.py": "helper",
+    "skills/engineering-mode/scripts/skill_gate.py": "controller",
+    "skills/engineering-mode/scripts/successor.py": "controller",
+    "skills/engineering-mode/scripts/try_composition.py": "example",
+    "skills/engineering-mode/scripts/try_gate.py": "example",
+    "skills/engineering-mode/scripts/try_specialists.py": "example",
+    "skills/engineering-mode/scripts/verification_gate.py": "controller",
+    "skills/engineering-mode/scripts/verify_repository_lint.py": "checker",
+    "skills/engineering-mode/scripts/worker_delivery.py": "controller",
+    "skills/establish-continuum-limits/SKILL.md": "guide",
+    "skills/establish-continuum-limits/examples/example.json": "input",
+    "skills/establish-continuum-limits/references/Tail.lean": "target",
+    "skills/establish-continuum-limits/references/ThreeStates.lean": "target",
+    "skills/establish-continuum-limits/references/method.md": "reference",
+    "skills/establish-continuum-limits/scripts/limit.py": "tool",
+    "skills/establish-continuum-limits/scripts/three_states.py": "tool",
+    "skills/evaluate-canary/SKILL.md": "guide",
+    "skills/evaluate-reasoning-agents/SKILL.md": "guide",
+    "skills/evaluate-reasoning-agents/examples/plan.json": "input",
+    "skills/evaluate-reasoning-agents/examples/runs.json": "input",
+    "skills/evaluate-reasoning-agents/references/replay.md": "reference",
+    "skills/evaluate-reasoning-agents/scripts/replay.py": "tool",
+    "skills/evaluate-sequential-decisions/SKILL.md": "guide",
+    "skills/evaluate-sequential-decisions/scripts/example.py": "example",
+    "skills/evaluate-system-one-decisions/SKILL.md": "guide",
+    "skills/evaluate-system-one-decisions/scripts/score_binary.py": "tool",
+    "skills/formalize-mathematical-physics/SKILL.md": "guide",
+    "skills/formalize-mathematics/SKILL.md": "guide",
+    "skills/formalize-mathematics/examples/evidence.json": "evidence",
+    "skills/formalize-mathematics/examples/problem.json": "input",
+    "skills/formalize-mathematics/references/method.md": "reference",
+    "skills/formalize-mathematics/scripts/check.py": "checker",
+    "skills/formalize-mathematics/scripts/export_lean.py": "generator",
+    "skills/founder-brief/SKILL.md": "guide",
+    "skills/frame-research-questions/SKILL.md": "guide",
+    "skills/gate-integration/SKILL.md": "guide",
+    "skills/identify-causal-effects/SKILL.md": "guide",
+    "skills/identify-causal-effects/scripts/example.py": "example",
+    "skills/identify-quantum-subsystems/SKILL.md": "guide",
+    "skills/identify-quantum-subsystems/examples/example.json": "input",
+    "skills/identify-quantum-subsystems/references/method.md": "reference",
+    "skills/identify-quantum-subsystems/scripts/subsystems.py": "tool",
+    "skills/identify-system-dynamics/SKILL.md": "guide",
+    "skills/identify-system-dynamics/examples/evidence.json": "evidence",
+    "skills/identify-system-dynamics/examples/problem.json": "input",
+    "skills/identify-system-dynamics/references/method.md": "reference",
+    "skills/identify-system-dynamics/scripts/check.py": "checker",
+    "skills/integrate-formal-theories/SKILL.md": "guide",
+    "skills/integrate-jev-api/SKILL.md": "guide",
+    "skills/integrate-jev-api/references/adapter-contract.md": "reference",
+    "skills/invent-computational-methods/SKILL.md": "guide",
+    "skills/isolate-workspaces/SKILL.md": "guide",
+    "skills/justify-analytic-transforms/SKILL.md": "guide",
+    "skills/justify-analytic-transforms/scripts/example.py": "example",
+    "skills/justify-symmetry-reductions/SKILL.md": "guide",
+    "skills/justify-symmetry-reductions/scripts/example.py": "example",
+    "skills/lift-computational-certificates/SKILL.md": "guide",
+    "skills/lift-computational-certificates/references/Ramsey33.lean": "target",
+    "skills/lift-computational-certificates/scripts/example.py": "example",
+    "skills/maintain-proofs/SKILL.md": "guide",
+    "skills/map-formal-prerequisites/SKILL.md": "guide",
+    "skills/map-formal-prerequisites/scripts/example.py": "example",
+    "skills/map-guarantees/SKILL.md": "guide",
+    "skills/map-prior-art/SKILL.md": "guide",
+    "skills/map-service-capacity/SKILL.md": "guide",
+    "skills/match-effective-theories/SKILL.md": "guide",
+    "skills/match-effective-theories/scripts/example.py": "example",
+    "skills/measure-performance/SKILL.md": "guide",
+    "skills/measure-predictive-complexity/SKILL.md": "guide",
+    "skills/measure-predictive-complexity/examples/evidence.json": "evidence",
+    "skills/measure-predictive-complexity/examples/problem.json": "input",
+    "skills/measure-predictive-complexity/references/method.md": "reference",
+    "skills/measure-predictive-complexity/scripts/check.py": "checker",
+    "skills/migrate-interface/SKILL.md": "guide",
+    "skills/model-agent-interactions/SKILL.md": "guide",
+    "skills/model-agent-interactions/examples/evidence.json": "evidence",
+    "skills/model-agent-interactions/examples/problem.json": "input",
+    "skills/model-agent-interactions/references/method.md": "reference",
+    "skills/model-agent-interactions/scripts/check.py": "checker",
+    "skills/model-domain/SKILL.md": "guide",
+    "skills/monitor-assumptions/SKILL.md": "guide",
+    "skills/optimize-kernels/SKILL.md": "guide",
+    "skills/optimize-kernels/scripts/check.py": "checker",
+    "skills/partition-failures/SKILL.md": "guide",
+    "skills/perform-symbolic-computation/SKILL.md": "guide",
+    "skills/perform-symbolic-computation/examples/evidence.json": "evidence",
+    "skills/perform-symbolic-computation/examples/problem.json": "input",
+    "skills/perform-symbolic-computation/references/method.md": "reference",
+    "skills/perform-symbolic-computation/scripts/check.py": "checker",
+    "skills/plan-delivery/SKILL.md": "guide",
+    "skills/plan-proof-reductions/SKILL.md": "guide",
+    "skills/plan-proof-reductions/examples/ramsey.json": "input",
+    "skills/plan-proof-reductions/examples/reviewed.json": "input",
+    "skills/plan-proof-reductions/references/plan.md": "reference",
+    "skills/plan-proof-reductions/scripts/plan.py": "tool",
+    "skills/prepare-research-submissions/SKILL.md": "guide",
+    "skills/prepare-research-submissions/references/rehearsal.md": "reference",
+    "skills/prepare-system-one-evidence/SKILL.md": "guide",
+    "skills/prevent-recurrence/SKILL.md": "guide",
+    "skills/protect-data-flow/SKILL.md": "guide",
+    "skills/protect-data-flow/scripts/check.py": "checker",
+    "skills/prove-arithmetic-reductions/SKILL.md": "guide",
+    "skills/prove-arithmetic-reductions/references/Even.lean": "target",
+    "skills/prove-arithmetic-reductions/references/effective-arithmetic.md": "reference",
+    "skills/prove-arithmetic-reductions/scripts/effective_arithmetic.py": "tool",
+    "skills/prove-arithmetic-reductions/scripts/example.py": "example",
+    "skills/prove-circuit-lower-bounds/SKILL.md": "guide",
+    "skills/prove-circuit-lower-bounds/scripts/example.py": "example",
+    "skills/prove-communication-bounds/SKILL.md": "guide",
+    "skills/prove-communication-bounds/scripts/example.py": "example",
+    "skills/prove-complexity-bounds/SKILL.md": "guide",
+    "skills/prove-complexity-bounds/references/reduction-chains.md": "reference",
+    "skills/prove-complexity-bounds/scripts/reduction_chains.py": "tool",
+    "skills/prove-decidability-reductions/SKILL.md": "guide",
+    "skills/prove-decidability-reductions/scripts/example.py": "example",
+    "skills/prove-extremal-bounds/SKILL.md": "guide",
+    "skills/prove-extremal-bounds/scripts/example.py": "example",
+    "skills/prove-nonlinear-existence/SKILL.md": "guide",
+    "skills/prove-nonlinear-existence/scripts/example.py": "example",
+    "skills/prove-probabilistic-bounds/SKILL.md": "guide",
+    "skills/prove-probabilistic-bounds/scripts/example.py": "example",
+    "skills/prove-regularity-estimates/SKILL.md": "guide",
+    "skills/prove-regularity-estimates/scripts/example.py": "example",
+    "skills/prove-uniform-bounds/SKILL.md": "guide",
+    "skills/prove-uniform-bounds/examples/example.json": "input",
+    "skills/prove-uniform-bounds/references/rates.md": "reference",
+    "skills/prove-uniform-bounds/scripts/bounds.py": "tool",
+    "skills/qualify-agent-workflows/SKILL.md": "guide",
+    "skills/qualify-agent-workflows/references/live-qualification.md": "reference",
+    "skills/qualify-agent-workflows/references/trial-accounting.md": "reference",
+    "skills/qualify-agent-workflows/scripts/live_bridge.py": "tool",
+    "skills/qualify-agent-workflows/scripts/live_clients.py": "helper",
+    "skills/qualify-agent-workflows/scripts/live_grade.py": "helper",
+    "skills/qualify-agent-workflows/scripts/live_trials.py": "tool",
+    "skills/qualify-agent-workflows/scripts/route_trials.py": "tool",
+    "skills/qualify-agent-workflows/scripts/solo_cases.py": "helper",
+    "skills/qualify-agent-workflows/scripts/summarize_trials.py": "tool",
+    "skills/qualify-agent-workflows/scripts/swarm_case.py": "tool",
+    "skills/qualify-agent-workflows/scripts/system_one_cases.py": "helper",
+    "skills/qualify-agent-workflows/scripts/trial_cases.py": "helper",
+    "skills/qualify-release/SKILL.md": "guide",
+    "skills/reconcile-data/SKILL.md": "guide",
+    "skills/reconcile-data/scripts/check.py": "checker",
+    "skills/record-decisions/SKILL.md": "guide",
+    "skills/recover-disk-space/SKILL.md": "guide",
+    "skills/recover-disk-space/scripts/diagnose.py": "tool",
+    "skills/recover-disk-space/scripts/reclaim.py": "tool",
+    "skills/rehearse-recovery/SKILL.md": "guide",
+    "skills/render-3d-scenes/SKILL.md": "guide",
+    "skills/reproduce-research/SKILL.md": "guide",
+    "skills/resolve-problem-status/SKILL.md": "guide",
+    "skills/resolve-problem-status/scripts/example.py": "example",
+    "skills/review-readability/SKILL.md": "guide",
+    "skills/review-research-ethics/SKILL.md": "guide",
+    "skills/review-research-ethics/references/scope.md": "reference",
+    "skills/run-experiment-campaigns/SKILL.md": "guide",
+    "skills/search-formal-proofs/SKILL.md": "guide",
+    "skills/search-formal-proofs/scripts/search.py": "tool",
+    "skills/solve-constraints/SKILL.md": "guide",
+    "skills/solve-constraints/examples/evidence.json": "evidence",
+    "skills/solve-constraints/examples/problem.json": "input",
+    "skills/solve-constraints/references/method.md": "reference",
+    "skills/solve-constraints/scripts/check.py": "checker",
+    "skills/stress-test-generalization/SKILL.md": "guide",
+    "skills/stress-test-generalization/scripts/example.py": "example",
+    "skills/study-adaptive-systems/SKILL.md": "guide",
+    "skills/study-adaptive-systems/examples/evidence.json": "evidence",
+    "skills/study-adaptive-systems/examples/problem.json": "input",
+    "skills/study-adaptive-systems/references/method.md": "reference",
+    "skills/study-adaptive-systems/scripts/check.py": "checker",
+    "skills/study-data-value/SKILL.md": "guide",
+    "skills/study-data-value/scripts/example.py": "example",
+    "skills/study-evolutionary-dynamics/SKILL.md": "guide",
+    "skills/study-evolutionary-dynamics/examples/evidence.json": "evidence",
+    "skills/study-evolutionary-dynamics/examples/problem.json": "input",
+    "skills/study-evolutionary-dynamics/references/Attribution.lean": "target",
+    "skills/study-evolutionary-dynamics/references/method.md": "reference",
+    "skills/study-evolutionary-dynamics/scripts/check.py": "checker",
+    "skills/study-generative-models/SKILL.md": "guide",
+    "skills/study-generative-models/scripts/example.py": "example",
+    "skills/study-observer-effects/SKILL.md": "guide",
+    "skills/study-observer-effects/examples/evidence.json": "evidence",
+    "skills/study-observer-effects/examples/problem.json": "input",
+    "skills/study-observer-effects/references/method.md": "reference",
+    "skills/study-observer-effects/scripts/check.py": "checker",
+    "skills/study-post-training/SKILL.md": "guide",
+    "skills/study-post-training/scripts/example.py": "example",
+    "skills/study-training-dynamics/SKILL.md": "guide",
+    "skills/summit-training-data-test-questions/SKILL.md": "guide",
+    "skills/summit-training-data-test-questions/agents/openai.yaml": "config",
+    "skills/summit-training-data-test-questions/references/author-workbench.md": "reference",
+    "skills/summit-training-data-test-questions/references/latex.md": "reference",
+    "skills/summit-training-data-test-questions/references/summit-rules.md": "reference",
+    "skills/summit-training-data-test-questions/scripts/preflight.py": "tool",
+    "skills/synthesize-auxiliary-lemmas/SKILL.md": "guide",
+    "skills/synthesize-auxiliary-lemmas/scripts/example.py": "example",
+    "skills/test-contract/SKILL.md": "guide",
+    "skills/test-critical-phenomena/SKILL.md": "guide",
+    "skills/test-critical-phenomena/examples/evidence.json": "evidence",
+    "skills/test-critical-phenomena/examples/problem.json": "input",
+    "skills/test-critical-phenomena/references/method.md": "reference",
+    "skills/test-critical-phenomena/scripts/check.py": "checker",
+    "skills/test-emergent-geometry/SKILL.md": "guide",
+    "skills/test-emergent-geometry/examples/example.json": "input",
+    "skills/test-emergent-geometry/references/Metric.lean": "target",
+    "skills/test-emergent-geometry/references/method.md": "reference",
+    "skills/test-emergent-geometry/scripts/geometry.py": "tool",
+    "skills/test-emergent-mechanisms/SKILL.md": "guide",
+    "skills/test-emergent-mechanisms/examples/evidence.json": "evidence",
+    "skills/test-emergent-mechanisms/examples/problem.json": "input",
+    "skills/test-emergent-mechanisms/references/method.md": "reference",
+    "skills/test-emergent-mechanisms/scripts/check.py": "checker",
+    "skills/test-measurement-consistency/SKILL.md": "guide",
+    "skills/test-measurement-consistency/scripts/example.py": "example",
+    "skills/test-model-mechanisms/SKILL.md": "guide",
+    "skills/test-scaling-laws/SKILL.md": "guide",
+    "skills/test-simulation-fidelity/SKILL.md": "guide",
+    "skills/test-stateful-features/SKILL.md": "guide",
+    "skills/trace-cascades/SKILL.md": "guide",
+    "skills/trace-cascades/examples/evidence.json": "evidence",
+    "skills/trace-cascades/examples/problem.json": "input",
+    "skills/trace-cascades/references/method.md": "reference",
+    "skills/trace-cascades/scripts/check.py": "checker",
+    "skills/trace-homological-arguments/SKILL.md": "guide",
+    "skills/trace-homological-arguments/scripts/example.py": "example",
+    "skills/transfer-proof-methods/SKILL.md": "guide",
+    "skills/transfer-proof-methods/scripts/example.py": "example",
+    "skills/validate-assessment-items/SKILL.md": "guide",
+    "skills/validate-benchmarks/SKILL.md": "guide",
+    "skills/validate-boundaries/SKILL.md": "guide",
+    "skills/validate-ensemble-sampling/SKILL.md": "guide",
+    "skills/validate-ensemble-sampling/scripts/example.py": "example",
+    "skills/validate-equations-of-state/SKILL.md": "guide",
+    "skills/validate-equations-of-state/scripts/example.py": "example",
+    "skills/validate-kinetic-closures/SKILL.md": "guide",
+    "skills/validate-kinetic-closures/examples/candidates.json": "input",
+    "skills/validate-kinetic-closures/examples/kinetic.json": "input",
+    "skills/validate-kinetic-closures/examples/reviewed.json": "input",
+    "skills/validate-kinetic-closures/references/Kinetic.lean": "target",
+    "skills/validate-kinetic-closures/scripts/example.py": "example",
+    "skills/validate-observation-models/SKILL.md": "guide",
+    "skills/validate-observation-models/scripts/example.py": "example",
+    "skills/validate-probabilistic-inference/SKILL.md": "guide",
+    "skills/validate-rare-event-rates/SKILL.md": "guide",
+    "skills/validate-rare-event-rates/scripts/example.py": "example",
+    "skills/validate-scientific-ml/SKILL.md": "guide",
+    "skills/validate-scientific-ml/examples/balance.json": "input",
+    "skills/validate-scientific-ml/references/balance.md": "reference",
+    "skills/validate-scientific-ml/scripts/balance.py": "tool",
+    "skills/validate-scientific-ml/scripts/example.py": "example",
+    "skills/validate-system-one-signals/SKILL.md": "guide",
+    "skills/validate-workflow/SKILL.md": "guide",
+    "skills/verify-algebraic-algorithms/SKILL.md": "guide",
+    "skills/verify-algebraic-algorithms/scripts/example.py": "example",
+    "skills/verify-atomics/SKILL.md": "guide",
+    "skills/verify-atomics/scripts/check.py": "checker",
+    "skills/verify-coarse-graining/SKILL.md": "guide",
+    "skills/verify-coarse-graining/examples/evidence.json": "evidence",
+    "skills/verify-coarse-graining/examples/problem.json": "input",
+    "skills/verify-coarse-graining/references/Projection.lean": "target",
+    "skills/verify-coarse-graining/references/method.md": "reference",
+    "skills/verify-coarse-graining/scripts/check.py": "checker",
+    "skills/verify-computational-models/SKILL.md": "guide",
+    "skills/verify-computational-models/examples/evidence.json": "evidence",
+    "skills/verify-computational-models/examples/problem.json": "input",
+    "skills/verify-computational-models/references/method.md": "reference",
+    "skills/verify-computational-models/scripts/check.py": "checker",
+    "skills/verify-conservative-discretizations/SKILL.md": "guide",
+    "skills/verify-conservative-discretizations/scripts/example.py": "example",
+    "skills/verify-contracts/SKILL.md": "guide",
+    "skills/verify-contracts/references/lean-contract.md": "reference",
+    "skills/verify-contracts/references/lean/Observer.lean": "checker",
+    "skills/verify-contracts/references/lean/Reserve.lean": "target",
+    "skills/verify-cryptographic-reductions/SKILL.md": "guide",
+    "skills/verify-cryptographic-reductions/scripts/example.py": "example",
+    "skills/verify-developer-docs/SKILL.md": "guide",
+    "skills/verify-differential-equations/SKILL.md": "guide",
+    "skills/verify-differential-equations/examples/evidence.json": "evidence",
+    "skills/verify-differential-equations/examples/problem.json": "input",
+    "skills/verify-differential-equations/references/method.md": "reference",
+    "skills/verify-differential-equations/scripts/check.py": "checker",
+    "skills/verify-exhaustive-search/SKILL.md": "guide",
+    "skills/verify-exhaustive-search/examples/evidence.json": "evidence",
+    "skills/verify-exhaustive-search/examples/problem.json": "input",
+    "skills/verify-exhaustive-search/references/method.md": "reference",
+    "skills/verify-exhaustive-search/scripts/check.py": "checker",
+    "skills/verify-failure-atomicity/SKILL.md": "guide",
+    "skills/verify-failure-atomicity/scripts/check.py": "checker",
+    "skills/verify-gauge-reductions/SKILL.md": "guide",
+    "skills/verify-gauge-reductions/scripts/example.py": "example",
+    "skills/verify-incremental-computation/SKILL.md": "guide",
+    "skills/verify-incremental-computation/references/Replay.lean": "target",
+    "skills/verify-incremental-computation/scripts/check.py": "checker",
+    "skills/verify-journey/SKILL.md": "guide",
+    "skills/verify-memory-safety/SKILL.md": "guide",
+    "skills/verify-memory-safety/scripts/check.py": "checker",
+    "skills/verify-model-simulations/SKILL.md": "guide",
+    "skills/verify-model-simulations/references/quantum-computation.md": "reference",
+    "skills/verify-model-simulations/scripts/example.py": "example",
+    "skills/verify-model-simulations/scripts/quantum_computation.py": "tool",
+    "skills/verify-numerics/SKILL.md": "guide",
+    "skills/verify-numerics/scripts/check.py": "checker",
+    "skills/verify-operator-theory/SKILL.md": "guide",
+    "skills/verify-protocol/SKILL.md": "guide",
+    "skills/verify-protocol/references/tlc-protocol.md": "reference",
+    "skills/verify-protocol/references/tlc/Fenced.cfg": "model-config",
+    "skills/verify-protocol/references/tlc/Lease.tla": "model",
+    "skills/verify-protocol/references/tlc/Unfenced.cfg": "counterexample",
+    "skills/verify-quantum-channels/SKILL.md": "guide",
+    "skills/verify-quantum-channels/scripts/example.py": "example",
+    "skills/verify-quantum-error-correction/SKILL.md": "guide",
+    "skills/verify-quantum-error-correction/scripts/example.py": "example",
+    "skills/verify-radiative-transfer/SKILL.md": "guide",
+    "skills/verify-radiative-transfer/scripts/example.py": "example",
+    "skills/verify-regulation/SKILL.md": "guide",
+    "skills/verify-regulation/examples/evidence.json": "evidence",
+    "skills/verify-regulation/examples/problem.json": "input",
+    "skills/verify-regulation/references/Regulation.lean": "target",
+    "skills/verify-regulation/references/method.md": "reference",
+    "skills/verify-regulation/scripts/check.py": "checker",
+    "skills/verify-relative-consistency/SKILL.md": "guide",
+    "skills/verify-relative-consistency/references/Section.lean": "target",
+    "skills/verify-relative-consistency/scripts/example.py": "example",
+    "skills/verify-relativistic-evolution/SKILL.md": "guide",
+    "skills/verify-relativistic-evolution/scripts/example.py": "example",
+    "skills/verify-robust-control/SKILL.md": "guide",
+    "skills/verify-robust-control/examples/evidence.json": "evidence",
+    "skills/verify-robust-control/examples/problem.json": "input",
+    "skills/verify-robust-control/references/method.md": "reference",
+    "skills/verify-robust-control/scripts/check.py": "checker",
+    "skills/verify-spacetime-extensions/SKILL.md": "guide",
+    "skills/verify-spacetime-extensions/scripts/example.py": "example",
+    "skills/verify-stochastic-analysis/SKILL.md": "guide",
+    "skills/verify-system-viability/SKILL.md": "guide",
+    "skills/verify-system-viability/examples/evidence.json": "evidence",
+    "skills/verify-system-viability/examples/problem.json": "input",
+    "skills/verify-system-viability/references/Viability.lean": "target",
+    "skills/verify-system-viability/references/method.md": "reference",
+    "skills/verify-system-viability/scripts/check.py": "checker",
+    "skills/verify-theorem-correspondence/SKILL.md": "guide",
+    "skills/verify-topological-invariants/SKILL.md": "guide",
+    "skills/verify-topological-invariants/scripts/example.py": "example",
+    "skills/write-research-papers/SKILL.md": "guide",
+    "skills/write-research-papers/references/diagnostic.md": "reference"
+  },
+  "skills": {
+    "allocate-work": {
+      "consumes": [],
+      "output": "allocate-work.v1",
+      "owner": "Direction and coordination maintainers",
+      "profile": "review"
+    },
+    "analyze-automata-and-words": {
+      "consumes": [],
+      "output": "analyze-automata-and-words.v1",
+      "owner": "Theoretical computer science maintainers",
+      "profile": "worked-example"
+    },
+    "analyze-collective-dynamics": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "analyze-collective-dynamics.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "analyze-definability": {
+      "consumes": [],
+      "output": "analyze-definability.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "worked-example"
+    },
+    "analyze-dynamical-systems": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "analyze-dynamical-systems.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "analyze-geometric-fibers": {
+      "consumes": [],
+      "output": "analyze-geometric-fibers.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "worked-example"
+    },
+    "analyze-interaction-networks": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "analyze-interaction-networks.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "analyze-local-global-obstructions": {
+      "consumes": [],
+      "output": "analyze-local-global-obstructions.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "worked-example"
+    },
+    "analyze-minimal-counterexamples": {
+      "consumes": [],
+      "output": "analyze-minimal-counterexamples.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "worked-example"
+    },
+    "analyze-nonequilibrium-systems": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "analyze-nonequilibrium-systems.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "analyze-open-quantum-dynamics": {
+      "consumes": [],
+      "output": "analyze-open-quantum-dynamics.v1",
+      "owner": "Physics maintainers",
+      "profile": "worked-example"
+    },
+    "analyze-orbits-and-recurrence": {
+      "consumes": [],
+      "output": "analyze-orbits-and-recurrence.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "worked-example"
+    },
+    "analyze-quantum-spectra": {
+      "consumes": [],
+      "output": "analyze-quantum-spectra.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "specialist-tool"
+    },
+    "analyze-research-evidence": {
+      "consumes": [],
+      "output": "analyze-research-evidence.v1",
+      "owner": "Study design and publication maintainers",
+      "profile": "review"
+    },
+    "analyze-scattering-amplitudes": {
+      "consumes": [],
+      "output": "analyze-scattering-amplitudes.v1",
+      "owner": "Physics maintainers",
+      "profile": "worked-example"
+    },
+    "analyze-stochastic-dynamics": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "analyze-stochastic-dynamics.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "analyze-strategic-interactions": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "analyze-strategic-interactions.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "apply-information-theory": {
+      "consumes": [],
+      "output": "apply-information-theory.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "review"
+    },
+    "architect-systems": {
+      "consumes": [],
+      "output": "architect-systems.v1",
+      "owner": "Product and implementation maintainers",
+      "profile": "review"
+    },
+    "assess-impact": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "assess-impact.v1",
+      "owner": "Product and implementation maintainers",
+      "profile": "specialist-tool"
+    },
+    "audit-assessment-blueprints": {
+      "consumes": [],
+      "output": "audit-assessment-blueprints.v1",
+      "owner": "Operations and applications maintainers",
+      "profile": "review"
+    },
+    "audit-data-exposure": {
+      "consumes": [],
+      "output": "audit-data-exposure.v1",
+      "owner": "Study design and publication maintainers",
+      "profile": "review"
+    },
+    "audit-fermion-algebra": {
+      "consumes": [],
+      "output": "audit-fermion-algebra.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "specialist-tool"
+    },
+    "audit-paper-claims": {
+      "consumes": [],
+      "output": "audit-paper-claims.v1",
+      "owner": "Study design and publication maintainers",
+      "profile": "study"
+    },
+    "audit-physical-assumptions": {
+      "consumes": [],
+      "output": "audit-physical-assumptions.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "review"
+    },
+    "audit-proof-barriers": {
+      "consumes": [],
+      "output": "audit-proof-barriers.v1",
+      "owner": "Theoretical computer science maintainers",
+      "profile": "worked-example"
+    },
+    "audit-proof-dependencies": {
+      "consumes": [],
+      "output": "audit-proof-dependencies.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "review"
+    },
+    "audit-quantum-symmetries": {
+      "consumes": [],
+      "output": "audit-quantum-symmetries.v1",
+      "owner": "Physics maintainers",
+      "profile": "worked-example"
+    },
+    "audit-sieve-arguments": {
+      "consumes": [],
+      "output": "audit-sieve-arguments.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "worked-example"
+    },
+    "automate-change": {
+      "consumes": [],
+      "output": "automate-change.v1",
+      "owner": "Product and implementation maintainers",
+      "profile": "review"
+    },
+    "bound-arithmetic-sums": {
+      "consumes": [],
+      "output": "bound-arithmetic-sums.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "worked-example"
+    },
+    "bound-diophantine-approximation": {
+      "consumes": [],
+      "output": "bound-diophantine-approximation.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "worked-example"
+    },
+    "bound-inverse-problems": {
+      "consumes": [],
+      "output": "bound-inverse-problems.v1",
+      "owner": "Physics maintainers",
+      "profile": "worked-example"
+    },
+    "bound-many-body-truncation": {
+      "consumes": [],
+      "output": "bound-many-body-truncation.v1",
+      "owner": "Physics maintainers",
+      "profile": "worked-example"
+    },
+    "build-with-system-one": {
+      "consumes": [],
+      "output": "build-with-system-one.v1",
+      "owner": "Operations and applications maintainers",
+      "profile": "specialist-tool"
+    },
+    "calibrate-lattice-models": {
+      "consumes": [],
+      "output": "calibrate-lattice-models.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "specialist-tool"
+    },
+    "certify-game-strategies": {
+      "consumes": [],
+      "output": "certify-game-strategies.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "worked-example"
+    },
+    "certify-geometric-realizations": {
+      "consumes": [],
+      "output": "certify-geometric-realizations.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "worked-example"
+    },
+    "certify-numerical-computation": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "certify-numerical-computation.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "certify-optimization": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "certify-optimization.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "certify-results": {
+      "consumes": [],
+      "output": "certify-results.v1",
+      "owner": "Systems and assurance maintainers",
+      "profile": "review"
+    },
+    "challenge-baselines": {
+      "consumes": [],
+      "output": "challenge-baselines.v1",
+      "owner": "Study design and publication maintainers",
+      "profile": "review"
+    },
+    "challenge-change": {
+      "consumes": [],
+      "output": "challenge-change.v1",
+      "owner": "Systems and assurance maintainers",
+      "profile": "review"
+    },
+    "challenge-research": {
+      "consumes": [],
+      "output": "challenge-research.v1",
+      "owner": "Study design and publication maintainers",
+      "profile": "review"
+    },
+    "check-field-reconstruction": {
+      "consumes": [],
+      "output": "check-field-reconstruction.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "specialist-tool"
+    },
+    "check-refinement": {
+      "consumes": [],
+      "output": "check-refinement.v1",
+      "owner": "Systems and assurance maintainers",
+      "profile": "review"
+    },
+    "comment-code": {
+      "consumes": [
+        "enforce-lint-rules"
+      ],
+      "output": "comment-code.v1",
+      "owner": "Product and implementation maintainers",
+      "profile": "review"
+    },
+    "compare-algebraic-structures": {
+      "consumes": [],
+      "output": "compare-algebraic-structures.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "worked-example"
+    },
+    "compare-designs": {
+      "consumes": [],
+      "output": "compare-designs.v1",
+      "owner": "Product and implementation maintainers",
+      "profile": "review"
+    },
+    "compose-dynamical-systems": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "compose-dynamical-systems.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "compose-guarantees": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "compose-guarantees.v1",
+      "owner": "Systems and assurance maintainers",
+      "profile": "coordination"
+    },
+    "compose-system-one-workflows": {
+      "consumes": [],
+      "output": "compose-system-one-workflows.v1",
+      "owner": "Operations and applications maintainers",
+      "profile": "review"
+    },
+    "construct-derandomizations": {
+      "consumes": [],
+      "output": "construct-derandomizations.v1",
+      "owner": "Theoretical computer science maintainers",
+      "profile": "worked-example"
+    },
+    "control-renormalization-flows": {
+      "consumes": [],
+      "output": "control-renormalization-flows.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "specialist-tool"
+    },
+    "control-statistical-error": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "control-statistical-error.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "coordinate-workers": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "coordinate-workers.v1",
+      "owner": "Product and implementation maintainers",
+      "profile": "coordination"
+    },
+    "decompose-representations": {
+      "consumes": [],
+      "output": "decompose-representations.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "worked-example"
+    },
+    "derive-amortized-bounds": {
+      "consumes": [],
+      "output": "derive-amortized-bounds.v1",
+      "owner": "Theoretical computer science maintainers",
+      "profile": "worked-example"
+    },
+    "derive-graph-decompositions": {
+      "consumes": [],
+      "output": "derive-graph-decompositions.v1",
+      "owner": "Theoretical computer science maintainers",
+      "profile": "worked-example"
+    },
+    "design-algorithms": {
+      "consumes": [
+        "compose-guarantees",
+        "engineering-mode"
+      ],
+      "output": "design-algorithms.v1",
+      "owner": "Systems and assurance maintainers",
+      "profile": "systems-certificate"
+    },
+    "design-concurrency": {
+      "consumes": [],
+      "output": "design-concurrency.v1",
+      "owner": "Product and implementation maintainers",
+      "profile": "review"
+    },
+    "design-feedback-control": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "design-feedback-control.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "design-interface": {
+      "consumes": [],
+      "output": "design-interface.v1",
+      "owner": "Product and implementation maintainers",
+      "profile": "review"
+    },
+    "design-representations": {
+      "consumes": [],
+      "output": "design-representations.v1",
+      "owner": "Learning and empirical inference maintainers",
+      "profile": "worked-example"
+    },
+    "design-research-studies": {
+      "consumes": [],
+      "output": "design-research-studies.v1",
+      "owner": "Study design and publication maintainers",
+      "profile": "review"
+    },
+    "design-responsive-interactions": {
+      "consumes": [],
+      "output": "design-responsive-interactions.v1",
+      "owner": "Product and implementation maintainers",
+      "profile": "review"
+    },
+    "design-retries": {
+      "consumes": [],
+      "output": "design-retries.v1",
+      "owner": "Product and implementation maintainers",
+      "profile": "review"
+    },
+    "design-rust-systems": {
+      "consumes": [],
+      "output": "design-rust-systems.v1",
+      "owner": "Product and implementation maintainers",
+      "profile": "review"
+    },
+    "design-system-one-questions": {
+      "consumes": [],
+      "output": "design-system-one-questions.v1",
+      "owner": "Operations and applications maintainers",
+      "profile": "review"
+    },
+    "design-user-experience": {
+      "consumes": [],
+      "output": "design-user-experience.v1",
+      "owner": "Product and implementation maintainers",
+      "profile": "review"
+    },
+    "design-verified-core": {
+      "consumes": [],
+      "output": "design-verified-core.v1",
+      "owner": "Systems and assurance maintainers",
+      "profile": "review"
+    },
+    "develop-learning-theory": {
+      "consumes": [],
+      "output": "develop-learning-theory.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "review"
+    },
+    "develop-mathematical-theory": {
+      "consumes": [],
+      "output": "develop-mathematical-theory.v1",
+      "owner": "Study design and publication maintainers",
+      "profile": "specialist-tool"
+    },
+    "diagnose-defect": {
+      "consumes": [],
+      "output": "diagnose-defect.v1",
+      "owner": "Direction and coordination maintainers",
+      "profile": "review"
+    },
+    "discover-conjectures": {
+      "consumes": [],
+      "output": "discover-conjectures.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "specialist-tool"
+    },
+    "draft-engineering-drawings": {
+      "consumes": [],
+      "output": "draft-engineering-drawings.v1",
+      "owner": "Product and implementation maintainers",
+      "profile": "review"
+    },
+    "enforce-architecture": {
+      "consumes": [],
+      "output": "enforce-architecture.v1",
+      "owner": "Product and implementation maintainers",
+      "profile": "review"
+    },
+    "enforce-authority": {
+      "consumes": [
+        "compose-guarantees",
+        "engineering-mode"
+      ],
+      "output": "enforce-authority.v1",
+      "owner": "Systems and assurance maintainers",
+      "profile": "systems-certificate"
+    },
+    "enforce-lint-rules": {
+      "consumes": [],
+      "output": "enforce-lint-rules.v1",
+      "owner": "Product and implementation maintainers",
+      "profile": "review"
+    },
+    "engineer-databases": {
+      "consumes": [],
+      "output": "engineer-databases.v1",
+      "owner": "Product and implementation maintainers",
+      "profile": "review"
+    },
+    "engineering-mode": {
+      "consumes": [],
+      "output": "engineering-mode.v1",
+      "owner": "Controller maintainers",
+      "profile": "coordination"
+    },
+    "establish-continuum-limits": {
+      "consumes": [],
+      "output": "establish-continuum-limits.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "specialist-tool"
+    },
+    "evaluate-canary": {
+      "consumes": [],
+      "output": "evaluate-canary.v1",
+      "owner": "Operations and applications maintainers",
+      "profile": "review"
+    },
+    "evaluate-reasoning-agents": {
+      "consumes": [],
+      "output": "evaluate-reasoning-agents.v1",
+      "owner": "Learning and empirical inference maintainers",
+      "profile": "specialist-tool"
+    },
+    "evaluate-sequential-decisions": {
+      "consumes": [],
+      "output": "evaluate-sequential-decisions.v1",
+      "owner": "Learning and empirical inference maintainers",
+      "profile": "worked-example"
+    },
+    "evaluate-system-one-decisions": {
+      "consumes": [],
+      "output": "evaluate-system-one-decisions.v1",
+      "owner": "Operations and applications maintainers",
+      "profile": "specialist-tool"
+    },
+    "formalize-mathematical-physics": {
+      "consumes": [],
+      "output": "formalize-mathematical-physics.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "review"
+    },
+    "formalize-mathematics": {
+      "consumes": [
+        "engineering-mode",
+        "verify-contracts"
+      ],
+      "output": "formalize-mathematics.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "founder-brief": {
+      "consumes": [],
+      "output": "founder-brief.v1",
+      "owner": "Direction and coordination maintainers",
+      "profile": "review"
+    },
+    "frame-research-questions": {
+      "consumes": [],
+      "output": "frame-research-questions.v1",
+      "owner": "Study design and publication maintainers",
+      "profile": "review"
+    },
+    "gate-integration": {
+      "consumes": [
+        "compose-guarantees",
+        "engineering-mode"
+      ],
+      "output": "gate-integration.v1",
+      "owner": "Systems and assurance maintainers",
+      "profile": "coordination"
+    },
+    "identify-causal-effects": {
+      "consumes": [],
+      "output": "identify-causal-effects.v1",
+      "owner": "Learning and empirical inference maintainers",
+      "profile": "worked-example"
+    },
+    "identify-quantum-subsystems": {
+      "consumes": [],
+      "output": "identify-quantum-subsystems.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "specialist-tool"
+    },
+    "identify-system-dynamics": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "identify-system-dynamics.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "integrate-formal-theories": {
+      "consumes": [],
+      "output": "integrate-formal-theories.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "review"
+    },
+    "integrate-jev-api": {
+      "consumes": [],
+      "output": "integrate-jev-api.v1",
+      "owner": "Operations and applications maintainers",
+      "profile": "review"
+    },
+    "invent-computational-methods": {
+      "consumes": [],
+      "output": "invent-computational-methods.v1",
+      "owner": "Study design and publication maintainers",
+      "profile": "review"
+    },
+    "isolate-workspaces": {
+      "consumes": [],
+      "output": "isolate-workspaces.v1",
+      "owner": "Direction and coordination maintainers",
+      "profile": "review"
+    },
+    "justify-analytic-transforms": {
+      "consumes": [],
+      "output": "justify-analytic-transforms.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "worked-example"
+    },
+    "justify-symmetry-reductions": {
+      "consumes": [],
+      "output": "justify-symmetry-reductions.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "worked-example"
+    },
+    "lift-computational-certificates": {
+      "consumes": [],
+      "output": "lift-computational-certificates.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "worked-example"
+    },
+    "maintain-proofs": {
+      "consumes": [],
+      "output": "maintain-proofs.v1",
+      "owner": "Systems and assurance maintainers",
+      "profile": "review"
+    },
+    "map-formal-prerequisites": {
+      "consumes": [],
+      "output": "map-formal-prerequisites.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "worked-example"
+    },
+    "map-guarantees": {
+      "consumes": [],
+      "output": "map-guarantees.v1",
+      "owner": "Systems and assurance maintainers",
+      "profile": "review"
+    },
+    "map-prior-art": {
+      "consumes": [],
+      "output": "map-prior-art.v1",
+      "owner": "Study design and publication maintainers",
+      "profile": "review"
+    },
+    "map-service-capacity": {
+      "consumes": [],
+      "output": "map-service-capacity.v1",
+      "owner": "Operations and applications maintainers",
+      "profile": "review"
+    },
+    "match-effective-theories": {
+      "consumes": [],
+      "output": "match-effective-theories.v1",
+      "owner": "Physics maintainers",
+      "profile": "worked-example"
+    },
+    "measure-performance": {
+      "consumes": [],
+      "output": "measure-performance.v1",
+      "owner": "Systems and assurance maintainers",
+      "profile": "review"
+    },
+    "measure-predictive-complexity": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "measure-predictive-complexity.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "migrate-interface": {
+      "consumes": [],
+      "output": "migrate-interface.v1",
+      "owner": "Product and implementation maintainers",
+      "profile": "review"
+    },
+    "model-agent-interactions": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "model-agent-interactions.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "model-domain": {
+      "consumes": [],
+      "output": "model-domain.v1",
+      "owner": "Product and implementation maintainers",
+      "profile": "review"
+    },
+    "monitor-assumptions": {
+      "consumes": [],
+      "output": "monitor-assumptions.v1",
+      "owner": "Systems and assurance maintainers",
+      "profile": "review"
+    },
+    "optimize-kernels": {
+      "consumes": [
+        "compose-guarantees",
+        "engineering-mode"
+      ],
+      "output": "optimize-kernels.v1",
+      "owner": "Systems and assurance maintainers",
+      "profile": "systems-certificate"
+    },
+    "partition-failures": {
+      "consumes": [],
+      "output": "partition-failures.v1",
+      "owner": "Direction and coordination maintainers",
+      "profile": "review"
+    },
+    "perform-symbolic-computation": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "perform-symbolic-computation.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "plan-delivery": {
+      "consumes": [],
+      "output": "plan-delivery.v1",
+      "owner": "Product and implementation maintainers",
+      "profile": "review"
+    },
+    "plan-proof-reductions": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "plan-proof-reductions.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "proof-plan"
+    },
+    "prepare-research-submissions": {
+      "consumes": [],
+      "output": "prepare-research-submissions.v1",
+      "owner": "Study design and publication maintainers",
+      "profile": "review"
+    },
+    "prepare-system-one-evidence": {
+      "consumes": [],
+      "output": "prepare-system-one-evidence.v1",
+      "owner": "Operations and applications maintainers",
+      "profile": "review"
+    },
+    "prevent-recurrence": {
+      "consumes": [],
+      "output": "prevent-recurrence.v1",
+      "owner": "Direction and coordination maintainers",
+      "profile": "review"
+    },
+    "protect-data-flow": {
+      "consumes": [
+        "compose-guarantees",
+        "engineering-mode"
+      ],
+      "output": "protect-data-flow.v1",
+      "owner": "Systems and assurance maintainers",
+      "profile": "systems-certificate"
+    },
+    "prove-arithmetic-reductions": {
+      "consumes": [],
+      "output": "prove-arithmetic-reductions.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "worked-example"
+    },
+    "prove-circuit-lower-bounds": {
+      "consumes": [],
+      "output": "prove-circuit-lower-bounds.v1",
+      "owner": "Theoretical computer science maintainers",
+      "profile": "worked-example"
+    },
+    "prove-communication-bounds": {
+      "consumes": [],
+      "output": "prove-communication-bounds.v1",
+      "owner": "Theoretical computer science maintainers",
+      "profile": "worked-example"
+    },
+    "prove-complexity-bounds": {
+      "consumes": [],
+      "output": "prove-complexity-bounds.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "specialist-tool"
+    },
+    "prove-decidability-reductions": {
+      "consumes": [],
+      "output": "prove-decidability-reductions.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "worked-example"
+    },
+    "prove-extremal-bounds": {
+      "consumes": [],
+      "output": "prove-extremal-bounds.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "worked-example"
+    },
+    "prove-nonlinear-existence": {
+      "consumes": [],
+      "output": "prove-nonlinear-existence.v1",
+      "owner": "Physics maintainers",
+      "profile": "worked-example"
+    },
+    "prove-probabilistic-bounds": {
+      "consumes": [],
+      "output": "prove-probabilistic-bounds.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "worked-example"
+    },
+    "prove-regularity-estimates": {
+      "consumes": [],
+      "output": "prove-regularity-estimates.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "worked-example"
+    },
+    "prove-uniform-bounds": {
+      "consumes": [],
+      "output": "prove-uniform-bounds.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "specialist-tool"
+    },
+    "qualify-agent-workflows": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "qualify-agent-workflows.v1",
+      "owner": "Direction and coordination maintainers",
+      "profile": "specialist-tool"
+    },
+    "qualify-release": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "qualify-release.v1",
+      "owner": "Systems and assurance maintainers",
+      "profile": "coordination"
+    },
+    "reconcile-data": {
+      "consumes": [
+        "compose-guarantees",
+        "engineering-mode"
+      ],
+      "output": "reconcile-data.v1",
+      "owner": "Systems and assurance maintainers",
+      "profile": "systems-certificate"
+    },
+    "record-decisions": {
+      "consumes": [],
+      "output": "record-decisions.v1",
+      "owner": "Direction and coordination maintainers",
+      "profile": "review"
+    },
+    "recover-disk-space": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "recover-disk-space.v1",
+      "owner": "Direction and coordination maintainers",
+      "profile": "specialist-tool"
+    },
+    "rehearse-recovery": {
+      "consumes": [],
+      "output": "rehearse-recovery.v1",
+      "owner": "Operations and applications maintainers",
+      "profile": "review"
+    },
+    "render-3d-scenes": {
+      "consumes": [],
+      "output": "render-3d-scenes.v1",
+      "owner": "Product and implementation maintainers",
+      "profile": "review"
+    },
+    "reproduce-research": {
+      "consumes": [],
+      "output": "reproduce-research.v1",
+      "owner": "Study design and publication maintainers",
+      "profile": "review"
+    },
+    "resolve-problem-status": {
+      "consumes": [],
+      "output": "resolve-problem-status.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "worked-example"
+    },
+    "review-readability": {
+      "consumes": [],
+      "output": "review-readability.v1",
+      "owner": "Systems and assurance maintainers",
+      "profile": "review"
+    },
+    "review-research-ethics": {
+      "consumes": [],
+      "output": "review-research-ethics.v1",
+      "owner": "Study design and publication maintainers",
+      "profile": "review"
+    },
+    "run-experiment-campaigns": {
+      "consumes": [],
+      "output": "run-experiment-campaigns.v1",
+      "owner": "Study design and publication maintainers",
+      "profile": "review"
+    },
+    "search-formal-proofs": {
+      "consumes": [
+        "engineering-mode",
+        "formalize-mathematics"
+      ],
+      "output": "search-formal-proofs.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "specialist-tool"
+    },
+    "solve-constraints": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "solve-constraints.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "stress-test-generalization": {
+      "consumes": [],
+      "output": "stress-test-generalization.v1",
+      "owner": "Learning and empirical inference maintainers",
+      "profile": "worked-example"
+    },
+    "study-adaptive-systems": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "study-adaptive-systems.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "study-data-value": {
+      "consumes": [],
+      "output": "study-data-value.v1",
+      "owner": "Learning and empirical inference maintainers",
+      "profile": "worked-example"
+    },
+    "study-evolutionary-dynamics": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "study-evolutionary-dynamics.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "study-generative-models": {
+      "consumes": [],
+      "output": "study-generative-models.v1",
+      "owner": "Learning and empirical inference maintainers",
+      "profile": "worked-example"
+    },
+    "study-observer-effects": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "study-observer-effects.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "study-post-training": {
+      "consumes": [],
+      "output": "study-post-training.v1",
+      "owner": "Learning and empirical inference maintainers",
+      "profile": "worked-example"
+    },
+    "study-training-dynamics": {
+      "consumes": [],
+      "output": "study-training-dynamics.v1",
+      "owner": "Learning and empirical inference maintainers",
+      "profile": "review"
+    },
+    "summit-training-data-test-questions": {
+      "consumes": [],
+      "output": "summit-training-data-test-questions.v1",
+      "owner": "Operations and applications maintainers",
+      "profile": "specialist-tool"
+    },
+    "synthesize-auxiliary-lemmas": {
+      "consumes": [],
+      "output": "synthesize-auxiliary-lemmas.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "worked-example"
+    },
+    "test-contract": {
+      "consumes": [],
+      "output": "test-contract.v1",
+      "owner": "Systems and assurance maintainers",
+      "profile": "review"
+    },
+    "test-critical-phenomena": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "test-critical-phenomena.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "test-emergent-geometry": {
+      "consumes": [],
+      "output": "test-emergent-geometry.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "specialist-tool"
+    },
+    "test-emergent-mechanisms": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "test-emergent-mechanisms.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "test-measurement-consistency": {
+      "consumes": [],
+      "output": "test-measurement-consistency.v1",
+      "owner": "Physics maintainers",
+      "profile": "worked-example"
+    },
+    "test-model-mechanisms": {
+      "consumes": [],
+      "output": "test-model-mechanisms.v1",
+      "owner": "Learning and empirical inference maintainers",
+      "profile": "review"
+    },
+    "test-scaling-laws": {
+      "consumes": [],
+      "output": "test-scaling-laws.v1",
+      "owner": "Learning and empirical inference maintainers",
+      "profile": "review"
+    },
+    "test-simulation-fidelity": {
+      "consumes": [],
+      "output": "test-simulation-fidelity.v1",
+      "owner": "Operations and applications maintainers",
+      "profile": "review"
+    },
+    "test-stateful-features": {
+      "consumes": [],
+      "output": "test-stateful-features.v1",
+      "owner": "Systems and assurance maintainers",
+      "profile": "review"
+    },
+    "trace-cascades": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "trace-cascades.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "trace-homological-arguments": {
+      "consumes": [],
+      "output": "trace-homological-arguments.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "worked-example"
+    },
+    "transfer-proof-methods": {
+      "consumes": [],
+      "output": "transfer-proof-methods.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "worked-example"
+    },
+    "validate-assessment-items": {
+      "consumes": [],
+      "output": "validate-assessment-items.v1",
+      "owner": "Operations and applications maintainers",
+      "profile": "review"
+    },
+    "validate-benchmarks": {
+      "consumes": [],
+      "output": "validate-benchmarks.v1",
+      "owner": "Learning and empirical inference maintainers",
+      "profile": "review"
+    },
+    "validate-boundaries": {
+      "consumes": [],
+      "output": "validate-boundaries.v1",
+      "owner": "Product and implementation maintainers",
+      "profile": "review"
+    },
+    "validate-ensemble-sampling": {
+      "consumes": [],
+      "output": "validate-ensemble-sampling.v1",
+      "owner": "Physics maintainers",
+      "profile": "worked-example"
+    },
+    "validate-equations-of-state": {
+      "consumes": [],
+      "output": "validate-equations-of-state.v1",
+      "owner": "Physics maintainers",
+      "profile": "worked-example"
+    },
+    "validate-kinetic-closures": {
+      "consumes": [],
+      "output": "validate-kinetic-closures.v1",
+      "owner": "Physics maintainers",
+      "profile": "worked-example"
+    },
+    "validate-observation-models": {
+      "consumes": [],
+      "output": "validate-observation-models.v1",
+      "owner": "Physics maintainers",
+      "profile": "worked-example"
+    },
+    "validate-probabilistic-inference": {
+      "consumes": [],
+      "output": "validate-probabilistic-inference.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "review"
+    },
+    "validate-rare-event-rates": {
+      "consumes": [],
+      "output": "validate-rare-event-rates.v1",
+      "owner": "Physics maintainers",
+      "profile": "worked-example"
+    },
+    "validate-scientific-ml": {
+      "consumes": [],
+      "output": "validate-scientific-ml.v1",
+      "owner": "Learning and empirical inference maintainers",
+      "profile": "worked-example"
+    },
+    "validate-system-one-signals": {
+      "consumes": [],
+      "output": "validate-system-one-signals.v1",
+      "owner": "Operations and applications maintainers",
+      "profile": "review"
+    },
+    "validate-workflow": {
+      "consumes": [],
+      "output": "validate-workflow.v1",
+      "owner": "Product and implementation maintainers",
+      "profile": "review"
+    },
+    "verify-algebraic-algorithms": {
+      "consumes": [],
+      "output": "verify-algebraic-algorithms.v1",
+      "owner": "Theoretical computer science maintainers",
+      "profile": "worked-example"
+    },
+    "verify-atomics": {
+      "consumes": [
+        "compose-guarantees",
+        "engineering-mode"
+      ],
+      "output": "verify-atomics.v1",
+      "owner": "Systems and assurance maintainers",
+      "profile": "systems-certificate"
+    },
+    "verify-coarse-graining": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "verify-coarse-graining.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "verify-computational-models": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "verify-computational-models.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "verify-conservative-discretizations": {
+      "consumes": [],
+      "output": "verify-conservative-discretizations.v1",
+      "owner": "Physics maintainers",
+      "profile": "worked-example"
+    },
+    "verify-contracts": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "verify-contracts.v1",
+      "owner": "Systems and assurance maintainers",
+      "profile": "formal-example"
+    },
+    "verify-cryptographic-reductions": {
+      "consumes": [],
+      "output": "verify-cryptographic-reductions.v1",
+      "owner": "Theoretical computer science maintainers",
+      "profile": "worked-example"
+    },
+    "verify-developer-docs": {
+      "consumes": [],
+      "output": "verify-developer-docs.v1",
+      "owner": "Direction and coordination maintainers",
+      "profile": "review"
+    },
+    "verify-differential-equations": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "verify-differential-equations.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "verify-exhaustive-search": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "verify-exhaustive-search.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "verify-failure-atomicity": {
+      "consumes": [
+        "compose-guarantees",
+        "engineering-mode"
+      ],
+      "output": "verify-failure-atomicity.v1",
+      "owner": "Systems and assurance maintainers",
+      "profile": "systems-certificate"
+    },
+    "verify-gauge-reductions": {
+      "consumes": [],
+      "output": "verify-gauge-reductions.v1",
+      "owner": "Physics maintainers",
+      "profile": "worked-example"
+    },
+    "verify-incremental-computation": {
+      "consumes": [
+        "compose-guarantees",
+        "engineering-mode"
+      ],
+      "output": "verify-incremental-computation.v1",
+      "owner": "Systems and assurance maintainers",
+      "profile": "systems-certificate"
+    },
+    "verify-journey": {
+      "consumes": [],
+      "output": "verify-journey.v1",
+      "owner": "Systems and assurance maintainers",
+      "profile": "review"
+    },
+    "verify-memory-safety": {
+      "consumes": [
+        "compose-guarantees",
+        "engineering-mode"
+      ],
+      "output": "verify-memory-safety.v1",
+      "owner": "Systems and assurance maintainers",
+      "profile": "systems-certificate"
+    },
+    "verify-model-simulations": {
+      "consumes": [],
+      "output": "verify-model-simulations.v1",
+      "owner": "Theoretical computer science maintainers",
+      "profile": "worked-example"
+    },
+    "verify-numerics": {
+      "consumes": [
+        "compose-guarantees",
+        "engineering-mode"
+      ],
+      "output": "verify-numerics.v1",
+      "owner": "Systems and assurance maintainers",
+      "profile": "systems-certificate"
+    },
+    "verify-operator-theory": {
+      "consumes": [],
+      "output": "verify-operator-theory.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "review"
+    },
+    "verify-protocol": {
+      "consumes": [
+        "engineering-mode",
+        "verify-contracts"
+      ],
+      "output": "verify-protocol.v1",
+      "owner": "Systems and assurance maintainers",
+      "profile": "formal-example"
+    },
+    "verify-quantum-channels": {
+      "consumes": [],
+      "output": "verify-quantum-channels.v1",
+      "owner": "Physics maintainers",
+      "profile": "worked-example"
+    },
+    "verify-quantum-error-correction": {
+      "consumes": [],
+      "output": "verify-quantum-error-correction.v1",
+      "owner": "Physics maintainers",
+      "profile": "worked-example"
+    },
+    "verify-radiative-transfer": {
+      "consumes": [],
+      "output": "verify-radiative-transfer.v1",
+      "owner": "Physics maintainers",
+      "profile": "worked-example"
+    },
+    "verify-regulation": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "verify-regulation.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "verify-relative-consistency": {
+      "consumes": [],
+      "output": "verify-relative-consistency.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "worked-example"
+    },
+    "verify-relativistic-evolution": {
+      "consumes": [],
+      "output": "verify-relativistic-evolution.v1",
+      "owner": "Physics maintainers",
+      "profile": "worked-example"
+    },
+    "verify-robust-control": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "verify-robust-control.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "verify-spacetime-extensions": {
+      "consumes": [],
+      "output": "verify-spacetime-extensions.v1",
+      "owner": "Physics maintainers",
+      "profile": "worked-example"
+    },
+    "verify-stochastic-analysis": {
+      "consumes": [],
+      "output": "verify-stochastic-analysis.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "review"
+    },
+    "verify-system-viability": {
+      "consumes": [
+        "engineering-mode"
+      ],
+      "output": "verify-system-viability.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "scientific-certificate"
+    },
+    "verify-theorem-correspondence": {
+      "consumes": [],
+      "output": "verify-theorem-correspondence.v1",
+      "owner": "Mathematics, physical and complex systems maintainers",
+      "profile": "review"
+    },
+    "verify-topological-invariants": {
+      "consumes": [],
+      "output": "verify-topological-invariants.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "worked-example"
+    },
+    "write-research-papers": {
+      "consumes": [],
+      "output": "write-research-papers.v1",
+      "owner": "Study design and publication maintainers",
+      "profile": "review"
+    }
+  },
+  "version": 1
+}

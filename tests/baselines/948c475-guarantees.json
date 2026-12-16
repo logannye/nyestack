@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "guarantees": [
+    {
+      "id": "shipped-python-lint",
+      "paths": [
+        "skills/*.py",
+        "examples/*.py",
+        ".nyestack/guarantees.json",
+        ".github/workflows/skill-evidence.yml",
+        "skills/engineering-mode/references/verification-gate.md"
+      ],
+      "skills": [
+        "enforce-lint-rules"
+      ],
+      "stages": {
+        "merge": [
+          {
+            "id": "all-shipped-python",
+            "issuer": "nyestack-base-verifier"
+          }
+        ]
+      }
+    },
+    {
+      "id": "source-coverage",
+      "paths": [
+        "skills/*",
+        "examples/*",
+        ".nyestack/*",
+        ".github/workflows/*",
+        "tests/check_composition_proofs.py",
+        "tests/test_composition*.py"
+      ],
+      "skills": [
+        "compose-guarantees",
+        "gate-integration"
+      ],
+      "stages": {
+        "merge": [
+          {
+            "id": "classified-paths",
+            "issuer": "nyestack-base-verifier"
+          },
+          {
+            "id": "lint-bytes",
+            "issuer": "nyestack-base-verifier"
+          }
+        ]
+      }
+    }
+  ]
+}
