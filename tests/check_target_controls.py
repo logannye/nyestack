@@ -25,7 +25,11 @@ def check(lean):
     path = "skills/verify-contracts/references/lean/Reserve.lean"
     expected = json.loads((ROOT / FORMAL["TARGETS"]).read_bytes())["modules"][path]["exports"]
     data = (ROOT / path).read_text()
-    alt = data[:data.index("  by_cases fits")] + "  unfold reserve\n  split <;> simp_all <;> omega\n"
+    alt = data[:data.index("  unfold reserve")] + """  by_cases fits : requested ≤ free
+  · simp [reserve, fits]
+    omega
+  · simp [reserve, fits]
+"""
     result, _ = runner.module(alt.encode(), {}, path)
     FORMAL["compare"](path, expected, result)
     print("Accepted the same statement proved by unfolding and splitting the decision")

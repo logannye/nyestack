@@ -13,6 +13,7 @@ import unicodedata
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+CAPS = run_path(str(HERE / "capabilities.py"))
 REG = run_path(str(HERE / "registry.py"))
 GATE = run_path(str(HERE / "skill_gate.py"))
 PARSER = run_path(str(HERE / "gate_arguments.py"))["GateParser"]
@@ -211,6 +212,7 @@ def details(data, name, root):
             "reference": str(ref.relative_to(root)), "sha256": file_hash(ref),
             "example": f"{name}/scripts/{stem.replace('-', '_')}.py",
         }
+    result["capability"] = CAPS["installed"](name, root)
     return result
 
 
@@ -243,32 +245,26 @@ def tool_notes(row, root):
         except SyntaxError as exc:
             raise ValueError(f"{file}:{exc.lineno} cannot parse tool. Check the installed version.") from exc
         info = {"path": file, "purpose": summary.splitlines()[0] if summary else "See the procedure in SKILL.md."}
-        if path.name == "check.py":
-            skill = row["skill"]
-            if skill in REG["SYSTEM_CHECKS"]:
-                info["example"] = ["python3", "-IB", str(root / "engineering-mode/scripts/try_specialists.py"), skill]
-            else:
-                examples = path.parent.parent / "examples"
-                info["example"] = ["python3", "-IB", str(root / "engineering-mode/scripts/science.py"), skill,
-                                   str(examples / "problem.json"), str(examples / "evidence.json")]
-        elif any(file == ext["example"] for ext in row.get("extensions", {}).values()):
-            info["example"] = ["python3", "-IB", str(path)]
-        elif (row["family"] in REG["VIEWS"]["Mathematical research and proof methods"]
-              or row["family"] in REG["VIEWS"]["Theoretical computer science"]
-              or row["family"] in REG["VIEWS"]["Physics"]):
-            # Only advertise the reviewed entry points. A partial install may lack the shared input.
-            if path.name == "example.py":
-                info["example"] = ["python3", "-IB", str(path)]
-            elif file == "plan-proof-reductions/scripts/plan.py":
-                sample = path.parent.parent / "examples/ramsey.json"
-                if sample.is_file():
-                    info["example"] = ["python3", "-IB", str(path), str(sample)]
-            elif file == "search-formal-proofs/scripts/search.py":
-                problem = root / "formalize-mathematics/examples/problem.json"
-                if problem.is_file():
-                    info["example"] = ["python3", "-IB", str(path), str(problem), "--depth", "2"]
+        cap = row["capability"]
+        info["observer"] = cap["observer"]
+        if file in cap["examples"]:
+            command = cap["examples"][file]
+            missing = set(cap["missing"] + cap["changed"])
+            if missing.isdisjoint(command[2:]) and file not in missing:
+                info["example"] = [str(root / arg) if "/" in arg else arg for arg in command]
         notes.append(info)
     return notes
+
+
+def capability_note(row):
+    cap = row["capability"]
+    note = f"{cap['output']} · {cap['observer']} · {cap['authority']} · excludes {cap['excludes']}"
+    if cap["formal"]:
+        note += " · replay " + ", ".join(cap["formal"])
+    for key in ("missing", "changed", "missing_tools"):
+        if cap[key]:
+            note += f" · {key} " + ", ".join(cap[key])
+    return note
 
 
 def open_guide(data, name, root=ROOT):
@@ -278,7 +274,7 @@ def open_guide(data, name, root=ROOT):
     if digest != row["guide_sha256"]:
         raise ValueError(f"{name} changed during inspection. Reopen the installed guide.")
     lines = [f"Guide  {root / row['guide']}", f"SHA-256  {digest}", "", body.rstrip(), "",
-             f"Return  {row['evidence']}"]
+             f"Return  {row['evidence']}", "Scope  " + capability_note(row)]
     if name == "engineering-mode":
         return "\n".join(lines)
     lines.append(f"Revisit  {row['reopen']}")
@@ -375,6 +371,7 @@ def human(result):
         for fact, ext in row.get("extensions", {}).items():
             if fact in result["facts"]:
                 print(f"   Read  {ext['reference']}  [--fact {fact}]")
+        print("   Scope     " + capability_note(row))
         if row.get("reopen"):
             print(f"   Revisit   {row['reopen']}")
     if result["inspect"]:

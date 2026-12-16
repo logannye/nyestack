@@ -6,6 +6,7 @@ from hashlib import sha256
 from graphlib import CycleError, TopologicalSorter
 import json
 from pathlib import Path
+from runpy import run_path
 import re
 
 
@@ -272,8 +273,11 @@ def main():
                                  f"with {RECHECK.removesuffix('check')}generate and rerun {RECHECK}")
             path.write_bytes(content.encode())
             print(f"Updated {path.name}")
+        caps = run_path(str(Path(__file__).with_name("capabilities.py")))
+        index_sha = caps["build"](ROOT.parent, opts.command)
+        print(f"Reconciled capability index {index_sha}")
         print(f"Checked {len(data['decisions'])} specialist decisions. Registry SHA-256 {fingerprint}")
-    except (ValueError, OSError, RecursionError) as exc:
+    except (ValueError, OSError, KeyError, TypeError, RecursionError) as exc:
         parser.exit(2, f"{exc}\n")
 
 

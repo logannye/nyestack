@@ -41,11 +41,6 @@ jobs:
             test "$(git rev-parse HEAD^1)" = "$BASE_SHA"
             test "$(git rev-parse HEAD^2)" = "$HEAD_SHA"
             authority="$BASE_SHA"
-            # One shadow deployment before the parent ships the verifier.
-            if [[ "$BASE_SHA" == c5f6d136503ebf6986e44ca03e06ee87c607ab5c ]]; then
-              echo 'Initial shadow run. No protected target status is required on this parent.'
-              authority="$GITHUB_SHA"
-            fi
           fi
           controller=$(mktemp -d "$RUNNER_TEMP/controller.XXXXXX")
           git archive "$authority" skills | tar -x -C "$controller"
@@ -62,6 +57,7 @@ jobs:
           tar --zstd -xf lean.tar.zst
           chmod 755 "$tools"
           chmod 644 tla2tools.jar
+          echo "TRUSTED_PARENT=$authority" >> "$GITHUB_ENV"
           echo "CONTROLLER=$controller" >> "$GITHUB_ENV"
           echo "PINNED=$tools" >> "$GITHUB_ENV"
           echo "Checked out $GITHUB_SHA with controller $authority"

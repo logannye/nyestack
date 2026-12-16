@@ -85,6 +85,8 @@ Use the consuming repository's native compiler, linter, dependency checks and te
 
 ## Handoff for a NyeStack PR
 
+Check the [capability declarations and generated coverage](capabilities.md) for changes to tools, resources, controls or supported claims. Protected changes require a separate successor decision. A successful inventory establishes classification only. Verify the [actual targets and controls](target-replay.md) before relying on them.
+
 The protected target's policy selects skills from the actual Git delta, including changes the worker did not predict. The final PR head needs a Git trailer for each required skill when a rule matched. Self-reported evidence is attributable to its author. The verifier independently reads candidate objects and executes its **own** checks. For this repository its checks include the candidate README catalog, full specialist index and a bounded Python AST lint pass over changed files matched by the shipped source policy. The protected check reads the candidate as Git objects. It does not import or run candidate code. Other configured source formats require a handoff. Use their language-native linter or architecture check and describe remaining gaps.
 
 Use a trusted checkout of the target branch as the authority. If it differs from your working checkout, the commands below still inspect the working repository for its staged change. Update the trusted checkout to the actual target revision before use.
