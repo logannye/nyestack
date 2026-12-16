@@ -4,6 +4,12 @@ on:
   pull_request:
   push:
     paths:
+      - 'tests/check_target_controls.py'
+      - '**/*.lean'
+      - '**/*.cfg'
+      - '**/*.tla'
+      - 'skills/engineering-mode/scripts/formal.py'
+      - 'skills/engineering-mode/references/formal-targets.json'
       - 'skills/build-with-system-one/**'
       - 'tests/check_system_one_proofs.py'
       - 'tests/test_system_one_proofs.py'
@@ -111,6 +117,8 @@ jobs:
             test "$(git rev-parse HEAD^2)" = "$HEAD_SHA"
             # Include removals and both sides of moves. An error cannot certify an unchanged tree.
             if git diff --quiet --no-ext-diff --no-renames "$BASE_SHA" "$GITHUB_SHA" -- \
+                '*.lean' '*.cfg' '*.tla' tests/check_target_controls.py skills/engineering-mode/scripts/formal.py \
+                skills/engineering-mode/references/formal-targets.json \
                 skills/build-with-system-one tests/check_system_one_proofs.py tests/test_system_one_proofs.py \
                 tests/test_system_one_enrollment.py \
                 skills/verify-incremental-computation tests/check_replay.py \
@@ -198,3 +206,4 @@ jobs:
           python3 -B tests/check_section_proof.py --lean "$lean"
           python3 -B tests/check_conjectures.py --lean "$lean"
           python3 -B tests/check_physics_limits.py --lean "$lean"
+          python3 -IB tests/check_target_controls.py --lean "$lean"

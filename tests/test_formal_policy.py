@@ -62,6 +62,10 @@ class FormalPolicyTests(unittest.TestCase):
     def test_scope_distinguishes_real_formal_inputs(self):
         """Deleting or editing any published input selects the proofs; a near-match outside the skill does not."""
         cases = [("skills/verify-contracts/examples/Proof.lean", False, True),
+                 ("skills/new-family/references/Proof.lean", False, True),
+                 ("unregistered/Other.tla", True, True),
+                 ("skills/new-family/references/settings.cfg", True, True),
+                 ("skills/new-family/references/Proof.lean.md", False, False),
                  ("skills/build-with-system-one/formal/Policy.lean", True, True),
                  ("skills/build-with-system-one/formal/Delivery.tla", False, True),
                  ("skills/build-with-system-one/formal/Delivery.cfg", True, True),
