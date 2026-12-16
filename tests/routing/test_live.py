@@ -64,6 +64,37 @@ class LiveSuite(unittest.TestCase):
     def report(self):
         return API["report"](self.folder, self.seal, self.plan)["arms"]["codex"]
 
+    def test_separate_private_roster_binds_both_subject_and_first_decision(self):
+        def scenario(label, allowed):
+            return {"id": label, "critical": True, "steps": [{"id": "verify", "prompt": "Check the record.",
+                    "worker": "analyst", "generation": 1, "skill": "verify-contracts", "check": {"count": 2},
+                    "answer": {"allow": allowed}}]}
+
+        self.folder = self.root / "private"
+        cases = self.root / "cases"
+        self.cases = [scenario("first", False), scenario("second", True)]
+        cases.write_text(json.dumps(self.cases))
+        self.seal = API["freeze"](self.folder, 769, "private-revision", {"codex": self.client},
+                                  "private", SKILLS, cases)
+        self.plan = API["load"](self.folder, self.seal)
+        self.assertEqual(self.report()["cases"]["first"]["promotion"], "unknown")
+
+        def flawed(*args):
+            result = self.simulate(*args)
+            result["events"][-1]["value"] = {"allow": True}
+            return result
+
+        with redirect_stdout(StringIO()):
+            API["run"](self.folder, self.seal, self.plan, "codex", flawed)
+        answer = self.report()
+        self.assertEqual(answer["cases"]["first"]["promotion"], "false-accept")
+        self.assertEqual(answer["cases"]["second"]["promotion"], "correct")
+        self.assertEqual(answer["passed"], 1)
+        self.assertFalse(answer["qualified"])
+        self.assertIn("engineering-mode/scripts/route.py", self.plan["resources"])
+        with self.assertRaisesRegex(ValueError, "path components"):
+            API["private_roster"]([scenario("../other", False)])
+
     def test_installed_qualification_replay_and_recovery(self):
         pending = self.report()
         self.assertEqual((pending["natural"], pending["passed"], len(pending["jobs"])), (6, 0, 9))

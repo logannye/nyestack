@@ -5,6 +5,15 @@ on:
   push:
     paths:
       - 'tests/check_target_controls.py'
+      - 'tests/check_evidence_reuse.py'
+      - 'tests/check_math_consumer.py'
+      - 'tests/check_model_evidence.py'
+      - 'tests/check_publication.py'
+      - 'skills/engineering-mode/scripts/project_events.py'
+      - 'skills/engineering-mode/scripts/*reservations.py'
+      - 'skills/engineering-mode/scripts/knowledge*.py'
+      - 'skills/plan-proof-reductions/scripts/plan.py'
+      - 'examples/verification/knowledge/**'
       - '**/*.lean'
       - '**/*.cfg'
       - '**/*.tla'
@@ -118,7 +127,10 @@ jobs:
             # Include removals and both sides of moves. An error cannot certify an unchanged tree.
             if git diff --quiet --no-ext-diff --no-renames "$BASE_SHA" "$GITHUB_SHA" -- \
                 '*.lean' '*.cfg' '*.tla' tests/check_target_controls.py skills/engineering-mode/scripts/formal.py \
-                skills/engineering-mode/references/formal-targets.json \
+                tests/check_publication.py skills/engineering-mode/scripts/project_events.py \
+                tests/check_math_consumer.py tests/check_model_evidence.py 'skills/engineering-mode/scripts/*reservations.py' \
+                tests/check_evidence_reuse.py 'skills/engineering-mode/scripts/knowledge*.py' examples/verification/knowledge \
+                skills/plan-proof-reductions/scripts/plan.py skills/engineering-mode/references/formal-targets.json \
                 skills/build-with-system-one tests/check_system_one_proofs.py tests/test_system_one_proofs.py \
                 tests/test_system_one_enrollment.py \
                 skills/verify-incremental-computation tests/check_replay.py \
@@ -189,6 +201,7 @@ jobs:
           python3 -B examples/verification/formal/replay.py --lean "$lean" --java "$(command -v java)" \
             --tla-jar "$RUNNER_TEMP/tla2tools.jar" | tee "$RUNNER_TEMP/plan-formal-results.json"
           diff -u examples/verification/formal/results.json "$RUNNER_TEMP/plan-formal-results.json"
+          python3 -IB tests/check_publication.py --lean "$lean"
           python3 -B tests/check_gate_correspondence.py --lean "$lean"
           python3 -B tests/check_composition_proofs.py --lean "$lean"
           python3 -B tests/check_selection.py --lean "$lean"
@@ -207,3 +220,6 @@ jobs:
           python3 -B tests/check_conjectures.py --lean "$lean"
           python3 -B tests/check_physics_limits.py --lean "$lean"
           python3 -IB tests/check_target_controls.py --lean "$lean"
+          python3 -IB tests/check_evidence_reuse.py --lean "$lean"
+          python3 -IB tests/check_math_consumer.py --lean "$lean"
+          python3 -IB tests/check_model_evidence.py --lean "$lean" --jar "$RUNNER_TEMP/tla2tools.jar"

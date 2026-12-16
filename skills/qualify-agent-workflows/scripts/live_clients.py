@@ -36,7 +36,8 @@ def command(client, path):
     bridge = [sys.executable, "-IB", str(BRIDGE), str(path)]
     if client["name"] == "codex":
         cfg = "mcp_servers.trial={command=" + json.dumps(bridge[0]) + ",args=" + json.dumps(bridge[1:]) + ",required=true}"
-        off = ("shell_tool", "unified_exec", "multi_agent", "apps", "plugins", "view_image")
+        off = ("shell_tool", "unified_exec", "multi_agent", "multi_agent_v2", "apps", "plugins",
+               "view_image", "image_generation", "browser_use", "in_app_browser")
         return [client["exe"], "exec", "--ephemeral", "--ignore-user-config", "--skip-git-repo-check",
                 "--json", "--sandbox", "read-only", "--model", client["model"],
                 *[arg for k in off for arg in ("--disable", k)], "-c", 'web_search="disabled"',

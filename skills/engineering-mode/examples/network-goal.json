@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "mode": "network",
+  "checks": {
+    "history": {
+      "skill": "model-agent-interactions",
+      "problem_sha256": "b9fb776cfa648bf1cd491a4680095844d0bc713126edcfd750c0be4d5d96cb6d"
+    },
+    "route": {
+      "skill": "analyze-interaction-networks",
+      "problem_sha256": "d4e63ca1c7900fcb3e1a050ddeb422882c7e48c1565099a32edd6293c69a694a"
+    },
+    "count": {
+      "skill": "verify-coarse-graining",
+      "problem_sha256": "98c74b2cc9e2138170066b57c5359fc0d6fa44c2eaa2c8dd9112e0d696aeaa1b"
+    },
+    "view": {
+      "skill": "verify-coarse-graining",
+      "problem_sha256": "ba9b4502674d453fb971549e0a63980aab64b814b7e3f4376d409f45af1bb708"
+    },
+    "adjacent": {
+      "skill": "analyze-collective-dynamics",
+      "problem_sha256": "3b6e508cd45ad0f4740e0666d221b83c7e59328c3fd560f2e09bdb93f1bd8e15"
+    },
+    "alternating": {
+      "skill": "analyze-collective-dynamics",
+      "problem_sha256": "9ab9b47f4a60efbb068ec79538cb9cbbb021a504a724fd8f4264440e8f1b7191"
+    }
+  },
+  "relations": [
+    {
+      "kind": "event",
+      "from": "view",
+      "to": "adjacent"
+    },
+    {
+      "kind": "event",
+      "from": "view",
+      "to": "alternating"
+    }
+  ]
+}

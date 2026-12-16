@@ -157,3 +157,48 @@ def evaluate(rule, facts):
         raise ValueError(f"facts: producer {producer} {unit} outside consumer {consumer} {unit}. "
                          "Keep both endpoints inside the inclusive consumer interval.")
     return {"producer": producer, "consumer": consumer, "unit": unit}
+
+
+def observation_key(key, where):
+    _fields(key, ("subject_sha256", "inputs_sha256", "window", "metric", "unit"), where)
+    for field in ("subject_sha256", "inputs_sha256"):
+        if type(key[field]) is not str or not re.fullmatch("[0-9a-f]{64}", key[field]):
+            raise ValueError(f"{where}.{field}: bind the exact subject and input hashes")
+    for field in ("unit", "metric"):
+        _token(key[field], where + "." + field)
+    window = key["window"]
+    _fields(window, ("start", "end"), where + ".window")
+    if _quantity(window["start"], where + ".start") >= _quantity(window["end"], where + ".end"):
+        raise ValueError(f"{where}.window: provide a nonempty half-open interval in UTC seconds")
+
+
+def scale(key, unit, relation):
+    if relation in ("equal", "subset") and key["unit"] == unit:
+        return 1
+    if relation == "ms-to-us" and (key["unit"], unit) == ("ms", "us"):
+        return 1000
+    raise ValueError("NYE-LINK-01: use identical units or the registered exact ms-to-us translation")
+
+
+def bind(rule, key, provider_key, bounds, relation, copy=None):
+    """Interpret the consumer requirement over the actual validated provider endpoints."""
+    observation_key(key, "need")
+    observation_key(provider_key, "observation")
+    if provider_key != key:
+        raise ValueError("NYE-LINK-01: subject, inputs, window, metric or unit differ. Remeasure this scope.")
+    validate(rule)
+    if rule["kind"] != "interval" or type(bounds) is not list or len(bounds) != 2:
+        raise ValueError("NYE-LINK-01: provide both provider endpoints and the consumer interval")
+    _bounds({"min": bounds[0], "max": bounds[1]}, "provider")
+    multiplier = scale(key, rule["unit"], relation)
+    validated = evaluate(rule, {"unit": rule["unit"], "min": bounds[0] * multiplier,
+                                "max": bounds[1] * multiplier})
+    if copy is not None:
+        repeated = evaluate(rule, copy)["producer"]
+        if relation == "subset":
+            compatible = repeated[0] <= validated["producer"][0] and validated["producer"][1] <= repeated[1]
+        else:
+            compatible = repeated == validated["producer"]
+        if not compatible:
+            raise ValueError("NYE-LINK-01: the copy loses provider values. Use the direct observation reference.")
+    return {**validated, "relation": relation, "scale": multiplier, "key": {**key, "unit": rule["unit"]}}

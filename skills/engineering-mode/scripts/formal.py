@@ -86,6 +86,7 @@ def inventory(files, targets):
           "restore the reviewed inspection program")
     actual = {key for key in files if key.endswith(FORMAL)}
     registered = {OBSERVER}
+    helpers = []
     for path, entry in targets["modules"].items():
         GATE["fields"](entry, ("exports", "imports"), path)
         check(path.endswith(".lean") and path != OBSERVER and entry["exports"], path, "register named exports")
@@ -93,8 +94,8 @@ def inventory(files, targets):
         for name, ref in entry["imports"].items():
             GATE["fields"](ref, ("path", "sha256"), path)
             check(re.fullmatch("[A-Z][A-Za-z0-9_]*", name) and name not in ("Spec", "Init", "Lean", "Std")
-                  and ref["path"].endswith("/" + name + ".lean") and ref["path"] in files
-                  and digest(files[ref["path"]]) == ref["sha256"], path, f"resolve the imported helper {name}")
+                  and ref["path"].endswith("/" + name + ".lean"), path, f"resolve the imported helper {name} at {ref['path']}")
+            helpers.append((path, ref))
             registered.add(ref["path"])
         for name, rule in entry["exports"].items():
             GATE["fields"](rule, ("kind", "shape", "axioms"), name)
@@ -113,6 +114,9 @@ def inventory(files, targets):
               "supply the expected state count or registered counterexample")
         registered.update((cfg, model))
     check(not (registered ^ actual), TARGETS, f"classify every missing or extra input {sorted(registered ^ actual)}")
+    for path, ref in helpers:
+        check(digest(files[ref["path"]]) == ref["sha256"], ref["path"],
+              f"restore the reviewed import used by {path} or review a new dependency")
     return sorted(registered)
 
 

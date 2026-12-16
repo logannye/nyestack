@@ -274,6 +274,104 @@ def network(plan, evidence):
     return report
 
 
+def triangle(checks, reports):
+    """Derive the original three-cycle claims without trusting an encoding supplied by the solver."""
+    edges = ((1, 2), (2, 3), (1, 3))
+    colors = [clause for a, b in edges for clause in ([a, b], [-a, -b])]
+    select = [[-a, -b] for a, b in edges] + [[1, 2, 3]]
+    relaxation = [[int(i in edge) for i in (1, 2, 3)] for edge in edges]
+    expected = {
+        "selection": ("solve-constraints", {"variables": 3, "clauses": select, "claim": "sat"}),
+        "exclusion": ("solve-constraints", {"variables": 3, "clauses": colors, "claim": "unsat"}),
+        "coverage": ("verify-exhaustive-search", {"variables": 3, "clauses": colors, "claim": "unsat"}),
+        "relaxation": ("certify-optimization", {"A": relaxation, "b": [1] * 3, "c": [1] * 3,
+                                                "claim": {"optimum": "3/2"}})}
+    for name, (skill, problem) in expected.items():
+        if checks[name]["skill"] != skill or system_digest(problem) != system_digest(checks[name]["problem"]):
+            return {"status": "unresolved", "reason": f"Rebuild {name} from the three edges of the triangle."}
+    # Independent truth table on graph edges, including the empty and all-selected assignments.
+    independent, proper = [], []
+    for word in range(8):
+        chosen = {vertex for vertex in (1, 2, 3) if word & 1 << (vertex - 1)}
+        if chosen and all(not chosen.issuperset(pair) for pair in edges):
+            independent.append(word)
+        if all(len(chosen.intersection(pair)) == 1 for pair in edges):
+            proper.append(word)
+    picked = sum(bit << i for i, bit in enumerate(reports["selection"]["details"]["assignment"]))
+    coverage = reports["coverage"]["details"]
+    if (picked not in independent or coverage["cases"] != 8 or coverage["count"] != len(proper)
+            or proper or reports["relaxation"]["details"]["optimum"] != "3/2"):
+        return {"status": "refuted", "reason": "Reconcile the checked assignment, graph counts and relaxation."}
+    return {"status": "verified", "cases": 8, "nonempty_independent_sets": len(independent),
+            "proper_two_colorings": len(proper), "lp_optimum": "3/2", "domain": "one three-cycle"}
+
+
+def consume(mode, plan, report, goal):
+    """Select the facts needed for one protected question. Preserve unrelated local outcomes."""
+    fields(goal, "goal", "version", "mode", "checks", "relations")
+    integer(goal["version"], "goal.version", 1, 1)
+    if mode not in ("network", "loop", "bundle") or goal["mode"] != mode:
+        raise ValueError("goal.mode: freeze the same bundle, network or loop mode as the checker")
+    approved = goal["checks"]
+    if type(approved) is not dict or not 1 <= len(approved) <= 32:
+        raise ValueError("goal.checks: supply 1 to 32 independently pinned questions")
+    actual = {row["id"]: row for row in plan["checks"]}
+    reports = report["checks"]
+    open_checks = []
+    matched = {}
+    for name, pin in approved.items():
+        fields(pin, name, "skill", "problem_sha256")
+        if (not re.fullmatch("[a-z][a-z0-9-]{0,63}", name) or type(pin["skill"]) is not str or pin["skill"] not in KINDS
+                or type(pin["problem_sha256"]) is not str or not re.fullmatch("[0-9a-f]{64}", pin["problem_sha256"])):
+            raise ValueError(f"{name}: choose a registered checker and canonical SHA-256 of the original question")
+        if name not in actual:
+            open_checks.append(f"{name}: missing result. Replay the pinned problem.")
+            continue
+        row = actual[name]
+        problem = row["problem"] if mode == "bundle" else {"system": plan["system"], "claim": row["claim"]}
+        if row["skill"] != pin["skill"] or system_digest(problem) != pin["problem_sha256"]:
+            open_checks.append(f"{name}: problem or checker differs. Replay the original question.")
+        elif reports[name]["status"] != "verified":
+            open_checks.append(f"{name}: {reports[name]['status']}. Resolve the original check.")
+        else:
+            matched[name] = pin
+    relations = []
+    seen = set()
+    for i, need in enumerate(array(goal["relations"], "goal.relations", 0, 32)):
+        path = f"goal.relations[{i}]"
+        kind = need.get("kind") if isinstance(need, dict) else None
+        if kind == "triangle" and mode == "bundle":
+            fields(need, path, "kind")
+            names = {"selection", "coverage", "exclusion", "relaxation"}
+        elif (kind, mode) in (("event", "network"), ("same-input", "bundle")):
+            fields(need, path, "kind", "from", "to")
+            a, b = need["from"], need["to"]
+            if not all(isinstance(n, str) for n in (a, b)) or a == b:
+                raise ValueError(f"{path}: supply two different question IDs")
+            names = {a, b}
+        else:
+            raise ValueError(f"{path}: require a registered transfer for this mode. No universal lifting is installed")
+        if system_digest(need) in seen or not names <= approved.keys():
+            raise ValueError(f"{path}: declare each relation once and pin all endpoints in the consumer goal")
+        seen.add(system_digest(need))
+        if not names <= matched.keys():
+            result = {"status": "unresolved", "reason": f"Verify endpoints {sorted(names - matched.keys())} first."}
+        elif kind == "triangle":
+            result = triangle(actual, reports)
+        elif kind == "same-input":
+            same = matched[a]["problem_sha256"] == matched[b]["problem_sha256"]
+            result = {"status": "verified"} if same else {"status": "unresolved", "reason": "Restore identical problems."}
+        else:
+            result = next((row for row in report.get("transfers", []) if row["reduction"] == a and row["outcome"] == b),
+                          {"status": "unresolved", "reason": f"Replay the required event transfer {a} to {b}."})
+        relations.append({"need": need, "result": result})
+        if result["status"] != "verified":
+            open_checks.append(f"{path}: {result['reason']}")
+    return {"skill": mode, "status": "unresolved" if open_checks else "verified", "scope": "pinned checks and relations",
+            "verified_inputs": matched, "relations": relations, "local": report,
+            "unresolved": ["NYE-SCOPE-01 " + issue for issue in open_checks]}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("skill", choices=[*KINDS, "bundle", "loop", "network", "resilience", "adaptation", "organization"])
@@ -281,7 +379,15 @@ def main():
     parser.add_argument("evidence", type=Path, help="witness or evidence by check ID (JSON)")
     parser.add_argument("--expect", action="append", help="require this independently saved problem SHA-256")
     parser.add_argument("--expect-evidence", action="append", help="require this independently saved evidence SHA-256")
+    parser.add_argument("--goal", type=Path, action="append", help="controller-owned consumer question and links")
+    parser.add_argument("--expect-goal", action="append", help="required independently saved SHA-256 for --goal")
     args = parser.parse_args()
+    if args.goal or args.expect_goal:
+        if len(args.goal or []) != 1 or len(args.expect_goal or []) != 1:
+            parser.error("pin exactly one --goal with one --expect-goal")
+        goal, goal_hash = read(args.goal[0])
+        if goal_hash != args.expect_goal[0]:
+            raise ValueError("goal digest changed. Restore the controller's original question")
     for flag, pins in (("--expect", args.expect), ("--expect-evidence", args.expect_evidence)):
         if pins and len(pins) > 1:
             parser.error(f"repeated {flag} would replace a trusted digest. Supply one pin and rerun")
@@ -303,6 +409,8 @@ def main():
         result = bundle(problem, evidence)
     else:
         result = replay(args.skill, problem, evidence)
+    if args.goal:
+        result = dict(consume(args.skill, problem, result, goal), goal_sha256=goal_hash)
     result.update(version=1, problem_sha256=problem_hash, evidence_sha256=evidence_hash,
                   runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
     print(json.dumps(result, allow_nan=False))

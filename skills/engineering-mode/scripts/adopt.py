@@ -10,6 +10,7 @@ import hashlib
 import os
 from pathlib import Path
 import re
+from runpy import run_path
 import stat
 import sys
 import tempfile
@@ -165,7 +166,9 @@ def apply(changes):
 
 def main():
     """Preview by default, distinguish drift from invalid configuration, and touch files only on explicit apply/remove."""
-    parser = argparse.ArgumentParser(description=__doc__)
+    if sys.argv[1:2] == ["project"]:
+        return run_path(str(Path(__file__).resolve().with_name("destination.py")))["main"](sys.argv[2:])
+    parser = argparse.ArgumentParser(description=__doc__, epilog="Use adopt.py project --help for destination controls.")
     parser.add_argument("action", choices=("preview", "apply", "check", "remove"), default="preview", nargs="?")
     parser.add_argument("--codex-only", action="store_true", help="manage only AGENTS.md and an active Codex override")
     location = parser.add_mutually_exclusive_group(required=True)

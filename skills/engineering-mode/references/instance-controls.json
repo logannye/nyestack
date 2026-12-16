@@ -1,0 +1,3434 @@
+{
+  "analyze-automata-and-words": {
+    "expected": [
+      "a",
+      null
+    ],
+    "instances": {
+      "inputs": [
+        [
+          {
+            "a": [
+              0,
+              0
+            ]
+          },
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          {
+            "b": [
+              1,
+              0
+            ]
+          },
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "operation": "shortest_reset",
+      "revision": "575aec29d1ead16ed6af57c1f623e40766cc0e070bc257a982889cfa847a667f",
+      "skill": "analyze-automata-and-words",
+      "version": 1
+    }
+  },
+  "analyze-definability": {
+    "expected": [
+      true,
+      false
+    ],
+    "instances": {
+      "inputs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "operation": "adjacent",
+      "revision": "7868936c5185f5028cbcd73d111163e446a092143c79b14289a70f75053027ea",
+      "skill": "analyze-definability",
+      "version": 1
+    }
+  },
+  "analyze-geometric-fibers": {
+    "expected": [
+      {
+        "geometric_distinct": 2,
+        "p": 5,
+        "rational": [
+          2,
+          3
+        ],
+        "repeated": [],
+        "t": 4
+      },
+      {
+        "geometric_distinct": 1,
+        "p": 2,
+        "rational": [
+          1
+        ],
+        "repeated": [
+          1
+        ],
+        "t": 1
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          5,
+          4
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "operation": "fiber",
+      "revision": "5f607fa913ce20325b8f92b21b6a65c7b83df1cbf997ee4b408a0c70acc6f8f0",
+      "skill": "analyze-geometric-fibers",
+      "version": 1
+    }
+  },
+  "analyze-local-global-obstructions": {
+    "expected": [
+      [
+        1,
+        3,
+        5,
+        7
+      ],
+      []
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            1
+          ],
+          8
+        ],
+        [
+          [
+            2
+          ],
+          5
+        ]
+      ],
+      "operation": "roots",
+      "revision": "38b174738eba74442a9aec12218e3f1b2cfbba36390ef0990d99959037e515c0",
+      "skill": "analyze-local-global-obstructions",
+      "version": 1
+    }
+  },
+  "analyze-minimal-counterexamples": {
+    "expected": [
+      true,
+      false
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            0,
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      ],
+      "operation": "graceful",
+      "revision": "3c2d859bb13078af6edc286c38b16259235ec0325203982a94cc82cd6a766dc0",
+      "skill": "analyze-minimal-counterexamples",
+      "version": 1
+    }
+  },
+  "analyze-open-quantum-dynamics": {
+    "expected": [
+      {
+        "coherences": [
+          "1",
+          "1"
+        ],
+        "constant_rate_fit": true,
+        "cp_divisible_samples": true,
+        "reset_x": "1",
+        "revival": false
+      },
+      {
+        "coherences": [
+          "0",
+          "1"
+        ],
+        "constant_rate_fit": false,
+        "cp_divisible_samples": false,
+        "reset_x": "0",
+        "revival": true
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            {
+              "$rational": "1/2"
+            },
+            0,
+            0,
+            {
+              "$rational": "1/2"
+            }
+          ]
+        ]
+      ],
+      "operation": "two_kicks",
+      "revision": "fde12b0d2702978c98f2048242b25cc44b0dbddd86d676ea732d831667f79748",
+      "skill": "analyze-open-quantum-dynamics",
+      "version": 1
+    }
+  },
+  "analyze-orbits-and-recurrence": {
+    "expected": [
+      {
+        "cycle": [
+          0
+        ],
+        "start": 1,
+        "transient": [
+          1,
+          2,
+          4
+        ]
+      },
+      {
+        "cycle": [
+          1,
+          2,
+          4,
+          3
+        ],
+        "start": 1,
+        "transient": []
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          8,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "operation": "orbit",
+      "revision": "ff40549ae73d15e66fe114fb62e563372bec4255dd90945582aad69a47ec3b02",
+      "skill": "analyze-orbits-and-recurrence",
+      "version": 1
+    }
+  },
+  "analyze-scattering-amplitudes": {
+    "expected": [
+      {
+        "intensity": [
+          "4/9",
+          "1",
+          "4/5"
+        ],
+        "pole_imaginary_part": "-1",
+        "pole_inside_closed_disk": false
+      },
+      {
+        "intensity": [
+          "9/49",
+          "1/4",
+          "9/37"
+        ],
+        "pole_imaginary_part": "-2",
+        "pole_inside_closed_disk": false
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          1,
+          {
+            "$rational": "1/2"
+          }
+        ],
+        [
+          2,
+          {
+            "$rational": "1/3"
+          }
+        ]
+      ],
+      "operation": "cusp",
+      "revision": "a9ef8d00e22ce87d44aef3cfb276309a4652cc8296f4c196f48bb5edb23f8988",
+      "skill": "analyze-scattering-amplitudes",
+      "version": 1
+    }
+  },
+  "audit-proof-barriers": {
+    "expected": [
+      {
+        "per_oracle": true,
+        "strategies": [
+          {
+            "failures": [
+              "11"
+            ],
+            "query": 0,
+            "reply": "00"
+          },
+          {
+            "failures": [],
+            "query": 0,
+            "reply": "01"
+          },
+          {
+            "failures": [
+              "00",
+              "11"
+            ],
+            "query": 0,
+            "reply": "10"
+          },
+          {
+            "failures": [
+              "00"
+            ],
+            "query": 0,
+            "reply": "11"
+          },
+          {
+            "failures": [
+              "11"
+            ],
+            "query": 1,
+            "reply": "00"
+          },
+          {
+            "failures": [],
+            "query": 1,
+            "reply": "01"
+          },
+          {
+            "failures": [
+              "00",
+              "11"
+            ],
+            "query": 1,
+            "reply": "10"
+          },
+          {
+            "failures": [
+              "00"
+            ],
+            "query": 1,
+            "reply": "11"
+          }
+        ],
+        "uniform": true
+      },
+      {
+        "per_oracle": true,
+        "strategies": [
+          {
+            "failures": [
+              "01"
+            ],
+            "query": 0,
+            "reply": "00"
+          },
+          {
+            "failures": [
+              "01"
+            ],
+            "query": 0,
+            "reply": "01"
+          },
+          {
+            "failures": [
+              "00"
+            ],
+            "query": 0,
+            "reply": "10"
+          },
+          {
+            "failures": [
+              "00"
+            ],
+            "query": 0,
+            "reply": "11"
+          },
+          {
+            "failures": [
+              "01"
+            ],
+            "query": 1,
+            "reply": "00"
+          },
+          {
+            "failures": [],
+            "query": 1,
+            "reply": "01"
+          },
+          {
+            "failures": [
+              "00",
+              "01"
+            ],
+            "query": 1,
+            "reply": "10"
+          },
+          {
+            "failures": [
+              "00"
+            ],
+            "query": 1,
+            "reply": "11"
+          }
+        ],
+        "uniform": true
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            "00",
+            "11"
+          ]
+        ],
+        [
+          [
+            "00",
+            "01"
+          ]
+        ]
+      ],
+      "operation": "audit",
+      "revision": "e3aa4757519bb311c567b84fb63d445960ec2d03a135caf8a3e437b3f1279910",
+      "skill": "audit-proof-barriers",
+      "version": 1
+    }
+  },
+  "audit-quantum-symmetries": {
+    "expected": [
+      {
+        "cubic": {
+          "000": 0,
+          "001": 4,
+          "011": 0,
+          "111": 16
+        },
+        "linear": [
+          0,
+          4
+        ],
+        "local_cancellation": false
+      },
+      {
+        "cubic": {
+          "000": 1,
+          "001": 2,
+          "011": 4,
+          "111": 8
+        },
+        "linear": [
+          1,
+          2
+        ],
+        "local_cancellation": false
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            [
+              "L",
+              1,
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              "L",
+              1,
+              [
+                -1,
+                2
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "L",
+              1,
+              [
+                1,
+                2
+              ]
+            ]
+          ]
+        ]
+      ],
+      "operation": "coefficients",
+      "revision": "5134864dd1306c916edbe6ee06028c3f6afdbf5330d80bf06c9ec0a5c74e797a",
+      "skill": "audit-quantum-symmetries",
+      "version": 1
+    }
+  },
+  "audit-sieve-arguments": {
+    "expected": [
+      {
+        "primes": 6,
+        "survivors": 6,
+        "truncations": [
+          20,
+          -4,
+          7,
+          6,
+          6
+        ],
+        "upper": 30
+      },
+      {
+        "primes": 8,
+        "survivors": 8,
+        "truncations": [
+          30,
+          -5,
+          9,
+          8,
+          8
+        ],
+        "upper": 40
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          30
+        ],
+        [
+          40
+        ]
+      ],
+      "operation": "report",
+      "revision": "7539676186d018808f90ea2c02a1bc95bf42e8440292b71167d536f0547d8ea4",
+      "skill": "audit-sieve-arguments",
+      "version": 1
+    }
+  },
+  "bound-arithmetic-sums": {
+    "expected": [
+      {
+        "bound": 2,
+        "error": -2,
+        "length": 4,
+        "main": 8,
+        "modulus": 3,
+        "total": 6
+      },
+      {
+        "bound": 2,
+        "error": 0,
+        "length": 6,
+        "main": 12,
+        "modulus": 3,
+        "total": 12
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          4,
+          3
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "operation": "estimate",
+      "revision": "d5151ca4d7f6ad3676775a2cd6adabbb7dd54324dae80a7bd6b0ee9beb12e3c5",
+      "skill": "bound-arithmetic-sums",
+      "version": 1
+    }
+  },
+  "bound-diophantine-approximation": {
+    "expected": [
+      1,
+      0
+    ],
+    "instances": {
+      "inputs": [
+        [
+          3,
+          2,
+          2
+        ],
+        [
+          2,
+          1,
+          4
+        ]
+      ],
+      "operation": "norm",
+      "revision": "29d7dd227da5900939c9fb4b10a3e0f627c7fa5fdf42710470008eee8fb70343",
+      "skill": "bound-diophantine-approximation",
+      "version": 1
+    }
+  },
+  "bound-inverse-problems": {
+    "expected": [
+      [
+        [
+          {
+            "$rational": "1"
+          },
+          [
+            {
+              "$rational": "0"
+            },
+            {
+              "$rational": "1"
+            }
+          ]
+        ],
+        [
+          {
+            "$rational": "1"
+          },
+          [
+            {
+              "$rational": "1"
+            },
+            {
+              "$rational": "0"
+            }
+          ]
+        ]
+      ],
+      [
+        [
+          {
+            "$rational": "0"
+          },
+          [
+            {
+              "$rational": "0"
+            },
+            {
+              "$rational": "0"
+            }
+          ]
+        ],
+        [
+          {
+            "$rational": "2"
+          },
+          [
+            {
+              "$rational": "1"
+            },
+            {
+              "$rational": "1"
+            }
+          ]
+        ]
+      ]
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            1,
+            1
+          ],
+          1,
+          0,
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          1,
+          1,
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "operation": "bounds",
+      "revision": "13880843d1c1d007e730bb6d3c7e13622819f3e602cbdf63eb92d8df247dca30",
+      "skill": "bound-inverse-problems",
+      "version": 1
+    }
+  },
+  "bound-many-body-truncation": {
+    "expected": [
+      {
+        "full": [
+          "1",
+          "2"
+        ],
+        "full_gap": "1",
+        "ritz": [
+          "1",
+          "3"
+        ],
+        "ritz_gap": "2"
+      },
+      {
+        "full": [
+          "1",
+          "2"
+        ],
+        "full_gap": "1",
+        "ritz": [
+          "2",
+          "3"
+        ],
+        "ritz_gap": "1"
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "operation": "diagonal",
+      "revision": "7643f861687069c97e083dbf10ab648c56ef9400e54e8459cb1d362e5e6954c9",
+      "skill": "bound-many-body-truncation",
+      "version": 1
+    }
+  },
+  "certify-game-strategies": {
+    "expected": [
+      {
+        "conflicts": [],
+        "forced": true,
+        "losses": [],
+        "responses": [
+          0,
+          1
+        ]
+      },
+      {
+        "conflicts": [
+          0
+        ],
+        "forced": false,
+        "losses": [],
+        "responses": [
+          0,
+          1
+        ]
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "operation": "assess",
+      "revision": "d4777f895aa03fbc1f96faf4885d603d1634aabde588d8332ff750383bc68d2a",
+      "skill": "certify-game-strategies",
+      "version": 1
+    }
+  },
+  "certify-geometric-realizations": {
+    "expected": [
+      {
+        "contacts": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "feasible": true,
+        "least_squared_gap": "0",
+        "outside": [],
+        "overlaps": []
+      },
+      {
+        "contacts": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "feasible": false,
+        "least_squared_gap": "-2",
+        "outside": [],
+        "overlaps": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        ]
+      ],
+      "operation": "packing",
+      "revision": "2d0115f72d32cdd9ef6136ac4282fc286d5d648310baa3fdfd98514f10316b3c",
+      "skill": "certify-geometric-realizations",
+      "version": 1
+    }
+  },
+  "compare-algebraic-structures": {
+    "expected": [
+      {
+        "disagreeing_images": [
+          0,
+          4
+        ],
+        "generator": 1,
+        "source": 4,
+        "target": 6,
+        "well_defined": false
+      },
+      {
+        "generator": 1,
+        "image": [
+          0,
+          1,
+          2
+        ],
+        "isomorphism": false,
+        "kernel": [
+          0,
+          3
+        ],
+        "source": 6,
+        "table": [
+          0,
+          1,
+          2,
+          0,
+          1,
+          2
+        ],
+        "target": 3,
+        "well_defined": true
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          4,
+          6,
+          1
+        ],
+        [
+          6,
+          3,
+          1
+        ]
+      ],
+      "operation": "compare",
+      "revision": "c7aa3aaf01b2b1fd43a1cad5c410d35015533b316f1de28eb47c1a32eccf53f3",
+      "skill": "compare-algebraic-structures",
+      "version": 1
+    }
+  },
+  "construct-derandomizations": {
+    "expected": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    "instances": {
+      "inputs": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "operation": "hitting_set",
+      "revision": "cc04083ce5e0836e539920e33961200560210720e494c5e3c59e90b9be1cac84",
+      "skill": "construct-derandomizations",
+      "version": 1
+    }
+  },
+  "decompose-representations": {
+    "expected": [
+      {
+        "characteristic": 2,
+        "identity_fixed": 4,
+        "identity_trace": 0,
+        "invariant_lines": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "splits_into_lines": false,
+        "swap_fixed": 2,
+        "swap_trace": 0
+      },
+      {
+        "characteristic": 3,
+        "identity_fixed": 9,
+        "identity_trace": 2,
+        "invariant_lines": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        ],
+        "splits_into_lines": true,
+        "swap_fixed": 3,
+        "swap_trace": 0
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "operation": "analyze",
+      "revision": "ff948cd9e5f013b83385382a1ef9e8042b7e12ede3c739cc3049a25c3b4daa09",
+      "skill": "decompose-representations",
+      "version": 1
+    }
+  },
+  "derive-amortized-bounds": {
+    "expected": [
+      {
+        "advances": 4,
+        "correct_output": true,
+        "limit": 8,
+        "refutes_limit": false,
+        "resets": [
+          1
+        ],
+        "rows": [
+          {
+            "advances": 1,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "advances": 3,
+            "end": 3,
+            "start": 0
+          }
+        ],
+        "telescoped": 4,
+        "values": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "advances": 3,
+        "correct_output": true,
+        "limit": 8,
+        "refutes_limit": false,
+        "resets": [
+          0
+        ],
+        "rows": [
+          {
+            "advances": 1,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "advances": 2,
+            "end": 3,
+            "start": 1
+          }
+        ],
+        "telescoped": 3,
+        "values": [
+          4,
+          5,
+          5,
+          6
+        ]
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      ],
+      "operation": "scan",
+      "revision": "1080830fee73bb50dac49c50ee2a67afcbf6c2c99af8208ee24f60eff8b23acd",
+      "skill": "derive-amortized-bounds",
+      "version": 1
+    }
+  },
+  "derive-graph-decompositions": {
+    "expected": [
+      [
+        {
+          "$set": [
+            1
+          ]
+        },
+        {
+          "$set": [
+            0,
+            2
+          ]
+        },
+        {
+          "$set": [
+            1
+          ]
+        }
+      ],
+      [
+        {
+          "$set": [
+            1,
+            2
+          ]
+        },
+        {
+          "$set": [
+            0
+          ]
+        },
+        {
+          "$set": [
+            0
+          ]
+        }
+      ]
+    ],
+    "instances": {
+      "inputs": [
+        [
+          3,
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        ],
+        [
+          3,
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        ]
+      ],
+      "operation": "adjacency",
+      "revision": "af21613959b28dfcd1744c91dd29f732e0a2d4ead87a9a8c9ed25a6b81f05f8b",
+      "skill": "derive-graph-decompositions",
+      "version": 1
+    }
+  },
+  "design-representations": {
+    "expected": [
+      -1,
+      1
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "operation": "signed_turn",
+      "revision": "18de40bc8543d392de5309ce89c5f718c122334c318dca451576d5b6c16bb1b2",
+      "skill": "design-representations",
+      "version": 1
+    }
+  },
+  "evaluate-sequential-decisions": {
+    "expected": [
+      {
+        "beats_direct_guaranteed": false,
+        "renormalized_value": {
+          "$rational": "7/10"
+        },
+        "unsupported": [
+          [
+            "flag",
+            "approve"
+          ]
+        ],
+        "unsupported_mass": {
+          "$rational": "1/4"
+        },
+        "value_bounds": [
+          {
+            "$rational": "1/2"
+          },
+          {
+            "$rational": "3/4"
+          }
+        ],
+        "weights": {
+          "clear": {
+            "$rational": "6"
+          }
+        }
+      },
+      {
+        "beats_direct_guaranteed": false,
+        "renormalized_value": {
+          "$rational": "7/10"
+        },
+        "unsupported": [
+          [
+            "flag",
+            "deny"
+          ]
+        ],
+        "unsupported_mass": {
+          "$rational": "1/4"
+        },
+        "value_bounds": [
+          {
+            "$rational": "1/2"
+          },
+          {
+            "$rational": "3/4"
+          }
+        ],
+        "weights": {
+          "clear": {
+            "$rational": "6"
+          }
+        }
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          {
+            "clear": "approve",
+            "flag": "approve"
+          }
+        ],
+        [
+          {
+            "clear": "approve",
+            "flag": "deny"
+          }
+        ]
+      ],
+      "operation": "evaluate",
+      "revision": "b3184c7883e5eeb1ba512cf55f57c3bbf622088f3ed8f49df5dd82f82fa141ee",
+      "skill": "evaluate-sequential-decisions",
+      "version": 1
+    }
+  },
+  "identify-causal-effects": {
+    "expected": [
+      {
+        "effect_given_consistency_only": [
+          {
+            "$rational": "-7/12"
+          },
+          {
+            "$rational": "5/12"
+          }
+        ],
+        "effect_given_exchangeability": [
+          {
+            "$rational": "2/15"
+          },
+          {
+            "$rational": "2/15"
+          }
+        ],
+        "groups": {
+          "expert": [
+            [
+              48,
+              60
+            ],
+            [
+              18,
+              20
+            ]
+          ],
+          "novice": [
+            [
+              2,
+              10
+            ],
+            [
+              12,
+              30
+            ]
+          ]
+        },
+        "missing": [],
+        "observed_difference": {
+          "$rational": "-4/35"
+        }
+      },
+      {
+        "effect_given_consistency_only": [
+          {
+            "$rational": "-11/20"
+          },
+          {
+            "$rational": "9/20"
+          }
+        ],
+        "effect_given_exchangeability": [
+          {
+            "$rational": "1/5"
+          },
+          {
+            "$rational": "1/5"
+          }
+        ],
+        "groups": {
+          "expert": [
+            [
+              48,
+              60
+            ],
+            [
+              18,
+              20
+            ]
+          ],
+          "novice": [
+            [
+              1,
+              10
+            ],
+            [
+              15,
+              30
+            ]
+          ]
+        },
+        "missing": [],
+        "observed_difference": {
+          "$rational": "-1/25"
+        }
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            [
+              2,
+              10
+            ],
+            [
+              12,
+              30
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              10
+            ],
+            [
+              15,
+              30
+            ]
+          ]
+        ]
+      ],
+      "operation": "compare",
+      "revision": "ac3ede7d3125f0239b58eabd8218f70de79e6e8009fa8f59673b3f9fa2083d47",
+      "skill": "identify-causal-effects",
+      "version": 1
+    }
+  },
+  "justify-analytic-transforms": {
+    "expected": [
+      {
+        "$rational": "0"
+      },
+      {
+        "$rational": "1/4"
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          3,
+          4,
+          {
+            "$rational": "1/2"
+          }
+        ],
+        [
+          4,
+          3,
+          {
+            "$rational": "1/2"
+          }
+        ]
+      ],
+      "operation": "rectangle",
+      "revision": "6beb91ca2f2467c836e6fa2346f4b4e34ddcf6a9447c27125a0aeb833cc0b9ee",
+      "skill": "justify-analytic-transforms",
+      "version": 1
+    }
+  },
+  "justify-symmetry-reductions": {
+    "expected": [
+      "1100",
+      "1001"
+    ],
+    "instances": {
+      "inputs": [
+        [
+          "0110",
+          1
+        ],
+        [
+          "0110",
+          2
+        ]
+      ],
+      "operation": "rotate",
+      "revision": "791729ae9fe10f278df2d258bb22531e5d395f8c82b45ea2a3b93437bbfa724e",
+      "skill": "justify-symmetry-reductions",
+      "version": 1
+    }
+  },
+  "lift-computational-certificates": {
+    "expected": [
+      18,
+      12
+    ],
+    "instances": {
+      "inputs": [
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "operation": "avoiding",
+      "revision": "efdd4191d8e4f5f7c4a1e51c29109bc601943b4aca0b307bb4454cfb007339f6",
+      "skill": "lift-computational-certificates",
+      "version": 1
+    }
+  },
+  "map-formal-prerequisites": {
+    "expected": [
+      {
+        "p": [
+          "v"
+        ]
+      },
+      {
+        "p": []
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          {
+            "p": "Nat"
+          },
+          {
+            "p": [
+              "Nat",
+              [
+                "v"
+              ]
+            ]
+          },
+          []
+        ],
+        [
+          {
+            "p": "Nat"
+          },
+          {
+            "p": [
+              "Nat",
+              [
+                "v"
+              ]
+            ]
+          },
+          [
+            "v"
+          ]
+        ]
+      ],
+      "operation": "gaps",
+      "revision": "642b306b032cd743eedb538e58d530ec3abb4f2dafb3dde214063d838671d985",
+      "skill": "map-formal-prerequisites",
+      "version": 1
+    }
+  },
+  "match-effective-theories": {
+    "expected": [
+      {
+        "bound": "1/6",
+        "constant": "1",
+        "fit_error": "0",
+        "probe_error": "1/6",
+        "status": "within bound"
+      },
+      {
+        "bound": "1/12",
+        "constant": "1",
+        "fit_error": "0",
+        "probe_error": "1/12",
+        "status": "within bound"
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          1,
+          0,
+          {
+            "$rational": "1/2"
+          }
+        ],
+        [
+          2,
+          0,
+          {
+            "$rational": "1/2"
+          }
+        ]
+      ],
+      "operation": "compare",
+      "revision": "bf4924b0ecebd3a8ab6cc36414ba08d2f428b84eca06f64b0fbe7fe1d65f2e0c",
+      "skill": "match-effective-theories",
+      "version": 1
+    }
+  },
+  "prove-arithmetic-reductions": {
+    "expected": [
+      [
+        1,
+        4
+      ],
+      []
+    ],
+    "instances": {
+      "inputs": [
+        [
+          2,
+          2,
+          6
+        ],
+        [
+          2,
+          3,
+          6
+        ]
+      ],
+      "operation": "lift",
+      "revision": "ae576b8024b2dd740c9668467dc32b610a8f923f9a2427a2c909e1286c484b03",
+      "skill": "prove-arithmetic-reductions",
+      "version": 1
+    }
+  },
+  "prove-circuit-lower-bounds": {
+    "expected": [
+      {
+        "$set": [
+          0,
+          1,
+          2,
+          4
+        ]
+      },
+      {
+        "$set": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "operation": "supports",
+      "revision": "712af3e029896c2096d0834e78cb8fe82d641424915771f20f7892420d86f191",
+      "skill": "prove-circuit-lower-bounds",
+      "version": 1
+    }
+  },
+  "prove-communication-bounds": {
+    "expected": [
+      {
+        "missing": [
+          0,
+          1
+        ],
+        "monochromatic": true,
+        "valid": false
+      },
+      {
+        "missing": null,
+        "monochromatic": true,
+        "valid": true
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              0,
+              1
+            ]
+          ]
+        ]
+      ],
+      "operation": "inspect_leaf",
+      "revision": "738c300f53a33923f004b07250d24d0e63ccc7b28feb32dbb39cfebf6d57002a",
+      "skill": "prove-communication-bounds",
+      "version": 1
+    }
+  },
+  "prove-decidability-reductions": {
+    "expected": [
+      true,
+      false
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            0
+          ],
+          false
+        ],
+        [
+          [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            0
+          ],
+          true
+        ]
+      ],
+      "operation": "reachable",
+      "revision": "5705aa0309643d747e698b1943d8fe1e1a200da028dd73be43820c447a1de6b0",
+      "skill": "prove-decidability-reductions",
+      "version": 1
+    }
+  },
+  "prove-extremal-bounds": {
+    "expected": [
+      {
+        "all_even_legal": true,
+        "construction": [
+          0,
+          2
+        ],
+        "fractional": "2",
+        "legal": true,
+        "n": 4,
+        "optimum": 2,
+        "upper": 2
+      },
+      {
+        "all_even_legal": false,
+        "construction": [
+          0,
+          2
+        ],
+        "fractional": "5/2",
+        "legal": true,
+        "n": 5,
+        "optimum": 2,
+        "upper": 2
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "operation": "cycle",
+      "revision": "996c3ec7e427178e499bda11239fd4d58235b2258ffd8d34ab56d11f389c6d9c",
+      "skill": "prove-extremal-bounds",
+      "version": 1
+    }
+  },
+  "prove-nonlinear-existence": {
+    "expected": [
+      {
+        "cutoff": 7,
+        "defect": "1/64",
+        "delta": "1",
+        "image_radius": "49/64",
+        "lipschitz": "3/2",
+        "projected_residual": "0",
+        "radius": "1/2",
+        "status": "inconclusive"
+      },
+      {
+        "cutoff": 7,
+        "delta": "0",
+        "projected_residual": "0",
+        "radius": "1/2",
+        "status": "singular tail"
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          7,
+          1,
+          {
+            "$rational": "1/2"
+          }
+        ],
+        [
+          7,
+          0,
+          {
+            "$rational": "1/2"
+          }
+        ]
+      ],
+      "operation": "check",
+      "revision": "2286dfc1dc16737d998f09fc81d0e063a480a5143bde0507cf2f9e1cb7379bb0",
+      "skill": "prove-nonlinear-existence",
+      "version": 1
+    }
+  },
+  "prove-probabilistic-bounds": {
+    "expected": [
+      {
+        "all_zero": "1/2",
+        "pairs": {
+          "01": [
+            "1/2",
+            "0",
+            "0",
+            "1/2"
+          ],
+          "02": [
+            "1/2",
+            "0",
+            "0",
+            "1/2"
+          ],
+          "12": [
+            "1/2",
+            "0",
+            "0",
+            "1/2"
+          ]
+        }
+      },
+      {
+        "all_zero": "1/4",
+        "pairs": {
+          "01": [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ],
+          "02": [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ],
+          "12": [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ]
+        }
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ]
+        ]
+      ],
+      "operation": "law",
+      "revision": "797f763482c357ecf9cdd23d8042d58ac123592bfc4ef55dcd34466ef4e8490d",
+      "skill": "prove-probabilistic-bounds",
+      "version": 1
+    }
+  },
+  "prove-regularity-estimates": {
+    "expected": [
+      [
+        {
+          "$rational": "1/3"
+        },
+        {
+          "$rational": "1"
+        }
+      ],
+      [
+        {
+          "$rational": "1"
+        },
+        {
+          "$rational": "0"
+        }
+      ]
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      ],
+      "operation": "integrals",
+      "revision": "9f74c11597bae142eb8914495c04b458b7106c75c477e775c034df0705df0a37",
+      "skill": "prove-regularity-estimates",
+      "version": 1
+    }
+  },
+  "resolve-problem-status": {
+    "expected": [
+      {
+        "$map": [
+          [
+            2,
+            {
+              "reports": [
+                "A"
+              ],
+              "status": "reported proof"
+            }
+          ],
+          [
+            3,
+            {
+              "reports": [],
+              "status": "unassessed"
+            }
+          ]
+        ]
+      },
+      {
+        "$map": [
+          [
+            2,
+            {
+              "reports": [
+                "A"
+              ],
+              "status": "reported proof"
+            }
+          ],
+          [
+            3,
+            {
+              "reports": [
+                "A",
+                "B"
+              ],
+              "status": "disputed"
+            }
+          ]
+        ]
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            2,
+            3
+          ],
+          [
+            [
+              "A",
+              "proof",
+              [
+                2
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            [
+              "A",
+              "proof",
+              [
+                2,
+                3
+              ]
+            ],
+            [
+              "B",
+              "refutation",
+              [
+                3
+              ]
+            ]
+          ]
+        ]
+      ],
+      "operation": "reconcile",
+      "revision": "45448d876fc9e548d380328f989eefa68cf8b4926644e182eb4b1892ab5c4cd7",
+      "skill": "resolve-problem-status",
+      "version": 1
+    }
+  },
+  "stress-test-generalization": {
+    "expected": [
+      {
+        "balanced_excess": "1/10",
+        "observed_excess": "-3/50",
+        "tie_at_B": "1/4",
+        "with_unseen_site": [
+          "-77/500",
+          "23/500"
+        ]
+      },
+      {
+        "balanced_excess": "1/10",
+        "observed_excess": "1/10",
+        "tie_at_B": "1/4",
+        "with_unseen_site": [
+          "-1/100",
+          "19/100"
+        ]
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            [
+              90,
+              18,
+              9
+            ],
+            [
+              10,
+              1,
+              4
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              10,
+              2,
+              1
+            ],
+            [
+              10,
+              1,
+              4
+            ]
+          ]
+        ]
+      ],
+      "operation": "evaluate",
+      "revision": "e3a31a2d5c83b4e3f4b9236ef4fe87b869fabeafae14743737c15e171159bc94",
+      "skill": "stress-test-generalization",
+      "version": 1
+    }
+  },
+  "study-data-value": {
+    "expected": [
+      {
+        "correct": 14,
+        "labels": 2,
+        "misses": []
+      },
+      {
+        "correct": 12,
+        "labels": 3,
+        "misses": [
+          11,
+          13
+        ]
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            0,
+            28
+          ],
+          14
+        ],
+        [
+          [
+            0,
+            20,
+            28
+          ],
+          14
+        ]
+      ],
+      "operation": "fit_and_test",
+      "revision": "8e9179419348b04bc0f833cff636248c720f98c03770136644c4ddfd67897a42",
+      "skill": "study-data-value",
+      "version": 1
+    }
+  },
+  "study-generative-models": {
+    "expected": [
+      {
+        "A": {
+          "$rational": "1/4"
+        },
+        "B": {
+          "$rational": "1/4"
+        },
+        "C": {
+          "$rational": "1/4"
+        },
+        "D": {
+          "$rational": "1/4"
+        }
+      },
+      {
+        "A": {
+          "$rational": "3/8"
+        },
+        "B": {
+          "$rational": "1/8"
+        },
+        "C": {
+          "$rational": "3/8"
+        },
+        "D": {
+          "$rational": "1/8"
+        }
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            "AB",
+            "CD"
+          ]
+        ],
+        [
+          [
+            "AAAB",
+            "CCCD"
+          ]
+        ]
+      ],
+      "operation": "marginal",
+      "revision": "84cdc8ea6226c7cf1b4ef73915cbff89408161a404fbc8259eaf85166d758591",
+      "skill": "study-generative-models",
+      "version": 1
+    }
+  },
+  "study-post-training": {
+    "expected": [
+      1,
+      2
+    ],
+    "instances": {
+      "inputs": [
+        [
+          "5"
+        ],
+        [
+          "Certainly 4"
+        ]
+      ],
+      "operation": "flawed_reward",
+      "revision": "f5d8411a8273c8320babf856396af972ee68a2c76532c441d1ae82f32f741e60",
+      "skill": "study-post-training",
+      "version": 1
+    }
+  },
+  "synthesize-auxiliary-lemmas": {
+    "expected": [
+      5,
+      3
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            1,
+            1,
+            -1
+          ],
+          2,
+          1
+        ],
+        [
+          [
+            1,
+            -1,
+            1
+          ],
+          2,
+          1
+        ]
+      ],
+      "operation": "value",
+      "revision": "f9e591203388df00a9cd8c8cf184cf5c7fce9618721c30404be0aedc09c0e55b",
+      "skill": "synthesize-auxiliary-lemmas",
+      "version": 1
+    }
+  },
+  "test-measurement-consistency": {
+    "expected": [
+      {
+        "deterministic_conflict": false,
+        "difference": {
+          "$rational": "1"
+        },
+        "squared_standardized": {
+          "$rational": "5"
+        },
+        "variance": {
+          "$rational": "1/5"
+        }
+      },
+      {
+        "deterministic_conflict": false,
+        "difference": {
+          "$rational": "1"
+        },
+        "squared_standardized": {
+          "$rational": "1/2"
+        },
+        "variance": {
+          "$rational": "2"
+        }
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          2,
+          1,
+          1,
+          1,
+          "9/10"
+        ],
+        [
+          2,
+          1,
+          1,
+          1,
+          "0"
+        ]
+      ],
+      "operation": "contrast",
+      "revision": "611a4353d2c0134ec5580eacc204a7c34117ceaad0d62b4af7646919220b516b",
+      "skill": "test-measurement-consistency",
+      "version": 1
+    }
+  },
+  "trace-homological-arguments": {
+    "expected": [
+      {
+        "lift_orders": [
+          2,
+          2
+        ],
+        "lifts": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "splits": true,
+        "subgroup": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "lift_orders": [
+          4,
+          4
+        ],
+        "lifts": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "splits": false,
+        "subgroup": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "operation": "quotient",
+      "revision": "6a101dfa5ca0b86c8b1537a249eccb9dc106b99666ad8c4f21453fbe188270c0",
+      "skill": "trace-homological-arguments",
+      "version": 1
+    }
+  },
+  "transfer-proof-methods": {
+    "expected": [
+      [
+        2,
+        -1
+      ],
+      [
+        3,
+        -2
+      ]
+    ],
+    "instances": {
+      "inputs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "operation": "update",
+      "revision": "5637889a1183310c7a595c044d6155083075ae8e0cf63e85f028c8c41a96aef9",
+      "skill": "transfer-proof-methods",
+      "version": 1
+    }
+  },
+  "validate-ensemble-sampling": {
+    "expected": [
+      {
+        "conditional": {
+          "$rational": "2"
+        },
+        "coverage": {
+          "$rational": "1"
+        },
+        "equilibrium": {
+          "$rational": "2"
+        }
+      },
+      {
+        "conditional": {
+          "$rational": "3/2"
+        },
+        "coverage": {
+          "$rational": "1"
+        },
+        "equilibrium": {
+          "$rational": "3/2"
+        }
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          {
+            "down": "1/2",
+            "up": "1/2"
+          },
+          {
+            "down": 1,
+            "up": 3
+          }
+        ],
+        [
+          {
+            "down": "3/4",
+            "up": "1/4"
+          },
+          {
+            "down": 1,
+            "up": 3
+          }
+        ]
+      ],
+      "operation": "mixture",
+      "revision": "d9c24dcc137c23c82a04e792d1cf7f4182202dc58b67bae8589bb7143674c25c",
+      "skill": "validate-ensemble-sampling",
+      "version": 1
+    }
+  },
+  "validate-equations-of-state": {
+    "expected": [
+      {
+        "entropy_error": {
+          "$rational": "0"
+        },
+        "heat_capacity": {
+          "$rational": "1"
+        },
+        "maxwell_error": {
+          "$rational": "0"
+        },
+        "pressure": {
+          "$rational": "0"
+        },
+        "pressure_error": {
+          "$rational": "0"
+        },
+        "pressure_volume_slope": {
+          "$rational": "-2"
+        }
+      },
+      {
+        "entropy_error": {
+          "$rational": "0"
+        },
+        "heat_capacity": {
+          "$rational": "1"
+        },
+        "maxwell_error": {
+          "$rational": "-1"
+        },
+        "pressure": {
+          "$rational": "0"
+        },
+        "pressure_error": {
+          "$rational": "0"
+        },
+        "pressure_volume_slope": {
+          "$rational": "-2"
+        }
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "operation": "audit",
+      "revision": "54bd7f7fbbb55cf017350768192296beb98ee49a27329f1d42e04fcd42419180",
+      "skill": "validate-equations-of-state",
+      "version": 1
+    }
+  },
+  "validate-kinetic-closures": {
+    "expected": [
+      [
+        2,
+        0,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        8,
+        0
+      ]
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -2,
+            2
+          ]
+        ]
+      ],
+      "operation": "moments",
+      "revision": "1607bb86fa0e122e3046469cc02beb31cf722a888fbe27443cfa27c690cfba18",
+      "skill": "validate-kinetic-closures",
+      "version": 1
+    }
+  },
+  "validate-observation-models": {
+    "expected": [
+      {
+        "blind": [],
+        "conditional": [
+          {
+            "$rational": "4/5"
+          },
+          {
+            "$rational": "1/5"
+          }
+        ],
+        "expected": [
+          {
+            "$rational": "4"
+          },
+          {
+            "$rational": "1"
+          }
+        ],
+        "missed": {
+          "$rational": "3"
+        }
+      },
+      {
+        "blind": [],
+        "conditional": [
+          {
+            "$rational": "1/2"
+          },
+          {
+            "$rational": "1/2"
+          }
+        ],
+        "expected": [
+          {
+            "$rational": "2"
+          },
+          {
+            "$rational": "2"
+          }
+        ],
+        "missed": {
+          "$rational": "6"
+        }
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            4,
+            4
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              "1/4"
+            ]
+          ]
+        ],
+        [
+          [
+            2,
+            8
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              "1/4"
+            ]
+          ]
+        ]
+      ],
+      "operation": "observe",
+      "revision": "2c6c5523992a42254e65ee5eba5e0265f08ccf79275f5dc781acb5eb14fe1544",
+      "skill": "validate-observation-models",
+      "version": 1
+    }
+  },
+  "validate-rare-event-rates": {
+    "expected": [
+      {
+        "factor": {
+          "$rational": "10"
+        },
+        "recovered_time": {
+          "$rational": "1/2"
+        },
+        "reference_a": {
+          "$rational": "3/5"
+        },
+        "reference_time": {
+          "$rational": "1/2"
+        },
+        "sampled_a": {
+          "$rational": "3/5"
+        },
+        "sampled_time": {
+          "$rational": "1/20"
+        }
+      },
+      {
+        "factor": null,
+        "recovered_time": null,
+        "reference_a": {
+          "$rational": "3/5"
+        },
+        "reference_time": {
+          "$rational": "1/2"
+        },
+        "sampled_a": {
+          "$rational": "3/7"
+        },
+        "sampled_time": {
+          "$rational": "1/20"
+        }
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            2,
+            3
+          ],
+          [
+            20,
+            30
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            20,
+            15
+          ]
+        ]
+      ],
+      "operation": "clock",
+      "revision": "4a96251efb7445c965e9000b4b10d320844bdd980ea3a1612d3b67d81cfe0efd",
+      "skill": "validate-rare-event-rates",
+      "version": 1
+    }
+  },
+  "validate-scientific-ml": {
+    "expected": [
+      [
+        {
+          "$rational": "0"
+        },
+        {
+          "$rational": "2"
+        },
+        {
+          "$rational": "0"
+        },
+        {
+          "$rational": "2"
+        }
+      ],
+      [
+        {
+          "$rational": "1"
+        },
+        {
+          "$rational": "1"
+        },
+        {
+          "$rational": "1"
+        },
+        {
+          "$rational": "1"
+        }
+      ]
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            2,
+            0,
+            2,
+            0
+          ],
+          {
+            "$rational": "1/2"
+          }
+        ],
+        [
+          [
+            2,
+            0,
+            2,
+            0
+          ],
+          {
+            "$rational": "1/4"
+          }
+        ]
+      ],
+      "operation": "advance",
+      "revision": "c0f8d4e4fdd3cb9280c504c1d95c3e751abca91bb3c7dd7564bcbfbe2ce655a9",
+      "skill": "validate-scientific-ml",
+      "version": 1
+    }
+  },
+  "verify-algebraic-algorithms": {
+    "expected": [
+      {
+        "coefficients": [
+          2,
+          5,
+          2
+        ],
+        "padded": 2,
+        "products": 3
+      },
+      {
+        "coefficients": [
+          0,
+          6,
+          0
+        ],
+        "padded": 2,
+        "products": 3
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      ],
+      "operation": "convolution",
+      "revision": "776d4b8823964208f941e1f7e3f2945050d047faaf54e950d5b6d09042dcafe1",
+      "skill": "verify-algebraic-algorithms",
+      "version": 1
+    }
+  },
+  "verify-conservative-discretizations": {
+    "expected": [
+      {
+        "balanced": true,
+        "boundary": [
+          "0",
+          "0"
+        ],
+        "cells": [
+          "0",
+          "0"
+        ],
+        "faces": [
+          "0"
+        ],
+        "total": "0"
+      },
+      {
+        "balanced": false,
+        "boundary": [
+          "0",
+          "0"
+        ],
+        "cells": [
+          "-1",
+          "1"
+        ],
+        "faces": [
+          "0"
+        ],
+        "total": "0"
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          1,
+          1
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          1,
+          1
+        ]
+      ],
+      "operation": "balance",
+      "revision": "f5e219e6af85d1e22515c9fb6bab723c47e7e8bcf0192e9a3cdfa306947813df",
+      "skill": "verify-conservative-discretizations",
+      "version": 1
+    }
+  },
+  "verify-cryptographic-reductions": {
+    "expected": [
+      {
+        "call_probability": "3/4",
+        "conditional": "1",
+        "failures": [
+          1
+        ],
+        "reduced": "3/4",
+        "uniform_labels": "1",
+        "unrestricted": "3/4"
+      },
+      {
+        "call_probability": "3/4",
+        "conditional": "1/3",
+        "failures": [
+          1,
+          2
+        ],
+        "reduced": "1/4",
+        "uniform_labels": "1/2",
+        "unrestricted": "1/4"
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            0,
+            1,
+            2,
+            2
+          ],
+          {
+            "0": 0,
+            "2": 2
+          }
+        ],
+        [
+          [
+            0,
+            1,
+            2,
+            2
+          ],
+          {
+            "0": 0
+          }
+        ]
+      ],
+      "operation": "analyze",
+      "revision": "4a1832dc672a1588e63de10299dc24fc7d1dc7ac6bbdfba70822708f99bf36ab",
+      "skill": "verify-cryptographic-reductions",
+      "version": 1
+    }
+  },
+  "verify-gauge-reductions": {
+    "expected": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            1,
+            0,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      ],
+      "operation": "physical",
+      "revision": "c9ef4fa89c0c145486da0948fd93213b6ca1f5f4fe8412cac0a1c33a8413ac52",
+      "skill": "verify-gauge-reductions",
+      "version": 1
+    }
+  },
+  "verify-model-simulations": {
+    "expected": [
+      [
+        {
+          "exact_bits": 2,
+          "product_bits": 0,
+          "residue": 2,
+          "step": 0
+        },
+        {
+          "exact_bits": 3,
+          "product_bits": 3,
+          "residue": 4,
+          "step": 1
+        },
+        {
+          "exact_bits": 5,
+          "product_bits": 5,
+          "residue": 1,
+          "step": 2
+        },
+        {
+          "exact_bits": 9,
+          "product_bits": 1,
+          "residue": 1,
+          "step": 3
+        }
+      ],
+      [
+        {
+          "exact_bits": 2,
+          "product_bits": 0,
+          "residue": 2,
+          "step": 0
+        },
+        {
+          "exact_bits": 3,
+          "product_bits": 3,
+          "residue": 4,
+          "step": 1
+        },
+        {
+          "exact_bits": 5,
+          "product_bits": 5,
+          "residue": 0,
+          "step": 2
+        },
+        {
+          "exact_bits": 9,
+          "product_bits": 0,
+          "residue": 0,
+          "step": 3
+        }
+      ]
+    ],
+    "instances": {
+      "inputs": [
+        [
+          5,
+          3
+        ],
+        [
+          8,
+          3
+        ]
+      ],
+      "operation": "simulate",
+      "revision": "1298ae34bef1f9c2c8e571d488c5dabb58733fe75f4587a96a472d40e50ddb41",
+      "skill": "verify-model-simulations",
+      "version": 1
+    }
+  },
+  "verify-quantum-channels": {
+    "expected": [
+      {
+        "$rational": "-2"
+      },
+      {
+        "$rational": "0"
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        ]
+      ],
+      "operation": "determinant",
+      "revision": "7db74827655b5919305d53bdb06ed5dec47657e7cbf25ff2f8a72ee382563003",
+      "skill": "verify-quantum-channels",
+      "version": 1
+    }
+  },
+  "verify-quantum-error-correction": {
+    "expected": [
+      1,
+      2
+    ],
+    "instances": {
+      "inputs": [
+        [
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "operation": "syndrome",
+      "revision": "6a7e5bf61b0cdccd5b30fadde1cbff56eb3fc5deb760bcb667ed2c24fce495ea",
+      "skill": "verify-quantum-error-correction",
+      "version": 1
+    }
+  },
+  "verify-radiative-transfer": {
+    "expected": [
+      [
+        {
+          "$rational": "2"
+        },
+        {
+          "$rational": "0"
+        },
+        {
+          "$rational": "-1"
+        },
+        {
+          "$rational": "0"
+        }
+      ],
+      [
+        {
+          "$rational": "2"
+        },
+        {
+          "$rational": "1"
+        },
+        {
+          "$rational": "0"
+        },
+        {
+          "$rational": "0"
+        }
+      ]
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            2,
+            1,
+            0,
+            0
+          ],
+          0,
+          1
+        ],
+        [
+          [
+            2,
+            1,
+            0,
+            0
+          ],
+          1,
+          0
+        ]
+      ],
+      "operation": "rotate",
+      "revision": "a8a6fa5dc6f580e46c0c6d91f0afec3e30a34bf0e64873c41774a548bb5f2237",
+      "skill": "verify-radiative-transfer",
+      "version": 1
+    }
+  },
+  "verify-relative-consistency": {
+    "expected": [
+      [
+        true,
+        false
+      ],
+      [
+        false,
+        true
+      ]
+    ],
+    "instances": {
+      "inputs": [
+        [
+          true,
+          true
+        ],
+        [
+          false,
+          true
+        ]
+      ],
+      "operation": "transfer",
+      "revision": "3e4a4536f4ecb83068b62ce555dc16c1dfa9062e403418d214fbe6b5c151ce82",
+      "skill": "verify-relative-consistency",
+      "version": 1
+    }
+  },
+  "verify-relativistic-evolution": {
+    "expected": [
+      {
+        "arrivals": [
+          "2",
+          "8"
+        ],
+        "earliest_boundary_signal": 3,
+        "outer": 6,
+        "reflected_path": 8
+      },
+      {
+        "arrivals": [
+          "2",
+          "12"
+        ],
+        "earliest_boundary_signal": 5,
+        "outer": 8,
+        "reflected_path": 12
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          6
+        ],
+        [
+          8
+        ]
+      ],
+      "operation": "trace",
+      "revision": "642c7f4f97edb302986a3e772799badfe29c9831ccb3e4b553966d6cce82f33a",
+      "skill": "verify-relativistic-evolution",
+      "version": 1
+    }
+  },
+  "verify-spacetime-extensions": {
+    "expected": [
+      {
+        "cross": "1",
+        "determinant": "-1",
+        "pole": "0",
+        "smooth_across_zero": true
+      },
+      {
+        "cross": "0",
+        "determinant": "-1",
+        "pole": "1/2",
+        "smooth_across_zero": false
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          2,
+          {
+            "$rational": "1/2"
+          }
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "operation": "chart",
+      "revision": "09b310c0436751fcdf759c77b00da2236473eb742372a9b1a2b78d409cc7d5f6",
+      "skill": "verify-spacetime-extensions",
+      "version": 1
+    }
+  },
+  "verify-topological-invariants": {
+    "expected": [
+      {
+        "euler": 0,
+        "exceptional_valences": []
+      },
+      {
+        "euler": 1,
+        "exceptional_valences": [
+          1,
+          1
+        ]
+      }
+    ],
+    "instances": {
+      "inputs": [
+        [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        ]
+      ],
+      "operation": "invariants",
+      "revision": "6eaa8dda193f83af9ab282e9800b23e8c1782a426d9c3e84ce703163196fd610",
+      "skill": "verify-topological-invariants",
+      "version": 1
+    }
+  }
+}

@@ -35,3 +35,26 @@ python3 -B formal/replay.py --lean "$LEAN_BIN" --java "$JAVA_BIN" --tla-jar "$TL
 ```
 
 The distributed service and prospective packaging gate have not been deployed.
+
+## Reuse across tasks
+
+From a trusted checkout, set `LEAN_BIN` to Lean 4.29.1 and `TLA_JAR` to the reviewed TLC 1.7.4 archive, with Java 21 on the path. Use these public rehearsals to inspect the positive result and the exact failure each boundary detects.
+
+```sh
+python3 -IB tests/check_gate_correspondence.py --lean "$LEAN_BIN"
+python3 -IB tests/check_evidence_reuse.py --lean "$LEAN_BIN"
+python3 -IB tests/check_math_consumer.py --lean "$LEAN_BIN"
+python3 -IB tests/check_model_evidence.py --lean "$LEAN_BIN" --jar "$TLA_JAR"
+python3 -B -m unittest discover -s tests -p test_reservation_service.py
+python3 -B -m unittest discover -s tests -p test_domain_evidence.py
+python3 -IB tests/check_output_profiles.py
+```
+
+* [Receipts](formal/Receipts.lean) characterizes acceptance after decoding. The production planner supplies unique obligation IDs, the checked issuer and a digest that includes the generation. The Python comparison covers 657 normalized combinations in addition to the original membership cases. Parsing, key custody, authenticated issuance, policy selection and publication remain separate checks.
+* The [reservation contract](knowledge/policy.json) separates the single-step rule, its strict-boundary counterexample, the [batch proof](formal/Batch.lean) and the [installed adapter](../../skills/engineering-mode/scripts/reservations.py). The adapter uses unsigned 64-bit values, all-or-nothing updates and a separate journal. Partial rejection keeps the old balance. Repeated and zero requests are legitimate. The storage comparison is finite. The stale writer control demonstrates why the theorem about the pure function cannot justify a storage change.
+* The [Ramsey plan](knowledge/ramsey/plan.json) needs the lower witness and either upper proof. The [counting route](formal/RamseyCounting.lean) bounds color changes by 36 while avoiding all triangles would require 40. The fan route retains the original, smaller axiom set. The counting proof uses propositional extensionality and quotient soundness. [A later task](formal/RamseyLarge.lean) proves the criterion for all natural orders. A replacement proof can establish the same statement while a module pinned to different bytes still needs replay.
+* The network case reconstructs every two-step update schedule for both initial states. The triangle case checks all eight assignments. A coarser partition that merges target and non-target states cannot carry a hitting probability. Local facts with their own scope remain usable.
+* The [synthetic custody record](knowledge/study-custody.json) supplies demonstration ticks, permissions, roster, attempts and feedback. It makes no historical timestamp claims. The [exhibit](knowledge/study-exhibit.json) reconstructs the four cases from [losses](../../skills/audit-paper-claims/examples/losses.json). Case-weighted loss fell 5%, equal-group weighting yielded no change and the one case in B worsened by 10%. The diagnostic missed its guard. Incomplete exposure records and one previously seen source exclude confirmation. Deleting one case measures sensitivity only.
+* The journey case observes the current build and a disposable SQLite database. A separate ephemeral signer records a judgment with dissent. This exercises attribution and expiry without making a claim about actual user preferences, production health or launch authority.
+
+See [the controller guide](../../skills/engineering-mode/references/knowledge.md) for exact formats. Every rehearsal here is public and informed. Keep these cases separate from independent evaluations.

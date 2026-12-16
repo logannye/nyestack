@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "project": "reservations",
+  "goals": {
+    "single": {
+      "claim": {
+        "kind": "theorem",
+        "discipline": "reservation",
+        "statement": "A successful single reservation is exactly an inclusive request with conserved capacity.",
+        "scope": "pure acceptance and balance, excluding concurrency and storage",
+        "subject_sha256": "17dca1a96eced5f6db5934ae0d0a9d32defb0e838cdb33b6f0cecdbd4c2732ba",
+        "context_sha256": "f4542f082770d5d10dda2f62c4046bd46ecc006d8f91ec479550ea690e9029de",
+        "variables": [
+          "free requested remaining : Nat"
+        ],
+        "units": "capacity",
+        "assumptions": [
+          "Natural-number semantics"
+        ]
+      },
+      "routes": {
+        "direct": {
+          "method": "lean",
+          "issuer": "controller",
+          "params": {
+            "declaration": "reserve_exact"
+          },
+          "pins": {
+            "target": "660307908325d8c1bf5e2de2c46124579efe0ce65739f3b684032453b19cbdf8"
+          },
+          "needs": {}
+        }
+      }
+    },
+    "batch": {
+      "claim": {
+        "kind": "theorem",
+        "discipline": "reservation",
+        "statement": "A batch succeeds exactly when its total fits and the remaining balance plus all requests equals the initial capacity.",
+        "scope": "pure acceptance and balance, excluding concurrency and storage",
+        "subject_sha256": "82a6c4742c16ea301103b280c82e3f0ff67a9c73c60fccc4219e490f02c1e702",
+        "context_sha256": "f4542f082770d5d10dda2f62c4046bd46ecc006d8f91ec479550ea690e9029de",
+        "variables": [
+          "free result : Nat",
+          "requests : List Nat"
+        ],
+        "units": "capacity",
+        "assumptions": [
+          "Natural-number semantics"
+        ]
+      },
+      "routes": {
+        "direct": {
+          "method": "lean",
+          "issuer": "controller",
+          "params": {
+            "declaration": "Batch.exact"
+          },
+          "pins": {
+            "target": "74c6e663a2759cfd5efd51ea3a924c2c54e1f759222efc3e396cc3bac174d162"
+          },
+          "needs": {
+            "single": {
+              "relation": "lean-import",
+              "claim_sha256": "9708c955df635f13cc10c9c639402f34e5400d8e4a435741a9f759f2c0170dee",
+              "module": "Reserve"
+            }
+          }
+        }
+      }
+    },
+    "strict": {
+      "claim": {
+        "kind": "counterexample",
+        "discipline": "reservation",
+        "statement": "Strict admission fails at the exact-capacity boundary.",
+        "scope": "pure acceptance and balance, excluding concurrency and storage",
+        "subject_sha256": "00194bb9cbe929712bbf026afb24650a71d42536b45bb3a5e2345687df682dde",
+        "context_sha256": "f4542f082770d5d10dda2f62c4046bd46ecc006d8f91ec479550ea690e9029de",
+        "variables": [
+          "free requested : UInt64"
+        ],
+        "units": "capacity",
+        "assumptions": []
+      },
+      "routes": {
+        "direct": {
+          "method": "strict-boundary",
+          "issuer": "controller",
+          "params": {
+            "variant": "strict"
+          },
+          "pins": {},
+          "needs": {}
+        }
+      }
+    },
+    "port": {
+      "claim": {
+        "kind": "observation",
+        "discipline": "reservation",
+        "statement": "The installed unsigned batch endpoint agrees on the enumerated cases, with one writer at a time and an idempotent receipt.",
+        "scope": "Bounded comparisons and one two-client SQLite schedule. No general refinement or durability theorem.",
+        "subject_sha256": "64bb8aa8bc703e064c658431a7bf300dc68a3b54884d75d75d4a191a2d95a638",
+        "context_sha256": "f4542f082770d5d10dda2f62c4046bd46ecc006d8f91ec479550ea690e9029de",
+        "variables": [
+          "free and requests : UInt64"
+        ],
+        "units": "capacity",
+        "assumptions": [
+          "Private serialized writer",
+          "Local SQLite file",
+          "At most 4096 requests"
+        ]
+      },
+      "routes": {
+        "direct": {
+          "method": "batch-port",
+          "issuer": "controller",
+          "pins": {
+            "adapter": "64bb8aa8bc703e064c658431a7bf300dc68a3b54884d75d75d4a191a2d95a638"
+          },
+          "params": {},
+          "needs": {
+            "batch": {
+              "relation": "exact",
+              "module": null,
+              "claim_sha256": "2abce3efe6f1371bb6f0a36b978b3efd2ab9415735028e2b94df7f67aa3b79af"
+            }
+          }
+        }
+      }
+    }
+  },
+  "reviewers": {},
+  "conflicts": []
+}

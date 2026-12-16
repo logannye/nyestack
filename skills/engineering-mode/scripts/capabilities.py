@@ -124,18 +124,31 @@ def validate(files):
         fields(rule, "record reject accept", family)
         require(all(text(s) for s in rule.values()) and len(set(rule.values())) == 3, family,
                 "Name a reusable record and distinct failing and allowed cases")
-    origins = GATE["load"](files[LEGACY], LEGACY)
     overrides = declarations["controls"]
-    first_release = {p.split("/")[1] for p in origins if re.fullmatch(r"skills/[^/]+/SKILL\.md", p)}
-    require(type(overrides) is dict and discovered - first_release <= overrides.keys() <= discovered, CONTRACTS,
-            "Provide controls for every new capability and retire orphan controls")
+    require(type(overrides) is dict and set(overrides) == discovered, CONTRACTS,
+            f"Supply the six controls for every skill and retire orphan entries {sorted(discovered ^ overrides.keys()) if isinstance(overrides, dict) else []}")
     for key, case in overrides.items():
         fields(case, "accept reject subject assumptions invalidate_on consumer", key)
         require(all(text(s) for s in case.values()) and len(set(case.values())) == len(case), key,
                 "Specify distinct controls, assumptions, trigger, consumer and subject")
-    legacy = declarations["legacy"]
-    require(REG["strings"](legacy) and all(k in discovered and f"skills/{k}/SKILL.md" in origins for k in legacy),
-            CONTRACTS, "Retire renamed exceptions and classify all new skills")
+    require(declarations["legacy"] == [], CONTRACTS, "Keep the retired legacy list empty")
+    catalog = REF + "instance-controls.json"
+    samples = GATE["load"](files[catalog], catalog)
+    examples_by_name = {n for n, v in skills.items() if type(v) is dict and v.get("profile") == "worked-example"}
+    require(type(samples) is dict and examples_by_name == set(samples), catalog,
+            "Register two externally supplied finite inputs and separated results per worked example")
+    for name, item in samples.items():
+        fields(item, "instances expected", name)
+        task = item["instances"]
+        fields(task, "version skill operation revision inputs", name)
+        case = "skills/" + name + "/scripts/example.py"
+        require(case in files and text(task["operation"]) and type(task["version"]) is int and task["version"] == 1
+                and task["skill"] == name and sha256(files[case]).hexdigest() == task["revision"], case,
+                "Requalify the registered example operation and pin the exact checked source")
+        require(type(task["inputs"]) is list and type(item["expected"]) is list and
+                len(task["inputs"]) == len(item["expected"]) and 2 <= len(task["inputs"]) <= 16 and
+                encode(task["inputs"][0]) != encode(task["inputs"][1]) and encode(item["expected"][0]) != encode(item["expected"][1]),
+                name, "Choose distinct external inputs with distinguishable expected values")
     for path, role in roles.items():
         p = PurePosixPath(path)
         require(type(role) is str and role in ROLES.get(p.suffix, set()) and
@@ -340,11 +353,15 @@ def installed(name, root):
         tools.extend(["lean", "leanchecker"])
     if any(p.endswith(".cfg") for p in row["formal"]):
         tools.append("java")
+    if row["profile"] in ("review", "coordination", "specialist-tool"):
+        tools.append("ssh-keygen")
     missing_tools = sorted(t for t in tools if not shutil.which(t))
     invocation = ["python3", "-IB", "engineering-mode/scripts/capabilities.py", "inspect", name]
     if row["formal"]:
         invocation = ["python3", "-IB", "engineering-mode/scripts/formal.py", "--run", "<attempt>",
                       "--repo", "<approved-repository>", "--lean", "<lean>", "--jar", "<tlc>", "--isolated"]
+    if row["profile"] == "worked-example":
+        invocation = ["python3", "-IB", "engineering-mode/scripts/instance_checks.py", "example", name]
     return {**row, "observer": observer, "inspect_or_replay": invocation, "requires": inputs, "excludes": excludes, "files": [p[7:] for p in scope],
             "missing": absent, "changed": changed, "missing_tools": missing_tools,
             "actual_sha256": GATE["canonical_sha"](actual), "index_sha256": sha256(data).hexdigest(),
@@ -362,7 +379,10 @@ def draft(name, owner, profile):
             "cases": dict.fromkeys(("natural", "neighbor", "ordinary", "mixed", "missing")),
             "decision": dict.fromkeys(("when", "terms", "cue", "distinguish", "family", "assets", "exclude",
                                        "instead", "evidence", "reopen")),
-            "next": "Fill the decision and controls, classify each resource, then regenerate and check the catalog."}
+            "evidence": {"approved_scope": PROFILES[profile][1], "excludes": PROFILES[profile][2],
+                         "checker": PROFILES[profile][0], "owner": owner,
+                         "replay": ["python3", "-IB", "engineering-mode/scripts/outputs.py", "describe", name]},
+            "next": "Fill the decision and controls, classify resources and run each public control before admission."}
 
 
 def main():

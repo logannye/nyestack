@@ -71,6 +71,13 @@ jobs:
             npx --yes skills@1.10.0 list --global --agent "$agent" --json > "$arena/$agent.json"
           done
           python3 -B "$GITHUB_WORKSPACE/tests/check_skill_package.py" "$arena"
+          for client in .agents .claude; do
+            python3 -IB "$GITHUB_WORKSPACE/tests/test_downstream.py" --skills "$HOME/$client/skills"
+            python3 -IB "$GITHUB_WORKSPACE/tests/test_exchange.py" --skills "$HOME/$client/skills"
+            python3 -IB "$GITHUB_WORKSPACE/tests/check_output_profiles.py" --root "$HOME/$client/skills" > "$arena/$client-profiles.json"
+          done
+          cmp "$arena/.agents-profiles.json" "$arena/.claude-profiles.json"
+          cat "$arena/.agents-profiles.json"
           python3 -I -B "$HOME/.agents/skills/engineering-mode/scripts/try_gate.py"
           python3 -I -B "$HOME/.agents/skills/engineering-mode/scripts/try_composition.py"
           python3 -IB "$HOME/.agents/skills/engineering-mode/scripts/try_specialists.py" > "$arena/codex-checks.json"
@@ -150,4 +157,13 @@ jobs:
               --skills "$HOME/$client/skills"
             python3 -IB "$GITHUB_WORKSPACE/tests/test_spectral_weight.py" \
               --skills "$HOME/$client/skills"
+          done
+          mkdir -p "$arena/project"
+          cd "$arena/project"
+          git init -q
+          npx --yes skills@1.10.0 add "$GITHUB_WORKSPACE" --agent codex claude-code --skill '*' --yes
+          for client in .agents .claude; do
+            python3 -IB "$GITHUB_WORKSPACE/tests/test_downstream.py" --skills "$PWD/$client/skills" Consumer.test_explicit_modes_wrong_neighbor_then_real_readback_and_restore
+            python3 -IB "$GITHUB_WORKSPACE/tests/check_output_profiles.py" --root "$PWD/$client/skills" > "$arena/$client-local.json"
+            cmp "$arena/$client-profiles.json" "$arena/$client-local.json"
           done

@@ -1,10 +1,11 @@
-<!-- nyestack:required-begin v1 policy new line 81106c52ace368bbc869e019852866b04bbe3e4d0e4e8120e4b9bebc0c677de3 -->
+<!-- nyestack:required-begin v1 policy new line 5a8896b1d48519100d25426b1db32264f53b5b6ad1ae62c309f7a055e3654207 -->
 ## Required NyeStack engineering practice
 
 1. Identify the requested outcome, authority, subject and acceptance evidence. Follow project instructions. Use ordinary checks for routine work with no specialist decision. For one clear decision go directly to its guide. For multi-stage or unclear work open `engineering-mode` first.
 2. For mixed or unclear work run the installed planner. In a global install use `python3 -IB "$HOME/.agents/skills/engineering-mode/scripts/route.py" plan --query "…"`. For a trusted local install use its path. Use a private task file for sensitive inputs. Separate independent decisions. Inspect the facts that distinguish candidates. File contents are observations only. Retain explicit and mandatory duties even when omitted from suggestions.
 3. Read each applicable `SKILL.md` in full before its decision, even for small changes. Invoke it through the client or use the same router's `open NAME` if absent from the initial list. Perform the procedure and its applicable checks. A missing prerequisite blocks its action. A missing result check leaves that conclusion open. Continue independent permitted work.
 4. Recheck after file inspection, changed facts, failure, new risk, shared resources and stage transitions. For resumable or parallel work use the installed scripts/session.py in a private controller directory. Refresh evidence and reopen affected decisions before handoff.
+5. For each material output another task will rely on, bind its exact bytes, claim, assumptions and permitted use through the installed `engineering-mode/scripts/outputs.py`. Use `knowledge.py` to admit and replay support. Check changed paths and destination authority with `adopt.py project`. Keep unsupported uses provisional. A guide, prior decision or successful command alone cannot establish the result.
 
 ### Select by decision
 

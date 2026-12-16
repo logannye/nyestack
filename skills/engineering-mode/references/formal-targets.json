@@ -208,6 +208,425 @@
       },
       "imports": {}
     },
+    "examples/verification/formal/Batch.lean": {
+      "exports": {
+        "Batch.bounded": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "shape": "a84f548cafee9325233c8e99797687111c4a13ccbaaf5a1c5baa50d531f90906"
+        },
+        "Batch.commit": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "80e1dae166ab07dbcc00bf7ed31df9f5113acb87d5039cac6f51446d758105a3"
+        },
+        "Batch.commit.eq_1": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "2a68752c46a7c8f812bb0004e48c99946ab335c78e5beef77a2e56bf3d5a958b"
+        },
+        "Batch.exact": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "shape": "5a9cb0c200a44087e9eaf23a5ecc134e2dbc7f4ba26f0d335f48ac1ad0e48746"
+        },
+        "Batch.run": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "a255db32b0c6c2fd71a53d8114a1382dbb9fcb276d1c04bdbcd3aa6a679b1ed7"
+        },
+        "Batch.run._sunfold": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "c732eec19740e3963cdfcfc71ed07ac02987c430de8428caae82af99417fd3f0"
+        },
+        "Batch.run._unsafe_rec": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "a8e56ab87b45ab8aeddbd4f43a3d0e0ce439ec1ffc7689aad079d9358a08daa2"
+        },
+        "Batch.run.eq_1": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "0ce7c19c8c6d2c9b0d3bcf97d2dbd8f50154c74a69039f1b04b0480149ce6322"
+        },
+        "Batch.run.eq_2": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "4febeffd404c48d65ac7e286d7b8d2d9eae6132194e6108a2ab81e86726030da"
+        },
+        "Batch.run.eq_def": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "a6caae9764242cdd6b6fac338183ba41f1465d4f726fdff442b25c25f6c7b0a3"
+        },
+        "Batch.run.match_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "d09a00a53203d057b015fdc425761b4270ecdcf4923fda839afb6660e69e5aef"
+        },
+        "Batch.unchanged": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "shape": "a5211f8623ae173020bd99755342dc8aa273c9552a95eb52fd9af2adfe49e52e"
+        },
+        "_private.Spec.0.Batch.run.match_1.splitter": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "68a5eb4f4b0ec68df75f06d7aa7f76db89978735c920fb17d46af003f273bb90"
+        }
+      },
+      "imports": {
+        "Reserve": {
+          "path": "skills/verify-contracts/references/lean/Reserve.lean",
+          "sha256": "ab43a6577dee5835e99a0b22a22efd8194c3e7d340b265cb18d8938dca998934"
+        }
+      }
+    },
+    "examples/verification/formal/Publication.lean": {
+      "exports": {
+        "Publication.Grant": {
+          "axioms": [],
+          "kind": "inductive",
+          "shape": "b3d9b0d643c3ca6d7f52fb563e1c0c6f3958c249a2389e2656a762c805fb3649"
+        },
+        "Publication.Grant._sizeOf_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "e7c61f34163e34aba87b9d886e47c72caa89d164fb5e592ee43fce829d5e609a"
+        },
+        "Publication.Grant._sizeOf_inst": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "2fc3a623c745755f1f010eec8ff2eaf481b193f95d30f4a32c716748ab617d3b"
+        },
+        "Publication.Grant.attempt": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "748cb941056b2d612a44540103fde1f5a860111dc4476cc446779e9767c1f6c6"
+        },
+        "Publication.Grant.casesOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "45b26e8dfeffced209ac4293ff3c8acc91ec922dc656ee39ce20eb80d52d397a"
+        },
+        "Publication.Grant.ctorIdx": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "4777c5444bab843798bbf0d2e72cd317bbedca1ac170ac18d3b553a55b62bcb5"
+        },
+        "Publication.Grant.lease": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "5f90fedcfab6938a71dece2a4a1d44460dcc6c253eb4f0f4809a8eff47607d9e"
+        },
+        "Publication.Grant.mk": {
+          "axioms": [],
+          "kind": "constructor",
+          "shape": "00703a03af45e5bcb0c0c0758bc970c8e57008183de6100a14797ade69b4be34"
+        },
+        "Publication.Grant.mk._flat_ctor": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "e4b0a03e867445e7d1ea825bdc234c604c10afd0c67b3e77a6703812e83742fb"
+        },
+        "Publication.Grant.mk.inj": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "7bd3e5af32794ae6d7770ff3884f9d8e94c16fecce8573a049ccf70dc5c83416"
+        },
+        "Publication.Grant.mk.injEq": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem",
+          "shape": "abdbfcbfee07ea298a07daf9c9804af9f2e22c8da027bf5680b9e694addcb617"
+        },
+        "Publication.Grant.mk.noConfusion": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "aa14a899d924df9477fd31c780afa68dd623467b7110853df29869116eac83eb"
+        },
+        "Publication.Grant.mk.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "d884172d23ff715cc1d4981847d7775ef0e5c9a468d68845ada1a69c96465a01"
+        },
+        "Publication.Grant.noConfusion": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "03769cf25839497dad8dfe079283d359fe58f575215c99e7ea4d36f9dd07f9cc"
+        },
+        "Publication.Grant.noConfusionType": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "d49a733afeb46c4e266b785d87b4fd10406f56d1792ff23492fafcf38f4b0241"
+        },
+        "Publication.Grant.plan": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "4a93ca93152ebc8b27a67a19bb73e6bb2ee4d0fbf2262eb1bdc960cfd3778ebd"
+        },
+        "Publication.Grant.rec": {
+          "axioms": [],
+          "kind": "recursor",
+          "shape": "b6aaa11a239c0974e318c537fea5bdd5fc820b3fe90e3908e3c94d148e793ab7"
+        },
+        "Publication.Grant.recOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "29580bd11e0c93db7b9ce1fb537ddb5aa03257312590665c9cb8bb8de0fd5d5e"
+        },
+        "Publication.Grant.worker": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "94f5efb337d5676f4674aa18ff707ffc5212534659ef1579cf1d641a36773345"
+        },
+        "Publication.cannotRepeat": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem",
+          "shape": "d3bce4d8dd91f35efb721abfe1bb3375b8a9cb7a15c59d3d6278c7128edc678f"
+        },
+        "Publication.exact": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "shape": "372af394aa95e8afb91b8199daf15a637280230804549b3c62658720c8dd7fca"
+        },
+        "Publication.expired": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "shape": "c8145900de803ebb7e6fb4d21c2f8ea4e7468f08a079a9b39331fbf58f8442d7"
+        },
+        "Publication.permits": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "d7aab97e69abb999b5ca5ecb8f301cc825155fb80a4576c9dfbaf95e8d5086ae"
+        },
+        "Publication.permits.eq_1": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "0967b158edf6475b18cb6f08c81bf5b7c52e92116479a18d47a90f2190608e8c"
+        },
+        "Publication.reconsider": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "shape": "4ed9657b4c4f00e7ed0ade6a485c5369239470de60e25dc2ac23c044c23c274a"
+        },
+        "Publication.replaced": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "shape": "4744a87b497a37a0c2a539d75dbfaf78c465e175a586fa2564a730eafd7390a8"
+        }
+      },
+      "imports": {}
+    },
+    "examples/verification/formal/RamseyCounting.lean": {
+      "exports": {
+        "Counting.threshold": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "shape": "ae3918337bbbeb035417a6a35cfb82e047d23b7cacc34b87ec08fc82ae97dc76"
+        },
+        "Counting.upper": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "shape": "a7c39a9cd79380f7681f807cd746833e5292ced1543328e740f62bb6bd6024bc"
+        }
+      },
+      "imports": {
+        "Ramsey33": {
+          "path": "skills/lift-computational-certificates/references/Ramsey33.lean",
+          "sha256": "0d662e697dc13596951e42eab0613b0a27ea9591dd9621300dde6fe25ad33919"
+        }
+      }
+    },
+    "examples/verification/formal/RamseyLarge.lean": {
+      "exports": {
+        "orderCriterion": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "shape": "5589a1fa9b2be7b752139ec2015ab2962a270e318f8b8d5ce2fa83b40db5628d"
+        }
+      },
+      "imports": {
+        "Ramsey33": {
+          "path": "skills/lift-computational-certificates/references/Ramsey33.lean",
+          "sha256": "0d662e697dc13596951e42eab0613b0a27ea9591dd9621300dde6fe25ad33919"
+        },
+        "RamseyCounting": {
+          "path": "examples/verification/formal/RamseyCounting.lean",
+          "sha256": "055989e1273ff2638175a2fbbef0dac3e6b6e0e570c50e1208e71512b207fe3c"
+        }
+      }
+    },
+    "examples/verification/formal/Receipts.lean": {
+      "exports": {
+        "Receipts.Row": {
+          "axioms": [],
+          "kind": "inductive",
+          "shape": "b3d9b0d643c3ca6d7f52fb563e1c0c6f3958c249a2389e2656a762c805fb3649"
+        },
+        "Receipts.Row._sizeOf_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "988787953d6729efe7d4d6f8e22238c879d77ff838b0911ac678be864afcadf5"
+        },
+        "Receipts.Row._sizeOf_inst": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "4e0b3e19f10ee6b7a846989d05d68debd827b2faa485a36816ed4b058ddeeb5e"
+        },
+        "Receipts.Row.casesOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "815bd3ba2fd7cb2eda22c1aeefeb9cfe0a3ebcbd8f0cba81b227f72ee1182b8b"
+        },
+        "Receipts.Row.ctorIdx": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "a31232c3d70d664790cb2b8d4586f39fa6d1f0ed75745caeb66d3581111c7b47"
+        },
+        "Receipts.Row.digest": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "e8366c209eba68dfa95b79525ffce1ed602ca3843bf7d147faaaad64c4461bc2"
+        },
+        "Receipts.Row.generation": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "4b4763cb3a86bd39e522182b18538723b331b7de1fb929138690050f5499b0a1"
+        },
+        "Receipts.Row.issuer": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "8e093702598425164e53ad47e2114f7b2c6bed122908f5aca8ad24a82632edc6"
+        },
+        "Receipts.Row.mk": {
+          "axioms": [],
+          "kind": "constructor",
+          "shape": "f706e7ea9d3ebc8bdf2a1d1005d5d126291466483137eae5c9b3873b81402823"
+        },
+        "Receipts.Row.mk._flat_ctor": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "b706c3e45889c01b228b241a6dec0243462054e3a92bf7c502abed16c6247acd"
+        },
+        "Receipts.Row.mk.inj": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "4455d7b79a01a7f7bf1451ec30c666ce5594c5c9b2c3e5358db2e3f8d76ff136"
+        },
+        "Receipts.Row.mk.injEq": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem",
+          "shape": "093f08ae5d09ff628003baa2510a852e659297f69635e39b44f7730359ed45fe"
+        },
+        "Receipts.Row.mk.noConfusion": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "817dd33bdd0794a96e4040ea0a81b2a8a06902f61d6cb852b414e1e6cea9fdd8"
+        },
+        "Receipts.Row.mk.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "77e7ef40d7db698da46b2e96c32e4eee82fb07f82958a913530df7fa751e11b8"
+        },
+        "Receipts.Row.noConfusion": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "b11c1de92f2b1187a0940924fae32f3d05d83e1f515da95116a73ee0f23cc9ab"
+        },
+        "Receipts.Row.noConfusionType": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "5d10e457ad903df76a7837747f60ad1cc4eb975fcdf5d49adc248816ce17b77a"
+        },
+        "Receipts.Row.obligation": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "054f2908dc38c17c29f5dc4cbb0e04a5c40fac638571bb2468e39085d41031ae"
+        },
+        "Receipts.Row.rec": {
+          "axioms": [],
+          "kind": "recursor",
+          "shape": "a879bdd9466c179ae44862c8d05aa54b42351a7c60323eb930edbcaf0dccbb32"
+        },
+        "Receipts.Row.recOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "228c8c09ee8deb7cdcb044cf44cc3d69c8977dc46b27dd64ef3b4221b38392a0"
+        },
+        "Receipts.Row.status": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "8538dbf86da2a7a5074a55037569598ffbc8d4ece215e2fbdbd6b85dcbe2387c"
+        },
+        "Receipts.accept": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "ec77ace2f5f8e5f488c20ef77973dc733cdc746e5e0cbf3f1426b7f6ecd5f15d"
+        },
+        "Receipts.accept.eq_1": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "127eb56e7bd9f732d672852025588b9171565b7fd3c748e486ed7875d5ef37ec"
+        },
+        "Receipts.complete": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "shape": "b730a3dbd7c41590cba2378a540683a5716d070049c0fd39cfe7668f04c4e66e"
+        },
+        "Receipts.exact": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "shape": "7e90dce905f02ac7eda72bbc5dfbb5cf0d7aa2b1219a36e59c25149663a9c3e7"
+        }
+      },
+      "imports": {}
+    },
     "skills/analyze-automata-and-words/references/ResetRoutes.lean": {
       "exports": {
         "Synchronization.PairBound": {
@@ -793,6 +1212,159 @@
           ],
           "kind": "definition",
           "shape": "006e72783d30745e0dbcd7845456f97258c2d6e9bee4292f4fe7d51a7407bf6a"
+        }
+      },
+      "imports": {}
+    },
+    "skills/compose-guarantees/references/Handoff.lean": {
+      "exports": {
+        "Handoff.Interval": {
+          "axioms": [],
+          "kind": "inductive",
+          "shape": "b3d9b0d643c3ca6d7f52fb563e1c0c6f3958c249a2389e2656a762c805fb3649"
+        },
+        "Handoff.Interval._sizeOf_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "e9f2ce7125e3d2895f6ac35a4ff7b4790b19dce433104b5394200e35f717235d"
+        },
+        "Handoff.Interval._sizeOf_inst": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "e6138b1691efc952d2799687a2fd0a6bc0d723d997907f0fe9d408d045d09e05"
+        },
+        "Handoff.Interval.casesOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "3c9f16b3a73bc828d7c9ad671bed3460dd74cf5036604aa0126806a7318052dd"
+        },
+        "Handoff.Interval.ctorIdx": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "00fe2d6f889b9daab5a9c607ea30a47d7db052ec5374ac8ec81ae24248325a61"
+        },
+        "Handoff.Interval.high": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "11464b12da3b9d7341d3600e53af038f806111fc0aa0f2fa47ef525fc5933838"
+        },
+        "Handoff.Interval.key": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "38278448538c1d0be5bf05f11d8c34e5d85633beba28a1e26629357b28cd23a3"
+        },
+        "Handoff.Interval.low": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "6bcdb24e8768a91524cb12c68856e284aab4112aa91233cedb9f89c6a990edc3"
+        },
+        "Handoff.Interval.mk": {
+          "axioms": [],
+          "kind": "constructor",
+          "shape": "93d747ee5c6ca1dd25cefa60b01b470d033a421ab76773ef7b42f5241b0dc96b"
+        },
+        "Handoff.Interval.mk._flat_ctor": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "128f437a4de801f70e285613f85c2a3c641acfd058399bf8c5c5a07aafa8c017"
+        },
+        "Handoff.Interval.mk.inj": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "c618a9c01082fb34544719b6b1a99ceb372a83c7e23f0a2090047ccb2770645f"
+        },
+        "Handoff.Interval.mk.injEq": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem",
+          "shape": "d9485b34a26f00b11c7672c584fbe20775554ff675c324f7da6674da284fe36f"
+        },
+        "Handoff.Interval.mk.noConfusion": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "c6f52e300e3312db4ecd818b14e07b924c5bb1bab9e88781735e676fc9f10c28"
+        },
+        "Handoff.Interval.mk.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "97682f4e880683bc9def56895e9a39ff8d049981db5b2599e7130542cdfc3f65"
+        },
+        "Handoff.Interval.noConfusion": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "2e0e1c08c1775d6bccd31a87b11e80b5d610a2c1dd41f0f5fce6feeb5dbac0d7"
+        },
+        "Handoff.Interval.noConfusionType": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "81395c356bbca10913fa1e3c2bf5aa31d38616497c37a1d40f3c26eedc4654a5"
+        },
+        "Handoff.Interval.rec": {
+          "axioms": [],
+          "kind": "recursor",
+          "shape": "33f848d03fd34176fdc2b4d53258405b611b2860dd525d7e4e76dcba900d9f30"
+        },
+        "Handoff.Interval.recOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "b5c581c222a97f9691569ff7e25ea04249c8ef35ba1d9371a6d9ddc56ed931d4"
+        },
+        "Handoff.accepts": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "4076cdf1b7b384f57eae270ec8aec6eb6030e4d0f051a6ad297f0caa25e295c4"
+        },
+        "Handoff.accepts.eq_1": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "2a89f0e772d6bf062b366eb75e872b196c35fd1f47c2696f0042e8bb0bda9edb"
+        },
+        "Handoff.counterexample": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "e6246118e391ad17bd0bb42a28d12b25abbeb564d2707908db2b71a7137c0fc4"
+        },
+        "Handoff.disconnected": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "b00a8bc42d90f7f1f325db163b460b377214e2f1ee08da14a33e9fc9aa851818"
+        },
+        "Handoff.exact_decision": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem",
+          "shape": "87d06797c4ee28a6ff79248cf12de211ce49f4d8b45bb745611cc9592bf3be00"
+        },
+        "Handoff.instDecidableEqInterval": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "04614f19e496c506e66f4cf2b433f2710e316db035292840ed1f29d4850b39d1"
+        },
+        "Handoff.instDecidableEqInterval.decEq": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "1a6e229ebfe03c7c69f09736a345022c79035ae8cc9f2b070fbd7c18457510b7"
+        },
+        "Handoff.instDecidableEqInterval.decEq.match_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "ffeac1f3662eedd72761d334946f995798b4446900ace2e98ff1ee2484ecc7ae"
+        },
+        "Handoff.transitive": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem",
+          "shape": "342e833089b472bf95b1a2c3258c97597742ff1a6f0d7ce0faedf775fc2d7f57"
+        },
+        "Handoff.within_limit": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem",
+          "shape": "77b7b058bc9e518e4d0e89f78e5e08d6694f5afcbf887a78f0760b0173957956"
         }
       },
       "imports": {}

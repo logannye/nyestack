@@ -1,5 +1,1702 @@
 {
-  "controls": {},
+  "controls": {
+    "allocate-work": {
+      "accept": "A late artifact undergoes a fresh independent review",
+      "assumptions": "Assignment, owner, isolation, admissible work and independent result. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Direction and coordination maintainers reviewing allocate-work.v1",
+      "invalidate_on": "A new review commitment reduces the hours available for admitted projects.",
+      "reject": "A stale worker replaces a current result. Hold when the reviewer accepts a different subject.",
+      "subject": "An admitted set with resource totals, deferred work and the condition that would change the choice."
+    },
+    "analyze-automata-and-words": {
+      "accept": "Replay shortest_reset on independently selected inputs and match each result. A verified instance or an inductive family with a base case.",
+      "assumptions": "Instance generator, checked construction and quantified extension argument. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Theoretical computer science maintainers reviewing analyze-automata-and-words.v1",
+      "invalidate_on": "A word chosen separately for each pair must now be common to every state.",
+      "reject": "Substitute the second value for the first result of shortest_reset, or claim all inputs. One example becomes a general construction. Hold when an example is generalized to a new input without replay.",
+      "subject": "Transition action, alphabet and word conventions, witness or obstruction, length and state counts, and the covered family."
+    },
+    "analyze-collective-dynamics": {
+      "accept": "An independent local outcome retains its original scope",
+      "assumptions": "Shared model identity, event map and transfer certificate. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing analyze-collective-dynamics.v1",
+      "invalidate_on": "The update schedule changes who can influence the group before the deadline.",
+      "reject": "All local facts pass but the partition splits the event. Hold when the original problem or a needed transfer changes.",
+      "subject": "An observable, a horizon and separate probabilities for entry, endpoint and persistence."
+    },
+    "analyze-definability": {
+      "accept": "Replay adjacent on independently selected inputs and match each result. An explicit relative result under the larger theory.",
+      "assumptions": "Formal language, theory, interpretation, witnesses and assumptions. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Mathematical research and proof methods maintainers reviewing analyze-definability.v1",
+      "invalidate_on": "A constant, parameter or quantifier is added.",
+      "reject": "Substitute the second value for the first result of adjacent, or claim all inputs. A different axiom set imported under the same name. Hold when an example is generalized to a new input without replay.",
+      "subject": "Signature, parameters, formula or indistinguishable pair and limits of transfer."
+    },
+    "analyze-dynamical-systems": {
+      "accept": "Two standalone verified formulas with no equality claim",
+      "assumptions": "Independent problem, certificate, coverage and relation to the final claim. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing analyze-dynamical-systems.v1",
+      "invalidate_on": "The allowed switching schedules now include faster transitions.",
+      "reject": "Different formulas submitted as two proofs of the same assertion. Hold when the original problem or a needed transfer changes.",
+      "subject": "An invariant domain, common decay estimate or trajectory that violates the proposed guarantee."
+    },
+    "analyze-geometric-fibers": {
+      "accept": "Replay fiber on independently selected inputs and match each result. A certified relabeling preserving the operation.",
+      "assumptions": "Definitions, maps, coefficient domain and a checked transport or witness. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Mathematical research and proof methods maintainers reviewing analyze-geometric-fibers.v1",
+      "invalidate_on": "A bad prime or a singular fiber enters the requested locus.",
+      "reject": "Substitute the second value for the first result of fiber, or claim all inputs. A map preserves size while violating an operation. Hold when an example is generalized to a new input without replay.",
+      "subject": "Base and morphism, fiber calculation, exceptional locus and valid scope."
+    },
+    "analyze-interaction-networks": {
+      "accept": "An independent local outcome retains its original scope",
+      "assumptions": "Shared model identity, event map and transfer certificate. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing analyze-interaction-networks.v1",
+      "invalidate_on": "A revised contact timestamp reverses the order of two hops.",
+      "reject": "All local facts pass but the partition splits the event. Hold when the original problem or a needed transfer changes.",
+      "subject": "An ordered path or a frontier with waiting and timing assumptions."
+    },
+    "analyze-local-global-obstructions": {
+      "accept": "Replay roots on independently selected inputs and match each result. A new consequence restricted to even inputs.",
+      "assumptions": "Domain, divisibility and local conditions, exact constants and witness. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Mathematical research and proof methods maintainers reviewing analyze-local-global-obstructions.v1",
+      "invalidate_on": "A denominator, place or integrality restriction changes.",
+      "reject": "Substitute the second value for the first result of roots, or claim all inputs. A proof for even integers is applied to all inputs. Hold when an example is generalized to a new input without replay.",
+      "subject": "Place inventory, compatible lifts, descent cover and missing global implication."
+    },
+    "analyze-minimal-counterexamples": {
+      "accept": "Replay graceful on independently selected inputs and match each result. Different valid representative of the same orbit.",
+      "assumptions": "Generator, coverage, symmetry justification and explicit strategy or extremizer. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Mathematical research and proof methods maintainers reviewing analyze-minimal-counterexamples.v1",
+      "invalidate_on": "A reduction leaves the class or cannot extend back.",
+      "reject": "Substitute the second value for the first result of graceful, or claim all inputs. A quotient omits a boundary orbit. Hold when an example is generalized to a new input without replay.",
+      "subject": "Well-founded order, preserved class and extension argument or failed move."
+    },
+    "analyze-nonequilibrium-systems": {
+      "accept": "An aggregate with checked applicability on its finite domain",
+      "assumptions": "Level of description, size range, closure, currents and rival explanations. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing analyze-nonequilibrium-systems.v1",
+      "invalidate_on": "A sensor change merges states that carried opposing flows.",
+      "reject": "An aggregate hides a counterexample at another scale. Hold when the original problem or a needed transfer changes.",
+      "subject": "State and sensor pair fluxes, balance residuals and a reversal witness."
+    },
+    "analyze-open-quantum-dynamics": {
+      "accept": "Replay two_kicks on independently selected inputs and match each result. A certified isometry with the mapped observable.",
+      "assumptions": "Hilbert spaces, channels, truncation and error budget. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Physics maintainers reviewing analyze-open-quantum-dynamics.v1",
+      "invalidate_on": "The preparation, bath, time resolution or approximation changes.",
+      "reject": "Substitute the second value for the first result of two_kicks, or claim all inputs. A reduced trace is reused with a different subsystem map. Hold when an example is generalized to a new input without replay.",
+      "subject": "Initial correlations, family of maps, intermediate evolution test and regime of validity."
+    },
+    "analyze-orbits-and-recurrence": {
+      "accept": "Replay orbit on independently selected inputs and match each result. Explicit parameter dependence within the stated bound.",
+      "assumptions": "Quantifiers, domains, convergence hypotheses and error terms. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Mathematical research and proof methods maintainers reviewing analyze-orbits-and-recurrence.v1",
+      "invalidate_on": "An exceptional orbit enters the domain.",
+      "reject": "Substitute the second value for the first result of orbit, or claim all inputs. A constant asserted uniform depends on the index. Hold when an example is generalized to a new input without replay.",
+      "subject": "Invariant domain, return argument, exceptional trajectories and quantifier scope."
+    },
+    "analyze-quantum-spectra": {
+      "accept": "The exact finite certificate retained at its bound",
+      "assumptions": "Frozen hypothesis set, theorem type, bounds, witness or obstruction. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing analyze-quantum-spectra.v1",
+      "invalidate_on": "A new probe couples to states outside the original symmetry sector.",
+      "reject": "A finite family is extended to an unlimited claim. Hold when tool success is treated as correctness or as an execution grant.",
+      "subject": "Operator domain, sector and vacuum convention, window endpoints, spectral support and weight, and explicit truncation limits."
+    },
+    "analyze-research-evidence": {
+      "accept": "A negative diagnostic retained with its full denominator",
+      "assumptions": "Question, design, inputs, attempts, support, limitations and claim lineage. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Study design and publication maintainers reviewing analyze-research-evidence.v1",
+      "invalidate_on": "Several observations previously counted as independent turn out to share a sampling unit.",
+      "reject": "A selected result loses discarded trials. Hold when the reviewer accepts a different subject.",
+      "subject": "Primary contrast, denominators, uncertainty at the target unit, sensitivity and supported conclusion."
+    },
+    "analyze-scattering-amplitudes": {
+      "accept": "Replay cusp on independently selected inputs and match each result. An invariant observable with a verified transport.",
+      "assumptions": "Symmetry action, conserved quantity, matching assumptions and domain. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Physics maintainers reviewing analyze-scattering-amplitudes.v1",
+      "invalidate_on": "The channel set, thresholds, sheet or background family changes.",
+      "reject": "Substitute the second value for the first result of cusp, or claim all inputs. A projection discards an observable needed by the consumer. Hold when an example is generalized to a new input without replay.",
+      "subject": "Channel conventions, sheet, amplitude constraints and pole sensitivity to backgrounds."
+    },
+    "analyze-stochastic-dynamics": {
+      "accept": "Unchanged isolated subsystem certificate",
+      "assumptions": "Component law, coupling, environment, horizon and joint dynamics. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing analyze-stochastic-dynamics.v1",
+      "invalidate_on": "A new transition opens an escape from a previously closed class.",
+      "reject": "Component viability reused after a coupling change. Hold when the original problem or a needed transfer changes.",
+      "subject": "Closed classes, periods, stationary or first-passage evidence with its boundary conditions."
+    },
+    "analyze-strategic-interactions": {
+      "accept": "Recorded outcome attributed to the measured system only",
+      "assumptions": "Population, rule, strategy, observer effect and closed-loop history. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing analyze-strategic-interactions.v1",
+      "invalidate_on": "A participant gains a new action or learns a rival's choice before acting.",
+      "reject": "A latent measurement effect credited to adaptation. Hold when the original problem or a needed transfer changes.",
+      "subject": "Legal deviations, largest gain, equilibrium and a separate social objective."
+    },
+    "apply-information-theory": {
+      "accept": "The exact finite certificate retained at its bound",
+      "assumptions": "Frozen hypothesis set, theorem type, bounds, witness or obstruction. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing apply-information-theory.v1",
+      "invalidate_on": "The decoder gains side information omitted from the original channel model.",
+      "reject": "A finite family is extended to an unlimited claim. Hold when the reviewer accepts a different subject.",
+      "subject": "Joint law, side information, error criterion, units, converse and achievable code."
+    },
+    "architect-systems": {
+      "accept": "An alternative layout satisfies the same task and evidence",
+      "assumptions": "Decision, intended observable effects, rejected alternatives and constraints. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Product and implementation maintainers reviewing architect-systems.v1",
+      "invalidate_on": "A new workload makes an isolated resource a shared bottleneck.",
+      "reject": "A schema passes while the actual consumer loses a field. Hold when the reviewer accepts a different subject.",
+      "subject": "A concrete path, the first constraint and likely successor, a change or reason to keep the design, and a test or threshold that could reverse the choice."
+    },
+    "assess-impact": {
+      "accept": "An old record decoded by a validated compatibility path",
+      "assumptions": "Interface change, effects, overlap, supported versions and joint replay. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
+      "consumer": "Product and implementation maintainers reviewing assess-impact.v1",
+      "invalidate_on": "A supported reader or a persisted payload format changes.",
+      "reject": "Both new components work while a queued old record breaks. Hold when tool success is treated as correctness or as an execution grant.",
+      "subject": "Observed results for the producer and consumer versions that can coexist, with remaining gaps."
+    },
+    "audit-assessment-blueprints": {
+      "accept": "A different correct solution passes the blind grader",
+      "assumptions": "Blueprint, independent key, eligible items, controls and scoring rule. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Operations and applications maintainers reviewing audit-assessment-blueprints.v1",
+      "invalidate_on": "A change to the eligibility filter alters which items can appear on delivered forms.",
+      "reject": "A correct answer leaks through the scoring fixture. Hold when the reviewer accepts a different subject.",
+      "subject": "The realized distribution, denominator, exclusions, and a check of a critical intersection."
+    },
+    "audit-data-exposure": {
+      "accept": "A negative diagnostic retained with its full denominator",
+      "assumptions": "Question, design, inputs, attempts, support, limitations and claim lineage. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Study design and publication maintainers reviewing audit-data-exposure.v1",
+      "invalidate_on": "A checkpoint was selected using feedback from the reserved evaluation set.",
+      "reject": "A selected result loses discarded trials. Hold when the reviewer accepts a different subject.",
+      "subject": "A lineage and exposure history, shortest overlap path, uncertainty and confirmation options."
+    },
+    "audit-fermion-algebra": {
+      "accept": "The exact finite certificate retained at its bound",
+      "assumptions": "Frozen hypothesis set, theorem type, bounds, witness or obstruction. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing audit-fermion-algebra.v1",
+      "invalidate_on": "The basis uses a different mode order or an intermediate sector is discarded.",
+      "reject": "A finite family is extended to an unlimited claim. Hold when tool success is treated as correctness or as an execution grant.",
+      "subject": "Mode order, signs, intermediate sectors, leakage and a transition witness."
+    },
+    "audit-paper-claims": {
+      "accept": "A negative diagnostic retained with its full denominator",
+      "assumptions": "Question, design, inputs, attempts, support, limitations and claim lineage. Custody, permitted purpose, ordered units, attempts, exposure and uncertainty match the diagnostic design.",
+      "consumer": "Study design and publication maintainers reviewing audit-paper-claims.v1",
+      "invalidate_on": "A corrected analysis changes the estimate supporting a sentence in the abstract.",
+      "reject": "A selected result loses discarded trials. Hold when a failed subgroup or a lost attempt is omitted.",
+      "subject": "Link claims to support, conflicting evidence and dependent text, with warranted corrections."
+    },
+    "audit-physical-assumptions": {
+      "accept": "A verified common realization or explicit conditional theorem",
+      "assumptions": "Dictionary from physical quantity to formal object, domain and joint assumptions. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing audit-physical-assumptions.v1",
+      "invalidate_on": "An instrument model, physical regime or idealization changes.",
+      "reject": "Two valid component theories assume incompatible states. Hold when the reviewer accepts a different subject.",
+      "subject": "A premise register and predictions with measurement map, independent inputs, falsifier and scope."
+    },
+    "audit-proof-barriers": {
+      "accept": "Replay audit on independently selected inputs and match each result. The bound applied to the restricted model.",
+      "assumptions": "Machine model, reduction, quantifiers, cost and obstruction. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Theoretical computer science maintainers reviewing audit-proof-barriers.v1",
+      "invalidate_on": "The obstruction assumes hardness against a stronger class than the premise supplies.",
+      "reject": "Substitute the second value for the first result of audit, or claim all inputs. A restricted-model lower bound imported as unrestricted. Hold when an example is generalized to a new input without replay.",
+      "subject": "Exact limitation theorem, quantifiers, assumptions, model, step-by-step classification and first unresolved or escaping step."
+    },
+    "audit-proof-dependencies": {
+      "accept": "A verified common realization or explicit conditional theorem",
+      "assumptions": "Dictionary from physical quantity to formal object, domain and joint assumptions. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing audit-proof-dependencies.v1",
+      "invalidate_on": "An import, premise or theorem body changes.",
+      "reject": "Two valid component theories assume incompatible states. Hold when the reviewer accepts a different subject.",
+      "subject": "A versioned dependency graph with local parameters, logical axioms, imported trust and invalidation paths."
+    },
+    "audit-quantum-symmetries": {
+      "accept": "Replay coefficients on independently selected inputs and match each result. An invariant observable with a verified transport.",
+      "assumptions": "Symmetry action, conserved quantity, matching assumptions and domain. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Physics maintainers reviewing audit-quantum-symmetries.v1",
+      "invalidate_on": "The matter content, regulator or boundary action changes.",
+      "reject": "Substitute the second value for the first result of coefficients, or claim all inputs. A projection discards an observable needed by the consumer. Hold when an example is generalized to a new input without replay.",
+      "subject": "A regulated transformation law, local and global obstructions and surviving selection rules."
+    },
+    "audit-sieve-arguments": {
+      "accept": "Replay report on independently selected inputs and match each result. A new consequence restricted to even inputs.",
+      "assumptions": "Domain, divisibility and local conditions, exact constants and witness. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Mathematical research and proof methods maintainers reviewing audit-sieve-arguments.v1",
+      "invalidate_on": "The cutoff, sign of a weight or permitted factors change.",
+      "reject": "Substitute the second value for the first result of report, or claim all inputs. A proof for even integers is applied to all inputs. Hold when an example is generalized to a new input without replay.",
+      "subject": "Sifted set, weights, distribution range, error and proof of the claimed prime conclusion or gap."
+    },
+    "automate-change": {
+      "accept": "An old record decoded by a validated compatibility path",
+      "assumptions": "Interface change, effects, overlap, supported versions and joint replay. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Product and implementation maintainers reviewing automate-change.v1",
+      "invalidate_on": "A new consumer needs an exception to the common transformation.",
+      "reject": "Both new components work while a queued old record breaks. Hold when the reviewer accepts a different subject.",
+      "subject": "A repeatable transformation, independently checked output, and observed behavior on a genuine exception."
+    },
+    "bound-arithmetic-sums": {
+      "accept": "Replay estimate on independently selected inputs and match each result. A new consequence restricted to even inputs.",
+      "assumptions": "Domain, divisibility and local conditions, exact constants and witness. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Mathematical research and proof methods maintainers reviewing bound-arithmetic-sums.v1",
+      "invalidate_on": "The frequency or modulus begins to grow with the range.",
+      "reject": "Substitute the second value for the first result of estimate, or claim all inputs. A proof for even integers is applied to all inputs. Hold when an example is generalized to a new input without replay.",
+      "subject": "Summation ranges, main term, exceptional contributions and a uniform error bound."
+    },
+    "bound-diophantine-approximation": {
+      "accept": "Replay norm on independently selected inputs and match each result. A new consequence restricted to even inputs.",
+      "assumptions": "Domain, divisibility and local conditions, exact constants and witness. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Mathematical research and proof methods maintainers reviewing bound-diophantine-approximation.v1",
+      "invalidate_on": "Denominators or exceptional dependencies invalidate separation.",
+      "reject": "Substitute the second value for the first result of norm, or claim all inputs. A proof for even integers is applied to all inputs. Hold when an example is generalized to a new input without replay.",
+      "subject": "Height control, nonvanishing, independence and a separating asymptotic inequality."
+    },
+    "bound-inverse-problems": {
+      "accept": "Replay bounds on independently selected inputs and match each result. Exact bound conditional on the stated calibration.",
+      "assumptions": "Calibration, sensor map, sampling law and inverse uncertainty. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Physics maintainers reviewing bound-inverse-problems.v1",
+      "invalidate_on": "The error set, admissible sources or target functional changes.",
+      "reject": "Substitute the second value for the first result of bounds, or claim all inputs. A count bound becomes a calibrated physical estimate. Hold when an example is generalized to a new input without replay.",
+      "subject": "A feasible region and certified extrema or two indistinguishable sources separated in the target."
+    },
+    "bound-many-body-truncation": {
+      "accept": "Replay diagonal on independently selected inputs and match each result. A certified isometry with the mapped observable.",
+      "assumptions": "Hilbert spaces, channels, truncation and error budget. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Physics maintainers reviewing bound-many-body-truncation.v1",
+      "invalidate_on": "The ansatz, coupling, protected sector or volume changes.",
+      "reject": "Substitute the second value for the first result of diagonal, or claim all inputs. A reduced trace is reused with a different subsystem map. Hold when an example is generalized to a new input without replay.",
+      "subject": "An observable-specific bound, retained sector, discarded coupling and independent cutoff checks."
+    },
+    "build-with-system-one": {
+      "accept": "A new transport carrying the same checked observation",
+      "assumptions": "Preserve the model contract, adapter identity and independently observed outcomes. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
+      "consumer": "Operations and applications maintainers reviewing build-with-system-one.v1",
+      "invalidate_on": "A wrapper reveals a model call or a capability, consumer or assumption changes.",
+      "reject": "A valid response is bound to the wrong evidence version. Hold when tool success is treated as correctness or as an execution grant.",
+      "subject": "A consumer trace, declared capabilities, required specialists, executable contract and proof linked to the implementation."
+    },
+    "calibrate-lattice-models": {
+      "accept": "The exact finite certificate retained at its bound",
+      "assumptions": "Frozen hypothesis set, theorem type, bounds, witness or obstruction. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing calibrate-lattice-models.v1",
+      "invalidate_on": "A different reference observable sets the physical scale.",
+      "reject": "A finite family is extended to an unlimited claim. Hold when tool success is treated as correctness or as an execution grant.",
+      "subject": "Scale and clock, running couplings, joint path, independent readings and propagated errors."
+    },
+    "certify-game-strategies": {
+      "accept": "Replay assess on independently selected inputs and match each result. Different valid representative of the same orbit.",
+      "assumptions": "Generator, coverage, symmetry justification and explicit strategy or extremizer. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Mathematical research and proof methods maintainers reviewing certify-game-strategies.v1",
+      "invalidate_on": "Observation, repetition or payoff rules change.",
+      "reject": "Substitute the second value for the first result of assess, or claim all inputs. A quotient omits a boundary orbit. Hold when an example is generalized to a new input without replay.",
+      "subject": "Observable histories, legal strategy, opponent coverage and draw or termination argument."
+    },
+    "certify-geometric-realizations": {
+      "accept": "Replay packing on independently selected inputs and match each result. A certified relabeling preserving the operation.",
+      "assumptions": "Definitions, maps, coefficient domain and a checked transport or witness. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Mathematical research and proof methods maintainers reviewing certify-geometric-realizations.v1",
+      "invalidate_on": "Dimension, allowed motions or strict contact rules change.",
+      "reject": "Substitute the second value for the first result of packing, or claim all inputs. A map preserves size while violating an operation. Hold when an example is generalized to a new input without replay.",
+      "subject": "Realized witness, normalization, constraint inventory and certified margins."
+    },
+    "certify-numerical-computation": {
+      "accept": "Two standalone verified formulas with no equality claim",
+      "assumptions": "Independent problem, certificate, coverage and relation to the final claim. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing certify-numerical-computation.v1",
+      "invalidate_on": "The input interval expands beyond the region covered by the error bound.",
+      "reject": "Different formulas submitted as two proofs of the same assertion. Hold when the original problem or a needed transfer changes.",
+      "subject": "An enclosure with a complete error budget, separating input or unresolved region."
+    },
+    "certify-optimization": {
+      "accept": "Two standalone verified formulas with no equality claim",
+      "assumptions": "Independent problem, certificate, coverage and relation to the final claim. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing certify-optimization.v1",
+      "invalidate_on": "A changed constraint invalidates the incumbent solution or its objective bound.",
+      "reject": "Different formulas submitted as two proofs of the same assertion. Hold when the original problem or a needed transfer changes.",
+      "subject": "A feasible witness and a rigorous opposing bound, or an infeasibility certificate or improving ray."
+    },
+    "certify-results": {
+      "accept": "The model theorem remains available for its stated subject",
+      "assumptions": "Goal, provider implications, verified core, adapter links and release observation. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Systems and assurance maintainers reviewing certify-results.v1",
+      "invalidate_on": "The input encoding changes how the checker interprets a witness.",
+      "reject": "A model theorem is promoted after a port changes. Hold when the reviewer accepts a different subject.",
+      "subject": "A checker tied to the input and result, an accepted valid witness, and a rejected incorrect one."
+    },
+    "challenge-baselines": {
+      "accept": "A negative diagnostic retained with its full denominator",
+      "assumptions": "Question, design, inputs, attempts, support, limitations and claim lineage. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Study design and publication maintainers reviewing challenge-baselines.v1",
+      "invalidate_on": "A competing method turns out to have received fewer tuning trials.",
+      "reject": "A selected result loses discarded trials. Hold when the reviewer accepts a different subject.",
+      "subject": "Strong rival and ablation, information and budget comparison, alternative explanation and missing control."
+    },
+    "challenge-change": {
+      "accept": "A different implementation satisfying the same protected contract",
+      "assumptions": "Caller promise, protected oracle, target, negative control and observation. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Systems and assurance maintainers reviewing challenge-change.v1",
+      "invalidate_on": "A patch revision changes the path used to rule out a regression.",
+      "reject": "A changed implementation retains an old proof link. Hold when the reviewer accepts a different subject.",
+      "subject": "Replayed findings tied to a revision and caller, alongside unresolved concerns."
+    },
+    "challenge-research": {
+      "accept": "Unrelated claims survive a local correction",
+      "assumptions": "Exact exhibit, support links, disclosure, uncertainty and approval status. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Study design and publication maintainers reviewing challenge-research.v1",
+      "invalidate_on": "A revised analysis changes the paper's central conclusion.",
+      "reject": "A corrected table leaves unsupported wording in the abstract. Hold when the reviewer accepts a different subject.",
+      "subject": "Ranked objections, decisive tests, defensible revisions and remaining disagreement for the exact claims."
+    },
+    "check-field-reconstruction": {
+      "accept": "The exact finite certificate retained at its bound",
+      "assumptions": "Frozen hypothesis set, theorem type, bounds, witness or obstruction. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing check-field-reconstruction.v1",
+      "invalidate_on": "The admissible observables expand beyond those covered by the positivity argument.",
+      "reject": "A finite family is extended to an unlimited claim. Hold when tool success is treated as correctness or as an execution grant.",
+      "subject": "Reflected form or witness, reconstruction hypotheses, locality and common causal structure."
+    },
+    "check-refinement": {
+      "accept": "The model theorem remains available for its stated subject",
+      "assumptions": "Goal, provider implications, verified core, adapter links and release observation. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Systems and assurance maintainers reviewing check-refinement.v1",
+      "invalidate_on": "A new caller relies on an effect order omitted from the comparison.",
+      "reject": "A model theorem is promoted after a port changes. Hold when the reviewer accepts a different subject.",
+      "subject": "Matched inputs or histories with old and new observations, allowed differences, and unexplained divergences."
+    },
+    "comment-code": {
+      "accept": "An old record decoded by a validated compatibility path",
+      "assumptions": "Interface change, effects, overlap, supported versions and joint replay. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Product and implementation maintainers reviewing comment-code.v1",
+      "invalidate_on": "The calling integration stops requesting the deprecated guide by name.",
+      "reject": "Both new components work while a queued old record breaks. Hold when the reviewer accepts a different subject.",
+      "subject": "The worker opens the canonical source guide and records the applicable checks."
+    },
+    "compare-algebraic-structures": {
+      "accept": "Replay compare on independently selected inputs and match each result. A certified relabeling preserving the operation.",
+      "assumptions": "Definitions, maps, coefficient domain and a checked transport or witness. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Mathematical research and proof methods maintainers reviewing compare-algebraic-structures.v1",
+      "invalidate_on": "The coefficient ring, relations or direction of a map change.",
+      "reject": "Substitute the second value for the first result of compare, or claim all inputs. A map preserves size while violating an operation. Hold when an example is generalized to a new input without replay.",
+      "subject": "Well-defined maps, preserved laws, kernel or explicit inverse and a failed converse."
+    },
+    "compare-designs": {
+      "accept": "An alternative layout satisfies the same task and evidence",
+      "assumptions": "Decision, intended observable effects, rejected alternatives and constraints. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Product and implementation maintainers reviewing compare-designs.v1",
+      "invalidate_on": "The target workload shifts toward a request mix absent from the comparison.",
+      "reject": "A schema passes while the actual consumer loses a field. Hold when the reviewer accepts a different subject.",
+      "subject": "A common workload or decision criterion, results for the incumbent and alternatives, and a justified choice or unresolved tradeoff."
+    },
+    "compose-dynamical-systems": {
+      "accept": "Unchanged isolated subsystem certificate",
+      "assumptions": "Component law, coupling, environment, horizon and joint dynamics. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing compose-dynamical-systems.v1",
+      "invalidate_on": "Removing a delay creates an instantaneous feedback loop.",
+      "reject": "Component viability reused after a coupling change. Hold when the original problem or a needed transfer changes.",
+      "subject": "Resolved port equations or a singularity witness, delayed state and a balance check."
+    },
+    "compose-guarantees": {
+      "accept": "The model theorem remains available for its stated subject",
+      "assumptions": "Goal, provider implications, verified core, adapter links and release observation. The controller rechecks the combined subject, authority, assignments and current plan at use.",
+      "consumer": "Systems and assurance maintainers reviewing compose-guarantees.v1",
+      "invalidate_on": "Two components now reserve capacity from the same pool.",
+      "reject": "A model theorem is promoted after a port changes. Hold when a worker or an earlier assignment approves the combined result.",
+      "subject": "A check of the shared promise on the combination, the premises each owner supplies, a joint counterexample and an allowed neighbor, with assumptions and unresolved links."
+    },
+    "compose-system-one-workflows": {
+      "accept": "A new transport carrying the same checked observation",
+      "assumptions": "Preserve the model contract, adapter identity and independently observed outcomes. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Operations and applications maintainers reviewing compose-system-one-workflows.v1",
+      "invalidate_on": "A later question begins using evidence selected by an earlier answer.",
+      "reject": "A valid response is bound to the wrong evidence version. Hold when the reviewer accepts a different subject.",
+      "subject": "Typed dependencies, precedence, ownership and consumer replay for success, ambiguity, stale data and failure."
+    },
+    "construct-derandomizations": {
+      "accept": "Replay hitting_set on independently selected inputs and match each result. A verified instance or an inductive family with a base case.",
+      "assumptions": "Instance generator, checked construction and quantified extension argument. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Theoretical computer science maintainers reviewing construct-derandomizations.v1",
+      "invalidate_on": "A separate table for each input length is replaced by one uniform program.",
+      "reject": "Substitute the second value for the first result of hitting_set, or claim all inputs. One example becomes a general construction. Hold when an example is generalized to a new input without replay.",
+      "subject": "Target class, hitting or fooling argument, seed length, uniform construction, evaluation cost, error and advice."
+    },
+    "control-renormalization-flows": {
+      "accept": "The exact finite certificate retained at its bound",
+      "assumptions": "Frozen hypothesis set, theorem type, bounds, witness or obstruction. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing control-renormalization-flows.v1",
+      "invalidate_on": "A new truncation changes the error amplified at each scale.",
+      "reject": "A finite family is extended to an unlimited claim. Hold when tool success is treated as correctness or as an execution grant.",
+      "subject": "Invariant domain, gain in a specified norm, tuning directions and propagated defect."
+    },
+    "control-statistical-error": {
+      "accept": "Two standalone verified formulas with no equality claim",
+      "assumptions": "Independent problem, certificate, coverage and relation to the final claim. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing control-statistical-error.v1",
+      "invalidate_on": "Another hypothesis or interim look enters the family of decisions.",
+      "reject": "Different formulas submitted as two proofs of the same assertion. Hold when the original problem or a needed transfer changes.",
+      "subject": "A frozen family, allocation across decisions, recomputed rejections and remaining assumptions."
+    },
+    "coordinate-workers": {
+      "accept": "An old record decoded by a validated compatibility path",
+      "assumptions": "Interface change, effects, overlap, supported versions and joint replay. The controller rechecks the combined subject, authority, assignments and current plan at use.",
+      "consumer": "Product and implementation maintainers reviewing coordinate-workers.v1",
+      "invalidate_on": "Two workers discover they need to edit the same shared component.",
+      "reject": "Both new components work while a queued old record breaks. Hold when a worker or an earlier assignment approves the combined result.",
+      "subject": "Each assignment, its owner, limits and check, with missing results and shared obligations reconciled at integration."
+    },
+    "decompose-representations": {
+      "accept": "Replay analyze on independently selected inputs and match each result. A certified relabeling preserving the operation.",
+      "assumptions": "Definitions, maps, coefficient domain and a checked transport or witness. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Mathematical research and proof methods maintainers reviewing decompose-representations.v1",
+      "invalidate_on": "Characteristic or restriction destroys semisimplicity.",
+      "reject": "Substitute the second value for the first result of analyze, or claim all inputs. A map preserves size while violating an operation. Hold when an example is generalized to a new input without replay.",
+      "subject": "Action, field, submodules, multiplicities, splitting evidence and residual extension."
+    },
+    "derive-amortized-bounds": {
+      "accept": "Replay scan on independently selected inputs and match each result. An explicitly scoped operation count.",
+      "assumptions": "Cost model, input map, computational operations and proof. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Theoretical computer science maintainers reviewing derive-amortized-bounds.v1",
+      "invalidate_on": "The scan restarts or the offline comparator starts with a different tree.",
+      "reject": "Substitute the second value for the first result of scan, or claim all inputs. Preprocessing omitted from an end-to-end bound. Hold when an example is generalized to a new input without replay.",
+      "subject": "Legal sequence, charges including boundaries and restarts, comparator rules and the resulting inequality or violating trace."
+    },
+    "derive-graph-decompositions": {
+      "accept": "Replay adjacency on independently selected inputs and match each result. A verified instance or an inductive family with a base case.",
+      "assumptions": "Instance generator, checked construction and quantified extension argument. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Theoretical computer science maintainers reviewing derive-graph-decompositions.v1",
+      "invalidate_on": "The algorithm must find an expression previously supplied as part of its input.",
+      "reject": "Substitute the second value for the first result of adjacency, or claim all inputs. One example becomes a general construction. Hold when an example is generalized to a new input without replay.",
+      "subject": "Input promise, width convention, construction or rejection proof, reconstruction and cost with parameter dependence."
+    },
+    "design-algorithms": {
+      "accept": "An unchanged trace used for the original build and scope",
+      "assumptions": "Existing specialist certificate bound to exact operations and their implementation. The specialist replays facts independently collected for the precise operations and implementation.",
+      "consumer": "Systems and assurance maintainers reviewing design-algorithms.v1",
+      "invalidate_on": "The input loses the ordering assumption that justified skipping candidates.",
+      "reject": "A good local trace copied to another build. Hold when a different implementation reuses the original observations.",
+      "subject": "A reference result, invariants and an explicit cost argument with a counterexample check."
+    },
+    "design-concurrency": {
+      "accept": "An old record decoded by a validated compatibility path",
+      "assumptions": "Interface change, effects, overlap, supported versions and joint replay. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Product and implementation maintainers reviewing design-concurrency.v1",
+      "invalidate_on": "Another writer can change the shared state outside the original lock.",
+      "reject": "Both new components work while a queued old record breaks. Hold when the reviewer accepts a different subject.",
+      "subject": "The authoritative update point and an exercised conflicting schedule with observed state and caller outcomes."
+    },
+    "design-feedback-control": {
+      "accept": "The nominal result reused with matching disturbance assumptions",
+      "assumptions": "Plant, controller, sampled dynamics, disturbance class and stability certificate. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing design-feedback-control.v1",
+      "invalidate_on": "The sensor delay increases beyond the range used in the closed-loop analysis.",
+      "reject": "Nominal stability is claimed under unmodeled disturbance. Hold when the original problem or a needed transfer changes.",
+      "subject": "An implementable control law with its closed-loop map, assumptions and stability check, or an obstruction to the requested design."
+    },
+    "design-interface": {
+      "accept": "An alternative layout satisfies the same task and evidence",
+      "assumptions": "Decision, intended observable effects, rejected alternatives and constraints. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Product and implementation maintainers reviewing design-interface.v1",
+      "invalidate_on": "A new caller needs to distinguish two failures that share one result.",
+      "reject": "A schema passes while the actual consumer loses a field. Hold when the reviewer accepts a different subject.",
+      "subject": "A caller example, owned state, supported outcomes, and the failure or recovery behavior."
+    },
+    "design-representations": {
+      "accept": "Replay signed_turn on independently selected inputs and match each result. A disclosed exploratory analysis of those same records.",
+      "assumptions": "Target population, comparator, causal or predictive estimand and uncertainty. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Learning and empirical inference maintainers reviewing design-representations.v1",
+      "invalidate_on": "The target now distinguishes inputs that the encoding maps to the same value.",
+      "reject": "Substitute the second value for the first result of signed_turn, or claim all inputs. Overlapping tuning records are called untouched evaluation. Hold when an example is generalized to a new input without replay.",
+      "subject": "Transformation law, collision or reconstruction and a controlled repair."
+    },
+    "design-research-studies": {
+      "accept": "A negative diagnostic retained with its full denominator",
+      "assumptions": "Question, design, inputs, attempts, support, limitations and claim lineage. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Study design and publication maintainers reviewing design-research-studies.v1",
+      "invalidate_on": "The unit of assignment changes from individuals to groups.",
+      "reject": "A selected result loses discarded trials. Hold when the reviewer accepts a different subject.",
+      "subject": "A versioned research design with estimand, controls, sampling units, precision and stop rules."
+    },
+    "design-responsive-interactions": {
+      "accept": "Different view preserving calibrated geometry",
+      "assumptions": "Model identity, coordinates, units, projection and observed user task. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Product and implementation maintainers reviewing design-responsive-interactions.v1",
+      "invalidate_on": "A supported input method can interrupt a gesture before its result arrives.",
+      "reject": "Valid dimensions applied in the wrong units. Hold when the reviewer accepts a different subject.",
+      "subject": "A replay through the user controls showing feedback timing, final state, reachability and recovery on named devices or emulations."
+    },
+    "design-retries": {
+      "accept": "An old record decoded by a validated compatibility path",
+      "assumptions": "Interface change, effects, overlap, supported versions and joint replay. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Product and implementation maintainers reviewing design-retries.v1",
+      "invalidate_on": "A recipient shortens its retention period for idempotency keys.",
+      "reject": "Both new components work while a queued old record breaks. Hold when the reviewer accepts a different subject.",
+      "subject": "The operation identity, recipient-observed effects after retry, and a reconciliation path for an unknown outcome."
+    },
+    "design-rust-systems": {
+      "accept": "An alternative layout satisfies the same task and evidence",
+      "assumptions": "Decision, intended observable effects, rejected alternatives and constraints. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Product and implementation maintainers reviewing design-rust-systems.v1",
+      "invalidate_on": "A newly supported target lacks a native dependency used by the Rust component.",
+      "reject": "A schema passes while the actual consumer loses a field. Hold when the reviewer accepts a different subject.",
+      "subject": "The language decision, boundary and budget, and measured or explicitly outstanding checks on the intended platform."
+    },
+    "design-system-one-questions": {
+      "accept": "A new transport carrying the same checked observation",
+      "assumptions": "Preserve the model contract, adapter identity and independently observed outcomes. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Operations and applications maintainers reviewing design-system-one-questions.v1",
+      "invalidate_on": "A new evidence source changes how the caller should interpret an ambiguous answer.",
+      "reject": "A valid response is bound to the wrong evidence version. Hold when the reviewer accepts a different subject.",
+      "subject": "The question primitive, supplied state, answer criteria, and caller interpretation for ambiguous evidence."
+    },
+    "design-user-experience": {
+      "accept": "An alternative layout satisfies the same task and evidence",
+      "assumptions": "Decision, intended observable effects, rejected alternatives and constraints. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Product and implementation maintainers reviewing design-user-experience.v1",
+      "invalidate_on": "The same task must now work on a smaller screen or through another input method.",
+      "reject": "A schema passes while the actual consumer loses a field. Hold when the reviewer accepts a different subject.",
+      "subject": "A concrete design choice tied to the task and a demanding case. For implemented changes, inspect the result and exercise the path in the intended medium. State what remains unobserved."
+    },
+    "design-verified-core": {
+      "accept": "The model theorem remains available for its stated subject",
+      "assumptions": "Goal, provider implications, verified core, adapter links and release observation. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Systems and assurance maintainers reviewing design-verified-core.v1",
+      "invalidate_on": "A new adapter makes a policy decision outside the checked core.",
+      "reject": "A model theorem is promoted after a port changes. Hold when the reviewer accepts a different subject.",
+      "subject": "A narrow interface around the decision, its assumptions, and a check connecting the core to its adapter."
+    },
+    "develop-learning-theory": {
+      "accept": "The exact finite certificate retained at its bound",
+      "assumptions": "Frozen hypothesis set, theorem type, bounds, witness or obstruction. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing develop-learning-theory.v1",
+      "invalidate_on": "The sampling process introduces dependence between training examples.",
+      "reject": "A finite family is extended to an unlimited claim. Hold when the reviewer accepts a different subject.",
+      "subject": "Learning game, quantified risk, upper and lower bounds and the first informative sample size."
+    },
+    "develop-mathematical-theory": {
+      "accept": "A negative diagnostic retained with its full denominator",
+      "assumptions": "Question, design, inputs, attempts, support, limitations and claim lineage. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
+      "consumer": "Study design and publication maintainers reviewing develop-mathematical-theory.v1",
+      "invalidate_on": "The proposed statement now includes a boundary case excluded by the proof.",
+      "reject": "A selected result loses discarded trials. Hold when tool success is treated as correctness or as an execution grant.",
+      "subject": "A quantified statement, assumptions, construction or disproof, and remaining gaps."
+    },
+    "diagnose-defect": {
+      "accept": "A scoped retrospective with unchanged evidence",
+      "assumptions": "Decision owner, rationale, observations, permissions and reopening events. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Direction and coordination maintainers reviewing diagnose-defect.v1",
+      "invalidate_on": "The captured trace turns out to come from a different build.",
+      "reject": "An old incident finding authorizes a new irreversible action. Hold when the reviewer accepts a different subject.",
+      "subject": "The smallest distinguishing reproduction, earliest supported divergence, and verified repair or remaining uncertainty."
+    },
+    "discover-conjectures": {
+      "accept": "The exact finite certificate retained at its bound",
+      "assumptions": "Frozen hypothesis set, theorem type, bounds, witness or obstruction. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing discover-conjectures.v1",
+      "invalidate_on": "A fresh example separates formulas that agreed on the search set.",
+      "reject": "A finite family is extended to an unlimited claim. Hold when tool success is treated as correctness or as an execution grant.",
+      "subject": "Bounded search, frozen alternatives, active premises, counterexamples and remaining proof obligations."
+    },
+    "draft-engineering-drawings": {
+      "accept": "Different view preserving calibrated geometry",
+      "assumptions": "Model identity, coordinates, units, projection and observed user task. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Product and implementation maintainers reviewing draft-engineering-drawings.v1",
+      "invalidate_on": "A revised source view moves a reference point used by the dimension chain.",
+      "reject": "Valid dimensions applied in the wrong units. Hold when the reviewer accepts a different subject.",
+      "subject": "Named reference points, units and sources, unresolved conflicts and an independent dimension and scale check on the delivered sheet."
+    },
+    "enforce-architecture": {
+      "accept": "An alternative layout satisfies the same task and evidence",
+      "assumptions": "Decision, intended observable effects, rejected alternatives and constraints. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Product and implementation maintainers reviewing enforce-architecture.v1",
+      "invalidate_on": "A new code generation path can introduce dependencies outside the repository check.",
+      "reject": "A schema passes while the actual consumer loses a field. Hold when the reviewer accepts a different subject.",
+      "subject": "An executable repository check that rejects the forbidden path and permits a legitimate neighbor, plus its enforcement status."
+    },
+    "enforce-authority": {
+      "accept": "An unchanged trace used for the original build and scope",
+      "assumptions": "Existing specialist certificate bound to exact operations and their implementation. The specialist replays facts independently collected for the precise operations and implementation.",
+      "consumer": "Systems and assurance maintainers reviewing enforce-authority.v1",
+      "invalidate_on": "A queued action can run after the initiating user's access expires.",
+      "reject": "A good local trace copied to another build. Hold when a different implementation reuses the original observations.",
+      "subject": "A default-deny decision matrix and an independent ledger of permitted and forbidden effects."
+    },
+    "enforce-lint-rules": {
+      "accept": "An old record decoded by a validated compatibility path",
+      "assumptions": "Interface change, effects, overlap, supported versions and joint replay. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Product and implementation maintainers reviewing enforce-lint-rules.v1",
+      "invalidate_on": "A compiler or parser change alters which source constructs the rule recognizes.",
+      "reject": "Both new components work while a queued old record breaks. Hold when the reviewer accepts a different subject.",
+      "subject": "A rerunnable source check with an actionable diagnostic; new rules reject the defect and admit its nearest legal neighbor."
+    },
+    "engineer-databases": {
+      "accept": "An alternative layout satisfies the same task and evidence",
+      "assumptions": "Decision, intended observable effects, rejected alternatives and constraints. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Product and implementation maintainers reviewing engineer-databases.v1",
+      "invalidate_on": "A change in data distribution causes the query planner to select a different access path.",
+      "reject": "A schema passes while the actual consumer loses a field. Hold when the reviewer accepts a different subject.",
+      "subject": "The engine and workload, the mechanism behind the promise, a discriminating counterexample or measurement, and the remaining operating limits."
+    },
+    "engineering-mode": {
+      "accept": "An imported helper covered by the root replay",
+      "assumptions": "Full expected claims, inputs, verifier IDs and actual observations. The controller rechecks the combined subject, authority, assignments and current plan at use.",
+      "consumer": "Controller maintainers reviewing engineering-mode.v1",
+      "invalidate_on": "A protected input, assignment, goal or observation changes.",
+      "reject": "A proof added beside a registered target never runs. Hold when a worker or an earlier assignment approves the combined result.",
+      "subject": "A checked plan, scope and independent acceptance decision for a specific task."
+    },
+    "establish-continuum-limits": {
+      "accept": "The exact finite certificate retained at its bound",
+      "assumptions": "Frozen hypothesis set, theorem type, bounds, witness or obstruction. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing establish-continuum-limits.v1",
+      "invalidate_on": "A new regulator admits a subsequence with a different limiting observable.",
+      "reject": "A finite family is extended to an unlimited claim. Hold when tool success is treated as correctness or as an execution grant.",
+      "subject": "Common topology, Cauchy estimate or compactness, branch agreement and order of limits."
+    },
+    "evaluate-canary": {
+      "accept": "A historical finding labeled with its actual window",
+      "assumptions": "Build, deployment, authorized cohort, observation window and rollback trigger. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Operations and applications maintainers reviewing evaluate-canary.v1",
+      "invalidate_on": "The next traffic increment includes a population absent from the observed cohort.",
+      "reject": "A previous cohort observation treated as live health. Hold when the reviewer accepts a different subject.",
+      "subject": "Attributable cohort outcomes, missing observations, and a scoped recommendation with a feasible recovery route."
+    },
+    "evaluate-reasoning-agents": {
+      "accept": "Result scoped to the complete observed system",
+      "assumptions": "Matched baseline, training and evaluation lineage, attribution and uncertainty. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
+      "consumer": "Learning and empirical inference maintainers reviewing evaluate-reasoning-agents.v1",
+      "invalidate_on": "The selector gains access to a verifier unavailable in the original comparison.",
+      "reject": "Evaluation success credited to the model after scaffold changes. Hold when tool success is treated as correctness or as an execution grant.",
+      "subject": "Paired model and scaffold contrasts, actual attempts, delivered outcomes and remaining confounds."
+    },
+    "evaluate-sequential-decisions": {
+      "accept": "Replay evaluate on independently selected inputs and match each result. A disclosed exploratory analysis of those same records.",
+      "assumptions": "Target population, comparator, causal or predictive estimand and uncertainty. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Learning and empirical inference maintainers reviewing evaluate-sequential-decisions.v1",
+      "invalidate_on": "The proposed policy can reach histories missing from the logged trajectories.",
+      "reject": "Substitute the second value for the first result of evaluate, or claim all inputs. Overlapping tuning records are called untouched evaluation. Hold when an example is generalized to a new input without replay.",
+      "subject": "Trajectory law, action support, value bounds and constraints."
+    },
+    "evaluate-system-one-decisions": {
+      "accept": "A new transport carrying the same checked observation",
+      "assumptions": "Preserve the model contract, adapter identity and independently observed outcomes. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
+      "consumer": "Operations and applications maintainers reviewing evaluate-system-one-decisions.v1",
+      "invalidate_on": "The adjudication standard or the number of cases reviewers can handle changes.",
+      "reject": "A valid response is bound to the wrong evidence version. Hold when tool success is treated as correctness or as an execution grant.",
+      "subject": "Frozen population and cutoff, decision quality and review workload with denominators, and a promotion or hold decision."
+    },
+    "formalize-mathematical-physics": {
+      "accept": "A verified common realization or explicit conditional theorem",
+      "assumptions": "Dictionary from physical quantity to formal object, domain and joint assumptions. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing formalize-mathematical-physics.v1",
+      "invalidate_on": "The measurement or model is redefined.",
+      "reject": "Two valid component theories assume incompatible states. Hold when the reviewer accepts a different subject.",
+      "subject": "A dictionary of physical symbols, units, admissible states and trajectories, and a well-typed target with an inhabited example."
+    },
+    "formalize-mathematics": {
+      "accept": "Two standalone verified formulas with no equality claim",
+      "assumptions": "Independent problem, certificate, coverage and relation to the final claim. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing formalize-mathematics.v1",
+      "invalidate_on": "The formal statement adds a hypothesis absent from the intended theorem.",
+      "reject": "Different formulas submitted as two proofs of the same assertion. Hold when the original problem or a needed transfer changes.",
+      "subject": "A checked derivation, theorem identity, axiom inventory and any open translation obligations."
+    },
+    "founder-brief": {
+      "accept": "A scoped retrospective with unchanged evidence",
+      "assumptions": "Decision owner, rationale, observations, permissions and reopening events. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Direction and coordination maintainers reviewing founder-brief.v1",
+      "invalidate_on": "A new owner resolves a blocker that several projects still list as pending.",
+      "reject": "An old incident finding authorizes a new irreversible action. Hold when the reviewer accepts a different subject.",
+      "subject": "Deduplicated decisions with owners, options, consequences, evidence and deadlines."
+    },
+    "frame-research-questions": {
+      "accept": "A negative diagnostic retained with its full denominator",
+      "assumptions": "Question, design, inputs, attempts, support, limitations and claim lineage. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Study design and publication maintainers reviewing frame-research-questions.v1",
+      "invalidate_on": "A new finding makes the rival hypotheses predict the same observation.",
+      "reject": "A selected result loses discarded trials. Hold when the reviewer accepts a different subject.",
+      "subject": "Competing predictions, the cheapest separating observation and the decision it would change."
+    },
+    "gate-integration": {
+      "accept": "The model theorem remains available for its stated subject",
+      "assumptions": "Goal, provider implications, verified core, adapter links and release observation. The controller rechecks the combined subject, authority, assignments and current plan at use.",
+      "consumer": "Systems and assurance maintainers reviewing gate-integration.v1",
+      "invalidate_on": "The target branch advances after the combined revision was checked.",
+      "reject": "A model theorem is promoted after a port changes. Hold when a worker or an earlier assignment approves the combined result.",
+      "subject": "The head, base and combined revision or artifact, required check results, missing evidence, and a supported gate decision."
+    },
+    "identify-causal-effects": {
+      "accept": "Replay compare on independently selected inputs and match each result. A disclosed exploratory analysis of those same records.",
+      "assumptions": "Target population, comparator, causal or predictive estimand and uncertainty. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Learning and empirical inference maintainers reviewing identify-causal-effects.v1",
+      "invalidate_on": "Treatment affects a variable used for adjustment.",
+      "reject": "Substitute the second value for the first result of compare, or claim all inputs. Overlapping tuning records are called untouched evaluation. Hold when an example is generalized to a new input without replay.",
+      "subject": "Target intervention, graph, identifying assumptions and effect or bounds."
+    },
+    "identify-quantum-subsystems": {
+      "accept": "The exact finite certificate retained at its bound",
+      "assumptions": "Frozen hypothesis set, theorem type, bounds, witness or obstruction. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing identify-quantum-subsystems.v1",
+      "invalidate_on": "A new constraint changes which observables are physically accessible.",
+      "reject": "A finite family is extended to an unlimited claim. Hold when tool success is treated as correctness or as an execution grant.",
+      "subject": "Commutants, centers, joint generation and residual ambiguity under factorization changes."
+    },
+    "identify-system-dynamics": {
+      "accept": "The nominal result reused with matching disturbance assumptions",
+      "assumptions": "Plant, controller, sampled dynamics, disturbance class and stability certificate. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing identify-system-dynamics.v1",
+      "invalidate_on": "A sensor is removed from the observation map used to infer hidden state.",
+      "reject": "Nominal stability is claimed under unmodeled disturbance. Hold when the original problem or a needed transfer changes.",
+      "subject": "A fitted model or contradiction, rank evidence, hidden directions and a separating probe when available."
+    },
+    "integrate-formal-theories": {
+      "accept": "A verified common realization or explicit conditional theorem",
+      "assumptions": "Dictionary from physical quantity to formal object, domain and joint assumptions. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing integrate-formal-theories.v1",
+      "invalidate_on": "Any supplying model, map or consumer changes.",
+      "reject": "Two valid component theories assume incompatible states. Hold when the reviewer accepts a different subject.",
+      "subject": "A compiled composition proof with interface equalities, a joint consistency test and all residual hypotheses."
+    },
+    "integrate-jev-api": {
+      "accept": "A new transport carrying the same checked observation",
+      "assumptions": "Preserve the model contract, adapter identity and independently observed outcomes. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Operations and applications maintainers reviewing integrate-jev-api.v1",
+      "invalidate_on": "An SDK update changes how absent answers appear to the caller.",
+      "reject": "A valid response is bound to the wrong evidence version. Hold when the reviewer accepts a different subject.",
+      "subject": "A replayable request and validated typed response, with explicit unavailable and malformed-response behavior."
+    },
+    "invent-computational-methods": {
+      "accept": "A negative diagnostic retained with its full denominator",
+      "assumptions": "Question, design, inputs, attempts, support, limitations and claim lineage. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Study design and publication maintainers reviewing invent-computational-methods.v1",
+      "invalidate_on": "A simpler baseline overcomes the limitation motivating the proposed method.",
+      "reject": "A selected result loses discarded trials. Hold when the reviewer accepts a different subject.",
+      "subject": "A mechanism, contrasting alternatives, testable predictions and a regime where it should lose."
+    },
+    "isolate-workspaces": {
+      "accept": "A late artifact undergoes a fresh independent review",
+      "assumptions": "Assignment, owner, isolation, admissible work and independent result. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Direction and coordination maintainers reviewing isolate-workspaces.v1",
+      "invalidate_on": "A newly added background worker keeps consuming jobs after a workspace reset.",
+      "reject": "A stale worker replaces a current result. Hold when the reviewer accepts a different subject.",
+      "subject": "An exercised create/reset/expire lifecycle that leaves a neighbor intact and prevents delayed work crossing generations."
+    },
+    "justify-analytic-transforms": {
+      "accept": "Replay rectangle on independently selected inputs and match each result. Explicit parameter dependence within the stated bound.",
+      "assumptions": "Quantifiers, domains, convergence hypotheses and error terms. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Mathematical research and proof methods maintainers reviewing justify-analytic-transforms.v1",
+      "invalidate_on": "Convergence weakens or the contour crosses a singularity.",
+      "reject": "Substitute the second value for the first result of rectangle, or claim all inputs. A constant asserted uniform depends on the index. Hold when an example is generalized to a new input without replay.",
+      "subject": "Domain, convergence mode, interchange theorem, singularities and boundary terms."
+    },
+    "justify-symmetry-reductions": {
+      "accept": "Replay rotate on independently selected inputs and match each result. Different valid representative of the same orbit.",
+      "assumptions": "Generator, coverage, symmetry justification and explicit strategy or extremizer. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Mathematical research and proof methods maintainers reviewing justify-symmetry-reductions.v1",
+      "invalidate_on": "A marked point, label or operation changes the stabilizer.",
+      "reject": "Substitute the second value for the first result of rotate, or claim all inputs. A quotient omits a boundary orbit. Hold when an example is generalized to a new input without replay.",
+      "subject": "A group action, orbit coverage, stabilizers and reconstructed witnesses."
+    },
+    "lift-computational-certificates": {
+      "accept": "Replay avoiding on independently selected inputs and match each result. A conditional lemma retained while a premise is open.",
+      "assumptions": "Fixed target, alternative proof routes, dependencies, terms and witnesses. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Mathematical research and proof methods maintainers reviewing lift-computational-certificates.v1",
+      "invalidate_on": "The encoding, domain, checker or interpretation changes.",
+      "reject": "Substitute the second value for the first result of avoiding, or claim all inputs. A scheduled subgoal with a digest but no evidence is promoted. Hold when an example is generalized to a new input without replay.",
+      "subject": "Encoding theorem in the required direction, checker assurance, certificate, replay and any trust gap."
+    },
+    "maintain-proofs": {
+      "accept": "A different implementation satisfying the same protected contract",
+      "assumptions": "Caller promise, protected oracle, target, negative control and observation. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Systems and assurance maintainers reviewing maintain-proofs.v1",
+      "invalidate_on": "A storage upgrade weakens an ordering guarantee used in the proof.",
+      "reject": "A changed implementation retains an old proof link. Hold when the reviewer accepts a different subject.",
+      "subject": "The affected premises and proof obligations, rerun evidence, and the conclusion that survives the change."
+    },
+    "map-formal-prerequisites": {
+      "accept": "Replay gaps on independently selected inputs and match each result. A conditional lemma retained while a premise is open.",
+      "assumptions": "Fixed target, alternative proof routes, dependencies, terms and witnesses. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Mathematical research and proof methods maintainers reviewing map-formal-prerequisites.v1",
+      "invalidate_on": "The toolchain, library, type or available hypotheses change.",
+      "reject": "Substitute the second value for the first result of gaps, or claim all inputs. A scheduled subgoal with a digest but no evidence is promoted. Hold when an example is generalized to a new input without replay.",
+      "subject": "Pinned import probe, elaborated types, conversions, side conditions and missing prerequisites."
+    },
+    "map-guarantees": {
+      "accept": "The model theorem remains available for its stated subject",
+      "assumptions": "Goal, provider implications, verified core, adapter links and release observation. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Systems and assurance maintainers reviewing map-guarantees.v1",
+      "invalidate_on": "A new import or repair path can modify protected state.",
+      "reject": "A model theorem is promoted after a port changes. Hold when the reviewer accepts a different subject.",
+      "subject": "A guarantee-to-path map with enforcement points, supporting evidence, and uncovered routes."
+    },
+    "map-prior-art": {
+      "accept": "A negative diagnostic retained with its full denominator",
+      "assumptions": "Question, design, inputs, attempts, support, limitations and claim lineage. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Study design and publication maintainers reviewing map-prior-art.v1",
+      "invalidate_on": "An earlier paper describes an equivalent construction under different terminology.",
+      "reject": "A selected result loses discarded trials. Hold when the reviewer accepts a different subject.",
+      "subject": "Closest verified precedent, exact correspondence, differences, scope of search and unresolved leads."
+    },
+    "map-service-capacity": {
+      "accept": "A historical finding labeled with its actual window",
+      "assumptions": "Build, deployment, authorized cohort, observation window and rollback trigger. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Operations and applications maintainers reviewing map-service-capacity.v1",
+      "invalidate_on": "The share of expensive requests exceeds the mix used to set the traffic limit.",
+      "reject": "A previous cohort observation treated as live health. Hold when the reviewer accepts a different subject.",
+      "subject": "A load curve for achieved traffic and useful correct responses, saturation or recovery observations, and untested intervals."
+    },
+    "match-effective-theories": {
+      "accept": "Replay compare on independently selected inputs and match each result. An invariant observable with a verified transport.",
+      "assumptions": "Symmetry action, conserved quantity, matching assumptions and domain. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Physics maintainers reviewing match-effective-theories.v1",
+      "invalidate_on": "The basis, scheme, order or overlap of scales changes.",
+      "reject": "Substitute the second value for the first result of compare, or claim all inputs. A projection discards an observable needed by the consumer. Hold when an example is generalized to a new input without replay.",
+      "subject": "A scheme and basis map, independent matched prediction and truncation budget."
+    },
+    "measure-performance": {
+      "accept": "A different implementation satisfying the same protected contract",
+      "assumptions": "Caller promise, protected oracle, target, negative control and observation. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Systems and assurance maintainers reviewing measure-performance.v1",
+      "invalidate_on": "The workload mix or definition of a completed operation changes.",
+      "reject": "A changed implementation retains an old proof link. Hold when the reviewer accepts a different subject.",
+      "subject": "Useful work, limiting resource, effect and uncertainty on identified revisions. For repeated tuning, retain rejected attempts and independent confirmation."
+    },
+    "measure-predictive-complexity": {
+      "accept": "An aggregate with checked applicability on its finite domain",
+      "assumptions": "Level of description, size range, closure, currents and rival explanations. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing measure-predictive-complexity.v1",
+      "invalidate_on": "The forecast horizon extends beyond the continuations used to group histories.",
+      "reject": "An aggregate hides a counterexample at another scale. Hold when the original problem or a needed transfer changes.",
+      "subject": "Supported histories, exact forecast classes and a separating continuation at a stated horizon."
+    },
+    "migrate-interface": {
+      "accept": "An old record decoded by a validated compatibility path",
+      "assumptions": "Interface change, effects, overlap, supported versions and joint replay. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Product and implementation maintainers reviewing migrate-interface.v1",
+      "invalidate_on": "A newly discovered rollback client still needs the retiring format.",
+      "reject": "Both new components work while a queued old record breaks. Hold when the reviewer accepts a different subject.",
+      "subject": "A migration sequence, compatibility checks, rollback conditions, and evidence needed to retire the old path."
+    },
+    "model-agent-interactions": {
+      "accept": "An independent local outcome retains its original scope",
+      "assumptions": "Shared model identity, event map and transfer certificate. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing model-agent-interactions.v1",
+      "invalidate_on": "Agents can now observe updates made earlier in the same tick.",
+      "reject": "All local facts pass but the partition splits the event. Hold when the original problem or a needed transfer changes.",
+      "subject": "An update law and transition probabilities or a conflicting tick."
+    },
+    "model-domain": {
+      "accept": "An alternative layout satisfies the same task and evidence",
+      "assumptions": "Decision, intended observable effects, rejected alternatives and constraints. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Product and implementation maintainers reviewing model-domain.v1",
+      "invalidate_on": "A new operation needs to distinguish states previously stored under the same value.",
+      "reject": "A schema passes while the actual consumer loses a field. Hold when the reviewer accepts a different subject.",
+      "subject": "The legal states, transitions, representation, and examples of allowed and rejected operations."
+    },
+    "monitor-assumptions": {
+      "accept": "The model theorem remains available for its stated subject",
+      "assumptions": "Goal, provider implications, verified core, adapter links and release observation. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Systems and assurance maintainers reviewing monitor-assumptions.v1",
+      "invalidate_on": "A new deployment region lacks a signal needed to check the operating bound.",
+      "reject": "A model theorem is promoted after a port changes. Hold when the reviewer accepts a different subject.",
+      "subject": "An observable signal tied to the premise, coverage and response limits, and an owner or next decision."
+    },
+    "optimize-kernels": {
+      "accept": "An unchanged trace used for the original build and scope",
+      "assumptions": "Existing specialist certificate bound to exact operations and their implementation. The specialist replays facts independently collected for the precise operations and implementation.",
+      "consumer": "Systems and assurance maintainers reviewing optimize-kernels.v1",
+      "invalidate_on": "A new target changes the vector width or memory alignment guarantees.",
+      "reject": "A good local trace copied to another build. Hold when a different implementation reuses the original observations.",
+      "subject": "A scalar reference, path and tail checks, cost accounting and held-out end-to-end confirmation."
+    },
+    "partition-failures": {
+      "accept": "A late artifact undergoes a fresh independent review",
+      "assumptions": "Assignment, owner, isolation, admissible work and independent result. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Direction and coordination maintainers reviewing partition-failures.v1",
+      "invalidate_on": "A replacement component also fails the control used to isolate the faults.",
+      "reject": "A stale worker replaces a current result. Hold when the reviewer accepts a different subject.",
+      "subject": "Verified controls, smallest supported failing sets, a reproducer per independent assignment, and the retained full-case check."
+    },
+    "perform-symbolic-computation": {
+      "accept": "Two standalone verified formulas with no equality claim",
+      "assumptions": "Independent problem, certificate, coverage and relation to the final claim. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing perform-symbolic-computation.v1",
+      "invalidate_on": "The allowed domain expands to include zeros of a canceled factor.",
+      "reject": "Different formulas submitted as two proofs of the same assertion. Hold when the original problem or a needed transfer changes.",
+      "subject": "An independently expanded certificate, exceptional branch or separating point."
+    },
+    "plan-delivery": {
+      "accept": "An old record decoded by a validated compatibility path",
+      "assumptions": "Interface change, effects, overlap, supported versions and joint replay. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Product and implementation maintainers reviewing plan-delivery.v1",
+      "invalidate_on": "A newly discovered dependency prevents a planned stage from shipping independently.",
+      "reject": "Both new components work while a queued old record breaks. Hold when the reviewer accepts a different subject.",
+      "subject": "An ordered plan with acceptance conditions, dependencies, separable work, and the final integration check."
+    },
+    "plan-proof-reductions": {
+      "accept": "A conditional lemma retained while a premise is open",
+      "assumptions": "Fixed target, alternative proof routes, dependencies, terms and witnesses. Each premise resolves to independently checked evidence under the exact definitions.",
+      "consumer": "Mathematical research and proof methods maintainers reviewing plan-proof-reductions.v1",
+      "invalidate_on": "A lemma changes or a competing proof route becomes available.",
+      "reject": "A scheduled subgoal with a digest but no evidence is promoted. Hold when a scheduled task or an invented digest substitutes for a premise.",
+      "subject": "Conditional argument, alternative routes, shared leaves and remaining obligations."
+    },
+    "prepare-research-submissions": {
+      "accept": "Unrelated claims survive a local correction",
+      "assumptions": "Exact exhibit, support links, disclosure, uncertainty and approval status. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Study design and publication maintainers reviewing prepare-research-submissions.v1",
+      "invalidate_on": "The venue changes its artifact access rules for the final submission.",
+      "reject": "A corrected table leaves unsupported wording in the abstract. Hold when the reviewer accepts a different subject.",
+      "subject": "An inspected package, requirements and exceptions, responses linked to evidence and remaining author decisions."
+    },
+    "prepare-system-one-evidence": {
+      "accept": "A new transport carrying the same checked observation",
+      "assumptions": "Preserve the model contract, adapter identity and independently observed outcomes. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Operations and applications maintainers reviewing prepare-system-one-evidence.v1",
+      "invalidate_on": "A new source, retrieval rule, transform, visibility cutoff or correction alters the input.",
+      "reject": "A valid response is bound to the wrong evidence version. Hold when the reviewer accepts a different subject.",
+      "subject": "An input manifest with source identities, permissions, revisions, cutoff, missingness and a coverage check."
+    },
+    "prevent-recurrence": {
+      "accept": "A scoped retrospective with unchanged evidence",
+      "assumptions": "Decision owner, rationale, observations, permissions and reopening events. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Direction and coordination maintainers reviewing prevent-recurrence.v1",
+      "invalidate_on": "The same failure recurs despite the safeguard.",
+      "reject": "An old incident finding authorizes a new irreversible action. Hold when the reviewer accepts a different subject.",
+      "subject": "Ranked causes with incident counts and sample coverage for a review. For a repair, an owned safeguard that rejects the reproduced mistake and admits a valid neighbor."
+    },
+    "protect-data-flow": {
+      "accept": "An unchanged trace used for the original build and scope",
+      "assumptions": "Existing specialist certificate bound to exact operations and their implementation. The specialist replays facts independently collected for the precise operations and implementation.",
+      "consumer": "Systems and assurance maintainers reviewing protect-data-flow.v1",
+      "invalidate_on": "A new output channel exposes a sensitive field to another audience.",
+      "reject": "A good local trace copied to another build. Hold when a different implementation reuses the original observations.",
+      "subject": "A channel inventory and paired observations with permitted-release and sensitivity controls."
+    },
+    "prove-arithmetic-reductions": {
+      "accept": "Replay lift on independently selected inputs and match each result. A new consequence restricted to even inputs.",
+      "assumptions": "Domain, divisibility and local conditions, exact constants and witness. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Mathematical research and proof methods maintainers reviewing prove-arithmetic-reductions.v1",
+      "invalidate_on": "A divisor shares a factor with the modulus.",
+      "reject": "Substitute the second value for the first result of lift, or claim all inputs. A proof for even integers is applied to all inputs. Hold when an example is generalized to a new input without replay.",
+      "subject": "Exact reduction, all residue classes, nonunits and exceptional primes."
+    },
+    "prove-circuit-lower-bounds": {
+      "accept": "Replay supports on independently selected inputs and match each result. The bound applied to the restricted model.",
+      "assumptions": "Machine model, reduction, quantifiers, cost and obstruction. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Theoretical computer science maintainers reviewing prove-circuit-lower-bounds.v1",
+      "invalidate_on": "An unbounded parity gate becomes legal or uniformity changes.",
+      "reject": "Substitute the second value for the first result of supports, or claim all inputs. A restricted-model lower bound imported as unrestricted. Hold when an example is generalized to a new input without replay.",
+      "subject": "Function family and explicitness, competitor class, class-wide upper bound on the measure and hard-instance separation."
+    },
+    "prove-communication-bounds": {
+      "accept": "Replay inspect_leaf on independently selected inputs and match each result. The bound applied to the restricted model.",
+      "assumptions": "Machine model, reduction, quantifiers, cost and obstruction. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Theoretical computer science maintainers reviewing prove-communication-bounds.v1",
+      "invalidate_on": "Public randomness or a different input partition changes the allowed transcripts.",
+      "reject": "Substitute the second value for the first result of inspect_leaf, or claim all inputs. A restricted-model lower bound imported as unrestricted. Hold when an example is generalized to a new input without replay.",
+      "subject": "Input partition, transcript model, output and randomness conventions, cost measure, bound and lifting premises."
+    },
+    "prove-complexity-bounds": {
+      "accept": "The exact finite certificate retained at its bound",
+      "assumptions": "Frozen hypothesis set, theorem type, bounds, witness or obstruction. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing prove-complexity-bounds.v1",
+      "invalidate_on": "The allowed access model expands from sequential reads to random queries.",
+      "reject": "A finite family is extended to an unlimited claim. Hold when tool success is treated as correctness or as an execution grant.",
+      "subject": "Access model, cost and error budgets, matching strategy, obstruction and unresolved gap."
+    },
+    "prove-decidability-reductions": {
+      "accept": "Replay reachable on independently selected inputs and match each result. An explicit relative result under the larger theory.",
+      "assumptions": "Formal language, theory, interpretation, witnesses and assumptions. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Mathematical research and proof methods maintainers reviewing prove-decidability-reductions.v1",
+      "invalidate_on": "The translation can diverge or omits negative instances.",
+      "reject": "Substitute the second value for the first result of reachable, or claim all inputs. A different axiom set imported under the same name. Hold when an example is generalized to a new input without replay.",
+      "subject": "Total computable translation, both directions and the resulting decidability implication."
+    },
+    "prove-extremal-bounds": {
+      "accept": "Replay cycle on independently selected inputs and match each result. Different valid representative of the same orbit.",
+      "assumptions": "Generator, coverage, symmetry justification and explicit strategy or extremizer. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Mathematical research and proof methods maintainers reviewing prove-extremal-bounds.v1",
+      "invalidate_on": "Equality conditions or admissible constructions change.",
+      "reject": "Substitute the second value for the first result of cycle, or claim all inputs. A quotient omits a boundary orbit. Hold when an example is generalized to a new input without replay.",
+      "subject": "Feasible construction, opposing bound, integer rounding and remaining gap."
+    },
+    "prove-nonlinear-existence": {
+      "accept": "Replay check on independently selected inputs and match each result. A verified residual claim with stability still open.",
+      "assumptions": "Boundary and initial conditions, model, residual, norm and convergence argument. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Physics maintainers reviewing prove-nonlinear-existence.v1",
+      "invalidate_on": "The norm, inverse estimate, truncation or boundary data change.",
+      "reject": "Substitute the second value for the first result of check, or claim all inputs. A small residual treated as a solution error bound. Hold when an example is generalized to a new input without replay.",
+      "subject": "Normed domain, residual, inverse defect, tail estimates and a closed contraction or alternative theorem."
+    },
+    "prove-probabilistic-bounds": {
+      "accept": "Replay law on independently selected inputs and match each result. Explicit parameter dependence within the stated bound.",
+      "assumptions": "Quantifiers, domains, convergence hypotheses and error terms. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Mathematical research and proof methods maintainers reviewing prove-probabilistic-bounds.v1",
+      "invalidate_on": "A conditioning step changes the dependence structure.",
+      "reject": "Substitute the second value for the first result of law, or claim all inputs. A constant asserted uniform depends on the index. Hold when an example is generalized to a new input without replay.",
+      "subject": "Joint law, dependence, moment bounds, tail event and separating coupling."
+    },
+    "prove-regularity-estimates": {
+      "accept": "Replay integrals on independently selected inputs and match each result. Explicit parameter dependence within the stated bound.",
+      "assumptions": "Quantifiers, domains, convergence hypotheses and error terms. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Mathematical research and proof methods maintainers reviewing prove-regularity-estimates.v1",
+      "invalidate_on": "The estimate loses a derivative or changes norm.",
+      "reject": "Substitute the second value for the first result of integrals, or claim all inputs. A constant asserted uniform depends on the index. Hold when an example is generalized to a new input without replay.",
+      "subject": "Solution class, boundary conditions, norm estimates, compactness and continuation criterion."
+    },
+    "prove-uniform-bounds": {
+      "accept": "The exact finite certificate retained at its bound",
+      "assumptions": "Frozen hypothesis set, theorem type, bounds, witness or obstruction. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing prove-uniform-bounds.v1",
+      "invalidate_on": "The parameter range expands beyond the proven denominator bound.",
+      "reject": "A finite family is extended to an unlimited claim. Hold when tool success is treated as correctness or as an execution grant.",
+      "subject": "Quantifiers, a shared family, rate and constant dependencies, a valid denominator bound, the first loss and any gap to the target."
+    },
+    "qualify-agent-workflows": {
+      "accept": "A late artifact undergoes a fresh independent review",
+      "assumptions": "Assignment, owner, isolation, admissible work and independent result. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
+      "consumer": "Direction and coordination maintainers reviewing qualify-agent-workflows.v1",
+      "invalidate_on": "The worker's permissions, guide selection or eligible workload changes.",
+      "reject": "A stale worker replaces a current result. Hold when tool success is treated as correctness or as an execution grant.",
+      "subject": "Matched or randomized trials against the incumbent, all assignments, scope and loading evidence, independently graded outcomes and limits."
+    },
+    "qualify-release": {
+      "accept": "The model theorem remains available for its stated subject",
+      "assumptions": "Goal, provider implications, verified core, adapter links and release observation. The controller rechecks the combined subject, authority, assignments and current plan at use.",
+      "consumer": "Systems and assurance maintainers reviewing qualify-release.v1",
+      "invalidate_on": "A rebuild changes the candidate digest after the package was tested.",
+      "reject": "A model theorem is promoted after a port changes. Hold when a worker or an earlier assignment approves the combined result.",
+      "subject": "An identified candidate, mapped claims and checks, and the limits of what can be promoted."
+    },
+    "reconcile-data": {
+      "accept": "An unchanged trace used for the original build and scope",
+      "assumptions": "Existing specialist certificate bound to exact operations and their implementation. The specialist replays facts independently collected for the precise operations and implementation.",
+      "consumer": "Systems and assurance maintainers reviewing reconcile-data.v1",
+      "invalidate_on": "A changed identity rule merges previously distinct source records.",
+      "reject": "A good local trace copied to another build. Hold when a different implementation reuses the original observations.",
+      "subject": "An independent population at a fixed snapshot, bidirectional differences by identity and an explicit disposition for each exception."
+    },
+    "record-decisions": {
+      "accept": "A scoped retrospective with unchanged evidence",
+      "assumptions": "Decision owner, rationale, observations, permissions and reopening events. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Direction and coordination maintainers reviewing record-decisions.v1",
+      "invalidate_on": "The owner withdraws approval or a cited constraint no longer holds.",
+      "reject": "An old incident finding authorizes a new irreversible action. Hold when the reviewer accepts a different subject.",
+      "subject": "A dated decision with its authority, scope, evidence, exclusions and conditions for reopening it."
+    },
+    "recover-disk-space": {
+      "accept": "A scoped retrospective with unchanged evidence",
+      "assumptions": "Decision owner, rationale, observations, permissions and reopening events. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
+      "consumer": "Direction and coordination maintainers reviewing recover-disk-space.v1",
+      "invalidate_on": "A build previously considered finished resumes writing into a proposed cleanup directory.",
+      "reject": "An old incident finding authorizes a new irreversible action. Hold when tool success is treated as correctness or as an execution grant.",
+      "subject": "The affected volume and measured space, evidence for attribution, reclaimed or retained paths, and what can resume."
+    },
+    "rehearse-recovery": {
+      "accept": "A historical finding labeled with its actual window",
+      "assumptions": "Build, deployment, authorized cohort, observation window and rollback trigger. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Operations and applications maintainers reviewing rehearse-recovery.v1",
+      "invalidate_on": "A new dependency joins the restore path after the last drill.",
+      "reject": "A previous cohort observation treated as live health. Hold when the reviewer accepts a different subject.",
+      "subject": "Elapsed restoration time, reconciled data and external effects, and a verdict for each recovery objective."
+    },
+    "render-3d-scenes": {
+      "accept": "Different view preserving calibrated geometry",
+      "assumptions": "Model identity, coordinates, units, projection and observed user task. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Product and implementation maintainers reviewing render-3d-scenes.v1",
+      "invalidate_on": "The model transform or camera projection changes how landmarks appear.",
+      "reject": "Valid dimensions applied in the wrong units. Hold when the reviewer accepts a different subject.",
+      "subject": "A reproducible scene and camera, independently checked landmarks and visibility, and inspection of the target output under relevant viewing conditions."
+    },
+    "reproduce-research": {
+      "accept": "A negative diagnostic retained with its full denominator",
+      "assumptions": "Question, design, inputs, attempts, support, limitations and claim lineage. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Study design and publication maintainers reviewing reproduce-research.v1",
+      "invalidate_on": "The recovered dataset has a different checksum from the one used in the replay.",
+      "reject": "A selected result loses discarded trials. Hold when the reviewer accepts a different subject.",
+      "subject": "Replay level, identity of inputs and code, tolerances, first divergence and remaining limitations."
+    },
+    "resolve-problem-status": {
+      "accept": "Replay reconcile on independently selected inputs and match each result. A conditional lemma retained while a premise is open.",
+      "assumptions": "Fixed target, alternative proof routes, dependencies, terms and witnesses. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Mathematical research and proof methods maintainers reviewing resolve-problem-status.v1",
+      "invalidate_on": "A correction or new variant changes the known range.",
+      "reject": "Substitute the second value for the first result of reconcile, or claim all inputs. A scheduled subgoal with a digest but no evidence is promoted. Hold when an example is generalized to a new input without replay.",
+      "subject": "Dated sources, implication directions, parameter coverage, disputes and the residual question."
+    },
+    "review-readability": {
+      "accept": "A different implementation satisfying the same protected contract",
+      "assumptions": "Caller promise, protected oracle, target, negative control and observation. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Systems and assurance maintainers reviewing review-readability.v1",
+      "invalidate_on": "A new callback can mutate the value outside the path a reader would follow.",
+      "reject": "A changed implementation retains an old proof link. Hold when the reviewer accepts a different subject.",
+      "subject": "A reader's concrete misunderstanding, the traced value and mutations, and the explanation or change that resolves it."
+    },
+    "review-research-ethics": {
+      "accept": "Unrelated claims survive a local correction",
+      "assumptions": "Exact exhibit, support links, disclosure, uncertainty and approval status. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Study design and publication maintainers reviewing review-research-ethics.v1",
+      "invalidate_on": "A proposed recipient or research purpose falls outside the documented approval.",
+      "reject": "A corrected table leaves unsupported wording in the abstract. Hold when the reviewer accepts a different subject.",
+      "subject": "Action-specific decisions, support for each permitted use, exposure limits and accountable owners of unresolved questions."
+    },
+    "run-experiment-campaigns": {
+      "accept": "A negative diagnostic retained with its full denominator",
+      "assumptions": "Question, design, inputs, attempts, support, limitations and claim lineage. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Study design and publication maintainers reviewing run-experiment-campaigns.v1",
+      "invalidate_on": "A delayed run finishes after its replacement has already consumed compute.",
+      "reject": "A selected result loses discarded trials. Hold when the reviewer accepts a different subject.",
+      "subject": "Assignments, all attempts, commitments, exposures, selected versions and outstanding work."
+    },
+    "search-formal-proofs": {
+      "accept": "A conditional lemma retained while a premise is open",
+      "assumptions": "Fixed target, alternative proof routes, dependencies, terms and witnesses. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
+      "consumer": "Mathematical research and proof methods maintainers reviewing search-formal-proofs.v1",
+      "invalidate_on": "Local hypotheses, imports, automation or the search budget change.",
+      "reject": "A scheduled subgoal with a digest but no evidence is promoted. Hold when tool success is treated as correctness or as an execution grant.",
+      "subject": "Pinned declaration and candidate proof or residual goals with attempts and resource limits."
+    },
+    "solve-constraints": {
+      "accept": "Two standalone verified formulas with no equality claim",
+      "assumptions": "Independent problem, certificate, coverage and relation to the final claim. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing solve-constraints.v1",
+      "invalidate_on": "The encoding changes how domain values map to solver variables.",
+      "reject": "Different formulas submitted as two proofs of the same assertion. Hold when the original problem or a needed transfer changes.",
+      "subject": "An assignment checked on the original domain or a checked refutation with encoding assumptions."
+    },
+    "stress-test-generalization": {
+      "accept": "Replay evaluate on independently selected inputs and match each result. A disclosed exploratory analysis of those same records.",
+      "assumptions": "Target population, comparator, causal or predictive estimand and uncertainty. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Learning and empirical inference maintainers reviewing stress-test-generalization.v1",
+      "invalidate_on": "The deployment population includes a site or regime absent from the transfer study.",
+      "reject": "Substitute the second value for the first result of evaluate, or claim all inputs. Overlapping tuning records are called untouched evaluation. Hold when an example is generalized to a new input without replay.",
+      "subject": "Held-out shifts, degradation by group, sensitivity to weights and missing regimes."
+    },
+    "study-adaptive-systems": {
+      "accept": "Recorded outcome attributed to the measured system only",
+      "assumptions": "Population, rule, strategy, observer effect and closed-loop history. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing study-adaptive-systems.v1",
+      "invalidate_on": "The apparent policy switch coincides with an externally imposed change in objectives.",
+      "reject": "A latent measurement effect credited to adaptation. Hold when the original problem or a needed transfer changes.",
+      "subject": "Joint update, reachable trajectory and frozen or forced controls."
+    },
+    "study-data-value": {
+      "accept": "Replay fit_and_test on independently selected inputs and match each result. A disclosed exploratory analysis of those same records.",
+      "assumptions": "Target population, comparator, causal or predictive estimand and uncertainty. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Learning and empirical inference maintainers reviewing study-data-value.v1",
+      "invalidate_on": "A change in labeling cost alters what the same budget could buy.",
+      "reject": "Substitute the second value for the first result of fit_and_test, or claim all inputs. Overlapping tuning records are called untouched evaluation. Hold when an example is generalized to a new input without replay.",
+      "subject": "Controlled addition or replacement and a matched alternative use of the same budget."
+    },
+    "study-evolutionary-dynamics": {
+      "accept": "Recorded outcome attributed to the measured system only",
+      "assumptions": "Population, rule, strategy, observer effect and closed-loop history. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing study-evolutionary-dynamics.v1",
+      "invalidate_on": "A revised ancestry map changes the offspring counts attributed to each parent.",
+      "reject": "A latent measurement effect credited to adaptation. Hold when the original problem or a needed transfer changes.",
+      "subject": "Parent links, contribution counts, exact decomposition and a neutral control."
+    },
+    "study-generative-models": {
+      "accept": "Replay marginal on independently selected inputs and match each result. A disclosed exploratory analysis of those same records.",
+      "assumptions": "Target population, comparator, causal or predictive estimand and uncertainty. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Learning and empirical inference maintainers reviewing study-generative-models.v1",
+      "invalidate_on": "A new rejection filter changes which generated samples reach the user.",
+      "reject": "Substitute the second value for the first result of marginal, or claim all inputs. Overlapping tuning records are called untouched evaluation. Hold when an example is generalized to a new input without replay.",
+      "subject": "Within-condition fidelity, mode coverage and draw budget including rejected outputs."
+    },
+    "study-observer-effects": {
+      "accept": "Recorded outcome attributed to the measured system only",
+      "assumptions": "Population, rule, strategy, observer effect and closed-loop history. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing study-observer-effects.v1",
+      "invalidate_on": "A private score becomes visible before participants choose their next action.",
+      "reject": "A latent measurement effect credited to adaptation. Hold when the original problem or a needed transfer changes.",
+      "subject": "Hidden and disclosed paths, feedback timing and a separate outcome."
+    },
+    "study-post-training": {
+      "accept": "Replay flawed_reward on independently selected inputs and match each result. A disclosed exploratory analysis of those same records.",
+      "assumptions": "Target population, comparator, causal or predictive estimand and uncertainty. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Learning and empirical inference maintainers reviewing study-post-training.v1",
+      "invalidate_on": "A changed reward model ranks the same responses differently.",
+      "reject": "Substitute the second value for the first result of flawed_reward, or claim all inputs. Overlapping tuning records are called untouched evaluation. Hold when an example is generalized to a new input without replay.",
+      "subject": "Training signal, policy contrast and independent outcomes including regressions."
+    },
+    "study-training-dynamics": {
+      "accept": "Result scoped to the complete observed system",
+      "assumptions": "Matched baseline, training and evaluation lineage, attribution and uncertainty. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Learning and empirical inference maintainers reviewing study-training-dynamics.v1",
+      "invalidate_on": "The training run resumes without the optimizer moments assumed by the update analysis.",
+      "reject": "Evaluation success credited to the model after scaffold changes. Hold when the reviewer accepts a different subject.",
+      "subject": "Reconstruct an actual update, isolate the first discrepancy and test rival explanations on matched trajectories."
+    },
+    "summit-training-data-test-questions": {
+      "accept": "A different correct solution passes the blind grader",
+      "assumptions": "Blueprint, independent key, eligible items, controls and scoring rule. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
+      "consumer": "Operations and applications maintainers reviewing summit-training-data-test-questions.v1",
+      "invalidate_on": "A portal revision changes the permitted assistance or required submission fields.",
+      "reject": "A correct answer leaks through the scoring fixture. Hold when tool success is treated as correctness or as an execution grant.",
+      "subject": "The requested full AI-authored item with its figure when applicable, key, worked solution and rubric, or the requested contributor-support result."
+    },
+    "synthesize-auxiliary-lemmas": {
+      "accept": "Replay value on independently selected inputs and match each result. A conditional lemma retained while a premise is open.",
+      "assumptions": "Fixed target, alternative proof routes, dependencies, terms and witnesses. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Mathematical research and proof methods maintainers reviewing synthesize-auxiliary-lemmas.v1",
+      "invalidate_on": "The new lemma fails in a base case or cannot discharge the parent.",
+      "reject": "Substitute the second value for the first result of value, or claim all inputs. A scheduled subgoal with a digest but no evidence is promoted. Hold when an example is generalized to a new input without replay.",
+      "subject": "Conditional parent step, legal instances, separating counterexample and outstanding lemma."
+    },
+    "test-contract": {
+      "accept": "A different implementation satisfying the same protected contract",
+      "assumptions": "Caller promise, protected oracle, target, negative control and observation. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Systems and assurance maintainers reviewing test-contract.v1",
+      "invalidate_on": "A new valid implementation fails the test despite preserving the promised result.",
+      "reject": "A changed implementation retains an old proof link. Hold when the reviewer accepts a different subject.",
+      "subject": "Independent expectations, a deliberately wrong behavior the test catches, and a valid alternative it permits."
+    },
+    "test-critical-phenomena": {
+      "accept": "An aggregate with checked applicability on its finite domain",
+      "assumptions": "Level of description, size range, closure, currents and rival explanations. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing test-critical-phenomena.v1",
+      "invalidate_on": "Longer settling times erase the gap between forward and reverse sweeps.",
+      "reject": "An aggregate hides a counterexample at another scale. Hold when the original problem or a needed transfer changes.",
+      "subject": "Reserved-size forecasts, a smooth rival, settling and reverse-sweep checks."
+    },
+    "test-emergent-geometry": {
+      "accept": "The exact finite certificate retained at its bound",
+      "assumptions": "Frozen hypothesis set, theorem type, bounds, witness or obstruction. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing test-emergent-geometry.v1",
+      "invalidate_on": "A new distance measurement rules out a previously admissible geometry.",
+      "reject": "A finite family is extended to an unlimited claim. Hold when tool success is treated as correctness or as an execution grant.",
+      "subject": "Operational distances, sharp completion intervals, alternative geometries and independent probes."
+    },
+    "test-emergent-mechanisms": {
+      "accept": "An aggregate with checked applicability on its finite domain",
+      "assumptions": "Level of description, size range, closure, currents and rival explanations. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing test-emergent-mechanisms.v1",
+      "invalidate_on": "A common external signal can reproduce the pattern after the interaction is removed.",
+      "reject": "An aggregate hides a counterexample at another scale. Hold when the original problem or a needed transfer changes.",
+      "subject": "Matched removal and restoration, a common driver and a discriminating intervention."
+    },
+    "test-measurement-consistency": {
+      "accept": "Replay contrast on independently selected inputs and match each result. Exact bound conditional on the stated calibration.",
+      "assumptions": "Calibration, sensor map, sampling law and inverse uncertainty. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Physics maintainers reviewing test-measurement-consistency.v1",
+      "invalidate_on": "New overlap, calibration or reference theory changes the contrast.",
+      "reject": "Substitute the second value for the first result of contrast, or claim all inputs. A count bound becomes a calibrated physical estimate. Hold when an example is generalized to a new input without replay.",
+      "subject": "Aligned units and estimands, dependence model, calibrated contrast and sensitivity to shared inputs."
+    },
+    "test-model-mechanisms": {
+      "accept": "Result scoped to the complete observed system",
+      "assumptions": "Matched baseline, training and evaluation lineage, attribution and uncertainty. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Learning and empirical inference maintainers reviewing test-model-mechanisms.v1",
+      "invalidate_on": "A matched intervention on an unrelated feature reproduces the proposed circuit effect.",
+      "reject": "Evaluation success credited to the model after scaffold changes. Hold when the reviewer accepts a different subject.",
+      "subject": "Test rival predictions with controlled interventions, readout checks, rescue and transfer."
+    },
+    "test-scaling-laws": {
+      "accept": "Result scoped to the complete observed system",
+      "assumptions": "Matched baseline, training and evaluation lineage, attribution and uncertainty. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Learning and empirical inference maintainers reviewing test-scaling-laws.v1",
+      "invalidate_on": "A result at a larger scale falls outside the forecast interval.",
+      "reject": "Evaluation success credited to the model after scaffold changes. Hold when the reviewer accepts a different subject.",
+      "subject": "Competing fits, held-out scale predictions, residuals and the decision that survives uncertainty."
+    },
+    "test-simulation-fidelity": {
+      "accept": "A different correct solution passes the blind grader",
+      "assumptions": "Blueprint, independent key, eligible items, controls and scoring rule. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Operations and applications maintainers reviewing test-simulation-fidelity.v1",
+      "invalidate_on": "The reference procedure changes when an operator can observe or perform an action.",
+      "reject": "A correct answer leaks through the scoring fixture. Hold when the reviewer accepts a different subject.",
+      "subject": "A comparison with an independent reference through the simulator's user interface, with fidelity limits."
+    },
+    "test-stateful-features": {
+      "accept": "A different implementation satisfying the same protected contract",
+      "assumptions": "Caller promise, protected oracle, target, negative control and observation. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Systems and assurance maintainers reviewing test-stateful-features.v1",
+      "invalidate_on": "A new user action can interrupt a sequence that previously ran to completion.",
+      "reject": "A changed implementation retains an old proof link. Hold when the reviewer accepts a different subject.",
+      "subject": "Generated or recorded action histories, independent observed properties, and a reproducible reduced failure if found."
+    },
+    "trace-cascades": {
+      "accept": "Unchanged isolated subsystem certificate",
+      "assumptions": "Component law, coupling, environment, horizon and joint dynamics. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing trace-cascades.v1",
+      "invalidate_on": "A new failover rule redistributes the load from a failed service.",
+      "reject": "Component viability reused after a coupling change. Hold when the original problem or a needed transfer changes.",
+      "subject": "Activation waves, blocked nodes, thresholds and controls that separate propagation from common exposure."
+    },
+    "trace-homological-arguments": {
+      "accept": "Replay quotient on independently selected inputs and match each result. A certified relabeling preserving the operation.",
+      "assumptions": "Definitions, maps, coefficient domain and a checked transport or witness. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Mathematical research and proof methods maintainers reviewing trace-homological-arguments.v1",
+      "invalidate_on": "The grading, coefficients or splitting assumption changes.",
+      "reject": "Substitute the second value for the first result of quotient, or claim all inputs. A map preserves size while violating an operation. Hold when an example is generalized to a new input without replay.",
+      "subject": "Degrees, maps, exactness, convergence, filtrations and extension evidence."
+    },
+    "transfer-proof-methods": {
+      "accept": "Replay update on independently selected inputs and match each result. A conditional lemma retained while a premise is open.",
+      "assumptions": "Fixed target, alternative proof routes, dependencies, terms and witnesses. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Mathematical research and proof methods maintainers reviewing transfer-proof-methods.v1",
+      "invalidate_on": "A change of setting invalidates an operation used by the donor.",
+      "reject": "Substitute the second value for the first result of update, or claim all inputs. A scheduled subgoal with a digest but no evidence is promoted. Hold when an example is generalized to a new input without replay.",
+      "subject": "Object dictionary, translated inference, separating example and necessary repair."
+    },
+    "validate-assessment-items": {
+      "accept": "A different correct solution passes the blind grader",
+      "assumptions": "Blueprint, independent key, eligible items, controls and scoring rule. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Operations and applications maintainers reviewing validate-assessment-items.v1",
+      "invalidate_on": "A wording change makes another answer defensible under the scoring rubric.",
+      "reject": "A correct answer leaks through the scoring fixture. Hold when the reviewer accepts a different subject.",
+      "subject": "The item revision, independent resolution, plausible alternate answer, and accept, revise, or exclude decision."
+    },
+    "validate-benchmarks": {
+      "accept": "Result scoped to the complete observed system",
+      "assumptions": "Matched baseline, training and evaluation lineage, attribution and uncertainty. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Learning and empirical inference maintainers reviewing validate-benchmarks.v1",
+      "invalidate_on": "A new grading rubric changes which responses earn credit.",
+      "reject": "Evaluation success credited to the model after scaffold changes. Hold when the reviewer accepts a different subject.",
+      "subject": "Shortcut controls, task coverage, independent grader errors and paired ranking sensitivity."
+    },
+    "validate-boundaries": {
+      "accept": "An alternative layout satisfies the same task and evidence",
+      "assumptions": "Decision, intended observable effects, rejected alternatives and constraints. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Product and implementation maintainers reviewing validate-boundaries.v1",
+      "invalidate_on": "A new entry point interprets a missing field differently.",
+      "reject": "A schema passes while the actual consumer loses a field. Hold when the reviewer accepts a different subject.",
+      "subject": "A defined boundary and normalization policy with valid, invalid, and ambiguous inputs exercised through actual entry points."
+    },
+    "validate-ensemble-sampling": {
+      "accept": "Replay mixture on independently selected inputs and match each result. Exact bound conditional on the stated calibration.",
+      "assumptions": "Calibration, sensor map, sampling law and inverse uncertainty. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Physics maintainers reviewing validate-ensemble-sampling.v1",
+      "invalidate_on": "The sampler, observable, autocorrelation window or sector weights change.",
+      "reject": "Substitute the second value for the first result of mixture, or claim all inputs. A count bound becomes a calibrated physical estimate. Hold when an example is generalized to a new input without replay.",
+      "subject": "Sector weights, equilibration checks and observable-specific error including cancellation."
+    },
+    "validate-equations-of-state": {
+      "accept": "Replay audit on independently selected inputs and match each result. A verified residual claim with stability still open.",
+      "assumptions": "Boundary and initial conditions, model, residual, norm and convergence argument. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Physics maintainers reviewing validate-equations-of-state.v1",
+      "invalidate_on": "Composition, interpolation, phase or ensemble changes.",
+      "reject": "Substitute the second value for the first result of audit, or claim all inputs. A small residual treated as a solution error bound. Hold when an example is generalized to a new input without replay.",
+      "subject": "A state and phase domain, derivative identities, stability and interpolation defects."
+    },
+    "validate-kinetic-closures": {
+      "accept": "Replay moments on independently selected inputs and match each result. A verified residual claim with stability still open.",
+      "assumptions": "Boundary and initial conditions, model, residual, norm and convergence argument. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Physics maintainers reviewing validate-kinetic-closures.v1",
+      "invalidate_on": "The distribution class, collision model or scale separation changes.",
+      "reject": "Substitute the second value for the first result of moments, or claim all inputs. A small residual treated as a solution error bound. Hold when an example is generalized to a new input without replay.",
+      "subject": "A realizable moment class, missing flux and a closure bound or separating pair."
+    },
+    "validate-observation-models": {
+      "accept": "Replay observe on independently selected inputs and match each result. Exact bound conditional on the stated calibration.",
+      "assumptions": "Calibration, sensor map, sampling law and inverse uncertainty. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Physics maintainers reviewing validate-observation-models.v1",
+      "invalidate_on": "The trigger, exposure, background or event selection changes.",
+      "reject": "Substitute the second value for the first result of observe, or claim all inputs. A count bound becomes a calibrated physical estimate. Hold when an example is generalized to a new input without replay.",
+      "subject": "A calibrated forward law, missed mass, detected normalization and recovery check."
+    },
+    "validate-probabilistic-inference": {
+      "accept": "The exact finite certificate retained at its bound",
+      "assumptions": "Frozen hypothesis set, theorem type, bounds, witness or obstruction. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing validate-probabilistic-inference.v1",
+      "invalidate_on": "The conditioning data, prior or decision threshold changes.",
+      "reject": "A finite family is extended to an unlimited claim. Hold when the reviewer accepts a different subject.",
+      "subject": "Conditioning, independent reference, approximation error, predictive checks and sensitivity of the action."
+    },
+    "validate-rare-event-rates": {
+      "accept": "Replay clock on independently selected inputs and match each result. Exact bound conditional on the stated calibration.",
+      "assumptions": "Calibration, sensor map, sampling law and inverse uncertainty. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Physics maintainers reviewing validate-rare-event-rates.v1",
+      "invalidate_on": "The clock, bias, stopping rule or crossing definition changes.",
+      "reject": "Substitute the second value for the first result of clock, or claim all inputs. A count bound becomes a calibrated physical estimate. Hold when an example is generalized to a new input without replay.",
+      "subject": "A basin definition, starting law, path likelihood ratios, clock conversion and rate uncertainty."
+    },
+    "validate-scientific-ml": {
+      "accept": "Replay advance on independently selected inputs and match each result. A disclosed exploratory analysis of those same records.",
+      "assumptions": "Target population, comparator, causal or predictive estimand and uncertainty. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Learning and empirical inference maintainers reviewing validate-scientific-ml.v1",
+      "invalidate_on": "The learned solver is applied at a resolution outside the validated range.",
+      "reject": "Substitute the second value for the first result of advance, or claim all inputs. Overlapping tuning records are called untouched evaluation. Hold when an example is generalized to a new input without replay.",
+      "subject": "Physical observable, independent reference, invariants, resolution checks and limits of identification."
+    },
+    "validate-system-one-signals": {
+      "accept": "A new transport carrying the same checked observation",
+      "assumptions": "Preserve the model contract, adapter identity and independently observed outcomes. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Operations and applications maintainers reviewing validate-system-one-signals.v1",
+      "invalidate_on": "The output semantics, measurement population, reference or consuming metric changes.",
+      "reject": "A valid response is bound to the wrong evidence version. Hold when the reviewer accepts a different subject.",
+      "subject": "A signal contract with units and revision, independent reference, boundary failures and measured quality in scope."
+    },
+    "validate-workflow": {
+      "accept": "An alternative layout satisfies the same task and evidence",
+      "assumptions": "Decision, intended observable effects, rejected alternatives and constraints. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Product and implementation maintainers reviewing validate-workflow.v1",
+      "invalidate_on": "The onboarding flow changes the permissions a new user starts with.",
+      "reject": "A schema passes while the actual consumer loses a field. Hold when the reviewer accepts a different subject.",
+      "subject": "The cohort, task and starting state, observed completions and failures, and remaining gaps in user evidence."
+    },
+    "verify-algebraic-algorithms": {
+      "accept": "Replay convolution on independently selected inputs and match each result. An explicitly scoped operation count.",
+      "assumptions": "Cost model, input map, computational operations and proof. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Theoretical computer science maintainers reviewing verify-algebraic-algorithms.v1",
+      "invalidate_on": "The argument substitutes a singular parameter value or changes the coefficient field.",
+      "reject": "Substitute the second value for the first result of convolution, or claim all inputs. Preprocessing omitted from an end-to-end bound. Hold when an example is generalized to a new input without replay.",
+      "subject": "Coefficient domain, checked identity, exact or limiting rank, reconstruction, recursion, padding and exponent."
+    },
+    "verify-atomics": {
+      "accept": "An unchanged trace used for the original build and scope",
+      "assumptions": "Existing specialist certificate bound to exact operations and their implementation. The specialist replays facts independently collected for the precise operations and implementation.",
+      "consumer": "Systems and assurance maintainers reviewing verify-atomics.v1",
+      "invalidate_on": "A load or store on the publication path switches to a weaker ordering.",
+      "reject": "A good local trace copied to another build. Hold when a different implementation reuses the original observations.",
+      "subject": "A memory-model argument and a forbidden observation mapped to actual operations."
+    },
+    "verify-coarse-graining": {
+      "accept": "An independent local outcome retains its original scope",
+      "assumptions": "Shared model identity, event map and transfer certificate. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing verify-coarse-graining.v1",
+      "invalidate_on": "A newly allowed intervention distinguishes two states merged by the reduction.",
+      "reject": "All local facts pass but the partition splits the event. Hold when the original problem or a needed transfer changes.",
+      "subject": "A quotient and state map or conflicting states and a distinguishing action or observation."
+    },
+    "verify-computational-models": {
+      "accept": "Two standalone verified formulas with no equality claim",
+      "assumptions": "Independent problem, certificate, coverage and relation to the final claim. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing verify-computational-models.v1",
+      "invalidate_on": "A controller gains an observation that changes which policies are possible.",
+      "reject": "Different formulas submitted as two proofs of the same assertion. Hold when the original problem or a needed transfer changes.",
+      "subject": "An exact model bound or counterpolicy, horizon, observation assumptions and implementation gaps."
+    },
+    "verify-conservative-discretizations": {
+      "accept": "Replay balance on independently selected inputs and match each result. A verified residual claim with stability still open.",
+      "assumptions": "Boundary and initial conditions, model, residual, norm and convergence argument. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Physics maintainers reviewing verify-conservative-discretizations.v1",
+      "invalidate_on": "The flux, mesh transfer, time scheme or source changes.",
+      "reject": "Substitute the second value for the first result of balance, or claim all inputs. A small residual treated as a solution error bound. Hold when an example is generalized to a new input without replay.",
+      "subject": "Oriented interface ledger, source and boundary terms, local residuals and stability conditions."
+    },
+    "verify-contracts": {
+      "accept": "A different implementation satisfying the same protected contract",
+      "assumptions": "Caller promise, protected oracle, target, negative control and observation. Only the named reviewed exports and exact model configurations have been independently replayed.",
+      "consumer": "Systems and assurance maintainers reviewing verify-contracts.v1",
+      "invalidate_on": "The shipped adapter now accepts inputs outside the theorem's assumptions.",
+      "reject": "A changed implementation retains an old proof link. Hold when a weaker statement or a different implementation is substituted.",
+      "subject": "A precise contract, obligations, verified implementation or model and controls, with the claimed scope."
+    },
+    "verify-cryptographic-reductions": {
+      "accept": "Replay analyze on independently selected inputs and match each result. The bound applied to the restricted model.",
+      "assumptions": "Machine model, reduction, quantifiers, cost and obstruction. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Theoretical computer science maintainers reviewing verify-cryptographic-reductions.v1",
+      "invalidate_on": "Worst-case hardness replaces a claim about samples from the required ensemble.",
+      "reject": "Substitute the second value for the first result of analyze, or claim all inputs. A restricted-model lower bound imported as unrestricted. Hold when an example is generalized to a new input without replay.",
+      "subject": "Distributions and quantifiers, reduction, advantage loss, running time, assumptions and exact conditional conclusion."
+    },
+    "verify-developer-docs": {
+      "accept": "A scoped retrospective with unchanged evidence",
+      "assumptions": "Decision owner, rationale, observations, permissions and reopening events. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Direction and coordination maintainers reviewing verify-developer-docs.v1",
+      "invalidate_on": "The documented release changes a command default used by the example.",
+      "reject": "An old incident finding authorizes a new irreversible action. Hold when the reviewer accepts a different subject.",
+      "subject": "A clean replay against the documented release, the first failed step or observed result, and missing prerequisites."
+    },
+    "verify-differential-equations": {
+      "accept": "Two standalone verified formulas with no equality claim",
+      "assumptions": "Independent problem, certificate, coverage and relation to the final claim. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing verify-differential-equations.v1",
+      "invalidate_on": "Changed boundary data invalidate the error estimate for the proposed solution.",
+      "reject": "Different formulas submitted as two proofs of the same assertion. Hold when the original problem or a needed transfer changes.",
+      "subject": "Boundary and initial checks, stability estimate and a solution enclosure in the requested norm."
+    },
+    "verify-exhaustive-search": {
+      "accept": "Two standalone verified formulas with no equality claim",
+      "assumptions": "Independent problem, certificate, coverage and relation to the final claim. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing verify-exhaustive-search.v1",
+      "invalidate_on": "A changed pruning rule skips branches outside the original justification.",
+      "reject": "Different formulas submitted as two proofs of the same assertion. Hold when the original problem or a needed transfer changes.",
+      "subject": "A verified partition, justified omissions, independently replayed counts or a missed case."
+    },
+    "verify-failure-atomicity": {
+      "accept": "An unchanged trace used for the original build and scope",
+      "assumptions": "Existing specialist certificate bound to exact operations and their implementation. The specialist replays facts independently collected for the precise operations and implementation.",
+      "consumer": "Systems and assurance maintainers reviewing verify-failure-atomicity.v1",
+      "invalidate_on": "An acknowledgment moves ahead of the durability barrier protecting the write.",
+      "reject": "A good local trace copied to another build. Hold when a different implementation reuses the original observations.",
+      "subject": "A crash-point inventory with independent readback of each allowed state and repeat recovery."
+    },
+    "verify-gauge-reductions": {
+      "accept": "Replay physical on independently selected inputs and match each result. An invariant observable with a verified transport.",
+      "assumptions": "Symmetry action, conserved quantity, matching assumptions and domain. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Physics maintainers reviewing verify-gauge-reductions.v1",
+      "invalidate_on": "The gauge group, slice or asymptotic data change.",
+      "reject": "Substitute the second value for the first result of physical, or claim all inputs. A projection discards an observable needed by the consumer. Hold when an example is generalized to a new input without replay.",
+      "subject": "Orbit coverage and multiplicity, residual stabilizers, charges and a descended observable."
+    },
+    "verify-incremental-computation": {
+      "accept": "An unchanged trace used for the original build and scope",
+      "assumptions": "Existing specialist certificate bound to exact operations and their implementation. The specialist replays facts independently collected for the precise operations and implementation.",
+      "consumer": "Systems and assurance maintainers reviewing verify-incremental-computation.v1",
+      "invalidate_on": "A new dependency can change the result without invalidating the cached entry.",
+      "reject": "A good local trace copied to another build. Hold when a different implementation reuses the original observations.",
+      "subject": "A clean reference at matching cutoffs, observed publications, a stale-result control and the work recomputed."
+    },
+    "verify-journey": {
+      "accept": "A different implementation satisfying the same protected contract",
+      "assumptions": "Caller promise, protected oracle, target, negative control and observation. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Systems and assurance maintainers reviewing verify-journey.v1",
+      "invalidate_on": "A new client or integration changes the path from the public action to the recipient.",
+      "reject": "A changed implementation retains an old proof link. Hold when the reviewer accepts a different subject.",
+      "subject": "The journey on a known revision, external readback of the effect, and explicit passed, failed or unexercised paths."
+    },
+    "verify-memory-safety": {
+      "accept": "An unchanged trace used for the original build and scope",
+      "assumptions": "Existing specialist certificate bound to exact operations and their implementation. The specialist replays facts independently collected for the precise operations and implementation.",
+      "consumer": "Systems and assurance maintainers reviewing verify-memory-safety.v1",
+      "invalidate_on": "A foreign caller starts retaining a borrowed pointer after the call returns.",
+      "reject": "A good local trace copied to another build. Hold when a different implementation reuses the original observations.",
+      "subject": "A lifetime and ownership argument connected to the actual adapter, with a delayed-use control."
+    },
+    "verify-model-simulations": {
+      "accept": "Replay simulate on independently selected inputs and match each result. An explicitly scoped operation count.",
+      "assumptions": "Cost model, input map, computational operations and proof. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Theoretical computer science maintainers reviewing verify-model-simulations.v1",
+      "invalidate_on": "A primitive operation now costs time proportional to the length of its operands.",
+      "reject": "Substitute the second value for the first result of simulate, or claim all inputs. Preprocessing omitted from an end-to-end bound. Hold when an example is generalized to a new input without replay.",
+      "subject": "State correspondence, progress, decoded result and total time, space, uniformity and error in the target model."
+    },
+    "verify-numerics": {
+      "accept": "An unchanged trace used for the original build and scope",
+      "assumptions": "Existing specialist certificate bound to exact operations and their implementation. The specialist replays facts independently collected for the precise operations and implementation.",
+      "consumer": "Systems and assurance maintainers reviewing verify-numerics.v1",
+      "invalidate_on": "A target device changes the precision or order of accumulation.",
+      "reject": "A good local trace copied to another build. Hold when a different implementation reuses the original observations.",
+      "subject": "An independent reference and a bound or tested error including threshold-adjacent decisions."
+    },
+    "verify-operator-theory": {
+      "accept": "A verified common realization or explicit conditional theorem",
+      "assumptions": "Dictionary from physical quantity to formal object, domain and joint assumptions. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing verify-operator-theory.v1",
+      "invalidate_on": "An extension, domain, boundary condition or topology changes.",
+      "reject": "Two valid component theories assume incompatible states. Hold when the reviewer accepts a different subject.",
+      "subject": "Domains and inclusions, proof of the precise operator property and a cutoff challenge."
+    },
+    "verify-protocol": {
+      "accept": "The model theorem remains available for its stated subject",
+      "assumptions": "Goal, provider implications, verified core, adapter links and release observation. Only the named reviewed exports and exact model configurations have been independently replayed.",
+      "consumer": "Systems and assurance maintainers reviewing verify-protocol.v1",
+      "invalidate_on": "A new recovery path lets an earlier owner resume after its lease expires.",
+      "reject": "A model theorem is promoted after a port changes. Hold when a weaker statement or a different implementation is substituted.",
+      "subject": "Explicit protocol states and assumptions, checked schedules or model bounds, and any adapter behavior still unverified."
+    },
+    "verify-quantum-channels": {
+      "accept": "Replay determinant on independently selected inputs and match each result. A certified isometry with the mapped observable.",
+      "assumptions": "Hilbert spaces, channels, truncation and error budget. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Physics maintainers reviewing verify-quantum-channels.v1",
+      "invalidate_on": "The tensor order, input domain, conditioning or reference system changes.",
+      "reject": "Substitute the second value for the first result of determinant, or claim all inputs. A reduced trace is reused with a different subsystem map. Hold when an example is generalized to a new input without replay.",
+      "subject": "A space and convention ledger, exact channel tests and a witness for any failure."
+    },
+    "verify-quantum-error-correction": {
+      "accept": "Replay syndrome on independently selected inputs and match each result. A certified isometry with the mapped observable.",
+      "assumptions": "Hilbert spaces, channels, truncation and error budget. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Physics maintainers reviewing verify-quantum-error-correction.v1",
+      "invalidate_on": "Noise correlations, syndrome measurement or decoder changes.",
+      "reject": "Substitute the second value for the first result of syndrome, or claim all inputs. A reduced trace is reused with a different subsystem map. Hold when an example is generalized to a new input without replay.",
+      "subject": "Correctable set, syndrome collisions, logical action and scope of any threshold inference."
+    },
+    "verify-radiative-transfer": {
+      "accept": "Replay rotate on independently selected inputs and match each result. A verified residual claim with stability still open.",
+      "assumptions": "Boundary and initial conditions, model, residual, norm and convergence argument. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Physics maintainers reviewing verify-radiative-transfer.v1",
+      "invalidate_on": "Opacity, boundary illumination, scattering or angular quadrature changes.",
+      "reject": "Substitute the second value for the first result of rotate, or claim all inputs. A small residual treated as a solution error bound. Hold when an example is generalized to a new input without replay.",
+      "subject": "A ray and frequency convention, transfer balance, limiting solutions and discretization checks."
+    },
+    "verify-regulation": {
+      "accept": "The nominal result reused with matching disturbance assumptions",
+      "assumptions": "Plant, controller, sampled dynamics, disturbance class and stability certificate. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing verify-regulation.v1",
+      "invalidate_on": "A measurement used to select an action now arrives after its deadline.",
+      "reject": "Nominal stability is claimed under unmodeled disturbance. Hold when the original problem or a needed transfer changes.",
+      "subject": "A strategy on observation histories or an obstruction covering every legal action, with the horizon and information constraints."
+    },
+    "verify-relative-consistency": {
+      "accept": "Replay transfer on independently selected inputs and match each result. An explicit relative result under the larger theory.",
+      "assumptions": "Formal language, theory, interpretation, witnesses and assumptions. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Mathematical research and proof methods maintainers reviewing verify-relative-consistency.v1",
+      "invalidate_on": "A model construction requires stronger background assumptions.",
+      "reject": "Substitute the second value for the first result of transfer, or claim all inputs. A different axiom set imported under the same name. Hold when an example is generalized to a new input without replay.",
+      "subject": "Object and background theories, transfer direction, preservation and assumptions for each side."
+    },
+    "verify-relativistic-evolution": {
+      "accept": "Replay trace on independently selected inputs and match each result. A justified overlap map on a narrower region.",
+      "assumptions": "Geometric domain, coordinate conventions, initial constraints and scope. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Physics maintainers reviewing verify-relativistic-evolution.v1",
+      "invalidate_on": "Gauge, initial data, extraction radius or outer boundary changes.",
+      "reject": "Substitute the second value for the first result of trace, or claim all inputs. Coordinate validity assumed beyond the verified chart. Hold when an example is generalized to a new input without replay.",
+      "subject": "A constraint and boundary budget plus invariant extraction over a causally safe interval."
+    },
+    "verify-robust-control": {
+      "accept": "The nominal result reused with matching disturbance assumptions",
+      "assumptions": "Plant, controller, sampled dynamics, disturbance class and stability certificate. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing verify-robust-control.v1",
+      "invalidate_on": "Sensor latency can exceed the delay covered by the invariant set.",
+      "reject": "Nominal stability is claimed under unmodeled disturbance. Hold when the original problem or a needed transfer changes.",
+      "subject": "A justified invariant envelope and peak demand or a replayable violating input, with uncertainty and timing assumptions."
+    },
+    "verify-spacetime-extensions": {
+      "accept": "Replay chart on independently selected inputs and match each result. A justified overlap map on a narrower region.",
+      "assumptions": "Geometric domain, coordinate conventions, initial constraints and scope. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Physics maintainers reviewing verify-spacetime-extensions.v1",
+      "invalidate_on": "Regularity, causal assumptions or the generic data class changes.",
+      "reject": "Substitute the second value for the first result of chart, or claim all inputs. Coordinate validity assumed beyond the verified chart. Hold when an example is generalized to a new input without replay.",
+      "subject": "An atlas, admissible extension class, causal witness and obstruction or extension map."
+    },
+    "verify-stochastic-analysis": {
+      "accept": "A verified common realization or explicit conditional theorem",
+      "assumptions": "Dictionary from physical quantity to formal object, domain and joint assumptions. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing verify-stochastic-analysis.v1",
+      "invalidate_on": "The reference law, null sets, horizon or filtration changes.",
+      "reject": "Two valid component theories assume incompatible states. Hold when the reviewer accepts a different subject.",
+      "subject": "A probability measure, filtration and support conditions with a checked density or stopping argument."
+    },
+    "verify-system-viability": {
+      "accept": "Unchanged isolated subsystem certificate",
+      "assumptions": "Component law, coupling, environment, horizon and joint dynamics. The controller pins the original problem, certificate checker, required relations and finite scope.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing verify-system-viability.v1",
+      "invalidate_on": "The admissible control actions shrink or the disturbance set grows.",
+      "reject": "Component viability reused after a coupling change. Hold when the original problem or a needed transfer changes.",
+      "subject": "A controlled invariant region, a policy inside it and descending counterexamples outside it."
+    },
+    "verify-theorem-correspondence": {
+      "accept": "A verified common realization or explicit conditional theorem",
+      "assumptions": "Dictionary from physical quantity to formal object, domain and joint assumptions. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Mathematics, physical and complex systems maintainers reviewing verify-theorem-correspondence.v1",
+      "invalidate_on": "A binder, definition, constant dependence or target population changes.",
+      "reject": "Two valid component theories assume incompatible states. Hold when the reviewer accepts a different subject.",
+      "subject": "Independent source and elaborated statements, both implication directions where required and a distinguishing control."
+    },
+    "verify-topological-invariants": {
+      "accept": "Replay invariants on independently selected inputs and match each result. A certified relabeling preserving the operation.",
+      "assumptions": "Definitions, maps, coefficient domain and a checked transport or witness. The installed operation and ordered cases are pinned. The result covers only their computed values.",
+      "consumer": "Mathematical research and proof methods maintainers reviewing verify-topological-invariants.v1",
+      "invalidate_on": "The equivalence relation or permitted moves change.",
+      "reject": "Substitute the second value for the first result of invariants, or claim all inputs. A map preserves size while violating an operation. Hold when an example is generalized to a new input without replay.",
+      "subject": "Allowed moves, invariance proof, separating pair and limits of the converse."
+    },
+    "write-research-papers": {
+      "accept": "Unrelated claims survive a local correction",
+      "assumptions": "Exact exhibit, support links, disclosure, uncertainty and approval status. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
+      "consumer": "Study design and publication maintainers reviewing write-research-papers.v1",
+      "invalidate_on": "A revised primary result changes the conclusion presented in the abstract.",
+      "reject": "A corrected table leaves unsupported wording in the abstract. Hold when the reviewer accepts a different subject.",
+      "subject": "A reader-facing draft with traceable claims, exhibits, competing interpretations and limitations."
+    }
+  },
   "families": {
     "Algebra and geometry": {
       "accept": "A certified relabeling preserving the operation",
@@ -192,178 +1889,7 @@
       "reject": "A changed implementation retains an old proof link"
     }
   },
-  "legacy": [
-    "allocate-work",
-    "analyze-automata-and-words",
-    "analyze-definability",
-    "analyze-geometric-fibers",
-    "analyze-local-global-obstructions",
-    "analyze-minimal-counterexamples",
-    "analyze-open-quantum-dynamics",
-    "analyze-orbits-and-recurrence",
-    "analyze-quantum-spectra",
-    "analyze-research-evidence",
-    "analyze-scattering-amplitudes",
-    "apply-information-theory",
-    "architect-systems",
-    "assess-impact",
-    "audit-assessment-blueprints",
-    "audit-data-exposure",
-    "audit-fermion-algebra",
-    "audit-paper-claims",
-    "audit-physical-assumptions",
-    "audit-proof-barriers",
-    "audit-proof-dependencies",
-    "audit-quantum-symmetries",
-    "audit-sieve-arguments",
-    "automate-change",
-    "bound-arithmetic-sums",
-    "bound-diophantine-approximation",
-    "bound-inverse-problems",
-    "bound-many-body-truncation",
-    "build-with-system-one",
-    "calibrate-lattice-models",
-    "certify-game-strategies",
-    "certify-geometric-realizations",
-    "certify-results",
-    "challenge-baselines",
-    "challenge-change",
-    "challenge-research",
-    "check-field-reconstruction",
-    "check-refinement",
-    "comment-code",
-    "compare-algebraic-structures",
-    "compare-designs",
-    "compose-guarantees",
-    "compose-system-one-workflows",
-    "construct-derandomizations",
-    "control-renormalization-flows",
-    "coordinate-workers",
-    "decompose-representations",
-    "derive-amortized-bounds",
-    "derive-graph-decompositions",
-    "design-concurrency",
-    "design-interface",
-    "design-representations",
-    "design-research-studies",
-    "design-responsive-interactions",
-    "design-retries",
-    "design-rust-systems",
-    "design-system-one-questions",
-    "design-user-experience",
-    "design-verified-core",
-    "develop-learning-theory",
-    "develop-mathematical-theory",
-    "diagnose-defect",
-    "discover-conjectures",
-    "draft-engineering-drawings",
-    "enforce-architecture",
-    "enforce-lint-rules",
-    "engineer-databases",
-    "engineering-mode",
-    "establish-continuum-limits",
-    "evaluate-canary",
-    "evaluate-reasoning-agents",
-    "evaluate-sequential-decisions",
-    "evaluate-system-one-decisions",
-    "formalize-mathematical-physics",
-    "founder-brief",
-    "frame-research-questions",
-    "gate-integration",
-    "identify-causal-effects",
-    "identify-quantum-subsystems",
-    "integrate-formal-theories",
-    "integrate-jev-api",
-    "invent-computational-methods",
-    "isolate-workspaces",
-    "justify-analytic-transforms",
-    "justify-symmetry-reductions",
-    "lift-computational-certificates",
-    "maintain-proofs",
-    "map-formal-prerequisites",
-    "map-guarantees",
-    "map-prior-art",
-    "map-service-capacity",
-    "match-effective-theories",
-    "measure-performance",
-    "migrate-interface",
-    "model-domain",
-    "monitor-assumptions",
-    "partition-failures",
-    "plan-delivery",
-    "plan-proof-reductions",
-    "prepare-research-submissions",
-    "prepare-system-one-evidence",
-    "prevent-recurrence",
-    "prove-arithmetic-reductions",
-    "prove-circuit-lower-bounds",
-    "prove-communication-bounds",
-    "prove-complexity-bounds",
-    "prove-decidability-reductions",
-    "prove-extremal-bounds",
-    "prove-nonlinear-existence",
-    "prove-probabilistic-bounds",
-    "prove-regularity-estimates",
-    "prove-uniform-bounds",
-    "qualify-agent-workflows",
-    "qualify-release",
-    "record-decisions",
-    "recover-disk-space",
-    "rehearse-recovery",
-    "render-3d-scenes",
-    "reproduce-research",
-    "resolve-problem-status",
-    "review-readability",
-    "review-research-ethics",
-    "run-experiment-campaigns",
-    "search-formal-proofs",
-    "stress-test-generalization",
-    "study-data-value",
-    "study-generative-models",
-    "study-post-training",
-    "study-training-dynamics",
-    "summit-training-data-test-questions",
-    "synthesize-auxiliary-lemmas",
-    "test-contract",
-    "test-emergent-geometry",
-    "test-measurement-consistency",
-    "test-model-mechanisms",
-    "test-scaling-laws",
-    "test-simulation-fidelity",
-    "test-stateful-features",
-    "trace-homological-arguments",
-    "transfer-proof-methods",
-    "validate-assessment-items",
-    "validate-benchmarks",
-    "validate-boundaries",
-    "validate-ensemble-sampling",
-    "validate-equations-of-state",
-    "validate-kinetic-closures",
-    "validate-observation-models",
-    "validate-probabilistic-inference",
-    "validate-rare-event-rates",
-    "validate-scientific-ml",
-    "validate-system-one-signals",
-    "validate-workflow",
-    "verify-algebraic-algorithms",
-    "verify-conservative-discretizations",
-    "verify-cryptographic-reductions",
-    "verify-developer-docs",
-    "verify-gauge-reductions",
-    "verify-journey",
-    "verify-model-simulations",
-    "verify-operator-theory",
-    "verify-quantum-channels",
-    "verify-quantum-error-correction",
-    "verify-radiative-transfer",
-    "verify-relative-consistency",
-    "verify-relativistic-evolution",
-    "verify-spacetime-extensions",
-    "verify-stochastic-analysis",
-    "verify-theorem-correspondence",
-    "verify-topological-invariants",
-    "write-research-papers"
-  ],
+  "legacy": [],
   "resources": {
     "examples/fleet/README.md": "reference",
     "examples/fleet/allocate-work/amendment.txt": "input",
@@ -395,11 +1921,28 @@
     "examples/verification/capacity/workload.json": "input",
     "examples/verification/capacity/workload.sha256": "digest",
     "examples/verification/formal/Acceptance.lean": "target",
+    "examples/verification/formal/Batch.lean": "target",
     "examples/verification/formal/Plan.cfg": "model-config",
     "examples/verification/formal/Plan.tla": "model",
+    "examples/verification/formal/Publication.lean": "target",
     "examples/verification/formal/README.md": "reference",
+    "examples/verification/formal/RamseyCounting.lean": "target",
+    "examples/verification/formal/RamseyLarge.lean": "target",
+    "examples/verification/formal/Receipts.lean": "target",
     "examples/verification/formal/replay.py": "example",
     "examples/verification/formal/results.json": "generated",
+    "examples/verification/knowledge/batch-target.json": "policy",
+    "examples/verification/knowledge/plan.json": "input",
+    "examples/verification/knowledge/policy.json": "policy",
+    "examples/verification/knowledge/ramsey/orders.json": "policy",
+    "examples/verification/knowledge/ramsey/plan.json": "input",
+    "examples/verification/knowledge/ramsey/policy.json": "policy",
+    "examples/verification/knowledge/ramsey/small.json": "policy",
+    "examples/verification/knowledge/ramsey/threshold.json": "policy",
+    "examples/verification/knowledge/single-target.json": "policy",
+    "examples/verification/knowledge/study-custody.json": "input",
+    "examples/verification/knowledge/study-exhibit.json": "evidence",
+    "examples/verification/knowledge/witness.json": "counterexample",
     "examples/verification/model/README.md": "reference",
     "examples/verification/model/check.py": "example",
     "examples/verification/model/plan-epoch-results.json": "generated",
@@ -581,6 +2124,7 @@
     "skills/compose-dynamical-systems/references/method.md": "reference",
     "skills/compose-dynamical-systems/scripts/check.py": "checker",
     "skills/compose-guarantees/SKILL.md": "guide",
+    "skills/compose-guarantees/references/Handoff.lean": "target",
     "skills/compose-guarantees/references/Startup.lean": "target",
     "skills/compose-guarantees/references/composition.md": "reference",
     "skills/compose-guarantees/references/contracts.md": "reference",
@@ -658,6 +2202,7 @@
     "skills/engineering-mode/examples/adaptation.json": "input",
     "skills/engineering-mode/examples/feedback-study.json": "input",
     "skills/engineering-mode/examples/loop.json": "input",
+    "skills/engineering-mode/examples/network-goal.json": "policy",
     "skills/engineering-mode/examples/network-study.json": "input",
     "skills/engineering-mode/examples/network.json": "input",
     "skills/engineering-mode/examples/observations.json": "evidence",
@@ -670,6 +2215,7 @@
     "skills/engineering-mode/examples/resilience.json": "input",
     "skills/engineering-mode/examples/study.json": "input",
     "skills/engineering-mode/examples/sweeps.json": "input",
+    "skills/engineering-mode/examples/triangle-goal.json": "policy",
     "skills/engineering-mode/examples/triangle.json": "input",
     "skills/engineering-mode/examples/witnesses.json": "evidence",
     "skills/engineering-mode/references/adaptation.md": "reference",
@@ -680,13 +2226,16 @@
     "skills/engineering-mode/references/decision-routing.md": "reference",
     "skills/engineering-mode/references/formal-physics.md": "reference",
     "skills/engineering-mode/references/formal-targets.json": "policy",
+    "skills/engineering-mode/references/instance-controls.json": "policy",
     "skills/engineering-mode/references/interactions.md": "reference",
+    "skills/engineering-mode/references/knowledge.md": "reference",
     "skills/engineering-mode/references/lattice-checks.md": "reference",
     "skills/engineering-mode/references/mathematics.md": "reference",
     "skills/engineering-mode/references/organization.md": "reference",
     "skills/engineering-mode/references/physics-limits.md": "reference",
     "skills/engineering-mode/references/physics-problems.md": "reference",
     "skills/engineering-mode/references/physics.md": "reference",
+    "skills/engineering-mode/references/project-adoption.md": "reference",
     "skills/engineering-mode/references/required-instructions.md": "generated",
     "skills/engineering-mode/references/research.md": "reference",
     "skills/engineering-mode/references/resilience.md": "reference",
@@ -700,21 +2249,35 @@
     "skills/engineering-mode/scripts/adaptation.py": "helper",
     "skills/engineering-mode/scripts/adopt.py": "tool",
     "skills/engineering-mode/scripts/capabilities.py": "generator",
+    "skills/engineering-mode/scripts/check_reservations.py": "checker",
     "skills/engineering-mode/scripts/cybernetics.py": "helper",
+    "skills/engineering-mode/scripts/destination.py": "controller",
+    "skills/engineering-mode/scripts/exchange.py": "controller",
     "skills/engineering-mode/scripts/formal.py": "checker",
     "skills/engineering-mode/scripts/gate_arguments.py": "helper",
+    "skills/engineering-mode/scripts/instance_checks.py": "checker",
     "skills/engineering-mode/scripts/interactions.py": "helper",
     "skills/engineering-mode/scripts/inventory.py": "tool",
+    "skills/engineering-mode/scripts/knowledge.py": "controller",
+    "skills/engineering-mode/scripts/knowledge_checks.py": "checker",
+    "skills/engineering-mode/scripts/knowledge_store.py": "controller",
     "skills/engineering-mode/scripts/lint_source.py": "checker",
+    "skills/engineering-mode/scripts/observe_journey.py": "checker",
     "skills/engineering-mode/scripts/organization.py": "helper",
+    "skills/engineering-mode/scripts/outputs.py": "controller",
+    "skills/engineering-mode/scripts/project_events.py": "controller",
+    "skills/engineering-mode/scripts/project_inventory.py": "checker",
     "skills/engineering-mode/scripts/registry.py": "generator",
+    "skills/engineering-mode/scripts/reservations.py": "tool",
     "skills/engineering-mode/scripts/resilience.py": "helper",
     "skills/engineering-mode/scripts/route.py": "controller",
     "skills/engineering-mode/scripts/science.py": "tool",
     "skills/engineering-mode/scripts/session.py": "controller",
     "skills/engineering-mode/scripts/session_store.py": "helper",
     "skills/engineering-mode/scripts/skill_gate.py": "controller",
+    "skills/engineering-mode/scripts/study_evidence.py": "checker",
     "skills/engineering-mode/scripts/successor.py": "controller",
+    "skills/engineering-mode/scripts/tool_replay.py": "checker",
     "skills/engineering-mode/scripts/try_composition.py": "example",
     "skills/engineering-mode/scripts/try_gate.py": "example",
     "skills/engineering-mode/scripts/try_specialists.py": "example",

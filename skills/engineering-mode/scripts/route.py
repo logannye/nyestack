@@ -378,6 +378,11 @@ def human(result):
         print("\nInspect before selecting")
         for row in result["inspect"]:
             print(f"  {row['skill']}  ·  {', '.join(row['matched'][:5])}\n    {row['when']}\n    {row['exclude']}")
+    for goal, findings in result.get("premises", {}).items():
+        print(f"  {goal} · {len(findings)} previous observations · replay for each new use")
+        for item in findings:
+            issue = " ".join(item["unresolved"])
+            print(f"    {item['evidence']}  {item['status']}  {issue}".rstrip())
     for name, question in result["questions"].items():
         print(f"  {question}  [--fact {name}]")
     if result["unapplied_facts"]:
@@ -406,6 +411,9 @@ def main():
     p.add_argument("--policy", type=Path, help="trusted skill policy for planned paths")
     p.add_argument("--path", action="append", default=[], help="planned write relative to repository root")
     p.add_argument("--requirements", type=Path, help="trusted current requirements report")
+    p.add_argument("--store", type=Path, help="private controller evidence directory")
+    p.add_argument("--expect-policy", help="expected project evidence policy identity")
+    p.add_argument("--goal", action="append", default=[], help="an authorized project goal to resolve for planning")
     p.add_argument("--limit", type=int, default=4, help="cap suggestions only, 0 through 12")
     p.add_argument("--json", action="store_true", help="include evidence, digests and argument array")
     args = parser.parse_args()
@@ -454,6 +462,18 @@ def main():
         report = from_gate(args.requirements) if args.requirements else None
         result = plan(data, fingerprint, task, facts=args.fact, assigned=args.require, policy=args.policy,
                       paths=args.path, report=report, signal=signal, limit=args.limit)
+        if args.store or args.goal or args.expect_policy:
+            if not args.store or not args.expect_policy or not args.goal or len(set(args.goal)) != len(args.goal):
+                raise ValueError("use --store, --expect-policy and distinct --goal names from the controller")
+            api = run_path(str(HERE / "knowledge.py"))
+            ledger = api["Ledger"](args.store)
+            if ledger.policy_id != args.expect_policy:
+                raise ValueError("evidence policy changed. Restore the pinned project or review its current goals")
+            state = api["State"](ledger)
+            result["premises"] = {goal: [row for row in state.find(goal=goal) if row["match"] == "exact"]
+                                  for goal in args.goal}
+            result["evidence_policy"] = ledger.policy_id
+            result["evidence_tip"] = ledger.token
         if args.json:
             print(json.dumps(result, indent=2, sort_keys=True))
         else:

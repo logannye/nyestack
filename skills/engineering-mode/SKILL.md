@@ -28,6 +28,8 @@ The second command reads a full guide even when the client omits it from the ini
 
 **Apply the guide.** Identify the exact subject and the observation that could disprove the result. Prefer an existing project check if it covers these inputs. Check whether a bundled tool covers the real claim before using it. A synthetic example only establishes that the example ran. Retain the first failure, try a legitimate alternative and verify the corrected result independently. When a required observation is unavailable, hold its conclusion.
 
+**Reuse a result.** For a durable claim crossing tasks, state the subject, scope, assumptions and required use before work. Consult the [project evidence store](references/knowledge.md) when enrolled. Match the exact claim, resolve every dependency, replay independently and issue a fresh decision. Preserve counterexamples and open obligations. A search hit or previous approval alone is insufficient. [Bind each material output](references/knowledge.md#bind-an-output-to-a-consumer) to the required evidence and the exact artifact. Retain gaps when an adapter or review is missing. [Inspect the consuming project](references/project-adoption.md) before granting a write. Keep cross-project reuse closed unless the [public transfer conditions](references/knowledge.md#one-approved-public-transfer) are satisfied.
+
 **Revisit the plan.** Reassess after inspection, new risks, shared resources, a failure, a changed premise, delegation or a change of stage. Open only newly applicable guides. Keep earlier obligations that still apply. A lost delivery receipt and a stale integration result require both reconciliation and a fresh combined check.
 
 ## Choose the next check

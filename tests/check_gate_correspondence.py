@@ -110,6 +110,72 @@ def lean_outcomes(binary, root, rows):
     return values
 
 
+def normalized(binary, root):
+    """The ID projection is injective on this fixture. All plan digests come from the production planner."""
+    repo = root / "normalized"
+    repo.mkdir()
+    gate = run_path(str(GATE))
+    base, head, candidate = make_subject(repo)
+    rows, groups, accepted = [], [], 0
+    for required in ((), (1,), (1, 2)):
+        def plan(at):
+            generation, config = at
+            ctx = {"target": "example:main", "generation": generation, "config_sha256": f"{config:064x}"}
+            return gate["build_plan"](repo, base, head, candidate, "merge", ctx, [f"rule{i}" for i in required])
+
+        plans = [plan(at) for at in (CURRENT, (1, 22), (2, 11))]
+        current = plans[0]
+        if len({entry["plan_sha256"] for entry in plans}) != 3:
+            raise ValueError("Changing generation or configuration alone must change the plan identity")
+        if current["obligations"] != [{"guarantee": f"rule{i}", "check": "observed", "issuer": "observer"}
+                                      for i in required]:
+            raise ValueError(f"Unexpected planner output {current['obligations']}")
+        # obligation 4 is the same guarantee under an unrequested check.
+        choices = [(i, 1, 0, 0) for i in (1, 2, 3, 4)]
+        choices += [(i, 2, 0, 0) for i in (1, 2)]
+        choices += [(i, 1, j, 0) for i in (1, 2) for j in (1, 2)]
+        choices += [(i, 1, 0, j) for i in (1, 2) for j in (1, 2)]
+        samples = [()] + [(c,) for c in choices] + list(product(choices, repeat=2))
+        samples += list(product(choices[:2], repeat=3))
+        expressions = []
+        for sample in samples:
+            receipts, encoded = [], []
+            for i, issuer, at, status in sample:
+                receipts.append({"version": 1, "guarantee": f"rule{i if i != 4 else 1}",
+                                 "check": "observed" if i != 4 else "other",
+                                 "issuer": "observer" if issuer == 1 else "substitute",
+                                 "plan_sha256": plans[at]["plan_sha256"], "evidence_sha256": f"{i:064x}",
+                                 "status": ("pass", "fail", "unknown")[status]})
+                encoded.append(f"⟨{i}, {issuer}, {1 if at == 1 else 2}, {at}, {status}⟩")
+            actual = gate["decide"](current, receipts)["verdict"]
+            # Independent multiset oracle. Normalization, signature checking and storage are separate duties.
+            expected = bool(required) and sorted(sample) == [(i, 1, 0, 0) for i in required]
+            if actual != ("pass" if expected else "hold" if required or sample else "not-applicable"):
+                raise ValueError(f"Gate disagrees with exact coverage on {required}, {sample}: {actual}")
+            accepted += int(expected)
+            rows.append((required, sample, expected))
+            expressions.append("[" + ", ".join(encoded) + "]")
+        for start in range(0, len(expressions), 25):
+            fragment = ",".join(expressions[start:start + 25])
+            wanted = str([(i, 1) for i in required])
+            groups.append(f'#eval IO.println ("RECEIPTS " ++ toString '
+                          f'(([{fragment}] : List (List Receipts.Row)).map (Receipts.accept {wanted} 2 0)))')
+    code = root / "Normalized.lean"
+    source = LEAN.with_name("Receipts.lean").read_text()
+    code.write_text(source + "\n" + "\n".join(groups) + "\n")
+    proc = subprocess.run([binary, str(code)], cwd=root, capture_output=True, text=True, timeout=90)
+    if proc.returncode:
+        raise ValueError((proc.stdout + proc.stderr)[:1200])
+    values = [v for line in proc.stdout.splitlines() if line.startswith("RECEIPTS ")
+              for v in json.loads(line.removeprefix("RECEIPTS "))]
+    if len(values) != len(rows) or (len(rows), accepted) != (657, 3):
+        raise ValueError(f"Missing receipt cases {len(values)}, {len(rows)}, {accepted}")
+    for (required, sample, expected), actual in zip(rows, values):
+        if actual is not expected:
+            raise ValueError(f"Lean disagrees on {required}, {sample}, expected {expected}")
+    print(json.dumps({"normalized_cases": len(rows), "passes": accepted, "denials": len(rows) - accepted}))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lean", required=True, type=Path)
@@ -118,6 +184,7 @@ def main():
         root = Path(tmp)
         repo = root / "repo"
         repo.mkdir()
+        normalized(args.lean.resolve(), root)
         rows = cases(repo)
         lean = lean_outcomes(args.lean.resolve(), root, rows)
     counts = {"shared": 0, "accepted": 0, "held": 0, "intentional_differences": 0}

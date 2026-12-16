@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "project": "ramsey",
+  "goals": {
+    "small": {
+      "claim": {
+        "kind": "theorem",
+        "scope": "All two-colorings of unordered pairs of distinct vertices, using strictly increasing labels.",
+        "variables": [
+          "n : Nat",
+          "c : Fin n → Fin n → Bool"
+        ],
+        "statement": "No order below six forces a strictly increasing monochromatic triangle.",
+        "discipline": "finite-graphs",
+        "units": "vertices",
+        "subject_sha256": "d9498778d5ff287d18895f438b9316808460b4e60ec6cca82acda9b06be6e2f1",
+        "context_sha256": "0b27e71c54368d3444c5ca202c71d659b645687989e3988a3e325de262d66752",
+        "assumptions": [
+          "Undirected upper triangle",
+          "Lean 4.29.1 and the listed per-declaration axiom bounds"
+        ]
+      },
+      "routes": {
+        "prove": {
+          "method": "lean",
+          "issuer": "controller",
+          "params": {
+            "declaration": "lower"
+          },
+          "pins": {
+            "target": "9cfdab9074b62c0180035969c4431ebf573d39fb347bb9b810b4f934d5a12a3c"
+          },
+          "needs": {}
+        }
+      }
+    },
+    "threshold": {
+      "claim": {
+        "kind": "theorem",
+        "scope": "All two-colorings of unordered pairs of distinct vertices, using strictly increasing labels.",
+        "variables": [
+          "n : Nat",
+          "c : Fin n → Fin n → Bool"
+        ],
+        "statement": "Six forces a monochromatic triangle and all smaller orders admit an avoiding coloring.",
+        "discipline": "finite-graphs",
+        "units": "vertices",
+        "subject_sha256": "7a46168ba668e05d4ee09e208ba5af2d56a3043a9fb4db39d89c135750b8a66a",
+        "context_sha256": "0b27e71c54368d3444c5ca202c71d659b645687989e3988a3e325de262d66752",
+        "assumptions": [
+          "Undirected upper triangle",
+          "Lean 4.29.1 and the listed per-declaration axiom bounds"
+        ]
+      },
+      "routes": {
+        "prove": {
+          "method": "lean",
+          "issuer": "controller",
+          "params": {
+            "declaration": "Counting.threshold"
+          },
+          "pins": {
+            "target": "063b75ff0cb6d85da343259af3631f1348d9a7ef6aa2d693dc0defb809dee3da"
+          },
+          "needs": {
+            "small": {
+              "claim_sha256": "9b8945e36ae5264d1754e0ae4fe6dacc2a6051be97be1d0c0b504a4810625bc4",
+              "relation": "lean-import",
+              "module": "Ramsey33"
+            }
+          }
+        }
+      }
+    },
+    "orders": {
+      "claim": {
+        "kind": "theorem",
+        "scope": "All two-colorings of unordered pairs of distinct vertices, using strictly increasing labels.",
+        "variables": [
+          "n : Nat",
+          "c : Fin n → Fin n → Bool"
+        ],
+        "statement": "For every natural order n, every coloring has a monochromatic triangle if and only if n is at least six.",
+        "discipline": "finite-graphs",
+        "units": "vertices",
+        "subject_sha256": "454356745365aed4821823f2aef5861c3984b50b54704acdf9524c9e10a5e98a",
+        "context_sha256": "0b27e71c54368d3444c5ca202c71d659b645687989e3988a3e325de262d66752",
+        "assumptions": [
+          "Undirected upper triangle",
+          "Lean 4.29.1 and the listed per-declaration axiom bounds"
+        ]
+      },
+      "routes": {
+        "prove": {
+          "method": "lean",
+          "issuer": "controller",
+          "params": {
+            "declaration": "orderCriterion"
+          },
+          "pins": {
+            "target": "0e36c85f68295fed79a276ad4cdd33d126178f394d2e663f4891b7f76c7345ed"
+          },
+          "needs": {
+            "threshold": {
+              "claim_sha256": "98d09298ebe282e6ff38995c33d8d8f12229132088be9fd54da936cc9804ccc3",
+              "relation": "lean-import",
+              "module": "RamseyCounting"
+            }
+          }
+        }
+      }
+    }
+  },
+  "reviewers": {},
+  "conflicts": []
+}

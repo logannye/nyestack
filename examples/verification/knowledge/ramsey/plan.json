@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "target": "orders",
+  "context": "0b27e71c54368d3444c5ca202c71d659b645687989e3988a3e325de262d66752",
+  "nodes": {
+    "small": {
+      "statement": "No order below six forces a strictly increasing monochromatic triangle.",
+      "skill": "lift-computational-certificates",
+      "via": []
+    },
+    "threshold": {
+      "statement": "Six forces a monochromatic triangle and all smaller orders admit an avoiding coloring.",
+      "skill": "lift-computational-certificates",
+      "via": [
+        [
+          "small"
+        ]
+      ]
+    },
+    "orders": {
+      "statement": "For every natural order n, every coloring has a monochromatic triangle if and only if n is at least six.",
+      "skill": "lift-computational-certificates",
+      "via": [
+        [
+          "threshold"
+        ]
+      ]
+    }
+  }
+}

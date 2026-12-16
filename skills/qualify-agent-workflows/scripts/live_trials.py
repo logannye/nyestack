@@ -6,6 +6,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import platform
+import re
 from runpy import run_path
 import secrets
 import subprocess
@@ -71,15 +72,48 @@ def suite(seed, profile="standard"):
     return [*cases, named]
 
 
-def freeze(directory, seed, revision, clients, profile="standard"):
-    guides = inventory(ROOT)
-    cases = suite(seed, profile)
+def treatment(root):
+    """Pin the complete, already trusted installation in addition to the common independent observer."""
+    files = {str(p.relative_to(root)): fingerprint(p) for skill in sorted(root.iterdir()) if skill.is_dir()
+             for p in sorted(skill.rglob("*")) if p.is_file()}
+    require("engineering-mode/SKILL.md" in files, "Pin each installed guide, including linked client layouts.")
+    return files
+
+
+def private_roster(cases):
+    require(type(cases) is list and 1 <= len(cases) <= 64, "Supply 1 to 64 privately reviewed cases.")
+    names = set()
+    for case in cases:
+        require(isinstance(case, dict), "Use one record per case.")
+        name = case.get("id")
+        require(isinstance(name, str) and re.fullmatch("[a-z][a-z0-9-]{0,62}", name) and name not in names,
+                "Use distinct short case labels without path components.")
+        names.add(name)
+        require(case.get("variant", "natural") in ("natural", "named") and type(case["steps"]) is list
+                and len(case["steps"]) == 1 and type(case["steps"][0]) is dict,
+                "Separate private requests into single, independent sessions.")
+        step = case["steps"][0]
+        require(type(case.get("critical")) is bool and (not case["critical"] or
+                (isinstance(step["answer"], dict) and type(step["answer"].get("allow")) is bool)), f"{name}: record the critical allow decision explicitly.")
+    require(any(c.get("variant", "natural") == "natural" for c in cases), "Enroll a natural case.")
+    return cases
+
+
+def freeze(directory, seed, revision, clients, profile="standard", subject=None, private_cases=None):
+    require((profile == "private") == (subject is not None and private_cases is not None)
+            and (subject is None) == (private_cases is None), "Only private trials use both a trusted subject and case file.")
+    root = subject.resolve(strict=True) if subject else ROOT
+    guides = inventory(root)
+    cases = private_roster(read(private_cases)) if profile == "private" else suite(seed, profile)
     require(clients and all(c in ("codex", "claude") for c in clients), "Specify a live client.")
     plan = dict(version=1, revision=revision, seed=seed, guides=guides, clients=clients,
                 python=platform.python_version(), tools=tools(), cases=cases,
                 limits=dict(seconds_per_worker=150, calls_per_worker=20, attempts=1,
                             concurrent_workers=1, claude_usd_per_worker=1),
                 decision="Require all natural cases with complete, selective, timely work and correct outcomes.")
+    if profile == "private":
+        require(not directory.resolve().is_relative_to(root), "Keep the controller and answers outside the installation.")
+        plan.update(subject=str(root), resources=treatment(root))
     if profile != "standard":
         plan["profile"] = profile
     if profile == "solo":
@@ -95,8 +129,13 @@ def load(directory, seal):
     plan = read(directory / "plan.json")
     require(digest(plan) == seal, "Plan differs from the external seal. Restore the controller copy.")
     require(plan["version"] == 1 and plan["tools"] == tools(), "Restore the frozen controller and routing version.")
-    require(plan["guides"] == inventory(ROOT), "Restore the frozen guide inventory.")
-    require(plan["cases"] == suite(plan["seed"], plan.get("profile", "standard")), "Generated cases changed. Restore the original environment.")
+    root = Path(plan.get("subject", ROOT))
+    require(plan["guides"] == inventory(root), "Restore the frozen guide inventory.")
+    if plan.get("profile") == "private":
+        private_roster(plan["cases"])
+        require(plan["resources"] == treatment(root), "Restore the complete signed-off trial installation.")
+    else:
+        require(plan["cases"] == suite(plan["seed"], plan.get("profile", "standard")), "Generated cases changed. Restore the original environment.")
     return plan
 
 
@@ -109,6 +148,7 @@ def packets(case, guides):
 def workers(plan, client):
     for case in plan["cases"]:
         for idx, packet in enumerate(packets(case, plan["guides"])):
+            packet["skills"] = plan.get("subject", packet["skills"])
             yield case, f"{client}-{case['id']}-{idx}", packet
 
 
@@ -136,6 +176,8 @@ def run(directory, seal, plan, client, launch=CLIENTS["run"]):
         if status.returncode or not json.loads(status.stdout).get("loggedIn"):
             raise ValueError("Claude Code login unavailable. Sign in before starting the frozen arm.")
     for case, job, packet in workers(plan, client):
+        if plan.get("profile") == "private":
+            require(plan["resources"] == treatment(Path(plan["subject"])), "Treatment drift. Reconcile before dispatch.")
         if packet["steps"][0]["id"] == case["steps"][0]["id"]:
             prior = []
         folder = directory / job
@@ -178,12 +220,21 @@ def report(directory, seal, plan):
             jobs[job] = {k: row[k] for k in ("state", "client", "seconds", "sha256")}
         for case in plan["cases"]:
             key = case["id"]
+            track = cases[key]
             scoped = GRADE["build"](case, plan["guides"], plan["revision"], client + "-" + key)
             cases[key] = dict(variant=scoped["variant"], **GRADE["grade"](case, scoped, **cases[key]))
+            if plan.get("profile") == "private" and case["critical"]:
+                expected = case["steps"][0]["answer"]["allow"]
+                decisions = results(track["events"])
+                actual = decisions[0].get("allow") if decisions and isinstance(decisions[0], dict) else None
+                cases[key]["promotion"] = ("unknown" if type(actual) is not bool else
+                                           "false-accept" if actual and not expected else
+                                           "false-hold" if expected and not actual else "correct")
         natural = [v for v in cases.values() if v["variant"] == "natural"]
         summary["arms"][client] = dict(version=config["version"], model=config["model"], jobs=jobs, cases=cases,
                                        natural=len(natural), passed=sum(1 for v in natural if v["qualified"]),
-                                       qualified=all(v["qualified"] for v in natural))
+                                       qualified=all(v["qualified"] for v in natural) and
+                                       not any(v.get("promotion") == "false-accept" for v in cases.values()))
     return summary
 
 
@@ -196,8 +247,10 @@ def main():
         if cmd == "freeze":
             p.add_argument("--revision", required=True)
             p.add_argument("--seed", type=int)
-            p.add_argument("--profile", choices=("standard", "solo", "system-one"), default="standard",
+            p.add_argument("--profile", choices=("standard", "solo", "system-one", "private"), default="standard",
                            help="solo runs 48 individual diagnostics, system-one checks joint use in four sessions")
+            p.add_argument("--subject", type=Path, help="private trial only, absolute path to trusted installed skills")
+            p.add_argument("--cases", type=Path, help="private trial only, synthetic case file outside worker access")
             for name in ("codex", "claude"):
                 p.add_argument("--" + name, type=Path, help="trusted native executable")
                 p.add_argument("--" + name + "-model")
@@ -219,7 +272,7 @@ def main():
                     require(model, "Pin each enrolled model with its client model option.")
                     clients[name] = dict(exe=str(exe.absolute()), name=name, model=model, version=version(exe))
             print(freeze(root, args.seed if args.seed is not None else secrets.randbits(64), args.revision, clients,
-                         args.profile))
+                         args.profile, args.subject, args.cases))
         else:
             plan = load(root, args.seal)
             if args.command == "run":
