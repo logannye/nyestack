@@ -5,7 +5,9 @@
       "skills/*",
       "examples/*",
       ".nyestack/*",
-      ".github/workflows/*"
+      ".github/workflows/*",
+      "tests/*",
+      ".github/*"
     ]
   },
   "contracts": {
@@ -31,7 +33,7 @@
     },
     "source-coverage": {
       "owner": "NyeStack maintainers",
-      "promise": "Every supported shipped source path is assigned its required policy checks. The full lint input fits the protected byte limit.",
+      "promise": "Every supported shipped source path is assigned its required policy checks. The full lint input fits the protected byte limit. Every capability and shipped resource resolves to a declared role, observer and exact generated inventory.",
       "assumptions": [
         "Shipped sources live under skills and examples. The declared data extensions contain no executable code."
       ],
@@ -59,6 +61,12 @@
                     "examples"
                   ]
                 }
+              }
+            },
+            "resource-coverage": {
+              "scope": "Declared capabilities, actual Git inputs, dependencies, controls, target register and generated index",
+              "rule": {
+                "kind": "static"
               }
             }
           }
