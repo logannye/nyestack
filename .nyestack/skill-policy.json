@@ -143,7 +143,14 @@
         "tests/lean_contract.py",
         "tests/check_physics_proofs.py",
         "skills/bound-inverse-problems/references/*.lean",
-        "skills/validate-kinetic-closures/references/*.lean"
+        "skills/validate-kinetic-closures/references/*.lean",
+        "skills/*.lean",
+        "examples/*.lean",
+        "skills/engineering-mode/scripts/formal.py",
+        "skills/engineering-mode/references/formal-targets.json",
+        "tests/check_target_controls.py",
+        "tests/test_target_replay.py",
+        ".github/workflows/target-replay.yml"
       ],
       "check": "handoff"
     },
@@ -167,7 +174,11 @@
         "skills/build-with-system-one/formal/*.cfg",
         "skills/build-with-system-one/scripts/policy.py",
         "tests/check_system_one_proofs.py",
-        "tests/test_system_one_proofs.py"
+        "tests/test_system_one_proofs.py",
+        "skills/*.tla",
+        "skills/*.cfg",
+        "examples/*.tla",
+        "examples/*.cfg"
       ],
       "check": "handoff"
     },
@@ -196,7 +207,11 @@
         "skills/engineering-mode/scripts/adaptation.py",
         "tests/test_adaptation_workflow.py",
         "skills/engineering-mode/scripts/organization.py",
-        "tests/test_organization_workflow.py"
+        "tests/test_organization_workflow.py",
+        "skills/engineering-mode/scripts/capabilities.py",
+        "skills/engineering-mode/scripts/successor.py",
+        "skills/engineering-mode/references/capabilities.json",
+        "tests/test_capabilities.py"
       ],
       "check": "handoff"
     },

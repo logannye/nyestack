@@ -30,7 +30,9 @@
         ".nyestack/*",
         ".github/workflows/*",
         "tests/check_composition_proofs.py",
-        "tests/test_composition*.py"
+        "tests/test_composition*.py",
+        "tests/*",
+        ".github/*"
       ],
       "skills": [
         "compose-guarantees",
@@ -44,6 +46,10 @@
           },
           {
             "id": "lint-bytes",
+            "issuer": "nyestack-base-verifier"
+          },
+          {
+            "id": "resource-coverage",
             "issuer": "nyestack-base-verifier"
           }
         ]
