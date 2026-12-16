@@ -87,6 +87,8 @@ class TargetTests(unittest.TestCase):
                          "persist-credentials: false", "contents: read", "--isolated --report",
                          '$GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT', 'python3 -IB "$CONTROLLER/'):
             self.assertIn(fragment, workflow)
+        self.assertIn('TRUSTED_PARENT=$authority', workflow)
+        self.assertNotIn('--base "$TRUSTED_PARENT"', workflow)
         self.assertNotIn("pull_request_target", workflow)
         self.assertNotIn("write", workflow)
 

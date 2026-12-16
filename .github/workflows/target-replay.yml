@@ -67,7 +67,7 @@ jobs:
           set -euo pipefail
           export PATH="${JAVA_HOME_21_X64:?}/bin:$PATH"
           python3 -IB "$CONTROLLER/skills/engineering-mode/scripts/formal.py" \
-            --base "$TRUSTED_PARENT" --revision "$GITHUB_SHA" --run "$GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT" \
+            --revision "$GITHUB_SHA" --run "$GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT" \
             --lean "$PINNED/lean-4.29.1-linux/bin/lean" --jar "$PINNED/tla2tools.jar" \
             --isolated --report "$RUNNER_TEMP/replay.json"
           jq -c '.observations[] | {target,kind,checked:(.result|if type=="object" then keys else . end)}' \

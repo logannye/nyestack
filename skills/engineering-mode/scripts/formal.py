@@ -315,9 +315,12 @@ def main():
     args = parser.parse_args()
     tree, files = INV["read_tree"](args.repo, args.revision)
     targets = GATE["read_json"](HERE.parents[2] / TARGETS)
-    if args.base and targets != GATE["load"](files[TARGETS], TARGETS):
+    # The parent deployed before additive targets understands the original argv.
+    # Bind the parent via the controller environment during the mixed-version transition.
+    parent = args.base or (os.environ.get("TRUSTED_PARENT") if args.isolated else None)
+    if parent and targets != GATE["load"](files[TARGETS], TARGETS):
         transition = run_path(str(HERE / "successor.py"))
-        _, before = INV["read_tree"](args.repo, args.base)
+        _, before = INV["read_tree"](args.repo, parent)
         check(before[TARGETS] == (HERE.parents[2] / TARGETS).read_bytes(), TARGETS, "use the protected base")
         check(transition["authorize"](before, files), TARGETS, "obtain prior approval for new formal inputs")
         transition["obligations"](before, files)
