@@ -205,14 +205,14 @@ def details(data, name, root):
     for asset in data["decisions"].get(name, {}).get("assets", []):
         path = guide.parent / "scripts" / asset
         assets[str(path.relative_to(root))] = file_hash(path)
-    result = dict(card(data, name), guide=str(guide.relative_to(root)), guide_sha256=loaded[name][0], tools=assets,
-                  capability=CAPS["installed"](name, root))
+    result = dict(card(data, name), guide=str(guide.relative_to(root)), guide_sha256=loaded[name][0], tools=assets)
     for fact, stem in data["decisions"].get(name, {}).get("extensions", {}).items():
         ref = guide.parent / "references" / (stem + ".md")
         result.setdefault("extensions", {})[fact] = {
             "reference": str(ref.relative_to(root)), "sha256": file_hash(ref),
             "example": f"{name}/scripts/{stem.replace('-', '_')}.py",
         }
+    result["capability"] = CAPS["installed"](name, root)
     return result
 
 
