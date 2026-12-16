@@ -141,6 +141,43 @@ def check_budgets(output, evaluate):
     print("45 budget comparisons including exact capacity, over-budget totals and zero")
 
 
+
+def check_handoffs(lean):
+    source = (SKILL / "references/Handoff.lean").read_text(encoding="utf-8")
+    code = """
+open Handoff
+#eval show IO Unit from do
+  for scale in [1,1000] do
+    for key in [:2] do
+      for a in [:4] do
+        for b in [:4] do
+          let bits := (List.range 16).map fun i =>
+            if accepts ⟨key,a,b⟩ ⟨0,i / 4 * scale,i % 4 * scale⟩ scale then '1' else '0'
+          let n := (if scale == 1 then 0 else 32) + key * 16 + a * 4 + b
+          IO.println s!"NYE_BIND {n} {String.ofList bits}"
+"""
+    observed = rows(run(lean, source + code), "NYE_BIND", 64, 16)
+    bind = run_path(str(SKILL / "scripts/predicates.py"))["bind"]
+    key = {"window": {"start": 4, "end": 8}, "metric": "lag", "unit": "ms",
+           "inputs_sha256": "a" * 64, "subject_sha256": "b" * 64}
+    for i, (scale, drift, a, b) in enumerate(product((1, 1000), range(2), range(4), range(4))):
+        provider = dict(key, metric="delay") if drift else key
+        for j, (lo, hi) in enumerate(product(range(4), repeat=2)):
+            want = not drift and lo <= a <= b <= hi
+            rule = dict(kind="interval", unit="ms" if scale == 1 else "us", min=lo * scale, max=hi * scale)
+            try:
+                report = bind(rule, key, provider, [a, b], "equal" if scale == 1 else "ms-to-us")
+                if report["producer"] != [a * scale, b * scale]:
+                    raise AssertionError(f"Wrong lifted range in {report}")
+            except ValueError:
+                passed = False
+            else:
+                passed = True
+            if passed != want or (observed[i][j] == "1") != want:
+                raise ValueError(f"Handoff.lean and predicates.py disagree with interval inclusion at {i}/{j}")
+    print("1,024 bounded handoffs compared to Lean and integer inclusion, including off-key and invalid intervals")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lean", type=Path, required=True, help="Absolute path to the pinned Lean binary")
@@ -151,6 +188,7 @@ def main():
     evaluate = run_path(str(SKILL / "scripts/predicates.py"))["evaluate"]
     check_startup(output, evaluate)
     check_budgets(output, evaluate)
+    check_handoffs(args.lean.resolve(strict=True))
 
 
 if __name__ == "__main__":

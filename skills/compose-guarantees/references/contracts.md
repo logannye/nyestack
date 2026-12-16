@@ -75,3 +75,31 @@ Quantities are nonnegative integers below 2^63. Sums are exact. The startup and 
 ## Protect subsequent decisions
 
 The base registry, checker code, subject and assignment are bound to the plan. Registry or manifest edits select all contracts for that stage. Candidate policy edits retain the current obligations. Additive manifest path selectors are allowed. For a changed contract, the protected controller must authorize the exact successor independently using its optional context field `successor_sha256`, calculated by `canonical_sha([manifest, contracts])` on the parsed candidate documents. Never derive approval automatically from candidate content. The replacement is eligible only after reaching the trusted base. Update the controller first if new observers are needed. Recheck runtime premises on the actual target and reopen the dependent decision when evidence expires.
+
+## Bind a provider value
+
+A string in `requires` orders checks. Its joint observer owns any semantic comparison. To have the gate perform the comparison for an interval, put a `key` beside the source check's `scope` and `rule`. Repeat that exact key in the consumer's reference. For example, the following object is the consumer's `requires` field.
+
+```json
+{
+  "cache": {
+    "check": "joint",
+    "source": "joint",
+    "issuer": "cache-runner",
+    "relation": "equal",
+    "key": {
+      "subject_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "inputs_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "window": {"start": 10, "end": 20},
+      "metric": "delay",
+      "unit": "ms"
+    }
+  }
+}
+```
+
+Replace both example hashes with independently computed digests. Window bounds are integer UTC seconds with the end excluded. Supply the source facts as `{"key": K, "interval": {"unit":"ms","min":0,"max":20}}` with the actual object in place of K. The consuming facts are `{"from":"cache/joint"}`. The gate checks the exact issuer, input, receipt digest, metric, subject and window. It visits providers first, regardless of file order. A missing or failed input keeps the dependent check open.
+
+The provider interval must lie inside the consumer rule. An optional `copy` of the interval must equal the actual endpoints under `equal`. Under `subset`, the copy may enclose the source, within the consumer limit. Only `ms-to-us` translates units, multiplying both endpoints by 1,000 before comparing. A copy in this case is in microseconds and must match both converted endpoints. Every decoded and converted endpoint must fit 0 through 2^63−1. Use one provider per typed check. For chaining, give the intermediate check the same key in its output unit. Neither endpoint can opt into cached receipts.
+
+[The handoff proof](Handoff.lean) establishes interval containment and transitivity for positive natural scales when the actual observation is sound and keys identify the same quantity. The CLI also checks representation, identity and copies. The finite comparison in `tests/check_composition_proofs.py` exercises the adapter on 1,024 cases. It leaves arbitrary decoding, observer integrity, clock accuracy and suitability of the observation window to independent review.

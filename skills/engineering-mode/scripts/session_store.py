@@ -127,3 +127,20 @@ def transact(path, expected, update=None):
         with storage_errors(path):
             db.execute("COMMIT")
         return token, events
+
+
+def publish_once(path, expected, prepare):
+    """The append is the local effect. A missed reply is reconciled by reading the operation from history."""
+    if type(expected) is not str or len(expected) != 64:
+        raise ValueError("Provide the controller's current session token before publication.")
+
+    def write(events):
+        event = prepare(events)
+        if event.get("kind") != "publish" or not event.get("operation"):
+            raise ValueError("Publish a single named use decision.")
+        if any(e.get("operation") == event["operation"] for e in events if e["kind"] == "publish"):
+            raise ValueError("Operation already recorded. Read history before retrying.")
+        return event
+
+    token, history = transact(path, expected, write)
+    return {"token": token, "entry": history[-1], "position": len(history)}

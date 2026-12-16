@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "permission": {
+    "project": "synthetic-loss",
+    "basis": "Public synthetic demonstration with no individual data",
+    "purpose": "diagnostic",
+    "audience": "local-review"
+  },
+  "window": [10, 20],
+  "unit": "synthetic case",
+  "population": [
+    {"id": "a", "source": "A", "group": "A", "available": 1},
+    {"id": "b", "source": "A", "group": "A", "available": 2},
+    {"id": "c", "source": "A", "group": "A", "available": 3},
+    {"id": "d", "source": "B", "group": "B", "available": 4}
+  ],
+  "excluded": {},
+  "split": {"development": [], "evaluation": ["a", "b", "c", "d"]},
+  "looks": [
+    {"tick": 5, "source": "A", "recipient": "development", "information": "previous exposure"}
+  ],
+  "attempts": [
+    {"tick": 12, "arm": "reference", "number": 1},
+    {"tick": 18, "arm": "revision", "number": 1}
+  ],
+  "uncertainty": "paired differences, delete one case and equal group weighting",
+  "inference": "descriptive only",
+  "history": "incomplete",
+  "clock": "synthetic sequence, not historical timestamps"
+}

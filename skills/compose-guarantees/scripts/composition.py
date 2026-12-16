@@ -99,20 +99,32 @@ def validate(data, registry, gate):
             exact(checks, [i["id"] for i in registry[key]["stages"][stage]], where)
             edges = group["requires"]
             demand(isinstance(edges, dict), where, "map each provider to a joint check on this contract")
+            joint = []
             for provider, link in edges.items():
-                demand(provider in registry and stage in registry[provider]["stages"] and
-                       isinstance(link, str) and link in checks, where,
+                demand(provider in registry and stage in registry[provider]["stages"], where,
                        f"register provider {provider!r} at this stage and name its joint check")
+                if type(link) is dict:
+                    validate_input(link, provider, registry, data, stage, group, where)
+                    demand(link["check"] not in joint, where, "use one provider per typed input")
+                    joint.append(link["check"])
+                else:
+                    demand(type(link) is str and link in checks, where,
+                           f"register provider {provider!r} at this stage and name its joint check")
             graphs[stage][key] = sorted(edges)
             for name, spec in checks.items():
                 site = f"{where}.{name}"
                 reuse = isinstance(spec, dict) and "reuse" in spec
-                exact(spec, ["scope", "rule"] + (["reuse"] if reuse else []), site)
+                keyed = isinstance(spec, dict) and "key" in spec
+                exact(spec, ["scope", "rule"] + (["reuse"] if reuse else []) + (["key"] if keyed else []), site)
                 label(spec["scope"], site)
                 rule = spec["rule"]
                 validate_rule(rule, site, gate)
+                if keyed:
+                    PREDICATES["observation_key"](spec["key"], site)
+                    demand(rule["kind"] == "interval" and rule["unit"] == spec["key"]["unit"] and not reuse,
+                           site, "bind a current interval in the key's original unit")
                 if reuse:
-                    demand(name not in edges.values(), site, "rerun joint checks on current provider observations")
+                    demand(name not in edges.values() and name not in joint, site, "rerun joint checks on current provider observations")
                     ATTEST["reuse_policy"](gate, spec, stage, signed)
                 for skill in SYSTEMS["required_guides"](rule):
                     demand(skill in registry[key]["skills"], site,
@@ -247,11 +259,56 @@ def check_facts(gate, spec, facts, plan, group):
     return facts
 
 
+def typed_edges(group):
+    return {ref["check"]: (provider, ref) for provider, ref in group["requires"].items() if type(ref) is dict}
+
+
+def validate_input(ref, provider, registry, data, stage, group, where):
+    """Old string edges specify ordering only. A typed interval input binds one exact observation."""
+    exact(ref, ("check", "source", "issuer", "key", "relation"), where)
+    for field in ("check", "source", "issuer"):
+        demand(type(ref[field]) is str, where, f"identify the provider and consumer checks in {field}")
+    issuers = {item["id"]: item["issuer"] for item in registry[provider]["stages"][stage]}
+    demand(issuers.get(ref["source"]) == ref["issuer"], where, "restore the exact source check and assigned issuer")
+    PREDICATES["observation_key"](ref["key"], where)
+    owner = data["contracts"][provider]
+    demand(type(owner) is dict and type(owner.get("stages")) is dict and
+           type(owner["stages"].get(stage)) is dict and type(owner["stages"][stage].get("checks")) is dict,
+           where, f"restore the checked provider stage {provider}.{stage}")
+    inputs = owner["stages"][stage]["checks"]
+    upstream, downstream = inputs.get(ref["source"]), group["checks"].get(ref["check"])
+    demand(type(upstream) is dict and type(downstream) is dict and
+           all(type(spec.get("rule")) is dict and spec["rule"].get("kind") == "interval"
+               for spec in (upstream, downstream)), where, "link two interval checks at this stage")
+    demand(upstream.get("key") == ref["key"] and "reuse" not in upstream and "reuse" not in downstream,
+           where, "pin the same observation key and require current results at both ends")
+    PREDICATES["scale"](ref["key"], downstream["rule"].get("unit"), ref["relation"])
+    if "key" in downstream:
+        demand(downstream["key"] == {**ref["key"], "unit": downstream["rule"]["unit"]}, where,
+               "pass the complete key forward, changing only a checked unit")
+
+
+def inspect_link(reference, facts, reports, expected):
+    provider, ref = reference
+    source = provider, ref["source"]
+    label = "/".join(source)
+    actual = reports.get(source)
+    demand(actual is not None, label, "resolve this provider observation first")
+    exact(facts, ["from", "copy"] if type(facts) is dict and "copy" in facts else ["from"], label)
+    demand(facts["from"] == label, label, "use a direct reference to the declared source")
+    demand("copy" not in facts or type(facts["copy"]) is dict, label, "omit an absent copy")
+    receipt = expected[source]
+    demand(receipt["issuer"] == ref["issuer"], label, "use the exact assigned issuer")
+    return actual, {"source": label, "issuer": receipt["issuer"], "source_sha256": receipt["evidence_sha256"]}
+
+
 def inspect(gate, plan, receipts, evidence):
     nodes = plan["composition"]["contracts"]
     expected = {(r["guarantee"], r["check"]): r for r in receipts}
-    reports = {}
+    reports, rows = {}, {}
     problems = []
+    stage = plan["stage"]
+    groups = {name: node["stages"][stage] for name, node in nodes.items()}
     for raw in evidence:
         row = gate["load"](raw, "evidence")
         exact(row, ["plan_sha256", "guarantee", "check", "issuer", "scope", "kind", "facts"], "evidence")
@@ -259,19 +316,41 @@ def inspect(gate, plan, receipts, evidence):
             gate["check_id"](row[field], f"evidence.{field}")
         key = row["guarantee"], row["check"]
         label_id = "/".join(key)
-        demand(key in expected and key not in reports, label_id, "supply one observation per required result")
+        demand(key in expected and key not in rows, label_id, "supply one observation per required result")
         receipt = expected[key]
-        group = nodes[key[0]]["stages"][plan["stage"]]["checks"]
-        spec = group[key[1]]
+        spec = groups[key[0]]["checks"][key[1]]
         demand(gate["sha"](raw) == receipt["evidence_sha256"] and
                all(row[k] == receipt[k] for k in ("plan_sha256", "issuer")) and
                row["scope"] == spec["scope"] and row["kind"] == spec["rule"]["kind"],
                label_id, "evidence bytes, identity, scope or kind differ. Reissue the exact required observation")
-        try:
-            reports[key] = check_facts(gate, spec, row["facts"], plan, group)
-        except ValueError as exc:
-            problems.append(f"{label_id}: {str(exc).rstrip('.')}. Correct the affected contract or facts and rerun verify.")
-            reports[key] = None
+        rows[key] = row["facts"]
+    order = TopologicalSorter({name: sorted(s["requires"]) for name, s in sorted(groups.items())})
+    for name in order.static_order():
+        group = groups[name]
+        typed = typed_edges(group)
+        for check, spec in sorted(group["checks"].items()):
+            key = name, check
+            if key not in rows:
+                continue
+            facts = rows[key]
+            try:
+                if check in typed:
+                    ref = typed[check][1]
+                    source, provenance = inspect_link(typed[check], facts, reports, expected)
+                    result = PREDICATES["bind"](spec["rule"], ref["key"], source["key"],
+                                                source["producer"], ref["relation"], facts.get("copy"))
+                    reports[key] = {**result, **provenance}
+                elif "key" in spec:
+                    exact(facts, ["key", "interval"], name)
+                    PREDICATES["observation_key"](facts["key"], name)
+                    demand(facts["key"] == spec["key"], name, "remeasure the protected subject, window and inputs")
+                    reports[key] = {**check_facts(gate, spec, facts["interval"], plan, group["checks"]),
+                                    "key": facts["key"]}
+                else:
+                    reports[key] = check_facts(gate, spec, facts, plan, group["checks"])
+            except ValueError as exc:
+                problems.append(f"{name}/{check}: {str(exc).rstrip('.')}. Correct the affected contract or facts and rerun verify.")
+                reports[key] = None
     for key in sorted(expected.keys() - reports.keys()):
         problems.append(f"{'/'.join(key)}: missing evidence. Supply the trusted --evidence file and rerun verify.")
     return problems, {"/".join(k): v for k, v in sorted(reports.items())}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "context": "f4542f082770d5d10dda2f62c4046bd46ecc006d8f91ec479550ea690e9029de",
+  "target": "batch",
+  "nodes": {
+    "batch": {
+      "statement": "A batch succeeds exactly when its total fits and the remaining balance plus all requests equals the initial capacity.",
+      "skill": "verify-contracts",
+      "via": [
+        [
+          "single"
+        ]
+      ]
+    },
+    "single": {
+      "statement": "A successful single reservation is exactly an inclusive request with conserved capacity.",
+      "skill": "verify-contracts",
+      "via": []
+    }
+  }
+}

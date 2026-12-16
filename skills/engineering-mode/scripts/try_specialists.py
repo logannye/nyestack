@@ -27,7 +27,7 @@ def exercise(module, name, rule, good, examples):
     plan = {"plan_sha256": GATE["canonical_sha"](rule), "stage": "merge",
             "obligations": [{"guarantee": "example", "check": name, "issuer": "fixture"}],
             "composition": {"contracts": {"example": {"stages": {"merge": {
-                "checks": {name: {"scope": "synthetic", "rule": rule}}}}}}}}
+                "requires": {}, "checks": {name: {"scope": "synthetic", "rule": rule}}}}}}}}
 
     def judge(facts):
         identity = {**plan["obligations"][0], "plan_sha256": plan["plan_sha256"]}

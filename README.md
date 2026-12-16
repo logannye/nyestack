@@ -13,6 +13,12 @@ from the page and check that it contains the rows shown by the current filter.
 
 `engineering-mode` picks the skills that fit the job. When you already know what you need, you can go straight to a specialist. For example, ask `$verify-journey` to check an export someone has already built.
 
+## Make a result reusable
+
+An agent can prove a capacity rule in Lean, then another can import that exact theorem to prove a batch operation. A third can check whether the shipped adapter behaves as the proof assumes. Keep the counterexample that fails at exact capacity alongside the successful proof. Changing the adapter reopens the implementation check even if the theorem still holds.
+
+Use the [evidence store](skills/engineering-mode/references/knowledge.md) to save the claim, assumptions, bytes and independent replay. [Inspect your actual project](skills/engineering-mode/references/project-adoption.md) to see uncovered changes and enforce checks at the private artifact registry. [Run the examples](examples/verification/README.md) to see the difference between a theorem, a checked instance, an observation and a signed judgment. Every skill has an output contract. Any claim outside its checked scope stays open.
+
 ## Use one Codex agent across projects
 
 After installing the library, preview the [personal instructions](docs/required-skills.md). Use the following commands to manage Codex alone. Review the preview before applying. Start a fresh session afterward.

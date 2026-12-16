@@ -156,7 +156,13 @@ def build_plan(repo, base, head, candidate, stage, context, required):
         keys.add("successor_sha256")
         check_digest(context["successor_sha256"], "context.successor_sha256")
     if isinstance(context, dict):
-        keys.update(context.keys() & {"runs", "dependencies"})
+        keys.update(context.keys() & {"runs", "dependencies", "handoff"})
+        if "handoff" in context:
+            link = context["handoff"]
+            fields(link, ("authority_sha256", "operation"), "context.handoff")
+            check_digest(link["authority_sha256"], "context.handoff.authority_sha256")
+            check_id(link["operation"], "context.handoff.operation")
+            require(stage != "deploy", "context.handoff", "use merge, release or rollout for reviewed work")
     fields(context, keys, "context")
     require(isinstance(context["target"], str) and 0 < len(context["target"]) <= 512 and
             all(c.isprintable() for c in context["target"]) and context["target"].strip(), "context.target",
@@ -212,12 +218,15 @@ def build_plan(repo, base, head, candidate, stage, context, required):
             "policy_sha256": sha(raw), "verifier_sha256": sha(Path(__file__).read_bytes()),
             "arguments_sha256": sha(Path(__file__).with_name("gate_arguments.py").read_bytes()),
             "selected": selected, "skills": sorted(skills), "obligations": obligations}
+    if "handoff" in context:
+        body["controller_sha256"] = {name: sha(Path(__file__).with_name(name).read_bytes()) for name in (
+            "worker_delivery.py", "session_store.py", "session.py", "skill_gate.py", "route.py", "registry.py")}
     if contracted is not None:
         body["composition"] = contracted
     return {**body, "plan_sha256": canonical_sha(body)}
 
 
-def decide(plan, receipts, evidence=(), attestations=()):
+def decide(plan, receipts, evidence=(), attestations=(), *, session=None, token=None, recompute=None):
     receipts = list(receipts)
     origins = {}
     if "observers" in plan.get("composition", {}):
@@ -255,9 +264,21 @@ def decide(plan, receipts, evidence=(), attestations=()):
     elif "composition" not in plan and next(iter(evidence), None) is not None:
         problems.append("Unexpected typed evidence. Enroll a contract registry before relying on these checks.")
     verdict = "hold" if problems else "pass" if expected else "not-applicable"
-    return {"verdict": verdict, "plan_sha256": plan["plan_sha256"], "problems": problems,
+    result = {"verdict": verdict, "plan_sha256": plan["plan_sha256"], "problems": problems,
             **({"authenticated": origins} if origins else {}),
             **({"observations": reports} if reports else {})}
+    if "handoff" in plan.get("context", {}):
+        if verdict == "pass":
+            if not session or not token or not recompute:
+                result["verdict"] = "hold"
+                problems.append("Missing controller review. Supply --session and --expect-session for the protected plan.")
+            else:
+                publish = run_path(str(Path(__file__).with_name("session.py")))["publication"]
+                used = canonical_sha({"receipts": receipts, "result": result})
+                result["publication"] = publish(session, token, plan, used, recompute)
+    else:
+        require(session is None and token is None, "handoff", "bind the protected context.handoff before using a session")
+    return result
 
 
 def observations(paths):
@@ -284,13 +305,18 @@ def main(argv=None):
         args.add_argument("--stage", choices=STAGES, required=True)
         args.add_argument("--require-guarantee", action="append", default=[])
         if command == "verify":
+            args.add_argument("--session", type=Path, help="controller-owned decision log for a bound handoff")
+            args.add_argument("--expect-session", help="current controller token, required for a bound handoff")
             args.add_argument("--attestation", action="append", default=[])
             args.add_argument("--evidence", action="append", default=[])
             args.add_argument("--receipt", action="append", default=[])
     args = parser.parse_args(argv)
     try:
-        plan = build_plan(args.repo, args.base, args.head, args.candidate, args.stage,
-                          read_json(args.context), args.require_guarantee)
+        def recompute():
+            return build_plan(args.repo, args.base, args.head, args.candidate, args.stage,
+                              read_json(args.context), args.require_guarantee)
+
+        plan = recompute()
         if args.action == "plan":
             print(json.dumps(plan, indent=2, sort_keys=True))
             return 0
@@ -298,7 +324,8 @@ def main(argv=None):
         require(len(args.evidence) <= 4096, "--evidence", "split this assignment. Supply at most 4096 observations")
         require(len(args.attestation) <= 256, "--attestation", "split the signed assignment")
         result = decide(plan, (read_json(name) for name in args.receipt), observations(args.evidence),
-                        observations(args.attestation))
+                        observations(args.attestation), session=args.session, token=args.expect_session,
+                        recompute=recompute)
         print(json.dumps(result, indent=2, sort_keys=True))
         return {"pass": 0, "hold": 1, "not-applicable": 3}[result["verdict"]]
     except (ValueError, OSError, RecursionError, subprocess.TimeoutExpired) as exc:

@@ -54,6 +54,68 @@ class ScienceWorkflow(unittest.TestCase):
         self.assertEqual(report["runner_sha256"], sha(RUNNER))
         return report
 
+    def test_client_pins_independent_from_the_proposed_encodings(self):
+        def pins(value):
+            dest = self.work / "goal.json"
+            dest.write_text(json.dumps(value))
+            return ("--goal", dest, "--expect-goal", sha(dest))
+
+        plan, proof, goal = [json.loads((EXAMPLES / (name + ".json")).read_text())
+                             for name in ("triangle", "witnesses", "triangle-goal")]
+        args = pins(goal)
+        verified = self.invoke("bundle", plan, proof, "verified", *args)
+        self.assertEqual(verified["relations"][1]["result"], {"status": "verified", "cases": 8,
+                         "nonempty_independent_sets": 3, "proper_two_colorings": 0,
+                         "lp_optimum": "3/2", "domain": "one three-cycle"})
+        plan["checks"].reverse()
+        self.invoke("bundle", plan, proof, "verified", *args)
+        other = {"variables": 3, "clauses": [[1], [-1]], "claim": "unsat"}
+        plan["checks"][1]["problem"] = other
+        held = self.invoke("bundle", plan, proof, "unresolved", *args)
+        self.assertEqual(held["local"]["status"], "verified")
+        self.assertIn("coverage: problem", str(held["unresolved"]))
+        goal["checks"]["coverage"]["problem_sha256"] = runpy.run_path(str(RUNNER))["system_digest"](other)
+        new = pins(goal)
+        self.assertIn("goal digest changed", self.invoke("bundle", plan, proof, "invalid", *args))
+        held = self.invoke("bundle", plan, proof, "unresolved", *new)
+        self.assertIn("identical problems", str(held["unresolved"]))
+        self.assertIn("three edges", str(held["unresolved"]))
+        local = dict(goal, checks={"coverage": goal["checks"]["coverage"]}, relations=[])
+        self.invoke("bundle", plan, proof, "verified", *pins(local))
+        self.invoke("bundle", plan, proof, "invalid", *pins(dict(local, relations=[{"kind": "triangle"}])))
+        self.invoke("bundle", plan, proof, "invalid", *pins(dict(local, relations=[{"kind": "all-graphs"}])))
+        self.invoke("bundle", plan, proof, "invalid", "--goal", new[1])
+        self.invoke("bundle", plan, proof, "invalid", *new, *new)
+
+    def test_distinct_consumers_select_their_own_event_transfers(self):
+        plan, proof, goal = [json.loads((EXAMPLES / (name + ".json")).read_text())
+                             for name in ("network", "observations", "network-goal")]
+
+        def consume(expected, question=goal):
+            path = self.work / "question.json"
+            path.write_text(json.dumps(question))
+            return self.invoke("network", plan, proof, expected, "--goal", path, "--expect-goal", sha(path))
+
+        self.assertEqual(len(consume("verified")["relations"]), 2)
+        removed = plan["transfers"].pop()
+        result = consume("unresolved")
+        self.assertEqual(result["local"]["status"], "verified")
+        self.assertIn("view to alternating", str(result["unresolved"]))
+        consume("verified", dict(goal, relations=goal["relations"][:1]))
+        plan.pop("transfers")
+        self.assertEqual(len(consume("unresolved")["unresolved"]), 2)
+        consume("verified", dict(goal, relations=[]))
+        plan["checks"][3]["claim"]["partition"] = [0] * 16
+        plan["transfers"] = [removed]
+        digest = runpy.run_path(str(RUNNER))["system_digest"]
+        goal["checks"]["view"]["problem_sha256"] = digest({"system": plan["system"], "claim": plan["checks"][3]["claim"]})
+        result = consume("unresolved")
+        self.assertIn("splits a block", str(result["unresolved"]))
+        local = dict(goal, checks={"adjacent": goal["checks"]["adjacent"]}, relations=[])
+        self.assertEqual(consume("verified", local)["local"]["status"], "refuted")
+        plan["checks"][4]["claim"]["initial"] = 10
+        self.assertIn("adjacent: problem", str(consume("unresolved", local)["unresolved"]))
+
     def test_all_installed_domains_with_their_own_inputs(self):
         names = sorted(runpy.run_path(str(RUNNER))["KINDS"])
         self.assertEqual(len(names), 30)

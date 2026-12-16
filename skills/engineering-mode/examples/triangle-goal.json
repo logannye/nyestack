@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "mode": "bundle",
+  "checks": {
+    "selection": {
+      "skill": "solve-constraints",
+      "problem_sha256": "8e421f67e4e2b82ec5f53778090f46d32bcc833829216bde7e6104433d2042d6"
+    },
+    "exclusion": {
+      "skill": "solve-constraints",
+      "problem_sha256": "282a20be8c893ad49e9c6d3f93e30cd92a9a05f39109668507c65be312a834c5"
+    },
+    "coverage": {
+      "skill": "verify-exhaustive-search",
+      "problem_sha256": "282a20be8c893ad49e9c6d3f93e30cd92a9a05f39109668507c65be312a834c5"
+    },
+    "relaxation": {
+      "skill": "certify-optimization",
+      "problem_sha256": "133d2442132927a7e7dfc1d006590563318aab6f114a4bbf60e0be7a476f0076"
+    }
+  },
+  "relations": [
+    {
+      "kind": "same-input",
+      "from": "exclusion",
+      "to": "coverage"
+    },
+    {
+      "kind": "triangle"
+    }
+  ]
+}

@@ -86,3 +86,18 @@ python3 -IB "$root/audit-paper-claims/scripts/check_research.py" inspect study.j
 ```
 
 The [study](../examples/study.json) starts unreviewed. Check the graph translation, solver evidence, scope and actual text before approving a fingerprint. Record subsequent corrections and preserve the earlier artifacts. Neither a current fingerprint nor a named guide substitutes for replay.
+
+## Require a transfer for one consumer
+
+The base bundle reports a conjunction. A consumer can require specific questions and relations with a separate, independently hashed goal. Run these examples from the engineering-mode directory.
+
+```sh
+python3 -IB scripts/science.py bundle examples/triangle.json examples/witnesses.json \
+  --goal examples/triangle-goal.json --expect-goal 154ef9ccec148f87273a6f7a97cdbdf5f15523b69f6ebc21e91c33ca7fdde2c2
+python3 -IB scripts/science.py network examples/network.json examples/observations.json \
+  --goal examples/network-goal.json --expect-goal 61f863da6d1c4b6bf4f40b9aca9b709b436e64611a33417e31f47fc8b25594a5
+```
+
+In production keep the goal and its expected SHA-256 under independent control. For each required ID pin the named skill and the SHA-256 of its problem encoded as compact UTF-8 JSON with sorted object keys, unescaped Unicode and original array order. For shared systems hash the object containing `system` and `claim`. Pin checker and model versions in the consuming project's policy. Raw problem and witness hashes remain separately available through `--expect` and `--expect-evidence`.
+
+The [triangle goal](../examples/triangle-goal.json) requires identical exclusion and coverage problems. It reconstructs the selected vertices, two-color constraints and relaxation from the three edges and checks all eight assignments directly. The [network goal](../examples/network-goal.json) requires two specific event transfers including membership and replay on the quotient. A local question may retain only its checks with an empty relation list. Read the verified inputs and relations before using a result. The `local` field retains the other outcomes. A missing transfer or substituted question holds the stronger use. Neither example gives a theorem about all graphs or a physical population.

@@ -20,7 +20,7 @@ The [decision registry](../skills/engineering-mode/references/decision-registry.
 | Scientific certificate | Original instance, witness, checker and any required translations | Generalization or a claim about a different model |
 | Systems certificate | Checked operations on the measured artifact and exact contract | Another implementation, environment or version |
 | Formal example | Protected declaration under its definitions or named property within the model bounds | Correspondence to the intended domain and executable |
-| Worked example | Outcome of that example | A new instance |
+| Worked example | Exact function results for the independently pinned ordered cases | Untested inputs, general correctness or a different implementation |
 | Coordination or proof plan | Current duties, scheduling and open premises | Independent outcomes for each duty |
 | Specialist tool, study or accountable review | Specific observations, criteria, owner and remaining uncertainty | Unsupported conclusions and permission for effects |
 
@@ -37,10 +37,17 @@ python3 -IB "$s/registry.py" generate
 python3 -IB "$s/registry.py" check
 python3 -IB tests/test_capabilities.py
 python3 -IB tests/test_target_replay.py
+python3 -IB tests/check_output_profiles.py
 git diff --stat
 ```
 
-The checker reconciles actual paths with declarations before generating views. It follows local Python imports, literal references and registered dynamic dispatch. Review additional indirect loads and non-code dependencies explicitly. Any unknown format, missing source, orphan helper, stale generated view, unregistered export or changed counterexample needs repair. A resource added under an existing skill still needs classification. Legacy membership can shrink only. It never excuses a new asset.
+The checker reconciles actual paths with declarations before generating views. It follows local Python imports, literal references and registered dynamic dispatch. Review additional indirect loads and non-code dependencies explicitly. Any unknown format, missing source, orphan helper, stale generated view, unregistered export or changed counterexample needs repair. A resource added under an existing skill still needs classification. The legacy list is empty. Every package needs explicit controls, including preexisting guides.
+
+## Qualify the actual output
+
+Use the [output controller](../skills/engineering-mode/references/knowledge.md#bind-an-output-to-a-consumer) to propose a binding for an exact project artifact. A declaration alone cannot approve the artifact. Every skill exposes a route for an accountable signed judgment and a route for an independently specified Lean theorem. Each route retains its own scope. A guidance-only skill offers no automatic truth claim. For a new worked example, enroll a bounded operation in `instance_checks.py` and independent input and result pairs in `instance-controls.json`. Review these pairs separately from changes to the implementation. Do not regenerate expected answers from a changed implementation during acceptance.
+
+The package workflow repeats the public controls for both installed layouts. These include a disposable signature, a mismatched purpose, stale closure and changed bytes for every guide. The [profile checks](../tests/check_output_profiles.py) also exercise original science questions, mismatched questions, system predicates, native pure reports and external case inputs. An unsupported tool remains limited to independently reviewed output until a specific adapter is available.
 
 ## Change protected meaning in two steps
 

@@ -167,6 +167,85 @@ def frontier(plan, records, lanes=1):
             "candidates": candidates, "blocked": sorted(blocked, key=lambda r: r["ticket"])}
 
 
+def compatible_proofs(plan, order, state, proposed):
+    """Prefer the actual dependency closure of a checked root over whichever lemma arrived first."""
+    preferred = {row["node"]: row["evidence"] for row in proposed.values()}
+    eligible = {}
+    for node in order:
+        spec = state.goals.get(node, {}).get("claim")
+        task = plan["nodes"][node]
+        if spec and (spec["context_sha256"], spec["statement"], spec["kind"]) == (
+                plan["context"], task["statement"], "theorem"):
+            eligible[node] = dict.fromkeys(state.eligible(node))
+    for node in reversed(order):
+        for ref in eligible.get(node, {}):
+            pending = [(node, ref)]
+            group = {}
+            while pending:
+                name, proof = pending.pop()
+                if proof not in eligible.get(name, {}) or preferred.get(name, proof) != proof:
+                    break
+                if name in group:
+                    if group[name] != proof:
+                        break
+                    continue
+                deps = state.log.evidence[proof]["using"]
+                if sorted(deps) not in [sorted(k) for k in plan["nodes"][name]["via"] or [[]]]:
+                    break
+                group[name] = proof
+                pending.extend(deps.items())
+            else:
+                preferred.update(group)
+                break
+    return preferred
+
+
+def resolve_store(plan, records, directory, expected):
+    """Select compatible checked premises for scheduling. Each consequential use still replays at its destination."""
+    from runpy import run_path
+    path = Path(__file__).resolve().parents[2] / "engineering-mode/scripts/knowledge.py"
+    api = run_path(str(path))
+    ledger = api["Ledger"](directory)
+    require(ledger.policy_id == expected, "policy", "pin the current protected project policy")
+    state = api["State"](ledger)
+    order = check_plan(plan)
+    selected = {}
+    missing = {}
+    proposed = index_records(records, plan["nodes"])
+    preferred = compatible_proofs(plan, order, state, proposed)
+    for node in order:
+        goal = plan["nodes"][node]
+        spec = state.goals.get(node, {}).get("claim")
+        if not spec or (spec["context_sha256"], spec["statement"], spec["kind"]) != (
+                plan["context"], goal["statement"], "theorem"):
+            missing[node] = "Match the exact theorem, statement and context in the controller policy."
+            continue
+        choices = []
+        for name in state.eligible(node):
+            row = ledger.evidence[name]
+            deps = sorted(row["using"])
+            if deps not in [sorted(r) for r in goal["via"] or [[]]]:
+                continue
+            if any(k not in selected or selected[k]["evidence"] != v for k, v in row["using"].items()):
+                continue
+            inputs = {k: digest(selected[k]) for k in deps}
+            ticket = digest([plan["version"], plan["context"], plan["target"], node,
+                             goal["statement"], goal["skill"], inputs])
+            choices.append({"node": node, "using": deps, "ticket": ticket, "evidence": name, "disposition": "candidate"})
+        requested = [v for (k, _), v in proposed.items() if k == node]
+        if requested:
+            require(len(requested) == 1 and requested[0] in choices, node,
+                    "unresolved evidence, stale ticket or unsupported disposition. Review the original proof")
+            selected[node] = requested[0]
+        elif choices:
+            selected[node] = next((r for r in choices if r["evidence"] == preferred.get(node)), choices[0])
+        else:
+            missing[node] = "Resolve this theorem and its exact route in the evidence store."
+    require(all(selected.get(r["node"]) == r for r in records), "records", "resolve all evidence IDs under this goal")
+    return list(selected.values()), {"policy": ledger.policy_id, "token": ledger.token, "open": missing,
+                                     "authority": "scheduling only, replay on use"}
+
+
 class Once(argparse.Action):
     def __call__(self, parser, namespace, values, option_string=None):
         if getattr(namespace, self.dest) is not None:
@@ -179,11 +258,20 @@ def main():
     parser.add_argument("plan", type=Path)
     parser.add_argument("--records", type=Path, action=Once, help="controller's reviewed JSON array")
     parser.add_argument("--lanes", type=int, action=Once, help="partition this snapshot into numbered lanes")
+    parser.add_argument("--store", type=Path, action=Once, help="private project evidence directory")
+    parser.add_argument("--expect-policy", type=str, action=Once, help="required domain-separated identity of the store policy")
     args = parser.parse_args()
+    if (args.store is None) != (args.expect_policy is None):
+        parser.error("supply --store and --expect-policy together")
     if args.lanes is None:
         args.lanes = 1
     try:
-        report = frontier(read(args.plan), read(args.records) if args.records else [], args.lanes)
+        plan, records = read(args.plan), read(args.records) if args.records else []
+        if args.store:
+            records, verified = resolve_store(plan, records, args.store, args.expect_policy)
+        report = frontier(plan, records, args.lanes)
+        if args.store:
+            report["store"] = verified
     except (OSError, ValueError, RecursionError) as exc:
         print(f"NYE-MATH-001 {args.plan} {args.records or ''}: {exc}. "
               "No work issued. Repair the input and rerun plan.py.", file=sys.stderr)

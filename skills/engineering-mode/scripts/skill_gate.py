@@ -91,6 +91,16 @@ def blob(repo, object_id):
     return blob_bytes(repo, object_id).decode("utf-8")
 
 
+def result_artifact(repo, tree, path):
+    """Hash a claim's precise output bytes, never a path expression, link or mutable worktree."""
+    entry = git(repo, "--literal-pathspecs", "ls-tree", "-z", "--full-tree", tree, "--", path)
+    match = re.fullmatch(rb"(100644|100755) blob ([0-9a-f]{40}|[0-9a-f]{64})\t" + re.escape(path.encode()) + rb"\0", entry)
+    if not match:
+        fail(f"{path}: review requires a regular tracked result in tree {tree}")
+    oid = match[2].decode()
+    return {"mode": match[1].decode(), "blob": oid, "artifact_sha256": sha(blob_bytes(repo, oid))}
+
+
 def file_at(repo, tree, path):
     """Read a regular file by exact Git path. A symlink cannot stand in for checked evidence."""
     entry = git(repo, "ls-tree", "-z", tree, "--", path)

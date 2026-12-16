@@ -1,6 +1,6 @@
 # Plan and check repository guarantees
 
-Use the installed [verification command](../scripts/verification_gate.py) to give agents the same scoped obligations as the integrator. It reads a manifest from the trusted base commit, matches changed paths between that base and the combined candidate, adds guarantees assigned by the coordinator and emits a versioned plan. A separate invocation recomputes the plan and checks the supplied observations. It does not run checks, contact GitHub, write statuses, authenticate evidence issuers or grant permission to deploy.
+Use the installed [verification command](../scripts/verification_gate.py) to give agents the same scoped obligations as the integrator. It reads a manifest from the trusted base commit, matches changed paths between that base and the combined candidate, adds guarantees assigned by the coordinator and emits a versioned plan. A separate invocation recomputes the plan and checks the supplied observations. Raw receipts require a trusted channel. For signed observations see [independent attestations](../../compose-guarantees/references/systems.md). For worker assignments use [signed review](route-sessions.md#require-signed-review-at-a-local-destination) to bind the actual result to a private use decision. The gate does not contact GitHub or grant permission to deploy.
 
 ## Try a combined change
 

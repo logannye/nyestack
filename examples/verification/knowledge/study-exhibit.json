@@ -1,0 +1,154 @@
+{
+  "analysis": {
+    "attempts": 2,
+    "baseline": "1",
+    "by_group": {
+      "A": "-1/10",
+      "B": "1/10"
+    },
+    "candidate": "19/20",
+    "case": "-1/20",
+    "cases": 4,
+    "coverage": "incomplete",
+    "criterion": "missed",
+    "difference": "-1/20",
+    "group": "0",
+    "groups": 2,
+    "metric": {
+      "direction": "lower",
+      "guard_groups": true,
+      "margin": "0.05",
+      "purpose": "diagnostic",
+      "scale": "relative",
+      "unit": "normalized_squared_error"
+    },
+    "overlap": [
+      "A"
+    ],
+    "regressions": [
+      "B"
+    ],
+    "required_gain": "1/20"
+  },
+  "attempts": [
+    {
+      "arm": "reference",
+      "number": 1,
+      "tick": 12
+    },
+    {
+      "arm": "revision",
+      "number": 1,
+      "tick": 18
+    }
+  ],
+  "audience": "local-review",
+  "exclusions": {},
+  "group_sizes": {
+    "A": 3,
+    "B": 1
+  },
+  "inputs": {
+    "custody": "0f5de46dd340889da7d5cfb741ef9d8a1dfcf2a403d2c1372e92993211fcf3c4",
+    "data": "c02b4dae90fd3bba9cdd53974814aa9a1c212ff88ef9191933e7abbb621ef293",
+    "protocol": "a8e8d1a5fda628b90122b9d3029fa525e55368304896353b6648e69c6f0db329",
+    "study": "bb5f7ae083f52cf185a203f70d1dfd8580265b742b7273df6bc4c7a0d4052286"
+  },
+  "looks": [
+    {
+      "information": "previous exposure",
+      "recipient": "development",
+      "source": "A",
+      "tick": 5
+    }
+  ],
+  "relative_gain": "1/20",
+  "row_count": 4,
+  "rows": [
+    {
+      "baseline": "1",
+      "candidate": "9/10",
+      "case": "a",
+      "cells": [
+        "/attempts/0/outcome/a",
+        "/attempts/1/outcome/a"
+      ],
+      "delta": "-1/10",
+      "group": "A",
+      "source": "A"
+    },
+    {
+      "baseline": "1",
+      "candidate": "9/10",
+      "case": "b",
+      "cells": [
+        "/attempts/0/outcome/b",
+        "/attempts/1/outcome/b"
+      ],
+      "delta": "-1/10",
+      "group": "A",
+      "source": "A"
+    },
+    {
+      "baseline": "1",
+      "candidate": "9/10",
+      "case": "c",
+      "cells": [
+        "/attempts/0/outcome/c",
+        "/attempts/1/outcome/c"
+      ],
+      "delta": "-1/10",
+      "group": "A",
+      "source": "A"
+    },
+    {
+      "baseline": "1",
+      "candidate": "11/10",
+      "case": "d",
+      "cells": [
+        "/attempts/0/outcome/d",
+        "/attempts/1/outcome/d"
+      ],
+      "delta": "1/10",
+      "group": "B",
+      "source": "B"
+    }
+  ],
+  "strength": "descriptive",
+  "uncertainty": {
+    "delete_one_case_delta": {
+      "a": "-1/30",
+      "b": "-1/30",
+      "c": "-1/30",
+      "d": "-1/10"
+    },
+    "equal_group_delta": "0",
+    "population_interval": null,
+    "reason": "Sensitivity on the observed roster only."
+  },
+  "unresolved": [
+    "independent confirmation",
+    "causal effect",
+    "adoption",
+    "generalization"
+  ],
+  "window": [
+    10,
+    20
+  ],
+  "wording": {
+    "decision": {
+      "text": "The revision missed its diagnostic criterion.",
+      "uses": [
+        "table"
+      ]
+    },
+    "table": {
+      "text": "Mean loss fell 5% but family B regressed.",
+      "uses": [
+        "design",
+        "loss"
+      ]
+    }
+  }
+}
