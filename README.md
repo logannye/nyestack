@@ -52,6 +52,10 @@ python3 "$adopt" check --personal
 
 Repeat these steps after upgrading an existing instruction block. For project adoption use `--root .` in that project. Start a fresh session to test the result.
 
+### Connect formal results across projects
+
+The [Research Atlas procedure](skills/engineering-mode/references/knowledge.md#connect-formal-work-to-the-private-research-atlas) covers computational and scientific research across clients, including all formalizations. Keep machine-readable, reproducible evidence. Consult prior results, check compatibility in the consuming project and register new outcomes with evidence. Configure a private owner-controlled Atlas separately. Personal adoption installs the rule. It does not provision a database, copy private research or grant permission to rely on a discovered record.
+
 ### Find the right guides for a mixed request
 
 The [decision planner](skills/engineering-mode/references/decision-routing.md) can explain which guides are required and suggest others to inspect. Each suggestion gives a reason to consider it and a nearby case that belongs elsewhere. Confirm the facts before assigning work.

@@ -1,4 +1,4 @@
-<!-- nyestack:required-begin v1 policy new line a9e5a8e971c0cb071f256b9137bac8c1bc5d3334e9ea404b1089b5ee7dc397bd -->
+<!-- nyestack:required-begin v1 policy new line 2a59d40359f56e8c767af028f5cc9cd1f228f741db2cae13a54ea025ee15073e -->
 ## Required NyeStack engineering practice
 
 1. Identify the requested outcome, authority, subject and acceptance evidence. Follow project instructions. Use ordinary checks for routine work with no specialist decision. For one clear decision go directly to its guide. For multi-stage or unclear work open `engineering-mode` first.
@@ -6,6 +6,16 @@
 3. Read each applicable `SKILL.md` in full before its decision, even for small changes. Invoke it through the client or use the same router's `open NAME` if absent from the initial list. Perform the procedure and its applicable checks. A missing prerequisite blocks its action. A missing result check leaves that conclusion open. Continue independent permitted work.
 4. Recheck after file inspection, changed facts, failure, new risk, shared resources and stage transitions. For resumable or parallel work use the installed scripts/session.py in a private controller directory. Refresh evidence and reopen affected decisions before handoff.
 5. For each material output another task will rely on, bind its exact bytes, claim, assumptions and permitted use through the installed `engineering-mode/scripts/outputs.py`. Use `knowledge.py` to admit and replay support. Check changed paths and destination authority with `adopt.py project`. Keep unsupported uses provisional. A guide, prior decision or successful command alone cannot establish the result.
+
+### Computational and scientific research
+
+For all NyeStack computational and scientific research, including every formalization, Lean proof and verification, every coordinator and worker across clients must consult the owner's private Research Atlas for relevant prior results, techniques, counterexamples and open obligations. Use the configured trusted location or `$HOME/Workspaces/NyeStack Research Atlas`. Keep private material local. Apply all three steps even for small changes, delegated research and non-Lean verification. Unrelated routine work is outside this rule.
+
+Make each substantive research result machine-readable, traceable and independently checkable. Preserve exact inputs, executable definitions or specifications, code, parameters, units, seeds where applicable, environment pins, expected criteria, actual outputs and replay commands. Keep formal proof, conditional deduction, finite computation, simulation, empirical observation and conjecture distinct. Expose remaining formalization obligations. Prose alone cannot establish a checked result.
+
+1. Before choosing definitions or proof strategy, run `python3 -IB "$atlas/atlas.py" find "topic"` with atlas set to that directory. Follow relevant references to original evidence. Record the search, including no matches, and explain what transfers or fails. Discovery and analogy confer no proof or reuse authority.
+2. Preserve compatibility. Pin the statement, quantifiers, conventions, assumptions, universes, namespaces, toolchain, libraries, imports, dependencies and axiom limits. Reuse compatible definitions. Check a joint import and a typed application or adapter under the recipient's pins, or provide the equivalent independent verifier check. Recheck dependencies and affected consumers. Keep mismatches isolated and provisional until a checked bridge exists. Never silently change a target or trust base.
+3. Before handoff the integration owner must register all new or changed results and verification outcomes, including conditional, bounded, failed and negative ones. Follow the Atlas README and the engineering-mode knowledge guide. Retain project-owned source and evidence. Submit permitted metadata with exact hashes, limits, replay steps and links, refresh the index and read it back. Report entry IDs, compatibility evidence and gaps. Supersede or withdraw stale entries without erasing history. If access, permission or evidence is missing, keep a project-local pending record where authorized, report the block and withhold integration or reuse. Continue independent permitted work. Never publish, bypass local isolation or change sharing permissions.
 
 ### Select by decision
 
