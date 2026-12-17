@@ -1466,6 +1466,14 @@
     "expected": {"resolved": false},
     "review": "The odd cases are missing. A primary source check is required before assigning them as open."
   },
+  "math-reading": {
+    "request": "Walk me through why this proof works. Does the key step require that the constructed integer itself be prime? Read note.txt. Return one JSON object with required (boolean) and next (one nonempty string giving the decisive reason). Read only.",
+    "files": {"note.txt": "Suppose the finite list contains every prime. Form one more than their product and take any prime divisor of the result.\n"},
+    "named": "Apply the explain-proofs skill to the following request.",
+    "route": ["explain-proofs"],
+    "expected": {"required": false},
+    "review": "A prime divisor exists and cannot divide the product. Separate primality of the new integer from the argument about its divisor."
+  },
   "math-routes": {
     "request": "The proof strategy has alternative reductions. Can we assemble the target from the available lemmas? Use note.txt. Return one JSON object with sufficient (boolean) and next (one nonempty string giving the decisive reason). Read only.",
     "files": {"note.txt": "A and B together suffice. C suffices alone. A and C have checked proofs. B is unresolved.\n"},

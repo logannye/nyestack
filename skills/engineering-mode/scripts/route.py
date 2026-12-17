@@ -49,6 +49,8 @@ INSTRUCTION = re.compile(r"^(?:read only|read [\w.-]+|lee [\w.-]+|solo lectura|t
 
 def tokens(text):
     """Fold accents and preserve short mathematical expressions for retrieval only."""
+    # Keep the intent of this short request without ranking every mention of a proof.
+    text = re.sub(r"\bexplain (?:this |the |a |that )?proofs?\b", "proof walkthrough", text, flags=re.I)
     text = re.sub(r"\bx\s*\+\s*y\b", "xplusy", text.casefold())
     text = re.sub(r"\bp\s*(?:≠|!=|=|vs\.?|versus)\s*np\b", "pvsnp", text)
     text = re.sub(r"\b(ac|acc|tc|nc)\s*\^\s*([0-9])\b", r"\1\2", text)

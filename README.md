@@ -2,7 +2,7 @@
 
 Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
 
-NyeStack is a collection of 212 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+NyeStack is a collection of 213 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
 
 **Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
 
@@ -155,7 +155,7 @@ The skills CLI requires Node.js 22.20 or later and Git. Choose a personal instal
 
 ### Install globally for Codex and Claude Code
 
-Run this once to install all 212 skills for both agents. Rerun it to update the collection from GitHub.
+Run this once to install all 213 skills for both agents. Rerun it to update the collection from GitHub.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
@@ -397,6 +397,7 @@ python3 -IB skills/plan-proof-reductions/scripts/plan.py skills/plan-proof-reduc
 | Skill | When to use it |
 |---|---|
 | [resolve-problem-status](skills/resolve-problem-status/SKILL.md) | Reconcile formulations, reported solutions and the exact remaining open cases. |
+| [explain-proofs](skills/explain-proofs/SKILL.md) | Explain why an existing proof works and what its key ideas reveal. |
 | [plan-proof-reductions](skills/plan-proof-reductions/SKILL.md) | Show which sets of intermediate lemmas suffice to prove a target. |
 | [map-formal-prerequisites](skills/map-formal-prerequisites/SKILL.md) | Locate the first missing definition, import or adapter for a theorem. |
 | [synthesize-auxiliary-lemmas](skills/synthesize-auxiliary-lemmas/SKILL.md) | Invent an intermediate claim that repairs a blocked inference. |

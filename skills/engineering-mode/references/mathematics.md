@@ -8,6 +8,7 @@ For [theoretical computer science](computer-science.md), identify the machine, a
 
 - **An open problem from a list.** Identify a dated primary formulation, equivalent versions and the exact residual cases. Verify claimed solutions against the original quantifiers and any corrections. Leave unverified cases unassessed. Use [prior art](../../map-prior-art/SKILL.md) separately for priority and novelty.
 - **A pattern without a statement.** Start with [conjecture discovery](../../discover-conjectures/SKILL.md). Once a target is fixed, look for an auxiliary lemma at the first failed inference. For the Fibonacci update, two samples narrow the candidates. Expanding the polynomial identity proves why one candidate works on every pair.
+- **A finished proof.** Use [proof interpretation](../../explain-proofs/SKILL.md) to trace the decisive inference. Test which feature of a construction matters by trying a nearby example where a stronger reading fails.
 - **A proposed proof.** Use [theory development](../../develop-mathematical-theory/SKILL.md) to check its implications. Try boundary cases, conflicting witnesses and the converse. Pin the declaration before formal search. For a computed answer, prove the bridge back to the source claim.
 - **A project with several routes.** Draw the smallest sufficient sets of premises. The [Ramsey walkthrough](../../plan-proof-reductions/references/plan.md) reuses a five-cycle witness across two potential upper bounds. Choose one leaf locally or partition the same immutable snapshot among workers. Keep the final implication as a separate obligation.
 
@@ -43,6 +44,7 @@ The examples are small, inspectable exercises. Each guide gives its scope and th
 | Guide | When to use it | Bring back |
 |---|---|---|
 | [resolve-problem-status](../../resolve-problem-status/SKILL.md) | Reconcile formulations, reported solutions and the exact remaining open cases. | Dated sources, implication directions, parameter coverage, disputes and the residual question. |
+| [explain-proofs](../../explain-proofs/SKILL.md) | Explain why an existing proof works and what its key ideas reveal. | Cited passages, decisive inference, a weakened step that fails, and limits of the interpretation. |
 | [plan-proof-reductions](../../plan-proof-reductions/SKILL.md) | Show which sets of intermediate lemmas suffice to prove a target. | Conditional argument, alternative routes, shared leaves and remaining obligations. |
 | [map-formal-prerequisites](../../map-formal-prerequisites/SKILL.md) | Locate the first missing definition, import or adapter for a theorem. | Pinned import probe, elaborated types, conversions, side conditions and missing prerequisites. |
 | [synthesize-auxiliary-lemmas](../../synthesize-auxiliary-lemmas/SKILL.md) | Invent an intermediate claim that repairs a blocked inference. | Conditional parent step, legal instances, separating counterexample and outstanding lemma. |

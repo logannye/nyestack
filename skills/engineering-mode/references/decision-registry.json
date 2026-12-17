@@ -3845,6 +3845,45 @@
         "conjecture solved"
       ]
     },
+    "explain-proofs": {
+      "when": "Explain why an existing proof works and what its key ideas reveal.",
+      "evidence": "Cited passages, decisive inference, a weakened step that fails, and limits of the interpretation.",
+      "distinguish": "Use `plan-proof-reductions` to design an argument and `audit-proof-dependencies` to trace compiled constants.",
+      "terms": [
+        "proof insights",
+        "proof intuition",
+        "proof walkthrough",
+        "proof reveals",
+        "proof works",
+        "key ideas behind the proof"
+      ],
+      "phrases": [
+        "explore the proof",
+        "conceptual understanding of a proof",
+        "insights from the proof",
+        "why the argument works",
+        "explain this proof",
+        "understand the proof",
+        "proof code",
+        "interpret a proof",
+        "reading a proof"
+      ],
+      "instead": [
+        "plan-proof-reductions",
+        "audit-proof-dependencies",
+        "formalize-mathematics"
+      ],
+      "exclude": "Checking that a theorem replays is a separate decision.",
+      "reopen": "A different edition, hypothesis or inference changes the proposed explanation.",
+      "family": "Mathematical research",
+      "cue": "proof interpretation",
+      "assets": [
+        "locate.py"
+      ],
+      "extensions": {
+        "lean-source-map": "locate"
+      }
+    },
     "plan-proof-reductions": {
       "when": "Show which sets of intermediate lemmas suffice to prove a target.",
       "evidence": "Conditional argument, alternative routes, shared leaves and remaining obligations.",
@@ -5622,6 +5661,10 @@
       "skill": "resolve-problem-status",
       "question": "Does the exact variant or status of the conjecture need reconciliation?"
     },
+    "proof-explanation": {
+      "skill": "explain-proofs",
+      "question": "Does the reader need to understand the mechanism of an existing proof?"
+    },
     "proof-reduction": {
       "skill": "plan-proof-reductions",
       "question": "Must we design sufficient alternative proof routes?"
@@ -5801,6 +5844,10 @@
     "physical-duality": {
       "skill": "compare-algebraic-structures",
       "question": "Which structure survives the proposed duality?"
+    },
+    "lean-source-map": {
+      "skill": "explain-proofs",
+      "question": "Do we need to locate passages across Lean source modules for explanation?"
     }
   },
   "companions": [
@@ -6580,6 +6627,7 @@
     ],
     "Mathematical research": [
       "resolve-problem-status",
+      "explain-proofs",
       "plan-proof-reductions",
       "map-formal-prerequisites",
       "synthesize-auxiliary-lemmas",
