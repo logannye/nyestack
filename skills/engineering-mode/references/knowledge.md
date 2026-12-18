@@ -14,6 +14,8 @@ python3 -IB "$atlas/atlas.py" find "topic"
 python3 -IB "$atlas/atlas.py" show "record ID"
 ```
 
+For an Atlas with the [structured discovery interface](discovery.md), search the result and the missing hypothesis in both directions. Check which proof actually supplied each use. Keep alternative routes, negative cases and any remaining requirements visible. An optional project packet ties the exact statement to its uses and can include Lean declarations. The packet helper reads explicitly supplied files and checks the saved responses. It grants no authority.
+
 Check statement identity against the originating files. A recorded replay, a current digest match, an imported name and a checked dependency are four different observations. Record a legitimate example and a near miss. Compare binders, quantifier order, units, normalization, domain, namespaces, assumptions, axioms, toolchain and library locks. Use the existing definitions where possible. For Lean check joint imports and a typed example consuming the declaration. Use a checked adapter for changed representations. Different toolchains may require a separate port followed by fresh replay. For other verifiers check the exact input and translated conclusion independently. Use the [formalization guide](../../formalize-mathematics/SKILL.md) and [dependency audit](../../audit-proof-dependencies/SKILL.md) as applicable. Keep an incompatible result isolated. Reopen downstream uses when a source, dependency, assumption, checker or policy changes.
 
 Keep the originating project authoritative. Bind the output and replay it locally using the evidence process below. An Atlas entry is a private discovery record only. For a first contribution copy the Atlas entry example into authorized working storage. Fill every field with the actual statement, assumptions, scope, search, outcome, dependencies, limitations, version, permitted source and receipt locations, hashes and exact reproduction instructions. Preserve every result identity and its status when using a batch manifest. Never treat a proposal, finite check, conditional theorem or physical interpretation as a stronger conclusion. Use a new record referring to the old one to supersede or revoke it.
@@ -21,6 +23,7 @@ Keep the originating project authoritative. Bind the output and replay it locall
 ```sh
 python3 -IB "$atlas/submit.py" entry.json
 python3 -IB "$atlas/atlas.py" refresh
+python3 -IB "$atlas/atlas.py" check
 python3 -IB "$atlas/atlas.py" show "entry ID"
 ```
 

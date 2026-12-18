@@ -1,182 +1,163 @@
 # NyeStack
 
-Hi, I’m Logan Nye. I built **NyeStack** to make it easier to be the one person steering a team of coding agents. If one agent builds an export API and another adds the Download button, I want someone to click that button, open the file, and check that the rows match what’s on screen.
+**Verifiable coding, systems engineering, and scientific discovery with agents.**
 
-NyeStack is a collection of 213 skills. Each skill is a short Markdown guide your coding agent can follow in your project. Some help you work through a design before writing code. Others help agents divide up the work, test the pieces together, or bring you a decision that needs your judgment. You can use them with a single agent, too.
+[Install](#install) · [Try it](#try-it) · [Engineering](#verifiable-coding-and-systems-engineering) · [Research Atlas](#how-discovery-compounds) · [Working with agents](#working-with-agents) · [Skill directory](#skill-directory)
 
-**Start with `engineering-mode`.** In Codex, use `$engineering-mode`. In Claude Code, use `/engineering-mode`. Describe the feature and how you’ll know it works. For example, in Codex you could write the following.
+I’m Logan Nye. I built NyeStack so one person can direct a team of agents. When the agents finish, I want to know **how they checked their work** and **what the next team can build on**.
+
+NyeStack is a collection of 213 skills for Codex and Claude Code. Each skill is a Markdown guide, often with executable checks and worked examples. One agent can use a skill directly. A team can divide a problem, work in parallel, and check that the pieces fit.
+
+In software, agents trace a promise from the design through the code to what a user actually sees. In research, they leave behind results another investigator can check and extend. The **Research Atlas** brings those results, counterexamples, and open questions together in a private, searchable index.
+
+## Try it
+
+From a trusted NyeStack checkout, run these examples with Git and Python 3.10 or later. They use local fixtures and need no agent account, network connection, or Atlas.
+
+**Can three safe changes break startup?**
+
+```sh
+python3 -IB skills/engineering-mode/scripts/try_composition.py
+```
+
+Three agents each add a startup dependency. Every change works alone. Every pair works. Together, A waits for C, C waits for B, and B waits for A. The [combined check](skills/engineering-mode/references/verification-gate.md#try-a-combined-change) prints `pass` for the seven smaller combinations and `hold` for `ABC`.
+
+**Can a vote count predict consensus?**
+
+```sh
+python3 -IB skills/engineering-mode/scripts/science.py network \
+  skills/engineering-mode/examples/network.json skills/engineering-mode/examples/observations.json
+```
+
+Four people sit in a ring. At each step, one person chosen uniformly at random copies their clockwise neighbor’s vote. Both `1100` and `1010` start with two votes on each side. The probability of agreement within two steps is **1/8** for the first arrangement and **1/4** for the second. Counting neighboring disagreements as well as votes recovers both predictions in a smaller model. [See why that repair fails on a six-person ring](skills/verify-coarse-graining/references/method.md#challenge-the-reduction).
+
+## Verifiable coding and systems engineering
+
+Start with a promise someone can check from outside the implementation. For a reservation service, a batch must succeed in full or leave the balance unchanged. A client that loses the reply must be able to retry without reserving the same units twice.
+
+With six units available, `[3, 0, 3]` should leave zero. The batch `[3, 0, 4]` should leave six. The [Lean proof](examples/verification/formal/Batch.lean) imports the rule for one reservation and proves the result for lists of any length. The [SQLite tests](tests/test_reservation_service.py) check the actual command, balance, and journal. They also demonstrate a stale writer losing a debit while using the correct arithmetic.
+
+| Engineering decision | What to check |
+|---|---|
+| Architecture and interfaces | [Map the guarantee](skills/map-guarantees/SKILL.md) to every writer and reader. Include old clients, queued data, backfills, and rollback versions. |
+| Implementation | Isolate the [critical decision](skills/design-verified-core/SKILL.md), specify its inputs, and [connect the proof to the code](skills/verify-contracts/SKILL.md). Turn recurring, detectable mistakes into [diagnostics with a fix and a recheck command](docs/required-skills.md#run-actionable-source-checks-while-editing). |
+| Concurrency and recovery | [Model the protocol](skills/verify-protocol/SKILL.md), then exercise conflicting writes, lost replies, and interrupted commits against the real adapter. Read the durable state independently. |
+| Low-level behavior | Check [memory lifetime, atomic ordering, access rights, data flow, and numeric error](#check-low-level-behavior). Challenge each check with a defect and a valid alternative. |
+| Integration | [Compose the guarantees](skills/compose-guarantees/references/contracts.md) on the combined revision. Run the [user journey](skills/verify-journey/SKILL.md) and inspect the actual result. Retry a reservation after losing the reply and count the debits. |
+| Production | Test [capacity](skills/map-service-capacity/SKILL.md) under a stated workload, [qualify the exact package](skills/qualify-release/SKILL.md), and use [canary and recovery checks](#operate-a-production-service) to decide when to advance or stop. |
+
+### What earns a pass
+
+An enrolled project defines its promises and required checks in trusted policy. The [verification gate](skills/engineering-mode/references/verification-gate.md) matches evidence to the candidate, target, stage, and current plan. Missing, failed, or stale evidence holds the decision. The project controls who can supply observations and enforces the decision at merge or release.
+
+Run these from the checkout to see the controls in action.
+
+```sh
+python3 -IB skills/engineering-mode/scripts/try_gate.py
+python3 -IB skills/engineering-mode/scripts/try_specialists.py
+python3 -IB skills/engineering-mode/scripts/try_specialists.py derived-view --inputs
+```
+
+- [Settings](skills/engineering-mode/references/verification-quickstart.md) follows a write from `hold` to `pass` after an independent readback. Adding a restore requirement on the same commit returns it to `hold`.
+- [Ten systems checks](skills/compose-guarantees/references/systems.md) exercise good and defective observations. Connect your own observer before applying them to a real service.
+- [A refreshed dataset](skills/compose-guarantees/references/systems.md#check-a-derived-view) shows how a cache and a full rebuild can agree when both missed the same correction.
+
+See the [verification examples](examples/verification/README.md) for the Git, SQLite, Lean, and TLA+ exercises. The [project adoption guide](skills/engineering-mode/references/project-adoption.md) explains how to inspect coverage and check an artifact at its destination. NyeStack’s own [enrolled guarantees](.nyestack/guarantees.json) cover Python diagnostics and [source coverage](.nyestack/contracts.json).
+
+## How discovery compounds
+
+The goal is for each investigation to make the next one more capable. Sometimes the most valuable thing a project produces is a way to rule out an entire line of inquiry.
+
+Suppose an agent tries to predict consensus from the vote count and finds the two arrangements [above](#try-it). What should the next agent inherit? The exact counterexample, the extra information that fixed the prediction, and the first case where the fix breaks.
+
+That gives another field a useful test. Imagine a scheduler that sees two jobs waiting and has one spare worker. The queues could be `(2, 0)` or `(0, 2)`. If the worker must go to the busy queue, no rule using only the total can always choose correctly. The same question arises in [feedback control](skills/verify-regulation/references/Regulation.lean). **Can two states look identical to the observer yet require incompatible actions?**
+
+The [Research Atlas workflow](skills/engineering-mode/references/knowledge.md#connect-formal-work-to-the-private-research-atlas) helps agents [find results, compare definitions and trace actual uses](skills/engineering-mode/references/discovery.md) across projects. Each project retains its original proofs, data, and verification records. The Atlas indexes permitted metadata and links back to that evidence. A proof dependency, a citation, and a promising analogy each tell a future agent something different.
+
+### Search in both directions
+
+At the start of a project, look for results that meet an open requirement. At the end, look for open problems that could use the new result. Keep four things explicit whenever you connect the two.
+
+| Part of a proposed use | Question it answers |
+|---|---|
+| Result | What follows, for which inputs, under which assumptions? |
+| Requirement | What exactly does another argument, experiment, or implementation need? |
+| Adapter | How do the definitions, units, witnesses, or versions correspond? What checks that translation? |
+| Use | Which result did this project actually rely on, for what purpose, and what did it verify here? |
+
+This gives agents a way to prioritize new research. If several arguments need the same missing inequality, try proving it once in a form they can all use. If a counterexample breaks the proposed inequality, identify which approaches it rules out and which questions remain open. After a successful application, ask which assumptions you can remove.
+
+### Follow a result into the next project
+
+1. **Search before choosing a method.** Look for the target, the technique, and a case where it failed. Follow promising links to the original evidence. An analogy can suggest a proof strategy.
+2. **Divide the work.** Give agents a shared statement and explicit assumptions. One can search for a proof, another can construct counterexamples, and a third can check whether the statement captures the intended question.
+3. **Check the proposed use.** Establish the earlier result’s hypotheses for the same objects the new argument needs. In Lean, import it, apply it to those objects, and audit its dependencies and axioms under the receiving toolchain. For a computation, independently reproduce the quantity and check the error bounds.
+4. **Preserve the evidence.** Keep machine-readable records of the claim, exact inputs, source hashes, environment, units, parameters, seeds where applicable, criteria, commands, and observed results. Distinguish conjectures, conditional deductions, formal proofs, finite calculations, simulations, and empirical observations.
+5. **Return what you learned.** Register permitted metadata for results, failed approaches, and remaining obligations. Refresh the index and check the entries against the originals. When a premise changes, revisit the uses that depended on it and preserve the history.
+
+**A worked example.** Color every edge of a complete graph red or blue. Five vertices can avoid a monochromatic triangle. Six force one. A [later Lean proof](examples/verification/formal/RamseyLarge.lean) imports that threshold and proves the criterion for every graph size. The [reuse test](tests/check_math_consumer.py) withdraws the imported proof. A second proof still supports the threshold, but the later argument needs a fresh check against the proof it will actually use.
+
+### What ships here
+
+NyeStack includes the research guides, [proof planner](skills/plan-proof-reductions/references/plan.md), and [replay examples](examples/verification/README.md#reuse-across-tasks). The [project evidence store](skills/engineering-mode/references/knowledge.md) tracks claims, alternative proofs, and dependencies. A project can replay the evidence, [bind it to the exact file and intended use](skills/engineering-mode/references/knowledge.md#bind-an-output-to-a-consumer), and trace which decisions a withdrawal affects.
+
+The owner configures the private Atlas separately. Installation grants no access to research data. A search hit grants no permission to transfer evidence. Each receiving project decides what it can rely on.
+
+## Working with agents
+
+You set the direction, decide what would count as success, and judge whether the assumptions make sense. Agents can explore alternatives, implement them, and challenge each other’s results. A verifier checks a specific claim within its stated scope.
+
+After [installing](#install), start with one agent. In Codex use `$engineering-mode`. In Claude Code use `/engineering-mode`. For a single decision, call the specialist directly.
 
 ```text
 $engineering-mode Add CSV export to the dashboard. Download the file
-from the page and check that it contains the rows shown by the current filter.
+through the UI and compare its rows with the active filter.
+
+$engineering-mode Can this measurement distinguish the two states?
+Search prior results, give me the strongest counterexample you can find,
+and separate what we can prove from what needs an experiment.
+
+$architect-systems Search and index rebuilds share a worker pool.
+Trace both jobs and tell me where requests would queue if we split them.
+Review only.
 ```
 
-`engineering-mode` picks the skills that fit the job. When you already know what you need, you can go straight to a specialist. For example, ask `$verify-journey` to check an export someone has already built.
-
-## Make a result reusable
-
-An agent can prove a capacity rule in Lean, then another can import that exact theorem to prove a batch operation. A third can check whether the shipped adapter behaves as the proof assumes. Keep the counterexample that fails at exact capacity alongside the successful proof. Changing the adapter reopens the implementation check even if the theorem still holds.
-
-Use the [evidence store](skills/engineering-mode/references/knowledge.md) to save the claim, assumptions, bytes and independent replay. [Inspect your actual project](skills/engineering-mode/references/project-adoption.md) to see uncovered changes and enforce checks at the private artifact registry. [Run the examples](examples/verification/README.md) to see the difference between a theorem, a checked instance, an observation and a signed judgment. Every skill has an output contract. Any claim outside its checked scope stays open.
-
-## Use one Codex agent across projects
-
-After installing the library, preview the [personal instructions](docs/required-skills.md). Use the following commands to manage Codex alone. Review the preview before applying. Start a fresh session afterward.
+For mixed requests, the [planner](skills/engineering-mode/references/decision-routing.md) suggests guides. The agent checks the facts before choosing. For example, reusing cached features in a historical forecast requires checking what was knowable at prediction time before checking the cache.
 
 ```sh
-scripts="$HOME/.agents/skills/engineering-mode/scripts"
-python3 -IB "$scripts/adopt.py" preview --personal --codex-only
-python3 -IB "$scripts/adopt.py" apply --personal --codex-only
-python3 -IB "$scripts/adopt.py" check --personal --codex-only
-python3 -IB "$scripts/route.py" catalog
+python3 -IB skills/engineering-mode/scripts/route.py plan \
+  --query "Can we reuse cached training features for a historical forecast?"
+python3 -IB skills/engineering-mode/scripts/route.py plan \
+  --fact historical-prediction --fact derived-claim --json
 ```
 
-Ask a normal question like “Could an older app still open these exports?” The [single-agent walkthrough](skills/engineering-mode/references/decision-routing.md#one-codex-agent) shows how to go from a suggestion to a full procedure, use the bundled checkers and tell when a claim must stay open. For a long investigation, [save the next check and track its inputs](skills/engineering-mode/references/route-sessions.md#resume-one-agents-work). Use the [48-case diagnostic](skills/qualify-agent-workflows/references/live-qualification.md#single-agent-diagnostic) to test one Codex configuration at a time.
+### Running an agent fleet
 
-## Let the agent discover the right skills
+[Split independent tasks](skills/coordinate-workers/SKILL.md) when they have clear inputs and checks. Give each worker a scope, a budget, and an expected result. Reserve time for independent review. One integration owner checks the combined outcome and accounts for failed or interrupted work.
 
-Adopt the [shared project or personal instructions](docs/required-skills.md) to use ordinary requests. Ask “Which build should we keep based on these timings?” and the agent can go straight to `measure-performance`. If the question is how many requests the current service can sustain, use `map-service-capacity`. If you need to decide whether search and index rebuilds should share a worker pool, use `architect-systems`. To check whether a rebuild can overwrite newer data, use `engineer-databases`. If users are already exposed and the decision is whether to expand the rollout, use `evaluate-canary`. Proofreading a sentence about throughput needs none of these.
+A [session](skills/engineering-mode/references/route-sessions.md) tracks assignments, dependencies, and the next check. The [launcher](docs/required-skills.md#at-worker-dispatch) can supply required guides and record delivery. Review what the worker actually did separately. The [fleet guide](docs/fleet-guide.md) follows a search service through design, testing, rollout, and recovery.
 
-For a product experience, try “Make it easier to compare three takes without losing my place in the editor.” `design-user-experience` works from the task, content and character of the product. It might keep the three frames and their timings in view while moving production notes into details. Ask it to inspect the result with a long title and return from details using only the keyboard. For a direct request, use `$design-user-experience` in Codex or `/design-user-experience` in Claude Code.
+Before increasing autonomy, [compare agents on the same tasks](tests/routing/README.md#qualify-a-routing-change). Track missed assignments, retries, incorrect approvals, and results that still require human judgment. The [live qualification suite](skills/qualify-agent-workflows/references/live-qualification.md) requires an explicit run. The repository tests use offline fixtures.
 
-The agent checks again after reading the files. A lost acknowledgment and an outdated merge check in the same report call for two decisions. The [specialist index](skills/engineering-mode/references/skill-routes.json) describes the evidence each needs. For managed workers, the [launcher](docs/required-skills.md#at-worker-dispatch) supplies required guides with the assignment. Use [routing tests](tests/routing/README.md) to see what the client listed, which guides the agent actually read in time, and whether it reached the right conclusion.
-
-NyeStack's protected `main` separately checks the required evidence on the actual combined revision. Other repositories need to adopt their own policy and merge checks. To enable the personal instructions after a global install, run:
-
-```sh
-adopt="$HOME/.agents/skills/engineering-mode/scripts/adopt.py"
-python3 "$adopt" preview --personal
-python3 "$adopt" apply --personal
-python3 "$adopt" check --personal
-```
-
-Repeat these steps after upgrading an existing instruction block. For project adoption use `--root .` in that project. Start a fresh session to test the result.
-
-### Connect formal results across projects
-
-The [Research Atlas procedure](skills/engineering-mode/references/knowledge.md#connect-formal-work-to-the-private-research-atlas) covers computational and scientific research across clients, including all formalizations. Keep machine-readable, reproducible evidence. Consult prior results, check compatibility in the consuming project and register new outcomes with evidence. Configure a private owner-controlled Atlas separately. Personal adoption installs the rule. It does not provision a database, copy private research or grant permission to rely on a discovered record.
-
-### Find the right guides for a mixed request
-
-The [decision planner](skills/engineering-mode/references/decision-routing.md) can explain which guides are required and suggest others to inspect. Each suggestion gives a reason to consider it and a nearby case that belongs elsewhere. Confirm the facts before assigning work.
-
-```sh
-router="$HOME/.agents/skills/engineering-mode/scripts/route.py"
-python3 -IB "$router" plan --query "Can we reuse cached training features for a historical forecast?"
-python3 -IB "$router" plan --fact historical-prediction --fact derived-claim --json
-```
-
-The second command puts the prediction cutoff check before the cache check. Adding a measurement or release decision requires separate evidence. See [worker dispatch](docs/required-skills.md#at-worker-dispatch) for handing off a confirmed plan.
-
-### Resume work across agents
-
-A [routing session](skills/engineering-mode/references/route-sessions.md) tracks the decisions that still need work, who owns each one and what a reviewer observed. After a worker stops, the controller can revoke the assignment, reopen dependent decisions and retain unrelated reviews. Refresh the session on new facts or a change of stage. Check the combined candidate independently before accepting it.
-
-### Qualify a routing change
-
-Run `python3 -IB tests/routing/evaluate.py coverage` to find specialists missing from the public exercises. The [ordered trials](tests/routing/README.md#qualify-a-routing-change) check who used which guide, what was known at the time and what the worker actually decided. The forecast exercise pairs identical engineering results with two different information cutoffs. The [paired ledger](skills/qualify-agent-workflows/references/trial-accounting.md#compare-ordered-trials) preserves earlier failures and unattempted assignments. Public fixtures exercise the grader. Use unseen cases in fresh sessions for a delegation decision.
-
-### Run a live qualification
-
-The [live qualification suite](skills/qualify-agent-workflows/references/live-qualification.md) runs fresh, restricted Codex and Claude Code workers on the same synthetic decisions. It observes which full guides arrived before the first check, scores intermediate work and final answers separately, and retains interrupted and unattempted work. The named diagnostic stays separate from natural discovery. The repository tests use offline fixtures. Starting live workers requires an explicit run.
-
-## Coordinate a shared change
-
-Suppose two agents change a queue event from cents to dollars. The new writer and reader agree. A rollback reader still expects cents and defaults to zero. Testing only the newest pair would miss a lost payment amount.
-
-1. Agree on the field and units using `design-interface`. Use `assess-impact` to list which writers, queued records and rollback readers can meet.
-2. With `coordinate-workers`, give each worker its own scope, checks and share of any common budget. Reserve enough to check the combined result. Open a neighboring guide when its decision arises.
-3. Give one integration owner the shared promise. With `compose-guarantees`, replay an order for 12.34 through every supported path and verify that the recipient sees 1,234 cents exactly once. Include a legitimate zero. A missing reader check stays open.
-4. Carry outstanding obligations into [the handoff](docs/required-skills.md#carry-the-assignment-through-acceptance). Check the combined revision with `gate-integration`. A guide delivery receipt identifies what the worker received. The recipient readback establishes what happened.
-
-The [cross-skill audit](docs/stack-audit.md) records the reproduced failures, scope and regression checks.
-
-## Give workers a fix at the point of failure
-
-For changed shipped source, use [enforce-lint-rules](skills/enforce-lint-rules/SKILL.md) and run the repository's applicable checks as you edit. If every author needs the same warning, turn the checkable part into a rule. Its error should identify the rule and location, explain what could break, suggest a safe fix and show how to rerun it. Verify that it rejects the defect and permits a legitimate neighbor, then require it on the combined revision. Move longer design rationale to decision records or developer docs. Preserve legal notices, directives and required API documentation. See the [working command and migration instructions](docs/required-skills.md#run-actionable-source-checks-while-editing).
-
-## Verify the code agents will ship
-
-Start with one promise a caller can observe. For a CSV export, drive the real Download command and independently compare the resulting rows with the selected filter. Challenge the observer with an empty file accompanied by a success message, and a correct export whose columns appear in another permitted order. [Verify a journey](skills/verify-journey/SKILL.md) shows how to record the entry point, expected effect, and ways the check can be fooled.
-
-| When the change affects | Required evidence to configure for that promise |
-|---|---|
-| Ownership, ordering or retries | A [protocol model](skills/verify-protocol/SKILL.md) for the forbidden history and a replay against the actual adapter. Record model bounds and fairness assumptions. |
-| A critical decision with a mathematical specification | A [checked theorem](skills/verify-contracts/SKILL.md), its assumptions, and evidence connecting the checked function to the one that ships. |
-| Two changes that can interact | A fresh [integration decision](skills/gate-integration/SKILL.md) on the combined code **and** current check list. Adding an obligation invalidates the old decision even on identical code. |
-| An artifact or live cohort | [Release qualification](skills/qualify-release/SKILL.md) for the exact bytes. Use authorized runtime observation for environmental assumptions, with a response when the signal is missing. |
-
-**Use the installed gate.** `engineering-mode` includes a [verification planner and receipt checker](skills/engineering-mode/references/verification-gate.md). An enrolled repository commits a trusted guarantee manifest. The controller supplies the exact base, head, candidate, target and current assignment. It can add an obligation even when the file paths did not change. The gate reports which skills and checks apply and holds missing, failed, unknown or stale evidence. The controller must independently obtain the observations. A worker's self-issued JSON cannot establish who ran a check. A global install makes the tool available. Each repository controls its merge and release enforcement.
-
-```sh
-gate="$HOME/.agents/skills/engineering-mode/scripts/verification_gate.py"
-python3 -I -B "$gate" plan --help
-python3 -I -B "$gate" verify --help
-```
-
-**Try it after installing.** The [settings quickstart](skills/engineering-mode/references/verification-quickstart.md) runs from any directory with Git and Python 3.10+. It creates a temporary repository and shows three decisions. Missing evidence holds the change. An independent readback earns a pass. Adding a required check on the same commit makes the old result stale.
-
-```sh
-python3 -I -B "$HOME/.agents/skills/engineering-mode/scripts/try_gate.py"
-```
-
-**Try three changes together.** With both `engineering-mode` and `compose-guarantees` installed, [check a startup dependency cycle](skills/engineering-mode/references/verification-gate.md#try-a-combined-change). Every pair of edits permits startup. The three edits together leave every service waiting.
-
-```sh
-python3 -I -B "$HOME/.agents/skills/engineering-mode/scripts/try_composition.py"
-```
-
-**Try the ten systems checks.** Each [specialist](#check-low-level-behavior) includes an executable example with a correct and a defective observation. The installed rehearsal checks both outcomes. To use these checks on your code, follow the [systems enrollment guide](skills/compose-guarantees/references/systems.md) and connect an independent observer.
-
-```sh
-python3 -IB "$HOME/.agents/skills/engineering-mode/scripts/try_specialists.py"
-python3 -IB "$HOME/.agents/skills/engineering-mode/scripts/try_specialists.py" design-algorithms --inputs
-```
-
-**Check a refreshed dataset.** A clean rebuild can agree with an incremental view when both missed the same correction. Use the [combined check](skills/compose-guarantees/references/systems.md#check-a-derived-view) to reconcile one observed feed against the original inventory and check its publications.
-
-```sh
-python3 -IB "$HOME/.agents/skills/engineering-mode/scripts/try_specialists.py" derived-view --inputs
-```
-
-**Try it in this repository.** From a clean Git checkout of NyeStack, run the command below with Python 3.10+ and Git. It exercises the real CLI against a faulty committed change, a local repair, the submitted repair and stale evidence. The same suite runs the model, storage, scheduling and packaging exercises. Hosted Linux additionally runs the [pinned Lean and TLC checks](examples/verification/formal/README.md) and compares 104 cases from the actual Python decision with Lean. Duplicate and extra receipts are two documented cases where the production gate is stricter.
-
-```sh
-python3 -B examples/verification/verify.py
-```
-
-When adding a skill or resource, follow the [capability contribution procedure](docs/capabilities.md). It defines the consumer, the evidence and a control that must fail before a new output can be trusted. [Target replay](docs/target-replay.md) covers named compiled declarations and bounded model outcomes.
-
-NyeStack's [enrolled guarantees](.nyestack/guarantees.json) cover Python diagnostics and [source coverage](.nyestack/contracts.json). On a matching change, the protected job inspects the combined tree with code from the trusted base. It checks the full Python inventory in `skills/` and `examples/`, its total byte budget and the policy assignments for shipped files. An unclassified format blocks the merge. The package and formal jobs run candidate content with read-only permissions. Other repositories can use the same [adoption guide](docs/required-skills.md#enroll-a-verifiable-promise).
-
-The [verification design and runnable evidence](examples/verification/README.md) cover shared work, stale decisions, and capacity limits. The distributed scheduler and rollout service remain designs. The [Rosalind comparison](docs/rosalind-pilot.md) reports what two stack versions actually achieved on the same six handoffs.
-
-The design history includes [fleet skill selection](docs/history/fleet-strategy.md), [routing and adoption](docs/history/skill-routing-proposal.md), and the [initial verification proposal](docs/history/verification-design.md). Their observations apply to the linked historical revisions.
+For a longer project, see [how to measure accepted work](docs/agent-throughput.md), the [Rosalind pilot](docs/rosalind-pilot.md), and the [design for distributed scheduling and rollout](examples/verification/DESIGN.md). You supply the agent runtime and decide which tools and environments it can access.
 
 ## Install
 
-The skills CLI requires Node.js 22.20 or later and Git. Choose a personal install to use NyeStack across projects, or a project install to share a reproducible selection with a team.
+The skills CLI requires Node.js 22.20 or later and Git. Choose a global install for personal use or a project install for a team. To install the revision you’re reading from a local NyeStack checkout, replace `logannye/nyestack` with its absolute path. The GitHub commands use the default branch.
 
 ### Install globally for Codex and Claude Code
 
-Run this once to install all 213 skills for both agents. Rerun it to update the collection from GitHub.
-
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --global --agent codex claude-code --skill '*' --yes
-```
-
-List each global installation with the same CLI. Other personal skills can also appear in these lists.
-
-```sh
 npx --yes skills@1.10.0 list --global --agent codex
 npx --yes skills@1.10.0 list --global --agent claude-code
 ```
 
-Start a **new chat** to load the updated catalog. In Codex, type `$` and search for `qualify-agent-workflows`. In Claude Code, type `/partition-failures` to find the new command. If a client shows an older version, check for a project-local or manually installed copy with the same name before replacing it.
+Start a **new chat** and look for `$engineering-mode` in Codex or `/engineering-mode` in Claude Code. If an older version appears, check for overlapping project and personal copies.
 
 ### Install in one project
 
-From the project root, install for the agents your team uses. To install fewer skills, replace `'*'` with names such as `verify-journey verify-contracts`. To use just one agent, pass only its identifier after `--agent`.
+From your project root, omit `--global`. You can select one client after `--agent` or replace `'*'` with skill names such as `verify-journey verify-contracts`.
 
 ```sh
 npx --yes skills@1.10.0 add logannye/nyestack --agent codex claude-code --skill '*' --yes
@@ -184,112 +165,30 @@ npx --yes skills@1.10.0 list --agent codex
 npx --yes skills@1.10.0 list --agent claude-code
 ```
 
-For a reproducible project install, commit the generated `skills-lock.json`. In a fresh checkout, restore the locked versions with the same CLI.
+For a GitHub install, commit the generated `skills-lock.json`. Restore the locked versions in a fresh checkout with `npx --yes skills@1.10.0 install --agent codex claude-code --frozen-lockfile`. See the [skills CLI](https://github.com/vercel-labs/skills) and [Agent Skills specification](https://agentskills.io/specification).
+
+### Make the workflow the default
+
+After a global install, preview the [shared instructions](docs/required-skills.md). Review the proposed changes before applying them. Add `--codex-only` to each command for Codex alone, or replace `--personal` with `--root .` to manage a project. Repeat after upgrades and start a fresh session.
 
 ```sh
-npx --yes skills@1.10.0 install --agent codex claude-code --frozen-lockfile
+adopt="$HOME/.agents/skills/engineering-mode/scripts/adopt.py"
+python3 -IB "$adopt" preview --personal
+python3 -IB "$adopt" apply --personal
+python3 -IB "$adopt" check --personal
 ```
 
-To preview the repository before installing, run `npx --yes skills@1.10.0 add logannye/nyestack --list`. Each skill is also available as a standalone directory under `skills/`. [Skills CLI documentation](https://github.com/vercel-labs/skills) · [Agent Skills specification](https://agentskills.io/specification)
-
-## Use
-
-Open the target project in your agent. The examples below use Codex’s `$skill-name` syntax. In Claude Code, invoke the same skills as `/skill-name`. Include the outcome you want and any boundary that matters, such as “review only” or “stop before deployment.”
-
-```text
-$engineering-mode Add CSV import to the admin API. Design the interface,
-implement it, and verify a complete import through the public API.
-
-$coordinate-workers Split the export change across the API and UI.
-Give one worker ownership of the integrated acceptance run.
-
-$architect-systems Our search and rebuild jobs share workers and one storage
-writer. Should we separate them? Trace both paths, explain where the work
-would queue after the change and propose the smallest test that could
-change your recommendation. Review only.
-
-$engineer-databases Our importer is backfilling prices while users edit them.
-Trace both writers. Show how a stale batch could overwrite a newer price
-and how to prevent that. Use synthetic rows only.
-
-$design-rust-systems Should our import worker decode batches in Rust?
-Compare it with improving the current implementation. Estimate the CPU and
-memory budget, preserve error behavior, and propose a production acceptance test.
-
-$engineering-mode Design a Jev workflow that matches a library request to
-an archive entry. Allow an unmatched request, keep permissions in code,
-and show how we would evaluate costly misroutes before enabling it.
-
-$compose-guarantees Three services each start once their dependencies are
-ready. Check the combined startup configuration, show how it can stall
-and give each owner a contract that prevents the stall.
-
-$verify-contracts Verify that retrying a completed import with the same key
-cannot create another batch. Distinguish proved behavior from test coverage.
-
-$gate-integration Check the combined client and server changes. Can a client
-still retry after the server has forgotten the idempotency key?
-
-$enforce-lint-rules Review our import worker. We keep reminding authors
-that a bare exception handler can swallow an interruption. Show me the failing
-and allowed cases, the diagnostic a worker sees, and the command it can rerun.
-
-$audit-assessment-blueprints Check our support-agent release benchmark.
-Do the cases we actually run cover multilingual cancellations as intended?
-
-$recover-disk-space The build reported “No space left on device.” Check whether
-recent Cargo outputs or downloads account for it, reclaim released artifacts
-on the affected volume, and tell me how much space the next attempt will have.
-
-$founder-brief Summarize the API and UI workstreams. Identify any decision
-they need from me, the options, and which releases those options affect.
-```
-
-Each skill is a Markdown instruction file. Your agent supplies the execution tools and uses the target repository’s commands and permissions. A proof needs a stated property, an appropriate verifier, and evidence linking it to the code. A release needs evidence for the integration revision and the release stage you asked about.
-
-If you're starting a high-stakes feature, try `map-guarantees` first. Say what a customer should always be able to count on and find the code paths that could break that promise. When two agents change those paths, use `check-refinement` to see whether their versions still work together. Use [compose-guarantees](skills/compose-guarantees/references/contracts.md) when the product depends on several local promises holding together. At release time, `qualify-release` helps you answer a different question. Does the evidence still apply to the exact package and configuration you're about to ship?
-
-For teams increasing agent concurrency, the [agent throughput guide](docs/agent-throughput.md) explains the Grok Bot practices, shows how to apply them to one feature, and gives a pilot for measuring first-pass acceptance and escaped defects.
-
-## Try a bounded comparison
-
-```text
-$measure-performance We have two tuning attempts and one confirmation run.
-Check completed requests at the same load and keep peak memory under 512 MiB.
-Keep the original build for comparison. Stop if the harness misses a known slowdown.
-
-$prevent-recurrence Review the last 20 fixes in the import service.
-Which promises failed more than once? Count separate incidents, find the example
-people copied and recommend a check that still lets legitimate migrations through.
-Review only.
-```
-
-When you change a guide, use the [native routing exercises](tests/routing/README.md) to check which skills an agent opened before each decision. Score the answer separately. The [paired trial command](skills/qualify-agent-workflows/references/trial-accounting.md#compare-a-changed-skill-on-the-same-tasks) keeps missed assignments, retries and incorrect approvals visible across revisions.
-
-## Running an agent fleet
-
-Start with one recurring job you already supervise. Ask what the next worker can do unaided, which result the consumer can verify, and what still needs your decision.
-
-```text
-$qualify-agent-workflows Evaluate our skill-distribution workflow. Use the native
-client inventories as the acceptance check. Include a successful installer run
-with a missing client entry and a legitimate alternate install layout. Keep
-publishing disabled. Tell me which tasks still need supervision.
-
-$allocate-work We have four candidate improvements, two writers, and one hour
-of review this week. Select the outcomes we can finish and explain what can wait.
-
-$partition-failures Several workers are debugging the same end-to-end failure.
-Use the last known-good build to find separately reproducible faults. Keep an
-interacting pair with one owner and rerun the combined case.
-
-$evaluate-canary Compare the candidate with the concurrent control for large
-accounts. Recommend whether to expand, hold, or recover. Analysis only.
-```
-
-The [fleet guide](docs/fleet-guide.md) follows a search service from a disputed requirement through isolated workspaces, capacity testing, canary evaluation and recovery. Each skill also works on its own. Installing a skill grants no access to a repository, cloud account, or production system.
+Adoption installs instructions. Each repository sets up its own [required checks](docs/required-skills.md#enroll-a-verifiable-promise). For NyeStack contributions, see [capability coverage](docs/capabilities.md), [target replay](docs/target-replay.md), and [PR handoff](docs/required-skills.md#handoff-for-a-nyestack-pr).
 
 ## Skill directory
+
+| Area | Jump to a family |
+|---|---|
+| Software | [Design](#design-the-change) · [Implementation](#build-and-integrate) · [Systems](#check-low-level-behavior) · [Verification](#carry-a-guarantee-from-design-into-production) · [Operations](#operate-a-production-service) |
+| Teams | [Delegation](#choose-and-delegate-work) · [Review](#verify-and-review) · [Maintenance](#maintain-the-product-and-the-team) |
+| Research | [Studies](#conduct-scientific-research) · [Machine learning](#investigate-machine-learning-results) · [Scientific verification](#verify-a-scientific-result) · [Publication](#review-and-publish-research) |
+| Formal work | [Mathematics](#work-on-a-mathematical-problem) · [Computer science](#theoretical-computer-science) · [Physics](#physics-research) · [Physical theories](#formalize-a-physical-theory) |
+| Models and applications | [Control](#study-feedback-and-regulation) · [Collective dynamics](#study-interacting-systems) · [System One](#build-with-system-one-models) · [3D](#draw-render-and-interact-with-a-model) · [Assessments](#build-assessments-benchmarks-and-simulations) |
 
 ### Design the change
 

@@ -7,7 +7,7 @@ description: Route multi-stage engineering work or an unclear decision. Reassess
 
 Identify the outcome, authority, revision and evidence needed. Follow project ownership, build, test and release rules. For one clear decision go directly to the specialist. Use this router for multi-stage work or uncertainty.
 
-**Consult the private Research Atlas.** For all NyeStack computational and scientific research, every coordinator and worker must look for relevant prior results, methods and counterexamples. Make substantive findings machine-readable and reproducible. For this research, including every formalization, Lean change and verification, follow the [standing Atlas procedure](references/knowledge.md#connect-formal-work-to-the-private-research-atlas). Search before designing, check compatibility in the recipient environment, then contribute the results and verify readback. Hold unsupported reuse and record blocked contributions locally when authorized.
+**Consult the private Research Atlas.** For all NyeStack computational and scientific research, every coordinator and worker must look for relevant prior results, methods and counterexamples. Make substantive findings machine-readable and reproducible. For this research, including every formalization, Lean change and verification, follow the [standing Atlas procedure](references/knowledge.md#connect-formal-work-to-the-private-research-atlas). Search before designing, check compatibility in the recipient environment, then contribute the results and verify readback. Where available, [trace dependencies, inspect open premises and check the recorded use](references/discovery.md). Hold unsupported reuse and record blocked contributions locally when authorized.
 
 ## Start in any project
 
