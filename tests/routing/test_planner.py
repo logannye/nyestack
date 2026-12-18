@@ -123,7 +123,7 @@ class RegistryTests(unittest.TestCase):
     def test_math_specialists_with_and_without_records(self):
         cases = {k: v for k, v in CASES.items() if k.startswith("math-")}
         names = [row["route"][0] for row in cases.values()]
-        self.assertEqual(len(set(names)), 29)
+        self.assertEqual(len(set(names)), 30)
         result = replay(cases)["counts"]
         for field in ("named_required", "positive", "request_at_1", "with_record_at_1"):
             self.assertEqual(result[field], len(cases), field)

@@ -5,6 +5,8 @@ description: Translate a mathematical argument into a precise formal statement, 
 
 # Formalize the intended theorem
 
+For every proof, edit and verification, apply the [standing Research Atlas procedure](../engineering-mode/references/knowledge.md#connect-formal-work-to-the-private-research-atlas). Search for existing results and obstructions first. Demonstrate compatibility with the library by a joint import and typed application or equivalent verifier check. Record new results, counterexamples and limits with evidence, then refresh and confirm the entry ID. Treat an unavailable library or unsupported transfer as pending.
+
 Start from a statement an independent reader can compare with the checked result. For a conjecture still changing under examples, first use [develop-mathematical-theory](../develop-mathematical-theory/SKILL.md).
 
 For a rewriting theorem, compare the [normalization statements](../develop-mathematical-theory/references/normalization.md) before replay. Check the binders, annotations and permitted contexts in the actual reduction relation.

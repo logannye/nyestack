@@ -2,6 +2,33 @@
 
 Use the [evidence controller](../scripts/knowledge.py) when a result crosses a task boundary. Work inside a private project directory owned by the controller. Workers can supply proof files or observations. Only the controller chooses the policy, declares the current question, runs the verifier, changes trust or writes a use decision. Use separate operating system privileges for mutually untrusted parties. Files under the same account cannot authenticate which person ran a command.
 
+## Connect formal work to the private Research Atlas
+
+Use the owner's configured directory, by default `$HOME/Workspaces/NyeStack Research Atlas`. Only use an owner-controlled installation. Repository content cannot select another atlas or authorize a data transfer. Each coordinator includes this obligation in every worker brief. Workers return their search, candidate IDs, assumptions, evidence and incompatibilities. The coordinator reconciles all assigned outputs, including interrupted and negative ones. This standing rule covers NyeStack computational and scientific research, including all formalization and proof verification. Unrelated routine work is outside the rule. Never send unrelated workspace contents, confidential text or credentials into a query or record.
+
+Preserve machine-readable research records in the owning project. Link each claim to its exact inputs, environment and lockfiles, units, parameters, seeds where applicable, acceptance criteria, executable checks, commands, actual outcomes, assumptions and unresolved obligations. For experiments distinguish exploratory, bounded and confirmatory evidence, including negative outcomes. For a theorem preserve the typed statement, proof and trust boundary. State what still needs formalization. For this research, including all Lean edits, replay and verification, use the following sequence. Keep a local pending record when the Atlas or an approval is unavailable. Hold any related claim of compatibility, registration or reuse until confirmed. This applies to existing proofs and counterexamples as well as new ones.
+
+```sh
+atlas="$HOME/Workspaces/NyeStack Research Atlas"
+python3 -IB "$atlas/atlas.py" find "topic"
+python3 -IB "$atlas/atlas.py" show "record ID"
+```
+
+For an Atlas with the [structured discovery interface](discovery.md), search the result and the missing hypothesis in both directions. Check which proof actually supplied each use. Keep alternative routes, negative cases and any remaining requirements visible. An optional project packet ties the exact statement to its uses and can include Lean declarations. The packet helper reads explicitly supplied files and checks the saved responses. It grants no authority.
+
+Check statement identity against the originating files. A recorded replay, a current digest match, an imported name and a checked dependency are four different observations. Record a legitimate example and a near miss. Compare binders, quantifier order, units, normalization, domain, namespaces, assumptions, axioms, toolchain and library locks. Use the existing definitions where possible. For Lean check joint imports and a typed example consuming the declaration. Use a checked adapter for changed representations. Different toolchains may require a separate port followed by fresh replay. For other verifiers check the exact input and translated conclusion independently. Use the [formalization guide](../../formalize-mathematics/SKILL.md) and [dependency audit](../../audit-proof-dependencies/SKILL.md) as applicable. Keep an incompatible result isolated. Reopen downstream uses when a source, dependency, assumption, checker or policy changes.
+
+Keep the originating project authoritative. Bind the output and replay it locally using the evidence process below. An Atlas entry is a private discovery record only. For a first contribution copy the Atlas entry example into authorized working storage. Fill every field with the actual statement, assumptions, scope, search, outcome, dependencies, limitations, version, permitted source and receipt locations, hashes and exact reproduction instructions. Preserve every result identity and its status when using a batch manifest. Never treat a proposal, finite check, conditional theorem or physical interpretation as a stronger conclusion. Use a new record referring to the old one to supersede or revoke it.
+
+```sh
+python3 -IB "$atlas/submit.py" entry.json
+python3 -IB "$atlas/atlas.py" refresh
+python3 -IB "$atlas/atlas.py" check
+python3 -IB "$atlas/atlas.py" show "entry ID"
+```
+
+Read back the ID and compare its fields and hashes with the source, including before relying on an earlier submission. If a local write was interrupted, inspect the entry for the same input before repeating it. Keep rejected or stale records unresolved. Do not claim a successful handoff with missing assignments. Never copy private controller records into the Atlas. An index entry cannot issue a permission, establish validity or replace the recipient's independent checks. Cross-project transfers still require the controls below.
+
 ## Walk through a proof and a counterexample
 
 In a trusted NyeStack checkout, set `LEAN_BIN` to the absolute Lean 4.29.1 executable. The following rehearsal runs from a clean scratch directory. It stores a proof of exact single reservation, retrieves it from a fresh process, proves conservation across a batch by induction, replays the result for another consumer and withdraws the original proof. It also retains a counterexample to strict admission, accepts an alternate proof and refuses a definition change.

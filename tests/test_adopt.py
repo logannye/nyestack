@@ -133,6 +133,18 @@ class AdoptionTests(unittest.TestCase):
                 self.assertFalse(self.a.exists())
                 self.c.unlink()
 
+    def test_research_rule_reaches_both_clients_and_project(self):
+        """Installation must preserve the scope and both directions of the research workflow."""
+        self.cli("apply", personal=True)
+        self.cli("apply")
+        for path in (self.home / ".codex/AGENTS.md", self.home / ".claude/CLAUDE.md", self.a):
+            text = path.read_text()
+            for term in ("computational and scientific research", "Unrelated routine work",
+                         "machine-readable", "atlas.py", "typed application", "entry IDs",
+                         "pending record", "Supersede or withdraw"):
+                self.assertIn(term, text, f"{path} omits {term}. Restore the research rule and rerun adoption.")
+        self.assertIn("@AGENTS.md", self.c.read_text())
+
     def test_personal_defaults_and_custom_homes(self):
         """Personal mode writes independent local rules, leaving project files and unrelated instructions alone."""
         codex, claude = self.home / ".codex", self.home / ".claude"

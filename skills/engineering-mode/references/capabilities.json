@@ -688,6 +688,14 @@
       "reject": "A valid response is bound to the wrong evidence version. Hold when tool success is treated as correctness or as an execution grant.",
       "subject": "Frozen population and cutoff, decision quality and review workload with denominators, and a promotion or hold decision."
     },
+    "explain-proofs": {
+      "accept": "Identify a prime factor outside the list even when the constructed integer is composite.",
+      "assumptions": "One pinned text and a reader who checks the cited passages and exceptional cases.",
+      "consumer": "Readers reconstructing a proof and assessing which insights follow.",
+      "invalidate_on": "A different edition, hypothesis or inference changes the proposed explanation.",
+      "reject": "Claim that the construction is always prime or treat an import as a verified inference.",
+      "subject": "An explanation of a particular argument with its mathematical scope and a separating example."
+    },
     "formalize-mathematical-physics": {
       "accept": "A verified common realization or explicit conditional theorem",
       "assumptions": "Dictionary from physical quantity to formal object, domain and joint assumptions. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
@@ -2224,6 +2232,7 @@
     "skills/engineering-mode/references/cybernetics.md": "reference",
     "skills/engineering-mode/references/decision-registry.json": "policy",
     "skills/engineering-mode/references/decision-routing.md": "reference",
+    "skills/engineering-mode/references/discovery.md": "reference",
     "skills/engineering-mode/references/formal-physics.md": "reference",
     "skills/engineering-mode/references/formal-targets.json": "policy",
     "skills/engineering-mode/references/instance-controls.json": "policy",
@@ -2268,6 +2277,7 @@
     "skills/engineering-mode/scripts/project_events.py": "controller",
     "skills/engineering-mode/scripts/project_inventory.py": "checker",
     "skills/engineering-mode/scripts/registry.py": "generator",
+    "skills/engineering-mode/scripts/research.py": "tool",
     "skills/engineering-mode/scripts/reservations.py": "tool",
     "skills/engineering-mode/scripts/resilience.py": "helper",
     "skills/engineering-mode/scripts/route.py": "controller",
@@ -2301,6 +2311,9 @@
     "skills/evaluate-sequential-decisions/scripts/example.py": "example",
     "skills/evaluate-system-one-decisions/SKILL.md": "guide",
     "skills/evaluate-system-one-decisions/scripts/score_binary.py": "tool",
+    "skills/explain-proofs/SKILL.md": "guide",
+    "skills/explain-proofs/references/locate.md": "reference",
+    "skills/explain-proofs/scripts/locate.py": "tool",
     "skills/formalize-mathematical-physics/SKILL.md": "guide",
     "skills/formalize-mathematics/SKILL.md": "guide",
     "skills/formalize-mathematics/examples/evidence.json": "evidence",
@@ -3172,6 +3185,12 @@
       "output": "evaluate-system-one-decisions.v1",
       "owner": "Operations and applications maintainers",
       "profile": "specialist-tool"
+    },
+    "explain-proofs": {
+      "consumes": [],
+      "output": "explain-proofs.v1",
+      "owner": "Mathematical research and proof methods maintainers",
+      "profile": "review"
     },
     "formalize-mathematical-physics": {
       "consumes": [],
