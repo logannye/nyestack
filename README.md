@@ -4,9 +4,9 @@
 
 [Install](#install) · [Try it](#try-it) · [Engineering](#verifiable-coding-and-systems-engineering) · [Research Atlas](#how-discovery-compounds) · [Working with agents](#working-with-agents) · [Skill directory](#skill-directory)
 
-I’m Logan Nye. I built NyeStack so one person can direct a team of agents. When the agents finish, I want to know **how they checked their work** and **what the next team can build on**.
+Hi! I’m Logan Nye. I built NyeStack so one person can direct a team of agents to perform machine-verifiable work. When the agents finish, I want to know **how they checked their work** and that I can trust **what the next team can build on**.
 
-NyeStack is a collection of 213 skills for Codex and Claude Code. Each skill is a Markdown guide, often with executable checks and worked examples. One agent can use a skill directly. A team can divide a problem, work in parallel, and check that the pieces fit.
+NyeStack is a collection of hundreds of agent skills for Codex and Claude Code. Each skill is a Markdown guide, often with executable checks and worked examples. One agent can use a skill directly. A team can divide a problem, work in parallel, and check that the pieces fit.
 
 In software, agents trace a promise from the design through the code to what a user actually sees. In research, they leave behind results another investigator can check and extend. The **Research Atlas** brings those results, counterexamples, and open questions together in a private, searchable index.
 
