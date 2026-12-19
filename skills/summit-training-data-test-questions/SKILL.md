@@ -1,17 +1,23 @@
 ---
 name: summit-training-data-test-questions
-description: Design difficult AfterQuery Summit biology and medicine questions using specialist knowledge and demanding inference. Create complete items, refine contributor drafts for clarity and voice, or help with notation, difficulty returns and import checks.
+description: Design and review self-contained AfterQuery Summit biology and medicine reasoning questions. Track private submission history, analyze returns and check import packages.
 ---
 
 # Summit Training Data Test Questions
 
 Route by the requested deliverable. A request for a finished item, a full submission package, or the same completed format as last time calls for the complete item below, including when it follows brainstorming for Summit. When the contributor wants help authoring their own entry, use the contributor workflow. Check any supplied portal instructions against the [rules and review guide](references/summit-rules.md).
 
+## Apply the current rules and prior lessons
+
+Design **Reasoning only**. Include every necessary specialist fact or make it derivable from the given evidence. Citations support the science. A solver must be able to set them aside. Check the live guide for the permitted scope of assistance and any changed requirements.
+
+For every new design or substantive revision, first follow the [private review](references/review.md). Run `python3 -IB scripts/history.py lessons` and `python3 -IB scripts/history.py summary` from the skill directory. Use the closest comparable prior outcomes to choose the inference. Keep all private records outside the repository, learner inputs and submission materials. Record the predicted mistake before testing. For returns and approvals, append the actual finding to the correct version, read it back and identify the lesson for the next design. Keep notation-only and mechanical import checks read-only.
+
 ## Separate the item from the private handoff
 
 Apply this to new questions, revisions, returns, copied templates and manual entry. Write every editable field in the [contributor's voice](#preserve-the-contributors-voice). Include only the scientific item and the fields Summit requests. Keep mentions of AI, authorship labels, disclosures about drafting, style notes, solver results and review commentary out of the item. This includes copyable text, references, captions, attachments, filenames, metadata and ZIP comments. Put citations in `references`. State simulated observations and assumptions in the question. Preserve source titles, attribution, actual tools used and scientific facts.
 
-Keep an accurate account of assistance in the private conversation, outside any copyable fields or ZIP. Identify generated drafts there as **AI-authored** and internal practice as **AI-authored internal practice**. Carry the account forward through edits. Never claim the contributor wrote generated material. If the assignment requires a declaration, flag it separately for the contributor to complete truthfully. If a required disclosure belongs inside the item or the assistance exceeds the assignment's scope, explain the conflict and keep the draft for review. Do not suppress a required statement or attest on the contributor's behalf.
+Keep an accurate account of assistance in the private conversation, outside any copyable fields or ZIP. Flag any restrictions privately before submission. Carry the account forward through edits. Never claim the contributor wrote generated material. If the assignment requires a declaration, flag it separately for the contributor to complete truthfully. If a required disclosure belongs inside the item or the assistance exceeds the assignment's scope, explain the conflict and keep the draft for review. Do not suppress a required statement or attest on the contributor's behalf.
 
 ## Refine an existing draft
 
@@ -30,9 +36,7 @@ Apply this review to every new or revised question, text or image, before blinde
 
 ## Choose for difficulty before drafting
 
-For every new design and substantive redesign, including text-only items, image items and contributor brainstorming, make expected frontier difficulty the first selection criterion. Compare plausible angles within the assigned topic using the [candidate comparisons](references/author-workbench.md#compare-candidates-before-drafting). Advance an angle only when it needs **both** a documented specialist distinction that a broadly trained solver could plausibly miss **and** a demanding inference that still has to be made by someone who knows that distinction. Work on the concept before writing fields, building a figure or polishing prose. Apply this decision even when the request goes straight to a finished item.
-
-Prefer the eligible angle with the strongest reason to expect a specific, defensible-looking wrong answer on a first attempt. Explain briefly what a knowledgeable solver has to reconcile and where the tempting interpretation breaks. Treat predicted misses as hypotheses until tested under the applicable authorship rules. If no angle meets both conditions, change the underlying inference or choose another angle within scope. Target the portal's difficulty band while keeping a unique answer within reach of a specialist. For notation-only and import-only requests, preserve the contributor's content.
+For every new design, redesign and brainstorming request, compare plausible angles with the [candidate comparisons](references/author-workbench.md#compare-candidates-before-drafting). Ask **would this still be difficult if the solver had every relevant biological fact?** Supply those facts before testing. Favor original observations that force an expert to reconcile interacting mechanisms. Identify a persuasive wrong inference and the precise evidence that rules it out. Change or remove that evidence to test its role. Difficulty must survive a search for valid shortcuts. Redesign an easy inference before writing fields or making a figure.
 
 ## Create a complete item
 
@@ -40,8 +44,9 @@ Prefer the eligible angle with the strongest reason to expect a specific, defens
 2. Use the [voice review](#preserve-the-contributors-voice) for every complete item. Write one self-contained question with an explicit answer format. Choose feasible observations that distinguish two plausible biological interpretations. Identify hypothetical data and cite the peer-reviewed evidence supporting the inference.
 3. In an image item, make the decisive observation require specialist interpretation. Identify what the instrument or anatomy makes visible, which alternative fits the first reading, and which feature in the figure distinguishes it. Try solving by ordinary chart reading, pattern matching or arithmetic using only the operations named in the stem. If that recovers the key, revise the biological inference. Supply the acquisition conditions needed for a fair reading and reserve the interpretation for the solution. Create the figure, inspect its labels and units at delivery size, and check that removing it leaves the stem underdetermined.
 4. Supply the bare answer key, any accepted variants, a numbered worked solution, sources, and 3–5 distinct yes/no rubric criteria totaling 10 points. State the key in the unique highest-weight final-answer criterion. Rederive the answer from the finished stem and figure, check the rubric arithmetic, and apply the [LaTeX conventions](references/latex.md).
-5. Finish the voice review before freezing the item. Use the [blinded first-attempt checks](references/author-workbench.md#blinded-checks-for-an-ai-authored-item) before calling a question qualified. For image items, also test the identical stem without its figure. Report results and how the assignment rules apply to the text and figure in the private handoff.
+5. Finish the voice review before freezing the item. Where permitted use [blinded first attempts](references/author-workbench.md#blinded-first-attempts). Evaluate the reasoning behind each success and miss, including lucky matches. Report raw and justified matches separately with the full denominator. Test image necessity with the figure withheld. Keep solver details in the private handoff.
 6. For an import request, build a fresh ZIP from the final fields and declared assets only. [Check the actual delivery](#check-the-actual-delivery) after every export. Generating the package grants no authority to submit it.
+7. Before recommending any version, complete the [ten review checks](references/review.md#decide-on-the-exact-version) and save the decision privately. Advance for final contributor review only with supporting evidence. Revise or retire a version with an open check. A local score alone cannot qualify it. Record anything untested and distinguish portal preview from a local check.
 
 ## Support a contributor-authored item
 
@@ -49,7 +54,7 @@ Prefer the eligible angle with the strongest reason to expect a specific, defens
 2. For coaching on a chosen angle, use the relevant workbench prompts. The contributor creates their measurements, wording, figure, key, solution and rubric, and independently verifies the answer. If they next ask you to create those deliverables, switch to the complete-item workflow and explain the change of authorship in the private handoff.
 3. For notation-only requests, use the [LaTeX conventions](references/latex.md). Preserve the prose and the mathematical content exactly. If the user also asks for a prose edit, apply the draft-editing guidance to the requested passages. Resolve a genuinely ambiguous sign, exponent, unit, or position with the author. Deliver raw field text they can paste. The contributor checks the rendered result and rederives the answer independently. Do not solve, check the scientific answer with another model, or use an external service to score authorship.
 4. For a supplied Biology/Medicine import file, [check the actual delivery](#check-the-actual-delivery) and report the affected field and repair. Preserve the original file. For multiple choice, confirm that the first option is the intended key on import. For an image item, inspect the actual image, its labels and its necessity.
-5. For a return, start with the actual portal finding. Identify the specific assumption or check the contributor should revisit. Offer conceptual changes for a difficulty return, or mechanical repairs for formatting. Keep the previous revision and the observed disposition distinct from the new one. The contributor uses the live preview and submits through Summit.
+5. For a return, start with the actual portal finding and [record the outcome](references/review.md#record-and-revisit). [Review the evidence](references/author-workbench.md#respond-to-the-portals-evidence) for both successes and misses. Distinguish suspected causes from observed attempts. Offer conceptual changes for a difficulty return, or mechanical repairs for formatting. Keep the previous revision and the observed disposition distinct from the new one. The contributor uses the live preview and submits through Summit.
 
 ## Preserve the contributor's voice
 

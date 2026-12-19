@@ -2780,23 +2780,26 @@
     },
     "summit-training-data-test-questions": {
       "distinguish": "Use `validate-assessment-items` for independent solves of ordinary assessment items. Summit reserves live answer verification for its contributor.",
-      "evidence": "The requested full AI-authored item with its figure when applicable, key, worked solution and rubric, or the requested contributor-support result.",
-      "when": "Someone requests a complete Summit-format biology or medicine item, topic ideas, or assistance with a contributor-authored entry.",
+      "evidence": "A reasoning item or contributor review with evidence of answerability, difficulty and grading. Keep private submission history separate from exports.",
+      "when": "Someone requests a Summit biology or medicine item, topic ideas, a review, or a private submission history update.",
       "terms": [
         "AfterQuery Summit biology",
         "Summit medicine question",
         "contributor draft for Summit",
         "Summit difficulty return",
-        "Summit import formatting"
+        "Summit import formatting",
+        "Summit submission history",
+        "Summit review"
       ],
       "exclude": "Checking the answer key of an ordinary exam question is an item review.",
       "instead": [
         "validate-assessment-items"
       ],
-      "reopen": "A portal revision changes the permitted assistance or required submission fields.",
+      "reopen": "The rules, learner-facing version, key or evidence about a prior submission change.",
       "family": "Build assessments, benchmarks, and simulations",
       "cue": "AfterQuery Summit biology",
       "assets": [
+        "history.py",
         "preflight.py"
       ]
     },
