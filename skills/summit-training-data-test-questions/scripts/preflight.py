@@ -100,12 +100,17 @@ def math_errors(value):
 
 def editorial_notes(value, path=""):
     if isinstance(value, dict):
+        if "summit_private_v1" in value:
+            yield (f"{path or 'package'}: SUM004 private review record in the export. "
+                   "Rebuild from the submission fields alone.")
         for key, item in value.items():
             yield from editorial_notes(item, f"{path}.{key}" if path else key)
     elif isinstance(value, list):
         for i, item in enumerate(value):
             yield from editorial_notes(item, f"{path}[{i}]")
     elif isinstance(value, str):
+        if "summit_private_v1" in value or ".nyestack-summit/" in value:
+            yield f"{path}: SUM004 private review data in the export. Remove it and rebuild."
         match = DRAFT_LABEL.search(value)
         if match:
             yield (f"{path}, character {match.start() + 1}: SUM001 possible drafting note "
@@ -140,6 +145,11 @@ def check(package):
     if package.get("schema_version") != "summit-task-package-v1":
         issue("schema_version", "use summit-task-package-v1")
     task = package["task"]
+    for name in ("questionType", "reasoningOrKnowledge", "knowledgeOrReasoning", "taskType"):
+        label = task.get(name)
+        if isinstance(label, str) and label.strip().casefold() == "knowledge":
+            issue(f"task.{name}", "SUM005 knowledge questions are ineligible. Supply the necessary facts, "
+                  "redesign the inference and check the Reasoning label in the form.")
     for name, supported in (
         ("domain", ("biology_medicine",)), ("modality", ("text_only", "image_reference")),
         ("answerType", ("exact_match", "multiple_choice")),
@@ -318,7 +328,8 @@ def main():
     if errors:
         print("Recheck with python3 scripts/preflight.py on the corrected file.", file=sys.stderr)
         return 1
-    print("Mechanical checks passed. Review the stem for impersonal prose, consistent symbols, "
+    print("Mechanical checks passed. Confirm Reasoning and the answer source in the live form. "
+          "Review the stem for impersonal prose, consistent symbols, "
           "units, givens first and one final ask. Check attachments, metadata and the rendered portal preview. "
           "The contributor must verify scientific correctness, answer equivalence and originality.")
     return 0

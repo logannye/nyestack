@@ -1,6 +1,12 @@
 # Summit rules and review
 
-Snapshot of the contributor instructions supplied December 6, 2026 (Pacific). The current portal checklist governs an actual submission. Update changed limits, eligibility or evaluation bands before relying on this snapshot.
+The current assignment and portal checklist govern. The team updates supplied December 19, 2026 supersede the earlier instructions on these points.
+
+- **Reasoning only.** Knowledge questions are no longer eligible. Provide or make derivable every necessary research result, correlation, convention, table value and identifier. A citation alone cannot supply a premise. If all facts together reveal the key immediately, redesign the inference.
+- **Previously approved tasks.** Where eligible, update the work to current standards and submit as a net-new task. Keep the earlier approval intact. A duplicate flag ends that resubmission. Do not try wording changes to evade it. Regular returned tasks still follow their actual return instructions.
+- Classify the source of the answer separately. Check the live definitions of Original and Published Source. An answer derived from the givens can be Original even when papers support the setup. If the answer rests on published material, identify Published Source and pinpoint the evidence. Supply every necessary premise in the question under either label. Cite supporting work in either case. Use the [private review](review.md) to distinguish the origin of the deduction from the origin of the biological facts.
+
+The remaining limits, assistance rules and evaluation details below are a December 6, 2026 snapshot with subsequent editorial feedback. Verify them against the live assignment before relying on them.
 
 ## Exam prose on every submission
 
@@ -12,7 +18,7 @@ NyeStack supports AI-assisted prose refinement of existing drafts. Use the [draf
 
 ## What the contributor supplies
 
-- Use the assigned Biology/Medicine field: clinical diagnostics, molecular and cell biology/genomics, neuroscience, ecology/plant biology, or the domain's other field. Enter the specific raw subject and choose reasoning or knowledge.
+- Use the assigned Biology/Medicine field: clinical diagnostics, molecular and cell biology/genomics, neuroscience, ecology/plant biology, or the domain's other field. Enter the specific raw subject and select Reasoning. Confirm the label in the portal even after import. Do not invent a ZIP field for it.
 - Write an original, self-contained, stable graduate-level question with one unambiguous target and an explicit answer format. Use peer-reviewed sources for nonobvious facts. Separate the measured or hypothetical data from background facts. Check that a brief search, an undergraduate shortcut, or brute force cannot recover the answer.
 - Count the actual field including markup. Maximum lengths are 3,000 characters for the question, 30,000 for the solution, and 5,000 for each answer. The portal's counter settles boundary cases.
 - Supply one bare canonical answer. Record equivalent representations separately and state required precision in the stem. For a multiple-choice import, provide 5–12 options with the single correct option first. For exact match, use one entry in `finalAnswer` and any equivalents in `acceptableAnswerVariants`.
@@ -21,7 +27,7 @@ NyeStack supports AI-assisted prose refinement of existing drafts. Use the [draf
 - Use an image only when indispensable. The contributor creates the image and any figure-generation code. Check legibility, labels and units. For an image import declare one supported task type, the creation tool, the image entry, and why the image carries essential information. Use an accepted image format in the actual uploader. Prefer PNG across both the form and the optional zip importer. Verify the image and rubric appeared after import.
 - For an optional import, place `task.json` at the ZIP root with schema `summit-task-package-v1`. Include declared assets at the root under supported names and formats (image up to 5 MB, optional reference up to 10 MB). Follow the [delivery check](../SKILL.md#check-the-actual-delivery) on the finished archive. Confirm assignments, prompt type, options, rubric and rendered fields in the portal. Import fills the form and the contributor submits it.
 
-## Official difficulty and editorial outcomes
+## Earlier difficulty and editorial checks to confirm
 
 | Gate | Interpretation of the supplied instructions |
 |---|---|

@@ -1244,9 +1244,9 @@
       "accept": "A different correct solution passes the blind grader",
       "assumptions": "Blueprint, independent key, eligible items, controls and scoring rule. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
       "consumer": "Operations and applications maintainers reviewing summit-training-data-test-questions.v1",
-      "invalidate_on": "A portal revision changes the permitted assistance or required submission fields.",
-      "reject": "A correct answer leaks through the scoring fixture. Hold when tool success is treated as correctness or as an execution grant.",
-      "subject": "The requested full AI-authored item with its figure when applicable, key, worked solution and rubric, or the requested contributor-support result."
+      "invalidate_on": "The rules, learner-facing version, key or evidence about a prior submission change.",
+      "reject": "A fact absent from the stem determines the answer, a local tally substitutes for evidence, or a private review enters the export.",
+      "subject": "A reasoning item or contributor review with evidence of answerability, difficulty and grading. Keep private submission history separate from exports."
     },
     "synthesize-auxiliary-lemmas": {
       "accept": "Replay value on independently selected inputs and match each result. A conditional lemma retained while a premise is open.",
@@ -2480,7 +2480,9 @@
     "skills/summit-training-data-test-questions/agents/openai.yaml": "config",
     "skills/summit-training-data-test-questions/references/author-workbench.md": "reference",
     "skills/summit-training-data-test-questions/references/latex.md": "reference",
+    "skills/summit-training-data-test-questions/references/review.md": "reference",
     "skills/summit-training-data-test-questions/references/summit-rules.md": "reference",
+    "skills/summit-training-data-test-questions/scripts/history.py": "tool",
     "skills/summit-training-data-test-questions/scripts/preflight.py": "tool",
     "skills/synthesize-auxiliary-lemmas/SKILL.md": "guide",
     "skills/synthesize-auxiliary-lemmas/scripts/example.py": "example",

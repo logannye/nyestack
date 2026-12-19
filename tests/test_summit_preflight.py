@@ -57,6 +57,31 @@ class PreflightTest(unittest.TestCase):
             self.assertEqual(list(Path(tmp).iterdir()), [path])
         return result
 
+    def test_private_history_cannot_ride_along_in_a_package(self):
+        record = {"summit_private_v1": "outcome", "data": {"lesson": "private sentinel"}}
+        pkg = package()
+        pkg["review"] = record
+        for members in (None, {}):
+            result = self.invoke(json.dumps(pkg), members=members)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("review: SUM004", result.stderr)
+            self.assertNotIn("private sentinel", result.stderr)
+        pkg = package()
+        pkg["task"]["referenceFile"] = {"entry": "reference.txt", "fileName": "source.txt"}
+        result = self.invoke(json.dumps(pkg), members={"reference.txt": json.dumps(record)})
+        self.assertIn("reference.txt: SUM004", result.stderr)
+
+    def test_knowledge_label_is_distinct_from_scientific_text(self):
+        pkg = package()
+        pkg["task"].update(questionType="Knowledge", questionText="How was knowledge measured?")
+        result = self.invoke(json.dumps(pkg), members={})
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("task.questionType: SUM005", result.stderr)
+        pkg["task"]["questionType"] = "Reasoning"
+        result = self.invoke(json.dumps(pkg), members={})
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("live form", result.stdout)
+
     def test_narration_is_located_in_the_stem(self):
         pkg = package()
         pkg["task"]["questionText"] = (
