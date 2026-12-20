@@ -111,6 +111,33 @@ class PreflightTest(unittest.TestCase):
                 pkg["task"]["questionText"] = clause
                 self.assertIn("SUM003", self.invoke(json.dumps(pkg)).stderr)
 
+    def test_simulation_wording_is_located_throughout_the_stem(self):
+        pkg = package()
+        stem = ("In a simulated study, $x=1$.\n"
+                "The rate is fixed for the SIMULATION. What is the ratio?")
+        pkg["task"]["questionText"] = stem
+        for members in (None, {}):
+            result = self.invoke(json.dumps(pkg), members=members)
+            self.assertEqual(result.returncode, 1)
+            self.assertEqual(result.stderr.count("SUM006"), 2)
+            for word in ("simulated", "SIMULATION"):
+                pos = stem.index(word) + 1
+                self.assertIn(f"task.questionText, character {pos}: SUM006", result.stderr)
+                self.assertIn(word, result.stderr)
+            self.assertIn("hypothetical vignette", result.stderr)
+            self.assertIn("preflight.py", result.stderr)
+
+    def test_vignette_allows_stimulation_and_preserves_literal_material(self):
+        pkg = package()
+        pkg["task"].update(
+            questionText=("A nerve is stimulated twice. The label reads “Simulation”. "
+                          r"Given $t_{\mathrm{simulated}}$, what is the value of `simulate`?"),
+            references="A. Example. Simulated pulse trains.",
+            solution="Step 1. Compare the two simulations.",
+        )
+        result = self.invoke(json.dumps(pkg), members={})
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_private_notes_stay_out_of_fields(self):
         pkg = package()
         task = pkg["task"]
