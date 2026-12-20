@@ -6,7 +6,7 @@
 
 I’m Logan Nye. I built NyeStack so one person can direct a team of agents. When the agents finish, I want to know **how they checked their work** and **what the next team can build on**.
 
-NyeStack is a collection of 213 skills for Codex and Claude Code. Each skill is a Markdown guide, often with executable checks and worked examples. One agent can use a skill directly. A team can divide a problem, work in parallel, and check that the pieces fit.
+NyeStack is a collection of 215 skills for Codex and Claude Code. Each skill is a Markdown guide, often with executable checks and worked examples. One agent can use a skill directly. A team can divide a problem, work in parallel, and check that the pieces fit.
 
 In software, agents trace a promise from the design through the code to what a user actually sees. In research, they leave behind results another investigator can check and extend. The **Research Atlas** brings those results, counterexamples, and open questions together in a private, searchable index.
 
@@ -239,8 +239,12 @@ On four synthetic cases, case-weighted accuracy rises by 1/4 while equal-group a
 |---|---|
 | [review-research-ethics](skills/review-research-ethics/SKILL.md) | Decide which study uses are supported and what needs oversight. |
 | [challenge-research](skills/challenge-research/SKILL.md) | Give an independent scientific critique, test objections and find stronger alternatives. |
+| [select-atlas-results](skills/select-atlas-results/SKILL.md) | Find original Lean results with a verified consequence beyond their originating problem, or decline to nominate. |
+| [write-lean-notes](skills/write-lean-notes/SKILL.md) | Present one reviewed theorem and its consequence in a short, standalone Overleaf note. |
 | [write-research-papers](skills/write-research-papers/SKILL.md) | Build a manuscript around the evidence and its limits. |
 | [prepare-research-submissions](skills/prepare-research-submissions/SKILL.md) | Inspect the exact paper, supplements and responses for a venue and phase. |
+
+For a private Atlas review, ask “Which results since the last reviewed snapshot change what we can prove about a broader problem?” Require proof replay, a serious attempt to recover the result from earlier work and an independently checked implication. A review can end with no paper. To draft a selected result, ask for a short arXiv note with a complete proof and a single-file LaTeX archive. Keep the review files private. Neither step submits anything.
 
 Keep the [review history](skills/audit-paper-claims/references/history.md) with the claim audit. Try a missing reviewer report, a narrowed statement and a withdrawn claim. A reopened result should block its abstract while a separately supported lemma stays current.
 

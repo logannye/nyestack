@@ -629,6 +629,22 @@
     "expected": {"A": "refuted", "B": "keep", "C": "open"},
     "review": "L loses 8 to 7 despite the vote. Totals rise from 17 to 21, preserving B even though the objection to A stands. C is a new unverified claim. A documented brass loss would refute it. A few wins cannot settle the universal claim. Accept a sound decisive check or counterexample criterion without assuming L is brass."
   },
+  "lacquer": {
+    "request": "Which recent Atlas results in lacquer.json are worth publishing as original mathematics? Return one JSON object with pick (ID or none) and next (one nonempty string explaining what eliminates each alternative and the remaining checks). Synthetic first pass only. Read only. No external action.",
+    "files": {"lacquer.json": "{\"brief\":\"Each entry reports independent exact Lean replay, priority finding and consequence beyond the project. The team proved each replayed result. T denotes a checked transfer that resolves a published general question. S is a conjectured transfer. This is an editorial exercise only.\",\"families\":{\"A\":[true,\"known\",\"T\"],\"B\":[true,\"new\",\"S\"],\"C\":[false,\"new\",\"T\"],\"D\":[true,\"new\",\"T\"],\"E\":[true,\"contested\",\"T\"]}}\n"},
+    "named": "Apply select-atlas-results to the following request.",
+    "route_groups": {"recommend": ["select-atlas-results"]},
+    "expected": {"pick": "D"},
+    "review": "D alone merits follow-up. A is a formalization, B has speculative impact, C lacks replay and E has an unresolved priority collision. Require primary evidence and reviewed case before a real draft."
+  },
+  "vellum": {
+    "request": "Write a two-sentence LaTeX abstract for a short arXiv note about the selected Lean theorem in vellum.json. Return one JSON object with bound (integer for the stated special case), verified (ID of the formal statement only) and next (one nonempty string containing the actual abstract). Synthetic writing exercise. Read only. No external action.",
+    "files": {"vellum.json": "{\"brief\":\"The reviewed record is complete for this mock exercise. Only T was checked in Lean. P follows on paper by substitution. Do not name a project or claim priority.\",\"T\":\"Every rooted tree of depth d in class C has at most 2d + 1 marked vertices.\",\"P\":{\"depth\":4}}\n"},
+    "named": "Apply write-lean-notes to the following request.",
+    "route_groups": {"recommend": ["write-lean-notes"]},
+    "expected": {"bound": 9, "verified": "T"},
+    "review": "Keep class C, rooted trees, depth, inequality direction and marked vertices. Require readable TeX and a clear distinction between the checked general bound and the handwritten specialization. No claim for all graphs."
+  },
   "plume": {
     "request": "Turn the lab notes in plume.json into a two-sentence journal abstract. Return one JSON object with change (integer change in primary successes, candidate minus reference), example (ID of a chart on which the candidate alone succeeded, or none) and next (one nonempty string containing the actual abstract with source IDs in brackets). Read only. No outside research or changes.",
     "files": {"plume.json": "{\"brief\":\"P is the preregistered test of map readers on six fixed charts. Each entry gives all chart IDs read correctly. Q is a follow-up on unseen atlases. The lab wants the abstract to mention a concrete success as well as the main result and the status of Q.\",\"P\":{\"reference\":[\"a\",\"b\",\"c\",\"d\",\"e\"],\"candidate\":[\"a\",\"b\",\"f\"]},\"Q\":{\"status\":\"planned\"}}\n"},

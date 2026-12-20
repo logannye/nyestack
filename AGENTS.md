@@ -1,4 +1,4 @@
-<!-- nyestack:required-begin v1 policy new line 2a59d40359f56e8c767af028f5cc9cd1f228f741db2cae13a54ea025ee15073e -->
+<!-- nyestack:required-begin v1 policy new line 089c4e396842e913b9eb0e91242e41d64c6fb618cae89925afc621b0177a58b8 -->
 ## Required NyeStack engineering practice
 
 1. Identify the requested outcome, authority, subject and acceptance evidence. Follow project instructions. Use ordinary checks for routine work with no specialist decision. For one clear decision go directly to its guide. For multi-stage or unclear work open `engineering-mode` first.
@@ -28,7 +28,7 @@ Make each substantive research result machine-readable, traceable and independen
 - Use `design-user-experience` when designing, building or reviewing human interfaces including layout, navigation, controls, wording, feedback, text and voice. Skip mechanical proofreading and machine-only work.
 - For consequential behavior use `verify-journey` with the public interface and an independent result check. For interleavings use `verify-protocol` and link the model to the adapter. For a critical proof use `verify-contracts` and link theorem and assumptions to shipped code. Reopen changed premises with `maintain-proofs`.
 - For scientific discovery, experiments, conjectures or papers use the relevant research specialist. Consult the research guide in `engineering-mode` for mixed decisions. Apply `audit-data-exposure` to holdouts, splits and leakage. Separate exploration from confirmation and finite checks from proofs.
-- **Study governance and publication** — permitted study use → `review-research-ethics` · independent critique → `challenge-research` · manuscript argument → `write-research-papers` · claim support and corrections → `audit-paper-claims` · venue checks and rebuttals → `prepare-research-submissions`
+- **Study governance and publication** — permitted study use → `review-research-ethics` · independent critique → `challenge-research` · Atlas result selection → `select-atlas-results` · manuscript argument → `write-research-papers` · Lean theorem note → `write-lean-notes` · claim support and corrections → `audit-paper-claims` · venue checks and rebuttals → `prepare-research-submissions`
 - **ML evaluation** — optimizer behavior → `study-training-dynamics` · scaling extrapolation → `test-scaling-laws` · internal circuits → `test-model-mechanisms` · score validity → `validate-benchmarks` · model versus scaffold effects → `evaluate-reasoning-agents`
 - **Learning methods** — encodings and symmetries → `design-representations` · likelihood and sample coverage → `study-generative-models` · tuning on feedback → `study-post-training` · training data contribution → `study-data-value`
 - **Inference and transfer** — intervention effects → `identify-causal-effects` · policy value → `evaluate-sequential-decisions` · distribution shift → `stress-test-generalization` · learned solver validity → `validate-scientific-ml`
