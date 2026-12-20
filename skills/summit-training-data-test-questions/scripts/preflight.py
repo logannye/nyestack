@@ -35,6 +35,7 @@ NARRATION = re.compile(
     r"\b(?:[Ww]e|[Oo]ur|[Mm]y|I(?=\s+(?:can|could|have|found|record(?:ed)?|test(?:ed)?|"
     r"(?:observe|measure|induce|introduce|use)d?)\b))\b"
 )
+SIMULATION = re.compile(r"\bsimulat(?:e[ds]?|ing|ions?)\b", re.I)
 TEX = re.compile(r"\\[a-zA-Z]+|\\.|[$}{]")
 BROKEN_MACRO = re.compile(r"\t(?:imes|heta|ext[a-z]*|ilde|au|frac|binom)\b|\r(?:ight[a-z]*|angle|ho|vert)\b")
 MATH_COMMANDS = {r"\frac", r"\mathrm", r"\prime", r"\times", r"\div", r"\sqrt"}
@@ -46,7 +47,7 @@ def comparable(value):
 
 
 def stem_issues(value):
-    """Look for investigator narration in prose, preserving original character offsets."""
+    """Check stem prose while preserving the original character offsets."""
     def mask(match):
         return " " * len(match.group())
 
@@ -56,6 +57,11 @@ def stem_issues(value):
                f"{match.group()!r} suggests first-person narration in an exam stem. "
                "State the observation or condition in impersonal prose. "
                "Keep necessary direct quotations in quotation marks.")
+    for match in SIMULATION.finditer(prose):
+        yield (f"task.questionText, character {match.start() + 1}: SUM006 "
+               f"{match.group()!r} frames the case as a simulation. "
+               "Write the hypothetical vignette directly. State the conditions and "
+               "keep any model predictions distinct from measurements.")
 
 
 def math_errors(value):

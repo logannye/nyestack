@@ -10,7 +10,9 @@ The remaining limits, assistance rules and evaluation details below are a Decemb
 
 ## Exam prose on every submission
 
-The December 13, 2026 reviewer feedback applies to the question stem. Follow the [exam stem review](../SKILL.md#write-the-question-as-an-exam-stem) for new items, returns and imported content. Check formal, impersonal grammar, givens before the single ask, consistent field notation and units on dimensional quantities. Remove backstory and instructions about the solution method. The local preflight flags common first-person phrasing. The remaining editorial checks require reading the stem in context.
+The December 13, 2026 reviewer feedback applies to the question stem. Follow the [exam stem review](../SKILL.md#write-the-question-as-an-exam-stem) for new items, returns and imported content. Check formal, impersonal grammar, givens before the single ask, consistent field notation and units on dimensional quantities. Remove backstory and instructions about the solution method.
+
+NyeStack's editorial default is a hypothetical vignette. The local preflight flags common first-person phrasing and simulation wording in stem prose. Read the full vignette in context, including any quoted text, math and code that the prose check skips. Preserve the distinction between assumed conditions, model predictions and empirical findings.
 
 ## Editorial assistance in NyeStack
 
