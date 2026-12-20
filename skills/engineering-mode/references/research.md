@@ -23,8 +23,12 @@ Identify the decision, the result that would change it and the authority to act.
 |---|---|---|
 | May we undertake this study or change this use? | `review-research-ethics` | Permitted actions, constraints, unresolved oversight and affected people. |
 | Would a skeptical referee accept the contribution? | `challenge-research` | Reproducible objections, decisive tests, stronger alternatives and surviving scope. |
+| Which Atlas results warrant a paper? | `select-atlas-results` | Snapshot coverage, exact replay, defensible priority, external consequence or abstention. |
+| How do we write up a selected Lean theorem? | `write-lean-notes` | Brief proof and consequence, standalone source, rendered pages and a private claim map. |
 | How should we present the result? | `write-research-papers` | Argument, supported claims, exhibits and limits appropriate for the reader. |
 | Is the actual submission or response ready? | `prepare-research-submissions` | Current requirements, inspected artifacts, responses and remaining author actions. |
+
+Confirm `--fact atlas-selection` to choose topics. At finalist review use `--fact atlas-nomination` for the proof and literature checks. Confirm `--fact lean-note` to draft. For a combined request, select first and stop if no result survives. Recheck the [editorial standard](../../select-atlas-results/references/selection.md) before writing. A formatting request alone does not trigger discovery.
 
 Check permissions before affected work begins. Challenge a precise claim as soon as one exists. A critic who discovers a stronger theorem creates a new proof obligation. Preserve the earlier version. Use `audit-paper-claims` and the optional [review history](../../audit-paper-claims/references/history.md) to track the response through the draft and its dependents. Recheck the final rendered version. A copy edit alone does not need this cycle.
 

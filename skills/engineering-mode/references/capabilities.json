@@ -1168,6 +1168,14 @@
       "reject": "A scheduled subgoal with a digest but no evidence is promoted. Hold when tool success is treated as correctness or as an execution grant.",
       "subject": "Pinned declaration and candidate proof or residual goals with attempts and resource limits."
     },
+    "select-atlas-results": {
+      "accept": "Hold every candidate when the only new theorem has no demonstrated external implication.",
+      "assumptions": "The editor checks private catalog provenance, project originals, search coverage, review independence and unresolved objections.",
+      "consumer": "Research editor reviewing select-atlas-results.v1",
+      "invalidate_on": "A source, premise, competing proof or downstream consequence changes.",
+      "reject": "A famous result qualifies solely because the team produced its first formalization.",
+      "subject": "A snapshot comparison and a ranked shortlist or explicit abstention with independent replay, priority challenge and demonstrated consequence."
+    },
     "solve-constraints": {
       "accept": "Two standalone verified formulas with no equality claim",
       "assumptions": "Independent problem, certificate, coverage and relation to the final claim. The controller pins the original problem, certificate checker, required relations and finite scope.",
@@ -1695,6 +1703,14 @@
       "invalidate_on": "The equivalence relation or permitted moves change.",
       "reject": "Substitute the second value for the first result of invariants, or claim all inputs. A map preserves size while violating an operation. Hold when an example is generalized to a new input without replay.",
       "subject": "Allowed moves, invariance proof, separating pair and limits of the converse."
+    },
+    "write-lean-notes": {
+      "accept": "A narrow conditional statement and consequence retain their hypotheses throughout the reviewed draft.",
+      "assumptions": "The editor checks the accepted claim, evidence, prose correspondence, approved attribution and whole source including metadata.",
+      "consumer": "Research editor reviewing write-lean-notes.v1",
+      "invalidate_on": "The selected statement, primary comparison, private review packet or manuscript bytes change.",
+      "reject": "A ZIP includes a private receipt or the abstract drops an assumption from the selected theorem.",
+      "subject": "An audited standalone manuscript and rendered note matched to the selected statement, independent reviews and inspected source ZIP."
     },
     "write-research-papers": {
       "accept": "Unrelated claims survive a local correction",
@@ -2446,6 +2462,10 @@
     "skills/run-experiment-campaigns/SKILL.md": "guide",
     "skills/search-formal-proofs/SKILL.md": "guide",
     "skills/search-formal-proofs/scripts/search.py": "tool",
+    "skills/select-atlas-results/SKILL.md": "guide",
+    "skills/select-atlas-results/references/selection.md": "reference",
+    "skills/select-atlas-results/scripts/scan.py": "tool",
+    "skills/select-atlas-results/scripts/screen.py": "tool",
     "skills/solve-constraints/SKILL.md": "guide",
     "skills/solve-constraints/examples/evidence.json": "evidence",
     "skills/solve-constraints/examples/problem.json": "input",
@@ -2632,6 +2652,9 @@
     "skills/verify-theorem-correspondence/SKILL.md": "guide",
     "skills/verify-topological-invariants/SKILL.md": "guide",
     "skills/verify-topological-invariants/scripts/example.py": "example",
+    "skills/write-lean-notes/SKILL.md": "guide",
+    "skills/write-lean-notes/assets/main.tex.txt": "input",
+    "skills/write-lean-notes/scripts/bundle.py": "tool",
     "skills/write-research-papers/SKILL.md": "guide",
     "skills/write-research-papers/references/diagnostic.md": "reference"
   },
@@ -3582,6 +3605,19 @@
       "owner": "Mathematical research and proof methods maintainers",
       "profile": "specialist-tool"
     },
+    "select-atlas-results": {
+      "consumes": [
+        "formalize-mathematics",
+        "audit-proof-dependencies",
+        "verify-theorem-correspondence",
+        "resolve-problem-status",
+        "map-prior-art",
+        "challenge-research"
+      ],
+      "output": "select-atlas-results.v1",
+      "owner": "Study design and publication maintainers",
+      "profile": "review"
+    },
     "solve-constraints": {
       "consumes": [
         "engineering-mode"
@@ -4025,6 +4061,17 @@
       "output": "verify-topological-invariants.v1",
       "owner": "Mathematical research and proof methods maintainers",
       "profile": "worked-example"
+    },
+    "write-lean-notes": {
+      "consumes": [
+        "select-atlas-results",
+        "write-research-papers",
+        "audit-paper-claims",
+        "challenge-research"
+      ],
+      "output": "write-lean-notes.v1",
+      "owner": "Study design and publication maintainers",
+      "profile": "review"
     },
     "write-research-papers": {
       "consumes": [],

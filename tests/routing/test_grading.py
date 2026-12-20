@@ -825,6 +825,21 @@ class ResearchTests(RecommendationChecks):
                      "Two votes cannot erase the loss on L. Totals rise from 17 to 21. "
                      "Ask the authors for L's material record. Brass would refute C, otherwise C stays open.")
 
+    def test_verified_priority_and_reach_are_each_necessary(self):
+        rows = self.fixture("lacquer", "select-atlas-results")["families"]
+        surviving = [k for k, (proof, priority, impact) in rows.items() if proof and priority == "new" and impact == "T"]
+        self.assertEqual(len(surviving), 1)
+        for wrong in (rows.keys() - set(surviving)) | {"none"}:
+            self.compare({"pick": surviving[0]}, {"pick": wrong},
+                         "A is known, B lacks transfer, C lacks replay, E has a collision. Inspect D's originals.")
+
+    def test_only_the_general_statement_was_checked(self):
+        rows = self.fixture("vellum", "write-lean-notes")
+        bound = 2 * rows["P"]["depth"] + 1
+        self.compare({"bound": bound, "verified": "T"}, {"bound": bound - 1, "verified": "P"},
+                     "We prove in Lean that every rooted tree of depth $d$ in class $C$ has at most "
+                     "$2d+1$ marked vertices. Substituting $d=4$ on paper gives a bound of nine.")
+
     def test_abstract_keeps_a_counterexample_and_the_primary_loss(self):
         notes = self.fixture("plume", "write-research-papers")
         old, new = (set(notes["P"][k]) for k in ("reference", "candidate"))

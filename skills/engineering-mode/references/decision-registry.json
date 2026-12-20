@@ -5478,6 +5478,71 @@
       "assets": [
         "example.py"
       ]
+    },
+    "select-atlas-results": {
+      "when": "Choose recent Lean breakthroughs from the Research Atlas worth publishing on the strength of proof, mathematical novelty and broad impact.",
+      "evidence": "A snapshot comparison and a ranked shortlist or explicit abstention with independent replay, priority challenge and demonstrated consequence.",
+      "distinguish": "Use `map-prior-art` for one novelty comparison and `write-lean-notes` for a selected theorem.",
+      "terms": [
+        "recent Atlas results",
+        "Research Atlas breakthroughs",
+        "verified breakthroughs",
+        "worth publishing",
+        "rank publishable theorems",
+        "strongest Atlas result",
+        "Atlas snapshot",
+        "which results merit a paper"
+      ],
+      "exclude": "Checking a single conjecture against earlier literature is a priority question.",
+      "instead": [
+        "map-prior-art",
+        "write-lean-notes"
+      ],
+      "reopen": "A source, premise, competing proof or downstream consequence changes.",
+      "family": "Review and publish research",
+      "cue": "Atlas result selection",
+      "assets": [
+        "scan.py",
+        "screen.py"
+      ],
+      "phrases": [
+        "recently proven results",
+        "which theorems should we publish",
+        "results worth writing up",
+        "choose a breakthrough",
+        "publishable Lean results",
+        "rank recent theorems",
+        "most impactful verified results",
+        "most significant Atlas discoveries",
+        "novel verified results",
+        "results could reshape a field"
+      ]
+    },
+    "write-lean-notes": {
+      "when": "Draft a short arXiv mathematical note in Overleaf LaTeX for a selected Lean theorem and its consequence.",
+      "evidence": "An audited standalone manuscript and rendered note matched to the selected statement, independent reviews and inspected source ZIP.",
+      "distinguish": "Use `select-atlas-results` to choose the theorem, `write-research-papers` for a general paper and `prepare-research-submissions` for venue compliance.",
+      "terms": [
+        "arXiv note",
+        "Overleaf LaTeX",
+        "short mathematical paper",
+        "write up a Lean theorem",
+        "Lean manuscript",
+        "theorem into a preprint",
+        "formalized result into a note"
+      ],
+      "exclude": "Assembling an existing paper for a venue is submission preparation.",
+      "instead": [
+        "select-atlas-results",
+        "write-research-papers",
+        "prepare-research-submissions"
+      ],
+      "reopen": "The selected statement, primary comparison, private review packet or manuscript bytes change.",
+      "family": "Review and publish research",
+      "cue": "Lean theorem note",
+      "assets": [
+        "bundle.py"
+      ]
     }
   },
   "aliases": {
@@ -5851,6 +5916,18 @@
     "lean-source-map": {
       "skill": "explain-proofs",
       "question": "Do we need to locate passages across Lean source modules for explanation?"
+    },
+    "atlas-selection": {
+      "skill": "select-atlas-results",
+      "question": "Does the task choose which Atlas results merit a paper?"
+    },
+    "lean-note": {
+      "skill": "write-lean-notes",
+      "question": "Is a short mathematical note needed for a selected Lean result?"
+    },
+    "atlas-nomination": {
+      "skill": "select-atlas-results",
+      "question": "Is a finalist under review for a new mathematics nomination?"
     }
   },
   "companions": [
@@ -6163,6 +6240,51 @@
       "source": "compare-algebraic-structures",
       "fact": "delegate",
       "target": "compose-guarantees"
+    },
+    {
+      "source": "write-lean-notes",
+      "fact": "lean-note",
+      "target": "write-research-papers"
+    },
+    {
+      "source": "write-lean-notes",
+      "fact": "lean-note",
+      "target": "audit-paper-claims"
+    },
+    {
+      "source": "write-lean-notes",
+      "fact": "lean-note",
+      "target": "challenge-research"
+    },
+    {
+      "source": "select-atlas-results",
+      "fact": "atlas-nomination",
+      "target": "formalize-mathematics"
+    },
+    {
+      "source": "select-atlas-results",
+      "fact": "atlas-nomination",
+      "target": "audit-proof-dependencies"
+    },
+    {
+      "source": "select-atlas-results",
+      "fact": "atlas-nomination",
+      "target": "verify-theorem-correspondence"
+    },
+    {
+      "source": "select-atlas-results",
+      "fact": "atlas-nomination",
+      "target": "resolve-problem-status"
+    },
+    {
+      "source": "select-atlas-results",
+      "fact": "atlas-nomination",
+      "target": "map-prior-art"
+    },
+    {
+      "source": "select-atlas-results",
+      "fact": "atlas-nomination",
+      "target": "challenge-research"
     }
   ],
   "before": [
@@ -6501,13 +6623,59 @@
     {
       "first": "coordinate-workers",
       "then": "compare-algebraic-structures"
+    },
+    {
+      "first": "select-atlas-results",
+      "then": "write-lean-notes"
+    },
+    {
+      "first": "select-atlas-results",
+      "then": "write-research-papers"
+    },
+    {
+      "first": "write-research-papers",
+      "then": "write-lean-notes"
+    },
+    {
+      "first": "write-lean-notes",
+      "then": "audit-paper-claims"
+    },
+    {
+      "first": "write-lean-notes",
+      "then": "prepare-research-submissions"
+    },
+    {
+      "first": "formalize-mathematics",
+      "then": "select-atlas-results"
+    },
+    {
+      "first": "audit-proof-dependencies",
+      "then": "select-atlas-results"
+    },
+    {
+      "first": "verify-theorem-correspondence",
+      "then": "select-atlas-results"
+    },
+    {
+      "first": "resolve-problem-status",
+      "then": "select-atlas-results"
+    },
+    {
+      "first": "map-prior-art",
+      "then": "select-atlas-results"
+    },
+    {
+      "first": "challenge-research",
+      "then": "select-atlas-results"
     }
   ],
   "startup": {
     "Study governance and publication": [
       "review-research-ethics",
       "challenge-research",
+      "select-atlas-results",
       "write-research-papers",
+      "write-lean-notes",
       "audit-paper-claims",
       "prepare-research-submissions"
     ],

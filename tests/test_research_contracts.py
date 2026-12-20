@@ -157,7 +157,7 @@ class ResearchRoutes(unittest.TestCase):
         cases = json.loads((ROOT / "tests/routing/cases.json").read_text())
         keys = ("comet ruler spiral beads grid grove foil ember ballot orbit ink slalom dune lens plum tulip "
                 "osier cairn topaz agate basalt cello quill onyx ashlar larch duff petal amble granite cirrus "
-                "flint plume elm oyster glade finch cedar viola hazel lake ridge "
+                "flint plume elm oyster lacquer vellum glade finch cedar viola hazel lake ridge "
                 "thimble crane quartz beacon clover penny maple garnet spindle cameo rowan coral glider moss pebble spruce acorn topiary "
                 "chisel linden tapestry marigold satin flax marble teapot pewter dahlia velvet thistle").split()
         self.assertCountEqual(rows, [cases[k]["route_groups"]["recommend"][0] for k in keys])
