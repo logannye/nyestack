@@ -21,7 +21,7 @@ def package():
             "taskType": "not_applicable", "answerType": "exact_match",
             "questionText": r"Fixture $\mathrm{C}1^{\prime\prime}$, ${}^{18}\mathrm{O}$, $\{x\}$.",
             "finalAnswer": [r"$\frac{1}{2}$"], "acceptableAnswerVariants": ["one half"],
-            "answerPrecision": {"kind": "none"}, "solution": "Step 1. Fixture only.",
+            "answerPrecision": {"kind": "none"}, "solution": "Step 1. Compare the two fixture values. Step 2. Report their ratio.",
             "rubric": {
                 "criteria": [
                     {"id": "a", "description": "Gives 1/2.", "points": 5, "isFinalAnswer": True},
@@ -73,7 +73,7 @@ class PreflightTest(unittest.TestCase):
 
     def test_knowledge_label_is_distinct_from_scientific_text(self):
         pkg = package()
-        pkg["task"].update(questionType="Knowledge", questionText="How was knowledge measured?")
+        pkg["task"].update(questionType="Knowledge", questionText="How was knowledge measured in this group?")
         result = self.invoke(json.dumps(pkg), members={})
         self.assertEqual(result.returncode, 1)
         self.assertIn("task.questionType: SUM005", result.stderr)
@@ -101,7 +101,7 @@ class PreflightTest(unittest.TestCase):
         pkg["task"].update(
             questionText='A type I response is recorded. The label reads “we”. '
                          r'What is $I$ if $\mathrm{We}=1$? ' + "\x60we\x60",
-            solution="Step 1. We compare the signals.",
+            solution="Step 1. We compare the signals recorded from the two channels.",
             references="Our findings in the sample.",
         )
         result = self.invoke(json.dumps(pkg))
@@ -133,7 +133,7 @@ class PreflightTest(unittest.TestCase):
             questionText=("A nerve is stimulated twice. The label reads “Simulation”. "
                           r"Given $t_{\mathrm{simulated}}$, what is the value of `simulate`?"),
             references="A. Example. Simulated pulse trains.",
-            solution="Step 1. Compare the two simulations.",
+            solution="Step 1. Compare the two simulations under identical conditions.",
         )
         result = self.invoke(json.dumps(pkg), members={})
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -160,10 +160,11 @@ class PreflightTest(unittest.TestCase):
                      "Edited using a language model", "AI-generated solution"):
             with self.subTest(note=note):
                 pkg = package()
+                position = len(pkg["task"]["solution"]) + 2
                 pkg["task"]["solution"] += " " + note
                 result = self.invoke(json.dumps(pkg))
                 self.assertEqual(result.returncode, 1)
-                self.assertIn("task.solution, character 23: SUM001", result.stderr)
+                self.assertIn(f"task.solution, character {position}: SUM001", result.stderr)
                 self.assertIn("required declarations", result.stderr)
         pkg = package()
         pkg["task"]["referenceFile"] = {"entry": "reference.txt", "fileName": "source.txt"}
@@ -249,6 +250,23 @@ class PreflightTest(unittest.TestCase):
                 result = self.invoke(json.dumps(pkg))
                 self.assertEqual(result.returncode, 1)
                 self.assertIn(message, result.stderr)
+
+    def test_form_minimum_lengths(self):
+        for field, minimum in (("questionText", 30), ("solution", 50)):
+            for members in (None, {}):
+                with self.subTest(field=field, archive=members is not None):
+                    pkg = package()
+                    pkg["task"][field] = "x" * (minimum - 1)
+                    result = self.invoke(json.dumps(pkg), members=members)
+                    self.assertEqual(result.returncode, 1)
+                    self.assertIn(f"task.{field}: SUM007", result.stderr)
+                    self.assertIn(f"at least {minimum}", result.stderr)
+                    self.assertIn("preflight.py", result.stderr)
+                    pkg["task"][field] += "x"
+                    result = self.invoke(json.dumps(pkg), members=members)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    for selection in ("Reasoning", "Original", "Published source"):
+                        self.assertIn(selection, result.stdout)
 
     def test_boundary_lengths_and_decimal_points(self):
         pkg = package()

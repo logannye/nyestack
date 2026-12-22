@@ -130,10 +130,15 @@ def check(package):
     def issue(field, reason):
         issues.append(f"{field}: {reason}")
 
-    def check_text(field, value, cap=None):
+    def check_text(field, value, cap=None, *, minimum=None):
         if not isinstance(value, str) or not value.strip():
             issue(field, "supply nonempty text")
             return ""
+        if minimum and len(value) < minimum:
+            repair = ("State the deciding facts and the precise ask" if field == "questionText"
+                      else "Show the reasoning from the givens to the key")
+            issue(f"task.{field}", f"SUM007 only {len(value)} characters. The form requires at least {minimum}. "
+                  f"{repair} and recheck the live counter.")
         if cap and len(value) > cap:
             issue(field, f"exceeds {cap} characters")
         for reason in math_errors(value):
@@ -178,9 +183,9 @@ def check(package):
         check_text("imageCreationTool", task.get("imageCreationTool"))
         check_text("imageNecessityExplanation", task.get("imageNecessityExplanation"))
     check_text("subdomain", task.get("subdomain"))
-    stem = check_text("questionText", task.get("questionText"), 3000)
+    stem = check_text("questionText", task.get("questionText"), 3000, minimum=30)
     issues.extend(stem_issues(stem))
-    check_text("solution", task.get("solution"), 30000)
+    check_text("solution", task.get("solution"), 30000, minimum=50)
     if task["answerType"] == "exact_match":
         if task.get("multipleChoiceOptions") not in (None, []):
             issue("multipleChoiceOptions", "exact_match uses an empty or omitted options array")
@@ -334,10 +339,12 @@ def main():
     if errors:
         print("Recheck with python3 scripts/preflight.py on the corrected file.", file=sys.stderr)
         return 1
-    print("Mechanical checks passed. Confirm Reasoning and the answer source in the live form. "
-          "Review the stem for impersonal prose, consistent symbols, "
-          "units, givens first and one final ask. Check attachments, metadata and the rendered portal preview. "
-          "The contributor must verify scientific correctness, answer equivalence and originality.")
+    print("Mechanical checks passed. In the live form, select Reasoning and confirm the grading type. "
+          "Choose Original for a deduction from the item's own givens or Published source for a result "
+          "that depends on published material (give a DOI or URL and precise location). "
+          "The contributor must verify the science, one defensible answer, equivalent forms and the full "
+          "hand calculation. Check all five sections, attachments, metadata and figure clarity in the rendered "
+          "portal preview.")
     return 0
 
 
