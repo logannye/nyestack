@@ -714,7 +714,7 @@ Use these when a product grades a response, samples cases for an assessment or b
 | Skill | Use it to |
 |---|---|
 | [validate-assessment-items](skills/validate-assessment-items/SKILL.md) | Independently solve a learner- or model-facing item, challenge its key or rubric, and bind the review to the revision that will be graded. |
-| [summit-training-data-test-questions](skills/summit-training-data-test-questions/SKILL.md) | Design self-contained reasoning questions for AfterQuery Summit in biology and medicine. Check the science, difficulty and export. Learn from a private history of reviews and portal decisions. |
+| [summit-training-data-test-questions](skills/summit-training-data-test-questions/SKILL.md) | Create and verify independent biology and medicine training tasks for AI labs. Package expert reasoning questions, keys, solutions, rubrics and sources as v1 ZIPs. Apply Summit rules only to actual Summit work. |
 | [audit-assessment-blueprints](skills/audit-assessment-blueprints/SKILL.md) | Compare intended coverage with the eligible bank and the assessment forms or benchmark cases actually delivered. |
 | [test-simulation-fidelity](skills/test-simulation-fidelity/SKILL.md) | Replay reference scenarios and find where the simulator's observable behavior diverges from the procedure it represents. |
 

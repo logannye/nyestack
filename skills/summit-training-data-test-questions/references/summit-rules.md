@@ -1,40 +1,22 @@
-# Summit rules and review
+# Independent task format and destination rules
 
-Use the current assignment and portal checklist. This guide incorporates the December 19, 2026 team update and the December 21 feedback and five form screenshots. Confirm later changes in the live form.
-
-- **Reasoning only.** Knowledge questions are no longer eligible. Provide or make derivable every necessary research result, correlation, convention, table value and identifier. A citation alone cannot supply a premise. If all facts together reveal the key immediately, redesign the inference.
-- **Previously approved tasks.** Where eligible, update the work to current standards and submit as a net-new task. Keep the earlier approval intact. A duplicate flag ends that resubmission. Do not try wording changes to evade it. Regular returned tasks still follow their actual return instructions.
-- **Fair misses.** AfterQuery returns tasks when image-reading errors cause misses, the solution exceeds reasonable hand arithmetic or a competing answer remains defensible. Apply the [figure and hand checks](author-workbench.md#separate-reading-from-reasoning) before interpreting attempt counts.
-
-The assistance rules and difficulty targets below reflect the [expert guide](https://experts.afterquery.com/projects/summit/instructions) checked December 19, 2026. Verify the current assignment before relying on these details.
-
-## Exam prose on every submission
-
-The December 13, 2026 reviewer feedback applies to the question stem. Follow the [exam stem review](../SKILL.md#write-the-question-as-an-exam-stem) for new items, returns and imported content. Check formal, impersonal grammar, givens before the single ask, consistent field notation and units on dimensional quantities. Remove backstory and instructions about the solution method.
-
-NyeStack's editorial default is a hypothetical vignette. The local preflight flags common first-person phrasing and simulation wording in stem prose. Read the full vignette in context, including any quoted text, math and code that the prose check skips. Preserve the distinction between assumed conditions, model predictions and empirical findings.
-
-## Editorial assistance in NyeStack
-
-For paid Summit work, limit AI assistance to brainstorming topics or angles and transcribing the contributor's existing equations into LaTeX without changing the content. The contributor writes the final question, answer, solution and rubric and independently verifies the answer. The guide prohibits model verification of the answer, generated submission text or images, and paraphrasing published problems with a model. It warns that generated submission text can result in rejection and removal from the project.
-
-Use the [draft-editing workflow](../SKILL.md#refine-an-existing-draft) for private practice or where expressly permitted. Record any change in the assignment's terms with its source and scope.
+The default is an independently authored training or evaluation item. Use the existing five-section structure and v1 field names for interoperability. A lab may specify another import format or grading policy. Confirm that separately before promising compatibility. Full model-assisted writing and answer verification are available for independent work.
 
 ## Complete the five sections
 
-Follow this order for each handoff. Keep selection labels outside learner-facing text. Replace example values with the actual choices for the item. Count markup in text fields and use the live counter at boundaries.
+Follow this order for each handoff. Keep selection labels outside learner-facing text. Replace example values with the actual choices for the item. Include markup in the character counts.
 
 ### 1. Classification
 
 - **Category** — Biology/Medicine. Choose one **Subdomain** from “Clinical medicine & diagnostics”, “Molecular & cell biology, genomics”, “Neuroscience”, “Ecology & plant biology” or “Other (specify)”. Enter the actual **Raw subject** separately.
 - **Reasoning or knowledge** — Explicitly select **Reasoning**. In the private review, name the observations that must be reconciled and why recall or a routine calculation fails.
-- **Modality** — Select Text-only when the stem stands alone. Use an image only for essential visual evidence. The contributor creates the figure and any generation code. Check the [rendered exhibit](author-workbench.md#separate-reading-from-reasoning). The form suggests around 20% text-only across items and sets no quota.
+- **Modality** — Select Text-only when the stem stands alone. Use an image only for essential visual evidence. Use original or properly licensed assets. Check the [rendered exhibit](author-workbench.md#separate-reading-from-reasoning).
 
 ### 2. Question & answer key
 
 - **Question text** — 30–3,000 characters. Ask one closed-ended, original, self-contained graduate-level question with a stable answer. Specify form, units, order and precision where relevant. Separate observations from background. Check primary sources and rule out search, brute force and undergraduate shortcuts.
 - **Answer format** and **Correct answer** — Give one bare canonical answer (up to 5,000 characters per answer). For Exact-match / short answer, specify optional **Answer precision** consistently with the ask. Use **Also accepted** only for equivalent representations. A distinct defensible answer requires revision.
-- **How the answer is graded** — Select the matching programmatic check. The screenshot lists Number, Whole number, Exact fraction, Molecular formula, Expression (checked for equivalence), Chemical structure (SMILES), Short text, Ordered list of numbers, Ordered list of whole numbers, Set of whole numbers (any order), and Several labelled parts. For example, use Exact fraction for an exact fractional answer and Whole number for a count. Check the generated key and LaTeX preview. For multiple choice, verify the choices and unique key.
+- **How the answer is graded** — Select the matching programmatic check. Examples include Number, Whole number, Exact fraction, Molecular formula, Expression (checked for equivalence), Chemical structure (SMILES), Short text, Ordered list of numbers, Ordered list of whole numbers, Set of whole numbers (any order), and Several labelled parts. For example, use Exact fraction for an exact fractional answer and Whole number for a count. Check the generated key and rendered math. For multiple choice, verify the choices and unique key.
 
 ### 3. Solution
 
@@ -42,11 +24,11 @@ Give a numbered derivation in 50–30,000 characters. Define variables, show con
 
 ### 4. Grading rubric
 
-Write 3–5 distinct yes/no criteria totaling 10 points. Mark exactly one **Final-answer criterion**, state the key in it and give it the unique highest weight (usually 5). The portal marks a response correct if it meets that criterion, partially correct if it meets only intermediate criteria, and incorrect if it meets none. **Common wrong answers** are optional. Exclude equivalent forms and investigate any defensible rival.
+Write 3–5 distinct yes/no criteria totaling 10 points. Mark exactly one **Final-answer criterion**, state the key in it and give it the unique highest weight (usually 5). State what earns partial credit and allow valid alternative derivations. **Common wrong answers** are optional. Exclude equivalent forms and investigate any defensible rival.
 
 ### 5. Sources
 
-Select exactly one answer origin using the test below. Preserve citations and attribution. **Source file** is optional. When attaching one, upload it first and complete the explanation of where to find or verify the answer. Keep this reviewer material separate from the learner's exhibit.
+Select exactly one answer origin using the test below. Preserve citations and attribution. **Source file** is optional. When attaching one, identify the location of the supporting evidence. Keep this reviewer material separate from the learner's exhibit.
 
 ## Where the answer comes from
 
@@ -54,18 +36,38 @@ Ask **what establishes the answer for this specific case?** Trace the decisive s
 
 | Select | Decision and evidence |
 |---|---|
-| **Original** | The solution derives the key from the question's own stipulations and observations. No published source supplies the deciding result. For example, a paper explains how an assay works, while invented paired observations and controls uniquely identify a sample. Cite the paper as background where appropriate. Citations are optional in the form for this selection. |
+| **Original** | The solution derives the key from the question's own stipulations and observations. No published source supplies the deciding result. For example, a paper explains how an assay works, while invented paired observations and controls uniquely identify a sample. Cite the paper as background where appropriate. |
 | **Published source** | The answer rests on a specific published finding, data table, standard, text, paper, statute, case or documentation. For example, an invented specimen must be classified using a published standard's actual decision table. Reproducing its relevant rows makes the problem self-contained and preserves the table's published origin. Give the DOI or URL and pinpoint the section, page, equation, table, figure or software version that establishes the result. |
 
 Test answerability separately. Hide the references and any reviewer-only file. If a necessary rule or value disappears, supply it in the question or exhibit and reassess difficulty. A direct lookup remains ineligible under either source label. If the source is unclear, identify the missing evidence and resolve it before recommending the item. Record the reason privately in [classification](review.md#decide-on-the-exact-version).
 
-## Import and final review
+## Build an independent package
 
-For an optional import, [review the staged item](../SKILL.md#review-every-item-before-creating-the-zip). Use the documented `summit-task-package-v1` schema with one root `task.json`. For exact match put one key in `finalAnswer` and equivalents in `acceptableAnswerVariants`. For multiple choice put the sole correct option first among 5–12 distinct options. Declare image type, creation tool, entry and necessity for an image task. Include only declared supported root assets (image up to 5 MB, optional reference up to 10 MB). Prefer PNG for compatibility.
+Use UTF-8 JSON. The only top-level keys are `schema_version` with the literal value `summit-task-package-v1` and `task` with the item object. The historical version string identifies the file layout. It never selects an assignment. Use one root `task.json` per ZIP.
 
-[Check the finished archive](../SKILL.md#check-the-actual-delivery). Do not invent ZIP fields for portal selections. Give the contributor the selections alongside the ZIP. Confirm **Reasoning** and the chosen **Original** or **Published source** again in the live form after import or manual entry. Check all five sections, especially grading type, options, precision, rendered math, image, rubric and source locator. The contributor submits separately.
+| Section | Fields in `task` |
+|---|---|
+| Classification | `domain` = `biology_medicine`. Use `field` = `clinical_diagnostics`, `molecular_cell_genomics`, `neuroscience`, `ecology_plant` or `biology_other`. Put the specific raw subject in `subdomain`. For text use `modality` = `text_only`, `taskType` = `not_applicable`, no image. |
+| Stem and key | `questionText`, `answerType` = `exact_match`, `finalAnswer` = one-element string array, `acceptableAnswerVariants` = string array, `multipleChoiceOptions` = empty array. Set `answerPrecision` to `{"kind":"none"}` or give `kind` = `decimal_places` or `significant_figures` and integer `digits`. |
+| Solution | `solution` contains the worked derivation as one string. |
+| Rubric | `rubric.criteria` is an array. Give each row a unique string `id`, `description`, numeric `points` and Boolean `isFinalAnswer`. Use a string array for `rubric.commonWrongAnswers`. |
+| Sources | Use a string for `references`. Describe the derivation or identify the sources and what they establish. Keep real citations even when the key is Original. |
 
-## Difficulty and editorial checks
+For `multiple_choice`, store the correct option first followed by plausible distractors. Omit `finalAnswer` and `acceptableAnswerVariants` or leave both empty. Never deliver that option order as the blind learner view. For an image use `image_reference`, the appropriate v1 `taskType` from [the checker](../scripts/preflight.py), `image.entry`, `imageCreationTool` and `imageNecessityExplanation`. A supporting document uses `referenceFile.entry`. Use a permitted root name such as `image.png` or `reference.txt`. Use only assets cleared for the intended distribution. Keep local paths and original private filenames out of metadata.
+
+The five sections are conceptual. Keep Reasoning, the grading type and answer origin in the accompanying handoff unless the chosen schema has explicit fields for them. Never invent keys or insert a portal ID. Preserve any actual buyer-required disclosures in the agreed channel. The default export does not bundle scoring logs, private history, an index, prompts for reviewers or arbitrary sidecars. Run the [builder and readback](../SKILL.md#build-and-check-the-zip). For buyer formats outside this profile validate against their schema separately.
+
+## AfterQuery Summit only
+
+Apply this section solely to an actual AfterQuery assignment or an explicit check of its portal requirements. For that assignment follow the [current contributor guide](https://experts.afterquery.com/projects/summit/instructions). The version below reflects the December 2026 guidance. Check for changes before relying on it. Discuss only permitted concepts and possible discriminating observations when brainstorming. Do not turn a request to polish or finish a live entry into unrestricted authorship.
+
+For paid Summit work, limit AI assistance to brainstorming topics or angles and transcribing the contributor's existing equations into LaTeX without changing the content. The contributor writes the final question, answer, solution and rubric and independently verifies the answer. The guide prohibits model verification of the answer, generated submission text or images, and paraphrasing published problems with a model. It warns that generated submission text can result in rejection and removal from the project.
+
+Use the [draft-editing workflow](../SKILL.md#write-the-question-as-an-exam-stem) for private practice or where expressly permitted. Record any change in the assignment's terms with its source and scope.
+
+For a Summit return, consult [the private review](review.md#record-and-revisit), preserve the observed outcome and apply the [return guidance](author-workbench.md#respond-to-the-portals-evidence). Run `python3 -IB scripts/preflight.py --profile summit /path/to/item.zip` for the read-only portal checklist. On import confirm Reasoning, source selection, subject, grading type, precision and all rendered fields. For a figure the contributor creates the image and any generation code. For a source file upload it before entering the verification location. The portal marks a response correct if it meets the final criterion, partially correct if it meets only intermediate criteria and incorrect if it meets none. The contributor verifies and submits. Do not reuse a paid entry, confidential data or restricted material in an independent collection without confirmed rights.
+
+### Summit difficulty and editorial checks
 
 | Gate | Interpretation of the supplied instructions |
 |---|---|
@@ -73,6 +75,6 @@ For an optional import, [review the staged item](../SKILL.md#review-every-item-b
 | Frontier difficulty | After the probe clears, Gemini 4 Neon at xhigh effort makes 8 attempts. Zero, one or two correct answers meet the target. |
 | Cutoffs | Any attempt cut off at the output limit triggers a return, even with in-band counts. |
 | Other official checks | Check that a specialist can solve the problem by hand. Test the strongest alternative reading. The portal checks consistency, source support, searchability and the reasons for missed attempts. Confirm the current image rules in the guide. |
-| Authorship and review | Apply the [assistance limits](#editorial-assistance-in-nyestack) before drafting and before export. A successful import or writing check cannot establish eligibility. |
+| Authorship and review | Apply the [assistance limits](#afterquery-summit-only) before drafting and before export. A successful import or writing check cannot establish eligibility. |
 
 Do not predict an award from local checks, one blind solve or an in-band count. Record the official status and each payment separately. Recheck the current payment terms in the contributor account.
