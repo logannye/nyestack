@@ -33,6 +33,23 @@ Use the following examples as starting ambiguities. Each still needs the candida
 - Search the core deduction and likely answer yourself. Compare with prior submissions for duplicate setups as well as wording. If an existing problem states the same deduction, choose a different inference.
 - Use synthetic, nonidentifying clinical cases. Choose safe research questions, such as human physiology, measurement error, benign cell biology or diagnostic interpretation. Exclude CBRN/weaponization content.
 
+### Separate reading from reasoning
+
+Inspect the final rendered image at the size a solver sees. Make every decisive number, symbol, label, junction, arrowhead and direction large, typed and unambiguous. Use high contrast and clear units. Avoid handwriting, crowded or crossing lines to trace, miscount-prone arrays, and fine measurements or interpolation. Give decisive values or counts directly when reading them could change the answer.
+
+Use two distinct checks on the design.
+
+1. **Necessity.** Withhold the figure. If the remaining text determines the key, use text alone or redesign the exhibit.
+2. **Reasoning.** Privately replace the figure with an accurate description of the raw observations, including every value, connection and direction. Omit interpretation. Identify what a specialist must still infer. If the task becomes routine, keep the observations clear and change the analysis. A figure can be indispensable and still fail this check.
+
+In a permitted review, compare each attempt's first reading with the exhibit before judging its inference. Reversing a faint arrow is a reading error. Correctly describing the arrow and then drawing a conclusion that contradicts the stated rule can be a fair reasoning miss. One visual error warrants repair even when other attempts reasoned poorly. An absent explanation leaves the cause unknown.
+
+### Check the hand solution and the strongest rival
+
+Have the authorized verifier work from the final learner material. Write out a realistic pencil-and-paper route, including the largest intermediate values, exact symbolic manipulations and final digits. A short final fraction can hide pages of arithmetic. Simplify the inputs, expose a cancellation, or ask for a meaningful lower precision if a specialist would need software or unreasonable bookkeeping. Recheck that rounding preserves the distinction and the inference remains difficult. Avoid arbitrary digit caps.
+
+Before testing, build the best case for a different answer. If attempts converge on a different result, reconstruct that route first. Identify the exact given that rules it out. If none exists, hold the item even when a minority found the intended key. State the deciding fact in the stem or exhibit, then rederive the answer and revisit the key, variants, grading and difficulty. A solution-only assumption cannot resolve ambiguity. A majority is a reason to investigate, never a substitute for evidence.
+
 ### Blinded first attempts
 
 Freeze the learner-facing stem, figure, answer choices if any, grading key and accepted variants before a run. Identify the version by an archive or content hash. Set the number of attempts per condition before reading answers. Give each fresh solver only the stem and permitted exhibit or choices. For image ablation, give a separate set of fresh solvers the identical text and choices with the image withheld. Keep answer-bearing captions, sources, filenames, hints and prior responses out of both inputs unless they are part of the actual learner-facing question.
@@ -54,6 +71,8 @@ If misses cluster around a paper-specific cutoff or convention, verify it in the
 | Output cutoff | Shorten bookkeeping, remove redundant states and simplify arithmetic while preserving the biological decision. |
 | Key or rubric mismatch | Independently rederive from the frozen stem, reconcile the canonical key, variants, precision and final criterion, then recheck after typesetting. |
 | Duplicate or searchable | Change the underlying scientific deduction and independently author new wording. Synonym substitution leaves the original task recognizable. |
+| Figure misread | Check the first reported values, counts and directions. Redraw or state them explicitly. Repeat the transcript check and reassess the inference. |
+| Excessive arithmetic | Check intermediate symbolic work as well as final precision. Simplify the calculation and recheck the alternatives. |
 | Figure ablation | Check which required fact is available only in the figure. If the text alone suffices, use the text-only route or redesign the experiment. |
 
 Use the actual portal outcome for the revision. [Record the result privately](review.md#record-and-revisit). Keep inferred causes distinct from observed rollouts. Never infer payment from approval.

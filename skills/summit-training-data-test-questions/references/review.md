@@ -23,14 +23,14 @@ Record a short piece of evidence for each row. A checkmark or the name of a tool
 |---|---|
 | `history` | Identify the closest prior mechanism, its disposition and the change it motivated, or note the lack of a comparable case. |
 | `givens` | Map every decisive fact to a given or derivation. Remove the citations. Check that a specialist can still solve it. Supply paper-specific values, transfer rules and conventions explicitly. |
-| `inference` | Explain what remains hard after all those facts are supplied. Record the control or observation that changes the prediction. Try the shortest valid route. |
+| `inference` | Identify the hard inference with every fact and value supplied. Record the decisive control and try the shortest valid route. For an image, record both [necessity and difficulty with an accurate transcript](author-workbench.md#separate-reading-from-reasoning). |
 | `science` | Verify each consequential premise against the primary experiment, organism, measured endpoint and conditions. Search for corrections and later conflicting evidence. Resolve disputes or replace the premise with a consistent explicit hypothetical. |
-| `verification` | Have an authorized independent solver derive the key from the final solver-facing material before seeing it. Cross-check by another route with distinct assumptions. Reproduce the givens and check units, feasibility and bounds. Enumeration using the same map checks arithmetic only. For contributor-only work leave verification with the contributor and await their result. |
-| `alternative` | Test the strongest competing answer against every given. Name the observation that excludes it. List plausible mistakes and their resulting wrong answers where supported. Hold if a distinct answer survives. |
-| `classification` | Confirm Reasoning and the actual origin of the answer under the live guide. An original deduction from invented measurements can cite published background. If the answer depends on retrieving a published result, redesign. Check originality, searchability and duplicate risk. |
+| `verification` | Have an authorized independent solver derive the key from the final solver-facing material before seeing it. Cross-check by another route with distinct assumptions. Check units, feasibility, bounds, intermediate arithmetic and final precision against a [realistic hand solution](author-workbench.md#check-the-hand-solution-and-the-strongest-rival). Enumeration using the same map checks arithmetic only. For contributor-only work leave verification with the contributor and await their result. |
+| `alternative` | Test the strongest rival, including any answer shared by most attempts. Cite the learner-visible fact excluding it. If a different answer survives, state the missing fact in the question and recheck before advancing. Record plausible mistakes separately. |
+| `classification` | Record **Reasoning** and the decisive inference. Choose **Original** or **Published source** using the [source test](summit-rules.md#where-the-answer-comes-from). Record why, including the pinpoint citation for a published dependency. Check originality, searchability and duplicate risk separately. |
 | `wording` | Apply the [hypothetical vignette review](../SKILL.md#write-the-question-as-an-exam-stem). Use the contributor's professional voice, formal impersonal givens, consistent notation and units, and one precise ask. Check every field after the final edit. |
 | `grading` | Try a valid alternative method, a plausible wrong key and partial work. Check equivalent forms, precision, objective nonoverlapping criteria, the stated answer and points. |
-| `delivery` | Check the exact export or paste blocks, any image and permitted assistance. Record the version and any remaining portal-only checks. Verify the rendered import, selected labels and rubric before submission. |
+| `delivery` | Reconcile the exact export or paste blocks with [all five sections](summit-rules.md#complete-the-five-sections). Inspect the figure at delivery size and confirm permitted assistance. Record the version and pending portal checks. Verify both selections, grading type, rubric and rendered fields after entry or import. |
 
 **Advance** means ready for final contributor review. **Revise** when a check is open or fails. **Retire** an inference with a persistent shortcut or a resubmission flagged as duplicate. Recheck affected evidence after edits. A prior approval, a clean ZIP and a local solve count cannot override an open check.
 
@@ -41,11 +41,14 @@ Use the [blinded procedure](author-workbench.md#blinded-first-attempts) where pe
 | Code | Interpretation and next action |
 |---|---|
 | `sound` | Valid derivation. Count a sound alternative and repair a rubric that would exclude it. |
-| `reasoning` | Wrong answer from a plausible inference contradicted by supplied evidence. Record the decisive step. |
+| `reasoning` | The attempt read the evidence correctly, then drew a wrong inference. Identify that step and the given contradicting it. |
+| `other` | For an image misread, note “figure misread” and the exact miscount, mistraced line, digit, symbol or direction in the private screen notes. Repair the exhibit and retest. Record excessive arithmetic separately under this code. Neither supports a reasoning miss. |
 | `guess` | Correct by luck or cancelling errors. Count as a key match only. Investigate the apparent success. |
 | `shortcut` | Valid easy route to the key. Count as justified and redesign the inference. |
 | `missing_fact`, `ambiguity`, `contradiction` | Repair the question or evidence and retest. These misses cannot support a difficulty claim. |
-| `cutoff`, `unverified`, `other` | Keep the attempt and investigate length, absent reasoning or another cause. |
+| `cutoff`, `unverified` | Keep the attempt and investigate truncation or missing reasoning. Use `other` with a note for any other known cause. |
+
+Distinguish evidence deliberately withheld in a no-image test (`missing_fact`) from a misread image that was present (`other`). A reader who states the inputs correctly but makes a transcription or arithmetic slip has yet to demonstrate a reasoning error.
 
 For internal advancement after a screen, require a sound solve and evidence of genuine reasoning difficulty. Resolve every other failure first. A 1/3 tally alone never qualifies an item. If all solve it, redesign. If all miss, challenge the key and answerability. For a necessary image also require three misses without it attributable to the missing visual evidence. No permitted local screen means explicitly untested. Summarize that limitation and keep independent verification intact.
 
