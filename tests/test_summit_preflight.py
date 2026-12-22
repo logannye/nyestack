@@ -50,7 +50,7 @@ class PreflightTest(unittest.TestCase):
                         archive.writestr(name, data)
             original = path.read_bytes()
             result = subprocess.run(
-                [sys.executable, str(CLI), str(path)], cwd=tmp,
+                [sys.executable, str(CLI), "--profile", "summit", str(path)], cwd=tmp,
                 text=True, capture_output=True, check=False, timeout=15,
             )
             self.assertEqual(path.read_bytes(), original)
@@ -362,6 +362,131 @@ class PreflightTest(unittest.TestCase):
                 self.assertEqual(result.returncode, 1)
                 self.assertIn(name, result.stderr)
                 self.assertNotIn("Traceback", result.stderr)
+
+
+class IndependentTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.source = self.root / "task.json"
+        self.dest = self.root / "item.zip"
+        self.pkg = package()
+        self.task = self.pkg["task"]
+        self.task["references"] = "Derived from the stated observations."
+
+    def run_cli(self, *args):
+        return subprocess.run([sys.executable, "-IB", CLI, *args], cwd=self.root,
+                              text=True, capture_output=True, check=False, timeout=15)
+
+    def build(self, *, error=None):
+        data = json.dumps(self.pkg).encode()
+        self.source.write_bytes(data)
+        result = self.run_cli(self.source, "--build", self.dest)
+        self.assertEqual(self.source.read_bytes(), data)
+        if error:
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(error, result.stderr)
+            self.assertNotIn("Traceback", result.stderr)
+            self.assertFalse(self.dest.exists())
+        else:
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("Created and checked", result.stdout)
+            with zipfile.ZipFile(self.dest) as archive:
+                self.assertIsNone(archive.testzip())
+                self.assertEqual(archive.read("task.json"), data)
+                self.assertFalse(archive.comment)
+
+    def test_default_review_and_profile_separation(self):
+        self.task["questionText"] = "We tested the simulated pulse train. What is the ratio?"
+        self.task["references"] += " Source title, AI-generated text."
+        self.build()
+        for path in (self.dest, self.source):
+            check = self.run_cli(path)
+            self.assertEqual(check.returncode, 0, check.stderr)
+            self.assertIn("Independent v1", check.stdout)
+            self.assertNotRegex(check.stdout, "portal|contributor|live form|Summit")
+            strict = self.run_cli("--profile", "summit", path)
+            self.assertNotEqual(strict.returncode, 0)
+            self.assertIn("SUM001", strict.stderr)
+        other = self.root / "portal.zip"
+        denied = self.run_cli("--profile", "summit", self.source, "--build", other)
+        self.assertIn("read-only", denied.stderr)
+        self.assertFalse(other.exists())
+
+    def test_build_reads_only_declared_siblings_and_never_replaces(self):
+        note = self.root / "private.txt"
+        note.write_text("private note A")
+        self.build()
+        with zipfile.ZipFile(self.dest) as archive:
+            self.assertEqual(archive.namelist(), ["task.json"])
+        v1 = self.dest.read_bytes()
+        note.write_text("private note B")
+        self.dest = self.root / "v2.zip"
+        self.build()
+        self.assertEqual(self.dest.read_bytes(), v1)
+        self.task["references"] = "New public reference."
+        self.source.write_text(json.dumps(self.pkg))
+        error = self.run_cli(self.source, "--build", self.dest)
+        self.assertIn("already exists", error.stderr)
+        self.assertEqual(self.dest.read_bytes(), v1)
+        self.dest = self.root / "v3.zip"
+        self.build()
+        self.assertNotEqual(self.dest.read_bytes(), v1)
+
+    def test_export_refuses_private_or_unreviewed_fields(self):
+        for obj in (self.pkg, self.task, self.task["rubric"], self.task["rubric"]["criteria"][0],
+                    self.task["answerPrecision"]):
+            obj["review"] = {"notes": "confidential"}
+            self.build(error="LAB001")
+            del obj["review"]
+        self.task["imageCreationTool"] = "unrelated metadata"
+        self.build(error="LAB001 task.imageCreationTool")
+        del self.task["imageCreationTool"]
+        self.task["answerPrecision"]["digits"] = {"notes": "internal"}
+        self.build(error="LAB001 task.answerPrecision.digits")
+        del self.task["answerPrecision"]["digits"]
+        self.task["references"] = "internal review only"
+        self.build(error="SUM001")
+        self.task["references"] = ""
+        self.build(error="LAB003")
+        self.task["references"] = "public reference"
+        self.task["rubric"]["criteria"][0]["points"] = 1
+        self.build(error="exactly ten")
+
+    def test_multichoice_has_one_key_source(self):
+        self.task.update(answerType="multiple_choice",
+                         multipleChoiceOptions=["1/2", "red", "blue", "green", "white"])
+        self.build(error="LAB002")
+        self.task.update(finalAnswer=[], acceptableAnswerVariants=[])
+        self.build()
+
+    def test_declared_assets_validate_before_writing(self):
+        self.task["referenceFile"] = {"entry": "../private.txt"}
+        self.build(error="referenceFile.entry")
+        self.task["referenceFile"] = {"entry": "reference.txt", "fileName": "/private/source.txt"}
+        self.build(error="LAB001 task.referenceFile.fileName")
+        self.task["referenceFile"] = {"entry": "reference.txt"}
+        ref = self.root / "reference.txt"
+        self.build(error="LAB004")
+        ref.symlink_to(self.source)
+        self.build(error="LAB004")
+        ref.unlink()
+        ref.write_text("internal review only")
+        self.build(error="SUM001")
+        ref.write_text("Public citation")
+        self.task.update(modality="image_reference", taskType="image_classification_identification",
+                         image={"entry": "image.png"}, imageCreationTool="drawing",
+                         imageNecessityExplanation="The exhibit provides the observation.")
+        image = self.root / "image.png"
+        image.touch()
+        self.build(error="LAB004")
+        image.write_bytes(b"binary fixture")
+        self.build()
+        with zipfile.ZipFile(self.dest) as archive:
+            self.assertEqual(archive.namelist(), ["task.json", image.name, ref.name])
+            for member in (image, ref):
+                self.assertEqual(archive.read(member.name), member.read_bytes())
 
 
 if __name__ == "__main__":

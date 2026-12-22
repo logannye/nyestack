@@ -1,10 +1,12 @@
-# Private Summit review
+# Private review of biology and medicine tasks
 
-Run this review before investing in a design, before recommending a finished version and when a result arrives. Use the current assignment and [rules](summit-rules.md). The local review cannot grant eligibility, attest to authorship or predict payment. Respect any restriction on sharing or solving the work.
+Use the independent review by default. Keep buyer-specific checks and records separate. The Summit history commands and portal criteria below apply only to an actual Summit assignment or an explicit history request.
 
 ## Start with the closest prior result
 
-From this skill's directory run these read-only commands.
+For independent work compare the new inference with the authorized collection and prior reviews, if available. Start a fresh private record when none exists. Do not read from or append to Summit history for independent work. Record a stable item ID and revision, package digest, assumptions, intended use, prior distribution and rights, prediction, reviewer evidence and open issues separately from the export.
+
+For Summit work only, follow the [assignment limits](summit-rules.md#afterquery-summit-only) and run these read-only commands from the skill directory.
 
 ```sh
 python3 -IB scripts/history.py lessons
@@ -25,14 +27,14 @@ Record a short piece of evidence for each row. A checkmark or the name of a tool
 | `givens` | Map every decisive fact to a given or derivation. Remove the citations. Check that a specialist can still solve it. Supply paper-specific values, transfer rules and conventions explicitly. |
 | `inference` | Identify the hard inference with every fact and value supplied. Record the decisive control and try the shortest valid route. For an image, record both [necessity and difficulty with an accurate transcript](author-workbench.md#separate-reading-from-reasoning). |
 | `science` | Verify each consequential premise against the primary experiment, organism, measured endpoint and conditions. Search for corrections and later conflicting evidence. Resolve disputes or replace the premise with a consistent explicit hypothetical. |
-| `verification` | Have an authorized independent solver derive the key from the final solver-facing material before seeing it. Cross-check by another route with distinct assumptions. Check units, feasibility, bounds, intermediate arithmetic and final precision against a [realistic hand solution](author-workbench.md#check-the-hand-solution-and-the-strongest-rival). Enumeration using the same map checks arithmetic only. For contributor-only work leave verification with the contributor and await their result. |
+| `verification` | Have an authorized independent solver derive the key from the final solver-facing material before seeing it. Cross-check by another route with distinct assumptions. Check units, feasibility, bounds, intermediate arithmetic and final precision against a [realistic hand solution](author-workbench.md#check-the-hand-solution-and-the-strongest-rival). Enumeration using the same map checks arithmetic only. For independent work perform the checks directly. Leave verification to the contributor only when the actual assignment requires it. |
 | `alternative` | Test the strongest rival, including any answer shared by most attempts. Cite the learner-visible fact excluding it. If a different answer survives, state the missing fact in the question and recheck before advancing. Record plausible mistakes separately. |
 | `classification` | Record **Reasoning** and the decisive inference. Choose **Original** or **Published source** using the [source test](summit-rules.md#where-the-answer-comes-from). Record why, including the pinpoint citation for a published dependency. Check originality, searchability and duplicate risk separately. |
 | `wording` | Apply the [hypothetical vignette review](../SKILL.md#write-the-question-as-an-exam-stem). Use the contributor's professional voice, formal impersonal givens, consistent notation and units, and one precise ask. Check every field after the final edit. |
 | `grading` | Try a valid alternative method, a plausible wrong key and partial work. Check equivalent forms, precision, objective nonoverlapping criteria, the stated answer and points. |
-| `delivery` | Reconcile the exact export or paste blocks with [all five sections](summit-rules.md#complete-the-five-sections). Inspect the figure at delivery size and confirm permitted assistance. Record the version and pending portal checks. Verify both selections, grading type, rubric and rendered fields after entry or import. |
+| `delivery` | Reconcile the exact export or paste blocks with [all five sections](summit-rules.md#complete-the-five-sections). Inspect the figure at delivery size and confirm permitted assistance. Reopen the ZIP and compare its contents with the reviewed item. Check the learner view separately. Apply live preview checks only to a portal delivery. |
 
-**Advance** means ready for final contributor review. **Revise** when a check is open or fails. **Retire** an inference with a persistent shortcut or a resubmission flagged as duplicate. Recheck affected evidence after edits. A prior approval, a clean ZIP and a local solve count cannot override an open check.
+**Advance** means ready for final review for the stated use. **Revise** when a check is open or fails. **Retire** an inference with a persistent shortcut or an unresolved duplicate. Recheck affected evidence after edits. A clean ZIP and a local solve count cannot override an open check. A review copy may still be produced with clear limitations in the private handoff.
 
 ## Interpret attempts
 
@@ -50,9 +52,11 @@ Use the [blinded procedure](author-workbench.md#blinded-first-attempts) where pe
 
 Distinguish evidence deliberately withheld in a no-image test (`missing_fact`) from a misread image that was present (`other`). A reader who states the inputs correctly but makes a transcription or arithmetic slip has yet to demonstrate a reasoning error.
 
-For internal advancement after a screen, require a sound solve and evidence of genuine reasoning difficulty. Resolve every other failure first. A 1/3 tally alone never qualifies an item. If all solve it, redesign. If all miss, challenge the key and answerability. For a necessary image also require three misses without it attributable to the missing visual evidence. No permitted local screen means explicitly untested. Summarize that limitation and keep independent verification intact.
+For internal advancement after a screen, require a sound solve and evidence of genuine reasoning difficulty. Resolve every other failure first. A 1/3 tally alone never qualifies an item. If all solve it, redesign. If all miss, challenge the key and answerability. For a requested image test whether the missing visual evidence truly matters. Apply fixed attempt counts only when the relevant protocol specifies them. No permitted local screen means explicitly untested. Summarize that limitation and keep independent verification intact.
 
 ## Record and revisit
+
+The rest of this section is for Summit history only. Keep independent reviews in the separate collection record described above.
 
 Use one stable lowercase slug per task and the actual positive version number. Before submission, use the planned version. Read an item's events with `python3 -IB scripts/history.py show example-assay`. For a revised draft, append a complete replacement review. Use a fresh version for a submitted revision. Give an eligible net-new task its own slug, version 1 and a `related` note linking the earlier task. Never change the earlier approval.
 
