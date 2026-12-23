@@ -14,6 +14,10 @@ on:
       - 'skills/engineering-mode/scripts/knowledge*.py'
       - 'skills/plan-proof-reductions/scripts/plan.py'
       - 'examples/verification/knowledge/**'
+      - 'examples/verification/assurance/**'
+      - 'examples/verification/capability/**'
+      - 'skills/engineering-mode/scripts/assurance.py'
+      - 'skills/engineering-mode/references/assurance.json'
       - '**/*.lean'
       - '**/*.cfg'
       - '**/*.tla'
@@ -127,6 +131,8 @@ jobs:
             # Include removals and both sides of moves. An error cannot certify an unchanged tree.
             if git diff --quiet --no-ext-diff --no-renames "$BASE_SHA" "$GITHUB_SHA" -- \
                 '*.lean' '*.cfg' '*.tla' tests/check_target_controls.py skills/engineering-mode/scripts/formal.py \
+                examples/verification/assurance examples/verification/capability \
+                skills/engineering-mode/scripts/assurance.py skills/engineering-mode/references/assurance.json \
                 tests/check_publication.py skills/engineering-mode/scripts/project_events.py \
                 tests/check_math_consumer.py tests/check_model_evidence.py 'skills/engineering-mode/scripts/*reservations.py' \
                 tests/check_evidence_reuse.py 'skills/engineering-mode/scripts/knowledge*.py' examples/verification/knowledge \
@@ -220,6 +226,7 @@ jobs:
           python3 -B tests/check_conjectures.py --lean "$lean"
           python3 -B tests/check_physics_limits.py --lean "$lean"
           python3 -IB tests/check_target_controls.py --lean "$lean"
+          python3 -IB examples/verification/assurance/check.py --lean "$lean"
           python3 -IB tests/check_evidence_reuse.py --lean "$lean"
           python3 -IB tests/check_math_consumer.py --lean "$lean"
           python3 -IB tests/check_model_evidence.py --lean "$lean" --jar "$RUNNER_TEMP/tla2tools.jar"

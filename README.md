@@ -2,7 +2,7 @@
 
 **Machine-verifiable software and scientific discovery with agents.**
 
-[Try it](#try-it) · [Formal capabilities](#formal-capabilities) · [Install](#install) · [Engineering](#verifiable-coding-and-systems-engineering) · [Research Atlas](#how-discovery-compounds) · [Working with agents](#working-with-agents) · [Skill directory](#skill-directory)
+[Try it](#try-it) · [Formal capabilities](#formal-capabilities) · [Guide map](examples/verification/assurance/GuideMap.md) · [Install](#install) · [Engineering](#verifiable-coding-and-systems-engineering) · [Research Atlas](#how-discovery-compounds) · [Working with agents](#working-with-agents) · [Skill directory](#skill-directory)
 
 Can you reconstruct a result after the agent that found it is gone? Can you use it in a different project, where the assumptions have changed?
 
@@ -52,7 +52,22 @@ The command builds and replays 12 modules in a fresh directory. It prints the co
 | [Compose](examples/verification/capability/Binding.lean) | Whether each premise is discharged and the second step uses the witness returned by the first. |
 | [Challenge](examples/verification/capability/Controls.lean) | What happens after changing the goal, binder, context, revision or allowed references. |
 
-The [Epistemic Engine clients](examples/verification/capability/Interop.md) import declarations from different libraries, interpret open proof trees and send a composed term back through the receiving checker. [Replay them](examples/verification/capability/README.md#replay) with the matching external sources. The current library covers this first set of applications. The skill directory describes the wider collection and its different levels of evidence.
+### What survives a change?
+
+Can a triangle have two vertices with no edge between them? One proof derives a contradiction from six clauses. Another counts all eight assignments. Both prove the same graph statement. Break one resolution step and the counting proof still works. Change the shared formula and both paths need review.
+
+```sh
+python3 -IB skills/engineering-mode/scripts/assurance.py show solve-constraints
+python3 -IB skills/engineering-mode/scripts/assurance.py impact Resolution
+python3 -IB skills/engineering-mode/scripts/assurance.py impact BooleanProblem
+python3 -IB examples/verification/assurance/check.py
+```
+
+The [guide map](examples/verification/assurance/GuideMap.md) connects 33 guides and one transfer trial to 204 named declarations. Each entry identifies a checkable part of the task, shows a concrete application and gives a reason to withhold or reopen a result. The [combined replay](examples/verification/assurance/README.md) checks the proof paths, tests a new use in game theory and compares a SQLite recipient with the Lean model after each action. These checks cover the specified claims. Many decisions in the 215 guides still require judgment or evidence from the world.
+
+### Epistemic Engine
+
+The [Phase 0 clients](examples/verification/assurance/Interop.md) reconstruct applications over an explicit context, import dependent arguments, check a proof against a selected ledger history and return the resulting proof bytes. [Replay the exchange](examples/verification/assurance/README.md#engine-replay) locally with the matching release and Lean 4.37.1. The [earlier clients](examples/verification/capability/README.md#replay) remain available for their original source snapshots.
 
 ## Verifiable coding and systems engineering
 

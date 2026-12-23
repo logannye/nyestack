@@ -29,6 +29,20 @@ python3 -IB "$atlas/atlas.py" show "entry ID"
 
 Read back the ID and compare its fields and hashes with the source, including before relying on an earlier submission. If a local write was interrupted, inspect the entry for the same input before repeating it. Keep rejected or stale records unresolved. Do not claim a successful handoff with missing assignments. Never copy private controller records into the Atlas. An index entry cannot issue a permission, establish validity or replace the recipient's independent checks. Cross-project transfers still require the controls below.
 
+## Find a formal example
+
+From this skill's directory, look up a decision and the exact Lean declarations that support a narrower claim.
+
+```sh
+python3 -IB scripts/assurance.py list
+python3 -IB scripts/assurance.py show solve-constraints
+python3 -IB scripts/assurance.py impact Resolution
+```
+
+The lookup includes the premises, limitations, declaration names, axiom sets and source pins. A change to the resolution procedure reopens the combined proof. The separate enumeration proof uses the same formula and stays outside that change. Run `impact BooleanProblem` to see why changing the formula affects both.
+
+Use `python3 -IB scripts/assurance.py verify --root "$CHECKOUT"` to compare a trusted source checkout with the installed pins. Run `python3 -IB examples/verification/assurance/check.py` at the checkout root for a fresh Lean replay. An installation alone lacks the repository examples. Recheck your own target, permitted assumptions, evidence and operational authority before reuse. The impact report covers the listed Lean imports. Include changes to data, host code, policy and the receiving environment separately.
+
 ## Walk through a proof and a counterexample
 
 In a trusted NyeStack checkout, set `LEAN_BIN` to the absolute Lean 4.29.1 executable. The following rehearsal runs from a clean scratch directory. It stores a proof of exact single reservation, retrieves it from a fresh process, proves conservation across a batch by induction, replays the result for another consumer and withdraws the original proof. It also retains a counterexample to strict admission, accepts an alternate proof and refuses a definition change.

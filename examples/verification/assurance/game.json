@@ -1,0 +1,20 @@
+{
+  "question": "For each profile, what is the maximum unilateral gain of each player with and without exit? Who can profit? Is the full-menu profile optimal for the separate observatory score?",
+  "players": ["east", "west"],
+  "choices": ["reserve", "rush", "calibrate", "exit"],
+  "units": "Synthetic utility points per observing slot. Larger values are preferable.",
+  "timing": "Both teams choose simultaneously. The opponent stays fixed during each comparison.",
+  "profiles": [[1, 1], [2, 2], [0, 0]],
+  "system": {
+    "kind": "game",
+    "version": 1,
+    "actions": [4, 4],
+    "payoffs": [
+      [4, 4], [0, 5], [3, 3], [3, 2],
+      [5, 0], [1, 1], [2, 1], [2, 2],
+      [3, 3], [1, 2], [3, 3], [1, 2],
+      [2, 3], [2, 2], [2, 1], [2, 2]
+    ],
+    "welfare": [10, 4, 7, 5, 4, 2, 3, 4, 7, 3, 8, 4, 5, 4, 4, 0]
+  }
+}
