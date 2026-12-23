@@ -5,12 +5,14 @@ from copy import deepcopy
 from hashlib import sha256
 from io import StringIO
 import json
+import os
 from pathlib import Path
 from runpy import run_path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "examples/verification/assurance"
@@ -149,6 +151,18 @@ class CatalogTests(unittest.TestCase):
 
 
 class TrustTests(unittest.TestCase):
+    def test_checker_uses_the_selected_lean_before_ambient_tools(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            lean = root / "lean"
+            lean.touch()
+            info = f"Lean (version 4.29.1, commit {API['LEAN']}, Release)"
+            with patch.object(subprocess, "run", return_value=subprocess.CompletedProcess([], 0, info)):
+                with patch.dict(os.environ, {"PATH": str(root / "other")}):
+                    tools = CHECK["Tools"](root, "4.29.1", lean)
+            self.assertEqual(tools.checker, root / "leanchecker")
+            self.assertEqual(tools.env["PATH"].split(os.pathsep)[0], str(root))
+
     def test_no_cross_compiler_trust_inheritance(self):
         pins = DATA["declarations"]
         names = {n.rsplit(".", 1)[-1] for n, pin in pins.items() if "shape" in pin["engine"]}

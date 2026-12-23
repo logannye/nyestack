@@ -49,6 +49,8 @@ class Tools:
         self.info = command(root, self.env, self.lean, "--version").strip()
         need("version " + version + "," in self.info and "commit " + VERSIONS[version] + "," in self.info,
              self.lean, "Supply the exact Lean " + version + " release.")
+        # leanchecker runs "lean" by name to locate its libraries, even with an explicit --lean.
+        self.env["PATH"] = os.pathsep.join([str(self.lean.parent), env.get("PATH") or os.defpath])
         self.checker = self.lean.with_name("leanchecker")
 
     def invoke(self, root, *args, rejected=False):
