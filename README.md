@@ -1,14 +1,14 @@
 # NyeStack
 
-**Verifiable coding, systems engineering, and scientific discovery with agents.**
+**Machine-verifiable software and scientific discovery with agents.**
 
-[Install](#install) · [Try it](#try-it) · [Engineering](#verifiable-coding-and-systems-engineering) · [Research Atlas](#how-discovery-compounds) · [Working with agents](#working-with-agents) · [Skill directory](#skill-directory)
+[Try it](#try-it) · [Formal capabilities](#formal-capabilities) · [Install](#install) · [Engineering](#verifiable-coding-and-systems-engineering) · [Research Atlas](#how-discovery-compounds) · [Working with agents](#working-with-agents) · [Skill directory](#skill-directory)
 
-I’m Logan Nye. I built NyeStack so one person can direct a team of agents. When the agents finish, I want to know **how they checked their work** and **what the next team can build on**.
+Can you reconstruct a result after the agent that found it is gone? Can you use it in a different project, where the assumptions have changed?
 
-NyeStack is a collection of 215 skills for Codex and Claude Code. Each skill is a Markdown guide, often with executable checks and worked examples. One agent can use a skill directly. A team can divide a problem, work in parallel, and check that the pieces fit.
+NyeStack is a collection of 215 skills for Codex and Claude Code. The guides help agents choose methods, divide work and check results. The [Lean library](examples/verification/capability/README.md) gives agents a way to declare exactly what a method guarantees and to prove that several steps fit together. The private Research Atlas helps the next investigator find previous proofs, counterexamples and open questions.
 
-In software, agents trace a promise from the design through the code to what a user actually sees. In research, they leave behind results another investigator can check and extend. The **Research Atlas** brings those results, counterexamples, and open questions together in a private, searchable index.
+A skill can guide the search without settling the question. A consumer can ask for a proof, a checked certificate, a finite comparison or a measurement. Each kind of evidence supports a different conclusion. Decisions about taste, priorities and permission still belong to people.
 
 ## Try it
 
@@ -30,6 +30,29 @@ python3 -IB skills/engineering-mode/scripts/science.py network \
 ```
 
 Four people sit in a ring. At each step, one person chosen uniformly at random copies their clockwise neighbor’s vote. Both `1100` and `1010` start with two votes on each side. The probability of agreement within two steps is **1/8** for the first arrangement and **1/4** for the second. Counting neighboring disagreements as well as votes recovers both predictions in a smaller model. [See why that repair fails on a six-person ring](skills/verify-coarse-graining/references/method.md#challenge-the-reduction).
+
+## Formal capabilities
+
+**What information can you safely discard?** A checkpoint can forget a deleted row and accidentally bring it back. Two rings with the same vote count can evolve differently. Two collections of particles with identical measured moments can carry different flux.
+
+All three failures have the same proof. Find two allowed states that look identical to the observer and require different answers. No deterministic decoder can be right on both. [One Lean theorem](examples/verification/capability/Pilot.lean) rules out each proposed decoder. Three separate constructions show how to repair the model. The kinetic example also checks that the old counterexample fails when the permitted velocities change.
+
+Run the public library from the repository root with Python 3.10 or later, Elan and Lean 4.29.1 installed.
+
+```sh
+python3 -IB examples/verification/capability/check.py
+```
+
+The command builds and replays 12 modules in a fresh directory. It prints the compiler identity and a digest for each input. The public examples run without the Atlas or Epistemic Engine.
+
+| Step | What the consumer can check |
+|---|---|
+| [Declare](examples/verification/capability/Capability.lean) | Which inputs are allowed, what an answer must establish, and whether a search may abstain. |
+| [Apply](examples/verification/capability/Applications.lean) | Whether the proposed term answers the original question in this context using currently permitted declarations. |
+| [Compose](examples/verification/capability/Binding.lean) | Whether each premise is discharged and the second step uses the witness returned by the first. |
+| [Challenge](examples/verification/capability/Controls.lean) | What happens after changing the goal, binder, context, revision or allowed references. |
+
+The [Epistemic Engine clients](examples/verification/capability/Interop.md) import declarations from different libraries, interpret open proof trees and send a composed term back through the receiving checker. [Replay them](examples/verification/capability/README.md#replay) with the matching external sources. The current library covers this first set of applications. The skill directory describes the wider collection and its different levels of evidence.
 
 ## Verifiable coding and systems engineering
 
