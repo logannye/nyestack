@@ -1,0 +1,144 @@
+{
+  "checked_by_separate_reader": {
+    "application.fragment": "7b18ab5b46be9ba8e610a8c79d6cfd45c6ccf92a7884776bf2b33ed60354d26b",
+    "application.history": "7c28cf88f28ee8cbb1eb4fecddda1ef35a282ec94c8b9edd3fa1535adbd27bf1",
+    "application.received": "ca66a8f817fe62bfdc3e1943c12cfe790754ea5d192076b349d58e9b07f95b98",
+    "application.reference": "ca66a8f817fe62bfdc3e1943c12cfe790754ea5d192076b349d58e9b07f95b98",
+    "literal.fragment": "8887810cc3949e55ee25e7f6cbc6b564c8827177e4b61a68b6212334e0e3c352",
+    "literal.history": "75bab4618323f0f84e3c2818141020f24ea5a6dc4dc52a4148d5275c53845f8d",
+    "literal.received": "4a5ecc8de3c316938be062f71fa459560bfb3527a798380ede2f80befcb058ae",
+    "literal.reference": "4a5ecc8de3c316938be062f71fa459560bfb3527a798380ede2f80befcb058ae",
+    "out.request": "777b1373d45d67c0ba6e0d35fbd5fdee35648e8f9b2252c74457c253ca498db7"
+  },
+  "clients": {
+    "AssuranceClient": {
+      "declarations": {
+        "NyeStack.EngineRules.applyChecked": [],
+        "NyeStack.EngineRules.composed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NyeStack.EngineRules.fibers": [],
+        "NyeStack.EngineRules.heldOut": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NyeStack.EngineRules.received": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NyeStack.EngineRules.separate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NyeStack.EngineRules.wrongGoal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "sha256": "3c29ffec18fa9397980b95e019377484f5be881331e123a0607433049a590583"
+    },
+    "ByteClient": {
+      "declarations": {
+        "NyeStack.Exchange.atRequest": [],
+        "NyeStack.Exchange.exact": [],
+        "NyeStack.Exchange.fromFiles": [],
+        "NyeStack.Exchange.stored": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NyeStack.Exchange.unique": []
+      },
+      "sha256": "0e08762afe70267bf8147272109e235e0ffd4adbfda5108ed7688d74d637de76"
+    },
+    "CompositionClient": {
+      "declarations": {
+        "Discovery.Ledger.phaseZero": [],
+        "NyeStack.Live.body": [],
+        "NyeStack.Live.composed": [],
+        "NyeStack.Live.reissue": []
+      },
+      "sha256": "6d384a78daacf44b00405c5769385a896dd60caf64fb0ec52c1a72612203c22b"
+    },
+    "EngineClient": {
+      "declarations": {
+        "NyeStack.Engine.combined": [
+          "Classical.choice",
+          "propext"
+        ],
+        "NyeStack.Engine.imported": [
+          "Classical.choice",
+          "propext"
+        ],
+        "NyeStack.Engine.reflected": [],
+        "NyeStack.Engine.wrongGoal": [
+          "Classical.choice",
+          "propext"
+        ]
+      },
+      "sha256": "244b115693215249badcc7817a70ed9e67909766784d7e52e6847d20dead8187"
+    },
+    "FileClient": {
+      "declarations": {},
+      "sha256": "403024d5fc72cbbaac66e34b489cf33e0c79a167b9f4db9ff7a3f1d1cc42a5ef"
+    },
+    "JointClient": {
+      "declarations": {
+        "NyeStack.Joint.roundTrip": []
+      },
+      "sha256": "01fd3a39ac0c4821835f51a3d89755cb9b197c2993034315b2af6da81a2a5483"
+    },
+    "LiveClient": {
+      "declarations": {
+        "NyeStack.Live.Admission.proves": [],
+        "NyeStack.Live.atPin": [],
+        "NyeStack.Live.canUse": [],
+        "NyeStack.Live.consume": [],
+        "NyeStack.Live.eligible": [
+          "Classical.choice",
+          "propext"
+        ],
+        "NyeStack.Live.exactRead": [],
+        "NyeStack.Live.issue": [],
+        "NyeStack.Live.submit": [],
+        "NyeStack.Live.survives": [],
+        "NyeStack.Live.withdrawn": []
+      },
+      "sha256": "87af7eef83fb89345f9539d633869df73295fe421218c3c2538a60a7238261a1"
+    },
+    "MigrationClient": {
+      "declarations": {
+        "NyeStack.Migration.migrated": [],
+        "NyeStack.Migration.receipt": [],
+        "NyeStack.Migration.same": [],
+        "NyeStack.Migration.transfer": []
+      },
+      "sha256": "44e45dc2bfa856a8b871ae77ab0163bf2de5cb160ee22b5c0f56046a2e726b7d"
+    },
+    "OutboundClient": {
+      "declarations": {
+        "NyeStack.Outbound.admitted": [],
+        "NyeStack.Outbound.both": [],
+        "NyeStack.Outbound.checkedAgain": [],
+        "NyeStack.Outbound.impossible": [],
+        "NyeStack.Outbound.noSwap": []
+      },
+      "sha256": "2d107f00b4d0af433567840c158da760275823d510bfa901e54ea5191feff1a5"
+    },
+    "TransferClient": {
+      "declarations": {
+        "NyeStack.Transfer.coherent": [],
+        "NyeStack.Transfer.interpret": [],
+        "NyeStack.Transfer.via": []
+      },
+      "sha256": "5aab7caf107b9605ed24a682c34a5aeba1bfd53a8d0ccdf2af837778012faac3"
+    }
+  },
+  "comparisons": "f3368efc466ce23d323a11215e8a62160cbbff0e1ed78088ffc5ed87de8aec6a"
+}

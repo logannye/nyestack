@@ -1,0 +1,3690 @@
+{
+  "declarations": {
+    "NyeStack.Accounting.Trial.fixedRoster": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "NyeStack.Accounting.Trial.fixedRoster : And (Eq.{1} (NyeStack.Accounting.bound NyeStack.Accounting.Trial.plan NyeStack.Accounting.Trial.rows) true) (And (Eq.{1} (List.countP.{0} (NyeStack.Accounting.selected NyeStack.Accounting.Trial.grade) NyeStack.Accounting.Trial.rows) 2) (And (Eq.{1} (NyeStack.Accounting.charge NyeStack.Accounting.Attempt.cents NyeStack.Accounting.Trial.rows) 15) (And (Eq.{1} (NyeStack.Accounting.charge NyeStack.Accounting.Attempt.seconds NyeStack.Accounting.Trial.rows) 105) (And (Eq.{1} (NyeStack.Accounting.eligible NyeStack.Accounting.Trial.grade NyeStack.Accounting.Trial.plan NyeStack.Accounting.Trial.rows) false) (And (Eq.{1} (NyeStack.Accounting.eligible NyeStack.Accounting.Trial.grade (List.take.{0} 2 NyeStack.Accounting.Trial.plan) (List.cons.{0} NyeStack.Accounting.Trial.one (List.cons.{0} NyeStack.Accounting.Trial.two List.nil.{0}))) false) (And (Eq.{1} (NyeStack.Accounting.eligible NyeStack.Accounting.Trial.grade (List.cons.{0} { key := 1, order := List.cons.{0} NyeStack.Accounting.Trial.first List.nil.{0} } List.nil.{0}) (List.cons.{0} (have __src := NyeStack.Accounting.Trial.one; { key := NyeStack.Accounting.Log.key __src, attempts := NyeStack.Accounting.Log.attempts __src, selection := some.{0} 1 }) List.nil.{0})) false) (And (Eq.{1} (NyeStack.Accounting.eligible (fun x x_1 => none.{0}) (List.cons.{0} { key := 1, order := List.cons.{0} NyeStack.Accounting.Trial.first List.nil.{0} } List.nil.{0}) (List.cons.{0} NyeStack.Accounting.Trial.one List.nil.{0})) false) (Eq.{1} (NyeStack.Accounting.bound (List.take.{0} 2 NyeStack.Accounting.Trial.plan) (List.cons.{0} NyeStack.Accounting.Trial.one (List.cons.{0} NyeStack.Accounting.Trial.one List.nil.{0}))) false))))))))",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "Accounting",
+      "shape": "ecec33c67f9a0167214a1e9ec9afbdff170725e62a5fa6747219fa8376bbb36e",
+      "type_sha256": "36b6f79cd61dc5f1c06cf4e438e65f3fa7fc2db168136f8815d5eaf13749f220"
+    },
+    "NyeStack.Accounting.Trial.gap": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "NyeStack.Accounting.Trial.gap : And (Eq.{1} (NyeStack.Accounting.eligible NyeStack.Accounting.Trial.grade NyeStack.Accounting.Trial.planned NyeStack.Accounting.Trial.puzzles) true) (And (Eq.{1} (List.countP.{0} (fun r => Option.any.{0} (NyeStack.Accounting.correct NyeStack.Accounting.Trial.grade (NyeStack.Accounting.Log.key r)) (List.head?.{0} (NyeStack.Accounting.Log.attempts r))) NyeStack.Accounting.Trial.puzzles) 5) (And (Eq.{1} (List.countP.{0} (NyeStack.Accounting.solved NyeStack.Accounting.Trial.grade) NyeStack.Accounting.Trial.puzzles) 8) (And (Eq.{1} (List.countP.{0} (fun r => List.all.{0} (NyeStack.Accounting.Log.attempts r) (NyeStack.Accounting.correct NyeStack.Accounting.Trial.grade (NyeStack.Accounting.Log.key r))) NyeStack.Accounting.Trial.puzzles) 3) (And (Eq.{1} (List.sum.{0} (List.map.{0, 0} (fun r => List.countP.{0} (NyeStack.Accounting.correct NyeStack.Accounting.Trial.grade (NyeStack.Accounting.Log.key r)) (NyeStack.Accounting.Log.attempts r)) NyeStack.Accounting.Trial.puzzles)) 11) (And (Eq.{1} (List.countP.{0} (NyeStack.Accounting.selected NyeStack.Accounting.Trial.grade) NyeStack.Accounting.Trial.puzzles) 6) (Eq.{1} (NyeStack.Accounting.charge NyeStack.Accounting.Attempt.cents NyeStack.Accounting.Trial.puzzles) 20))))))",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "Accounting",
+      "shape": "a069b4959f2e6aa85bb1c9835f3b0ed61aaa17f03fcb3d6a19ef1ec91f089af2",
+      "type_sha256": "3513776a5079e7154250dab76fecb94c5742fdb0f136463b3fe869b0bafecbc4"
+    },
+    "NyeStack.Accounting.charge": {
+      "axioms": [],
+      "display": "NyeStack.Accounting.charge : (NyeStack.Accounting.Attempt → Nat) → List.{0} NyeStack.Accounting.Log → Nat",
+      "engine": {},
+      "kind": "definition",
+      "module": "Accounting",
+      "shape": "f260190d34005da4bfa114ddd31f6f759638075c67d9e6c65224131bee3f1448",
+      "type_sha256": "2b8c53519d7fa46f3f7a8a2c2735683a712b93e82f26f42dc42612bfbee62ea9"
+    },
+    "NyeStack.Accounting.denominators": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Accounting.denominators : ∀ (g : NyeStack.Accounting.Grade) {plan : List.{0} NyeStack.Accounting.Case} {rs : List.{0} NyeStack.Accounting.Log}, Eq.{1} (NyeStack.Accounting.bound plan rs) true → And (LE.le.{0} (List.countP.{0} (NyeStack.Accounting.selected g) rs) (List.countP.{0} (NyeStack.Accounting.solved g) rs)) (And (LE.le.{0} (List.countP.{0} (NyeStack.Accounting.solved g) rs) (List.length.{0} plan)) (∀ (x : NyeStack.Accounting.Log), Membership.mem.{0, 0} rs x → ∀ (y : NyeStack.Accounting.Log), Membership.mem.{0, 0} rs y → Eq.{1} (NyeStack.Accounting.Log.key x) (NyeStack.Accounting.Log.key y) → Eq.{1} x y))",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "Accounting",
+      "shape": "6f422325009bb77819dd984a4d5a591ad028f60f7f779d7b5014143995e6774a",
+      "type_sha256": "be23c5da4e9ada22b3217125762e57c9d2fb4f5309512549154ae25a81160dc0"
+    },
+    "NyeStack.Accounting.eligible": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "NyeStack.Accounting.eligible : NyeStack.Accounting.Grade → List.{0} NyeStack.Accounting.Case → List.{0} NyeStack.Accounting.Log → Bool",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "propext"
+        ]
+      },
+      "kind": "definition",
+      "module": "Accounting",
+      "shape": "a3d8f7b121d6549dfd8a5b5b49c9641fa3d2a6e1885fb7e49cf8a2b9898f6cde",
+      "type_sha256": "2ae946cdeb0d4f3ca111abadadb6b414ea606f692f39286cbe38ad6d500da532"
+    },
+    "NyeStack.Accounting.everyAttempt": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "NyeStack.Accounting.everyAttempt : ∀ (cost : NyeStack.Accounting.Attempt → Nat) (r : NyeStack.Accounting.Log) (rs : List.{0} NyeStack.Accounting.Log), Eq.{1} (NyeStack.Accounting.charge cost (List.cons.{0} r rs)) (HAdd.hAdd.{0, 0, 0} (List.sum.{0} (List.map.{0, 0} cost (NyeStack.Accounting.Log.attempts r))) (NyeStack.Accounting.charge cost rs))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Accounting",
+      "shape": "8e018437f7651a84af350a530900707f4703a4004b085dadf45a469fd86032c1",
+      "type_sha256": "bd7277319fe03fb4127e6737b868421b0c5cd04db256b2336346c99003d52a81"
+    },
+    "NyeStack.Accounting.exactSelection": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "@NyeStack.Accounting.exactSelection : ∀ {g : NyeStack.Accounting.Grade} {r : NyeStack.Accounting.Log}, Eq.{1} (NyeStack.Accounting.selected g r) true → Exists.{1} fun i => Exists.{1} fun a => And (Eq.{1} (NyeStack.Accounting.Log.selection r) (some.{0} i)) (And (Eq.{1} (getElem?.{0, 0, 0} (NyeStack.Accounting.Log.attempts r) i) (some.{0} a)) (And (Eq.{1} (Option.isSome.{0} (NyeStack.Accounting.Attempt.result a)) true) (Eq.{1} (g (NyeStack.Accounting.Log.key r) a) (some.{0} true))))",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "Accounting",
+      "shape": "4f985632f4d9a793e676b2f65f21991ec8b553b3f45dae503239ee229cff1ccb",
+      "type_sha256": "a04ea2c03aeb62d344dc9870fd3a9a55c66b3ba522874f46eb68a7605ae71124"
+    },
+    "NyeStack.Accounting.held": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Accounting.held : ∀ {g : NyeStack.Accounting.Grade} {rs : List.{0} NyeStack.Accounting.Log} {r : NyeStack.Accounting.Log} {a : NyeStack.Accounting.Attempt}, Membership.mem.{0, 0} rs r → Membership.mem.{0, 0} (NyeStack.Accounting.Log.attempts r) a → Eq.{1} (NyeStack.Accounting.critical g (NyeStack.Accounting.Log.key r) a) true → ∀ (plan : List.{0} NyeStack.Accounting.Case), Eq.{1} (NyeStack.Accounting.eligible g plan rs) false",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "Accounting",
+      "shape": "dac32aa018ecf3e361d93bd4b9ea58066f4ba62068f989354891d970365d63b3",
+      "type_sha256": "1145acae0309695b2ae070f0cc6cc3083ca0e2c58d62c1ec459fd901d139fbf6"
+    },
+    "NyeStack.Accounting.retryAdded": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Accounting.retryAdded : ∀ (cost : NyeStack.Accounting.Attempt → Nat) (r : NyeStack.Accounting.Log) (a : NyeStack.Accounting.Attempt) (rs : List.{0} NyeStack.Accounting.Log), Eq.{1} (NyeStack.Accounting.charge cost (List.cons.{0} { key := NyeStack.Accounting.Log.key r, attempts := HAppend.hAppend.{0, 0, 0} (NyeStack.Accounting.Log.attempts r) (List.cons.{0} a List.nil.{0}), selection := NyeStack.Accounting.Log.selection r } rs)) (HAdd.hAdd.{0, 0, 0} (NyeStack.Accounting.charge cost (List.cons.{0} r rs)) (cost a))",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "Accounting",
+      "shape": "7e2cb4a36de4d597203ffefd59f3dc1d27c471a22d8582f5b68024fb71fc6572",
+      "type_sha256": "70b4f736de79e7ad764547c56e7954d2f3acefdbc82da321a00d49f664dd44b8"
+    },
+    "NyeStack.Accounting.selected": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "NyeStack.Accounting.selected : NyeStack.Accounting.Grade → NyeStack.Accounting.Log → Bool",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "propext"
+        ]
+      },
+      "kind": "definition",
+      "module": "Accounting",
+      "shape": "655e415e1ad6361f5def3708be5ba2a67eadcb36bf6dbcd5d877ed03e8c2cf9e",
+      "type_sha256": "1f267b09b56d59677a8056b178dbae536328b140dcc8e221f8228fa8b849b873"
+    },
+    "NyeStack.Accounting.solved": {
+      "axioms": [],
+      "display": "NyeStack.Accounting.solved : NyeStack.Accounting.Grade → NyeStack.Accounting.Log → Bool",
+      "engine": {},
+      "kind": "definition",
+      "module": "Accounting",
+      "shape": "7e9c1a4f6422062253beecbd320bb405ac9429ce0434fe15272e9a3d37b88a07",
+      "type_sha256": "1f267b09b56d59677a8056b178dbae536328b140dcc8e221f8228fa8b849b873"
+    },
+    "NyeStack.AdapterCases.populated": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.AdapterCases.populated : And (Eq.{1} (List.length.{0} NyeStack.AdapterCases.casesToCheck) 392) (∀ (xs : List.{0} Nat), Membership.mem.{0, 0} NyeStack.AdapterCases.casesToCheck xs → And (LE.le.{0} 1 (List.length.{0} xs)) (LE.le.{0} (List.length.{0} xs) 5))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "AdapterCases",
+      "shape": "1c95b2febe9f768c46d9eacd069f9b9440250c2662d2ec0cb3276c78e2ad1a5c",
+      "type_sha256": "0f68ab83a21d767f791ca70e3b579f4cee17ab29b4bca8d8da413f201904fbd5"
+    },
+    "NyeStack.Assurance.afterPlug": {
+      "axioms": [],
+      "display": "NyeStack.Assurance.afterPlug : ∀ (r : NyeStack.Assurance.Law) (s : NyeStack.Rule.Slot.{0, 0, 0} r → NyeStack.Assurance.Law), (∀ (i : NyeStack.Rule.Slot.{0, 0, 0} r), Eq.{1} (NyeStack.Rule.gives.{0, 0, 0} (s i)) (NyeStack.Rule.need.{0, 0, 0} r i)) → (∀ (i : NyeStack.Rule.Slot.{0, 0, 0} r) (j : NyeStack.Rule.Slot.{0, 0, 0} (s i)), NyeStack.Rule.need.{0, 0, 0} (s i) j) → NyeStack.Rule.gives.{0, 0, 0} r",
+      "engine": {},
+      "kind": "theorem",
+      "module": "LawPorts",
+      "shape": "d2e15e0ed0a9c11d31804a8f244b3c8f93e66bca6de866e938afa0f02330817b",
+      "type_sha256": "cee64241e654ecc25341cbbc7c8d21f421f7e17ae6c6857f912888d12a4d85f5"
+    },
+    "NyeStack.Assurance.blocked": {
+      "axioms": [],
+      "display": "NyeStack.Assurance.blocked : ∀ (r : NyeStack.Assurance.Law) (i : NyeStack.Rule.Slot.{0, 0, 0} r), Not (NyeStack.Rule.need.{0, 0, 0} r i) → Not (∀ (j : NyeStack.Rule.Slot.{0, 0, 0} r), NyeStack.Rule.need.{0, 0, 0} r j)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "LawPorts",
+      "shape": "f1c93f0b27ea6d8217e8b17140aa01973d2bfe43f987a3c262d113410fad093d",
+      "type_sha256": "807ca70e537f76055a16e2b7faf5c8fefb6ca004cdb218a6674a95d8b6019401"
+    },
+    "NyeStack.Assurance.discharge": {
+      "axioms": [],
+      "display": "@NyeStack.Assurance.discharge.{u_1, u_2, u_3} : ∀ {J : Type u_1} {E : J → Type u_2} (r : NyeStack.Rule.{u_1, u_2, u_3} J E) (p : J → Prop), (∀ (j : J) (a : E j), p j) → ∀ (a : (i : NyeStack.Rule.Slot.{u_1, u_2, u_3} r) → E (NyeStack.Rule.need.{u_1, u_2, u_3} r i)), p (NyeStack.Rule.gives.{u_1, u_2, u_3} r)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "LawPorts",
+      "shape": "e292a290bc5b969f6aaa2154f7153fd44ba9ca45836d87b55f53000e8ae2d864",
+      "type_sha256": "e1bb1c5feeb0e260d217e12d6a4e16ac30b808249851627788879dede9818229"
+    },
+    "NyeStack.Assurance.needs": {
+      "axioms": [],
+      "display": "@NyeStack.Assurance.needs.{u_1, u_2, u_3} : ∀ {S : NyeStack.Spec.{u_1, u_2}} (c : NyeStack.Spec.Checker.{u_1, u_2, u_3} S) (x : NyeStack.Spec.Input.{u_1, u_2} S) (y : NyeStack.Spec.Out.{u_1, u_2} S x) (a : NyeStack.Spec.Checker.Witness.{u_1, u_2, u_3} c x y), Iff (∀ (i : NyeStack.Rule.Slot.{0, 0, 0} (NyeStack.Assurance.validation.{u_1, u_2, u_3} c x y a)), NyeStack.Rule.need.{0, 0, 0} (NyeStack.Assurance.validation.{u_1, u_2, u_3} c x y a) i) (And (NyeStack.Spec.pre.{u_1, u_2} S x) (Eq.{1} (NyeStack.Spec.Checker.test.{u_1, u_2, u_3} c x y a) true))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "LawPorts",
+      "shape": "d4c4b4df1ee31e0c0699994e4f9f1844384b873391179beb3f3c3f0a5a01aab9",
+      "type_sha256": "c70fa812532969383320d9635505ee9fa1e8c82c7b71579022e22a32e81ed7a3"
+    },
+    "NyeStack.Assurance.recover": {
+      "axioms": [],
+      "display": "NyeStack.Assurance.recover : ∀ (r : NyeStack.Assurance.Law), (∀ (i : NyeStack.Rule.Slot.{0, 0, 0} r), NyeStack.Rule.need.{0, 0, 0} r i) → NyeStack.Rule.gives.{0, 0, 0} r",
+      "engine": {},
+      "kind": "theorem",
+      "module": "LawPorts",
+      "shape": "84625ebe01ac1e42ed3dbec4e2339144ff6869a55f34d97e42dec3f096ddb1f0",
+      "type_sha256": "2c1d62dbf237dd64b40050815472428576bd619f5fe68d44fe939cb25c3bfada"
+    },
+    "NyeStack.Assurance.validation": {
+      "axioms": [],
+      "display": "@NyeStack.Assurance.validation.{u_1, u_2, u_3} : {S : NyeStack.Spec.{u_1, u_2}} → (c : NyeStack.Spec.Checker.{u_1, u_2, u_3} S) → (x : NyeStack.Spec.Input.{u_1, u_2} S) → (y : NyeStack.Spec.Out.{u_1, u_2} S x) → NyeStack.Spec.Checker.Witness.{u_1, u_2, u_3} c x y → NyeStack.Assurance.Law",
+      "engine": {},
+      "kind": "definition",
+      "module": "LawPorts",
+      "shape": "3171b4a327e8982256b519adaf6e2da270ef535f031581e6b6e32b1e52d5f45b",
+      "type_sha256": "c007c2c9d946144b0c6aa06731c26dbc7748454a90460aac378cde833db703af"
+    },
+    "NyeStack.Bounds.Parabola.certified": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Bounds.Parabola.certified : ∀ (x : Rat), LE.le.{0} 0 x → LE.le.{0} x 1 → NyeStack.Bounds.encloses.{0} NyeStack.Bounds.Parabola.area (fun x => 1) 0 (1 / 4) x",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Enclosures",
+      "shape": "a0d7382a0587c573b12ca95962f2f09d9cd9cec4cba40b6870905cf0a7ac5c20",
+      "type_sha256": "678587d0a25b3f032686dbafd6cde0b986c95b8ef4c5e9887b23e2f3e284d7a5"
+    },
+    "NyeStack.Bounds.Parabola.sharedZero": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Bounds.Parabola.sharedZero : ∀ (l h : Rat) (c : NyeStack.Bounds.Cover.{0, 0} (NyeStack.Bounds.Row.{0} id.{1} id.{1}) (-1) 1), Ne.{1} (NyeStack.Bounds.Cover.check.{0, 0} (NyeStack.Bounds.supports.{0} l h) c) true",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Enclosures",
+      "shape": "ba7001d6c7636675e6c13c30bd0205969b932ffed98c343ac9cbb57200134886",
+      "type_sha256": "13d78ed053b2d1cb7d81ec25df68d5af2aad2e0ac7e3e7a2149404175d3160d9"
+    },
+    "NyeStack.Bounds.Parabola.tight": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Bounds.Parabola.tight : And (Eq.{1} (NyeStack.Bounds.Cover.check.{0, 0} (NyeStack.Bounds.supports.{0} 0 (1 / 5)) NyeStack.Bounds.Parabola.halves) false) (Eq.{1} (NyeStack.Bounds.Parabola.area (1 / 2)) (1 / 4))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Enclosures",
+      "shape": "ca37489958abcafa7df1562f80eb16b41b7b73ce684ac75e1c65ec1929c6b381",
+      "type_sha256": "e8a93c8b908db7d34b2cf740b203c13eb54a7d2c947ae70addb5578f18957d35"
+    },
+    "NyeStack.Bounds.canceled": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Bounds.canceled.{u_1} : ∀ {R : Type u_1} [inst : Lean.Grind.Field.{u_1} R] [inst_1 : LE.{u_1} R] [inst_2 : LT.{u_1} R] [Std.LawfulOrderLT.{u_1} R] [inst_4 : Std.IsLinearOrder.{u_1} R] [Lean.Grind.OrderedRing.{u_1} R] {P Q : R → R} {a b : R} [inst_6 : DecidableLE.{u_1} R] [inst_7 : DecidableLT.{u_1} R] {l h : R} (c : NyeStack.Bounds.Cover.{u_1, u_1} (NyeStack.Bounds.Row.{u_1} P Q) a b) {x : R}, LE.le.{u_1} a x → LE.le.{u_1} x b → Eq.{u_1 + 1} (Q x) 0 → Ne.{1} (NyeStack.Bounds.Cover.check.{u_1, u_1} (NyeStack.Bounds.supports.{u_1} l h) c) true",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Enclosures",
+      "shape": "4faca09f05b659e18de2484e3b7d946e0cef5b0b127c5d9cd7004ee8c54f004f",
+      "type_sha256": "af5c291321ad06e5dbe06317348b76ff1e2e89eed490a70d8f87b73534d7aeb3"
+    },
+    "NyeStack.Bounds.rounding": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Bounds.rounding : And (Eq.{1} (NyeStack.Bounds.verdict.{0} 499 500 500) NyeStack.Bounds.Decision.refine) (And (Eq.{1} (NyeStack.Bounds.verdict.{0} 499 499 500) NyeStack.Bounds.Decision.reject) (Eq.{1} (NyeStack.Bounds.verdict.{0} 500 500 500) NyeStack.Bounds.Decision.accept))",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "Enclosures",
+      "shape": "96f39cde9401f8bb787dea55ab656c91e0dcf6501d0f68612fe039e278c21a10",
+      "type_sha256": "0f451179c303f48954f0461b89ab68cba6405e8596a9786469fe58657e3cb237"
+    },
+    "NyeStack.Bounds.supports": {
+      "axioms": [],
+      "display": "@NyeStack.Bounds.supports.{u_1} : {R : Type u_1} → [inst : Lean.Grind.Field.{u_1} R] → [inst_1 : LE.{u_1} R] → [inst_2 : LT.{u_1} R] → {P Q : R → R} → [DecidableLE.{u_1} R] → [DecidableLT.{u_1} R] → R → R → (a b : R) → NyeStack.Bounds.Row.{u_1} P Q a b → Bool",
+      "engine": {},
+      "kind": "definition",
+      "module": "Enclosures",
+      "shape": "bda66de47f548cd7e013984d86ccc1a245f0264b342c49cdc3cfa473db1f80d1",
+      "type_sha256": "746a5ef045014691eb843ac5b6adfe1f493aa1553540a97f8de09ae306c0e8a7"
+    },
+    "NyeStack.Bounds.threshold": {
+      "axioms": [],
+      "display": "@NyeStack.Bounds.threshold.{u_1} : ∀ {R : Type u_1} [inst : LE.{u_1} R] [Std.IsLinearOrder.{u_1} R] [inst_2 : DecidableLE.{u_1} R] {lo hi x : R}, LE.le.{u_1} lo x → LE.le.{u_1} x hi → ∀ (t : R), And (Eq.{1} (NyeStack.Bounds.verdict.{u_1} lo hi t) NyeStack.Bounds.Decision.accept → LE.le.{u_1} t x) (Eq.{1} (NyeStack.Bounds.verdict.{u_1} lo hi t) NyeStack.Bounds.Decision.reject → Not (LE.le.{u_1} t x))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Enclosures",
+      "shape": "dccaea5866fd7f43f4587da94005b95ddc97ff11a223979d154435469eef7047",
+      "type_sha256": "7d85bd32f1fc3d0df7b5b3aac4f6129f3fd442a6bb8ffff764e0fc0e34bf0a75"
+    },
+    "NyeStack.Bounds.uniform": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Bounds.uniform.{u_1} : ∀ {R : Type u_1} [inst : Lean.Grind.Field.{u_1} R] [inst_1 : LE.{u_1} R] [inst_2 : LT.{u_1} R] [Std.LawfulOrderLT.{u_1} R] [inst_4 : Std.IsLinearOrder.{u_1} R] [Lean.Grind.OrderedRing.{u_1} R] {P Q : R → R} {a b : R} [inst_6 : DecidableLE.{u_1} R] [inst_7 : DecidableLT.{u_1} R] {l h : R} (c : NyeStack.Bounds.Cover.{u_1, u_1} (NyeStack.Bounds.Row.{u_1} P Q) a b), Eq.{1} (NyeStack.Bounds.Cover.check.{u_1, u_1} (NyeStack.Bounds.supports.{u_1} l h) c) true → ∀ (x : R), LE.le.{u_1} a x → LE.le.{u_1} x b → NyeStack.Bounds.encloses.{u_1} P Q l h x",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Enclosures",
+      "shape": "48679fc0fd4d6263d493b6f896733b481d35bc81fc95320ccd4b313ffc0be620",
+      "type_sha256": "8aff2359d194799f5a31565126f763e9b71e47fc327fef7e9e2fcfc3f907bc7a"
+    },
+    "NyeStack.Bounds.verdict": {
+      "axioms": [],
+      "display": "@NyeStack.Bounds.verdict.{u_1} : {R : Type u_1} → [inst : LE.{u_1} R] → [DecidableLE.{u_1} R] → R → R → R → NyeStack.Bounds.Decision",
+      "engine": {},
+      "kind": "definition",
+      "module": "Enclosures",
+      "shape": "ddc8ff03c4d44fa085d83402fcb850d62b98c28a97ec9e0b1783ca684058a5cb",
+      "type_sha256": "60b35850fd11416fe015672824b9187f5feb748c551f79a61dcf428c58872b53"
+    },
+    "NyeStack.CNF.Resolution.checker": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.CNF.Resolution.checker : NyeStack.Spec.Checker.{0, 0, 0} NyeStack.CNF.Resolution.refutation",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "definition",
+      "module": "Resolution",
+      "shape": "9e97b500cf5c94e34e7de337d0ca6d388b2b953d958806edd445e7d7c143dbdc",
+      "type_sha256": "b09a5c6572865519a8c79cfa406988f8be156d3f9537f97d1c05680ed11d8a0e"
+    },
+    "NyeStack.CNF.Resolution.contradiction": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.CNF.Resolution.contradiction : NyeStack.CNF.Unsat NyeStack.CNF.Triangle.formula",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "Resolution",
+      "shape": "32a5fe82706df057c85c483fd1b43033de32840061b680afbf8bb1e4e26e4964",
+      "type_sha256": "cc0b3cdec6583a30ccf7608bdcd8884f6f4963873d979923138a456b308d8f6d"
+    },
+    "NyeStack.CNF.Resolution.independentSet": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.CNF.Resolution.independentSet : ∀ (x : NyeStack.CNF.Triangle.Choice), Not (NyeStack.CNF.Triangle.legal x)",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "Resolution",
+      "shape": "81a01e3c9d05aaff94ef58f2a8a6ca4b54bf93c13e2058625bd5921303fe2a3e",
+      "type_sha256": "c3d3169b110ec117c048a480172dd234e1ffadc240c927ae2199a468efd6f83f"
+    },
+    "NyeStack.CNF.Resolution.replay": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.CNF.Resolution.replay : NyeStack.CNF.Formula → List.{0} NyeStack.CNF.Resolution.Step → Bool",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "shape": "cc7361c1d852d4a917c90bca79b8cecbb8a2025abb006c24669b800201b72811"
+      },
+      "kind": "definition",
+      "module": "Resolution",
+      "shape": "a8a62faf6c4058adba3750b89b3691226491a547fc8171292840c6eb0788e28d",
+      "type_sha256": "e8c0d847c5af3af6050051ca1f1ce50d4acc7c4ee36c8ed6a404b13355f51664"
+    },
+    "NyeStack.CNF.Resolution.sound": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.CNF.Resolution.sound : ∀ {f : NyeStack.CNF.Formula} {steps : List.{0} NyeStack.CNF.Resolution.Step}, Eq.{1} (NyeStack.CNF.Resolution.replay f steps) true → NyeStack.CNF.Unsat f",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "Resolution",
+      "shape": "1d54cf0ec6ce8e75fc072de9c1daf5102ce7ca63945ef8383a6aca0676433315",
+      "type_sha256": "182b02f96c771e0cde2e0ae8ad2f3569003ca2a5e7865aa5cb80b038107c330d"
+    },
+    "NyeStack.CNF.Resolution.wrongInput": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.CNF.Resolution.wrongInput : And (Eq.{1} (NyeStack.CNF.Resolution.replay NyeStack.CNF.Triangle.relaxed NyeStack.CNF.Resolution.five) false) (And (Eq.{1} (NyeStack.CNF.Resolution.replay NyeStack.CNF.Triangle.formula (List.take.{0} 4 NyeStack.CNF.Resolution.five)) false) (Eq.{1} (NyeStack.CNF.Resolution.replay NyeStack.CNF.Triangle.formula (List.cons.{0} { left := 1, right := 7, pivot := NyeStack.CNF.Triangle.pos 2 } List.nil.{0})) false))",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "Resolution",
+      "shape": "ad061fc253eb099a217b1a1048f5560ec4ef25018b6505e9262d5429c55633e2",
+      "type_sha256": "2462880525b4c293baf11e129495f454b877d61788f473a6547e3d1acde1b407"
+    },
+    "NyeStack.CNF.exclude": {
+      "axioms": [],
+      "display": "@NyeStack.CNF.exclude : ∀ {X : Type} {f : NyeStack.CNF.Formula} (legal : X → Prop) (encode : X → NyeStack.CNF.Assignment), (∀ (x : X), legal x → NyeStack.CNF.satisfies (encode x) f) → NyeStack.CNF.Unsat f → ∀ (x : X), Not (legal x)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "BooleanProblem",
+      "shape": "7c3116e14c40233a8c4a4e08def989fdc67c6c7b6f5032bb06ca0624a44d6186",
+      "type_sha256": "e3bd9256706e1e3e54bd54e189e275d2b9ca742cc472f55fcabc550bc4a1adb0"
+    },
+    "NyeStack.Calibration.discrete": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Calibration.discrete : ∀ (a b : Nat), Eq.{1} (HAdd.hAdd.{0, 0, 0} a b) 6 → Survey.Compatible a b → And (NyeStack.Linear.feasible.{0} NyeStack.Calibration.matrix NyeStack.Calibration.rhs (NyeStack.Linear.Examples.two ↑a ↑b)) (And (LE.le.{0} 3 (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) (NyeStack.Linear.Examples.two ↑a ↑b))) (LE.le.{0} (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) (NyeStack.Linear.Examples.two ↑a ↑b)) 4))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "ModelBridges",
+      "shape": "a7020b0c8159483aa40fa82bd884b3aaadf38b9537ef65b7360ebea35f2c1a9c",
+      "type_sha256": "ab496c7adca9ded46450ae934bb7fbcecaff313f47adff0ce5b38ab59d317c23"
+    },
+    "NyeStack.Calibration.interval": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Calibration.interval : ∀ (x : NyeStack.Linear.Vec.{0} Rat 2), NyeStack.Linear.feasible.{0} NyeStack.Calibration.matrix NyeStack.Calibration.rhs x → And (LE.le.{0} 3 (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) x)) (LE.le.{0} (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) x) 4)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "ModelBridges",
+      "shape": "1327ce5b653e024520da3e19ffeb7eadcae9693ac348cca1aa00e440f0e5e11f",
+      "type_sha256": "aab5dd13ec5bc03a8b1007d668f8146846b691ba6df8a4613b5e9010c879249c"
+    },
+    "NyeStack.Calibration.strictRelaxation": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Calibration.strictRelaxation : And (NyeStack.Linear.feasible.{0} NyeStack.Calibration.matrix NyeStack.Calibration.rhs (NyeStack.Linear.Examples.two (7 / 2) (5 / 2))) (And (Ne.{1} (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) (NyeStack.Linear.Examples.two (7 / 2) (5 / 2))) 3) (Ne.{1} (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) (NyeStack.Linear.Examples.two (7 / 2) (5 / 2))) 4))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "ModelBridges",
+      "shape": "1bdcd3ea8446f6c3e4c2fbc6e43e7c1435820542810f13d0c00e936157a0f8b8",
+      "type_sha256": "4bfc2b657f6b8a02113110d3aec5786436869294786d5128939f4f6a6423d54d"
+    },
+    "NyeStack.ColorCodes.count": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.ColorCodes.count : ∀ {n : Nat} (xs : List.{0} (NyeStack.ColorCodes.Code n)) (bitTest : NyeStack.ColorCodes.Code n → Bool) (colorTest : NyeStack.ColorCodes.Coloring n → Bool), (∀ (b : NyeStack.ColorCodes.Code n), Iff (Eq.{1} (bitTest b) true) (NyeStack.ColorCodes.mono b)) → (∀ (c : NyeStack.ColorCodes.Coloring n), Iff (Eq.{1} (colorTest c) true) (Triangle (NyeStack.ColorCodes.table c))) → Eq.{1} (List.countP.{0} colorTest (List.map.{0, 0} NyeStack.ColorCodes.decode xs)) (List.countP.{0} bitTest xs)",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "ColorCodes",
+      "shape": "08429b68526fe682c7fdd2d014db7af7023969e0b9fadfe4889c15f13cd8cbc3",
+      "type_sha256": "f56426cc14c2cfeaa866594555a146882bbe91997e3d286a66bc10e6c3de01d4"
+    },
+    "NyeStack.ColorCodes.decode": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.ColorCodes.decode : {n : Nat} → NyeStack.ColorCodes.Code n → NyeStack.ColorCodes.Coloring n",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "definition",
+      "module": "ColorCodes",
+      "shape": "627a902c0167973a5dea5f31189f914bbf29281e274ca224366e952d333d9b70",
+      "type_sha256": "87886e1ecbcdf3a44fbbdcecb9670e4964a7431cf9fbb1ab7e17ad33c519e909"
+    },
+    "NyeStack.ColorCodes.encode": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.ColorCodes.encode : {n : Nat} → NyeStack.ColorCodes.Coloring n → NyeStack.ColorCodes.Code n",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "definition",
+      "module": "ColorCodes",
+      "shape": "78fcc6d1880036cc758793f217d876979fb77c9cce9e58116061447dc06aaa71",
+      "type_sha256": "735e2a772bd03d3a21c22ddecf39f1b1fa817e8ccd6038d4f160cc512689eb8a"
+    },
+    "NyeStack.ColorCodes.extraBit": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.ColorCodes.extraBit : ∀ {n : Nat} (b : NyeStack.ColorCodes.Code n), And (Ne.{1} (Prod.mk.{0, 0} b false) (Prod.mk.{0, 0} b true)) (Eq.{1} (NyeStack.ColorCodes.decode (Prod.fst.{0, 0} (Prod.mk.{0, 0} b false))) (NyeStack.ColorCodes.decode (Prod.fst.{0, 0} (Prod.mk.{0, 0} b true))))",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "ColorCodes",
+      "shape": "7abb978140f20631b8200072854669c6a48b5a6620d6254b308dc28eae936e81",
+      "type_sha256": "97c9e6db13faece03da917d3e35bf88e147412bd365e1638cdc7d7f79f139a99"
+    },
+    "NyeStack.ColorCodes.once": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.ColorCodes.once : ∀ {n : Nat} (c : NyeStack.ColorCodes.Coloring n), Exists.{1} fun b => And (Eq.{1} (NyeStack.ColorCodes.decode b) c) (∀ (d : NyeStack.ColorCodes.Code n), Eq.{1} (NyeStack.ColorCodes.decode d) c → Eq.{1} d b)",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "ColorCodes",
+      "shape": "3410d57d6fd19b7d11fd04d04510af59f086086b4421679a526ab43b1310e3c9",
+      "type_sha256": "afdc474ee32f0cafa5df973b266d508909eac683f5c25f3e3067437e5c93432c"
+    },
+    "NyeStack.ColorCodes.six": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.ColorCodes.six : ∀ (b : NyeStack.ColorCodes.Code 6), NyeStack.ColorCodes.mono b",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "ColorCodes",
+      "shape": "807740565f9887c25e19f047cd19799eaa22a6a92b448c2a86bb0bdc9846a1da",
+      "type_sha256": "999aa200e311451313bc8205c84c86e7bbfdcb9c1126106130f2e29f9fdcba08"
+    },
+    "NyeStack.ColorCodes.strict": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.ColorCodes.strict : ∀ {n : Nat} (b : NyeStack.ColorCodes.Code n), Iff (NyeStack.ColorCodes.mono b) (Triangle (NyeStack.ColorCodes.table (NyeStack.ColorCodes.decode b)))",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "ColorCodes",
+      "shape": "35b4c60f3105bf5552cd76380cf4a7133854cc9168924e974b6e0671b049535b",
+      "type_sha256": "87542f17a51f8c6dd6949cf68c09944fb0cf2dc165339bf95a66ccaf4e1df720"
+    },
+    "NyeStack.Contribution.join": {
+      "axioms": [],
+      "display": "@NyeStack.Contribution.join.{u_1, u_2, u_3, u_4} : {I : Type u_1} → {P : I → Type u_2} → {Q : I → Type u_3} → {R : I → Type u_4} → (goal : I) → (P goal → Q goal → R goal) → (left : NyeStack.Contribution.{u_1, u_2} P) → Eq.{u_1 + 1} (NyeStack.Contribution.index.{u_1, u_2} left) goal → (right : NyeStack.Contribution.{u_1, u_3} Q) → Eq.{u_1 + 1} (NyeStack.Contribution.index.{u_1, u_3} right) goal → R goal",
+      "engine": {},
+      "kind": "definition",
+      "module": "Obligations",
+      "shape": "617e7a3721fe487402d319a7cfe7ad1aa28bdad0de935b9b5ba934468725ad3c",
+      "type_sha256": "771b93c0b9bcc519abe3db0660ac8abe310fd1da98e35bd5fe1378bb2cceacae"
+    },
+    "NyeStack.Contribution.joint_iff": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "@NyeStack.Contribution.joint_iff.{u_1, u_2, u_3, u_4} : ∀ {I : Type u_1} {P : I → Type u_2} {Q : I → Type u_3} {R : I → Type u_4} [inst : DecidableEq.{u_1 + 1} I] (goal : I) (assemble : P goal → Q goal → R goal) (left : NyeStack.Contribution.{u_1, u_2} P) (right : NyeStack.Contribution.{u_1, u_3} Q), Iff (Eq.{1} (Option.isSome.{u_4} (NyeStack.Contribution.tryJoin.{u_1, u_2, u_3, u_4} goal assemble left right)) true) (And (Eq.{u_1 + 1} (NyeStack.Contribution.index.{u_1, u_2} left) goal) (Eq.{u_1 + 1} (NyeStack.Contribution.index.{u_1, u_3} right) goal))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Obligations",
+      "shape": "2be2810606e12326f6dd64ad9e741b13dd6db8e65c4d64e280a4cd0a23490273",
+      "type_sha256": "88f7c2df9be100706983317733b4eac1b6d4f7e0734c1662646da92749297b50"
+    },
+    "NyeStack.Contribution.mismatched": {
+      "axioms": [],
+      "display": "NyeStack.Contribution.mismatched : And (Eq.{1} (Option.isSome.{0} (NyeStack.Contribution.pair NyeStack.Contribution.sample)) true) (And (Eq.{1} (Option.isSome.{0} (NyeStack.Contribution.pair { specimen := 5, unit := 1, revision := 1 })) false) (And (Eq.{1} (Option.isSome.{0} (NyeStack.Contribution.pair { specimen := 6, unit := 0, revision := 1 })) false) (Eq.{1} (Option.isSome.{0} (NyeStack.Contribution.pair { specimen := 5, unit := 0, revision := 2 })) false)))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Obligations",
+      "shape": "0fb4976efb7736bd8fd2aa10f4c7f7e9b3c994fd95b8cbfcc1a0b330d5bc7ab7",
+      "type_sha256": "61388a588d143bc59ea1d9a90398258ecad0be5147c5b388d27faf66133e00d9"
+    },
+    "NyeStack.Contribution.pair": {
+      "axioms": [],
+      "display": "NyeStack.Contribution.pair : NyeStack.Contribution.Sample → Option.{0} (NyeStack.Contribution.paired NyeStack.Contribution.sample)",
+      "engine": {},
+      "kind": "definition",
+      "module": "Obligations",
+      "shape": "bd2f2454abe3b8d414adeed7237e72003fd924b094ec3fae879feaeec57b71d4",
+      "type_sha256": "bcaa69bc7547c1b95a73f17409ad2b9cfb81fa109997d3ce8be7350a1c72cbb7"
+    },
+    "NyeStack.Contribution.tryJoin": {
+      "axioms": [],
+      "display": "@NyeStack.Contribution.tryJoin.{u_1, u_2, u_3, u_4} : {I : Type u_1} → {P : I → Type u_2} → {Q : I → Type u_3} → {R : I → Type u_4} → [DecidableEq.{u_1 + 1} I] → (goal : I) → (P goal → Q goal → R goal) → NyeStack.Contribution.{u_1, u_2} P → NyeStack.Contribution.{u_1, u_3} Q → Option.{u_4} (R goal)",
+      "engine": {},
+      "kind": "definition",
+      "module": "Obligations",
+      "shape": "20e4f1710cc51def6330bf703b1e041d4edbda106d6cef67de3075d1a82bad17",
+      "type_sha256": "a8e5de98c4aaf6f364ba97c454f2436951d8d5788376bcd66c56517cdf6b0b2e"
+    },
+    "NyeStack.Cube.Trial.contradiction": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Cube.Trial.contradiction : NyeStack.CNF.Unsat NyeStack.CNF.Triangle.formula",
+      "engine": {},
+      "kind": "theorem",
+      "module": "PrefixCover",
+      "shape": "32a5fe82706df057c85c483fd1b43033de32840061b680afbf8bb1e4e26e4964",
+      "type_sha256": "cc0b3cdec6583a30ccf7608bdcd8884f6f4963873d979923138a456b308d8f6d"
+    },
+    "NyeStack.Cube.Trial.controls": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "NyeStack.Cube.Trial.controls : And (Eq.{1} (NyeStack.Cube.check NyeStack.Cube.Trial.evaluate List.nil.{0} 3 NyeStack.Cube.Trial.duplicate) false) (And (Eq.{1} (NyeStack.Cube.check NyeStack.Cube.Trial.evaluate List.nil.{0} 3 (NyeStack.Cube.Report.leaf List.nil.{0} 0)) true) (And (Eq.{1} (NyeStack.Cube.check (fun b => List.headD.{0} b false) List.nil.{0} 3 (NyeStack.Cube.Report.branch (NyeStack.Cube.Report.leaf (List.cons.{0} false List.nil.{0}) 4) (NyeStack.Cube.Report.leaf (List.cons.{0} true List.nil.{0}) 0))) false) (Eq.{1} (NyeStack.Cube.check (fun b => List.headD.{0} b false) List.nil.{0} 3 (NyeStack.Cube.Report.branch (NyeStack.Cube.Report.leaf (List.cons.{0} false List.nil.{0}) 0) (NyeStack.Cube.Report.leaf (List.cons.{0} true List.nil.{0}) 4))) true)))",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "PrefixCover",
+      "shape": "66f2525048042798036435ed863157534d8fcb6bb4b5a1aee83a31c3b85ae08f",
+      "type_sha256": "09fa4a015ad9a054aefd926f6f9940e92d9b43710ada693eda97e1576a934e14"
+    },
+    "NyeStack.Cube.Trial.independentSet": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Cube.Trial.independentSet : ∀ (x : NyeStack.CNF.Triangle.Choice), Not (NyeStack.CNF.Triangle.legal x)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "PrefixCover",
+      "shape": "81a01e3c9d05aaff94ef58f2a8a6ca4b54bf93c13e2058625bd5921303fe2a3e",
+      "type_sha256": "c3d3169b110ec117c048a480172dd234e1ffadc240c927ae2199a468efd6f83f"
+    },
+    "NyeStack.Cube.check": {
+      "axioms": [],
+      "display": "NyeStack.Cube.check : (NyeStack.Cube.Bits → Bool) → NyeStack.Cube.Bits → Nat → NyeStack.Cube.Report → Bool",
+      "engine": {
+        "shape": "5abd153d4944d3a49cbcd5a0e118f60052f0765b1be50120e399d60acd936ee0"
+      },
+      "kind": "definition",
+      "module": "PrefixCover",
+      "shape": "2f4ce56dd895580264315c84239de65e6e60d3e9e372bebedb6ebe9cfbda707a",
+      "type_sha256": "67e27e01a6f054ff89ebb0d4ce5402eb734df213bfef33a8a176d0237e69670e"
+    },
+    "NyeStack.Cube.checker": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Cube.checker : (test : NyeStack.Cube.Bits → Bool) → NyeStack.Spec.Checker.{0, 0, 0} (NyeStack.Cube.countSpec test)",
+      "engine": {},
+      "kind": "definition",
+      "module": "PrefixCover",
+      "shape": "499734c58cf2bfa53f114acdd0301708c4d1fa8d0ec57bece4a772536cd028d1",
+      "type_sha256": "5ca08f9ae2d8d1cedfbbe51991d2d6f1c042d5f41b6880456ee0d2d8e4142d65"
+    },
+    "NyeStack.Cube.exactlyOnce": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Cube.exactlyOnce : ∀ {test : NyeStack.Cube.Bits → Bool} {n : Nat} {r : NyeStack.Cube.Report}, Eq.{1} (NyeStack.Cube.check test List.nil.{0} n r) true → And (List.Nodup.{0} (NyeStack.Cube.Report.assigned r n)) (And (∀ (x : NyeStack.Cube.Bits), Iff (Membership.mem.{0, 0} (NyeStack.Cube.Report.assigned r n) x) (Eq.{1} (List.length.{0} x) n)) (Eq.{1} (NyeStack.Cube.Report.total r) (List.countP.{0} test (NyeStack.Cube.words n))))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "PrefixCover",
+      "shape": "6191f5a670c7ef078e8570975952c44ce845b833b27525af5b20d8ada79880aa",
+      "type_sha256": "5aa802e5a0bcb990cff7dba699e214bb2e5aa63a366df39312b6574a958e94e4"
+    },
+    "NyeStack.Cube.partition": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Cube.partition : ∀ (test : NyeStack.Cube.Bits → Bool) (p : NyeStack.Cube.Bits) (n : Nat) (r : NyeStack.Cube.Report), Eq.{1} (NyeStack.Cube.check test p n r) true → And (Eq.{1} (NyeStack.Cube.Report.assigned r n) (NyeStack.Cube.cell p n)) (Eq.{1} (NyeStack.Cube.Report.total r) (List.countP.{0} test (NyeStack.Cube.cell p n)))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "PrefixCover",
+      "shape": "e328072c2d9f0137057d7477eec498fd9f7e10e6809578bbed22507e58fd3b17",
+      "type_sha256": "733c36e1db62ec739f27ead32792086d80dec3ee945a807959e8028dbd61c8e4"
+    },
+    "NyeStack.Dirichlet.Trial.attained": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Dirichlet.Trial.attained : And (Eq.{1} (NyeStack.Dirichlet.Trial.errorAt.{0} (1 / 2)) (1 / 40)) (Not (NyeStack.Dirichlet.within.{0} (1 / 41) (NyeStack.Dirichlet.Trial.errorAt.{0} (1 / 2))))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Dirichlet",
+      "shape": "255f473554f7ff0da81e007dfbe4a91f13ef515eb2d30cc9492ab3032dcce046",
+      "type_sha256": "964d41f5dcbad317d05c14f751a9e0767f31cf539a470bf36d823ce94d96523e"
+    },
+    "NyeStack.Dirichlet.Trial.boundary": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Dirichlet.Trial.boundary : And (NyeStack.Dirichlet.expansion.{0} 0 1 (fun x => 1) (fun x => 0) fun x => 0) (Not (NyeStack.Dirichlet.within.{0} (NyeStack.Dirichlet.allowance.{0} 0 1 0 0) 1))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Dirichlet",
+      "shape": "722a0ef522ffdcae4469d7a257fac5eddb37e7e010a2d90d875a50a20f4cc5c8",
+      "type_sha256": "bdc670501c585725f4f6fe11e76edbdd7a12d2ea234594bc6cdd1a2233f7e3a9"
+    },
+    "NyeStack.Dirichlet.Trial.manufactured": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Dirichlet.Trial.manufactured.{u_1} : ∀ {R : Type u_1} [inst : Lean.Grind.Field.{u_1} R] [inst_1 : LE.{u_1} R] [inst_2 : LT.{u_1} R] [Std.LawfulOrderLT.{u_1} R] [inst_4 : Std.IsLinearOrder.{u_1} R] [Lean.Grind.OrderedRing.{u_1} R] [DecidableLE.{u_1} R] [DecidableLT.{u_1} R] (x : R), LE.le.{u_1} 0 x → LE.le.{u_1} x 1 → NyeStack.Dirichlet.within.{u_1} (1 / 40) (HSub.hSub.{u_1, u_1, u_1} (NyeStack.Dirichlet.Trial.exactValue.{u_1} x) (NyeStack.Dirichlet.Trial.approximation.{u_1} x))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Dirichlet",
+      "shape": "69db39b300db23711f00cb0db7881582ab61bce1a3c41e49abfd98ea4404e1ae",
+      "type_sha256": "5afc5085280d8c18cdbf6ad569f1f9b0cec0ba10610570ae47553b9415badd36"
+    },
+    "NyeStack.Dirichlet.allowance": {
+      "axioms": [],
+      "display": "@NyeStack.Dirichlet.allowance.{u_1} : {R : Type u_1} → [Lean.Grind.Field.{u_1} R] → R → R → R → R → R",
+      "engine": {},
+      "kind": "definition",
+      "module": "Dirichlet",
+      "shape": "14b2f2d94d69778e358a28385e661855673b5148abddaed5f4b05aa196394d5d",
+      "type_sha256": "883e1aaed2c0660cdedc11b5cc33048f02558b3c91ce6b2f61c684e2d2c35ed6"
+    },
+    "NyeStack.Dirichlet.certificate": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Dirichlet.certificate.{u_1} : ∀ {R : Type u_1} [inst : Lean.Grind.Field.{u_1} R] [inst_1 : LE.{u_1} R] [inst_2 : LT.{u_1} R] [Std.LawfulOrderLT.{u_1} R] [inst_4 : Std.IsLinearOrder.{u_1} R] [Lean.Grind.OrderedRing.{u_1} R] [inst_6 : DecidableLE.{u_1} R] [inst_7 : DecidableLT.{u_1} R] {a b B M : R} {e slope r : R → R}, LT.lt.{u_1} a b → LE.le.{u_1} 0 M → NyeStack.Dirichlet.within.{u_1} B (e a) → NyeStack.Dirichlet.within.{u_1} B (e b) → NyeStack.Dirichlet.expansion.{u_1} a b e slope r → ∀ (cells : NyeStack.Bounds.Cover.{u_1, u_1} (NyeStack.Bounds.Row.{u_1} r fun x => 1) a b), Eq.{1} (NyeStack.Bounds.Cover.check.{u_1, u_1} (NyeStack.Bounds.supports.{u_1} (Neg.neg.{u_1} M) M) cells) true → ∀ (x : R), LE.le.{u_1} a x → LE.le.{u_1} x b → NyeStack.Dirichlet.within.{u_1} (NyeStack.Dirichlet.allowance.{u_1} a b B M) (e x)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Dirichlet",
+      "shape": "be17f7d41931804f80c7a206bb73c96b28cd34ecef1ce7d4ccda802a3204b967",
+      "type_sha256": "9ec16d589f82eebeaabafc3395268ec94d002cdf448bf6134d1e2c0e5cc7944f"
+    },
+    "NyeStack.Dirichlet.expansion": {
+      "axioms": [],
+      "display": "@NyeStack.Dirichlet.expansion.{u_1} : {R : Type u_1} → [Lean.Grind.Field.{u_1} R] → [LE.{u_1} R] → R → R → (R → R) → (R → R) → (R → R) → Prop",
+      "engine": {},
+      "kind": "definition",
+      "module": "Dirichlet",
+      "shape": "0b1809e0bb9ffe09d4832b2e7195f909024866652392da0a5e5ba390ede18954",
+      "type_sha256": "dc308da8c6dbccef93935460a56b4ff14a429750477ecd4a37a564b968514fdb"
+    },
+    "NyeStack.Dirichlet.uniformError": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Dirichlet.uniformError.{u_1} : ∀ {R : Type u_1} [inst : Lean.Grind.Field.{u_1} R] [inst_1 : LE.{u_1} R] [inst_2 : LT.{u_1} R] [Std.LawfulOrderLT.{u_1} R] [inst_4 : Std.IsLinearOrder.{u_1} R] [Lean.Grind.OrderedRing.{u_1} R] {a b B M : R} {e slope r : R → R}, LT.lt.{u_1} a b → LE.le.{u_1} 0 M → NyeStack.Dirichlet.within.{u_1} B (e a) → NyeStack.Dirichlet.within.{u_1} B (e b) → NyeStack.Dirichlet.expansion.{u_1} a b e slope r → (∀ (x : R), LE.le.{u_1} a x → LE.le.{u_1} x b → NyeStack.Dirichlet.within.{u_1} M (r x)) → ∀ (x : R), LE.le.{u_1} a x → LE.le.{u_1} x b → NyeStack.Dirichlet.within.{u_1} (NyeStack.Dirichlet.allowance.{u_1} a b B M) (e x)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Dirichlet",
+      "shape": "ee4d5b23cba68eac9e877a28b1e5065e1350de4f996fb3217506ed11c8529cf6",
+      "type_sha256": "ce6fd653e688270f4771a357ea2d2da99339a97f9682ed2654900eb271e1722a"
+    },
+    "NyeStack.Finite.mono": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "@NyeStack.Finite.mono.{u_1, u_2} : ∀ {R : Type u_1} {I : Type u_2} [inst : Lean.Grind.CommRing.{u_1} R] [inst_1 : LE.{u_1} R] [inst_2 : LT.{u_1} R] [inst_3 : Std.IsLinearOrder.{u_1} R] [Lean.Grind.OrderedRing.{u_1} R] {xs : List.{u_2} I} {f g : I → R}, (∀ (i : I), Membership.mem.{u_2, u_2} xs i → LE.le.{u_1} (f i) (g i)) → LE.le.{u_1} (NyeStack.Finite.sum.{u_1, u_2} xs f) (NyeStack.Finite.sum.{u_1, u_2} xs g)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "FiniteSums",
+      "shape": "ca43c4c871b37eee72a81edccf823760d91c800dbb4f4f052b01aca5fc295416",
+      "type_sha256": "9441b311e3751133466662d16ebd209e6a3e20c9223db608ac57f47226094ce2"
+    },
+    "NyeStack.Finite.swap": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Finite.swap.{u_1, u_2, u_3} : ∀ {R : Type u_1} {I : Type u_2} {J : Type u_3} [inst : Lean.Grind.CommRing.{u_1} R] (xs : List.{u_2} I) (ys : List.{u_3} J) (f : I → J → R), Eq.{u_1 + 1} (NyeStack.Finite.sum.{u_1, u_2} xs fun i => NyeStack.Finite.sum.{u_1, u_3} ys (f i)) (NyeStack.Finite.sum.{u_1, u_3} ys fun j => NyeStack.Finite.sum.{u_1, u_2} xs fun i => f i j)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "FiniteSums",
+      "shape": "b5f259eaab4f0b72470d7a4b6c68a9b88221f819722c3faa1cdf6c848f076849",
+      "type_sha256": "036091098e380fbbfd69d3c333643b2ca1362393537e783649b5267f19d7b623"
+    },
+    "NyeStack.Hitting.Model.exactCeiling": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Hitting.Model.exactCeiling.{u_1} : ∀ {X : Type u_1} {d : Nat} (M : NyeStack.Hitting.Model.{u_1} X d) (n : Nat) (x : X) (p q : Nat), Iff (Eq.{1} (NyeStack.Hitting.Model.ceiling.{u_1} M n x p q) true) (And (LT.lt.{0} 0 q) (∀ (policy : NyeStack.Hitting.Model.Policy.{u_1} M), LE.le.{0} (HMul.hMul.{0, 0, 0} (NyeStack.Hitting.Model.score.{u_1} M policy n List.nil.{u_1} x) q) (HMul.hMul.{0, 0, 0} p (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} d 1) n))))",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "ReachValue",
+      "shape": "fca277ea8c44e55794af2088d304dfbed6b6d48a2dd8d05c7f81da624713e604",
+      "type_sha256": "2ed073eedc1f9f0d6e004b412a896a15e581a1de5e93c39048617bb3dd19a4ef"
+    },
+    "NyeStack.Hitting.Model.maximum": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Hitting.Model.maximum.{u_1} : ∀ {X : Type u_1} {d : Nat} (M : NyeStack.Hitting.Model.{u_1} X d) (n : Nat) (x : X), And (LT.lt.{0} 0 (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} d 1) n)) (And (LE.le.{0} (NyeStack.Hitting.Model.value.{u_1} M n x) (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} d 1) n)) (And (Eq.{1} (NyeStack.Hitting.Model.score.{u_1} M (NyeStack.Hitting.Model.greedy.{u_1} M) n List.nil.{u_1} x) (NyeStack.Hitting.Model.value.{u_1} M n x)) (∀ (π : NyeStack.Hitting.Model.Policy.{u_1} M), LE.le.{0} (NyeStack.Hitting.Model.score.{u_1} M π n List.nil.{u_1} x) (NyeStack.Hitting.Model.value.{u_1} M n x))))",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "ReachValue",
+      "shape": "ec904f2d12f973441226977f612acf1b885b265452b9ea6968872b41b96fc2eb",
+      "type_sha256": "ceffa39cd6e267820976bfb3d5db1635d7a5932ebdd790f55adeb2577362061e"
+    },
+    "NyeStack.Hitting.Model.solve": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Hitting.Model.solve.{u_1} : {X : Type u_1} → {d : Nat} → (M : NyeStack.Hitting.Model.{u_1} X d) → NyeStack.Spec.Method.{u_1, u_1} (NyeStack.Hitting.Model.problem.{u_1} M)",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "definition",
+      "module": "ReachValue",
+      "shape": "357eb096ef2551d3ba8ff4a4ab9a30f7082fb48d9396d9de37c95f42b1492595",
+      "type_sha256": "69c24a34587906595b59750c08cfc5bfc0cd4718cc69431c773d6c833d2f6277"
+    },
+    "NyeStack.Hitting.Model.value": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Hitting.Model.value.{u_1} : {X : Type u_1} → {d : Nat} → NyeStack.Hitting.Model.{u_1} X d → Nat → X → Nat",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "shape": "c6caec73797cb407891e516c3468eef262092cf7adf94e7e60416099d79f1d25"
+      },
+      "kind": "definition",
+      "module": "ReachValue",
+      "shape": "6bdd3b55e70e3ca36eae9e37bbec85bcbe2ef570eb1c83c6965812c621f182f0",
+      "type_sha256": "fe7186571c2074e7a059ac6b9b25ec9f701d7e11de86ec20245fbb7fa73bd8aa"
+    },
+    "NyeStack.Hitting.Trial.horizons": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Hitting.Trial.horizons : And (Eq.{1} (NyeStack.Hitting.Model.value.{0} NyeStack.Hitting.Trial.chain 0 2) 1) (And (Eq.{1} (NyeStack.Hitting.Model.value.{0} NyeStack.Hitting.Trial.chain 1 0) 1) (And (Eq.{1} (NyeStack.Hitting.Model.value.{0} NyeStack.Hitting.Trial.chain 2 0) 12) (And (Eq.{1} (↑(NyeStack.Hitting.Model.greedy.{0} NyeStack.Hitting.Trial.chain 1 List.nil.{0} 0)) 0) (And (Eq.{1} (↑(NyeStack.Hitting.Model.greedy.{0} NyeStack.Hitting.Trial.chain 2 List.nil.{0} 0)) 1) (And (Eq.{1} (NyeStack.Hitting.Model.ceiling.{0} NyeStack.Hitting.Trial.chain 2 0 3 4) true) (And (Eq.{1} (NyeStack.Hitting.Model.ceiling.{0} NyeStack.Hitting.Trial.chain 2 0 2 4) false) (Eq.{1} (NyeStack.Hitting.Model.ceiling.{0} NyeStack.Hitting.Trial.chain 2 0 2 0) false)))))))",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "ReachValue",
+      "shape": "6553fef95962b5fbd847b3b654ac2fc193ef2654082e7c7233d335536b226843",
+      "type_sha256": "31327935de0f4446a65d97274cc6bf63fe5f52be7fde82050f027208b6f8d077"
+    },
+    "NyeStack.Hitting.Trial.recovery": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "NyeStack.Hitting.Trial.recovery : And (Eq.{1} (NyeStack.Hitting.Model.hits.{0} NyeStack.Hitting.Trial.chain (fun x x_1 x_2 => 0) 2 List.nil.{0} 0 (Prod.mk.{0, 0} 0 (Prod.mk.{0, 0} 0 Unit.unit))) true) (Eq.{1} (NyeStack.Hitting.Model.target.{0} NyeStack.Hitting.Trial.chain (NyeStack.Hitting.Model.next.{0} NyeStack.Hitting.Trial.chain (NyeStack.Hitting.Model.next.{0} NyeStack.Hitting.Trial.chain 0 0 0) 0 0)) false)",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "ReachValue",
+      "shape": "159da09babd88aceed423a07ce6e5d1134564df22337a4df302048d8f089326d",
+      "type_sha256": "9af70cdc948235d1ea519d9df5b0458b2a1e478bb635d862b554c6a09a193b8c"
+    },
+    "NyeStack.Inventory.check": {
+      "axioms": [],
+      "display": "NyeStack.Inventory.check : Bool → NyeStack.Inventory.Batch → NyeStack.Inventory.Batch → Bool",
+      "engine": {},
+      "kind": "definition",
+      "module": "Inventory",
+      "shape": "562bda49583baef778b9d9cbefc9109adfc6e89f54f739884eb04b6127e0a94d",
+      "type_sha256": "e5e5b40803be656835ad05a26645b266199efcf71ecc52c28ae0ff781659aaf7"
+    },
+    "NyeStack.Inventory.checker": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Inventory.checker : (retry : Bool) → NyeStack.Spec.Checker.{0, 0, 0} (NyeStack.Inventory.spec retry)",
+      "engine": {},
+      "kind": "definition",
+      "module": "Inventory",
+      "shape": "80930b5fbb5508be66b5422440d6d6057de2ca280093acb0bc0836f22f1ee801",
+      "type_sha256": "6a5ea2fa06d8e2f13f98e6afe432ef12624a771fbfc6bce6ba7b40da9c264d5d"
+    },
+    "NyeStack.Inventory.exactCheck": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Inventory.exactCheck : ∀ (retry : Bool) (a b : NyeStack.Inventory.Batch), Iff (Eq.{1} (NyeStack.Inventory.check retry a b) true) (NyeStack.Inventory.agrees retry a b)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Inventory",
+      "shape": "a738cd414c1baba47dbf4a526901929966c251a2a9dcdf9810c7003aeb70e739",
+      "type_sha256": "0430c077cbb02f8c81d88840a61d43ea403a92d9a8a9b3cb0dcad79b99e451a8"
+    },
+    "NyeStack.Inventory.identical": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Inventory.identical : ∀ {retry : Bool} {a b : NyeStack.Inventory.Batch}, Eq.{1} (NyeStack.Inventory.check retry a b) true → ∀ {x y : NyeStack.Inventory.Event}, Membership.mem.{0, 0} (NyeStack.Inventory.Batch.events b) x → Membership.mem.{0, 0} (NyeStack.Inventory.Batch.events b) y → Eq.{1} (NyeStack.Inventory.Event.key x) (NyeStack.Inventory.Event.key y) → Eq.{1} x y",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Inventory",
+      "shape": "393f0eb63409f4462d9a4e8e999e259276c7441339173341c2d0f6ed73cf060f",
+      "type_sha256": "796f094d602299f33cf5826c436589e5d1ba24bcab0ecc629226cec6b4adaa92"
+    },
+    "NyeStack.Inventory.missingDeletion": {
+      "axioms": [],
+      "display": "NyeStack.Inventory.missingDeletion : And (Eq.{1} (NyeStack.Inventory.check true NyeStack.Inventory.before { snapshot := 9, events := List.cons.{0} NyeStack.Inventory.update (List.cons.{0} NyeStack.Inventory.update List.nil.{0}) }) false) (And (Eq.{1} (NyeStack.Inventory.check true NyeStack.Inventory.before { snapshot := 9, events := List.cons.{0} NyeStack.Inventory.update (List.cons.{0} (have __src := NyeStack.Inventory.deletion; { key := NyeStack.Inventory.Event.key __src, payload := some.{0} List.nil.{0} }) List.nil.{0}) }) false) (And (Eq.{1} (NyeStack.Inventory.check true NyeStack.Inventory.before { snapshot := 9, events := List.cons.{0} NyeStack.Inventory.update (List.cons.{0} NyeStack.Inventory.deletion (List.cons.{0} (have __src := NyeStack.Inventory.update; { key := NyeStack.Inventory.Event.key __src, payload := some.{0} (List.cons.{0} 1 List.nil.{0}) }) List.nil.{0})) }) false) (And (Eq.{1} (NyeStack.Inventory.check true NyeStack.Inventory.before { snapshot := 10, events := NyeStack.Inventory.Batch.events NyeStack.Inventory.before }) false) (Eq.{1} (NyeStack.Inventory.check true { snapshot := 9, events := List.cons.{0} NyeStack.Inventory.update (List.cons.{0} NyeStack.Inventory.update List.nil.{0}) } { snapshot := 9, events := List.cons.{0} NyeStack.Inventory.update List.nil.{0} }) false))))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Inventory",
+      "shape": "695f3a944ad2d6fd42f04f4fd511e5a17a7cd5a06a6859c3e04af6179907eb15",
+      "type_sha256": "5a5e7b98343b1a59acdcca9e21b35a7786d2b3cf1a345cca04cd01efa222148a"
+    },
+    "NyeStack.Inventory.retryPolicy": {
+      "axioms": [],
+      "display": "NyeStack.Inventory.retryPolicy : And (Eq.{1} (NyeStack.Inventory.check true NyeStack.Inventory.before { snapshot := 9, events := List.cons.{0} NyeStack.Inventory.deletion (List.cons.{0} NyeStack.Inventory.update (List.cons.{0} NyeStack.Inventory.update List.nil.{0})) }) true) (And (Eq.{1} (NyeStack.Inventory.check false NyeStack.Inventory.before { snapshot := 9, events := List.cons.{0} NyeStack.Inventory.deletion (List.cons.{0} NyeStack.Inventory.update (List.cons.{0} NyeStack.Inventory.update List.nil.{0})) }) false) (And (Eq.{1} (NyeStack.Inventory.check false NyeStack.Inventory.before { snapshot := 9, events := List.cons.{0} NyeStack.Inventory.deletion (List.cons.{0} NyeStack.Inventory.update List.nil.{0}) }) true) (Eq.{1} (NyeStack.Inventory.check true { snapshot := 9, events := List.nil.{0} } { snapshot := 9, events := List.nil.{0} }) true)))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Inventory",
+      "shape": "be050f9b2ff34c29398e6e02afe6fc793f1b02a316398cb136743fac11375fb7",
+      "type_sha256": "94035fb618cf7bf889170ab5202f753a3d0292561406af8b4a76c96536d1f309"
+    },
+    "NyeStack.Kernel.Recipe.mem_keys": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "@NyeStack.Kernel.Recipe.mem_keys.{u_1, u_2} : ∀ {K : NyeStack.Kernel.{u_1, u_2}} (p : NyeStack.Kernel.Recipe.{u_1, u_2} K) (k : NyeStack.Kernel.Key), Iff (Membership.mem.{0, 0} (NyeStack.Kernel.Recipe.keys.{u_1, u_2} p) k) (NyeStack.Kernel.Recipe.reads.{u_1, u_2} p k)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "CheckedUse",
+      "shape": "95f8891d732e7bf010e24e2f1e24f4559ca2bf316092f47c4c368a3f40d35d90",
+      "type_sha256": "b1be3f870fbb582f9760357cf87db863e8ee6d52dc1626d472853a584e651832"
+    },
+    "NyeStack.Kernel.Use.accept": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "@NyeStack.Kernel.Use.accept.{u_1, u_2} : {K : NyeStack.Kernel.{u_1, u_2}} → {g : NyeStack.Kernel.Ctx.{u_1, u_2} K} → (q : NyeStack.Kernel.Request.{u_1, u_2} K g) → NyeStack.Kernel.Recipe.{u_1, u_2} K → Option.{u_2} (NyeStack.Kernel.Use.{u_1, u_2} q)",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "propext"
+        ]
+      },
+      "kind": "definition",
+      "module": "CheckedUse",
+      "shape": "38d40b8930dfdb1f26050848a45a3b22f06f8a86cc6a5376d90ac1b275cb1392",
+      "type_sha256": "09081d81442944542490711e3f6ef1c7cef0268b1bfb1ff286f5d9d763449b2a"
+    },
+    "NyeStack.Kernel.Use.current": {
+      "axioms": [],
+      "display": "@NyeStack.Kernel.Use.current.{u_1, u_2} : {K : NyeStack.Kernel.{u_1, u_2}} → {g : NyeStack.Kernel.Ctx.{u_1, u_2} K} → {q : NyeStack.Kernel.Request.{u_1, u_2} K g} → [DecidableEq.{u_2 + 1} (NyeStack.Kernel.Tm.{u_1, u_2} K)] → NyeStack.Kernel.Use.{u_1, u_2} q → NyeStack.Kernel.Request.{u_1, u_2} K g → Bool",
+      "engine": {},
+      "kind": "definition",
+      "module": "CheckedUse",
+      "shape": "62c8693aea0515fe98c985dd66e77061b1c9efa0dc2ed24943be9fb5deb9df6c",
+      "type_sha256": "79a070ef275315ac91250b7868ee2eb3d3109c4b4e92ec47584d3e74aa716a63"
+    },
+    "NyeStack.Kernel.Use.current_iff": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Kernel.Use.current_iff.{u_1, u_2} : ∀ {K : NyeStack.Kernel.{u_1, u_2}} {g : NyeStack.Kernel.Ctx.{u_1, u_2} K} {q : NyeStack.Kernel.Request.{u_1, u_2} K g} [inst : DecidableEq.{u_2 + 1} (NyeStack.Kernel.Tm.{u_1, u_2} K)] (u : NyeStack.Kernel.Use.{u_1, u_2} q) (b : NyeStack.Kernel.Request.{u_1, u_2} K g), Iff (Eq.{1} (NyeStack.Kernel.Use.current.{u_1, u_2} u b) true) (And (Eq.{u_2 + 1} (NyeStack.Kernel.Request.target.{u_1, u_2} q) (NyeStack.Kernel.Request.target.{u_1, u_2} b)) (∀ (k : NyeStack.Kernel.Key), NyeStack.Kernel.Recipe.reads.{u_1, u_2} (NyeStack.Kernel.Use.code.{u_1, u_2} u) k → Eq.{u_2 + 1} (NyeStack.Kernel.Request.view.{u_1, u_2} q k) (NyeStack.Kernel.Request.view.{u_1, u_2} b k)))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "CheckedUse",
+      "shape": "0fe26206e0aacffb2a6457417e7c5b860523f9b990274343f23bbb8010875264",
+      "type_sha256": "2515f7f7d7c3a9ab72beb62d4273a482f30c9af31d7c1258bb321f5086cf0f80"
+    },
+    "NyeStack.Kernel.Use.faithful": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "@NyeStack.Kernel.Use.faithful.{u_1, u_2} : ∀ {K : NyeStack.Kernel.{u_1, u_2}} {g : NyeStack.Kernel.Ctx.{u_1, u_2} K} {q : NyeStack.Kernel.Request.{u_1, u_2} K g} (u : NyeStack.Kernel.Use.{u_1, u_2} q), Eq.{u_2 + 1} (NyeStack.Kernel.Recipe.replay.{u_1, u_2} (NyeStack.Kernel.Request.view.{u_1, u_2} q) (NyeStack.Kernel.Use.code.{u_1, u_2} u) (NyeStack.Kernel.Request.target.{u_1, u_2} q)) (some.{u_2} (Subtype.val.{u_2 + 1} (NyeStack.Kernel.Use.answer.{u_1, u_2} u)))",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "CheckedUse",
+      "shape": "ef30bab3c58c3f750cf7b37b2ba33a63671d1f9220c92869ee63f6dc08ce8012",
+      "type_sha256": "236f52914a83590759a5b5eb693baad55c5a82b0ff2b3053e8c6a58f0cafb372"
+    },
+    "NyeStack.Kernel.Use.reopened": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Kernel.Use.reopened.{u_1, u_2} : ∀ {K : NyeStack.Kernel.{u_1, u_2}} {g : NyeStack.Kernel.Ctx.{u_1, u_2} K} {q b : NyeStack.Kernel.Request.{u_1, u_2} K g} [inst : DecidableEq.{u_2 + 1} (NyeStack.Kernel.Tm.{u_1, u_2} K)] (u : NyeStack.Kernel.Use.{u_1, u_2} q) {k : NyeStack.Kernel.Key}, NyeStack.Kernel.Recipe.reads.{u_1, u_2} (NyeStack.Kernel.Use.code.{u_1, u_2} u) k → Ne.{u_2 + 1} (NyeStack.Kernel.Request.view.{u_1, u_2} q k) (NyeStack.Kernel.Request.view.{u_1, u_2} b k) → Eq.{1} (NyeStack.Kernel.Use.current.{u_1, u_2} u b) false",
+      "engine": {},
+      "kind": "theorem",
+      "module": "CheckedUse",
+      "shape": "ad91b35cfd2e1f9b96e6c076892e43f7618fd9a81c65eb4de8a7dfea758ad673",
+      "type_sha256": "97a3e0c5629466e7793b8815fb0cb66afd1c892da42010c96244b59d17940002"
+    },
+    "NyeStack.Kernel.Use.reuse": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Kernel.Use.reuse.{u_1, u_2} : {K : NyeStack.Kernel.{u_1, u_2}} → {g : NyeStack.Kernel.Ctx.{u_1, u_2} K} → {q b : NyeStack.Kernel.Request.{u_1, u_2} K g} → [inst : DecidableEq.{u_2 + 1} (NyeStack.Kernel.Tm.{u_1, u_2} K)] → (u : NyeStack.Kernel.Use.{u_1, u_2} q) → Eq.{1} (NyeStack.Kernel.Use.current.{u_1, u_2} u b) true → NyeStack.Kernel.Use.{u_1, u_2} b",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "definition",
+      "module": "CheckedUse",
+      "shape": "12c1c3acb01f177baf74c14043eefe07dc73f12a72191df1a3e468b27b5f1220",
+      "type_sha256": "10949602474c8802275ed1073eda0eef75d13a01e2f9cc482fb002b2a6ff7df8"
+    },
+    "NyeStack.Kernel.Use.search": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "@NyeStack.Kernel.Use.search.{u_1, u_2} : {K : NyeStack.Kernel.{u_1, u_2}} → {g : NyeStack.Kernel.Ctx.{u_1, u_2} K} → (q : NyeStack.Kernel.Request.{u_1, u_2} K g) → Nat → List.{u_2} (NyeStack.Kernel.Recipe.{u_1, u_2} K) → NyeStack.Kernel.Use.Response.{u_1, u_2} q",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "propext"
+        ]
+      },
+      "kind": "definition",
+      "module": "CheckedUse",
+      "shape": "8a212ab087c76642d5d2fb1e3b52d66aba1162acecd47db9876a8ced71d476ce",
+      "type_sha256": "49a82f0a7b01f7adbbb82ac7c6288a6e24a0a95f070cad440c3c816c0bc1fa07"
+    },
+    "NyeStack.Kernel.Use.success": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "@NyeStack.Kernel.Use.success.{u_1, u_2} : ∀ {K : NyeStack.Kernel.{u_1, u_2}} {g : NyeStack.Kernel.Ctx.{u_1, u_2} K} (q : NyeStack.Kernel.Request.{u_1, u_2} K g) (p : NyeStack.Kernel.Recipe.{u_1, u_2} K), Iff (Eq.{1} (Option.isSome.{u_2} (NyeStack.Kernel.Use.accept.{u_1, u_2} q p)) true) (Exists.{u_2 + 1} fun t => NyeStack.Kernel.Recipe.Derives.{u_1, u_2} (NyeStack.Kernel.Request.view.{u_1, u_2} q) p (NyeStack.Kernel.Request.target.{u_1, u_2} q) t)",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "CheckedUse",
+      "shape": "890d7128f015074bc526f2f7bf9b32d8e9afb92cfad9e71cd9960ad7b03fa5ea",
+      "type_sha256": "2886264131a282129f58bf550d4ee871c1eb21510c47be1b3091b35ec560010c"
+    },
+    "NyeStack.Kernel.Use.surviving": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Kernel.Use.surviving.{u_1, u_2} : ∀ {K : NyeStack.Kernel.{u_1, u_2}} {g : NyeStack.Kernel.Ctx.{u_1, u_2} K} {q b : NyeStack.Kernel.Request.{u_1, u_2} K g} [inst : DecidableEq.{u_2 + 1} (NyeStack.Kernel.Tm.{u_1, u_2} K)] {x y : NyeStack.Kernel.Use.{u_1, u_2} q}, NyeStack.Kernel.Use.Apart.{u_1, u_2} x y → Eq.{u_2 + 1} (NyeStack.Kernel.Request.target.{u_1, u_2} q) (NyeStack.Kernel.Request.target.{u_1, u_2} b) → (∀ (k : NyeStack.Kernel.Key), Not (NyeStack.Kernel.Recipe.reads.{u_1, u_2} (NyeStack.Kernel.Use.code.{u_1, u_2} x) k) → Eq.{u_2 + 1} (NyeStack.Kernel.Request.view.{u_1, u_2} q k) (NyeStack.Kernel.Request.view.{u_1, u_2} b k)) → Eq.{1} (NyeStack.Kernel.Use.current.{u_1, u_2} y b) true",
+      "engine": {},
+      "kind": "theorem",
+      "module": "CheckedUse",
+      "shape": "6583ae4881235e9bd6797d236a72b31b36bd2dfae0eeedfa6ec375115f8e0af5",
+      "type_sha256": "b3c6b7226a7edc388638d03147f2b93c29bb1e04606558d88158a3831d169eef"
+    },
+    "NyeStack.Linear.Examples.basisAlone": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Linear.Examples.basisAlone : And (∀ (i : Fin 2), Eq.{1} (NyeStack.Linear.total.{0} (NyeStack.Linear.affine.{0} NyeStack.Linear.Examples.drift (NyeStack.Linear.Examples.two 0 1) (NyeStack.Linear.basis.{0} Rat i))) 1) (Ne.{1} (NyeStack.Linear.total.{0} (NyeStack.Linear.affine.{0} NyeStack.Linear.Examples.drift (NyeStack.Linear.Examples.two 0 1) (NyeStack.Linear.Examples.two 0 0))) 0)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "LinearBounds",
+      "shape": "6f3823b6368582f7166e034150cd79f55016a1ec602642250a3a43bf2d87b97d",
+      "type_sha256": "70e337a7555a9ff9959dd78748cb944bffcf6ec51d3b4542d1e5521f605de8a4"
+    },
+    "NyeStack.Linear.Examples.certified": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Linear.Examples.certified : Eq.{1} (Option.isSome.{0} (NyeStack.Spec.Checker.submit.{0, 0, 0} (NyeStack.Linear.checker.{0} NyeStack.Linear.Examples.cycleMatrix NyeStack.Linear.Examples.ones NyeStack.Linear.Examples.ones) (Subtype.mk.{1} (3 / 2) trivial) NyeStack.Linear.Examples.half NyeStack.Linear.Examples.half)) true",
+      "engine": {},
+      "kind": "theorem",
+      "module": "LinearBounds",
+      "shape": "74dd004fe392382280595524b8c6708d6e38ceca3aa6c4cdcd06bd8009824501",
+      "type_sha256": "07e55cdbd79b4ca0e3ea112f950909aaa82f73c0d9891579e01b1bcf19e33539"
+    },
+    "NyeStack.Linear.Examples.differentDomain": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Linear.Examples.differentDomain : And (Not (∀ (i : Fin 3), Or (Eq.{1} (NyeStack.Linear.Examples.half i) 0) (Eq.{1} (NyeStack.Linear.Examples.half i) 1))) (Eq.{1} (NyeStack.Linear.verify.{0} NyeStack.Linear.Examples.cycleMatrix NyeStack.Linear.Examples.ones NyeStack.Linear.Examples.ones (3 / 2) NyeStack.Linear.Examples.half fun x => 1 / 4) false)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "LinearBounds",
+      "shape": "459433a03c3f8508017c2bdc3e6ed63f91e7958b4dd89a24ccb6b563998cbdd9",
+      "type_sha256": "5d9e96a458f450819a3756f819a2f34c70e2c7ace8914c4d1c2f37a7f07c7ff6"
+    },
+    "NyeStack.Linear.Examples.inverse": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Linear.Examples.inverse : And (Eq.{1} (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) (NyeStack.Linear.Extremes.lo.{0} NyeStack.Linear.Examples.endpoints)) 0) (And (Eq.{1} (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) (NyeStack.Linear.Extremes.hi.{0} NyeStack.Linear.Examples.endpoints)) 1) (And (Eq.{1} (NyeStack.Linear.total.{0} (NyeStack.Linear.Extremes.lo.{0} NyeStack.Linear.Examples.endpoints)) (NyeStack.Linear.total.{0} (NyeStack.Linear.Extremes.hi.{0} NyeStack.Linear.Examples.endpoints))) (∀ (x : NyeStack.Linear.Vec.{0} Rat 2), NyeStack.Linear.feasible.{0} NyeStack.Linear.Examples.strip NyeStack.Linear.Examples.limits x → And (LE.le.{0} 0 (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) x)) (LE.le.{0} (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) x) 1))))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "LinearBounds",
+      "shape": "743f33beb431f58cd0d47a914b075bd3dd8ac2edd73a4d802a9eda1289cb442d",
+      "type_sha256": "7eeef3fc8366f47cff93badce8638cdbe98e3b281926261c596fe1c1603e5829"
+    },
+    "NyeStack.Linear.Examples.supportCheck": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Linear.Examples.supportCheck : And (Eq.{1} (NyeStack.Linear.supports.{0} NyeStack.Linear.Examples.strip NyeStack.Linear.Examples.limits (NyeStack.Linear.Examples.two 1 0) NyeStack.Linear.Examples.endpoints) true) (Eq.{1} (NyeStack.Linear.supports.{0} NyeStack.Linear.Examples.strip NyeStack.Linear.Examples.limits (NyeStack.Linear.Examples.two 1 1) NyeStack.Linear.Examples.endpoints) false)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "LinearBounds",
+      "shape": "3f420050d7d8d399c54d769ef9129af5fed17f910b2a2da85d949949df3e5d56",
+      "type_sha256": "2f09bca4753eeefb360e80af36172395d01c66b5e35516a5760d6b1947d60016"
+    },
+    "NyeStack.Linear.affine": {
+      "axioms": [],
+      "display": "@NyeStack.Linear.affine.{u_1} : {R : Type u_1} → {m n : Nat} → [Lean.Grind.CommRing.{u_1} R] → NyeStack.Linear.Matrix.{u_1} R m n → NyeStack.Linear.Vec.{u_1} R m → NyeStack.Linear.Vec.{u_1} R n → NyeStack.Linear.Vec.{u_1} R m",
+      "engine": {},
+      "kind": "definition",
+      "module": "LinearBounds",
+      "shape": "7eb6789d639d333fa858227b3f65ef11649a3c1a56be4af633b73e4938ad0301",
+      "type_sha256": "8c851bf9ac7faef39bcc0da545f7bfa71b6cfbd6a64c44662f1313135330f946"
+    },
+    "NyeStack.Linear.affine_sum": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Linear.affine_sum.{u_1} : ∀ {R : Type u_1} {m n : Nat} [inst : Lean.Grind.CommRing.{u_1} R] (A : NyeStack.Linear.Matrix.{u_1} R m n) (b : NyeStack.Linear.Vec.{u_1} R m), Eq.{u_1 + 1} (NyeStack.Linear.total.{u_1} (NyeStack.Linear.affine.{u_1} A b fun x => 0)) 0 → (∀ (i : Fin n), Eq.{u_1 + 1} (NyeStack.Linear.total.{u_1} (NyeStack.Linear.affine.{u_1} A b (NyeStack.Linear.basis.{u_1} R i))) 1) → ∀ (x : NyeStack.Linear.Vec.{u_1} R n), Eq.{u_1 + 1} (NyeStack.Linear.total.{u_1} (NyeStack.Linear.affine.{u_1} A b x)) (NyeStack.Linear.total.{u_1} x)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "LinearBounds",
+      "shape": "5e29da47648b2d975d615497ab2aa50dd7bad892ef24d32129e5cfa1949b010d",
+      "type_sha256": "4f8f09dad2fe3bbebcbea61ce2dd60703d7c42a6f6017f7dcdbac2a38529f163"
+    },
+    "NyeStack.Linear.checker": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Linear.checker.{u_1} : {R : Type u_1} → {m n : Nat} → [inst : Lean.Grind.CommRing.{u_1} R] → [inst_1 : LE.{u_1} R] → [inst_2 : LT.{u_1} R] → [Std.LawfulOrderLT.{u_1} R] → [inst_4 : Std.IsLinearOrder.{u_1} R] → [Lean.Grind.OrderedRing.{u_1} R] → [DecidableLE.{u_1} R] → [DecidableEq.{u_1 + 1} R] → (A : NyeStack.Linear.Matrix.{u_1} R m n) → (b : NyeStack.Linear.Vec.{u_1} R m) → (c : NyeStack.Linear.Vec.{u_1} R n) → NyeStack.Spec.Checker.{u_1, u_1, u_1} (NyeStack.Linear.optimum.{u_1} A b c)",
+      "engine": {},
+      "kind": "definition",
+      "module": "LinearBounds",
+      "shape": "21af9cbf439fd93d5f71bd5ba7bcdf28d8115e8f56d8cabeaf62d97e4b9d0535",
+      "type_sha256": "149ed739d90d28891a691786843baeefdad5a1d02467d8e673fc87a5215c7450"
+    },
+    "NyeStack.Linear.expand": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Linear.expand.{u_1} : ∀ {R : Type u_1} {m n : Nat} [inst : Lean.Grind.CommRing.{u_1} R] (A : NyeStack.Linear.Matrix.{u_1} R m n) (b : NyeStack.Linear.Vec.{u_1} R m) (x : NyeStack.Linear.Vec.{u_1} R n), Eq.{u_1 + 1} (NyeStack.Linear.total.{u_1} (NyeStack.Linear.affine.{u_1} A b x)) (HAdd.hAdd.{u_1, u_1, u_1} (NyeStack.Linear.total.{u_1} b) (NyeStack.Linear.dot.{u_1} (NyeStack.Linear.dualRow.{u_1} A fun x => 1) x))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "LinearBounds",
+      "shape": "1bc008cb1f8d1cda97019dcf2ca5d9d6525949a0f0a259ba9619a991ca18be00",
+      "type_sha256": "a71695df13c51f3eb8bd7ce5f49ba6aa9471ff97a0f1c7f5510da67f75b3ec40"
+    },
+    "NyeStack.Linear.sharp": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Linear.sharp.{u_1} : ∀ {R : Type u_1} {m n : Nat} [inst : Lean.Grind.CommRing.{u_1} R] [inst_1 : LE.{u_1} R] [inst_2 : LT.{u_1} R] [Std.LawfulOrderLT.{u_1} R] [inst_4 : Std.IsLinearOrder.{u_1} R] [Lean.Grind.OrderedRing.{u_1} R] [inst_6 : DecidableEq.{u_1 + 1} R] [inst_7 : DecidableLE.{u_1} R] {A : NyeStack.Linear.Matrix.{u_1} R m n} {b : NyeStack.Linear.Vec.{u_1} R m} {c : NyeStack.Linear.Vec.{u_1} R n} (p : NyeStack.Linear.Extremes.{u_1} R m n), Eq.{1} (NyeStack.Linear.supports.{u_1} A b c p) true → And (NyeStack.Linear.feasible.{u_1} A b (NyeStack.Linear.Extremes.lo.{u_1} p)) (And (NyeStack.Linear.feasible.{u_1} A b (NyeStack.Linear.Extremes.hi.{u_1} p)) (∀ (x : NyeStack.Linear.Vec.{u_1} R n), NyeStack.Linear.feasible.{u_1} A b x → And (LE.le.{u_1} (NyeStack.Linear.dot.{u_1} c (NyeStack.Linear.Extremes.lo.{u_1} p)) (NyeStack.Linear.dot.{u_1} c x)) (LE.le.{u_1} (NyeStack.Linear.dot.{u_1} c x) (NyeStack.Linear.dot.{u_1} c (NyeStack.Linear.Extremes.hi.{u_1} p)))))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "LinearBounds",
+      "shape": "51e47675a4d4b250b928a5bb247111c3e17ff68a6bbb6186fadd37618a17c2b4",
+      "type_sha256": "9de424e247126739aebe5c75da6a6717ce6bfdd44a01ff32dc21cbd93acd607b"
+    },
+    "NyeStack.Linear.supports": {
+      "axioms": [],
+      "display": "@NyeStack.Linear.supports.{u_1} : {R : Type u_1} → {m n : Nat} → [Lean.Grind.CommRing.{u_1} R] → [inst : LE.{u_1} R] → [DecidableEq.{u_1 + 1} R] → [DecidableLE.{u_1} R] → NyeStack.Linear.Matrix.{u_1} R m n → NyeStack.Linear.Vec.{u_1} R m → NyeStack.Linear.Vec.{u_1} R n → NyeStack.Linear.Extremes.{u_1} R m n → Bool",
+      "engine": {},
+      "kind": "definition",
+      "module": "LinearBounds",
+      "shape": "109bad2d6b1b201fd373b3d3166621616a8163493fa2a86f75e067f988ae4332",
+      "type_sha256": "af8e3517ff94fc4b96829e070e04f4d5d97366f78b792fcd9b679dc0ae1eb791"
+    },
+    "NyeStack.Linear.verify": {
+      "axioms": [],
+      "display": "@NyeStack.Linear.verify.{u_1} : {R : Type u_1} → {m n : Nat} → [Lean.Grind.CommRing.{u_1} R] → [inst : LE.{u_1} R] → [DecidableLE.{u_1} R] → [DecidableEq.{u_1 + 1} R] → NyeStack.Linear.Matrix.{u_1} R m n → NyeStack.Linear.Vec.{u_1} R m → NyeStack.Linear.Vec.{u_1} R n → R → NyeStack.Linear.Vec.{u_1} R n → NyeStack.Linear.Vec.{u_1} R m → Bool",
+      "engine": {},
+      "kind": "definition",
+      "module": "LinearBounds",
+      "shape": "2b119dd7e18cc584e729a5832ec8682ed33b92f9637f4e98bae9638c226ca66e",
+      "type_sha256": "da5fd48a871a68951d9ac4a7bbf86451fe6b50ac43b32669f610db9db8975478"
+    },
+    "NyeStack.Linear.weakDuality": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Linear.weakDuality.{u_1} : ∀ {R : Type u_1} {m n : Nat} [inst : Lean.Grind.CommRing.{u_1} R] [inst_1 : LE.{u_1} R] [inst_2 : LT.{u_1} R] [Std.LawfulOrderLT.{u_1} R] [inst_4 : Std.IsLinearOrder.{u_1} R] [Lean.Grind.OrderedRing.{u_1} R] {A : NyeStack.Linear.Matrix.{u_1} R m n} {x c : NyeStack.Linear.Vec.{u_1} R n} {b y : NyeStack.Linear.Vec.{u_1} R m}, NyeStack.Linear.primal.{u_1} A b x → NyeStack.Linear.dual.{u_1} A c y → LE.le.{u_1} (NyeStack.Linear.dot.{u_1} c x) (NyeStack.Linear.dot.{u_1} y b)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "LinearBounds",
+      "shape": "2237669fed1f3e702d44d8edd7b703a8e2586af7da59e8de94d86d970a40b324",
+      "type_sha256": "f705fc640f42ff5f536ffef5a7c628532584655e21ddd2d265a93e23a69fe9ba"
+    },
+    "NyeStack.Observatory.better": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "NyeStack.Observatory.better : NyeStack.Observatory.Utility → NyeStack.Observatory.Profile → Nat → NyeStack.Cube.Bits → Bool",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "propext"
+        ]
+      },
+      "kind": "definition",
+      "module": "FreshConsumer",
+      "shape": "191ebb59588adf92680815c1448852955319cef58df14b4c01ceef8dd0a82013",
+      "type_sha256": "7d16bfdd15c693401afc8c49474ce1cbeae03a70e73ef892b4fe02470026de66"
+    },
+    "NyeStack.Observatory.maxima": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Observatory.maxima : And (∀ (i : Bool) (a : NyeStack.Observatory.Move), LE.le.{0} (NyeStack.Observatory.gain NyeStack.Observatory.utility NyeStack.Observatory.rush i a) 1) (And (∀ (i : Bool), Eq.{1} (NyeStack.Observatory.gain NyeStack.Observatory.utility NyeStack.Observatory.rush i 3) 1) (And (∀ (i : Bool) (a : NyeStack.Observatory.Move), LE.le.{0} (NyeStack.Observatory.gain NyeStack.Observatory.utility NyeStack.Observatory.coordinate i a) 0) (And (∀ (i : Bool) (a : NyeStack.Observatory.Move), LE.le.{0} (NyeStack.Observatory.gain NyeStack.Observatory.utility NyeStack.Observatory.reserve i a) 1) (∀ (i : Bool), Eq.{1} (NyeStack.Observatory.gain NyeStack.Observatory.utility NyeStack.Observatory.reserve i 1) 1))))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "FreshConsumer",
+      "shape": "9f06b49c19f7e23c75c15bfc8a5ed9893c7a0c06c62c93612f492383c2357205",
+      "type_sha256": "5189df6ccfb217948d11eaf70cc56d801b44c7529747197be609f82b43375ba8"
+    },
+    "NyeStack.Observatory.omittedExit": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "NyeStack.Observatory.omittedExit : And (Eq.{1} (NyeStack.Cube.check NyeStack.Observatory.internalOnly List.nil.{0} 3 NyeStack.Observatory.audit) true) (And (Eq.{1} (NyeStack.Cube.check (NyeStack.Observatory.better NyeStack.Observatory.utility NyeStack.Observatory.rush 0) List.nil.{0} 3 NyeStack.Observatory.audit) false) (And (Eq.{1} (NyeStack.Cube.check (NyeStack.Observatory.better NyeStack.Observatory.utility NyeStack.Observatory.rush 0) List.nil.{0} 3 (NyeStack.Cube.Report.branch (NyeStack.Cube.Report.leaf (List.cons.{0} false List.nil.{0}) 1) (NyeStack.Cube.Report.leaf (List.cons.{0} true List.nil.{0}) 1))) true) (And (∀ (i : Bool) (a : NyeStack.Observatory.Move), Ne.{1} a 3 → Eq.{1} (NyeStack.Observatory.gain NyeStack.Observatory.utility NyeStack.Observatory.rush i a) 0) (∀ (i : Bool), LT.lt.{0} (NyeStack.Observatory.score NyeStack.Observatory.utility NyeStack.Observatory.rush i) (NyeStack.Observatory.score NyeStack.Observatory.utility (NyeStack.Observatory.replace NyeStack.Observatory.rush i 3) i)))))",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "FreshConsumer",
+      "shape": "5437ec09e9b648b7dfb67d2d05e429a12cd18e0d101f9dfab56569ff2f68d64d",
+      "type_sha256": "185c64a28af6a5aa2b9df56ceb3c0f6fe6af90c4e1d4e27097fc4b77d6dd50cf"
+    },
+    "NyeStack.Observatory.separateObjective": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "NyeStack.Observatory.separateObjective : And (∀ (a b : NyeStack.Observatory.Move), LE.le.{0} (NyeStack.Observatory.welfare (Prod.mk.{0, 0} a b)) (NyeStack.Observatory.welfare NyeStack.Observatory.reserve)) (And (Eq.{1} (NyeStack.Observatory.welfare NyeStack.Observatory.reserve) 10) (And (Eq.{1} (NyeStack.Observatory.welfare NyeStack.Observatory.coordinate) 8) (And (Eq.{1} (NyeStack.Observatory.welfare NyeStack.Observatory.rush) 2) (And (∀ (i : Bool), Eq.{1} (NyeStack.Observatory.score NyeStack.Observatory.utility (NyeStack.Observatory.replace NyeStack.Observatory.coordinate i 0) i) (NyeStack.Observatory.score NyeStack.Observatory.utility NyeStack.Observatory.coordinate i)) (And (∀ (i : Bool) (a : NyeStack.Observatory.Move), Ne.{1} a 3 → Eq.{1} (NyeStack.Observatory.gain NyeStack.Observatory.utility NyeStack.Observatory.coordinate i a) 0) (∀ (i : Bool), Eq.{1} (NyeStack.Observatory.gain NyeStack.Observatory.utility NyeStack.Observatory.reserve i 1) 1))))))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "FreshConsumer",
+      "shape": "dfb5a4b313e7d394227b8f49096bccf947e12461350c3d6e54143d8998ee69b9",
+      "type_sha256": "7606c766f9c7004a0cf7b960c476e0c434a5fced09f2f2c379110c9f49786675"
+    },
+    "NyeStack.Observatory.throughPorts": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Observatory.throughPorts : Eq.{1} (List.countP.{0} (NyeStack.Observatory.better NyeStack.Observatory.utility NyeStack.Observatory.rush 0) (NyeStack.Cube.words 3)) 2",
+      "engine": {},
+      "kind": "theorem",
+      "module": "FreshConsumer",
+      "shape": "f51c6846075d194f89848a19cfb590c8608bf0e05b9d38dd65742edb2d66cf11",
+      "type_sha256": "747929235eddf5a8eb543d2770b27694de45d5db5831e9e3ce626f5db509e94f"
+    },
+    "NyeStack.Observatory.upper": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Observatory.upper : ∀ {u : NyeStack.Observatory.Utility} {x : NyeStack.Observatory.Profile} {limit : Nat} {r : NyeStack.Cube.Report}, Eq.{1} (NyeStack.Cube.check (NyeStack.Observatory.better u x limit) List.nil.{0} 3 r) true → Eq.{1} (NyeStack.Cube.Report.total r) 0 → ∀ (i : Bool) (a : NyeStack.Observatory.Move), LE.le.{0} (NyeStack.Observatory.gain u x i a) limit",
+      "engine": {},
+      "kind": "theorem",
+      "module": "FreshConsumer",
+      "shape": "b4524f649933f3045bb4ee8fae5157129266db4f19560d4c20ce4e74e02772cc",
+      "type_sha256": "678e01d780b83829b666861600c29207d7854f55c45fb5c3628cfe2e95151d4d"
+    },
+    "NyeStack.Question.Decision": {
+      "axioms": [],
+      "display": "@NyeStack.Question.Decision.{u_1} : {X : Type u_1} → NyeStack.Question.{u_1} X → Type u_1",
+      "engine": {},
+      "kind": "inductive",
+      "module": "Obligations",
+      "shape": "c5513b34eb071b6a62bb5cc77000f9d1d0624b2c95c7e760b226778b36b5d70b",
+      "type_sha256": "bcd35c15a94ab8a309fbc35f3e2f573bf74e68dcd01a05893a5b02b717c80361"
+    },
+    "NyeStack.Question.challenge": {
+      "axioms": [],
+      "display": "@NyeStack.Question.challenge.{u_1} : {X : Type u_1} → (q : NyeStack.Question.{u_1} X) → DecidablePred.{u_1 + 1} (NyeStack.Question.domain.{u_1} q) → DecidablePred.{u_1 + 1} (NyeStack.Question.premise.{u_1} q) → DecidablePred.{u_1 + 1} (NyeStack.Question.conclusion.{u_1} q) → NyeStack.Spec.Checker.{u_1, 0, 0} (NyeStack.Question.refutation.{u_1} q)",
+      "engine": {},
+      "kind": "definition",
+      "module": "Obligations",
+      "shape": "f75c3c03e512accc2d5dd9c510a189574371e325e01be301a8147fdcafcfc119",
+      "type_sha256": "ff29477c6036faeb740eb5e3f9fd177bb8dd98292170bb05c04e3b038e66eb5f"
+    },
+    "NyeStack.Question.changedDomain": {
+      "axioms": [],
+      "display": "NyeStack.Question.changedDomain : Not (NyeStack.Question.Applies.{0} (have __src := NyeStack.Question.shortcut; NyeStack.Question.mk.{0} (fun n => LT.lt.{0} n 20) (NyeStack.Question.premise.{0} __src) (NyeStack.Question.conclusion.{0} __src)) (NyeStack.Question.Exception.input.{0} NyeStack.Question.counter))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Obligations",
+      "shape": "465d8a07b5b76e6813860a7713102320e906c77e5a5b20444c8c55989911bdd7",
+      "type_sha256": "bdef4ee2ca9884669a98f98800a82b2f3068c8e42a2eeaa135455ca961319618"
+    },
+    "NyeStack.Question.excludes": {
+      "axioms": [],
+      "display": "@NyeStack.Question.excludes.{u_1} : ∀ {X : Type u_1} (q : NyeStack.Question.{u_1} X) (ex : NyeStack.Question.Exception.{u_1} q), Not (NyeStack.Question.Claim.{u_1} q)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Obligations",
+      "shape": "0f0f90d3a66e5708a89846a95cdb3b2852db21c64c3db599dc5484fb67cf9d0d",
+      "type_sha256": "6e10daeb6fc5d21d13e6f1413472b2b6f1e406c73b91c1eb9ae49963648fc61d"
+    },
+    "NyeStack.Question.noSupport": {
+      "axioms": [],
+      "display": "@NyeStack.Question.noSupport.{u_1} : ∀ {X : Type u_1} (q : NyeStack.Question.{u_1} X), (∀ (x : X), Not (NyeStack.Question.Applies.{u_1} q x)) → ∀ (a : NyeStack.Question.Decision.{u_1} q), False",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Obligations",
+      "shape": "3b762313847479e582677b0c04cfd646ec405515c8adab6d805e9c324c8751cf",
+      "type_sha256": "ea4a786c8bbc39b7c28644155167f3bf0bddbdbe1d2905e6e3423837f37f24e3"
+    },
+    "NyeStack.Question.rejected": {
+      "axioms": [],
+      "display": "NyeStack.Question.rejected : Not (NyeStack.Question.Claim.{0} NyeStack.Question.shortcut)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Obligations",
+      "shape": "f04ff991372d1f25c3ba8e37386f0a9819f34ef9354f6349c4deb80b9bd5866b",
+      "type_sha256": "36a169f7a8290864601c950b3f9a16cd31f29b57f5d871129746b94284589a83"
+    },
+    "NyeStack.Question.squareDecision": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "NyeStack.Question.squareDecision : NyeStack.Question.Decision.{0} NyeStack.Question.square",
+      "engine": {},
+      "kind": "definition",
+      "module": "Obligations",
+      "shape": "2ee0d03d71d1c0092b950c48b05bbb5ba6be0a0d27df7d3178f85e27041315af",
+      "type_sha256": "5f1e44d43d689ddeb8e2836b13ca0489d81a161b3428e244b2201edc81de7795"
+    },
+    "NyeStack.Recipient.Trial.reconcileCheck": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "NyeStack.Recipient.Trial.reconcileCheck : And (Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.changed { owner := NyeStack.Recipient.Trial.owner, tick := 3, call := NyeStack.Recipient.Call.status NyeStack.Recipient.Trial.body }) NyeStack.Recipient.Reply.missing) (And (Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.changed (NyeStack.Recipient.Trial.send NyeStack.Recipient.Trial.replacement)) (NyeStack.Recipient.Reply.stored NyeStack.Recipient.Trial.receipt)) (And (Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.saved { owner := NyeStack.Recipient.Trial.owner, tick := 18, call := NyeStack.Recipient.Call.status NyeStack.Recipient.Trial.body }) (NyeStack.Recipient.Reply.known NyeStack.Recipient.Trial.receipt)) (And (Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.saved { owner := NyeStack.Recipient.Trial.owner, tick := 18, call := NyeStack.Recipient.Call.submit (have __src := NyeStack.Recipient.Trial.body; { width := 3, data := NyeStack.Records.Body.data __src }) NyeStack.Recipient.Trial.replacement }) NyeStack.Recipient.Reply.conflict) (And (Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.saved { owner := NyeStack.Recipient.Trial.owner, tick := 19, call := NyeStack.Recipient.Call.submit NyeStack.Recipient.Trial.body NyeStack.Recipient.Trial.first }) NyeStack.Recipient.Reply.unresolved) (Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.saved { owner := NyeStack.Recipient.Trial.owner, tick := 19, call := NyeStack.Recipient.Call.status NyeStack.Recipient.Trial.body }) NyeStack.Recipient.Reply.unresolved)))))",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "Recipient",
+      "shape": "257823a76c78e57841a85f90670118651b576e274456b501cc2ceb3f76909931",
+      "type_sha256": "61dbcddb8714a65b033ff4a3e98c1ca5947284b262b64ba14c6c9e1833e1c001"
+    },
+    "NyeStack.Recipient.Trial.stale": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "NyeStack.Recipient.Trial.stale : And (Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.changed (NyeStack.Recipient.Trial.send NyeStack.Recipient.Trial.first)) NyeStack.Recipient.Reply.denied) (And (Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.changed { owner := NyeStack.Recipient.Trial.owner, tick := 12, call := NyeStack.Recipient.Call.submit NyeStack.Recipient.Trial.body NyeStack.Recipient.Trial.replacement }) NyeStack.Recipient.Reply.denied) (And (Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.changed { owner := NyeStack.Recipient.Trial.owner, tick := 1, call := NyeStack.Recipient.Call.submit NyeStack.Recipient.Trial.body NyeStack.Recipient.Trial.replacement }) NyeStack.Recipient.Reply.stale) (And (Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.changed { owner := NyeStack.Recipient.Trial.owner, tick := 3, call := NyeStack.Recipient.Call.assign NyeStack.Recipient.Trial.first 40 }) NyeStack.Recipient.Reply.denied) (And (Eq.{1} (NyeStack.Recipient.respond (NyeStack.Recipient.advance NyeStack.Recipient.Trial.changed { owner := NyeStack.Recipient.Trial.owner, tick := 3, call := NyeStack.Recipient.Call.revoke 2 }) (NyeStack.Recipient.Trial.send NyeStack.Recipient.Trial.replacement)) NyeStack.Recipient.Reply.denied) (Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.changed { owner := have __src := NyeStack.Recipient.Trial.owner; { principal := NyeStack.Recipient.Key.principal __src, tenant := 8, resource := NyeStack.Recipient.Key.resource __src, action := NyeStack.Recipient.Key.action __src, job := NyeStack.Recipient.Key.job __src }, tick := 3, call := NyeStack.Recipient.Call.submit NyeStack.Recipient.Trial.body NyeStack.Recipient.Trial.replacement }) NyeStack.Recipient.Reply.denied)))))",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "Recipient",
+      "shape": "6fb26025d7a0990b92553f79903815b63fe71ae4f933e4f46c52a8086f72d61a",
+      "type_sha256": "f21131dd14b4696a6e9e9799203a7ddcb8cbbfe0c60546bcaa973882e31b1752"
+    },
+    "NyeStack.Recipient.assigned": {
+      "axioms": [],
+      "display": "@NyeStack.Recipient.assigned : ∀ {s : NyeStack.Recipient.State} {a : NyeStack.Recipient.Action} {w : NyeStack.Recipient.Stamp} {t : Nat}, Eq.{1} (NyeStack.Recipient.Action.call a) (NyeStack.Recipient.Call.assign w t) → Eq.{1} (NyeStack.Recipient.respond s a) NyeStack.Recipient.Reply.assigned → And (LT.lt.{0} (NyeStack.Recipient.Stamp.generation (NyeStack.Recipient.State.writer s)) (NyeStack.Recipient.Stamp.generation w)) (LT.lt.{0} (NyeStack.Recipient.Action.tick a) t)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Recipient",
+      "shape": "6d19aef671dc62ef995315deeb4e704e3898fa9c6bbaa815d0f754511c51319d",
+      "type_sha256": "e373d69d6d97f08a1f10dfc462dff3bb967141df5d6f947f1935264d02e3e72d"
+    },
+    "NyeStack.Recipient.atMostOnce": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Recipient.atMostOnce : ∀ (s : NyeStack.Recipient.State) (xs : List.{0} NyeStack.Recipient.Action), And (LE.le.{0} (List.length.{0} (NyeStack.Recipient.effects s xs)) 1) (Eq.{1} (Option.isSome.{0} (NyeStack.Recipient.State.receipt s)) true → Eq.{1} (NyeStack.Recipient.effects s xs) List.nil.{0})",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Recipient",
+      "shape": "c2705948890c2e3f1677dfc9f9bc516b84f1b2cefad5d77304b641505a2ca4b1",
+      "type_sha256": "9be33d77e2f8318025fdb0b27f18710e3dec4b6ddc510f99b625d0d55ab7a5b7"
+    },
+    "NyeStack.Recipient.authorized": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Recipient.authorized : ∀ {s : NyeStack.Recipient.State} {a : NyeStack.Recipient.Action} {r : NyeStack.Recipient.Receipt}, Eq.{1} (NyeStack.Recipient.respond s a) (NyeStack.Recipient.Reply.stored r) → NyeStack.Recipient.Authorized s a r",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Recipient",
+      "shape": "0d4cd01140c4266bcfb221cb99216bbe31c591e066197d0afe14f5d1be7162d1",
+      "type_sha256": "aa0c12312ceea474001650d11d7693b8f8889856b42702233b4bfa204e52a71e"
+    },
+    "NyeStack.Recipient.conflict": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "@NyeStack.Recipient.conflict : ∀ {s : NyeStack.Recipient.State} {r : NyeStack.Recipient.Receipt}, Eq.{1} (NyeStack.Recipient.State.receipt s) (some.{0} r) → ∀ (p : NyeStack.Records.Body) {n : Nat}, Eq.{1} (NyeStack.Records.Body.size p) (some.{0} n) → Ne.{1} p (NyeStack.Recipient.Receipt.body r) → ∀ (t : Nat) (v : NyeStack.Recipient.Stamp), LE.le.{0} (NyeStack.Recipient.State.last s) t → LT.lt.{0} t (HAdd.hAdd.{0, 0, 0} (NyeStack.Recipient.Receipt.tick r) NyeStack.Recipient.window) → Eq.{1} (NyeStack.Recipient.respond s { owner := NyeStack.Recipient.State.owner s, tick := t, call := NyeStack.Recipient.Call.submit p v }) NyeStack.Recipient.Reply.conflict",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Recipient",
+      "shape": "a4606522e2dcb16a687acbbb0a9a64b02ae144f0204b7a72d01e8434a8c146bf",
+      "type_sha256": "f5e04edaad300c3d84434e437c2594c93eec6c1331b830dd27f7e9f133fb5681"
+    },
+    "NyeStack.Recipient.eachAuthorized": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Recipient.eachAuthorized : ∀ (s : NyeStack.Recipient.State) (xs : List.{0} NyeStack.Recipient.Action) (e : NyeStack.Recipient.Effect), Membership.mem.{0, 0} (NyeStack.Recipient.effects s xs) e → NyeStack.Recipient.Authorized (Prod.fst.{0, 0} e) (Prod.fst.{0, 0} (Prod.snd.{0, 0} e)) (Prod.snd.{0, 0} (Prod.snd.{0, 0} e))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Recipient",
+      "shape": "42241e3de15daa84344eb6b0614f6f67daba7a0134dcb9ec30158407dd6e2e70",
+      "type_sha256": "5af56cf0b11fdadc2d3ce60d951bbecefc9a3d694e67da29c8a9ee2662de2e79"
+    },
+    "NyeStack.Recipient.expiry": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "@NyeStack.Recipient.expiry : ∀ {s : NyeStack.Recipient.State} {r : NyeStack.Recipient.Receipt}, Eq.{1} (NyeStack.Recipient.State.receipt s) (some.{0} r) → ∀ (p : NyeStack.Records.Body) {n : Nat}, Eq.{1} (NyeStack.Records.Body.size p) (some.{0} n) → ∀ (t : Nat) (v : NyeStack.Recipient.Stamp), LE.le.{0} (NyeStack.Recipient.State.last s) t → LE.le.{0} (HAdd.hAdd.{0, 0, 0} (NyeStack.Recipient.Receipt.tick r) NyeStack.Recipient.window) t → And (Eq.{1} (NyeStack.Recipient.respond s { owner := NyeStack.Recipient.State.owner s, tick := t, call := NyeStack.Recipient.Call.status p }) NyeStack.Recipient.Reply.unresolved) (Eq.{1} (NyeStack.Recipient.respond s { owner := NyeStack.Recipient.State.owner s, tick := t, call := NyeStack.Recipient.Call.submit p v }) NyeStack.Recipient.Reply.unresolved)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Recipient",
+      "shape": "04c92357076e63f66ddb6655d54250529883adb9c48de5848c67aa05418d76c8",
+      "type_sha256": "8f1cead5f0f851d56be76f225923eee07c4513906273379ece25fed56c5e028a"
+    },
+    "NyeStack.Recipient.installed": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Recipient.installed : ∀ {s : NyeStack.Recipient.State} {a : NyeStack.Recipient.Action} {r : NyeStack.Recipient.Receipt}, Eq.{1} (NyeStack.Recipient.respond s a) (NyeStack.Recipient.Reply.stored r) → And (Eq.{1} (NyeStack.Recipient.State.receipt (NyeStack.Recipient.advance s a)) (some.{0} r)) (And (Eq.{1} (NyeStack.Recipient.State.owner (NyeStack.Recipient.advance s a)) (NyeStack.Recipient.Receipt.owner r)) (Eq.{1} (NyeStack.Records.Body.size (NyeStack.Recipient.Receipt.body r)) (some.{0} (NyeStack.Recipient.Receipt.count r))))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Recipient",
+      "shape": "bd87800905b738268d878c4199dc4c95c572373a2848c7d8e0415597e6f0bee2",
+      "type_sha256": "61d5f98823260478b8b6391fa0806fb8954a97682e4c105edfc279012d563d70"
+    },
+    "NyeStack.Recipient.ledger": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Recipient.ledger : ∀ (s : NyeStack.Recipient.State) (xs : List.{0} NyeStack.Recipient.Action), Eq.{1} (HAppend.hAppend.{0, 0, 0} (Option.toList.{0} (NyeStack.Recipient.State.receipt s)) (List.map.{0, 0} (fun x => Prod.snd.{0, 0} (Prod.snd.{0, 0} x)) (NyeStack.Recipient.effects s xs))) (Option.toList.{0} (NyeStack.Recipient.State.receipt (NyeStack.Recipient.run s xs)))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Recipient",
+      "shape": "5c78f337bf718dc1500bbe546118338271fbf04e50eba7c10d41c3d72550f109",
+      "type_sha256": "4cabcba18f68aaa55235182e700f6c33d95a4ccab660eec089b09b0d310c6a80"
+    },
+    "NyeStack.Recipient.lostReply": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Recipient.lostReply : ∀ {s : NyeStack.Recipient.State} {a : NyeStack.Recipient.Action} {r : NyeStack.Recipient.Receipt}, Eq.{1} (NyeStack.Recipient.respond s a) (NyeStack.Recipient.Reply.stored r) → ∀ (xs : List.{0} NyeStack.Recipient.Action) (t : Nat) (v : NyeStack.Recipient.Stamp), LE.le.{0} (NyeStack.Recipient.State.last (NyeStack.Recipient.run (NyeStack.Recipient.advance s a) xs)) t → LT.lt.{0} t (HAdd.hAdd.{0, 0, 0} (NyeStack.Recipient.Receipt.tick r) NyeStack.Recipient.window) → have b := NyeStack.Recipient.run (NyeStack.Recipient.advance s a) xs; And (Eq.{1} (NyeStack.Recipient.respond b { owner := NyeStack.Recipient.Receipt.owner r, tick := t, call := NyeStack.Recipient.Call.status (NyeStack.Recipient.Receipt.body r) }) (NyeStack.Recipient.Reply.known r)) (Eq.{1} (NyeStack.Recipient.respond b { owner := NyeStack.Recipient.Receipt.owner r, tick := t, call := NyeStack.Recipient.Call.submit (NyeStack.Recipient.Receipt.body r) v }) (NyeStack.Recipient.Reply.known r))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Recipient",
+      "shape": "89f6009c3ac7a81b5a15ad66174165ac623a9f5e6ae5ce75326bfdd83b14f61b",
+      "type_sha256": "bf517ae1a11fe0e1fe98d8c0ab4f57bd0473dda8f4ed7294394628e92225cb3f"
+    },
+    "NyeStack.Recipient.monotone": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "NyeStack.Recipient.monotone : ∀ (s : NyeStack.Recipient.State) (xs : List.{0} NyeStack.Recipient.Action), LE.le.{0} (NyeStack.Recipient.Stamp.generation (NyeStack.Recipient.State.writer s)) (NyeStack.Recipient.Stamp.generation (NyeStack.Recipient.State.writer (NyeStack.Recipient.run s xs)))",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "Recipient",
+      "shape": "87d6700a04846491c9a311b357d21a3f183868a253990db7d3b03222dc37b086",
+      "type_sha256": "5156fdc7bec987afeb4983178e15ada2837af702f5224f4a1b36d23319eb4644"
+    },
+    "NyeStack.Recipient.original": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Recipient.original : ∀ {s : NyeStack.Recipient.State} {r : NyeStack.Recipient.Receipt}, Eq.{1} (NyeStack.Recipient.State.receipt s) (some.{0} r) → ∀ (xs : List.{0} NyeStack.Recipient.Action), Eq.{1} (NyeStack.Recipient.State.receipt (NyeStack.Recipient.run s xs)) (some.{0} r)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Recipient",
+      "shape": "c498c23a287e61e145d1c05298567b61b8bbce142cac6d6167d70a5ab0c19ae7",
+      "type_sha256": "ff80ea742f78fc200dd91249162f4fd164317d260dbeef317c5ac533582eec44"
+    },
+    "NyeStack.Recipient.permits": {
+      "axioms": [],
+      "display": "NyeStack.Recipient.permits : NyeStack.Recipient.State → NyeStack.Recipient.Key → NyeStack.Recipient.Stamp → Nat → Bool",
+      "engine": {},
+      "kind": "definition",
+      "module": "Recipient",
+      "shape": "dfeb34d798eea8093137f658f54210e9a5f64768b875fc59b6d71177f825d940",
+      "type_sha256": "756a74c87ab751c0e0320a6456dc4908232423eea9b195d76d9251ce903b78f3"
+    },
+    "NyeStack.Recipient.reconcile": {
+      "axioms": [],
+      "display": "NyeStack.Recipient.reconcile : NyeStack.Recipient.Receipt → NyeStack.Records.Body → Nat → NyeStack.Recipient.Reply",
+      "engine": {},
+      "kind": "definition",
+      "module": "Recipient",
+      "shape": "8e00155c007c5b8a8678a0bc05ee3ff913791c08e31afe0a7c77aad30a2a5bf1",
+      "type_sha256": "be1ff6ff998313976d8efe1bddb70ad5809a34c81cca7294607ed9a509053b82"
+    },
+    "NyeStack.Recipient.respond": {
+      "axioms": [],
+      "display": "NyeStack.Recipient.respond : NyeStack.Recipient.State → NyeStack.Recipient.Action → NyeStack.Recipient.Reply",
+      "engine": {},
+      "kind": "definition",
+      "module": "Recipient",
+      "shape": "3516e4ce791fada551faa352567e3d351b380866a88f37d3ce976bf98b30b765",
+      "type_sha256": "91d877d1bc95ca0cfbab3305bf7e479b7789aa4a3c67f7355fbabb760d186607"
+    },
+    "NyeStack.Recipient.run": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "NyeStack.Recipient.run : NyeStack.Recipient.State → List.{0} NyeStack.Recipient.Action → NyeStack.Recipient.State",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "propext"
+        ],
+        "shape": "71df1b794f531051173527e94c5b030e37d58f74c15b1df09aee3bbb8ae56ead"
+      },
+      "kind": "definition",
+      "module": "Recipient",
+      "shape": "189f32151e7b370f4dc917499d7ebb15bd947084a432e3a34dc3c4571718a51a",
+      "type_sha256": "552949f692be50e63d66bf92360486ea618a137771df0fddfee01fe60091a7ec"
+    },
+    "NyeStack.Recipient.staleNeverStores": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Recipient.staleNeverStores : ∀ {s : NyeStack.Recipient.State} {v : NyeStack.Recipient.Stamp}, LT.lt.{0} (NyeStack.Recipient.Stamp.generation v) (NyeStack.Recipient.Stamp.generation (NyeStack.Recipient.State.writer s)) → ∀ (xs : List.{0} NyeStack.Recipient.Action) (k : NyeStack.Recipient.Key) (t : Nat) (p : NyeStack.Records.Body) (r : NyeStack.Recipient.Receipt), Ne.{1} (NyeStack.Recipient.respond (NyeStack.Recipient.run s xs) { owner := k, tick := t, call := NyeStack.Recipient.Call.submit p v }) (NyeStack.Recipient.Reply.stored r)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Recipient",
+      "shape": "a0540ef1b6ad90540d98fe32679b4a32beae82f9e1a748eabcf72bc4cdb38df5",
+      "type_sha256": "58879b633b3cdabbe52c0a95424d63156e62f3e6fb3cea9e312a811184554833"
+    },
+    "NyeStack.Records.boundaries": {
+      "axioms": [],
+      "display": "NyeStack.Records.boundaries : And (Eq.{1} (NyeStack.Records.decode 0 4 0) (some.{0} 0)) (And (Eq.{1} (NyeStack.Records.decode 8 4 2) (some.{0} 2)) (And (Eq.{1} (NyeStack.Records.decode 9 4 2) none.{0}) (And (Eq.{1} (NyeStack.Records.decode 8 4 1) none.{0}) (And (Eq.{1} (NyeStack.Records.decode 0 0 2) none.{0}) (Eq.{1} (NyeStack.Records.decode (HPow.hPow.{0, 0, 0} 2 64) 4 4096) none.{0})))))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "WireRecords",
+      "shape": "c73f42e046c84897ce7708d3e1a0a37b8e6a1e19d198e993c462b065679c5777",
+      "type_sha256": "27bfd632a879e020904bc1da40c48c742cc0faed48ffc3e113220a4c8512da00"
+    },
+    "NyeStack.Records.decode": {
+      "axioms": [],
+      "display": "NyeStack.Records.decode : Nat → Nat → Nat → Option.{0} Nat",
+      "engine": {},
+      "kind": "definition",
+      "module": "WireRecords",
+      "shape": "c2a08aec13433a322a449c7ed9533aa4b60a2eb20de0fb14f0f36283bfb318ab",
+      "type_sha256": "9f4c7a587e08211177cee0572f56b475d9bdc0eab704bab0bcfbeeebc02eaec8"
+    },
+    "NyeStack.Records.exactCount": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "NyeStack.Records.exactCount : ∀ (bytes width cap n : Nat), Iff (Eq.{1} (NyeStack.Records.decode bytes width cap) (some.{0} n)) (And (LT.lt.{0} 0 width) (And (LE.le.{0} n cap) (Eq.{1} (HMul.hMul.{0, 0, 0} width n) bytes)))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "WireRecords",
+      "shape": "0d5832ab41eb9a2c7fb6c27aee70f774680dfec99b4b0d01c26a17f32964fd1a",
+      "type_sha256": "866284577a0a57dcc678c16ecddd3efc349fc06c09d3c6c5b6dacce32a7bd4ee"
+    },
+    "NyeStack.Records.parse": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "NyeStack.Records.parse : NyeStack.Spec.Method.{0, 0} NyeStack.Records.request",
+      "engine": {},
+      "kind": "definition",
+      "module": "WireRecords",
+      "shape": "e5841aa499f43be5687bee662dec417dd94ea77544c5137b4ff512ac084c9bfa",
+      "type_sha256": "15801863be2eb59d0d5ec20fb1ce96c33b19cdff26eb3dd3b79e10b2dee300de"
+    },
+    "NyeStack.Relative.Translation": {
+      "axioms": [],
+      "display": "NyeStack.Relative.Translation.{u_1, u_2, u_3, u_4} : NyeStack.Relative.Calculus.{u_1, u_2} → NyeStack.Relative.Calculus.{u_3, u_4} → Type (max (max (max u_4 u_1) u_2) u_3)",
+      "engine": {},
+      "kind": "inductive",
+      "module": "Obligations",
+      "shape": "035db9e3faf224609bdebdbb9b5968d83653420e6dd47394cfcff314362401dd",
+      "type_sha256": "c8a15f4cd98e965d5379646f08a3a05d029d1e4374b25a7456db390be994023d"
+    },
+    "NyeStack.Relative.mapAlone": {
+      "axioms": [],
+      "display": "NyeStack.Relative.mapAlone : Nonempty.{1} ((p : NyeStack.Relative.Calculus.Sentence.{0, 0} NyeStack.Relative.absurd) → NyeStack.Relative.Calculus.Derivation.{0, 0} NyeStack.Relative.absurd p → NyeStack.Relative.Calculus.Derivation.{0, 0} NyeStack.Relative.safe true)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Obligations",
+      "shape": "26539bbe4372cc50a7bfb05c4eff381467e3cb888f1804ced2b9fabd1529761f",
+      "type_sha256": "ca604eb112160a4cb805790019aaff44d267e815ab75e315144df6356321b87a"
+    },
+    "NyeStack.Relative.noTransfer": {
+      "axioms": [],
+      "display": "NyeStack.Relative.noTransfer : ∀ (a : NyeStack.Relative.Translation.{0, 0, 0, 0} NyeStack.Relative.absurd NyeStack.Relative.safe), False",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Obligations",
+      "shape": "b0c71911a82f6eb0cb9b24513780bb616785251a8d1e6ad7c140b6299127e5bd",
+      "type_sha256": "b571717766dd8e22b239b01efaeb5bfb6629fb259891b2f302c0e776daa55859"
+    },
+    "NyeStack.Relative.pull": {
+      "axioms": [],
+      "display": "@NyeStack.Relative.pull.{u_1, u_2, u_3, u_4} : {T : NyeStack.Relative.Calculus.{u_1, u_2}} → {B : NyeStack.Relative.Calculus.{u_3, u_4}} → NyeStack.Relative.Translation.{u_1, u_2, u_3, u_4} T B → NyeStack.Relative.Calculus.Derivation.{u_1, u_2} T (NyeStack.Relative.Calculus.bottom.{u_1, u_2} T) → NyeStack.Relative.Calculus.Derivation.{u_3, u_4} B (NyeStack.Relative.Calculus.bottom.{u_3, u_4} B)",
+      "engine": {},
+      "kind": "definition",
+      "module": "Obligations",
+      "shape": "bdb518249570a9467931bad42acefaf10d0a9851b6cc8f0b7f68f1fd78e34c49",
+      "type_sha256": "9e019b1421ba08125ca025503cabb271215c2e53adfeeb495ab2319a47e570eb"
+    },
+    "NyeStack.Relative.safeConsistent": {
+      "axioms": [],
+      "display": "NyeStack.Relative.safeConsistent : NyeStack.Relative.Consistent.{0, 0} NyeStack.Relative.safe",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Obligations",
+      "shape": "498bb542ffc774c2fc656ee6019ea0d2a8508afa63f99c5b683f0dfcf0cd14f5",
+      "type_sha256": "af9e26a08014b1af10bcf9900e3f8ec27e7aea07d5e8c71d5a932bdaefa87488"
+    },
+    "NyeStack.Relative.transfer": {
+      "axioms": [],
+      "display": "@NyeStack.Relative.transfer.{u_1, u_2, u_3, u_4} : ∀ {T : NyeStack.Relative.Calculus.{u_1, u_2}} {B : NyeStack.Relative.Calculus.{u_3, u_4}} (f : NyeStack.Relative.Translation.{u_1, u_2, u_3, u_4} T B), NyeStack.Relative.Consistent.{u_3, u_4} B → NyeStack.Relative.Consistent.{u_1, u_2} T",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Obligations",
+      "shape": "b9411f7a0f468b81efb479a6a1188f8667d03b4d3f9a06d5f4463ef81d80b843",
+      "type_sha256": "103904e8cad45caedbab7c95d44bc5f245a3ffbaef94d575ae61a42f64c259c9"
+    },
+    "NyeStack.Route.admitted": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Route.admitted : Eq.{1} (Option.isSome.{0} (NyeStack.Spec.Checker.submit.{0, 0, 0} NyeStack.Route.checker (Subtype.mk.{1} (NyeStack.Route.trip 8) trivial) (List.cons.{0} 2 (List.cons.{0} 4 List.nil.{0})) (List.cons.{0} 0 (List.cons.{0} 1 List.nil.{0})))) true",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "RouteProof",
+      "shape": "31859f801ee5c2f651aa0650c4c9e947f766853ed9b64d3e46631edf44f156b0",
+      "type_sha256": "91e7ffa37075c8fb7128356a4a1b2a9f29ba97d54aa7c91001f0d44dc01dec92"
+    },
+    "NyeStack.Route.checker": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Route.checker : NyeStack.Spec.Checker.{0, 0, 0} NyeStack.Route.spec",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "definition",
+      "module": "RouteProof",
+      "shape": "b90d80338cccf5bbd4a4ab30ae8f6c1d115e05f749e4fa977d096240442314e6",
+      "type_sha256": "efb692b42fb776a239dc70478ec6444f5b47b76a818b7511b586e8b5210fa608"
+    },
+    "NyeStack.Route.controls": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Route.controls : And (Eq.{1} (Option.isSome.{0} (NyeStack.Spec.Checker.submit.{0, 0, 0} NyeStack.Route.checker (Subtype.mk.{1} (NyeStack.Route.trip 7) trivial) (List.cons.{0} 2 (List.cons.{0} 4 List.nil.{0})) (List.cons.{0} 0 (List.cons.{0} 1 List.nil.{0})))) false) (And (Eq.{1} (NyeStack.Route.verify (NyeStack.Route.trip 8) (List.cons.{0} 3 (List.cons.{0} 4 List.nil.{0})) (List.cons.{0} 0 (List.cons.{0} 1 List.nil.{0}))) false) (And (Eq.{1} (NyeStack.Route.verify (NyeStack.Route.trip 8) (List.cons.{0} 2 (List.cons.{0} 4 List.nil.{0})) (List.cons.{0} 0 List.nil.{0})) false) (And (Eq.{1} (NyeStack.Route.verify (NyeStack.Route.trip 8) (List.cons.{0} 2 (List.cons.{0} 4 List.nil.{0})) (List.cons.{0} 0 (List.cons.{0} 2 List.nil.{0}))) false) (And (Eq.{1} (NyeStack.Route.verify (NyeStack.Route.trip 8) (List.cons.{0} 2 (List.cons.{0} 4 List.nil.{0})) (List.cons.{0} 0 (List.cons.{0} 3 List.nil.{0}))) false) (Eq.{1} (NyeStack.Route.verify (NyeStack.Route.trip 8) (List.cons.{0} 2 List.nil.{0}) (List.cons.{0} 0 List.nil.{0})) false)))))",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "RouteProof",
+      "shape": "4464a0afba18668abd55d609d6b00b3be403cd555ed9d063d2527a2d9c586c76",
+      "type_sha256": "9a42ce63152c1ec24f493315d3742966507c8705c416b2bcbc6d0a76e448e1eb"
+    },
+    "NyeStack.Route.exactWalk": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Route.exactWalk : ∀ {g : List.{0} NyeStack.Route.Edge} {goal u n : Nat} {vs ids : List.{0} Nat}, Iff (Eq.{1} (NyeStack.Route.cost g goal u vs ids) (some.{0} n)) (NyeStack.Route.Walk g goal u vs ids n)",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "RouteProof",
+      "shape": "02ca15d47768c5df5026bb29009bc0bce011f4a1ed748e48ecdbec5de17b3aa7",
+      "type_sha256": "bbf1eef675ffb9ee78b2f388c066f0f0bded217c16ca008ffcea87800a7addfd"
+    },
+    "NyeStack.Route.verify": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "NyeStack.Route.verify : NyeStack.Route.Query → List.{0} Nat → List.{0} Nat → Bool",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "propext"
+        ]
+      },
+      "kind": "definition",
+      "module": "RouteProof",
+      "shape": "9295ddc316d2e2417ab650caef9175884cca9778f6f1858e366ca50e9ff02c31",
+      "type_sha256": "dbf7169e6ae33fad92f8daf8e9f9c806f482e969cec7616e0520dd8effb1136d"
+    },
+    "NyeStack.Sensing.Game.exactly": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Sensing.Game.exactly.{u_1} : ∀ {X : Type u_1} {m k : Nat} (G : NyeStack.Sensing.Game.{u_1} X m k) (xs : List.{u_1} X) (o : Fin m) (a : Fin (HAdd.hAdd.{0, 0, 0} k 1)) (y : X), Iff (Membership.mem.{u_1, u_1} (NyeStack.Sensing.Game.after.{u_1} G xs o a) y) (Exists.{u_1 + 1} fun x => And (Membership.mem.{u_1, u_1} xs x) (And (Eq.{1} (NyeStack.Sensing.Game.observe.{u_1} G x) o) (Membership.mem.{u_1, u_1} (NyeStack.Sensing.Game.moves.{u_1} G x a) y)))",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "ObservationPolicy",
+      "shape": "5568e5e744c9f8c558c0c0061771ab9b08517e76b97403e9b4cf7bb317410a3d",
+      "type_sha256": "9ab653fe8126f501df13eab9955c5b99473f149d104c0cba0ce9ed6590a75d2b"
+    },
+    "NyeStack.Sensing.Game.necessary": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Sensing.Game.necessary.{u_1} : ∀ {X : Type u_1} {m k : Nat} (G : NyeStack.Sensing.Game.{u_1} X m k) {n : Nat} (p : NyeStack.Sensing.Policy m k n) {xs : List.{u_1} X}, (∀ (x : X), Membership.mem.{u_1, u_1} xs x → NyeStack.Sensing.Game.survives.{u_1} G p x) → Eq.{1} (NyeStack.Sensing.Game.possible.{u_1} G n xs) true",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "ObservationPolicy",
+      "shape": "4671b85c341bbf0f12c1ccc74041480ce4a236e21f13f449515537a69b4295d9",
+      "type_sha256": "456495df72587bcdfaab18ba388db4d85d612a5a52f7656c1340d216eaf7d37f"
+    },
+    "NyeStack.Sensing.Game.obstruction": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Sensing.Game.obstruction.{u_1} : ∀ {X : Type u_1} {m k : Nat} (G : NyeStack.Sensing.Game.{u_1} X m k) {n : Nat} {xs : List.{u_1} X}, Eq.{1} (NyeStack.Sensing.Game.possible.{u_1} G n xs) false → ∀ (p : NyeStack.Sensing.Policy m k n), Not (∀ (x : X), Membership.mem.{u_1, u_1} xs x → NyeStack.Sensing.Game.survives.{u_1} G p x)",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "ObservationPolicy",
+      "shape": "6a04aeec1a66618517c61fb44422ade1dc7ae7334660ebcd280768e893be7315",
+      "type_sha256": "506bd6e861e5b548a278126f22ffd2e6feb5299469df63319879b0f2ed486624"
+    },
+    "NyeStack.Sensing.Game.oneStep": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Sensing.Game.oneStep : ∀ {X : Type} {m k : Nat} (G : NyeStack.Sensing.Game.{0} X m k) (xs : List.{0} X), Iff (Eq.{1} (NyeStack.Sensing.Game.possible.{0} G 1 xs) true) (And (∀ (x : X), Membership.mem.{0, 0} xs x → Eq.{1} (NyeStack.Sensing.Game.safe.{0} G x) true) (Eq.{1} (Regulation.check xs (List.finRange m) (List.finRange (HAdd.hAdd.{0, 0, 0} k 1)) (NyeStack.Sensing.Game.observe.{0} G) (NyeStack.Sensing.Game.permits G)) true))",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "ModelBridges",
+      "shape": "57616d4428bf989fbf402fb42ab2b337e900d7947361dc096fe601b17ec547c9",
+      "type_sha256": "97df843ffd8e433e8c29484b71786b9f008962878969b508a9f439822fb32813"
+    },
+    "NyeStack.Sensing.Game.possible": {
+      "axioms": [],
+      "display": "@NyeStack.Sensing.Game.possible.{u_1} : {X : Type u_1} → {m k : Nat} → NyeStack.Sensing.Game.{u_1} X m k → Nat → List.{u_1} X → Bool",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "shape": "a39e4db2f2c1e3991683aefb3d6b6cd4b8f565e154e1f73e3aa8fa6e37b7d316"
+      },
+      "kind": "definition",
+      "module": "ObservationPolicy",
+      "shape": "9c83c1388ee57c165d80665c4adc0b31aa4cd488d9044f01358ad5cfb78f62c1",
+      "type_sha256": "d4c5bf14d09588d3abcbf10085e4f3d349b629a28e6359a30d21f89e2eea6488"
+    },
+    "NyeStack.Sensing.Game.solve": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Sensing.Game.solve.{u_1} : {X : Type u_1} → {m k : Nat} → (G : NyeStack.Sensing.Game.{u_1} X m k) → NyeStack.Spec.Method.{u_1, 0} (NyeStack.Sensing.Game.question.{u_1} G)",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "definition",
+      "module": "ObservationPolicy",
+      "shape": "ab337f2479cc7d9b312eb79ef2ef4ac8fabd504517b56f536ee62fb900bcd176",
+      "type_sha256": "2aa4510cdf27fa8490a6bdf439e6433d0141bbfb0e671a6f8de588223521f81e"
+    },
+    "NyeStack.Sensing.Game.wins": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Sensing.Game.wins.{u_1} : ∀ {X : Type u_1} {m k : Nat} (G : NyeStack.Sensing.Game.{u_1} X m k) {n : Nat} {xs : List.{u_1} X}, Eq.{1} (NyeStack.Sensing.Game.possible.{u_1} G n xs) true → ∀ (x : X), Membership.mem.{u_1, u_1} xs x → NyeStack.Sensing.Game.survives.{u_1} G (NyeStack.Sensing.Game.build.{u_1} G n xs) x",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "ObservationPolicy",
+      "shape": "148c51ad3ba736983185aadb2c59994410758c40888f107cae1ad0e55ce0d12c",
+      "type_sha256": "bb80a15260cd6aa8f299fad24ceb5068accfd0e6be086e83f385c0bc94afbc49"
+    },
+    "NyeStack.Sensing.Trial.allFail": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Sensing.Trial.allFail : ∀ (p : NyeStack.Sensing.Policy 1 2 1), Not (∀ (x : Fin 5), Membership.mem.{0, 0} (List.cons.{0} 0 (List.cons.{0} 1 (List.cons.{0} 2 List.nil.{0}))) x → NyeStack.Sensing.Game.survives.{0} NyeStack.Sensing.Trial.pairwise p x)",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "ObservationPolicy",
+      "shape": "b0faab9fca9ebdb0c75c2f5a78039b6807f403e2525bae3f1c116583e387e510",
+      "type_sha256": "41bd2aaef92f603e7c59d69d1f4215660910af3a127d46911f786af2c0383ec6"
+    },
+    "NyeStack.Sensing.Trial.dispatchCheck": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "NyeStack.Sensing.Trial.dispatchCheck : And (Eq.{1} (NyeStack.Sensing.Game.possible.{0} (NyeStack.Sensing.Trial.dispatch false) 1 (List.cons.{0} 0 (List.cons.{0} 1 (List.cons.{0} 2 (List.cons.{0} 3 List.nil.{0}))))) false) (Eq.{1} (NyeStack.Sensing.Game.possible.{0} (NyeStack.Sensing.Trial.dispatch true) 1 (List.cons.{0} 0 (List.cons.{0} 1 (List.cons.{0} 2 (List.cons.{0} 3 List.nil.{0}))))) true)",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "ObservationPolicy",
+      "shape": "1669490ec77f7ad8d40f3b9e6f74e91f56fc35e6d532ac47a9affd6627a737d5",
+      "type_sha256": "8f369e12f698b252a31eadbecf91478efbd9f3f9bda1e87e9c3b9c465ea629fd"
+    },
+    "NyeStack.Sensing.Trial.noCommonAction": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "NyeStack.Sensing.Trial.noCommonAction : And (Eq.{1} (NyeStack.Sensing.Game.possible.{0} NyeStack.Sensing.Trial.pairwise 1 (List.cons.{0} 0 (List.cons.{0} 1 List.nil.{0}))) true) (And (Eq.{1} (NyeStack.Sensing.Game.possible.{0} NyeStack.Sensing.Trial.pairwise 1 (List.cons.{0} 1 (List.cons.{0} 2 List.nil.{0}))) true) (And (Eq.{1} (NyeStack.Sensing.Game.possible.{0} NyeStack.Sensing.Trial.pairwise 1 (List.cons.{0} 0 (List.cons.{0} 2 List.nil.{0}))) true) (Eq.{1} (NyeStack.Sensing.Game.possible.{0} NyeStack.Sensing.Trial.pairwise 1 (List.cons.{0} 0 (List.cons.{0} 1 (List.cons.{0} 2 List.nil.{0})))) false)))",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "ObservationPolicy",
+      "shape": "d542aebae33defe2785fd63f7a3dbe8fee9d03c2e99790e7fb8dd05124233365",
+      "type_sha256": "2f9c99dd410793760857c6aa95231c608199b87cedd8657fd7114607d8bb502c"
+    },
+    "NyeStack.Sensing.Trial.remembered": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "NyeStack.Sensing.Trial.remembered : And (Eq.{1} (NyeStack.Sensing.Game.possible.{0} (NyeStack.Sensing.Trial.earlySignal true) 2 (List.cons.{0} 0 (List.cons.{0} 1 List.nil.{0}))) true) (And (Eq.{1} (NyeStack.Sensing.Game.possible.{0} (NyeStack.Sensing.Trial.earlySignal true) 1 (List.cons.{0} 2 (List.cons.{0} 3 (List.cons.{0} 4 List.nil.{0})))) false) (And (Eq.{1} (NyeStack.Sensing.Game.possible.{0} (NyeStack.Sensing.Trial.earlySignal false) 1 (List.cons.{0} 0 (List.cons.{0} 1 List.nil.{0}))) true) (Eq.{1} (NyeStack.Sensing.Game.possible.{0} (NyeStack.Sensing.Trial.earlySignal false) 2 (List.cons.{0} 0 (List.cons.{0} 1 List.nil.{0}))) false)))",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "ObservationPolicy",
+      "shape": "a257f1b0e0d1931493ca4ff6bc612e4d5116d687c8ce982fc9bef0897ca30a4c",
+      "type_sha256": "e2fa8a14a9dda95662188869831047aa41ef2ba465acfedd1231a9dd16c75829"
+    },
+    "NyeStack.Store.Trial.truncated": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "NyeStack.Store.Trial.truncated : And (Eq.{1} (NyeStack.Store.confirms (NyeStack.Recipient.Trial.send NyeStack.Recipient.Trial.replacement) (NyeStack.Recipient.Reply.stored NyeStack.Recipient.Trial.receipt) (NyeStack.Store.image NyeStack.Recipient.Trial.saved)) true) (And (Eq.{1} (NyeStack.Store.confirms (NyeStack.Recipient.Trial.send NyeStack.Recipient.Trial.replacement) (NyeStack.Recipient.Reply.stored NyeStack.Recipient.Trial.receipt) (have __src := NyeStack.Store.image NyeStack.Recipient.Trial.saved; { control := NyeStack.Store.Image.control __src, payload := NyeStack.Store.Image.payload __src, index := List.take.{0} 2 (NyeStack.Store.rows NyeStack.Recipient.Trial.receipt), effect := NyeStack.Store.Image.effect __src })) false) (And (Eq.{1} (NyeStack.Store.confirms (NyeStack.Recipient.Trial.send NyeStack.Recipient.Trial.replacement) (NyeStack.Recipient.Reply.stored NyeStack.Recipient.Trial.receipt) (have __src := NyeStack.Store.image NyeStack.Recipient.Trial.saved; { control := NyeStack.Store.Image.control __src, payload := none.{0}, index := NyeStack.Store.Image.index __src, effect := NyeStack.Store.Image.effect __src })) false) (Eq.{1} (NyeStack.Store.confirms (NyeStack.Recipient.Trial.send NyeStack.Recipient.Trial.first) (NyeStack.Recipient.Reply.stored NyeStack.Recipient.Trial.receipt) (NyeStack.Store.image NyeStack.Recipient.Trial.saved)) false)))",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "CommitCuts",
+      "shape": "579a413a70022e7aa39a2176cef58e9a765445b61c1e538b29ec78d5f41f485d",
+      "type_sha256": "c421d73a63fb93736c5d224c4d9113eb9a8564975ac60e5ce82c3defa77f6cd4"
+    },
+    "NyeStack.Store.atomic": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Store.atomic : ∀ (s : NyeStack.Recipient.State) (a : NyeStack.Recipient.Action) (k : Nat), have old := NyeStack.Store.image s; have next := NyeStack.Store.image (NyeStack.Recipient.advance s a); have j := NyeStack.Store.cut old next k; Or (Eq.{1} (NyeStack.Store.Journal.durable (NyeStack.Store.recover j)) next) (And (Eq.{1} (NyeStack.Store.Journal.durable (NyeStack.Store.recover j)) old) (Eq.{1} (NyeStack.Store.Journal.ack j) false))",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "CommitCuts",
+      "shape": "0836a00d50727807453c43217566ecaf47a399c5cb1a1e3f71482d5698f4ac13",
+      "type_sha256": "720efe9ec1f7059171d954b563bb3696bf4547a7deb6f9c7e3db311d5ace38cf"
+    },
+    "NyeStack.Store.complete": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Store.complete : ∀ {s : NyeStack.Recipient.State} {a : NyeStack.Recipient.Action} {r : NyeStack.Recipient.Receipt}, Eq.{1} (NyeStack.Recipient.respond s a) (NyeStack.Recipient.Reply.stored r) → Eq.{1} (NyeStack.Store.confirms a (NyeStack.Recipient.respond s a) (NyeStack.Store.image (NyeStack.Recipient.advance s a))) true",
+      "engine": {},
+      "kind": "theorem",
+      "module": "CommitCuts",
+      "shape": "df2faa26a34b86bf3dd3365ac2c29e8a9c81ff990d14082dd4037c521a982a93",
+      "type_sha256": "fb3c30545f551188eedc876c6e4c8b6dc7c40eeb3421504f0d5a94faf1359e4c"
+    },
+    "NyeStack.Store.confirms": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "NyeStack.Store.confirms : NyeStack.Recipient.Action → NyeStack.Recipient.Reply → NyeStack.Store.Image → Bool",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "propext"
+        ]
+      },
+      "kind": "definition",
+      "module": "CommitCuts",
+      "shape": "5375eab76a862c129768ed4b928fc7f77637d02019a5e43b9979b17d6bf35862",
+      "type_sha256": "c971d1de002a587b92a9ab5fa6b1e05b39989ff2b94c473101d463cc1157d4fa"
+    },
+    "NyeStack.Store.cut": {
+      "axioms": [],
+      "display": "NyeStack.Store.cut : NyeStack.Store.Image → NyeStack.Store.Image → Nat → NyeStack.Store.Journal",
+      "engine": {},
+      "kind": "definition",
+      "module": "CommitCuts",
+      "shape": "0e918147205fae5a3f6f701f567baca29cd73191bf75fdc5892a366e429cb56a",
+      "type_sha256": "5793f7f8e6056545e830cb13bebd15c1a162a141a3cf885bcc5a71fa7ffc70ff"
+    },
+    "NyeStack.Store.everyCut": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Store.everyCut : ∀ (old next : NyeStack.Store.Image) (k : Nat), And (Eq.{1} (NyeStack.Store.Journal.durable (NyeStack.Store.recover (NyeStack.Store.cut old next k))) (ite.{1} (LT.lt.{0} k 6) old next)) (Eq.{1} (NyeStack.Store.Journal.ack (NyeStack.Store.cut old next k)) (decide (LE.le.{0} 7 k)))",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "CommitCuts",
+      "shape": "510654eaced8e54c168a132454deeece296e8d1b818f1abf42ebdfd44af92d9a",
+      "type_sha256": "bff22e99524d93cf2e80b5ac0e6e103fe4c3b041c31cfd2e00afcf91950dd831"
+    },
+    "NyeStack.Store.idempotent": {
+      "axioms": [],
+      "display": "NyeStack.Store.idempotent : ∀ (j : NyeStack.Store.Journal), Eq.{1} (NyeStack.Store.recover (NyeStack.Store.recover j)) (NyeStack.Store.recover j)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "CommitCuts",
+      "shape": "d3833cf36b41b9522d648e8f82a542cc2784eb4fc27832f8743889bff453e10b",
+      "type_sha256": "612c9f8f3e02505f09f2711f997f945dc3f727994d069f37a54c2a7a22b6f87e"
+    },
+    "NyeStack.Store.readback": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "@NyeStack.Store.readback : ∀ {a : NyeStack.Recipient.Action} {reply : NyeStack.Recipient.Reply} {seen : NyeStack.Store.Image}, Eq.{1} (NyeStack.Store.confirms a reply seen) true → Exists.{1} fun r => And (Eq.{1} reply (NyeStack.Recipient.Reply.stored r)) (And (Eq.{1} (NyeStack.Recipient.Action.call a) (NyeStack.Recipient.Call.submit (NyeStack.Recipient.Receipt.body r) (NyeStack.Recipient.Receipt.writer r))) (And (Eq.{1} (NyeStack.Recipient.Action.owner a) (NyeStack.Recipient.Receipt.owner r)) (And (Eq.{1} (NyeStack.Recipient.Action.tick a) (NyeStack.Recipient.Receipt.tick r)) (And (Eq.{1} (NyeStack.Store.Image.effect seen) (some.{0} r)) (And (Eq.{1} (NyeStack.Store.Image.payload seen) (some.{0} (NyeStack.Recipient.Receipt.body r))) (And (Eq.{1} (NyeStack.Store.Image.index seen) (NyeStack.Store.rows r)) (And (Eq.{1} (List.length.{0} (NyeStack.Store.Image.index seen)) (NyeStack.Recipient.Receipt.count r)) (Eq.{1} (HMul.hMul.{0, 0, 0} (NyeStack.Records.Body.width (NyeStack.Recipient.Receipt.body r)) (NyeStack.Recipient.Receipt.count r)) (List.length.{0} (NyeStack.Records.Body.data (NyeStack.Recipient.Receipt.body r)))))))))))",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "CommitCuts",
+      "shape": "a026212f80fe9d63b860bb802642be9aa7fadc41239e7244ddfab92d346fbbe8",
+      "type_sha256": "c22c5b16191c293249171c052c1c690174382f22f82a3c50882495a3f5455d6e"
+    },
+    "NyeStack.Store.recover": {
+      "axioms": [],
+      "display": "NyeStack.Store.recover : NyeStack.Store.Journal → NyeStack.Store.Journal",
+      "engine": {},
+      "kind": "definition",
+      "module": "CommitCuts",
+      "shape": "27e32704a22b331743944edbbf99cb686622c138a7a9bfe283cf4398c1282dba",
+      "type_sha256": "5d915bf815ef6ca6ed2f577322ce241870d7684ce140a57042708a40d7abba2b"
+    },
+    "NyeStack.Support.Cases.cycle": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "NyeStack.Support.Cases.cycle : And (Eq.{1} (NyeStack.Support.closedRegion.{0} (NyeStack.Support.Cases.snapshot 15) (List.cons.{0} 3 List.nil.{0})) true) (And (Eq.{1} (NyeStack.Support.closedRegion.{0} (NyeStack.Support.Cases.snapshot 15) (List.cons.{0} 0 (List.cons.{0} 1 (List.cons.{0} 2 (List.cons.{0} 3 List.nil.{0}))))) false) (And (Eq.{1} (NyeStack.Support.closedRegion.{0} (NyeStack.Support.Cases.snapshot 12) (List.cons.{0} 0 (List.cons.{0} 1 (List.cons.{0} 2 (List.cons.{0} 3 List.nil.{0}))))) true) (Eq.{1} (NyeStack.Support.closedRegion.{0} (NyeStack.Support.Cases.snapshot 12) (List.cons.{0} 0 (List.cons.{0} 1 (List.cons.{0} 3 List.nil.{0})))) false)))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "SupportPaths",
+      "shape": "7c9f83d0d2e889c48bdfb6fd16a0047815f2beed86faa4aacc6932cac947c5a5",
+      "type_sha256": "b4c938e6b51c75b326dd408f74e52ffb85c33831bcb5ee25c256fc6531de88fa"
+    },
+    "NyeStack.Support.Cases.late": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "NyeStack.Support.Cases.late : And (Eq.{1} (NyeStack.Support.shortest.{0} (NyeStack.Support.Cases.snapshot 15) 0 (List.cons.{0} 1 (List.cons.{0} 2 List.nil.{0}))) true) (And (Eq.{1} (NyeStack.Support.within.{0} (NyeStack.Support.Cases.snapshot 15) 1 0) false) (Eq.{1} (NyeStack.Support.shortest.{0} (NyeStack.Support.Cases.snapshot 15) 0 (List.cons.{0} 3 (List.cons.{0} 2 List.nil.{0}))) false))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "SupportPaths",
+      "shape": "1f757349d3ab6a63216a5b7d8a9c4eb405e46e22f6285c0b95c066fe14cd4e3f",
+      "type_sha256": "670dcbe319552b9876a9dbdd602a6b139a3905729a61ddfa04efd0ef3650fe6f"
+    },
+    "NyeStack.Support.Cases.onTime": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.Support.Cases.onTime : NyeStack.Support.Barrier.{0} (NyeStack.Support.Cases.snapshot 12) fun x => True",
+      "engine": {},
+      "kind": "theorem",
+      "module": "SupportPaths",
+      "shape": "a806dbd6ba99062387f385dd6c18b0a017857429f5e21bf03c4f6a69cd799eb3",
+      "type_sha256": "6ef08e6d20c501622178ce3033dfb17d7d9b80cc3907ff68a5a8ee78c6daa9b6"
+    },
+    "NyeStack.Support.Cases.repairWriter": {
+      "axioms": [],
+      "display": "NyeStack.Support.Cases.repairWriter : And (Eq.{1} (NyeStack.Support.gaps.{0} (List.cons.{0} 0 (List.cons.{0} 1 (List.cons.{0} 2 List.nil.{0}))) fun w => decide (LT.lt.{0} w 2)) (List.cons.{0} 2 List.nil.{0})) (Eq.{1} (NyeStack.Support.gaps.{0} (List.cons.{0} 0 (List.cons.{0} 1 (List.cons.{0} 2 List.nil.{0}))) fun w => decide (LT.lt.{0} w 3)) List.nil.{0})",
+      "engine": {},
+      "kind": "theorem",
+      "module": "SupportPaths",
+      "shape": "3efdf28b09d9a976312deda4907f005855b8b4706368badd13712951b54e962a",
+      "type_sha256": "5eb18ddc7234468faad123196b15cee8f477e66ea3e6a74700ba6aa8e43fc754"
+    },
+    "NyeStack.Support.admitted_at": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "@NyeStack.Support.admitted_at.{u_1} : ∀ {V : Type u_1} {parents : V → List.{u_1} V} {available : V → Option.{0} Nat} {forbidden : V → Bool} {cutoff : Nat} {keep : V → Prop}, NyeStack.Support.Barrier.{u_1} (NyeStack.Support.exposure.{u_1} parents available forbidden cutoff) keep → ∀ {x : V}, keep x → And (Eq.{1} (forbidden x) false) (Exists.{1} fun t => And (Eq.{1} (available x) (some.{0} t)) (LE.le.{0} t cutoff))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "SupportPaths",
+      "shape": "6aa511c2d3198212f212d88bf633a9669bf6d7778f5ebd6841f0c505bb0d772f",
+      "type_sha256": "9a1c3f1624a03042d1bc584177abb822d7e2f5c7802276accf7fac0037a3533b"
+    },
+    "NyeStack.Support.closedRegion": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "@NyeStack.Support.closedRegion.{u_1} : {V : Type u_1} → NyeStack.Support.Graph.{u_1} V → [DecidableEq.{u_1 + 1} V] → List.{u_1} V → Bool",
+      "engine": {},
+      "kind": "definition",
+      "module": "SupportPaths",
+      "shape": "79064267bc50d17630fe9d66c39f1f9a8dddff944c0364f8ce3991f3fb566149",
+      "type_sha256": "96f268d73d768bb698893827636eb27929dfabc887d9d1160c6cde39d75883a2"
+    },
+    "NyeStack.Support.closedRegion_iff": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Support.closedRegion_iff.{u_1} : ∀ {V : Type u_1} (g : NyeStack.Support.Graph.{u_1} V) [inst : DecidableEq.{u_1 + 1} V] (region : List.{u_1} V), Iff (Eq.{1} (NyeStack.Support.closedRegion.{u_1} g region) true) (NyeStack.Support.Barrier.{u_1} g fun x => Membership.mem.{u_1, u_1} region x)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "SupportPaths",
+      "shape": "a39cf4a25c0c09d2abe2e4b2e01c777b92ed913c2204d2d1049c6029a4241685",
+      "type_sha256": "c60a81768c6bd75e7e7e592bcef95cc2b7ca26f0eb8ad5014a000f1cc909a11c"
+    },
+    "NyeStack.Support.covered": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Support.covered.{u_1} : ∀ {V : Type u_1} (writers : List.{u_1} V) (cleared : V → Bool), Iff (Eq.{u_1 + 1} (NyeStack.Support.gaps.{u_1} writers cleared) List.nil.{u_1}) (∀ (w : V), Membership.mem.{u_1, u_1} writers w → Eq.{1} (cleared w) true)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "SupportPaths",
+      "shape": "9ab05ff0745da1122c7fc48f29acf51a68d59ba14120445378784a3ba2cea6a7",
+      "type_sha256": "3b9976440f36d814723ca9b47d8ebf3e7160b2954710c77fbccf94dc3b0c0ba8"
+    },
+    "NyeStack.Support.excluded": {
+      "axioms": [],
+      "display": "@NyeStack.Support.excluded.{u_1} : ∀ {V : Type u_1} (g : NyeStack.Support.Graph.{u_1} V) {keep : V → Prop}, NyeStack.Support.Barrier.{u_1} g keep → ∀ {x : V} {n : Nat}, NyeStack.Support.Path.{u_1} g x n → Not (keep x)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "SupportPaths",
+      "shape": "99faa3e4908cbb87a5874e1d6ef61360c173d77e7906a09fad9baf441ab6646e",
+      "type_sha256": "1ec666503fc6ac377a9d7e46f9f8c78557fb04ac37bc52b49e1600d45da1f423"
+    },
+    "NyeStack.Support.exposure": {
+      "axioms": [],
+      "display": "@NyeStack.Support.exposure.{u_1} : {V : Type u_1} → (V → List.{u_1} V) → (V → Option.{0} Nat) → (V → Bool) → Nat → NyeStack.Support.Graph.{u_1} V",
+      "engine": {},
+      "kind": "definition",
+      "module": "SupportPaths",
+      "shape": "e8a2ce18ef5f2dd5c42b4afff71e2715c72cdb17aecbf243dd9de3be217828ed",
+      "type_sha256": "b6c06f72d17d7f49362e98837cd433bc5610bb838974fdbd35c042df338ea185"
+    },
+    "NyeStack.Support.gaps": {
+      "axioms": [],
+      "display": "@NyeStack.Support.gaps.{u_1} : {V : Type u_1} → List.{u_1} V → (V → Bool) → List.{u_1} V",
+      "engine": {},
+      "kind": "definition",
+      "module": "SupportPaths",
+      "shape": "8a214b8a9ffdcafd398f149e906c02bc73c7e9a14f73141b29fc29709ba31006",
+      "type_sha256": "bbed59142b3e3f16645ccaad7e25f9d17a79c3c01033a9f4cc11ae607863ac48"
+    },
+    "NyeStack.Support.missing_iff": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "@NyeStack.Support.missing_iff.{u_1} : ∀ {V : Type u_1} (writers : List.{u_1} V) (cleared : V → Bool) (w : V), Iff (Membership.mem.{u_1, u_1} (NyeStack.Support.gaps.{u_1} writers cleared) w) (And (Membership.mem.{u_1, u_1} writers w) (Eq.{1} (cleared w) false))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "SupportPaths",
+      "shape": "b075b5b6c4e6bb56ca5a08b26c217bf3f3b53964fa3f11a4390b628b190c4111",
+      "type_sha256": "4e4b7147e7db45a34cbeaf5c0012aef60c36186d60667ae174483528e07d4ed0"
+    },
+    "NyeStack.Support.must_replay": {
+      "axioms": [],
+      "display": "@NyeStack.Support.must_replay.{u_1} : ∀ {V : Type u_1} (g : NyeStack.Support.Graph.{u_1} V) {old : V → Prop}, NyeStack.Support.Barrier.{u_1} g old → ∀ {x : V} {n : Nat}, NyeStack.Support.Path.{u_1} g x n → ∀ {fresh : V → Prop}, Or (old x) (fresh x) → fresh x",
+      "engine": {},
+      "kind": "theorem",
+      "module": "SupportPaths",
+      "shape": "f0c9e31b4a7fd5911d89b94a483f68469a89344bbb8c431471b137c2bcf87f06",
+      "type_sha256": "66c826f09a340b99045c260c4081337acf5bad96c1ae2b436a508d5752632da4"
+    },
+    "NyeStack.Support.shortest": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "@NyeStack.Support.shortest.{u_1} : {V : Type u_1} → NyeStack.Support.Graph.{u_1} V → [DecidableEq.{u_1 + 1} V] → V → List.{u_1} V → Bool",
+      "engine": {},
+      "kind": "definition",
+      "module": "SupportPaths",
+      "shape": "42f530d16f397778d748908299de1e2f1eb4b43032c13c21b65b4f68c3660d83",
+      "type_sha256": "1b827d0f84d10fc0778e76fedc510926e64beb004d3a9a2069c3bd33dc7920bf"
+    },
+    "NyeStack.Support.shortest_sound": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Support.shortest_sound.{u_1} : ∀ {V : Type u_1} (g : NyeStack.Support.Graph.{u_1} V) [inst : DecidableEq.{u_1 + 1} V] {x : V} {xs : List.{u_1} V}, Eq.{1} (NyeStack.Support.shortest.{u_1} g x xs) true → And (NyeStack.Support.Path.{u_1} g x (List.length.{u_1} xs)) (∀ (k : Nat), NyeStack.Support.Path.{u_1} g x k → LE.le.{0} (List.length.{u_1} xs) k)",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "SupportPaths",
+      "shape": "d1fc98c860cd0f74ee2fdc6a087df04bac542578f04a324c30be855cdf464f2a",
+      "type_sha256": "9d5029e6f56454d47013e15d88e5288f296e4e1cd4265cfaf091d82f04cd500f"
+    },
+    "NyeStack.Support.within": {
+      "axioms": [],
+      "display": "@NyeStack.Support.within.{u_1} : {V : Type u_1} → NyeStack.Support.Graph.{u_1} V → Nat → V → Bool",
+      "engine": {
+        "shape": "4280bbfa88917c77807fab229e0b04cc3123846ed7bfeb7a6446f20f37ccb240"
+      },
+      "kind": "definition",
+      "module": "SupportPaths",
+      "shape": "7f976335ef1f9c19319a40efcf2102ca2e0c81b0d7eb704c70b178b5829b7d5f",
+      "type_sha256": "e880a8b12e955e5fd8aea0039ac74fc49af05d104cb87c15c164f5fddd6f693d"
+    },
+    "NyeStack.Support.within_iff": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "@NyeStack.Support.within_iff.{u_1} : ∀ {V : Type u_1} (g : NyeStack.Support.Graph.{u_1} V) (budget : Nat) (x : V), Iff (Eq.{1} (NyeStack.Support.within.{u_1} g budget x) true) (Exists.{1} fun n => And (LE.le.{0} n budget) (NyeStack.Support.Path.{u_1} g x n))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "SupportPaths",
+      "shape": "0c39185ef8efeefdacf701f5d8496b7e7fc20ee5f0728510e04e9c3a8af49080",
+      "type_sha256": "6cda471c9592c0c9e45601bca1e43f74c5112542917106b32acb01cf804b67cd"
+    },
+    "NyeStack.TriangleRules.checkerControl": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.TriangleRules.checkerControl : Not (∀ (i : NyeStack.Rule.Slot.{0, 0, 0} (NyeStack.Assurance.validation.{0, 0, 0} NyeStack.CNF.Resolution.checker NyeStack.CNF.Triangle.formula Unit.unit (List.take.{0} 4 NyeStack.CNF.Resolution.five))), NyeStack.Rule.need.{0, 0, 0} (NyeStack.Assurance.validation.{0, 0, 0} NyeStack.CNF.Resolution.checker NyeStack.CNF.Triangle.formula Unit.unit (List.take.{0} 4 NyeStack.CNF.Resolution.five)) i)",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "TriangleRules",
+      "shape": "31d1caa1d17d809775f598f2d660017361dd8a0b638f00a9a5234af90dcbd563",
+      "type_sha256": "98b4a09ebc43cf1b53cc96650a35e456d2b01648cb3753437bf791e2a53623b4"
+    },
+    "NyeStack.TriangleRules.consumer": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.TriangleRules.consumer : ∀ (p : NyeStack.TriangleRules.Provider), NyeStack.TriangleRules.goal",
+      "engine": {},
+      "kind": "theorem",
+      "module": "TriangleRules",
+      "shape": "9e9b847def054111768181de70fa1fd58b99058614f5978e0dbb1178fb41997a",
+      "type_sha256": "5e66f5bb65a03b0b99d34067e05b030463062811acdf450837e3bc65c3b1703a"
+    },
+    "NyeStack.TriangleRules.library": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.TriangleRules.library : NyeStack.TriangleRules.Id → NyeStack.Assurance.Law",
+      "engine": {},
+      "kind": "definition",
+      "module": "TriangleRules",
+      "shape": "c8a1f75fabb8435074b86f5c291777c7a9912a79ad2730e9e4bbc4f119849410",
+      "type_sha256": "61ec657c597f4eb414f913574949c09e33d215b6dfab33ad6550691648091c77"
+    },
+    "NyeStack.TriangleRules.scope": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.TriangleRules.scope : Not (NyeStack.CNF.Unsat NyeStack.CNF.Triangle.relaxed)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "TriangleRules",
+      "shape": "eb603e8b84e6683784d706c24cbd2574f4a18c68f54cfcb3cd674c80ef8f4c3e",
+      "type_sha256": "c1406d8140dc7e0e9cda1f2d054e116fb761c8ca80e094b3af1537af5edfa612"
+    },
+    "NyeStack.TriangleRules.transfer": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.TriangleRules.transfer : NyeStack.CNF.Unsat NyeStack.CNF.Triangle.formula → NyeStack.TriangleRules.goal",
+      "engine": {},
+      "kind": "theorem",
+      "module": "TriangleRules",
+      "shape": "77c0ba57178658565a3d721944e57227462d5ef9ce7a988c5374fb3604771d34",
+      "type_sha256": "9fb9f6c83184a841e8dfd01802db49857ec534c2b53f5e5f23da9cb9ec5a94a6"
+    },
+    "NyeStack.UseCases.byCall": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "NyeStack.UseCases.byCall : NyeStack.Kernel.Use.{0, 0} (NyeStack.UseCases.query 2)",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "propext"
+        ]
+      },
+      "kind": "definition",
+      "module": "CheckedUse",
+      "shape": "5eddafada52f8694bcaf6564a373a915c95437ed4902fec8f4bcb6a5816ac844",
+      "type_sha256": "ca68b165c350c992d55ddb2d31f074f68071479365ef72fc662c0d407f89153b"
+    },
+    "NyeStack.UseCases.drift": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "NyeStack.UseCases.drift : And (Eq.{1} (NyeStack.Kernel.Use.current.{0, 0} NyeStack.UseCases.byCall (NyeStack.UseCases.query 4)) false) (And (Eq.{1} (NyeStack.Kernel.Use.current.{0, 0} NyeStack.UseCases.byFact (NyeStack.UseCases.query 4)) true) (And (Eq.{1} (Option.isSome.{0} (NyeStack.Kernel.Use.accept.{0, 0} (NyeStack.UseCases.query 4) (NyeStack.Kernel.Use.code.{0, 0} NyeStack.UseCases.byCall))) false) (Eq.{1} (Option.isSome.{0} (NyeStack.Kernel.Use.accept.{0, 0} (NyeStack.UseCases.query 4) (NyeStack.Kernel.Use.code.{0, 0} NyeStack.UseCases.byFact))) true)))",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "CheckedUse",
+      "shape": "632abf1796b4aeb67b22d1938469d52078d4f89f00ceafdee9bb26a3971b58bd",
+      "type_sha256": "8adb4f141a383505e80d24370c460ba2f7dd65f5dbff63a316e428d6418d0ad1"
+    },
+    "NyeStack.UseCases.exhausted": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "NyeStack.UseCases.exhausted : Eq.{1} (NyeStack.Kernel.Use.search.{0, 0} (NyeStack.UseCases.query 4) 1 (List.cons.{0} (NyeStack.Kernel.Use.code.{0, 0} NyeStack.UseCases.byCall) (List.cons.{0} (NyeStack.Kernel.Use.code.{0, 0} NyeStack.UseCases.byFact) List.nil.{0}))) (NyeStack.Kernel.Use.Response.residual.{0, 0} 1 1)",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "CheckedUse",
+      "shape": "18d4ea35ed59eede2c4b7072d61d230fa35ef42ce7e6d7e8400b61afb7e7f56e",
+      "type_sha256": "74edfcff7bcbb5b76b46783cbda828e6e8677bba846ece65c1611292baf887df"
+    },
+    "NyeStack.UseCases.sameAnswer": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.UseCases.sameAnswer : Eq.{1} (Subtype.val.{1} (NyeStack.Kernel.Use.answer.{0, 0} NyeStack.UseCases.survivor)) (Subtype.val.{1} (NyeStack.Kernel.Use.answer.{0, 0} NyeStack.UseCases.byCall))",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "CheckedUse",
+      "shape": "35d60aa1e33dcdc4772e80ae21475bb2c4a1fb3b7238b4b6406dea7c2b541958",
+      "type_sha256": "5bc24f8ad5b818a5983626311dde1f865c0246168511adc3be62d00950bd5670"
+    },
+    "NyeStack.UseCases.separate": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "NyeStack.UseCases.separate : NyeStack.Kernel.Use.Apart.{0, 0} NyeStack.UseCases.byCall NyeStack.UseCases.byFact",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "propext"
+        ]
+      },
+      "kind": "theorem",
+      "module": "CheckedUse",
+      "shape": "be32890554e75bcb1063bd20f4e893939bc38652d7a1ccba7b4aa9dc69e2d3f7",
+      "type_sha256": "3fc5458745e2beff5681b7e1cb6579ae1e2e1a7429bc222e22f3741864c2ccd0"
+    },
+    "NyeStack.UseCases.survivor": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "display": "NyeStack.UseCases.survivor : NyeStack.Kernel.Use.{0, 0} (NyeStack.UseCases.query 4)",
+      "engine": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kind": "definition",
+      "module": "CheckedUse",
+      "shape": "156a6741baf89d3c2faab1c0271941a77f6a57956ca65e0ddd1a475c0e047c93",
+      "type_sha256": "f67be771b84ce08979accab17f3ba5c0d592c342f7d0a5596621f776716b75ea"
+    },
+    "NyeStack.Views.Channel.view": {
+      "axioms": [],
+      "display": "@NyeStack.Views.Channel.view.{u_1, u_2, u_3} : {X : Type u_1} → {M : Type u_2} → {Y : Type u_3} → NyeStack.Views.Channel.{u_1, u_2, u_3} X M Y → X → Y",
+      "engine": {},
+      "kind": "definition",
+      "module": "Views",
+      "shape": "3fb3c56d1df24dd2b6987eb89ddc071c2a35b23ab6e5cfcddd4699ac5f3e4d6b",
+      "type_sha256": "ec22510535390a00b8779dd0276dba501d9fa27c89b6cf7fecc7f771884afba2"
+    },
+    "NyeStack.Views.Geometry.decoder": {
+      "axioms": [],
+      "display": "NyeStack.Views.Geometry.decoder : Bool → NyeStack.Pilot.Problem NyeStack.Views.Geometry.Triangle NyeStack.Views.Geometry.Features Bool",
+      "engine": {},
+      "kind": "definition",
+      "module": "Views",
+      "shape": "eec4852591678c6a38211a68befb5a7566a54582bac4aa19ceba4d9795dc2350",
+      "type_sha256": "46f6f95cea9828e234d94d68e5b2f5feb08ca30f9a3ba330eb0463cf97c5380e"
+    },
+    "NyeStack.Views.Geometry.impossible": {
+      "axioms": [],
+      "display": "NyeStack.Views.Geometry.impossible : Not (Exists.{1} fun f => NyeStack.Pilot.Problem.Works (NyeStack.Views.Geometry.decoder false) f)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Views",
+      "shape": "59bd3206cb6ea8aa82d968d4f4bbdb2e72e5ecbf0d247d36ac37ada65af0c529",
+      "type_sha256": "4f8e864774a50c08a132c341cfdd5edd89da615cc96cf7cef10765f7845c8a51"
+    },
+    "NyeStack.Views.Geometry.invalidated": {
+      "axioms": [],
+      "display": "NyeStack.Views.Geometry.invalidated : And (Eq.{1} (Option.isSome.{0} (NyeStack.Spec.Checker.submit.{0, 0, 0} (NyeStack.Pilot.Problem.checker (NyeStack.Views.Geometry.decoder false)) (Subtype.mk.{1} Unit.unit trivial) Unit.unit (Prod.mk.{0, 0} NyeStack.Views.Geometry.up NyeStack.Views.Geometry.down))) true) (Eq.{1} (Option.isSome.{0} (NyeStack.Spec.Checker.submit.{0, 0, 0} (NyeStack.Pilot.Problem.checker (NyeStack.Views.Geometry.decoder true)) (Subtype.mk.{1} Unit.unit trivial) Unit.unit (Prod.mk.{0, 0} NyeStack.Views.Geometry.up NyeStack.Views.Geometry.down))) false)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Views",
+      "shape": "b8bb9b611dc064fb5889ca1cffe754453f29141cd0a4edf04e6024b91e118107",
+      "type_sha256": "d259b13a3bdedba4c6cc02e3133ef073f908c867a0c0a645a9358852769e0d1c"
+    },
+    "NyeStack.Views.Geometry.withSignal": {
+      "axioms": [],
+      "display": "NyeStack.Views.Geometry.withSignal : NyeStack.Spec.Method.{0, 0} (NyeStack.Pilot.Problem.repaired (NyeStack.Views.Geometry.decoder true))",
+      "engine": {},
+      "kind": "definition",
+      "module": "Views",
+      "shape": "ecb9034c87c5bdfcac9dc032a4409ede4ba57f3e73a78343d0fbb6a53edfd34b",
+      "type_sha256": "59b1dfcdbfc298e0a626d9c91caff9bb475d4462cc7e30429839764c7e79884d"
+    },
+    "NyeStack.Views.Machine.allCalls": {
+      "axioms": [
+        "propext"
+      ],
+      "display": "@NyeStack.Views.Machine.allCalls : ∀ {S X E A B : Type} (m : NyeStack.Views.Machine S X E) (saved : S → A) (allowed : X → B), (∀ (s t : S) (x y : X), Eq.{1} (saved s) (saved t) → Eq.{1} (allowed x) (allowed y) → And (Eq.{1} (NyeStack.Views.Machine.send m s x) (NyeStack.Views.Machine.send m t y)) (Eq.{1} (saved (NyeStack.Views.Machine.next m s x)) (saved (NyeStack.Views.Machine.next m t y)))) → ∀ {s t : S} {xs ys : List.{0} X}, Eq.{1} (saved s) (saved t) → Eq.{1} (List.map.{0, 0} allowed xs) (List.map.{0, 0} allowed ys) → And (Eq.{1} (NyeStack.Views.Machine.run m s xs) (NyeStack.Views.Machine.run m t ys)) (Eq.{1} (List.map.{0, 0} List.length.{0} (NyeStack.Views.Machine.run m s xs)) (List.map.{0, 0} List.length.{0} (NyeStack.Views.Machine.run m t ys)))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Views",
+      "shape": "36cdcdfc0b5412fa0b067ff322ba1edcd8d03f045e6edc812d2060639e2843b7",
+      "type_sha256": "0dee1821de42802101e5f3b6f8ac04e16f2d3009737afbe11ae1f32a4f053cd8"
+    },
+    "NyeStack.Views.Release.controls": {
+      "axioms": [],
+      "display": "NyeStack.Views.Release.controls : And (Ne.{1} (NyeStack.Views.Channel.view.{0, 0, 0} (NyeStack.Views.Release.routes false) (Prod.mk.{0, 0} 1 true)) (NyeStack.Views.Channel.view.{0, 0, 0} (NyeStack.Views.Release.routes false) (Prod.mk.{0, 0} 2 true))) (Ne.{1} (NyeStack.Views.Channel.view.{0, 0, 0} (NyeStack.Views.Release.routes true) (Prod.mk.{0, 0} 1 true)) (NyeStack.Views.Channel.view.{0, 0, 0} (NyeStack.Views.Release.routes true) (Prod.mk.{0, 0} 1 false)))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Views",
+      "shape": "cd7bf5889b1907507d86721002a8ed2ca404d20c6ac22e0501e02b56018cb08e",
+      "type_sha256": "e7e934229b53543aeae4ceed92d13ec784b524976f8f28c410445c9ad3420d3e"
+    },
+    "NyeStack.Views.Release.lengthLeak": {
+      "axioms": [],
+      "display": "NyeStack.Views.Release.lengthLeak : And (Eq.{1} (Prod.fst.{0, 0} (NyeStack.Pilot.Problem.want NyeStack.Views.Release.exposed (Prod.mk.{0, 0} 1 true))) (Prod.fst.{0, 0} (NyeStack.Pilot.Problem.want NyeStack.Views.Release.exposed (Prod.mk.{0, 0} 1 false)))) (And (Ne.{1} (List.length.{0} (Prod.snd.{0, 0} (NyeStack.Pilot.Problem.want NyeStack.Views.Release.exposed (Prod.mk.{0, 0} 1 true)))) (List.length.{0} (Prod.snd.{0, 0} (NyeStack.Pilot.Problem.want NyeStack.Views.Release.exposed (Prod.mk.{0, 0} 1 false))))) (Not (Exists.{1} fun f => NyeStack.Pilot.Problem.Works NyeStack.Views.Release.exposed f)))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Views",
+      "shape": "b08ca53982195b30d1989f3565bf819da7b9e6e38fef6de78017957b250c9f87",
+      "type_sha256": "f5bfe87e1271a8571ecdd877a43dadb6fc8845c52facae0ac5506838c21a35f6"
+    },
+    "NyeStack.Views.Release.protectedView": {
+      "axioms": [],
+      "display": "NyeStack.Views.Release.protectedView : ∀ (n : Nat) (p q : Bool), Eq.{1} (NyeStack.Views.Channel.view.{0, 0, 0} (NyeStack.Views.Release.routes false) (Prod.mk.{0, 0} n p)) (NyeStack.Views.Channel.view.{0, 0, 0} (NyeStack.Views.Release.routes false) (Prod.mk.{0, 0} n q))",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Views",
+      "shape": "5c9bd96115ff7683df865f62d239974e42f5cac9ebc4cea8885d307cd49771e9",
+      "type_sha256": "53e96a4c10dc4b3d6664967415c8eeb7881439d2baffab0189f2b3f96f2b3c0e"
+    },
+    "NyeStack.Views.noninterference": {
+      "axioms": [],
+      "display": "@NyeStack.Views.noninterference.{u_1, u_2, u_3, u_4} : ∀ {Recipient : Type u_4} {X : Type u_1} {M : Recipient → Type u_2} {Y : Recipient → Type u_3} (c : (i : Recipient) → NyeStack.Views.Channel.{u_1, u_2, u_3} X (M i) (Y i)) (i : Recipient) {x y : X}, Eq.{u_2 + 1} (NyeStack.Views.Channel.permit.{u_1, u_2, u_3} (c i) x) (NyeStack.Views.Channel.permit.{u_1, u_2, u_3} (c i) y) → Eq.{u_3 + 1} (NyeStack.Views.Channel.view.{u_1, u_2, u_3} (c i) x) (NyeStack.Views.Channel.view.{u_1, u_2, u_3} (c i) y)",
+      "engine": {},
+      "kind": "theorem",
+      "module": "Views",
+      "shape": "9c3136c2ab4c1013e8f4bccdf574970e9b1302c64c450cbbc2f42dc71a7cf6f2",
+      "type_sha256": "a787225bade9784fe5797156df09f55d080b29e88b1a00957698a25de68f94d9"
+    }
+  },
+  "entries": {
+    "analyze-strategic-interactions": {
+      "applications": [
+        "NyeStack.Observatory.throughPorts",
+        "NyeStack.Observatory.separateObjective"
+      ],
+      "challenges": [
+        "NyeStack.Observatory.omittedExit"
+      ],
+      "guide_sha256": "d4f08dab1b81bcdd20158d72dc80e15696f9e6aa535fd856f8fc14180c1af4fb",
+      "inputs": "Two teams, four scheduling options including exit and a separate welfare table",
+      "laws": [
+        "NyeStack.Observatory.upper",
+        "NyeStack.Observatory.maxima"
+      ],
+      "limits": "One preselected synthetic transfer. It does not estimate performance on future questions.",
+      "methods": [
+        "NyeStack.Observatory.better"
+      ],
+      "outcome": "Certify unilateral gains and compare the maximizing welfare profile with stable play.",
+      "role": "transfer"
+    },
+    "audit-data-exposure": {
+      "applications": [
+        "NyeStack.Support.Cases.onTime"
+      ],
+      "challenges": [
+        "NyeStack.Support.Cases.late"
+      ],
+      "guide_sha256": "41789017c1982b11179c27f233f9a3612105f5f32f4455eac5d028b19dabc1db",
+      "inputs": "Declared influence edges, timestamps and a confirmation cutoff",
+      "laws": [
+        "NyeStack.Support.admitted_at",
+        "NyeStack.Support.shortest_sound",
+        "NyeStack.Support.excluded"
+      ],
+      "limits": "The owner must supply all influencing paths and trustworthy times. Missing times stay unresolved or flagged.",
+      "methods": [
+        "NyeStack.Support.exposure",
+        "NyeStack.Support.shortest"
+      ],
+      "outcome": "A closed clean region excludes flagged sources at every path length. A shortest trace certifies exposure.",
+      "role": "mixed"
+    },
+    "bound-inverse-problems": {
+      "applications": [
+        "NyeStack.Linear.Examples.inverse",
+        "NyeStack.Calibration.interval"
+      ],
+      "challenges": [
+        "NyeStack.Linear.Examples.supportCheck",
+        "NyeStack.Calibration.strictRelaxation"
+      ],
+      "guide_sha256": "f9223803fb6a949b8a4566c90ef19a12d2f9faa91243090bf9f9d99dc1c2600f",
+      "inputs": "Linear feasibility region, specified functional, two attaining points and supporting prices",
+      "laws": [
+        "NyeStack.Linear.sharp",
+        "NyeStack.Calibration.discrete"
+      ],
+      "limits": "Feasibility is per stated domain and target. Discrete observations need a separate bridge to a relaxation.",
+      "methods": [
+        "NyeStack.Linear.supports"
+      ],
+      "outcome": "The support certificates enclose every feasible value and attain both ends of the interval.",
+      "role": "theorem"
+    },
+    "certify-numerical-computation": {
+      "applications": [
+        "NyeStack.Bounds.Parabola.certified",
+        "NyeStack.Bounds.Parabola.tight"
+      ],
+      "challenges": [
+        "NyeStack.Bounds.Parabola.sharedZero"
+      ],
+      "guide_sha256": "3bd4d9e465177a41128f59dff03b6834d4d1d0ea371c461e58cd968cbfa3d2a4",
+      "inputs": "Ordered field, original numerator and denominator, closed subdivision and signed cell identities",
+      "laws": [
+        "NyeStack.Bounds.uniform",
+        "NyeStack.Bounds.canceled"
+      ],
+      "limits": "A producer must prove the identities on the original functions. Floating-point roundoff needs a separate model.",
+      "methods": [
+        "NyeStack.Bounds.supports"
+      ],
+      "outcome": "Every covered quotient exists and lies within the certified bounds, including split points.",
+      "role": "procedure"
+    },
+    "certify-optimization": {
+      "applications": [
+        "NyeStack.Linear.Examples.certified"
+      ],
+      "challenges": [
+        "NyeStack.Linear.Examples.differentDomain"
+      ],
+      "guide_sha256": "475d375349e66f256090117ea059022beab5a00abc1f316a96f3f9954f1678ad",
+      "inputs": "Linear inequalities, nonnegative variables, a primal point and dual prices over an ordered field",
+      "laws": [
+        "NyeStack.Linear.weakDuality",
+        "NyeStack.Finite.mono",
+        "NyeStack.Finite.swap"
+      ],
+      "limits": "Integer, strict and nonlinear constraints require different witnesses.",
+      "methods": [
+        "NyeStack.Linear.verify",
+        "NyeStack.Linear.checker"
+      ],
+      "outcome": "Feasible equal objective values certify an attained continuous maximum.",
+      "role": "procedure"
+    },
+    "certify-results": {
+      "applications": [
+        "NyeStack.Route.admitted"
+      ],
+      "challenges": [
+        "NyeStack.Route.controls"
+      ],
+      "guide_sha256": "2d6fdee2c5bae22f691af09726b4db41d2d524ef0c906d177036fc423a17cd57",
+      "inputs": "Pinned directed edges, endpoint pair, nonnegative integer costs and budget, and a proposed walk",
+      "laws": [
+        "NyeStack.Route.exactWalk"
+      ],
+      "limits": "The user must check the map independently. A cheaper route may exist.",
+      "methods": [
+        "NyeStack.Route.verify",
+        "NyeStack.Route.checker"
+      ],
+      "outcome": "The checked witness connects the requested endpoints and stays within budget.",
+      "role": "theorem"
+    },
+    "coordinate-workers": {
+      "applications": [
+        "NyeStack.Recipient.installed"
+      ],
+      "challenges": [
+        "NyeStack.Recipient.Trial.stale"
+      ],
+      "guide_sha256": "17bc429c1e343813c48330fbe35601792b631088aa603154ee425200d83d785d",
+      "inputs": "Unique job owner, worker, attempt, grant generation and serialized effect time",
+      "laws": [
+        "NyeStack.Recipient.assigned",
+        "NyeStack.Recipient.atMostOnce",
+        "NyeStack.Recipient.authorized"
+      ],
+      "limits": "A worker report is insufficient. Inspect the actual recipient and the resource reservations.",
+      "methods": [
+        "NyeStack.Recipient.permits"
+      ],
+      "outcome": "A committed result belongs to the assigned writer. A job cannot commit twice.",
+      "role": "mixed"
+    },
+    "design-interface": {
+      "applications": [
+        "NyeStack.Recipient.Trial.reconcileCheck"
+      ],
+      "challenges": [
+        "NyeStack.Recipient.conflict"
+      ],
+      "guide_sha256": "e5351f0893303c30821b303d03836ec424dc28673faa484aa4f133553585fceb",
+      "inputs": "Public status and resubmission calls for a scoped job with a lost reply",
+      "laws": [
+        "NyeStack.Recipient.lostReply",
+        "NyeStack.Recipient.expiry"
+      ],
+      "limits": "Callers must keep the original key and payload. A new key may start another job. Interface quality needs separate review.",
+      "methods": [
+        "NyeStack.Recipient.respond",
+        "NyeStack.Recipient.reconcile"
+      ],
+      "outcome": "The same key and payload recover an existing receipt within the window. Expiry is explicit.",
+      "role": "judgment"
+    },
+    "design-representations": {
+      "applications": [
+        "NyeStack.Views.Geometry.withSignal"
+      ],
+      "challenges": [
+        "NyeStack.Views.Geometry.invalidated"
+      ],
+      "guide_sha256": "b84e66ef42232ab5bc53707e3e91d3efe7dcda1dab0c6816cb25e52ab311d2e4",
+      "inputs": "Admissible states, complete decoder inputs and requested output",
+      "laws": [
+        "NyeStack.Views.Geometry.impossible"
+      ],
+      "limits": "An extra observable can remove the obstruction. Predictive quality requires empirical evaluation.",
+      "methods": [
+        "NyeStack.Views.Geometry.decoder"
+      ],
+      "outcome": "Two states with equal inputs and different targets obstruct exact deterministic decoding.",
+      "role": "mixed"
+    },
+    "design-retries": {
+      "applications": [
+        "NyeStack.Recipient.Trial.reconcileCheck"
+      ],
+      "challenges": [
+        "NyeStack.Recipient.conflict",
+        "NyeStack.Recipient.expiry"
+      ],
+      "guide_sha256": "6e70f398602f0a60e52ec8fe4a6e0c2d58e6c4e501d4be2953d5c8ba0c29f0eb",
+      "inputs": "Repeated submissions under the same scoped job, payload, tick order and grant model",
+      "laws": [
+        "NyeStack.Recipient.atMostOnce",
+        "NyeStack.Recipient.original",
+        "NyeStack.Recipient.lostReply"
+      ],
+      "limits": "The marker must outlive the lookup window. A new key denotes another operation.",
+      "methods": [
+        "NyeStack.Recipient.reconcile"
+      ],
+      "outcome": "At most one effect commits and conflicting payloads cannot replace the receipt.",
+      "role": "mixed"
+    },
+    "discover-conjectures": {
+      "applications": [
+        "NyeStack.Question.squareDecision"
+      ],
+      "challenges": [
+        "NyeStack.Question.rejected",
+        "NyeStack.Question.changedDomain"
+      ],
+      "guide_sha256": "24a04d32487c809f90c5be0b5fd0da88f353785206f72b356ae7bf37372952d9",
+      "inputs": "Fixed domain, premise, conclusion and proposed positive witness or legal exception",
+      "laws": [
+        "NyeStack.Question.excludes",
+        "NyeStack.Question.noSupport"
+      ],
+      "limits": "Discovery and ranking stay external. A decision requires at least one input satisfying the premises.",
+      "methods": [
+        "NyeStack.Question.Decision",
+        "NyeStack.Question.challenge"
+      ],
+      "outcome": "Confirmation needs a proof and active support. A checked counterexample refutes the proposed conditional.",
+      "role": "search"
+    },
+    "enforce-authority": {
+      "applications": [
+        "NyeStack.Recipient.installed"
+      ],
+      "challenges": [
+        "NyeStack.Recipient.Trial.stale"
+      ],
+      "guide_sha256": "fd27d8cbc18a75b0ae37e2b62a8f646ac4afa8dabc6fff9967855b9c4c401217",
+      "inputs": "Authenticated job owner, grant and serialized actions",
+      "laws": [
+        "NyeStack.Recipient.authorized",
+        "NyeStack.Recipient.eachAuthorized"
+      ],
+      "limits": "The model assumes authentic assignments, a monotone clock and a unique job. Check real effects separately.",
+      "methods": [
+        "NyeStack.Recipient.respond"
+      ],
+      "outcome": "Each stored effect matches the full owner, current writer, unexpired lease and body at its commit tick.",
+      "role": "mixed"
+    },
+    "evaluate-reasoning-agents": {
+      "applications": [
+        "NyeStack.Accounting.Trial.gap"
+      ],
+      "challenges": [
+        "NyeStack.Accounting.Trial.fixedRoster"
+      ],
+      "guide_sha256": "00031c9922b962506b6502654a76f1950abd20de1f908fb34e08812f3bcd3aec",
+      "inputs": "Frozen cases, complete candidate logs, independent grade and recorded choice",
+      "laws": [
+        "NyeStack.Accounting.denominators",
+        "NyeStack.Accounting.exactSelection"
+      ],
+      "limits": "A supplied grade binds an outcome. It cannot identify the causal effect of a model or scaffold.",
+      "methods": [
+        "NyeStack.Accounting.selected",
+        "NyeStack.Accounting.solved"
+      ],
+      "outcome": "The number of selected successes cannot exceed cases with a correct candidate or the roster size.",
+      "role": "mixed"
+    },
+    "integrate-formal-theories": {
+      "applications": [
+        "NyeStack.Contribution.pair",
+        "NyeStack.TriangleRules.consumer",
+        "NyeStack.TriangleRules.transfer"
+      ],
+      "challenges": [
+        "NyeStack.Contribution.mismatched",
+        "NyeStack.Assurance.blocked",
+        "NyeStack.TriangleRules.checkerControl",
+        "NyeStack.TriangleRules.scope"
+      ],
+      "guide_sha256": "e461df8dda369ba28dad44c1e07d8a19227f499bd730546ebe118d3b83912602",
+      "inputs": "Two indexed proof families, a fixed shared index and receiving assembler",
+      "laws": [
+        "NyeStack.Contribution.joint_iff",
+        "NyeStack.Assurance.needs",
+        "NyeStack.Assurance.afterPlug",
+        "NyeStack.Assurance.recover",
+        "NyeStack.Assurance.discharge"
+      ],
+      "limits": "The caller defines semantic identity and supplies the assembler. A residual premise remains a function argument.",
+      "methods": [
+        "NyeStack.Contribution.tryJoin",
+        "NyeStack.Contribution.join",
+        "NyeStack.Assurance.validation",
+        "NyeStack.TriangleRules.library"
+      ],
+      "outcome": "The join succeeds exactly when both indices match the recipient. Its type preserves shared witnesses.",
+      "role": "procedure"
+    },
+    "lift-computational-certificates": {
+      "applications": [
+        "NyeStack.ColorCodes.six"
+      ],
+      "challenges": [
+        "NyeStack.ColorCodes.extraBit"
+      ],
+      "guide_sha256": "13124ef8bef5cde43e18f9277a00e09249a2b79834970b4b79b9c5cf5cb3598d",
+      "inputs": "A finite vertex order, one bit per unordered pair and matching triangle tests",
+      "laws": [
+        "NyeStack.ColorCodes.once",
+        "NyeStack.ColorCodes.count",
+        "NyeStack.ColorCodes.strict"
+      ],
+      "limits": "The count theorem uses the supplied list. Coverage and uniqueness of an external enumerator are separate.",
+      "methods": [
+        "NyeStack.ColorCodes.encode",
+        "NyeStack.ColorCodes.decode"
+      ],
+      "outcome": "Encoding and decoding are inverses. Counting preserves the distinct-vertex predicate.",
+      "role": "theorem"
+    },
+    "maintain-proofs": {
+      "applications": [
+        "NyeStack.Support.Cases.cycle"
+      ],
+      "challenges": [
+        "NyeStack.Support.Cases.late"
+      ],
+      "guide_sha256": "0d10e32c8ca5f84b3a5e77c564e0af488fd5f63dd2fbe756e612edfb2a408a9d",
+      "inputs": "Complete premise edges, changed sources and a proposed retained region",
+      "laws": [
+        "NyeStack.Support.must_replay",
+        "NyeStack.Support.closedRegion_iff",
+        "NyeStack.Support.within_iff"
+      ],
+      "limits": "An unrecorded environment change or writer escapes the graph. Register those edges separately.",
+      "methods": [
+        "NyeStack.Support.closedRegion",
+        "NyeStack.Support.within"
+      ],
+      "outcome": "Every affected consumer must leave the retained region. Unaffected cycles can stay closed.",
+      "role": "mixed"
+    },
+    "map-formal-prerequisites": {
+      "applications": [
+        "NyeStack.UseCases.survivor",
+        "NyeStack.UseCases.sameAnswer",
+        "NyeStack.UseCases.separate"
+      ],
+      "challenges": [
+        "NyeStack.UseCases.drift"
+      ],
+      "guide_sha256": "1e7a8d3abd23948e6277fcd1f4e3902a0746b56419d2755068364d402e64209c",
+      "inputs": "An exact application recipe, receiver target, local permissions and revision-specific declarations",
+      "laws": [
+        "NyeStack.Kernel.Use.current_iff",
+        "NyeStack.Kernel.Use.reopened",
+        "NyeStack.Kernel.Use.surviving"
+      ],
+      "limits": "Check transitive imports, toolchain and axioms in addition to the local key test. A name is insufficient.",
+      "methods": [
+        "NyeStack.Kernel.Use.current",
+        "NyeStack.Kernel.Use.reuse"
+      ],
+      "outcome": "A cached term can be reconstructed when the target and every authorized read agree.",
+      "role": "operations"
+    },
+    "map-guarantees": {
+      "applications": [
+        "NyeStack.Support.Cases.repairWriter"
+      ],
+      "challenges": [
+        "NyeStack.Support.Cases.repairWriter"
+      ],
+      "guide_sha256": "4d75680b34ff4b976d7d5994b2f7cb966a4271f00341bdaacbb5a3d31dd317ab",
+      "inputs": "An independently enumerated set of writers and a clearance predicate",
+      "laws": [
+        "NyeStack.Support.covered",
+        "NyeStack.Support.missing_iff"
+      ],
+      "limits": "The theorem assumes an accurate writer inventory. Include repairs and indirect mutations.",
+      "methods": [
+        "NyeStack.Support.gaps"
+      ],
+      "outcome": "The gap list contains precisely writers without current support.",
+      "role": "procedure"
+    },
+    "protect-data-flow": {
+      "applications": [
+        "NyeStack.Views.Release.protectedView"
+      ],
+      "challenges": [
+        "NyeStack.Views.Release.lengthLeak",
+        "NyeStack.Views.Release.controls"
+      ],
+      "guide_sha256": "3d06ae3f2b20b71ce1b846c33b71b1761a65e12fd2ab0e47dd2fd321e69945a3",
+      "inputs": "Deterministic transitions, permitted projections and every declared recipient channel",
+      "laws": [
+        "NyeStack.Views.noninterference",
+        "NyeStack.Views.Machine.allCalls"
+      ],
+      "limits": "The channel list and initial relation must be complete. Unmodeled timing and external traces remain open.",
+      "methods": [
+        "NyeStack.Views.Channel.view"
+      ],
+      "outcome": "Equal permitted projections give equal views across calls under the local preservation premises.",
+      "role": "mixed"
+    },
+    "qualify-agent-workflows": {
+      "applications": [
+        "NyeStack.Accounting.Trial.gap"
+      ],
+      "challenges": [
+        "NyeStack.Accounting.Trial.fixedRoster"
+      ],
+      "guide_sha256": "1b4609df38bce2b9ca2f6dbead930f3dc1516d80756c54ef35fb1813f9e54dea",
+      "inputs": "Frozen roster, tagged attempts, independent grade, time and cost records",
+      "laws": [
+        "NyeStack.Accounting.held",
+        "NyeStack.Accounting.everyAttempt",
+        "NyeStack.Accounting.retryAdded"
+      ],
+      "limits": "Grade integrity, workload representativeness and the promotion decision remain independent duties.",
+      "methods": [
+        "NyeStack.Accounting.eligible",
+        "NyeStack.Accounting.charge"
+      ],
+      "outcome": "Count each case once, charge every attempt and retain a critical failure through later retries.",
+      "role": "mixed"
+    },
+    "reconcile-data": {
+      "applications": [
+        "NyeStack.Inventory.identical"
+      ],
+      "challenges": [
+        "NyeStack.Inventory.missingDeletion"
+      ],
+      "guide_sha256": "1aaa26066ca0f3f6a5b546495087f4bbf8c63e09ca2d297be749b7034c7a5f9f",
+      "inputs": "Expected and delivered snapshot events including deletions, identities, payloads and retry policy",
+      "laws": [
+        "NyeStack.Inventory.exactCheck",
+        "NyeStack.Inventory.retryPolicy"
+      ],
+      "limits": "Snapshot completeness and provenance of the reference are external.",
+      "methods": [
+        "NyeStack.Inventory.check",
+        "NyeStack.Inventory.checker"
+      ],
+      "outcome": "Acceptance is equivalent to matching events with only permitted identical retries.",
+      "role": "procedure"
+    },
+    "search-formal-proofs": {
+      "applications": [
+        "NyeStack.UseCases.byCall"
+      ],
+      "challenges": [
+        "NyeStack.UseCases.exhausted",
+        "NyeStack.UseCases.drift"
+      ],
+      "guide_sha256": "8441eec13701eec116a5d02ff36ce095779b388b622adce786ad0d708bd26d64",
+      "inputs": "Exact receiver question, allowed catalog, candidate recipes and attempt budget",
+      "laws": [
+        "NyeStack.Kernel.Use.success",
+        "NyeStack.Kernel.Use.faithful",
+        "NyeStack.Kernel.Recipe.mem_keys"
+      ],
+      "limits": "There is no completeness claim for the generator or fuel limit. Pin the calculus and imported proofs.",
+      "methods": [
+        "NyeStack.Kernel.Use.search",
+        "NyeStack.Kernel.Use.accept"
+      ],
+      "outcome": "Each success replays the selected term. Search exhaustion leaves a residual request.",
+      "role": "search"
+    },
+    "solve-constraints": {
+      "applications": [
+        "NyeStack.CNF.Resolution.contradiction",
+        "NyeStack.CNF.Resolution.independentSet"
+      ],
+      "challenges": [
+        "NyeStack.CNF.Resolution.wrongInput"
+      ],
+      "guide_sha256": "8430ea46543e708a2f3427e97a11b35310cb7d707230f62d25807eeee476324f",
+      "inputs": "Exact clauses and ordered resolution steps ending in a contradiction",
+      "laws": [
+        "NyeStack.CNF.Resolution.sound",
+        "NyeStack.CNF.exclude"
+      ],
+      "limits": "Changing the formula or omitting a legal encoding reopens the application. Rejection does not establish satisfiability.",
+      "methods": [
+        "NyeStack.CNF.Resolution.replay",
+        "NyeStack.CNF.Resolution.checker"
+      ],
+      "outcome": "An accepted proof rules out every assignment. A total encoding lifts that conclusion to the source problem.",
+      "role": "procedure"
+    },
+    "transfer-proof-methods": {
+      "applications": [
+        "NyeStack.Linear.expand"
+      ],
+      "challenges": [
+        "NyeStack.Linear.Examples.basisAlone"
+      ],
+      "guide_sha256": "8f76b78b50594358ab29be502581e0e0e234ad2480e7606268572cc28d5a8432",
+      "inputs": "Affine map of finite coordinates, with sum checks at zero and each basis vector",
+      "laws": [
+        "NyeStack.Linear.affine_sum"
+      ],
+      "limits": "The map must be affine on the entire stated space. Checking only the basis loses the offset.",
+      "methods": [
+        "NyeStack.Linear.affine"
+      ],
+      "outcome": "Coordinate sum is preserved at every input.",
+      "role": "mixed"
+    },
+    "validate-boundaries": {
+      "applications": [
+        "NyeStack.Records.boundaries"
+      ],
+      "challenges": [
+        "NyeStack.Store.Trial.truncated"
+      ],
+      "guide_sha256": "d87e5fcbc8493ef73880901bef97721ac8a2c9583cd729785aed94afc01c492d",
+      "inputs": "Natural byte length, width and record cap",
+      "laws": [
+        "NyeStack.Records.exactCount"
+      ],
+      "limits": "The host parser separately checks representation limits, units and actual storage.",
+      "methods": [
+        "NyeStack.Records.decode",
+        "NyeStack.Records.parse"
+      ],
+      "outcome": "Success is exactly a positive width and an in-range count whose product equals the length.",
+      "role": "mixed"
+    },
+    "verify-computational-models": {
+      "applications": [
+        "NyeStack.Hitting.Trial.horizons"
+      ],
+      "challenges": [
+        "NyeStack.Hitting.Trial.recovery"
+      ],
+      "guide_sha256": "21f1af64d9e0e635449b3aa71c8f15f056995b6588c1339f503c318dbfb605ff",
+      "inputs": "Fully observed controlled transitions, equally likely tickets and finite horizon including the current state",
+      "laws": [
+        "NyeStack.Hitting.Model.maximum",
+        "NyeStack.Hitting.Model.exactCeiling"
+      ],
+      "limits": "Divide by the common tape count for probability. Terminal occupancy and unbounded time are different questions.",
+      "methods": [
+        "NyeStack.Hitting.Model.value",
+        "NyeStack.Hitting.Model.solve"
+      ],
+      "outcome": "The recurrence attains the maximum number of hitting tapes across deterministic history-dependent policies.",
+      "role": "procedure"
+    },
+    "verify-differential-equations": {
+      "applications": [
+        "NyeStack.Dirichlet.Trial.manufactured",
+        "NyeStack.Dirichlet.Trial.attained"
+      ],
+      "challenges": [
+        "NyeStack.Dirichlet.Trial.boundary"
+      ],
+      "guide_sha256": "43303f1b97fe7033d09781d83d6f44ba6bacd5dc88b67682659a16a301bf76dd",
+      "inputs": "Interval, endpoint defects bounded by B, nonnegative residual bound M and a two-endpoint expansion",
+      "laws": [
+        "NyeStack.Dirichlet.certificate",
+        "NyeStack.Dirichlet.uniformError"
+      ],
+      "limits": "The analytic expansion must be supplied. The polynomial example proves its own algebraic identities.",
+      "methods": [
+        "NyeStack.Dirichlet.expansion",
+        "NyeStack.Dirichlet.allowance"
+      ],
+      "outcome": "On the interval [a, b], uniform error is at most B + M(b − a)²/8.",
+      "role": "procedure"
+    },
+    "verify-exhaustive-search": {
+      "applications": [
+        "NyeStack.Cube.Trial.contradiction",
+        "NyeStack.Cube.Trial.independentSet"
+      ],
+      "challenges": [
+        "NyeStack.Cube.Trial.controls"
+      ],
+      "guide_sha256": "f31499a7f031d1f1faabf453eef4585a01746600800fad9cd3e9c1e42bd6f0f8",
+      "inputs": "A Boolean predicate, prefix, remaining depth and binary report tree",
+      "laws": [
+        "NyeStack.Cube.exactlyOnce",
+        "NyeStack.Cube.partition"
+      ],
+      "limits": "Supply the intended predicate and all its variables. The guarantee does not extend to an unbounded space.",
+      "methods": [
+        "NyeStack.Cube.check",
+        "NyeStack.Cube.checker"
+      ],
+      "outcome": "An accepted partition covers every assignment exactly once and sums the true counts.",
+      "role": "procedure"
+    },
+    "verify-failure-atomicity": {
+      "applications": [
+        "NyeStack.Store.complete"
+      ],
+      "challenges": [
+        "NyeStack.Store.Trial.truncated"
+      ],
+      "guide_sha256": "cbf526d757530078d06c8385d308c06928043906e4581eb88dd0bdc3006a078f",
+      "inputs": "Initial state, action, staged journal operations and any prefix cut",
+      "laws": [
+        "NyeStack.Store.everyCut",
+        "NyeStack.Store.atomic",
+        "NyeStack.Store.idempotent"
+      ],
+      "limits": "The model assumes an atomic commit marker. Tests stop the writer process. Power loss and filesystem behavior remain outside the test.",
+      "methods": [
+        "NyeStack.Store.cut",
+        "NyeStack.Store.recover"
+      ],
+      "outcome": "Recovery exposes the old or complete new state and is idempotent.",
+      "role": "procedure"
+    },
+    "verify-journey": {
+      "applications": [
+        "NyeStack.AdapterCases.populated"
+      ],
+      "challenges": [
+        "NyeStack.Store.Trial.truncated"
+      ],
+      "guide_sha256": "72aeb7190fcfc121db3501107115eae8349faa771caba3ae409a7929b383e271",
+      "inputs": "One public call, an observed receipt and independent readback of the stored image",
+      "laws": [
+        "NyeStack.Store.readback",
+        "NyeStack.Store.complete"
+      ],
+      "limits": "The finite adapter comparison covers the synthetic SQLite fixture. It grants no production authority.",
+      "methods": [
+        "NyeStack.Store.confirms",
+        "NyeStack.Store.recover"
+      ],
+      "outcome": "Check the intended job, payload and complete indexed records after commit.",
+      "role": "operations"
+    },
+    "verify-numerics": {
+      "applications": [
+        "NyeStack.Bounds.uniform"
+      ],
+      "challenges": [
+        "NyeStack.Bounds.rounding"
+      ],
+      "guide_sha256": "2acf9ccc2e91aaf7960c55d51a11c8287e546c842d112a1b62c44b1f3895c6f8",
+      "inputs": "An interval containing the reference value and an inclusive lower threshold",
+      "laws": [
+        "NyeStack.Bounds.threshold"
+      ],
+      "limits": "Reference containment is a premise. A scalar error tolerance alone may change the decision.",
+      "methods": [
+        "NyeStack.Bounds.verdict"
+      ],
+      "outcome": "Accept and reject agree with the exact comparison. A straddling interval asks for refinement.",
+      "role": "mixed"
+    },
+    "verify-protocol": {
+      "applications": [
+        "NyeStack.Recipient.ledger"
+      ],
+      "challenges": [
+        "NyeStack.Recipient.Trial.stale"
+      ],
+      "guide_sha256": "f12504faf23ac7eb32d4271f6ee9661068bee6a8afd56490561b9d6c9ac708fe",
+      "inputs": "Serialized grant, revoke and submit actions for a single job",
+      "laws": [
+        "NyeStack.Recipient.monotone",
+        "NyeStack.Recipient.staleNeverStores",
+        "NyeStack.Recipient.eachAuthorized"
+      ],
+      "limits": "This is safety of the serialized protocol. Scheduling, authentication and progress remain external.",
+      "methods": [
+        "NyeStack.Recipient.run",
+        "NyeStack.Recipient.respond"
+      ],
+      "outcome": "An accepted write uses the active unexpired writer. Older generations cannot store after reassignment.",
+      "role": "mixed"
+    },
+    "verify-regulation": {
+      "applications": [
+        "NyeStack.Sensing.Trial.remembered",
+        "NyeStack.Sensing.Trial.dispatchCheck"
+      ],
+      "challenges": [
+        "NyeStack.Sensing.Trial.noCommonAction",
+        "NyeStack.Sensing.Trial.allFail"
+      ],
+      "guide_sha256": "b260f4707419f4da4de6f907c0f8e61208ef616e4b482203b1662f10b7c30a60",
+      "inputs": "Initial states, safety, finite observations and actions, transition alternatives and horizon",
+      "laws": [
+        "NyeStack.Sensing.Game.exactly",
+        "NyeStack.Sensing.Game.wins",
+        "NyeStack.Sensing.Game.necessary",
+        "NyeStack.Sensing.Game.obstruction",
+        "NyeStack.Sensing.Game.oneStep"
+      ],
+      "limits": "Universal over modeled successor choices. No guarantee for undisclosed actions, dynamics or an infinite horizon.",
+      "methods": [
+        "NyeStack.Sensing.Game.possible",
+        "NyeStack.Sensing.Game.solve"
+      ],
+      "outcome": "The search constructs a history-based winning policy or rules out all such policies.",
+      "role": "procedure"
+    },
+    "verify-relative-consistency": {
+      "applications": [
+        "NyeStack.Relative.safeConsistent"
+      ],
+      "challenges": [
+        "NyeStack.Relative.noTransfer",
+        "NyeStack.Relative.mapAlone"
+      ],
+      "guide_sha256": "2a9f0eac5dcd7daf5ea6eb7f7756a2cd9223ef78d2a50b3c4db962196a3819a2",
+      "inputs": "Two explicit calculi, total derivation translation, bottom reflection and base consistency",
+      "laws": [
+        "NyeStack.Relative.transfer"
+      ],
+      "limits": "Conditional on the base. No consistency claim about Lean, all extensions or arbitrary injections.",
+      "methods": [
+        "NyeStack.Relative.Translation",
+        "NyeStack.Relative.pull"
+      ],
+      "outcome": "A target contradiction would give a base contradiction.",
+      "role": "theorem"
+    }
+  },
+  "modules": {
+    "Accounting": {
+      "imports": [
+        "Capability",
+        "Inventory"
+      ],
+      "path": "examples/verification/assurance/Accounting.lean",
+      "sha256": "36c527d8c254bc8b31d7183ea192ea87f1ae94b5d3694ec2617196dcc39f34d7"
+    },
+    "AdapterCases": {
+      "imports": [
+        "CommitCuts"
+      ],
+      "path": "examples/verification/assurance/AdapterCases.lean",
+      "sha256": "5cacf9817eac6e8425b3f2f89a1523bdb8d2a503717eb0d3e8730ef43d0a006c"
+    },
+    "Applications": {
+      "imports": [
+        "Capability",
+        "Receiver"
+      ],
+      "path": "examples/verification/capability/Applications.lean",
+      "sha256": "ba7054603ce199fe05755f90023c9bceef1241614ef38af3b33dcb08cd50a080"
+    },
+    "Batch": {
+      "imports": [
+        "Reserve"
+      ],
+      "path": "examples/verification/formal/Batch.lean",
+      "sha256": "0fdf2611264b236916002481595e3a21d0f8ee7968772c0a7e58c5eb552abe5c"
+    },
+    "Binding": {
+      "imports": [
+        "Receiver"
+      ],
+      "path": "examples/verification/capability/Binding.lean",
+      "sha256": "de3c35f8527b1237d027ce794f0a303757682212aa85f79ba61664e9f66cee23"
+    },
+    "BooleanProblem": {
+      "imports": [],
+      "path": "examples/verification/assurance/BooleanProblem.lean",
+      "sha256": "03ce11c8b05b3efb82c268cfe33cdb5d76dfce8e82cdc9b65979c69b00d1068d"
+    },
+    "Capability": {
+      "imports": [],
+      "path": "examples/verification/capability/Capability.lean",
+      "sha256": "f6b14898a13df17fbeddb503e815e6619d055af645bae2628f82ba6b73ed4020"
+    },
+    "CheckedUse": {
+      "imports": [
+        "Controls"
+      ],
+      "path": "examples/verification/assurance/CheckedUse.lean",
+      "sha256": "d6db0d7147ab034a2ced46708c5d89f23c9588cc0422374c8c7ee5221fb3287e"
+    },
+    "ColorCodes": {
+      "imports": [
+        "Ramsey33"
+      ],
+      "path": "examples/verification/assurance/ColorCodes.lean",
+      "sha256": "45b2fb2162ee7eb557e45de0c0c9208d6ad3b9b9469d111ca6b3ebb33384261c"
+    },
+    "CommitCuts": {
+      "imports": [
+        "Recipient"
+      ],
+      "path": "examples/verification/assurance/CommitCuts.lean",
+      "sha256": "a4f212f79bce2a9e9cedd69fbec5b8472147b5d6b790e5bb2e7d006088384e9b"
+    },
+    "Controls": {
+      "imports": [
+        "Applications"
+      ],
+      "path": "examples/verification/capability/Controls.lean",
+      "sha256": "bc61208c05ba35633b1c3994c61557f8f57732cc3670af043d99eb9edcb82e98"
+    },
+    "Dirichlet": {
+      "imports": [
+        "Enclosures"
+      ],
+      "path": "examples/verification/assurance/Dirichlet.lean",
+      "sha256": "cd6cb1cae06b7a02404c048cebc9056e67a89ec8844d2905925c15b7ae789c40"
+    },
+    "Enclosures": {
+      "imports": [
+        "FiniteSums",
+        "Capability"
+      ],
+      "path": "examples/verification/assurance/Enclosures.lean",
+      "sha256": "68aecd67c6de33401bd477a55cf950418baae52ef62a0d3b5964453d7e3bde2a"
+    },
+    "FiniteSums": {
+      "imports": [],
+      "path": "examples/verification/assurance/FiniteSums.lean",
+      "sha256": "00ae9acdeb54fb01b191000a5a2dbbc24c446fd871f9ca6f8cbcc4a23b50a90e"
+    },
+    "FreshConsumer": {
+      "imports": [
+        "PrefixCover",
+        "LawPorts"
+      ],
+      "path": "examples/verification/assurance/FreshConsumer.lean",
+      "sha256": "43ea5843f1125e0c61d3384bd2ada1d44297afadb5735cb6f1affb7e7f1fb1a9"
+    },
+    "Inventory": {
+      "imports": [
+        "Capability"
+      ],
+      "path": "examples/verification/assurance/Inventory.lean",
+      "sha256": "bbb4feabaeb1e5ce6c80b60ca108d2a30343a8d1161d86e7aeb945d9e2e651f8"
+    },
+    "Kinetic": {
+      "imports": [],
+      "path": "skills/validate-kinetic-closures/references/Kinetic.lean",
+      "sha256": "eb2f7bee575073723d932994a97066699dc3c209768b28db75069cb9ddbaf931"
+    },
+    "LawPorts": {
+      "imports": [
+        "Capability"
+      ],
+      "path": "examples/verification/assurance/LawPorts.lean",
+      "sha256": "22efde806541811fd875f975498d785691505917173604e5df6c2e086c0d8510"
+    },
+    "LinearBounds": {
+      "imports": [
+        "FiniteSums",
+        "Capability"
+      ],
+      "path": "examples/verification/assurance/LinearBounds.lean",
+      "sha256": "1becebcad66808ecae9e862ba37dc4c320d5745ad2c7047f479f57a29fcea8a7"
+    },
+    "ModelBridges": {
+      "imports": [
+        "Survey",
+        "Regulation",
+        "LinearBounds",
+        "ObservationPolicy"
+      ],
+      "path": "examples/verification/assurance/ModelBridges.lean",
+      "sha256": "a60b8ec0d8db84e4c6199b5ca0f7e1f0d63ec8b60cdc38aca17f0c212b964fd4"
+    },
+    "Obligations": {
+      "imports": [
+        "Capability",
+        "Square"
+      ],
+      "path": "examples/verification/assurance/Obligations.lean",
+      "sha256": "e8a78b1188f8cf7bc7a41d0f4882f8587baaffc08d5c8b5d58b57ec13ef1f3da"
+    },
+    "ObservationPolicy": {
+      "imports": [
+        "Capability"
+      ],
+      "path": "examples/verification/assurance/ObservationPolicy.lean",
+      "sha256": "e378c4cf77c0c17b50df5087e4fbae6daa49e61b62e9e7b6fdebc0631c21b0d4"
+    },
+    "Pilot": {
+      "imports": [
+        "Capability",
+        "Replay",
+        "Projection",
+        "Kinetic"
+      ],
+      "path": "examples/verification/capability/Pilot.lean",
+      "sha256": "f07e3a24c369bb0c33b0a8852dfa86a814410350ac436874d2ff61a17216b055"
+    },
+    "PrefixCover": {
+      "imports": [
+        "Capability",
+        "BooleanProblem"
+      ],
+      "path": "examples/verification/assurance/PrefixCover.lean",
+      "sha256": "7b5a2d18bb47544fec4928ca3b65a658d8c8cc45db71c7c1bb3a5d89ee9c7539"
+    },
+    "Projection": {
+      "imports": [],
+      "path": "skills/verify-coarse-graining/references/Projection.lean",
+      "sha256": "6cb71e9f4229bbdedcd70deda37c3424a94aa1b0b0be17630f168dd02048363e"
+    },
+    "Publication": {
+      "imports": [],
+      "path": "examples/verification/formal/Publication.lean",
+      "sha256": "665fcc9fd030ab9180db694dd6fdcd2507e4330173127a0caebf511b0de9de07"
+    },
+    "Ramsey33": {
+      "imports": [],
+      "path": "skills/lift-computational-certificates/references/Ramsey33.lean",
+      "sha256": "0d662e697dc13596951e42eab0613b0a27ea9591dd9621300dde6fe25ad33919"
+    },
+    "ReachValue": {
+      "imports": [
+        "Capability"
+      ],
+      "path": "examples/verification/assurance/ReachValue.lean",
+      "sha256": "e170b3fd9381a0cc4959c0c2b40f89aef4b21d7b5bd294bd77c35ccd6fbba342"
+    },
+    "Receiver": {
+      "imports": [],
+      "path": "examples/verification/capability/Receiver.lean",
+      "sha256": "39d8ad6d41f62c409383c76332593e1e58255e63b583a7e82b0779824f0051fe"
+    },
+    "Recipient": {
+      "imports": [
+        "WireRecords",
+        "Publication"
+      ],
+      "path": "examples/verification/assurance/Recipient.lean",
+      "sha256": "1941734919b07d8c6b494e4bdc5de22af1b68dbaeaf57bd90e01532c6922c880"
+    },
+    "Regulation": {
+      "imports": [],
+      "path": "skills/verify-regulation/references/Regulation.lean",
+      "sha256": "1ab0b595d02d0192e476494bf7858dc3628855341d8d7467655985689a9f36ac"
+    },
+    "Replay": {
+      "imports": [],
+      "path": "skills/verify-incremental-computation/references/Replay.lean",
+      "sha256": "65c9610624536b6784b8e4d4d4ab19b6bc0deed14db2f5c1f3a0c8f5f2e9036e"
+    },
+    "Reservation": {
+      "imports": [
+        "Capability",
+        "Batch"
+      ],
+      "path": "examples/verification/capability/Reservation.lean",
+      "sha256": "d789933556e1e3e0498cbcc1991882e6fc7846914399705861416ee2a4a3598d"
+    },
+    "Reserve": {
+      "imports": [],
+      "path": "skills/verify-contracts/references/lean/Reserve.lean",
+      "sha256": "ab43a6577dee5835e99a0b22a22efd8194c3e7d340b265cb18d8938dca998934"
+    },
+    "Resolution": {
+      "imports": [
+        "BooleanProblem",
+        "Capability"
+      ],
+      "path": "examples/verification/assurance/Resolution.lean",
+      "sha256": "e10eda9982cad7bf91ed1ba0132ac6940abcac9c4137836b2391d08cc967fab2"
+    },
+    "RouteProof": {
+      "imports": [
+        "Capability"
+      ],
+      "path": "examples/verification/assurance/RouteProof.lean",
+      "sha256": "4b4cbf0944a96d769e5e71287efd28fb4b44875c85d19b10bfe1d90f7d2712cf"
+    },
+    "Square": {
+      "imports": [],
+      "path": "skills/discover-conjectures/references/Square.lean",
+      "sha256": "7ca229f596e0d030e7660d7e29ff6005b2aa8aa96f1530cc4c983b5802ecb092"
+    },
+    "SupportPaths": {
+      "imports": [
+        "Capability"
+      ],
+      "path": "examples/verification/assurance/SupportPaths.lean",
+      "sha256": "7e00b5f26b577072cc3bdc63df6eeeaccb1d5690e2d8c11a8f86d60d9afbc9b3"
+    },
+    "Survey": {
+      "imports": [],
+      "path": "skills/bound-inverse-problems/references/Survey.lean",
+      "sha256": "a57c56a3bc7d757c885ec6935fdce036f2e0f6ef43295f02f97aa0864d1fc299"
+    },
+    "TriangleRules": {
+      "imports": [
+        "LawPorts",
+        "Resolution",
+        "PrefixCover"
+      ],
+      "path": "examples/verification/assurance/TriangleRules.lean",
+      "sha256": "cb77046d7d90122da9db38ff04444e6c6709c64f88e5920f08cbc82776c26a66"
+    },
+    "Views": {
+      "imports": [
+        "Pilot"
+      ],
+      "path": "examples/verification/assurance/Views.lean",
+      "sha256": "94347bb7b0e4d43b38cd1759337644b4f0f68c990d4e9d90aaf5d36dfe74d4cf"
+    },
+    "WireRecords": {
+      "imports": [
+        "Capability"
+      ],
+      "path": "examples/verification/assurance/WireRecords.lean",
+      "sha256": "ea1fd87bcf60317556b45121d6375983a076d035be48fd8046e03275fb3bcd75"
+    }
+  },
+  "schema": 1
+}

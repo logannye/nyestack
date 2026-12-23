@@ -153,6 +153,11 @@ class FormalPolicyTests(unittest.TestCase):
                  ("examples/verification/model/plan_epoch.py", False, True),
                  ("skills/engineering-mode/scripts/gate_arguments.py", False, True),
                  ("skills/engineering-mode/scripts/verification_gate.py", False, True),
+                 ("examples/verification/assurance/observations.json", True, True),
+                 ("examples/verification/assurance/check.py", False, True),
+                 ("examples/verification/capability/Interop.md", False, True),
+                 ("skills/engineering-mode/scripts/assurance.py", True, True),
+                 ("skills/engineering-mode/references/assurance.json", False, True),
                  ("examples/verification/runtime/README.md", False, False),
                  (".github/workflows/formal-examples.yml", False, True),
                  ("skills/verify-protocol-notes/SKILL.md", False, False)]
@@ -164,7 +169,9 @@ class FormalPolicyTests(unittest.TestCase):
     def test_composition_proofs_run_in_unprivileged_formal_job(self):
         """Cover both push path filters and the Lean invocation in the required PR job."""
         push = WORKFLOW.split("  push:", 1)[1].split("permissions:", 1)[0]
-        for path in ("skills/verify-incremental-computation/**", "tests/check_replay.py",
+        for path in ("examples/verification/assurance/**", "examples/verification/capability/**",
+                     "skills/engineering-mode/scripts/assurance.py", "skills/engineering-mode/references/assurance.json",
+                     "skills/verify-incremental-computation/**", "tests/check_replay.py",
                      "skills/build-with-system-one/**", "tests/check_system_one_proofs.py",
                      "tests/test_system_one_proofs.py", "tests/test_system_one_enrollment.py",
                      "skills/formalize-mathematics/**", "skills/engineering-mode/scripts/science.py",
@@ -205,6 +212,7 @@ class FormalPolicyTests(unittest.TestCase):
             self.assertIn(f"          python3 -B -m unittest discover -s tests -p {name}", run.splitlines())
         self.assertIn('          python3 -B tests/check_composition_proofs.py --lean "$lean"', run.splitlines())
         self.assertIn('          python3 -B tests/check_selection.py --lean "$lean"', run.splitlines())
+        self.assertIn('          python3 -IB examples/verification/assurance/check.py --lean "$lean"', run.splitlines())
         self.assertIn('          python3 -B tests/check_science_proofs.py --lean "$lean"', run.splitlines())
         self.assertIn('          python3 -B tests/check_regulation.py --lean "$lean"', run.splitlines())
         self.assertIn('          python3 -B tests/check_projection.py --lean "$lean"', run.splitlines())
