@@ -1,0 +1,650 @@
+{
+  "entries": {
+    "abstract-interpretation": {
+      "application": {
+        "path": "examples/verification/foundations/Reachability.lean",
+        "theorem": "NyeStack.Reachability.untouched"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Abstraction.lean",
+        "theorem": "NyeStack.Abstraction.spurious"
+      },
+      "claim": "A locally sound abstract pre-fixed region encloses every concrete reachable state.",
+      "direction": "bound",
+      "goal": "Prove an error state unreachable using a smaller abstract invariant.",
+      "guides": [
+        "verify-coarse-graining",
+        "verify-computational-models",
+        "verify-incremental-computation"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Abstraction.lean",
+        "theorem": "NyeStack.Abstraction.exclude"
+      },
+      "limit": "Abstract membership alone cannot show a concrete failure.",
+      "observable": "Safety relative to a chosen state projection.",
+      "rejection": "Forgetting a bit breaks correlation and admits a spurious error.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Abstraction.lean",
+          "theorem": "NyeStack.Abstraction.optimal"
+        },
+        {
+          "path": "skills/engineering-mode/references/Abstraction.lean",
+          "theorem": "NyeStack.Abstraction.approximation"
+        },
+        {
+          "path": "examples/verification/foundations/Reachability.lean",
+          "theorem": "NyeStack.Reachability.counter"
+        }
+      ],
+      "requires": [
+        "adjunction",
+        "sound-step",
+        "invariant"
+      ],
+      "topic": "Abstract interpretation"
+    },
+    "compilation": {
+      "application": {
+        "path": "examples/verification/foundations/LogicUse.lean",
+        "theorem": "NyeStack.LogicUse.executable"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Extraction.lean",
+        "theorem": "NyeStack.Extraction.order"
+      },
+      "claim": "Executing the emitted words returns exactly the result licensed by the source rules.",
+      "direction": "transport",
+      "goal": "Carry a source derivation through encoded stack instructions.",
+      "guides": [
+        "check-refinement",
+        "design-verified-core",
+        "verify-contracts"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Extraction.lean",
+        "theorem": "NyeStack.Extraction.corresponds"
+      },
+      "limit": "The machine is defined in Lean. No host compiler or hardware refinement is claimed.",
+      "observable": "Exact result, required stack effect and instruction order.",
+      "rejection": "Reversing operands changes subtraction. A reserved word or wrong stack effect is refused.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Extraction.lean",
+          "theorem": "NyeStack.Extraction.continuation"
+        },
+        {
+          "path": "skills/engineering-mode/references/Extraction.lean",
+          "theorem": "NyeStack.Extraction.roundTrip"
+        },
+        {
+          "path": "skills/engineering-mode/references/Extraction.lean",
+          "theorem": "NyeStack.Extraction.complete"
+        },
+        {
+          "path": "skills/engineering-mode/references/Extraction.lean",
+          "theorem": "NyeStack.Extraction.accepted"
+        },
+        {
+          "path": "skills/engineering-mode/references/Extraction.lean",
+          "theorem": "NyeStack.Extraction.invalid"
+        }
+      ],
+      "requires": [
+        "pure-terms",
+        "stack-semantics",
+        "exact-words"
+      ],
+      "topic": "Verified compilation and extraction"
+    },
+    "extension": {
+      "application": {
+        "path": "examples/verification/foundations/LogicUse.lean",
+        "theorem": "NyeStack.LogicUse.embedded"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Extension.lean",
+        "theorem": "NyeStack.Extension.extensionLimit"
+      },
+      "claim": "A section on environments reflects old consequences even when the new grammar expresses more.",
+      "direction": "transport",
+      "goal": "Extend a language while preserving consequences about its old sentences.",
+      "guides": [
+        "integrate-formal-theories",
+        "verify-relative-consistency",
+        "analyze-definability"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Extension.lean",
+        "theorem": "NyeStack.Extension.conservative"
+      },
+      "limit": "A square predicate separates the example from one affine equation. Reverse proof translation is separate.",
+      "observable": "Entailment between old equations, with a separate definability test.",
+      "rejection": "Restricting to the always-on model rules out the required expansion.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Extension.lean",
+          "theorem": "NyeStack.Extension.gain"
+        },
+        {
+          "path": "skills/engineering-mode/references/Extension.lean",
+          "theorem": "NyeStack.Extension.abbreviation"
+        }
+      ],
+      "requires": [
+        "satisfaction",
+        "typed-translation",
+        "model-expansion"
+      ],
+      "topic": "Formal theories of extensibility"
+    },
+    "fixed-points": {
+      "application": {
+        "path": "examples/verification/foundations/Reachability.lean",
+        "theorem": "NyeStack.Reachability.receiver"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/FixedPoints.lean",
+        "theorem": "NyeStack.FixedPoints.unsupported"
+      },
+      "claim": "A monotone step closes the intersection of all pre-fixed regions.",
+      "direction": "construct",
+      "goal": "Identify the grounded dependency closure in a cyclic graph.",
+      "guides": [
+        "verify-incremental-computation",
+        "verify-computational-models"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/FixedPoints.lean",
+        "theorem": "NyeStack.FixedPoints.leastClosed"
+      },
+      "limit": "The abstract construction gives no enumeration or convergence time.",
+      "observable": "Node membership relative to roots and the declared edges.",
+      "rejection": "A self-supporting loop has a greatest solution without a grounded member.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/FixedPoints.lean",
+          "theorem": "NyeStack.FixedPoints.lower"
+        },
+        {
+          "path": "skills/engineering-mode/references/FixedPoints.lean",
+          "theorem": "NyeStack.FixedPoints.upper"
+        },
+        {
+          "path": "skills/engineering-mode/references/FixedPoints.lean",
+          "theorem": "NyeStack.FixedPoints.leastFixed"
+        },
+        {
+          "path": "skills/engineering-mode/references/FixedPoints.lean",
+          "theorem": "NyeStack.FixedPoints.greatestFixed"
+        },
+        {
+          "path": "skills/engineering-mode/references/FixedPoints.lean",
+          "theorem": "NyeStack.FixedPoints.coinduct"
+        }
+      ],
+      "requires": [
+        "predicate-order",
+        "monotone-step"
+      ],
+      "topic": "Order theory, lattices and fixed points"
+    },
+    "interpretations": {
+      "application": {
+        "path": "examples/verification/foundations/LogicUse.lean",
+        "theorem": "NyeStack.LogicUse.oldValid"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Interpretation.lean",
+        "theorem": "NyeStack.Interpretation.restricted"
+      },
+      "claim": "Validity transfers both ways when every source environment lifts.",
+      "direction": "transport",
+      "goal": "Reflect truth along a translation of contexts and statements.",
+      "guides": [
+        "integrate-formal-theories",
+        "verify-theorem-correspondence"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Interpretation.lean",
+        "theorem": "NyeStack.Interpretation.reflect"
+      },
+      "limit": "A proof translator is additional data. Other kernels must check their own terms.",
+      "observable": "Every assignment for the translated sentence.",
+      "rejection": "Restricting models can turn an old false statement into a new validity.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Interpretation.lean",
+          "theorem": "NyeStack.Interpretation.commuting"
+        },
+        {
+          "path": "skills/engineering-mode/references/Interpretation.lean",
+          "theorem": "NyeStack.Interpretation.transfer"
+        },
+        {
+          "path": "skills/engineering-mode/references/Interpretation.lean",
+          "theorem": "NyeStack.Interpretation.renamed"
+        },
+        {
+          "path": "skills/engineering-mode/references/Interpretation.lean",
+          "theorem": "NyeStack.Interpretation.missingModel"
+        }
+      ],
+      "requires": [
+        "satisfaction",
+        "substitution",
+        "models-covered"
+      ],
+      "topic": "Theory morphisms and formal interpretations"
+    },
+    "linear-error": {
+      "application": {
+        "path": "examples/verification/foundations/ScientificUse.lean",
+        "theorem": "NyeStack.ScientificUse.expectedFirst"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Residual.lean",
+        "theorem": "NyeStack.Residual.kernel"
+      },
+      "claim": "For the displayed two-row operator, coordinate radii are three and two times the combined error.",
+      "direction": "bound",
+      "goal": "Bound forward error given a residual and uncertain right hand side.",
+      "guides": [
+        "certify-numerical-computation",
+        "bound-inverse-problems",
+        "verify-numerics"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Residual.lean",
+        "theorem": "NyeStack.Residual.noisy"
+      },
+      "limit": "The concrete rows are (1,1) and (1,2). General estimates require a proved positive gap and defect bounds.",
+      "observable": "Component error in integer ticks, including the numerator of a weighted mean.",
+      "rejection": "A singular operator admits distinct exact solutions with the same image.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Residual.lean",
+          "theorem": "NyeStack.Residual.certify"
+        },
+        {
+          "path": "skills/engineering-mode/references/Residual.lean",
+          "theorem": "NyeStack.Residual.forward"
+        },
+        {
+          "path": "skills/engineering-mode/references/Residual.lean",
+          "theorem": "NyeStack.Residual.tight"
+        }
+      ],
+      "requires": [
+        "common-scale",
+        "residual-bound",
+        "data-bound"
+      ],
+      "topic": "Certified numerical linear algebra"
+    },
+    "measure": {
+      "application": {
+        "path": "examples/verification/foundations/ScientificUse.lean",
+        "theorem": "NyeStack.ScientificUse.partition"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Valuation.lean",
+        "theorem": "NyeStack.Valuation.overlap"
+      },
+      "claim": "Disjoint countable sums survive pushforward by taking preimages.",
+      "direction": "transport",
+      "goal": "Push countably additive mass through a measurable map.",
+      "guides": [
+        "verify-stochastic-analysis",
+        "prove-probabilistic-bounds"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Valuation.lean",
+        "theorem": "NyeStack.Valuation.transport"
+      },
+      "limit": "The value and sum laws are parameters. The point example uses constructive propositions.",
+      "observable": "A measurable family of disjoint events in the target space.",
+      "rejection": "Repeated sure events cannot be treated as disjoint.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Valuation.lean",
+          "theorem": "NyeStack.Valuation.composite"
+        },
+        {
+          "path": "skills/engineering-mode/references/Valuation.lean",
+          "theorem": "NyeStack.Valuation.pointRule"
+        },
+        {
+          "path": "skills/engineering-mode/references/Valuation.lean",
+          "theorem": "NyeStack.Valuation.normalized"
+        }
+      ],
+      "requires": [
+        "measurable-map",
+        "source-measure",
+        "summation-law"
+      ],
+      "topic": "Measure theory and constructive probability"
+    },
+    "ordered-ports": {
+      "application": {
+        "path": "examples/verification/foundations/LogicUse.lean",
+        "theorem": "NyeStack.LogicUse.ordered"
+      },
+      "challenge": {
+        "path": "examples/verification/engine/SharedWitness.lean",
+        "theorem": "NyeStack.SharedWitness.noSilentCompletion"
+      },
+      "claim": "Staged specialization agrees with the corresponding A1 reduction.",
+      "direction": "transport",
+      "goal": "Apply a method in stages without changing a shared witness.",
+      "guides": [
+        "compose-guarantees",
+        "plan-proof-reductions"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Telescope.lean",
+        "theorem": "NyeStack.Telescope.throughA1"
+      },
+      "limit": "An application must supply the same witness to all dependent clients.",
+      "observable": "The dependent arguments in their original order.",
+      "rejection": "Separate solutions requiring incompatible values cannot complete the joint plan.",
+      "related": [
+        {
+          "path": "examples/verification/engine/SharedWitness.lean",
+          "theorem": "NyeStack.SharedWitness.originalOrder"
+        },
+        {
+          "path": "examples/verification/engine/SharedWitness.lean",
+          "theorem": "NyeStack.SharedWitness.individually"
+        }
+      ],
+      "requires": [
+        "typed-ports",
+        "shared-witness"
+      ],
+      "topic": "Dependent capability composition"
+    },
+    "products": {
+      "application": {
+        "path": "examples/verification/foundations/CapabilityProduct.lean",
+        "theorem": "NyeStack.CapabilityProduct.replace"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Universal.lean",
+        "theorem": "NyeStack.Universal.notUniversal"
+      },
+      "claim": "A product comparison is invertible under the declared equality on arrows.",
+      "direction": "construct",
+      "goal": "Replace a chosen product while preserving observations.",
+      "guides": [
+        "compose-guarantees",
+        "design-interface",
+        "integrate-formal-theories"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Universal.lean",
+        "theorem": "NyeStack.Universal.roundTrip"
+      },
+      "limit": "Operational cost and effects require separate observations.",
+      "observable": "Observable answers to all partial searches, including abstentions.",
+      "rejection": "An unused bit in the apex destroys uniqueness.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Universal.lean",
+          "theorem": "NyeStack.Universal.uniqueMap"
+        },
+        {
+          "path": "skills/engineering-mode/references/Universal.lean",
+          "theorem": "NyeStack.Universal.natural"
+        }
+      ],
+      "requires": [
+        "category",
+        "congruence",
+        "product-laws"
+      ],
+      "topic": "Category theory and universal constructions"
+    },
+    "semantics": {
+      "application": {
+        "path": "examples/verification/foundations/LogicUse.lean",
+        "theorem": "NyeStack.LogicUse.contextualCode"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Semantics.lean",
+        "theorem": "NyeStack.Semantics.oneInput"
+      },
+      "claim": "Pointwise equality is equivalent to identical results in all one-hole contexts.",
+      "direction": "equivalence",
+      "goal": "Check whether replacing a subexpression preserves every result.",
+      "guides": [
+        "design-verified-core",
+        "verify-contracts",
+        "check-refinement"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Semantics.lean",
+        "theorem": "NyeStack.Semantics.contextual"
+      },
+      "limit": "One natural input, addition, multiplication and truncated subtraction. No effects.",
+      "observable": "A derived natural result under any input and surrounding expression.",
+      "rejection": "Agreement at zero misses a difference at one.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Semantics.lean",
+          "theorem": "NyeStack.Semantics.total"
+        },
+        {
+          "path": "skills/engineering-mode/references/Semantics.lean",
+          "theorem": "NyeStack.Semantics.exactResult"
+        },
+        {
+          "path": "skills/engineering-mode/references/Semantics.lean",
+          "theorem": "NyeStack.Semantics.deterministic"
+        }
+      ],
+      "requires": [
+        "pure-terms",
+        "total-arithmetic"
+      ],
+      "topic": "Programming language semantics"
+    },
+    "sufficiency": {
+      "application": {
+        "path": "examples/verification/foundations/LogicUse.lean",
+        "theorem": "NyeStack.LogicUse.inMemory"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Sufficiency.lean",
+        "theorem": "NyeStack.Sufficiency.future"
+      },
+      "claim": "Fiber constancy yields decoders for all questions given reachable representatives and a fallback.",
+      "direction": "equivalence",
+      "goal": "Determine which distinctions a representation must retain.",
+      "guides": [
+        "measure-predictive-complexity",
+        "verify-coarse-graining",
+        "identify-system-dynamics"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Sufficiency.lean",
+        "theorem": "NyeStack.Sufficiency.factor"
+      },
+      "limit": "Minimal partitions agree up to the reachable image. No statistical assumptions.",
+      "observable": "Answers to every permitted query on reachable readings.",
+      "rejection": "A reading for the first question cannot recover the next one.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Sufficiency.lean",
+          "theorem": "NyeStack.Sufficiency.coarsest"
+        },
+        {
+          "path": "skills/engineering-mode/references/Sufficiency.lean",
+          "theorem": "NyeStack.Sufficiency.inverse"
+        },
+        {
+          "path": "skills/engineering-mode/references/Sufficiency.lean",
+          "theorem": "NyeStack.Sufficiency.twoBits"
+        }
+      ],
+      "requires": [
+        "admissible-domain",
+        "query-family",
+        "representatives",
+        "default-value"
+      ],
+      "topic": "Information sufficiency"
+    },
+    "synthesis": {
+      "application": {
+        "path": "examples/verification/foundations/LogicUse.lean",
+        "theorem": "NyeStack.LogicUse.executable"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Synthesis.lean",
+        "theorem": "NyeStack.Synthesis.incomplete"
+      },
+      "claim": "The selected term compiles to words satisfying the requested function on every input.",
+      "direction": "construct",
+      "goal": "Recover checked code or a counterexample for each rejected candidate.",
+      "guides": [
+        "design-algorithms",
+        "design-verified-core",
+        "compose-guarantees"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Synthesis.lean",
+        "theorem": "NyeStack.Synthesis.delivered"
+      },
+      "limit": "Search covers the declared candidates. The executable instance synthesizes affine functions.",
+      "observable": "All natural inputs, ordered rejections and chosen candidate.",
+      "rejection": "An exhausted finite grammar can omit a correct implementation.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Synthesis.lean",
+          "theorem": "NyeStack.Synthesis.audit"
+        },
+        {
+          "path": "skills/engineering-mode/references/Synthesis.lean",
+          "theorem": "NyeStack.Synthesis.excluded"
+        },
+        {
+          "path": "skills/engineering-mode/references/Synthesis.lean",
+          "theorem": "NyeStack.Synthesis.complete"
+        },
+        {
+          "path": "skills/engineering-mode/references/Synthesis.lean",
+          "theorem": "NyeStack.Synthesis.concrete"
+        },
+        {
+          "path": "examples/verification/foundations/SynthesisUse.lean",
+          "theorem": "NyeStack.SynthesisUse.endToEnd"
+        },
+        {
+          "path": "examples/verification/foundations/SynthesisUse.lean",
+          "theorem": "NyeStack.SynthesisUse.absence"
+        }
+      ],
+      "requires": [
+        "ordered-grammar",
+        "proof-producing-judge"
+      ],
+      "topic": "Verified program synthesis"
+    },
+    "tangent": {
+      "application": {
+        "path": "examples/verification/foundations/ScientificUse.lean",
+        "theorem": "NyeStack.ScientificUse.recover"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Tangent.lean",
+        "theorem": "NyeStack.Tangent.metric"
+      },
+      "claim": "Pullback on observables transports derivations and inverts pointwise under a chart isomorphism.",
+      "direction": "transport",
+      "goal": "Change coordinates while retaining tangent directions.",
+      "guides": [
+        "formalize-mathematical-physics",
+        "analyze-geometric-fibers",
+        "verify-spacetime-extensions"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Tangent.lean",
+        "theorem": "NyeStack.Tangent.inverse"
+      },
+      "limit": "The example uses first jets over naturals. Analytic regularity and metric transport are separate.",
+      "observable": "Action of a tangent vector on each observable at the specified point.",
+      "rejection": "A coordinate swap changes a fixed anisotropic squared norm.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Tangent.lean",
+          "theorem": "NyeStack.Tangent.chain"
+        },
+        {
+          "path": "skills/engineering-mode/references/Tangent.lean",
+          "theorem": "NyeStack.Tangent.preservesDirection"
+        },
+        {
+          "path": "skills/engineering-mode/references/Tangent.lean",
+          "theorem": "NyeStack.Tangent.nontrivial"
+        },
+        {
+          "path": "examples/verification/foundations/ScientificUse.lean",
+          "theorem": "NyeStack.ScientificUse.changed"
+        }
+      ],
+      "requires": [
+        "observable-algebra",
+        "map-laws",
+        "inverse-chart"
+      ],
+      "topic": "Differential geometry"
+    },
+    "weighted": {
+      "application": {
+        "path": "examples/verification/foundations/ScientificUse.lean",
+        "theorem": "NyeStack.ScientificUse.exactMixture"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Weighted.lean",
+        "theorem": "NyeStack.Weighted.reweight"
+      },
+      "claim": "Finite expectations compose with the product denominator and weighted conditional numerators.",
+      "direction": "construct",
+      "goal": "Mix conditional laws with exact integer weights.",
+      "guides": [
+        "prove-probabilistic-bounds",
+        "validate-probabilistic-inference"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Weighted.lean",
+        "theorem": "NyeStack.Weighted.expectationMix"
+      },
+      "limit": "Finite nonnegative weights and natural observables. No inference from samples.",
+      "observable": "Exact rational numerator and positive denominator.",
+      "rejection": "Uniform and skew outer weights give one half and three quarters.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Weighted.lean",
+          "theorem": "NyeStack.Weighted.tower"
+        },
+        {
+          "path": "skills/engineering-mode/references/Weighted.lean",
+          "theorem": "NyeStack.Weighted.normalization"
+        },
+        {
+          "path": "skills/engineering-mode/references/Weighted.lean",
+          "theorem": "NyeStack.Weighted.image"
+        }
+      ],
+      "requires": [
+        "positive-mass",
+        "common-denominator"
+      ],
+      "topic": "Measure theory and constructive probability"
+    }
+  },
+  "schema": "nyestack.proof-library/1"
+}

@@ -65,6 +65,17 @@ python3 -IB examples/verification/assurance/check.py
 
 The [guide map](examples/verification/assurance/GuideMap.md) connects 33 guides and one transfer trial to 204 named declarations. Each entry identifies a checkable part of the task, shows a concrete application and gives a reason to withhold or reopen a result. The [combined replay](examples/verification/assurance/README.md) checks the proof paths, tests a new use in game theory and compares a SQLite recipient with the Lean model after each action. These checks cover the specified claims. Many decisions in the 215 guides still require judgment or evidence from the world.
 
+### Reuse a mathematical foundation
+
+Suppose an agent must produce a program for `2x + 1`. The [synthesizer](skills/engineering-mode/references/Synthesis.lean) records an input that rejects each wrong candidate. It accepts an affine program only after proving the equation for every natural input. The [compiler](skills/engineering-mode/references/Extraction.lean) produces five words. The [receiving capability](examples/verification/foundations/SynthesisUse.lean) returns those words with a proof about their execution. Exhausting a smaller list leaves the wider question open.
+
+The [proof library](skills/engineering-mode/references/foundations.md) connects twelve mathematical and computational foundations to applications and counterexamples. Search by the conclusion you need, inspect the premises and replay the proof in a clean Lean environment. The installed package includes the pinned example sources.
+
+```sh
+python3 -IB skills/engineering-mode/scripts/proof_library.py find --query "forward error"
+python3 -IB skills/engineering-mode/scripts/proof_library.py show semantics compilation synthesis
+```
+
 ### Epistemic Engine
 
 The [read-only integration](skills/engineering-mode/references/engine-read.md) checks one formal answer at a receiver-selected checkpoint. A journal read rebuilds support, replays the signed Lean proposition and returns a compact receipt. A withdrawal invalidates dependent versions. Using a replacement requires a fresh selection. Trial outcomes, measurements and search scores cannot supply a proof.

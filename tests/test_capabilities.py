@@ -14,13 +14,16 @@ SCRIPTS = ROOT / "skills/engineering-mode/scripts"
 TRANSITION = run_path(str(SCRIPTS / "successor.py"))
 C = TRANSITION["CAPS"]
 D = C["CONTRACTS"]
-I = C["INDEX"]
+INDEX_PATH = C["INDEX"]
 T = TRANSITION["TICKET"]
 
 
 def replace(files, name, edit):
     value = json.loads(files[name])
     edit(value)
+    if name == C["FORMAL"]["TARGETS"]:
+        # Keep the mutant within the reader's budget so the semantic check runs.
+        return {**files, name: json.dumps(value, sort_keys=True, separators=(",", ":")).encode()}
     return {**files, name: C["encode"](value)}
 
 
@@ -44,7 +47,7 @@ class CapabilityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Reserve.lean"):
             C["reconcile"]({**original, "skills/verify-contracts/references/lean/Reserve.lean": b"changed"})
         cases = json.loads(fresh[C["CASES"]])["cases"]
-        data = json.loads(fresh[I])
+        data = json.loads(fresh[INDEX_PATH])
         self.assertEqual(cases.keys(), data["skills"].keys())
         self.assertTrue(all(case["accept"] != case["reject"] for case in cases.values()))
         self.assertEqual(data["skills"]["comment-code"]["consumes"], ["enforce-lint-rules"])
@@ -130,6 +133,7 @@ class CapabilityTests(unittest.TestCase):
             TRANSITION["obligations"](base, broken)
         modified = replace(base, C["FORMAL"]["TARGETS"], lambda t:
                            t["modules"].pop(next(iter(t["modules"]))))
+        self.assertLessEqual(len(modified[C["FORMAL"]["TARGETS"]]), TRANSITION["GATE"]["LIMIT"])
         with self.assertRaisesRegex(ValueError, "existing target"):
             TRANSITION["obligations"](base, modified)
 
