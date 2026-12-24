@@ -1,0 +1,954 @@
+{
+  "entries": {
+    "disk-packing": {
+      "application": {
+        "path": "skills/engineering-mode/references/GeometryUse.lean",
+        "theorem": "NyeStack.GeometryUse.touch"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/DiskPack.lean",
+        "theorem": "NyeStack.DiskPack.wallLoss"
+      },
+      "claim": "The check covers the positive radius, all walls and every unordered pair. In a plane satisfying the given metric and coordinate laws every closed disk stays in the square and the open interiors are disjoint.",
+      "direction": "construct",
+      "goal": "Does an exact list of centers certify a feasible packing?",
+      "guides": [
+        "certify-geometric-realizations"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/DiskPack.lean",
+        "theorem": "NyeStack.DiskPack.sound"
+      },
+      "limit": "Reject negative coordinates before encoding natural numbers. The ambient plane supplies the comparison and displacement laws. This is a feasible witness with no optimality claim.",
+      "observable": "Boundary containment and open interior separation including tangencies.",
+      "rejection": "A one-tick shift inward creates an overlap. A shift outward preserves all separations and crosses a wall.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/DiskPack.lean",
+          "theorem": "NyeStack.DiskPack.contain"
+        },
+        {
+          "path": "skills/engineering-mode/references/DiskPack.lean",
+          "theorem": "NyeStack.DiskPack.allPairs"
+        },
+        {
+          "path": "skills/engineering-mode/references/DiskPack.lean",
+          "theorem": "NyeStack.DiskPack.rowChecked"
+        }
+      ],
+      "requires": [
+        "common-denominator",
+        "nonnegative-encoding",
+        "plane-laws",
+        "exact-centers"
+      ],
+      "topic": "Exact disk packing in a square"
+    },
+    "extension-parity": {
+      "application": {
+        "path": "skills/engineering-mode/references/GeometryUse.lean",
+        "theorem": "NyeStack.GeometryUse.negativeEven"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/TwoExtension.lean",
+        "theorem": "NyeStack.TwoExtension.nonsplit"
+      },
+      "claim": "The normal form satisfies the two signed relations and factors uniquely into any abelian group with those relations. The projection has an additive section exactly for even integer coefficients.",
+      "direction": "equivalence",
+      "goal": "Does a projection with two order-two graded pieces split?",
+      "guides": [
+        "trace-homological-arguments"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Presented.lean",
+        "theorem": "NyeStack.Presented.classification"
+      },
+      "limit": "This classifies the given presentation. Identifying another chain complex with the presentation needs its own map.",
+      "observable": "The carry for a lift of the quotient generator and the existence of a section.",
+      "rejection": "The coefficients one and negative three do not split even though the kernel and quotient both have order two.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/TwoExtension.lean",
+          "theorem": "NyeStack.TwoExtension.double"
+        },
+        {
+          "path": "skills/engineering-mode/references/TwoExtension.lean",
+          "theorem": "NyeStack.TwoExtension.pairs"
+        },
+        {
+          "path": "skills/engineering-mode/references/TwoExtension.lean",
+          "theorem": "NyeStack.TwoExtension.parity"
+        },
+        {
+          "path": "skills/engineering-mode/references/TwoExtension.lean",
+          "theorem": "NyeStack.TwoExtension.kernel"
+        },
+        {
+          "path": "skills/engineering-mode/references/TwoExtension.lean",
+          "theorem": "NyeStack.TwoExtension.lift"
+        },
+        {
+          "path": "skills/engineering-mode/references/TwoExtension.lean",
+          "theorem": "NyeStack.TwoExtension.splits"
+        },
+        {
+          "path": "skills/engineering-mode/references/Presented.lean",
+          "theorem": "NyeStack.Presented.mult"
+        },
+        {
+          "path": "skills/engineering-mode/references/Presented.lean",
+          "theorem": "NyeStack.Presented.signed"
+        },
+        {
+          "path": "skills/engineering-mode/references/Presented.lean",
+          "theorem": "NyeStack.Presented.carry"
+        },
+        {
+          "path": "skills/engineering-mode/references/Presented.lean",
+          "theorem": "NyeStack.Presented.realized"
+        },
+        {
+          "path": "skills/engineering-mode/references/Presented.lean",
+          "theorem": "NyeStack.Presented.first"
+        },
+        {
+          "path": "skills/engineering-mode/references/Presented.lean",
+          "theorem": "NyeStack.Presented.second"
+        },
+        {
+          "path": "skills/engineering-mode/references/Presented.lean",
+          "theorem": "NyeStack.Presented.factors"
+        },
+        {
+          "path": "skills/engineering-mode/references/Presented.lean",
+          "theorem": "NyeStack.Presented.universal"
+        }
+      ],
+      "requires": [
+        "abelian-presentation",
+        "two-generators",
+        "signed-coefficient",
+        "specified-projection"
+      ],
+      "topic": "An abelian extension determined by parity"
+    },
+    "first-gap": {
+      "application": {
+        "path": "skills/engineering-mode/references/FirstGap.lean",
+        "theorem": "NyeStack.FirstGap.range"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/FirstGap.lean",
+        "theorem": "NyeStack.FirstGap.dropped"
+      },
+      "claim": "Stop at the first missing action on each branch. Supported and missing masses partition the total. Bounds on complete returns give a bound on the total return.",
+      "direction": "bound",
+      "goal": "What remains identified when a policy reaches unsupported actions?",
+      "guides": [
+        "evaluate-sequential-decisions"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/FirstGap.lean",
+        "theorem": "NyeStack.FirstGap.interval"
+      },
+      "limit": "Leaf weights are the target weights. Completion limits include rewards already accrued. No law over unknown rewards is inferred.",
+      "observable": "Gross return between 24 and 34 ticks before a fixed cost of four on the four-ticket example.",
+      "rejection": "Renormalizing only the known paths changes the estimate and hides a comparison that can reverse.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/FirstGap.lean",
+          "theorem": "NyeStack.FirstGap.partition"
+        },
+        {
+          "path": "skills/engineering-mode/references/FirstGap.lean",
+          "theorem": "NyeStack.FirstGap.spread"
+        },
+        {
+          "path": "skills/engineering-mode/references/FirstGap.lean",
+          "theorem": "NyeStack.FirstGap.sharp"
+        }
+      ],
+      "requires": [
+        "finite-tree",
+        "joint-path-mass",
+        "completion-bounds"
+      ],
+      "topic": "Policy value at the first unsupported action"
+    },
+    "local-solution": {
+      "application": {
+        "path": "skills/engineering-mode/references/RefinementBall.lean",
+        "theorem": "NyeStack.RefinementBall.corrected"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Contraction.lean",
+        "theorem": "NyeStack.Contraction.lostMode"
+      },
+      "claim": "One level of improvement per step and a fixed loss for joining estimates give Cauchy iteration, a fixed point and uniqueness in the ball. A two-coordinate problem consumes the result.",
+      "direction": "construct",
+      "goal": "Does correction converge to a unique solution of the original problem?",
+      "guides": [
+        "prove-nonlinear-existence"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Contraction.lean",
+        "theorem": "NyeStack.Contraction.localSolution"
+      },
+      "limit": "The application must establish completeness and estimates on its entire ball. The diagonal example checks rational inequalities only.",
+      "observable": "The solution, convergence at every resolution and uniqueness within the ball.",
+      "rejection": "A zero projected defect can coexist with a missing inverse in the tail. The first corrected coordinate can agree while the full equation fails.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Contraction.lean",
+          "theorem": "NyeStack.Contraction.stays"
+        },
+        {
+          "path": "skills/engineering-mode/references/Contraction.lean",
+          "theorem": "NyeStack.Contraction.tail"
+        },
+        {
+          "path": "skills/engineering-mode/references/Contraction.lean",
+          "theorem": "NyeStack.Contraction.converges"
+        },
+        {
+          "path": "skills/engineering-mode/references/Contraction.lean",
+          "theorem": "NyeStack.Contraction.fixed"
+        },
+        {
+          "path": "skills/engineering-mode/references/Contraction.lean",
+          "theorem": "NyeStack.Contraction.alone"
+        },
+        {
+          "path": "skills/engineering-mode/references/RefinementBall.lean",
+          "theorem": "NyeStack.RefinementBall.all"
+        }
+      ],
+      "requires": [
+        "complete-ball",
+        "invariance",
+        "contraction",
+        "equation-equivalence"
+      ],
+      "topic": "Contraction on a complete invariant ball"
+    },
+    "local-valence": {
+      "application": {
+        "path": "skills/engineering-mode/references/LocalArms.lean",
+        "theorem": "NyeStack.LocalArms.obstruction"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/LocalArms.lean",
+        "theorem": "NyeStack.LocalArms.differs"
+      },
+      "claim": "Homeomorphisms carry families of locally disjoint simple arcs in both directions. Given realization charts they preserve every finite lower bound on the multiplicity of each valence other than two.",
+      "direction": "transport",
+      "goal": "Which valence counts survive a change of subdivision?",
+      "guides": [
+        "verify-topological-invariants"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/LocalArms.lean",
+        "theorem": "NyeStack.LocalArms.invariant"
+      },
+      "limit": "The realization must supply charts witnessing local fan sizes and a two-arm cover away from vertices. The invariant alone does not classify graphs.",
+      "observable": "For each exceptional valence and each requested count, existence of that many distinct vertices.",
+      "rejection": "One four-arm point distinguishes the bow from the theta graph despite equal Euler characteristic.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/LocalArms.lean",
+          "theorem": "NyeStack.LocalArms.inj"
+        },
+        {
+          "path": "skills/engineering-mode/references/LocalArms.lean",
+          "theorem": "NyeStack.LocalArms.move"
+        },
+        {
+          "path": "skills/engineering-mode/references/LocalArms.lean",
+          "theorem": "NyeStack.LocalArms.intrinsic"
+        },
+        {
+          "path": "skills/engineering-mode/references/LocalArms.lean",
+          "theorem": "NyeStack.LocalArms.unique"
+        },
+        {
+          "path": "skills/engineering-mode/references/LocalArms.lean",
+          "theorem": "NyeStack.LocalArms.transfer"
+        }
+      ],
+      "requires": [
+        "homeomorphism",
+        "interval",
+        "vertex-charts",
+        "edge-interior-cover"
+      ],
+      "topic": "Exceptional valences of graph realizations"
+    },
+    "mixtures": {
+      "application": {
+        "path": "skills/engineering-mode/references/Mixture.lean",
+        "theorem": "NyeStack.Mixture.endpoints"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Mixture.lean",
+        "theorem": "NyeStack.Mixture.omitted"
+      },
+      "claim": "Two feasible endpoint certificates bound signed excess loss over the full admissible set. The inequalities compare differences without truncated subtraction.",
+      "direction": "bound",
+      "goal": "Does a change in site mix preserve the sign of a comparison?",
+      "guides": [
+        "stress-test-generalization"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Mixture.lean",
+        "theorem": "NyeStack.Mixture.bracket"
+      },
+      "limit": "The proof is conditional on fixed site rates and the stated mixture set. It establishes no transfer of rates between populations.",
+      "observable": "The pair of attained extrema on the stated weight grid.",
+      "rejection": "Dropping an unseen site removes two completions with opposite signs.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Mixture.lean",
+          "theorem": "NyeStack.Mixture.localBound"
+        },
+        {
+          "path": "skills/engineering-mode/references/Mixture.lean",
+          "theorem": "NyeStack.Mixture.offset"
+        },
+        {
+          "path": "skills/engineering-mode/references/Mixture.lean",
+          "theorem": "NyeStack.Mixture.sumBound"
+        },
+        {
+          "path": "skills/engineering-mode/references/Mixture.lean",
+          "theorem": "NyeStack.Mixture.compare"
+        },
+        {
+          "path": "skills/engineering-mode/references/Mixture.lean",
+          "theorem": "NyeStack.Mixture.reversal"
+        }
+      ],
+      "requires": [
+        "fixed-loss-rates",
+        "common-total",
+        "feasible-extremes",
+        "support-prices"
+      ],
+      "topic": "Loss differences over feasible mixtures"
+    },
+    "mode-coverage": {
+      "application": {
+        "path": "skills/engineering-mode/references/SamplingUse.lean",
+        "theorem": "NyeStack.SamplingUse.uncommon"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Draws.lean",
+        "theorem": "NyeStack.Draws.promptLoss"
+      },
+      "claim": "The event weight plus the nth power of the miss weight equals the nth power of total weight. The recursion covers zero draws and modes of zero mass.",
+      "direction": "equivalence",
+      "goal": "What is the exact chance of seeing one specified mode after n draws?",
+      "guides": [
+        "study-generative-models"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Draws.lean",
+        "theorem": "NyeStack.Draws.mode"
+      },
+      "limit": "The input law is supplied. Coverage of a model under that law gives no guarantee of its fit to data.",
+      "observable": "Occurrence of the selected mode at least once on the specified prompt.",
+      "rejection": "Exchanging two prompts preserves the pooled counts and invalidates every conditional answer.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Draws.lean",
+          "theorem": "NyeStack.Draws.complement"
+        },
+        {
+          "path": "skills/engineering-mode/references/Draws.lean",
+          "theorem": "NyeStack.Draws.coverage"
+        },
+        {
+          "path": "skills/engineering-mode/references/Draws.lean",
+          "theorem": "NyeStack.Draws.known"
+        },
+        {
+          "path": "skills/engineering-mode/references/Draws.lean",
+          "theorem": "NyeStack.Draws.partition"
+        },
+        {
+          "path": "skills/engineering-mode/references/Draws.lean",
+          "theorem": "NyeStack.Draws.skewed"
+        }
+      ],
+      "requires": [
+        "finite-law",
+        "event",
+        "independent-draws",
+        "replacement"
+      ],
+      "topic": "Coverage in independent conditional draws"
+    },
+    "orbit-period": {
+      "application": {
+        "path": "skills/engineering-mode/references/OrbitCycle.lean",
+        "theorem": "NyeStack.OrbitCycle.witness"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/OrbitCycle.lean",
+        "theorem": "NyeStack.OrbitCycle.hidden"
+      },
+      "claim": "Verified edges and full state distinctness before the closing edge give periodicity from entry and exclude every smaller positive period at every later start.",
+      "direction": "bound",
+      "goal": "What follows forever from a finite closing path?",
+      "guides": [
+        "analyze-orbits-and-recurrence"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/OrbitCycle.lean",
+        "theorem": "NyeStack.OrbitCycle.exactPeriod"
+      },
+      "limit": "One starting state is certified at a time. No inference about unexamined initial states follows.",
+      "observable": "Every orbit value after the entry time and the least eventual period.",
+      "rejection": "Two equal labels on consecutive states have successors with different labels.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/OrbitCycle.lean",
+          "theorem": "NyeStack.OrbitCycle.through"
+        },
+        {
+          "path": "skills/engineering-mode/references/OrbitCycle.lean",
+          "theorem": "NyeStack.OrbitCycle.forever"
+        },
+        {
+          "path": "skills/engineering-mode/references/OrbitCycle.lean",
+          "theorem": "NyeStack.OrbitCycle.skip"
+        },
+        {
+          "path": "skills/engineering-mode/references/OrbitCycle.lean",
+          "theorem": "NyeStack.OrbitCycle.four"
+        }
+      ],
+      "requires": [
+        "deterministic-map",
+        "closing-edge",
+        "full-state-distinctness"
+      ],
+      "topic": "Certified eventual period"
+    },
+    "purchase": {
+      "application": {
+        "path": "skills/engineering-mode/references/SamplingUse.lean",
+        "theorem": "NyeStack.SamplingUse.baseline"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/ChoiceGain.lean",
+        "theorem": "NyeStack.ChoiceGain.worlds"
+      },
+      "claim": "Uniform tickets give the sum of scores over the ticket count. The reference score multiplied by that count gives the second part of the signed comparison.",
+      "direction": "equivalence",
+      "goal": "What gain remains after comparing a selection against all eligible choices?",
+      "guides": [
+        "study-data-value"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/ChoiceGain.lean",
+        "theorem": "NyeStack.ChoiceGain.gain"
+      },
+      "limit": "Each listed position is one ticket. Performance under another target or training procedure requires new premises.",
+      "observable": "Score relative to the seed, the alternative rule and the uniform purchase on the same test points.",
+      "rejection": "Two thresholds agree on all purchased labels and change the advantage of buying the median. An extra update alone can account for a raw gain.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/ChoiceGain.lean",
+          "theorem": "NyeStack.ChoiceGain.count"
+        },
+        {
+          "path": "skills/engineering-mode/references/ChoiceGain.lean",
+          "theorem": "NyeStack.ChoiceGain.size"
+        },
+        {
+          "path": "skills/engineering-mode/references/ChoiceGain.lean",
+          "theorem": "NyeStack.ChoiceGain.confounded"
+        }
+      ],
+      "requires": [
+        "nonempty-pool",
+        "fixed-scores",
+        "equal-budget"
+      ],
+      "topic": "Uniform comparison for finite acquisitions"
+    },
+    "rare-label": {
+      "application": {
+        "path": "skills/engineering-mode/references/SamplingUse.lean",
+        "theorem": "NyeStack.SamplingUse.threshold"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/RareLabel.lean",
+        "theorem": "NyeStack.RareLabel.endpoint"
+      },
+      "claim": "For rational laws on two inputs the least uniform bound on failure above a strict tolerance is half the nth power of one minus that tolerance. A fixed strategy attains this bound. Every smaller rational bound fails for some input law and bit.",
+      "direction": "bound",
+      "goal": "How small can worst-case failure be for learning one hidden bit?",
+      "guides": [
+        "develop-learning-theory"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/SharpRisk.lean",
+        "theorem": "NyeStack.SharpRisk.minimax"
+      },
+      "limit": "The common input has label false. Learners return one classifier with finite randomness on a common denominator. No claim about other access models or continuous laws.",
+      "observable": "Probability that population error exceeds the tolerance. At one quarter and a failure budget of one eighth the first sufficient sample count is five.",
+      "rejection": "The failure at the boundary itself is zero. Substituting the endpoint for the supremum changes the answer.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/RareLabel.lean",
+          "theorem": "NyeStack.RareLabel.retained"
+        },
+        {
+          "path": "skills/engineering-mode/references/RareLabel.lean",
+          "theorem": "NyeStack.RareLabel.pair"
+        },
+        {
+          "path": "skills/engineering-mode/references/RareLabel.lean",
+          "theorem": "NyeStack.RareLabel.both"
+        },
+        {
+          "path": "skills/engineering-mode/references/RareLabel.lean",
+          "theorem": "NyeStack.RareLabel.converse"
+        },
+        {
+          "path": "skills/engineering-mode/references/RareLabel.lean",
+          "theorem": "NyeStack.RareLabel.classified"
+        },
+        {
+          "path": "skills/engineering-mode/references/RareLabel.lean",
+          "theorem": "NyeStack.RareLabel.coin"
+        },
+        {
+          "path": "skills/engineering-mode/references/RareLabel.lean",
+          "theorem": "NyeStack.RareLabel.learned"
+        },
+        {
+          "path": "skills/engineering-mode/references/RareLabel.lean",
+          "theorem": "NyeStack.RareLabel.achieve"
+        },
+        {
+          "path": "skills/engineering-mode/references/SharpRisk.lean",
+          "theorem": "NyeStack.SharpRisk.expansion"
+        },
+        {
+          "path": "skills/engineering-mode/references/SharpRisk.lean",
+          "theorem": "NyeStack.SharpRisk.approach"
+        },
+        {
+          "path": "skills/engineering-mode/references/SharpRisk.lean",
+          "theorem": "NyeStack.SharpRisk.above"
+        },
+        {
+          "path": "skills/engineering-mode/references/SharpRisk.lean",
+          "theorem": "NyeStack.SharpRisk.below"
+        },
+        {
+          "path": "skills/engineering-mode/references/SharpRisk.lean",
+          "theorem": "NyeStack.SharpRisk.upper"
+        },
+        {
+          "path": "skills/engineering-mode/references/SharpRisk.lean",
+          "theorem": "NyeStack.SharpRisk.lower"
+        },
+        {
+          "path": "skills/engineering-mode/references/SharpRisk.lean",
+          "theorem": "NyeStack.SharpRisk.five"
+        }
+      ],
+      "requires": [
+        "independent-labeled-samples",
+        "no-query",
+        "fixed-classifier",
+        "finite-coins",
+        "strict-tolerance"
+      ],
+      "topic": "Sharp minimax risk with a hidden label"
+    },
+    "rectangle": {
+      "application": {
+        "path": "skills/engineering-mode/references/AnalysisUse.lean",
+        "theorem": "NyeStack.AnalysisUse.last"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/OuterCorner.lean",
+        "theorem": "NyeStack.OuterCorner.obstruction"
+      },
+      "claim": "For every positive square the signed sum is exactly the final exposed weight. One extra column cancels it. Binary decay leaves one tick on a changing denominator.",
+      "direction": "obstruction",
+      "goal": "What remains after complete rows cancel in a finite rectangle?",
+      "guides": [
+        "justify-analytic-transforms"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/OuterCorner.lean",
+        "theorem": "NyeStack.OuterCorner.shapes"
+      },
+      "limit": "The finite identities require no interchange of infinite limits. An absolute convergence claim needs additional evidence.",
+      "observable": "The signed difference between two exhaustions of the same quadrant.",
+      "rejection": "Constant weights give different sums at every positive size even though each complete row cancels.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/OuterCorner.lean",
+          "theorem": "NyeStack.OuterCorner.outside"
+        },
+        {
+          "path": "skills/engineering-mode/references/OuterCorner.lean",
+          "theorem": "NyeStack.OuterCorner.inside"
+        },
+        {
+          "path": "skills/engineering-mode/references/OuterCorner.lean",
+          "theorem": "NyeStack.OuterCorner.completeRows"
+        },
+        {
+          "path": "skills/engineering-mode/references/OuterCorner.lean",
+          "theorem": "NyeStack.OuterCorner.corner"
+        }
+      ],
+      "requires": [
+        "diagonal-weights",
+        "opposite-shift",
+        "common-window-scale"
+      ],
+      "topic": "Boundary terms in a double series"
+    },
+    "scale-check": {
+      "application": {
+        "path": "skills/engineering-mode/references/LearningUse.lean",
+        "theorem": "NyeStack.LearningUse.boundary"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/ScaleHold.lean",
+        "theorem": "NyeStack.ScaleHold.hold"
+      },
+      "claim": "A selected forecast satisfies the fixed absolute tolerance on every supplied row. Empty reserves return no selection.",
+      "direction": "guard",
+      "goal": "Can a fit win when both forecasts miss the reserved tolerance?",
+      "guides": [
+        "test-scaling-laws"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/ScaleHold.lean",
+        "theorem": "NyeStack.ScaleHold.eligible"
+      },
+      "limit": "The theorem checks the supplied record. It cannot establish prior reservation, a measurement or a future prediction.",
+      "observable": "Eligibility under the prescribed rule with exact handling of equality.",
+      "rejection": "Two laws agree on the original scales and disagree at the target. Even the closer fit fails at the reserved scale.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/ScaleHold.lean",
+          "theorem": "NyeStack.ScaleHold.exactly"
+        }
+      ],
+      "requires": [
+        "fixed-forecasts",
+        "common-ticks",
+        "reserved-rows",
+        "tolerance"
+      ],
+      "topic": "Decision with a reserved scale"
+    },
+    "shrinking-scale": {
+      "application": {
+        "path": "skills/engineering-mode/references/AnalysisUse.lean",
+        "theorem": "NyeStack.AnalysisUse.sameGap"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/UniformRate.lean",
+        "theorem": "NyeStack.UniformRate.gap"
+      },
+      "claim": "A single comparison factor transfers a quadratic bound on a numerator between two positive comparable normalizations over every index.",
+      "direction": "equivalence",
+      "goal": "When can one denominator replace another throughout a family?",
+      "guides": [
+        "prove-uniform-bounds"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/UniformRate.lean",
+        "theorem": "NyeStack.UniformRate.comparable"
+      },
+      "limit": "The scalar examples test implication only. An application still owes the estimates for its own family.",
+      "observable": "Existence of one finite constant for the whole family.",
+      "rejection": "An estimate with four missing powers permits both divergence and a bounded ratio. A constant chosen again at each cutoff cannot close the gap.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/UniformRate.lean",
+          "theorem": "NyeStack.UniformRate.change"
+        },
+        {
+          "path": "skills/engineering-mode/references/UniformRate.lean",
+          "theorem": "NyeStack.UniformRate.positive"
+        },
+        {
+          "path": "skills/engineering-mode/references/UniformRate.lean",
+          "theorem": "NyeStack.UniformRate.allowed"
+        },
+        {
+          "path": "skills/engineering-mode/references/UniformRate.lean",
+          "theorem": "NyeStack.UniformRate.divergence"
+        }
+      ],
+      "requires": [
+        "positive-denominators",
+        "common-units",
+        "uniform-comparison"
+      ],
+      "topic": "Uniform control under changing normalization"
+    },
+    "square-fiber": {
+      "application": {
+        "path": "skills/engineering-mode/references/GeometryUse.lean",
+        "theorem": "NyeStack.GeometryUse.unitFiber"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Quadratic.lean",
+        "theorem": "NyeStack.Quadratic.extension"
+      },
+      "claim": "The supplied root and its opposite give the full monic factorization. They coincide precisely at parameter zero or when two is zero in the given domain.",
+      "direction": "equivalence",
+      "goal": "What roots and multiplicities occur after a square fiber splits?",
+      "guides": [
+        "analyze-geometric-fibers"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Quadratic.lean",
+        "theorem": "NyeStack.Quadratic.classify"
+      },
+      "limit": "A splitting domain and a root are premises. The finite coordinate calculation does not construct an algebraic closure.",
+      "observable": "All roots and the equality of the two factors in the receiving domain.",
+      "rejection": "The parameter two has no root in the five-element base field. Two distinct coordinate witnesses square to it in an extension algebra.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Quadratic.lean",
+          "theorem": "NyeStack.Quadratic.uniqueNeg"
+        },
+        {
+          "path": "skills/engineering-mode/references/Quadratic.lean",
+          "theorem": "NyeStack.Quadratic.twice"
+        },
+        {
+          "path": "skills/engineering-mode/references/Quadratic.lean",
+          "theorem": "NyeStack.Quadratic.difference"
+        },
+        {
+          "path": "skills/engineering-mode/references/Quadratic.lean",
+          "theorem": "NyeStack.Quadratic.productNeg"
+        },
+        {
+          "path": "skills/engineering-mode/references/Quadratic.lean",
+          "theorem": "NyeStack.Quadratic.factor"
+        },
+        {
+          "path": "skills/engineering-mode/references/Quadratic.lean",
+          "theorem": "NyeStack.Quadratic.opposite"
+        },
+        {
+          "path": "skills/engineering-mode/references/Quadratic.lean",
+          "theorem": "NyeStack.Quadratic.roots"
+        },
+        {
+          "path": "skills/engineering-mode/references/Quadratic.lean",
+          "theorem": "NyeStack.Quadratic.equalPair"
+        },
+        {
+          "path": "skills/engineering-mode/references/Quadratic.lean",
+          "theorem": "NyeStack.Quadratic.decomposition"
+        },
+        {
+          "path": "skills/engineering-mode/references/Quadratic.lean",
+          "theorem": "NyeStack.Quadratic.multiplicity"
+        }
+      ],
+      "requires": [
+        "integral-domain",
+        "base-change",
+        "geometric-root"
+      ],
+      "topic": "Multiplicity after base change"
+    },
+    "strata": {
+      "application": {
+        "path": "skills/engineering-mode/references/Stratum.lean",
+        "theorem": "NyeStack.Stratum.standardized"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Stratum.lean",
+        "theorem": "NyeStack.Stratum.missing"
+      },
+      "claim": "Within each stratum a linked observed rate and positive support identify the potential count on the stated scale. Adding with the original population weights gives the intervention total.",
+      "direction": "equivalence",
+      "goal": "When does weighting observed rates give the finite intervention total?",
+      "guides": [
+        "identify-causal-effects"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Stratum.lean",
+        "theorem": "NyeStack.Stratum.adjust"
+      },
+      "limit": "Consistency and equality of conditional potential means are premises. The observed rates cannot establish them.",
+      "observable": "Intervention successes under each assigned arm on the same population.",
+      "rejection": "Two completions of an absent comparison agree on the observations and reverse the sign of the effect.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Stratum.lean",
+          "theorem": "NyeStack.Stratum.cell"
+        }
+      ],
+      "requires": [
+        "consistency",
+        "conditional-mean-equality",
+        "positive-support",
+        "common-scale"
+      ],
+      "topic": "Intervention by standardization"
+    },
+    "tent-energy": {
+      "application": {
+        "path": "skills/engineering-mode/references/AnalysisUse.lean",
+        "theorem": "NyeStack.AnalysisUse.energyLoss"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/TentEnergy.lean",
+        "theorem": "NyeStack.TentEnergy.fails"
+      },
+      "claim": "On two affine pieces of width one over m squared and height one over m, the values decay uniformly and squared slope energy stays equal to two. The squared mass tends to zero.",
+      "direction": "obstruction",
+      "goal": "Does a decreasing height force a shrinking slope norm?",
+      "guides": [
+        "prove-regularity-estimates"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/TentEnergy.lean",
+        "theorem": "NyeStack.TentEnergy.critical"
+      },
+      "limit": "The proof uses exact affine element integrals and rational coordinates. Interpreting them as weak derivatives in a continuum library needs a checked bridge.",
+      "observable": "Uniform values, squared mass and derivative energy as separate limits.",
+      "rejection": "The critical slope energy cannot converge to zero. Lowering the height by another factor of m repairs the energy limit.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/TentEnergy.lean",
+          "theorem": "NyeStack.TentEnergy.bound"
+        },
+        {
+          "path": "skills/engineering-mode/references/TentEnergy.lean",
+          "theorem": "NyeStack.TentEnergy.uniform"
+        },
+        {
+          "path": "skills/engineering-mode/references/TentEnergy.lean",
+          "theorem": "NyeStack.TentEnergy.exactEnergy"
+        },
+        {
+          "path": "skills/engineering-mode/references/TentEnergy.lean",
+          "theorem": "NyeStack.TentEnergy.smaller"
+        },
+        {
+          "path": "skills/engineering-mode/references/TentEnergy.lean",
+          "theorem": "NyeStack.TentEnergy.lightMass"
+        }
+      ],
+      "requires": [
+        "piecewise-affine",
+        "exact-segment-rules",
+        "rational-coordinates"
+      ],
+      "topic": "Uniform decay with persistent derivative energy"
+    },
+    "tilted-policy": {
+      "application": {
+        "path": "skills/engineering-mode/references/LearningUse.lean",
+        "theorem": "NyeStack.LearningUse.samePolicy"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Tilt.lean",
+        "theorem": "NyeStack.Tilt.reversal"
+      },
+      "claim": "Positive weight multipliers preserve positive mass. Both expectations use the same denominator and their own weighted numerator.",
+      "direction": "equivalence",
+      "goal": "Do proxy and correctness scores refer to the same normalized policy?",
+      "guides": [
+        "study-post-training"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Tilt.lean",
+        "theorem": "NyeStack.Tilt.normalized"
+      },
+      "limit": "This is an exact law for the supplied reweighting. No actual optimizer or human preference model is inferred.",
+      "observable": "Reward and arithmetic accuracy at each declared change of weights.",
+      "rejection": "Increasing the proxy can put correctness below the original level.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Tilt.lean",
+          "theorem": "NyeStack.Tilt.weighted"
+        },
+        {
+          "path": "skills/engineering-mode/references/Tilt.lean",
+          "theorem": "NyeStack.Tilt.size"
+        },
+        {
+          "path": "skills/engineering-mode/references/Tilt.lean",
+          "theorem": "NyeStack.Tilt.preserves"
+        },
+        {
+          "path": "skills/engineering-mode/references/LearningUse.lean",
+          "theorem": "NyeStack.LearningUse.positive"
+        }
+      ],
+      "requires": [
+        "finite-prior",
+        "positive-multipliers",
+        "two-fixed-scores"
+      ],
+      "topic": "Policy reweighting and independent scoring"
+    },
+    "token-mean": {
+      "application": {
+        "path": "skills/engineering-mode/references/LearningUse.lean",
+        "theorem": "NyeStack.LearningUse.sameTokens"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Gradient.lean",
+        "theorem": "NyeStack.Gradient.reversed"
+      },
+      "claim": "A permutation of all weighted token records preserves the two signed contributions and their positive denominator. The result applies coordinate by coordinate.",
+      "direction": "equivalence",
+      "goal": "Is the weighted update independent of the distribution of tokens over ranks?",
+      "guides": [
+        "study-training-dynamics"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Gradient.lean",
+        "theorem": "NyeStack.Gradient.repartition"
+      },
+      "limit": "This proof does not account for floating point accumulation, clipping, stochastic changes or altered weights.",
+      "observable": "The global signed numerator and total token weight.",
+      "rejection": "Averaging the rank means reverses the sign on a one-token and a three-token rank. A balanced repartition hides the error.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Gradient.lean",
+          "theorem": "NyeStack.Gradient.plus"
+        },
+        {
+          "path": "skills/engineering-mode/references/Gradient.lean",
+          "theorem": "NyeStack.Gradient.combine"
+        },
+        {
+          "path": "skills/engineering-mode/references/Gradient.lean",
+          "theorem": "NyeStack.Gradient.reorder"
+        }
+      ],
+      "requires": [
+        "weighted-token-multiset",
+        "common-grid",
+        "exact-arithmetic",
+        "positive-total"
+      ],
+      "topic": "Gradient invariance under repartition"
+    }
+  },
+  "schema": "nyestack.proof-library/1"
+}
