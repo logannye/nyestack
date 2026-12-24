@@ -1,17 +1,20 @@
 {
-  "from": "a3dfe6ad75654c220644a821f777fa3a2b42328c9f2870550181673464ab7f37",
+  "from": "9421cdef4552c0fafac69fc8ee4237945d185d96e6bdeed1d3d67201e40a7f90",
   "paths": [
     ".github/workflows/formal-examples.yml",
-    ".github/workflows/skill-package.yml",
     "skills/engineering-mode/references/capabilities.json",
     "skills/engineering-mode/references/formal-targets.json",
-    "skills/engineering-mode/scripts/engine_io.py",
-    "skills/engineering-mode/scripts/engine_journal.py",
+    "skills/engineering-mode/scripts/destination.py",
     "skills/engineering-mode/scripts/engine_read.py",
-    "tests/check_engine_read.py"
+    "skills/engineering-mode/scripts/engine_use.py",
+    "skills/engineering-mode/scripts/knowledge_store.py",
+    "skills/engineering-mode/scripts/project_events.py",
+    "tests/check_engine_use.py",
+    "tests/check_project_fence.py",
+    "tests/check_publication.py"
   ],
-  "reason": "Add a read-only receiver for independently pinned formal proofs, its Lean application and replay checks, and startup checks for both clients. Keep existing targets, authority and admission policy.",
+  "reason": "Require a sealed Lean application at the project boundary. Check grant replacement, withdrawal, history conflicts and local commit recovery.",
   "successor_sha256": "7c14b314dc2131a862d74ba1c0fdd023b2cec39ef561f727931befe0fa17bbed",
-  "to": "9421cdef4552c0fafac69fc8ee4237945d185d96e6bdeed1d3d67201e40a7f90",
+  "to": "8e0b6f9fc55ad6de803d4dcbc9d1ffa76b0617a76deea069230cb352539d23f8",
   "version": 1
 }
