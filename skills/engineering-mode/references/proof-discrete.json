@@ -1,0 +1,915 @@
+{
+  "entries": {
+    "borrow-return": {
+      "application": {
+        "path": "examples/verification/discrete/AllocationUse.lean",
+        "theorem": "NyeStack.AllocationUse.drainedRead"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Lifetime.lean",
+        "theorem": "NyeStack.Lifetime.late"
+      },
+      "claim": "Admitted reads hold an active ticket and lie within the initialized prefix and capacity. Each borrowed ticket returns before release.",
+      "direction": "guard",
+      "goal": "Can a callback still read before release?",
+      "guides": [
+        "verify-memory-safety"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Lifetime.lean",
+        "theorem": "NyeStack.Lifetime.safety"
+      },
+      "limit": "One allocation with a fixed initialized prefix. External callbacks require a trace mapping.",
+      "observable": "Read extent, cancellation, returns and final release.",
+      "rejection": "Cancellation cannot justify release followed by a late read.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Lifetime.lean",
+          "theorem": "NyeStack.Lifetime.released"
+        },
+        {
+          "path": "skills/engineering-mode/references/Lifetime.lean",
+          "theorem": "NyeStack.Lifetime.returns"
+        },
+        {
+          "path": "skills/engineering-mode/references/Lifetime.lean",
+          "theorem": "NyeStack.Lifetime.drained"
+        },
+        {
+          "path": "skills/engineering-mode/references/Lifetime.lean",
+          "theorem": "NyeStack.Lifetime.canceled"
+        },
+        {
+          "path": "examples/verification/discrete/ProgramBoundary.lean",
+          "theorem": "NyeStack.ProgramBoundary.readCriterion"
+        },
+        {
+          "path": "examples/verification/discrete/ProgramBoundary.lean",
+          "theorem": "NyeStack.ProgramBoundary.zeroWidth"
+        }
+      ],
+      "requires": [
+        "initialized-prefix",
+        "unique-ticket",
+        "trace",
+        "capacity"
+      ],
+      "topic": "Lifetime through cancellation"
+    },
+    "definability": {
+      "application": {
+        "path": "examples/verification/discrete/DecisionUse.lean",
+        "theorem": "NyeStack.DecisionUse.reversed"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Definability.lean",
+        "theorem": "NyeStack.Definability.moving"
+      },
+      "claim": "Satisfaction is invariant under parameter-fixing automorphisms. A moved predicate yields a nondefinability witness.",
+      "direction": "obstruction",
+      "goal": "Can a first-order formula distinguish these states?",
+      "guides": [
+        "analyze-definability"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Definability.lean",
+        "theorem": "NyeStack.Definability.invariant"
+      },
+      "limit": "No converse from invariance to definability is assumed.",
+      "observable": "Truth of a formula with equality and universal quantification.",
+      "rejection": "A map moving a named element need not preserve truth.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Definability.lean",
+          "theorem": "NyeStack.Definability.obstruction"
+        },
+        {
+          "path": "skills/engineering-mode/references/Definability.lean",
+          "theorem": "NyeStack.Definability.separates"
+        }
+      ],
+      "requires": [
+        "relational-signature",
+        "parameters",
+        "automorphism",
+        "aligned-environments"
+      ],
+      "topic": "Automorphisms and definability"
+    },
+    "forbidden-path": {
+      "application": {
+        "path": "examples/verification/discrete/ChangeUse.lean",
+        "theorem": "NyeStack.ChangeUse.indirectCaller"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Rulebook.lean",
+        "theorem": "NyeStack.Rulebook.incomplete"
+      },
+      "claim": "With a complete graph and certified closure, a reported dependency has a path and every path is reported.",
+      "direction": "equivalence",
+      "goal": "Does a public import reach a forbidden implementation?",
+      "guides": [
+        "enforce-architecture"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Rulebook.lean",
+        "theorem": "NyeStack.Rulebook.reachability"
+      },
+      "limit": "The receiver must justify edge extraction for its own build.",
+      "observable": "Reachable endpoints, including indirect callers.",
+      "rejection": "Incomplete extraction and an incomplete closure trail both leave the decision open.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Rulebook.lean",
+          "theorem": "NyeStack.Rulebook.witness"
+        },
+        {
+          "path": "skills/engineering-mode/references/Rulebook.lean",
+          "theorem": "NyeStack.Rulebook.reexport"
+        }
+      ],
+      "requires": [
+        "roots",
+        "complete-graph",
+        "closure-trace"
+      ],
+      "topic": "Transitive dependency checks"
+    },
+    "keyset": {
+      "application": {
+        "path": "examples/verification/discrete/AllocationUse.lean",
+        "theorem": "NyeStack.AllocationUse.readback"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Ownership.lean",
+        "theorem": "NyeStack.Ownership.timestampCollision"
+      },
+      "claim": "Concatenation of certified pages recovers the snapshot exactly, preserving the sequence consumed by a reservation process.",
+      "direction": "equivalence",
+      "goal": "Do pages recover the entire fixed sequence?",
+      "guides": [
+        "engineer-databases"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Ownership.lean",
+        "theorem": "NyeStack.Ownership.pagination"
+      },
+      "limit": "Page formation and the unique final tie-breaker are premises of the adapter.",
+      "observable": "Rows in order at one fixed read point.",
+      "rejection": "A timestamp-only cursor discards a second row with the same timestamp.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Ownership.lean",
+          "theorem": "NyeStack.Ownership.twoRows"
+        },
+        {
+          "path": "skills/engineering-mode/references/Ownership.lean",
+          "theorem": "NyeStack.Ownership.fullCursor"
+        },
+        {
+          "path": "skills/engineering-mode/references/Ownership.lean",
+          "theorem": "NyeStack.Ownership.jump"
+        }
+      ],
+      "requires": [
+        "snapshot",
+        "full-order",
+        "cursor-boundary"
+      ],
+      "topic": "Keyset traversal"
+    },
+    "lint-location": {
+      "application": {
+        "path": "examples/verification/discrete/ChangeUse.lean",
+        "theorem": "NyeStack.ChangeUse.repairAt"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Rulebook.lean",
+        "theorem": "NyeStack.Rulebook.noSilentSuccess"
+      },
+      "claim": "A location appears exactly when a bare handler with that location occurs in the parsed stream.",
+      "direction": "equivalence",
+      "goal": "Which catch-all handlers require repair?",
+      "guides": [
+        "enforce-lint-rules"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Rulebook.lean",
+        "theorem": "NyeStack.Rulebook.located"
+      },
+      "limit": "Applies to the handler projection. Parsing, suppressions and other lint rules require separate checks.",
+      "observable": "Line and column for every bare handler.",
+      "rejection": "A failed parse cannot certify a clean scan. Repeated locations can represent multiple findings.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Rulebook.lean",
+          "theorem": "NyeStack.Rulebook.sourceLines"
+        }
+      ],
+      "requires": [
+        "parse-success",
+        "handler-stream",
+        "position-convention"
+      ],
+      "topic": "Handler source locations"
+    },
+    "live-bytes": {
+      "application": {
+        "path": "examples/verification/discrete/AllocationUse.lean",
+        "theorem": "NyeStack.AllocationUse.unload"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Budget.lean",
+        "theorem": "NyeStack.Budget.queueLength"
+      },
+      "claim": "Every reachable allocation list obeys the live-byte cap under the declared per-slot reservations.",
+      "direction": "bound",
+      "goal": "Is live occupancy bounded through admission and release?",
+      "guides": [
+        "design-rust-systems"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Budget.lean",
+        "theorem": "NyeStack.Budget.capLive"
+      },
+      "limit": "Account for allocator overhead and retained ownership in the reservation premise.",
+      "observable": "Sum of live bytes across slots after each step.",
+      "rejection": "Two decoded items can fit a slot limit and exceed the byte cap.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Budget.lean",
+          "theorem": "NyeStack.Budget.accounted"
+        },
+        {
+          "path": "skills/engineering-mode/references/Budget.lean",
+          "theorem": "NyeStack.Budget.limit"
+        },
+        {
+          "path": "skills/engineering-mode/references/Budget.lean",
+          "theorem": "NyeStack.Budget.released"
+        },
+        {
+          "path": "skills/engineering-mode/references/Budget.lean",
+          "theorem": "NyeStack.Budget.returnFirst"
+        }
+      ],
+      "requires": [
+        "byte-cap",
+        "held-bytes",
+        "complete-live-set"
+      ],
+      "topic": "Byte-bounded admission"
+    },
+    "materialization": {
+      "application": {
+        "path": "examples/verification/discrete/DecisionUse.lean",
+        "theorem": "NyeStack.DecisionUse.emitted"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Execution.lean",
+        "theorem": "NyeStack.Execution.compact"
+      },
+      "claim": "Step segments compose to matching terminal output with setup, simulation and complete emission charged.",
+      "direction": "bound",
+      "goal": "Does a bounded simulation deliver the answer within its full cost?",
+      "guides": [
+        "verify-model-simulations"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Execution.lean",
+        "theorem": "NyeStack.Execution.transfer"
+      },
+      "limit": "All costs are units of the stated machines. No elapsed time conclusion follows.",
+      "observable": "Decoded word and cost including every written symbol.",
+      "rejection": "A compact terminal state can cost less than the required output length.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Execution.lean",
+          "theorem": "NyeStack.Execution.iterate"
+        },
+        {
+          "path": "skills/engineering-mode/references/Execution.lean",
+          "theorem": "NyeStack.Execution.append"
+        },
+        {
+          "path": "skills/engineering-mode/references/Execution.lean",
+          "theorem": "NyeStack.Execution.costs"
+        }
+      ],
+      "requires": [
+        "simulation-relation",
+        "step-bound",
+        "terminal-agreement",
+        "paid-emission"
+      ],
+      "topic": "Simulation with output cost"
+    },
+    "multiplier": {
+      "application": {
+        "path": "examples/verification/discrete/ArithmeticUse.lean",
+        "theorem": "NyeStack.ArithmeticUse.useTerm"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Generators.lean",
+        "theorem": "NyeStack.Generators.squares"
+      },
+      "claim": "A checked identity with multipliers indexed by original generators gives vanishing at any common zero.",
+      "direction": "transport",
+      "goal": "Does a generator identity imply vanishing at every common zero?",
+      "guides": [
+        "perform-symbolic-computation"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Generators.lean",
+        "theorem": "NyeStack.Generators.transfer"
+      },
+      "limit": "The identity must be established over all assignments. This checker does not search for one.",
+      "observable": "Target evaluation under the declared scalar equality.",
+      "rejection": "Opposite signed units have equal squares but different values.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Generators.lean",
+          "theorem": "NyeStack.Generators.vanishing"
+        },
+        {
+          "path": "skills/engineering-mode/references/Generators.lean",
+          "theorem": "NyeStack.Generators.repeated"
+        },
+        {
+          "path": "skills/engineering-mode/references/Generators.lean",
+          "theorem": "NyeStack.Generators.deduced"
+        },
+        {
+          "path": "examples/verification/discrete/ArithmeticUse.lean",
+          "theorem": "NyeStack.ArithmeticUse.oneTerm"
+        }
+      ],
+      "requires": [
+        "coefficient-laws",
+        "original-equations",
+        "identity",
+        "valuation"
+      ],
+      "topic": "Polynomial multiplier certificates"
+    },
+    "mutation-credit": {
+      "application": {
+        "path": "examples/verification/discrete/ChangeUse.lean",
+        "theorem": "NyeStack.ChangeUse.exactFailure"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Rulebook.lean",
+        "theorem": "NyeStack.Rulebook.accidental"
+      },
+      "claim": "Mutant credit requires success on both accepted variants and failure of the named assertion on the mutant.",
+      "direction": "equivalence",
+      "goal": "Did the specified assertion detect a changed behavior?",
+      "guides": [
+        "test-contract"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Rulebook.lean",
+        "theorem": "NyeStack.Rulebook.detection"
+      },
+      "limit": "A harness must bind observations to actual variants.",
+      "observable": "Build and public assertion outcomes.",
+      "rejection": "Build failures, different assertion failures and broken controls earn no credit.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Rulebook.lean",
+          "theorem": "NyeStack.Rulebook.publicAssertion"
+        }
+      ],
+      "requires": [
+        "baseline",
+        "legal-alternative",
+        "assertion-id",
+        "mutant-result"
+      ],
+      "topic": "Targeted mutation testing"
+    },
+    "observation-policy": {
+      "application": {
+        "path": "examples/verification/discrete/DecisionUse.lean",
+        "theorem": "NyeStack.DecisionUse.informed"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Policies.lean",
+        "theorem": "NyeStack.Policies.hidden"
+      },
+      "claim": "The executable check passes exactly when no legal opponent history reaches a loss or an illegal policy action.",
+      "direction": "equivalence",
+      "goal": "Does this policy win against every allowed reply?",
+      "guides": [
+        "certify-game-strategies"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Policies.lean",
+        "theorem": "NyeStack.Policies.exactTest"
+      },
+      "limit": "Finite binary trees and deterministic play under the supplied views.",
+      "observable": "Terminal win and legality along each reached path.",
+      "rejection": "Separate strategies for the hidden alternatives need not give one strategy at the shared information set.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Policies.lean",
+          "theorem": "NyeStack.Policies.witness"
+        },
+        {
+          "path": "skills/engineering-mode/references/Policies.lean",
+          "theorem": "NyeStack.Policies.refute"
+        },
+        {
+          "path": "skills/engineering-mode/references/Policies.lean",
+          "theorem": "NyeStack.Policies.blocked"
+        },
+        {
+          "path": "examples/verification/discrete/DecisionUse.lean",
+          "theorem": "NyeStack.DecisionUse.blind"
+        }
+      ],
+      "requires": [
+        "information-sets",
+        "legal-actions",
+        "full-tree",
+        "policy"
+      ],
+      "topic": "Finite observation games"
+    },
+    "positive-word": {
+      "application": {
+        "path": "examples/verification/discrete/DecisionUse.lean",
+        "theorem": "NyeStack.DecisionUse.reachable"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Automata.lean",
+        "theorem": "NyeStack.Automata.emptyOnly"
+      },
+      "claim": "Reachability from a fresh source is equivalent to acceptance of a positive-length input.",
+      "direction": "equivalence",
+      "goal": "Can a nonempty word reach an accepting state?",
+      "guides": [
+        "prove-decidability-reductions"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Automata.lean",
+        "theorem": "NyeStack.Automata.reduction"
+      },
+      "limit": "A terminating graph decision also needs an effective finite presentation.",
+      "observable": "A path witness and a nonempty word.",
+      "rejection": "Starting at the old node can incorrectly accept the empty input alone.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Automata.lean",
+          "theorem": "NyeStack.Automata.extract"
+        },
+        {
+          "path": "skills/engineering-mode/references/Automata.lean",
+          "theorem": "NyeStack.Automata.realizes"
+        }
+      ],
+      "requires": [
+        "start-state",
+        "accepting-predicate",
+        "transition"
+      ],
+      "topic": "Nonempty language reachability"
+    },
+    "publication": {
+      "application": {
+        "path": "examples/verification/discrete/AllocationUse.lean",
+        "theorem": "NyeStack.AllocationUse.delivered"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Ownership.lean",
+        "theorem": "NyeStack.Ownership.relaxedStale"
+      },
+      "claim": "A release and an acquire reading it yield payload visibility under the specified coherence rule.",
+      "direction": "guard",
+      "goal": "Does each reading thread observe the published payload?",
+      "guides": [
+        "verify-atomics"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Ownership.lean",
+        "theorem": "NyeStack.Ownership.publication"
+      },
+      "limit": "One publication, two ordered accesses per participant, no reuse. A language memory model needs its own refinement.",
+      "observable": "The payload outcome per thread.",
+      "rejection": "Without the release, stale observations are consistent with this model.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Ownership.lean",
+          "theorem": "NyeStack.Ownership.readers"
+        },
+        {
+          "path": "skills/engineering-mode/references/Ownership.lean",
+          "theorem": "NyeStack.Ownership.separated"
+        },
+        {
+          "path": "examples/verification/discrete/ProgramBoundary.lean",
+          "theorem": "NyeStack.ProgramBoundary.orderCriterion"
+        },
+        {
+          "path": "examples/verification/discrete/ProgramBoundary.lean",
+          "theorem": "NyeStack.ProgramBoundary.isolated"
+        },
+        {
+          "path": "examples/verification/discrete/ProgramBoundary.lean",
+          "theorem": "NyeStack.ProgramBoundary.missingAcquire"
+        }
+      ],
+      "requires": [
+        "release",
+        "acquire",
+        "reads-from",
+        "coherence"
+      ],
+      "topic": "Single-writer publication"
+    },
+    "reservations": {
+      "application": {
+        "path": "examples/verification/discrete/AllocationUse.lean",
+        "theorem": "NyeStack.AllocationUse.grants"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Ownership.lean",
+        "theorem": "NyeStack.Ownership.lostUpdate"
+      },
+      "claim": "An admitted history agrees with the decision function and its visible charges stay within capacity.",
+      "direction": "guard",
+      "goal": "Do the externally reported grants fit a serial capacity history?",
+      "guides": [
+        "design-concurrency"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Ownership.lean",
+        "theorem": "NyeStack.Ownership.reconcile"
+      },
+      "limit": "Obtain a linearization of the real calls separately.",
+      "observable": "Ordered requests, grants and final balance.",
+      "rejection": "Two grants for the final unit cannot be justified by a stored count that advanced once.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Ownership.lean",
+          "theorem": "NyeStack.Ownership.decisions"
+        },
+        {
+          "path": "skills/engineering-mode/references/Ownership.lean",
+          "theorem": "NyeStack.Ownership.lastUnit"
+        }
+      ],
+      "requires": [
+        "serialization",
+        "requests",
+        "capacity",
+        "starting-count"
+      ],
+      "topic": "Concurrent capacity reservations"
+    },
+    "restart": {
+      "application": {
+        "path": "examples/verification/discrete/ChangeUse.lean",
+        "theorem": "NyeStack.ChangeUse.restart"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Rulebook.lean",
+        "theorem": "NyeStack.Rulebook.duplicateNotice"
+      },
+      "claim": "Revisiting the already completed prefix is harmless when the whole per-item change is idempotent.",
+      "direction": "equivalence",
+      "goal": "Does a resumed sweep have the same result as uninterrupted work?",
+      "guides": [
+        "automate-change"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Rulebook.lean",
+        "theorem": "NyeStack.Rulebook.resume"
+      },
+      "limit": "Effects omitted from the per-item state have no such guarantee.",
+      "observable": "Changed record including its notification count.",
+      "rejection": "Marking the record twice can keep the bit and duplicate a notification.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Rulebook.lean",
+          "theorem": "NyeStack.Rulebook.splitWork"
+        },
+        {
+          "path": "skills/engineering-mode/references/Rulebook.lean",
+          "theorem": "NyeStack.Rulebook.again"
+        },
+        {
+          "path": "skills/engineering-mode/references/Rulebook.lean",
+          "theorem": "NyeStack.Rulebook.notice"
+        }
+      ],
+      "requires": [
+        "fixed-targets",
+        "stable-inputs",
+        "idempotence"
+      ],
+      "topic": "Idempotent transformations"
+    },
+    "reversal": {
+      "application": {
+        "path": "examples/verification/discrete/ChangeUse.lean",
+        "theorem": "NyeStack.ChangeUse.prior"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Rulebook.lean",
+        "theorem": "NyeStack.Rulebook.unknown"
+      },
+      "claim": "Any accepted step into reversal came from capture on the correct request. A charged state cannot also be closed.",
+      "direction": "guard",
+      "goal": "Can the receiver enter a pending reversal?",
+      "guides": [
+        "model-domain"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Rulebook.lean",
+        "theorem": "NyeStack.Rulebook.settlement"
+      },
+      "limit": "The phase machine makes no claim about a payment provider or recovery from an external effect.",
+      "observable": "Next settlement phase, including the pending state.",
+      "rejection": "Unknown action codes decode to no successor.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Rulebook.lean",
+          "theorem": "NyeStack.Rulebook.pending"
+        }
+      ],
+      "requires": [
+        "prior-state",
+        "action-code",
+        "decoder"
+      ],
+      "topic": "Settlement transitions"
+    },
+    "shard-order": {
+      "application": {
+        "path": "examples/verification/discrete/DecisionUse.lean",
+        "theorem": "NyeStack.DecisionUse.twoBest"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Truncation.lean",
+        "theorem": "NyeStack.Truncation.lostTie"
+      },
+      "claim": "Every shard has exactly its retained prefix in the merged sequence and the global prefix is unchanged for all k.",
+      "direction": "equivalence",
+      "goal": "Does reranking local winners reproduce global top k?",
+      "guides": [
+        "design-algorithms"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Truncation.lean",
+        "theorem": "NyeStack.Truncation.preserve"
+      },
+      "limit": "An adapter must verify disjoint ownership, common rank order and completeness of the snapshot.",
+      "observable": "Positions in a shared ranking, including ties.",
+      "rejection": "Truncating tied records in reverse arrival order can lose the preferred identifier.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Truncation.lean",
+          "theorem": "NyeStack.Truncation.exactLocal"
+        },
+        {
+          "path": "skills/engineering-mode/references/Truncation.lean",
+          "theorem": "NyeStack.Truncation.distributed"
+        }
+      ],
+      "requires": [
+        "ordered-snapshot",
+        "one-owner",
+        "final-tie-break"
+      ],
+      "topic": "Distributed selection"
+    },
+    "shortest-reset": {
+      "application": {
+        "path": "examples/verification/discrete/DecisionUse.lean",
+        "theorem": "NyeStack.DecisionUse.synchronize"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Automata.lean",
+        "theorem": "NyeStack.Automata.separateBudgets"
+      },
+      "claim": "A common reset and a closed separating invariant for every shorter image certify optimality.",
+      "direction": "bound",
+      "goal": "Is one proposed synchronizing word shortest?",
+      "guides": [
+        "analyze-automata-and-words"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Automata.lean",
+        "theorem": "NyeStack.Automata.optimum"
+      },
+      "limit": "The invariant is a supplied lower certificate. There is no general quadratic bound here.",
+      "observable": "Every starting state under one shared sequence.",
+      "rejection": "A separate letter for each pair need not reset the whole machine in one step.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Automata.lean",
+          "theorem": "NyeStack.Automata.pairs"
+        },
+        {
+          "path": "skills/engineering-mode/references/Automata.lean",
+          "theorem": "NyeStack.Automata.shortestExample"
+        },
+        {
+          "path": "skills/engineering-mode/references/Automata.lean",
+          "theorem": "NyeStack.Automata.follows"
+        }
+      ],
+      "requires": [
+        "total-transition",
+        "word",
+        "separating-invariant"
+      ],
+      "topic": "Shortest common reset"
+    },
+    "three-products": {
+      "application": {
+        "path": "examples/verification/discrete/ArithmeticUse.lean",
+        "theorem": "NyeStack.ArithmeticUse.overlapTerm"
+      },
+      "challenge": {
+        "path": "examples/verification/discrete/ArithmeticUse.lean",
+        "theorem": "NyeStack.ArithmeticUse.overwrite"
+      },
+      "claim": "Padded splitting, cross-term recovery and overlapping shifted sums agree with convolution for every depth and index.",
+      "direction": "equivalence",
+      "goal": "Do three recursive products preserve every output coefficient?",
+      "guides": [
+        "verify-algebraic-algorithms"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Convolution.lean",
+        "theorem": "NyeStack.Convolution.correct"
+      },
+      "limit": "Use zero extension for finite arrays. A cost bound or native implementation needs another theorem.",
+      "observable": "The coefficient at each natural index under the specified equivalence.",
+      "rejection": "Overwriting the middle at index two gives two where the correct result is three.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Convolution.lean",
+          "theorem": "NyeStack.Convolution.padded"
+        },
+        {
+          "path": "skills/engineering-mode/references/Convolution.lean",
+          "theorem": "NyeStack.Convolution.overlap"
+        },
+        {
+          "path": "skills/engineering-mode/references/Convolution.lean",
+          "theorem": "NyeStack.Convolution.middle"
+        },
+        {
+          "path": "skills/engineering-mode/references/Convolution.lean",
+          "theorem": "NyeStack.Convolution.recombine"
+        },
+        {
+          "path": "skills/engineering-mode/references/Convolution.lean",
+          "theorem": "NyeStack.Convolution.cross"
+        },
+        {
+          "path": "skills/engineering-mode/references/Convolution.lean",
+          "theorem": "NyeStack.Convolution.congrConv"
+        }
+      ],
+      "requires": [
+        "scalar-equivalence",
+        "addition",
+        "multiplication",
+        "cancellation",
+        "coefficients"
+      ],
+      "topic": "Recursive polynomial convolution"
+    },
+    "trace-reduction": {
+      "application": {
+        "path": "examples/verification/discrete/AllocationUse.lean",
+        "theorem": "NyeStack.AllocationUse.reduced"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Ownership.lean",
+        "theorem": "NyeStack.Ownership.absent"
+      },
+      "claim": "A successful public check characterizes enabled execution to a state reporting that exact issue.",
+      "direction": "guard",
+      "goal": "Can a shorter trace reproduce the same issue?",
+      "guides": [
+        "test-stateful-features"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Ownership.lean",
+        "theorem": "NyeStack.Ownership.reduction"
+      },
+      "limit": "This checks a proposed reduction without claiming shortest length.",
+      "observable": "Terminal issue and each action prerequisite.",
+      "rejection": "Removing creation or changing the issue identifier invalidates a witness.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Ownership.lean",
+          "theorem": "NyeStack.Ownership.replay"
+        },
+        {
+          "path": "skills/engineering-mode/references/Ownership.lean",
+          "theorem": "NyeStack.Ownership.smaller"
+        }
+      ],
+      "requires": [
+        "step-function",
+        "issue-id",
+        "initial-state"
+      ],
+      "topic": "Stateful counterexample reduction"
+    },
+    "unilateral": {
+      "application": {
+        "path": "examples/verification/discrete/DecisionUse.lean",
+        "theorem": "NyeStack.DecisionUse.deviation"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Deviations.lean",
+        "theorem": "NyeStack.Deviations.omitted"
+      },
+      "claim": "On a covering roster, no witness is equivalent to the gain bound on every legal unilateral replacement.",
+      "direction": "bound",
+      "goal": "Can any player improve beyond the stated tolerance?",
+      "guides": [
+        "analyze-strategic-interactions"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Deviations.lean",
+        "theorem": "NyeStack.Deviations.complete"
+      },
+      "limit": "A deterministic payoff model and pure deviations are fixed in the contract.",
+      "observable": "Payoff recomputed on the replacement profile.",
+      "rejection": "A truncated roster can conceal an available profitable exit.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Deviations.lean",
+          "theorem": "NyeStack.Deviations.one"
+        },
+        {
+          "path": "skills/engineering-mode/references/Deviations.lean",
+          "theorem": "NyeStack.Deviations.found"
+        },
+        {
+          "path": "skills/engineering-mode/references/Deviations.lean",
+          "theorem": "NyeStack.Deviations.tolerance"
+        },
+        {
+          "path": "skills/engineering-mode/references/Deviations.lean",
+          "theorem": "NyeStack.Deviations.profitable"
+        }
+      ],
+      "requires": [
+        "fixed-game",
+        "profile",
+        "tolerance",
+        "deviation-coverage"
+      ],
+      "topic": "Bounded unilateral gains"
+    },
+    "vector-tail": {
+      "application": {
+        "path": "examples/verification/discrete/AllocationUse.lean",
+        "theorem": "NyeStack.AllocationUse.addresses"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/VectorTail.lean",
+        "theorem": "NyeStack.VectorTail.finalBlock"
+      },
+      "claim": "For positive width each valid index has a unique block and lane. Enabled lanes stay inside the output.",
+      "direction": "equivalence",
+      "goal": "Does every in-range element have exactly one writer?",
+      "guides": [
+        "optimize-kernels"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/VectorTail.lean",
+        "theorem": "NyeStack.VectorTail.once"
+      },
+      "limit": "Machine overflow, aliasing and the implementation of the guard remain receiver duties.",
+      "observable": "Block, lane and exact address.",
+      "rejection": "A lane inside a final partial vector can lie past the last output.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/VectorTail.lean",
+          "theorem": "NyeStack.VectorTail.guard"
+        },
+        {
+          "path": "skills/engineering-mode/references/VectorTail.lean",
+          "theorem": "NyeStack.VectorTail.unique"
+        }
+      ],
+      "requires": [
+        "positive-width",
+        "mathematical-index",
+        "arithmetic-refinement"
+      ],
+      "topic": "Exact lane ownership"
+    }
+  },
+  "schema": "nyestack.proof-library/1"
+}
