@@ -38,6 +38,8 @@ The second command reads a full guide even when the client omits it from the ini
 
 For a formal answer from the Epistemic Engine, use the [read-only receiver](references/engine-read.md). Check the active provider and obtain the exact receiver request, approved theory and checkpoint independently of the proposal. Reopen a read after any change of support or authority. Only compose at the checked type under its formal assumptions. Measurements, experiments and search scores cannot discharge this obligation.
 
+For an authorized local artifact that consumes a journal answer, [check the project application](references/engine-use.md). Pin the exact selection and complete shadow receipt. Before retrying a write, reconcile its original operation at the current tip. Revalidate on every use. A changed selection needs a fresh grant.
+
 | Observed circumstance | Required route and result |
 |---|---|
 | Any System One implementation, including a Jev wrapper or a non-decision model | Start with `build-with-system-one` and `verify-contracts`. Confirm the capabilities and require every applicable specialist in the [entry guide](../build-with-system-one/SKILL.md). Run the planner even for one decision and again after tracing a new consumer. |

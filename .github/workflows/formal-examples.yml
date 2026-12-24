@@ -6,6 +6,13 @@ on:
     paths:
       - 'tests/check_target_controls.py'
       - 'tests/check_engine_read.py'
+      - 'tests/check_engine_use.py'
+      - 'tests/check_project_fence.py'
+      - 'skills/engineering-mode/scripts/adopt.py'
+      - 'skills/engineering-mode/scripts/destination.py'
+      - 'skills/engineering-mode/scripts/session_store.py'
+      - 'skills/engineering-mode/scripts/project_inventory.py'
+      - 'skills/engineering-mode/scripts/outputs.py'
       - 'skills/engineering-mode/scripts/engine_*.py'
       - 'tests/check_evidence_reuse.py'
       - 'tests/check_math_consumer.py'
@@ -134,6 +141,9 @@ jobs:
             if git diff --quiet --no-ext-diff --no-renames "$BASE_SHA" "$GITHUB_SHA" -- \
                 '*.lean' '*.cfg' '*.tla' tests/check_target_controls.py skills/engineering-mode/scripts/formal.py \
                 tests/check_engine_read.py 'skills/engineering-mode/scripts/engine_*.py' \
+                tests/check_engine_use.py tests/check_project_fence.py skills/engineering-mode/scripts/adopt.py \
+                skills/engineering-mode/scripts/destination.py skills/engineering-mode/scripts/session_store.py \
+                skills/engineering-mode/scripts/project_inventory.py skills/engineering-mode/scripts/outputs.py \
                 examples/verification/assurance examples/verification/capability \
                 skills/engineering-mode/scripts/assurance.py skills/engineering-mode/references/assurance.json \
                 tests/check_publication.py skills/engineering-mode/scripts/project_events.py \
@@ -230,6 +240,14 @@ jobs:
           python3 -B tests/check_physics_limits.py --lean "$lean"
           python3 -IB tests/check_target_controls.py --lean "$lean"
           python3 -IB tests/check_engine_read.py --lean "$lean"
+          python3 -IB tests/check_engine_use.py --lean "$lean" &
+          application_pid=$!
+          python3 -IB tests/check_project_fence.py --lean "$lean" &
+          recovery_pid=$!
+          failed=0
+          wait "$application_pid" || failed=1
+          wait "$recovery_pid" || failed=1
+          test "$failed" = 0
           python3 -IB examples/verification/assurance/check.py --lean "$lean"
           python3 -IB tests/check_evidence_reuse.py --lean "$lean"
           python3 -IB tests/check_math_consumer.py --lean "$lean"

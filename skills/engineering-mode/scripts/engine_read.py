@@ -273,7 +273,7 @@ end NyeStack.LocalRead
     return ("import EngineTrace\n" + source + extra).encode(), output.encode()
 
 
-def journal(args, files, policy, intent, replay, status):
+def journal(args, files, policy, intent, replay, status, consumer=None):
     exact(intent, "external request question goal yes version origin needs", "intent")
     for field in ("question", "goal"):
         pin(intent[field], "intent." + field)
@@ -299,12 +299,15 @@ def journal(args, files, policy, intent, replay, status):
     replay.check("EngineRead", core, b"")
     replay.check("EngineTrace", trace, b"")
     certificate = replay.check("Checked", source, output)
-    return dict(kind="lean-proposition", goal=intent["goal"], affirmative=r["yes"],
-                derivation=key(r), premises=key(r["needs"]), journal=sha(raw),
-                application=certificate, toolchain=toolchain, verifier=key([sha(core), sha(trace)]), axioms=[])
+    evidence = dict(kind="lean-proposition", goal=intent["goal"], affirmative=r["yes"],
+                    derivation=key(r), premises=key(r["needs"]), journal=sha(raw),
+                    application=certificate, toolchain=toolchain, verifier=key([sha(core), sha(trace)]), axioms=[])
+    if consumer is not None:
+        evidence["destination"] = consumer.check(replay, files, policy, intent)
+    return evidence
 
 
-def read(args, attempt):
+def read(args, attempt, *, consumer=None):
     status = provider(SKILLS)
     attempt.update(provider=status["provider"], location=status["location"])
     files = Inputs()
@@ -321,8 +324,9 @@ def read(args, attempt):
     with TemporaryDirectory(prefix="nyestack-read-", dir=scratch) as tmp:
         replay = Replay(Path(tmp).resolve(), args.lean if policy["codec"] == JOURNAL else None)
         if policy["codec"] == JOURNAL:
-            evidence = journal(args, files, policy, intent, replay, status)
+            evidence = journal(args, files, policy, intent, replay, status, consumer)
         else:
+            require(consumer is None, "codec", "Use an interpreted proof for project application.")
             evidence = frames(args, files, policy, intent, replay)
         files.recheck()
         require(provider(SKILLS) == status, "provider", "The installation changed. Reopen the decision.")

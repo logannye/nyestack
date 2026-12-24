@@ -73,9 +73,13 @@ The [read-only integration](skills/engineering-mode/references/engine-read.md) c
 python3 -IB skills/engineering-mode/scripts/engine_read.py describe
 LEAN_BIN="$(ELAN_TOOLCHAIN=leanprover/lean4:v4.29.1 elan which lean)"
 python3 -IB tests/check_engine_read.py --lean "$LEAN_BIN"
+python3 -IB tests/check_engine_use.py --lean "$LEAN_BIN"
+python3 -IB tests/check_project_fence.py --lean "$LEAN_BIN"
 ```
 
-The public exercise uses a small arithmetic theory. The [reader laws](skills/engineering-mode/references/EngineRead.lean) and [typed application](examples/verification/engine/ReadCapability.lean) connect a checked answer to a downstream capability. The receiver must still choose the theory, read authority, checkpoint and interpretation. The integration has no publication or execution authority over a project.
+The public exercises use a small arithmetic theory. The [reader laws](skills/engineering-mode/references/EngineRead.lean) and [typed application](examples/verification/engine/ReadCapability.lean) connect a checked answer to a downstream capability. The receiver chooses the theory, read authority, checkpoint and interpretation.
+
+A [project controller](skills/engineering-mode/references/engine-use.md) can separately approve one local artifact registration. It seals the exact proof application, checks the current worker assignment and replays the receipt on read. If a reply is lost, look up the original operation. A correction requires a fresh application. The [Lean model](skills/engineering-mode/references/ProjectUse.lean) proves preservation of committed results. The interruption tests cover the SQLite adapter under the stated host assumptions.
 
 The [Phase 0 clients](examples/verification/assurance/Interop.md) reconstruct applications over an explicit context, import dependent arguments, check a proof against a selected ledger history and return the resulting proof bytes. [Replay the exchange](examples/verification/assurance/README.md#engine-replay) locally with the matching release and Lean 4.37.1. The [earlier clients](examples/verification/capability/README.md#replay) remain available for their original source snapshots.
 

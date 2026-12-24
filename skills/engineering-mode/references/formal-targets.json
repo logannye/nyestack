@@ -13175,6 +13175,46 @@
         }
       }
     },
+    "examples/verification/engine/Continuation.lean": {
+      "exports": {
+        "Continuation.Result": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "604f6c178aed3d196834b3a5d6fbd371a13f8c7cb24db0a620571159498143c7"
+        },
+        "Continuation.recover": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "b5ba8e3285676366ce9d108402b718ab79c51d75c31fa16f537d417588e68063"
+        },
+        "Continuation.transfer": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "ec79cf068e39b96d0d519a49f7437bcd6019afae72fff85b3529cb9f86c2fb17"
+        }
+      },
+      "imports": {}
+    },
+    "examples/verification/engine/Endpoint.lean": {
+      "exports": {
+        "Endpoint.Input": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "f0576b681c44d0427419d6a7f865a288ad8b6486474ba8dfcb99741b9a254274"
+        },
+        "Endpoint.Result": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "fbca4c574c399871e5be17e30098cc1feb62730a32327a47a5e77db4d181ca0d"
+        },
+        "Endpoint.transfer": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "21243590715211d1505162e0dda96ddb4545672407f781b106d97cf872b75507"
+        }
+      },
+      "imports": {}
+    },
     "examples/verification/engine/ReadCapability.lean": {
       "exports": {
         "NyeStack.ReadCapability.accepted": {
@@ -16323,6 +16363,730 @@
         "EngineRead": {
           "path": "skills/engineering-mode/references/EngineRead.lean",
           "sha256": "f1ae7a572a58395888fa8ede6a01cae6e8d1477af7fd5d496fb04e338578bc61"
+        }
+      }
+    },
+    "skills/engineering-mode/references/ProjectUse.lean": {
+      "exports": {
+        "NyeStack.ProjectUse.Binding": {
+          "axioms": [],
+          "kind": "inductive",
+          "shape": "b3d9b0d643c3ca6d7f52fb563e1c0c6f3958c249a2389e2656a762c805fb3649"
+        },
+        "NyeStack.ProjectUse.Binding._sizeOf_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "33cb93189f2da035acfe7e1e13567a56975b8d76701a7fc0856676624d346b79"
+        },
+        "NyeStack.ProjectUse.Binding._sizeOf_inst": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "f5b4ce5c9d7b9de24e5fab575164a06748abbeb7028be006eadad8d8e9cbbe43"
+        },
+        "NyeStack.ProjectUse.Binding.artifact": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "d73a47cde32614d630ce73cbba046102d9a8bbada00d4e583237f7f294042ff0"
+        },
+        "NyeStack.ProjectUse.Binding.casesOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "afa646a88b505b44a027e20eecf47606308b5b79be3b074b864afc9ddb0435f2"
+        },
+        "NyeStack.ProjectUse.Binding.chosen": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "c57e2447a0b6d5960acf738d3cb521b985dee449f9c9790bbee2cadf6cb90893"
+        },
+        "NyeStack.ProjectUse.Binding.ctorIdx": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "07b4886cc55c8b5b56e346b0e87a9fffd01cfae73a47e9cf5c6d1a16c5a9a78a"
+        },
+        "NyeStack.ProjectUse.Binding.evidence": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "54a48a6c79ed4b37c2f7d6dc12fbae76029e93fcef5e91fe55c0aee6ada4626a"
+        },
+        "NyeStack.ProjectUse.Binding.interpretation": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "082bf7e8bd82b031acbf7dddcd8f09379c557af17ddff20f4ac36d15a2b6917f"
+        },
+        "NyeStack.ProjectUse.Binding.mk": {
+          "axioms": [],
+          "kind": "constructor",
+          "shape": "2d0bef538867e260876f93f1a75918a7c50426c09c689daba45d42c1cfd4460f"
+        },
+        "NyeStack.ProjectUse.Binding.mk._flat_ctor": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "135c1280a565ebef4beffc196054c3faf42812aff9f4f270594f1c8f6c7fa83c"
+        },
+        "NyeStack.ProjectUse.Binding.mk.noConfusion": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "7b9977acd5066887e15694f34500800a1e4ce563508b6009fbcc71291c469143"
+        },
+        "NyeStack.ProjectUse.Binding.mk.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "8873577b75c1edb5a02acc4ca0db834c116b33fa4a0afd56c77fa9df6f151e40"
+        },
+        "NyeStack.ProjectUse.Binding.noConfusion": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "7d276cf846c4e39cdffbda8c5625ec9130f97191540ed0df3a9cd5ec0b88fee5"
+        },
+        "NyeStack.ProjectUse.Binding.noConfusionType": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "bc97283a258a1650076c9519311f6b51e937f99e9cd51862e0827980aee0f016"
+        },
+        "NyeStack.ProjectUse.Binding.policy": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "c61d6df0efa2a8cb123349eaffd695d23c6af3617c6375d134ead82f140b4a91"
+        },
+        "NyeStack.ProjectUse.Binding.rec": {
+          "axioms": [],
+          "kind": "recursor",
+          "shape": "098e6768b4823cbbc173771538de55d186c9dd9098157799d26c7637b6b7781b"
+        },
+        "NyeStack.ProjectUse.Binding.recOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "c04983c9fbbab4df0793966bd5942a1cbf47c224bdbdd996bfd84fc4c6696630"
+        },
+        "NyeStack.ProjectUse.Context": {
+          "axioms": [],
+          "kind": "inductive",
+          "shape": "b3d9b0d643c3ca6d7f52fb563e1c0c6f3958c249a2389e2656a762c805fb3649"
+        },
+        "NyeStack.ProjectUse.Context._sizeOf_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "d776d2c21a33c6d15aff88293e7aa40de25c4bda425db2e715a7b20901eeae3f"
+        },
+        "NyeStack.ProjectUse.Context._sizeOf_inst": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "d1dea5f64c2dd5a88958c05ac1d6e554cec044437f3b6dc392bf49269e46204e"
+        },
+        "NyeStack.ProjectUse.Context.active": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "5a9027dd855334e8bf4806150c8720ea79ad2216e98a949410c63911dabb10d7"
+        },
+        "NyeStack.ProjectUse.Context.available": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "34b5171c11a7e45f1381bb06c61531c4e574fbdfd5987ce1408a4c49825a0ada"
+        },
+        "NyeStack.ProjectUse.Context.casesOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "d1130a749d64652ca688f148c15087d6be2c87ec296f263ab4d980109f5c6523"
+        },
+        "NyeStack.ProjectUse.Context.ctorIdx": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "0e2085e789679c9e31c054509fdccf634be7bede666aeeadb92cdc3704e79cce"
+        },
+        "NyeStack.ProjectUse.Context.enabled": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "085bab60abbdd13f048d25f5f9722b26324a388854002623caec30b6a3c251e7"
+        },
+        "NyeStack.ProjectUse.Context.mk": {
+          "axioms": [],
+          "kind": "constructor",
+          "shape": "308aff28045306bdb41de422863664fca6e09723c18af8cc2a4d96373d30eae8"
+        },
+        "NyeStack.ProjectUse.Context.mk._flat_ctor": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "91cb1dbf8bb123fd6de84f455aad4ddc6721378639cc3946cb837891ebb8b89e"
+        },
+        "NyeStack.ProjectUse.Context.mk.noConfusion": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "2675d355b03b78743982c56ef3503081754a1901a92f94568ad550fa91f1635a"
+        },
+        "NyeStack.ProjectUse.Context.mk.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "ffef2b0074bc7d1b914861cf8ea350bd64c1479904c280a63d32a85f5872f891"
+        },
+        "NyeStack.ProjectUse.Context.noConfusion": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "b54e258dba4804fea361fbbdc7b4ddf91c97eb0ed71a4bad868d69d0f7e53622"
+        },
+        "NyeStack.ProjectUse.Context.noConfusionType": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "37653d705005e37a74314853a437f8740fc54a6051bd59ce55532bd060300706"
+        },
+        "NyeStack.ProjectUse.Context.occupied": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "58250201dcd43a6d4c691811b4b3b8f64531c3eda715a62428f1a71b3d2c63bd"
+        },
+        "NyeStack.ProjectUse.Context.rec": {
+          "axioms": [],
+          "kind": "recursor",
+          "shape": "1b81e33df5c3dc0772e358ff219c88a1f3ef39fccc7b2aaaecd0a301a5f240b3"
+        },
+        "NyeStack.ProjectUse.Context.recOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "89f7d98e1ff7aadb2b8932145dc333ce18b1786e5d4ca6744e53d267ccd25c06"
+        },
+        "NyeStack.ProjectUse.Context.requested": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "922aa61d20ea34aa2db22d53a66d21dec962cc9911af5c9935431adcdb3eb355"
+        },
+        "NyeStack.ProjectUse.Context.state": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "743df899805611425478a7bb6abf4d9f72b8437dd2081f3cb54c504013360cdf"
+        },
+        "NyeStack.ProjectUse.Grant": {
+          "axioms": [],
+          "kind": "inductive",
+          "shape": "b3d9b0d643c3ca6d7f52fb563e1c0c6f3958c249a2389e2656a762c805fb3649"
+        },
+        "NyeStack.ProjectUse.Grant._sizeOf_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "02f2f4755ccad6fe368006348f194dce5ecd9733780695b8c5e1684362e8c56b"
+        },
+        "NyeStack.ProjectUse.Grant._sizeOf_inst": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "0816eea3269edda44407a2dfff9c5f8901b5938eaed736a8f0a55d7c5d9af562"
+        },
+        "NyeStack.ProjectUse.Grant.attempt": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "9b680df9385d5af7569fe30c53994c98270fc70f1f8ac1fe6e2f33fae59cdf79"
+        },
+        "NyeStack.ProjectUse.Grant.casesOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "8a7aa1d10753a1fee70c70df583180d5423ca21ae3f25e08b5b6d03ade4a1272"
+        },
+        "NyeStack.ProjectUse.Grant.ctorIdx": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "bc8a6a2a890c77d37d7681b664e6cb1745c428e40f4a2a287eb7b5560c0a6774"
+        },
+        "NyeStack.ProjectUse.Grant.destination": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "b478d7fec7111ce28d72ec2deb3ad7c8a06ff21ed150e75c8aa6779f96fd2821"
+        },
+        "NyeStack.ProjectUse.Grant.generation": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "df813dd1a12db67e1a1e2c6566be9962d36accaf6e46f0f10be4d3e3a410fdc5"
+        },
+        "NyeStack.ProjectUse.Grant.lease": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "4b9946aa8a1cb8a7f92516d6918b22eca22a33718a0810c4be505e26fba4945d"
+        },
+        "NyeStack.ProjectUse.Grant.mk": {
+          "axioms": [],
+          "kind": "constructor",
+          "shape": "e4755a24e771fbb28af9d8b85e1cfc9f729e2b4c62b1c59c0822004261a781db"
+        },
+        "NyeStack.ProjectUse.Grant.mk._flat_ctor": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "522568c6a8f854b6e2b5bcd40c31eafa5753f1682ae7739a66cb5f0054ef1a3f"
+        },
+        "NyeStack.ProjectUse.Grant.mk.noConfusion": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "36609128f72b767dfbe9e4c1e5226c9ac9e00df2aac2faa3b4d12328f2a0a3b0"
+        },
+        "NyeStack.ProjectUse.Grant.mk.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "1c26a352eb8a8d208e94f6027129a251c6aa73019f3d4196e6598fb340ca647c"
+        },
+        "NyeStack.ProjectUse.Grant.noConfusion": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "37cd3fa50e65365a44fce31088018d3670f50149fadca3e8fea1d7cca4a97d0c"
+        },
+        "NyeStack.ProjectUse.Grant.noConfusionType": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "6b5b1c732fd9f92fb5cb446f33ff3652db44bd7ec120388e8e6054eb799b7fce"
+        },
+        "NyeStack.ProjectUse.Grant.plan": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "1b15e700b8bc6ea5a649b3402ba94061611c817cb178ae78b267814cee25144f"
+        },
+        "NyeStack.ProjectUse.Grant.rec": {
+          "axioms": [],
+          "kind": "recursor",
+          "shape": "c1c1d90d99f6273f0c986d27d723572299099bf19e1cd37c13b9ffba671f4bad"
+        },
+        "NyeStack.ProjectUse.Grant.recOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "e2c86f14beb77898cd2843b596dbeb0a3e4f37f52f29d9ed6ec8b2cb55b1b830"
+        },
+        "NyeStack.ProjectUse.Grant.worker": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "6a1827334112e7f13554794f45049affee39f66fd278a3dfe115bead3efbee54"
+        },
+        "NyeStack.ProjectUse.Intent": {
+          "axioms": [],
+          "kind": "inductive",
+          "shape": "b3d9b0d643c3ca6d7f52fb563e1c0c6f3958c249a2389e2656a762c805fb3649"
+        },
+        "NyeStack.ProjectUse.Intent._sizeOf_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "58bb293f528b4cfd9a0c95faf924ee0d6c0084ea4c9aa8406509f826cc364aac"
+        },
+        "NyeStack.ProjectUse.Intent._sizeOf_inst": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "893c369bea422d82a70a971cdd5765c76e2fded7bb7aafa9d5d255ae86850567"
+        },
+        "NyeStack.ProjectUse.Intent.binding": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "29c7155b6b061d42cd12e825b8c9710cae39912226aabaa90bac25e1811e89e9"
+        },
+        "NyeStack.ProjectUse.Intent.casesOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "50ec96386bbc77633b6b42b25ed31cc0d7d41553d5bd11545b0cf75c20e8a430"
+        },
+        "NyeStack.ProjectUse.Intent.ctorIdx": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "9e86addd7949f6b47811034af1a87550a1714f9daef30f552bae032e9bed5fe7"
+        },
+        "NyeStack.ProjectUse.Intent.grant": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "1a9a9b17baf23320335e1b5b0b3877202628f4d149acf837d7d762b5d3b22a3e"
+        },
+        "NyeStack.ProjectUse.Intent.mk": {
+          "axioms": [],
+          "kind": "constructor",
+          "shape": "228995201f65c3f893270ed038dd6c9cde53035964cd0ca961a00d944e38ad64"
+        },
+        "NyeStack.ProjectUse.Intent.mk._flat_ctor": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "2d6ccd90e2764577e32c28ecc174bebb94f779afe3cfc44921e4a33413c04102"
+        },
+        "NyeStack.ProjectUse.Intent.mk.noConfusion": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "eeb031a474ce9380e7a88a72177a14a4c3557363eb3621cfc2709a6dfce78ba6"
+        },
+        "NyeStack.ProjectUse.Intent.mk.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "c640ca01c5ae34f968e7b5ac913005eaf6cb2f445f4be95d83ddb653bc86a876"
+        },
+        "NyeStack.ProjectUse.Intent.noConfusion": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "e1e3d3ebc927a466bfe4718a0b14b0bed547274afc6985b2dc6f40d0f67311d4"
+        },
+        "NyeStack.ProjectUse.Intent.noConfusionType": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "125b65d69ec4fbf3b21438189067a1946a06ab951e787b7ca52e6dce829d0f95"
+        },
+        "NyeStack.ProjectUse.Intent.operation": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "3b3edfaf46b2944f0bbcd6f0d3c3384beb9fc48ccff0f1ceb20ae1dc6c333f7f"
+        },
+        "NyeStack.ProjectUse.Intent.rec": {
+          "axioms": [],
+          "kind": "recursor",
+          "shape": "29ad9aa90b61d9f09417d27981b5f6c0097a4b1a655d4c0e551493079413b90f"
+        },
+        "NyeStack.ProjectUse.Intent.recOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "78003730c7a9d74e737d33cd217ca5523294a89fd1f7114266ec5a3c0da64539"
+        },
+        "NyeStack.ProjectUse.Log": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "2dba23e56478e8f179b2ee7517313302225500793b46b2d365dd3b817c4808e2"
+        },
+        "NyeStack.ProjectUse.Permitted": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "ece746a80b4096640549aefdb2d7e8a4e90518068f332161755784ba515ee5de"
+        },
+        "NyeStack.ProjectUse.Result": {
+          "axioms": [],
+          "kind": "inductive",
+          "shape": "b3d9b0d643c3ca6d7f52fb563e1c0c6f3958c249a2389e2656a762c805fb3649"
+        },
+        "NyeStack.ProjectUse.Result._sizeOf_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "e4e8df97e9a54ec7f22612c1eece3eb36e002dc59f8e6c8fca5f94c53b7a00d8"
+        },
+        "NyeStack.ProjectUse.Result._sizeOf_inst": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "c0d97adfd4ff52db5269f9793cb739f26367e7cd55055d6cb5ac16cf3030f004"
+        },
+        "NyeStack.ProjectUse.Result.casesOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "1e1fed1e822528b939284bba313ab688dfec3ac33f64d2f5dd9971aa78d35cfd"
+        },
+        "NyeStack.ProjectUse.Result.committed": {
+          "axioms": [],
+          "kind": "constructor",
+          "shape": "abf25968fdb6a05066cc12fdc431136b1aa121339f66b91d2287bc7991b1ece0"
+        },
+        "NyeStack.ProjectUse.Result.committed.elim": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "c2bccd945f12869e1be875e1d6a626ab8d9f30db6136c646265845c551423eb0"
+        },
+        "NyeStack.ProjectUse.Result.committed.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "756d90fd628cbb1aff6faafb8c65e2e06492daea22ef0a8d50857038ffcc0665"
+        },
+        "NyeStack.ProjectUse.Result.conflict": {
+          "axioms": [],
+          "kind": "constructor",
+          "shape": "abf25968fdb6a05066cc12fdc431136b1aa121339f66b91d2287bc7991b1ece0"
+        },
+        "NyeStack.ProjectUse.Result.conflict.elim": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "d44f1e730aa4b46e38b1373185c6dd32b0ac411adb6d2be860fec7bbdf197e8c"
+        },
+        "NyeStack.ProjectUse.Result.conflict.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "7f440bae884e14774522de16dd74cd1c9e6c4ec6a91dfd240529094c88ded96b"
+        },
+        "NyeStack.ProjectUse.Result.ctorElim": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "d23ea4387212eabb5cf9bf30d2b6673d1dbb35dfce5cee686dbcce3a014742a8"
+        },
+        "NyeStack.ProjectUse.Result.ctorElimType": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "2856789d0950f31ba990823778387b8c75bc25d17bad5b561ec8b139c3881004"
+        },
+        "NyeStack.ProjectUse.Result.ctorIdx": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "df612f113a8546444c7bb876844ea031a22a9b8172cad64fb8506e453d57293e"
+        },
+        "NyeStack.ProjectUse.Result.known": {
+          "axioms": [],
+          "kind": "constructor",
+          "shape": "abf25968fdb6a05066cc12fdc431136b1aa121339f66b91d2287bc7991b1ece0"
+        },
+        "NyeStack.ProjectUse.Result.known.elim": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "10926c8fda615753849b05878afbd7062edbe628983a58a489e2db848affd47d"
+        },
+        "NyeStack.ProjectUse.Result.known.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "7a98b2940a5f77e310ce888edd7abf3c3e665db36fc8f12ac64807c8bdbd141a"
+        },
+        "NyeStack.ProjectUse.Result.noConfusion": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "7bdbf3a3150832d9c377d5cdcec725eb8818e53b35a5ded0abaa111dd520a9c2"
+        },
+        "NyeStack.ProjectUse.Result.noConfusionType": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "9476e6d08d3aed5daf679dc3c7b0e1b57aa4b856b6775d06ff2655faedee4be4"
+        },
+        "NyeStack.ProjectUse.Result.ofNat": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "e89d633a44e08c134d41f31dfa3672bf703b24bcefa1a273b82b7f04a2cf8e96"
+        },
+        "NyeStack.ProjectUse.Result.ofNat_ctorIdx": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "484f4cc4b50fa61705322408e14ad97bcbe1ec27f67ac539628a77f8aa9c177f"
+        },
+        "NyeStack.ProjectUse.Result.rec": {
+          "axioms": [],
+          "kind": "recursor",
+          "shape": "e721d989e2b2405a0dc555efd27b1b8af2c392ad718eef5baa08cad74c2e34cc"
+        },
+        "NyeStack.ProjectUse.Result.recOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "1e1fed1e822528b939284bba313ab688dfec3ac33f64d2f5dd9971aa78d35cfd"
+        },
+        "NyeStack.ProjectUse.Result.refused": {
+          "axioms": [],
+          "kind": "constructor",
+          "shape": "abf25968fdb6a05066cc12fdc431136b1aa121339f66b91d2287bc7991b1ece0"
+        },
+        "NyeStack.ProjectUse.Result.refused.elim": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "008ff226e7e6c97b673c9d2e6b3f1de2f410a82ebd1823a951ed4df1a348c56e"
+        },
+        "NyeStack.ProjectUse.Result.refused.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "3a82edd724c9c6d3eb5c7371fdaa89dd897650368780e3571f0aa30cca228f70"
+        },
+        "NyeStack.ProjectUse.Result.toCtorIdx": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "39f620414cf8c386dab85ed5353cf7fa674e8ce9aea14f8a0bb885c9dd01738e"
+        },
+        "NyeStack.ProjectUse.admits": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "bbf90d888e345aca97ac03b9e4654591d648c22205821518c3cb47191735b604"
+        },
+        "NyeStack.ProjectUse.admits_iff": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "982c54069f7ccea255b86d41a8f0e805e29b636ad8be64cb48f76fe7cc4340c8"
+        },
+        "NyeStack.ProjectUse.application": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "e715e9bd0a76bf9adbcd69c4d09c15d599aed586ca6c179a638e6366ef191262"
+        },
+        "NyeStack.ProjectUse.both": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "20b12b79e0f597d66aa007b26eaf70f990ce4646f3ff1e3e89b3b2847e34193b"
+        },
+        "NyeStack.ProjectUse.both.match_1_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "de0d79fd9b66a8d41698926de4c6e5858d52aaf9f66d488681dcbc1a6ca300c2"
+        },
+        "NyeStack.ProjectUse.both.match_1_3": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "b0b7cd1375ca9fef2696bbef0fe5446f83391aef71773a786a57797dd29927f1"
+        },
+        "NyeStack.ProjectUse.committed_iff": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "eb9cdd03d691c41089e24e98990a476e4fa15dd12c977fa9630d032170900505"
+        },
+        "NyeStack.ProjectUse.committed_iff.match_1_2": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "cce2d75caaa84097c0c64421a37f8cd00a574b1f54befa28d1a43f4b237ffd75"
+        },
+        "NyeStack.ProjectUse.committed_iff.match_1_4": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "d1804a58239f59f65fe20e6ad24212acc7a430c8c2a1b1db4e87354e4ae5045c"
+        },
+        "NyeStack.ProjectUse.conflict": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "65b8c2a457e32617497b9e033c120da245050028cd228ca29547f45d33d42b00"
+        },
+        "NyeStack.ProjectUse.durable": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "35441b3fea13173d2d6e01b8d73cac3244a0dc84bb39647b78693c10b593101e"
+        },
+        "NyeStack.ProjectUse.exact_cut": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "168129a3a3445fbe1152f700ee3ab6614289e4bbadc072a6d25fee2160f87056"
+        },
+        "NyeStack.ProjectUse.exact_lease": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "0e83bf2bc0f7614df6a21083cd934203df9135252dab9744635f2d0c0ba4bcec"
+        },
+        "NyeStack.ProjectUse.find": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "eb0df43819a8882d626c57e3ac4ee0cd3b5c2569352c03fc2b2c84f011ee176f"
+        },
+        "NyeStack.ProjectUse.find._sunfold": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "baf82c48c289857f1d3f8ace7bd8ccacce2f4eeda95350dfc512e6a54a861ff5"
+        },
+        "NyeStack.ProjectUse.find._unsafe_rec": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "e813749afb14ddc266c4254cfc01ed5ad5f6f1ae68a0cd5d65bbf3e876d98926"
+        },
+        "NyeStack.ProjectUse.find.eq_1": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "7cdb4be704c0c456eb0fa4e19f2e5a426d70987e0e47fb4b901f7e1e40ab8ec7"
+        },
+        "NyeStack.ProjectUse.find.eq_2": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "ca43d165c519cb958148dfa13ea47c78ed25593457b9cbd737e359dbb2b22488"
+        },
+        "NyeStack.ProjectUse.find.eq_def": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "c5f191e8693e0a39cf20b5345bc5ff2447dbe95d2afa3e4ca1a7327aa4eb1490"
+        },
+        "NyeStack.ProjectUse.find.match_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "7548c138d250c3c919112ec06b774ab141ef19056a4842718be7387dfe6b88a5"
+        },
+        "NyeStack.ProjectUse.instDecidableEqBinding": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "eced42a68480e1528aa6fa88b93ab5334384f0b2817878ef9f51d179a5a10a01"
+        },
+        "NyeStack.ProjectUse.instDecidableEqBinding.decEq": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "ea4142a55983d16785bd8b19eadf8ea770ffde8ebc59ddc6d987d9acb7ba422f"
+        },
+        "NyeStack.ProjectUse.instDecidableEqBinding.decEq.match_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "a2ff037afd696352935ddf42945ceba635ead17840abea9283d9915b88948d3a"
+        },
+        "NyeStack.ProjectUse.instDecidableEqGrant": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "0d0515aa1d5859f15900d4e02b2114496de9953f9e5090f22e6498e9d144f401"
+        },
+        "NyeStack.ProjectUse.instDecidableEqGrant.decEq": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "63b73d78101bcdffa48e1b120ffa9f85566f80cacde2ab7407b61285a71ba593"
+        },
+        "NyeStack.ProjectUse.instDecidableEqGrant.decEq.match_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "11be8282333bb862f979dbf4bef60eae9fbdf51628f3b2d34e30761e0968472b"
+        },
+        "NyeStack.ProjectUse.instDecidableEqIntent": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "57257fb2b784abf054c1b01b5a2d8f237fb9af8f21bfd2bd7e70c7c80bfdfa55"
+        },
+        "NyeStack.ProjectUse.instDecidableEqIntent.decEq": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "487ed8eda6751c2fdc9fbda0039799d11e2ea9de5bf691ed334813857105a589"
+        },
+        "NyeStack.ProjectUse.instDecidableEqIntent.decEq.match_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "94b66aa1e79ff1a70901bded576287bf2711108fad9f76319aea7f5ec7189b6d"
+        },
+        "NyeStack.ProjectUse.instDecidableEqResult": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "f966efa96c56b450953dbb65af669722a19486a62b2ad86d493afa9145afa9a5"
+        },
+        "NyeStack.ProjectUse.lost_reply": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "93eff224881831205ea2397b8f7e47875007d299e758f1a141c1ba259f83a82a"
+        },
+        "NyeStack.ProjectUse.once": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "83e90f1f16f4a816ddd6bf44715bd8b58390376902dda435795f68fc95c353f2"
+        },
+        "NyeStack.ProjectUse.preserved": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "bc875a2cd1f77867dd2f6e5fc6fc930f25e472862d5af7043ae9d8c1ccba0e53"
+        },
+        "NyeStack.ProjectUse.retry": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "0c2bf955d19f8e9d1e5a3052c187e335f48f166821bbdbfc0e4310192eee24db"
+        },
+        "NyeStack.ProjectUse.run": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "8035fb0d22d85e8c3e5cbf23e014c3692e062c412754c1a403a779b923ae1267"
+        },
+        "NyeStack.ProjectUse.run._sunfold": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "3fad6b4705ce86b5fdca39ab5ee12dcda701800f7b2e634d1332b1f443c0b542"
+        },
+        "NyeStack.ProjectUse.run._unsafe_rec": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "dde1784e5f32afee29e043db0804e9f525673ed98ca7401edb1adcae82bbac28"
+        },
+        "NyeStack.ProjectUse.run.match_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "7bb96430c40d41fa1179153be7977b516036f62261bb43743d8e8dca2f494b9b"
+        },
+        "NyeStack.ProjectUse.step": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "c453ca3fd4bc274e06420805ab169a5b93a81db68e266b9ae38db95022364919"
+        },
+        "NyeStack.ProjectUse.step.eq_1": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "2c0f731bd00c32aec03765effd5bc652270185f6077d38a37eb6d951fd64f01f"
+        },
+        "NyeStack.ProjectUse.step.match_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "6737199c5df0b10042ab3d5ce4103b5e59ceead3d8c2d6ea5ecdfd46ae995a7b"
+        },
+        "_private.Spec.0.NyeStack.ProjectUse.find.match_1.splitter": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "282487a26352526e4186d3853bd1206a7a24b36525c73320d323f8aa79ac7f87"
+        }
+      },
+      "imports": {
+        "EngineRead": {
+          "path": "skills/engineering-mode/references/EngineRead.lean",
+          "sha256": "f1ae7a572a58395888fa8ede6a01cae6e8d1477af7fd5d496fb04e338578bc61"
+        },
+        "EngineTrace": {
+          "path": "skills/engineering-mode/references/EngineTrace.lean",
+          "sha256": "0ff4cc26e67de25149e7fcc292ea1286d4180ae25cdd88170e656f7939955d89"
         }
       }
     },
