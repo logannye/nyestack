@@ -40,6 +40,8 @@ For a formal answer from the Epistemic Engine, use the [read-only receiver](refe
 
 For an unfinished question, [find and apply a method](references/engine-methods.md). Keep every client's goal, constraints, costs and ordered premises. A new method can justify another attempt. Require a checked application to close the question.
 
+For a reusable mathematical rule, [search the proof library](references/foundations.md). Inspect its assumptions, receiving application and counterexample. Replay the law and check its use against the exact project target.
+
 For a summary or a checkpoint, [prove what can be recovered](references/engine-observation.md). Fix the observable, assumptions, direction, units and horizon before checking the decoder. A change to any of these reopens the claim.
 
 Before proposing a change in how formal work is selected, [check the comparison](references/engine-qualification.md). Use a prior plan and independent receipts. Keep the comparison, the right to reuse a proof and the owner's authority to change defaults separate.

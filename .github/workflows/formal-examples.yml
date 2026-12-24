@@ -10,6 +10,9 @@ on:
       - 'tests/check_observation_cut.py'
       - 'tests/check_observation_bounds.py'
       - 'tests/check_formal_comparison.py'
+      - 'tests/check_foundations.py'
+      - 'skills/engineering-mode/scripts/proof_*.py'
+      - 'skills/engineering-mode/references/proof-*.json'
       - 'tests/check_method_work.py'
       - 'tests/check_ranked_search.py'
       - 'skills/engineering-mode/scripts/method_work.py'
@@ -153,6 +156,8 @@ jobs:
                 tests/check_engine_methods.py tests/check_method_work.py tests/check_ranked_search.py \
                 tests/check_observation_cut.py tests/check_observation_bounds.py \
                 tests/check_formal_comparison.py \
+                tests/check_foundations.py 'skills/engineering-mode/scripts/proof_*.py' \
+                'skills/engineering-mode/references/proof-*.json' \
                 skills/engineering-mode/scripts/method_work.py skills/engineering-mode/scripts/work_shape.py \
                 'skills/engineering-mode/scripts/ranked_*.py' \
                 tests/check_engine_use.py tests/check_project_fence.py skills/engineering-mode/scripts/adopt.py \
@@ -261,10 +266,13 @@ jobs:
           bound_pid=$!
           python3 -IB tests/check_formal_comparison.py --lean "$lean" &
           comparison_pid=$!
+          python3 -IB tests/check_foundations.py --lean "$lean" --checkout &
+          foundations_pid=$!
           failed=0
           wait "$cut_pid" || failed=1
           wait "$bound_pid" || failed=1
           wait "$comparison_pid" || failed=1
+          wait "$foundations_pid" || failed=1
           test "$failed" = 0
           PATH="$(dirname "$lean"):$PATH" python3 -IB tests/check_method_work.py --lean "$lean" &
           work_pid=$!
