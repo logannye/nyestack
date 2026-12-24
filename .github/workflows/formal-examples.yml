@@ -5,6 +5,8 @@ on:
   push:
     paths:
       - 'tests/check_target_controls.py'
+      - 'tests/check_engine_read.py'
+      - 'skills/engineering-mode/scripts/engine_*.py'
       - 'tests/check_evidence_reuse.py'
       - 'tests/check_math_consumer.py'
       - 'tests/check_model_evidence.py'
@@ -131,6 +133,7 @@ jobs:
             # Include removals and both sides of moves. An error cannot certify an unchanged tree.
             if git diff --quiet --no-ext-diff --no-renames "$BASE_SHA" "$GITHUB_SHA" -- \
                 '*.lean' '*.cfg' '*.tla' tests/check_target_controls.py skills/engineering-mode/scripts/formal.py \
+                tests/check_engine_read.py 'skills/engineering-mode/scripts/engine_*.py' \
                 examples/verification/assurance examples/verification/capability \
                 skills/engineering-mode/scripts/assurance.py skills/engineering-mode/references/assurance.json \
                 tests/check_publication.py skills/engineering-mode/scripts/project_events.py \
@@ -226,6 +229,7 @@ jobs:
           python3 -B tests/check_conjectures.py --lean "$lean"
           python3 -B tests/check_physics_limits.py --lean "$lean"
           python3 -IB tests/check_target_controls.py --lean "$lean"
+          python3 -IB tests/check_engine_read.py --lean "$lean"
           python3 -IB examples/verification/assurance/check.py --lean "$lean"
           python3 -IB tests/check_evidence_reuse.py --lean "$lean"
           python3 -IB tests/check_math_consumer.py --lean "$lean"

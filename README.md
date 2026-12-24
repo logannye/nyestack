@@ -67,6 +67,16 @@ The [guide map](examples/verification/assurance/GuideMap.md) connects 33 guides 
 
 ### Epistemic Engine
 
+The [read-only integration](skills/engineering-mode/references/engine-read.md) checks one formal answer at a receiver-selected checkpoint. A journal read rebuilds support, replays the signed Lean proposition and returns a compact receipt. A withdrawal invalidates dependent versions. Using a replacement requires a fresh selection. Trial outcomes, measurements and search scores cannot supply a proof.
+
+```sh
+python3 -IB skills/engineering-mode/scripts/engine_read.py describe
+LEAN_BIN="$(ELAN_TOOLCHAIN=leanprover/lean4:v4.29.1 elan which lean)"
+python3 -IB tests/check_engine_read.py --lean "$LEAN_BIN"
+```
+
+The public exercise uses a small arithmetic theory. The [reader laws](skills/engineering-mode/references/EngineRead.lean) and [typed application](examples/verification/engine/ReadCapability.lean) connect a checked answer to a downstream capability. The receiver must still choose the theory, read authority, checkpoint and interpretation. The integration has no publication or execution authority over a project.
+
 The [Phase 0 clients](examples/verification/assurance/Interop.md) reconstruct applications over an explicit context, import dependent arguments, check a proof against a selected ledger history and return the resulting proof bytes. [Replay the exchange](examples/verification/assurance/README.md#engine-replay) locally with the matching release and Lean 4.37.1. The [earlier clients](examples/verification/capability/README.md#replay) remain available for their original source snapshots.
 
 ## Verifiable coding and systems engineering

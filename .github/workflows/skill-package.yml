@@ -72,6 +72,7 @@ jobs:
           done
           python3 -B "$GITHUB_WORKSPACE/tests/check_skill_package.py" "$arena"
           for client in .agents .claude; do
+            python3 -IB "$GITHUB_WORKSPACE/tests/check_engine_read.py" --skills "$HOME/$client/skills"
             python3 -IB "$GITHUB_WORKSPACE/tests/test_downstream.py" --skills "$HOME/$client/skills"
             python3 -IB "$GITHUB_WORKSPACE/tests/test_exchange.py" --skills "$HOME/$client/skills"
             python3 -IB "$GITHUB_WORKSPACE/tests/check_output_profiles.py" --root "$HOME/$client/skills" > "$arena/$client-profiles.json"
