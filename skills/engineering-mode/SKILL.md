@@ -42,6 +42,8 @@ For an unfinished question, [find and apply a method](references/engine-methods.
 
 For a summary or a checkpoint, [prove what can be recovered](references/engine-observation.md). Fix the observable, assumptions, direction, units and horizon before checking the decoder. A change to any of these reopens the claim.
 
+Before proposing a change in how formal work is selected, [check the comparison](references/engine-qualification.md). Use a prior plan and independent receipts. Keep the comparison, the right to reuse a proof and the owner's authority to change defaults separate.
+
 For an authorized local artifact that consumes a journal answer, [check the project application](references/engine-use.md). Pin the exact selection and complete shadow receipt. Before retrying a write, reconcile its original operation at the current tip. Revalidate on every use. A changed selection needs a fresh grant.
 
 | Observed circumstance | Required route and result |

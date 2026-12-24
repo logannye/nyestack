@@ -98,6 +98,12 @@ Two states can look identical and require different answers. The [observation re
 
 The same question matters when resuming work. A missing row and a deleted row look alike until a delayed update arrives. The [checkpoint example](examples/verification/engine/Window.lean) retains the revision and proves agreement with cold replay for every future suffix. The [public SQLite test](tests/check_observation_cut.py) checks the local cache against that model, including interruption, a late writer and an expired grant.
 
+### How can a strategy improve?
+
+A checked proof can close a new question through a typed application. Changing how agents search requires a separate [comparison](skills/engineering-mode/references/engine-qualification.md). Freeze the external questions and rivals before starting. Record every attempt, including skipped questions, failures, withdrawals and restorations. The observer checks each workload against each rival and retains the current strategy on a tie or regression.
+
+The [removal checker](skills/engineering-mode/references/Erasure.lean) distinguishes dependencies in a proof from information used to discover it. A later answer can survive through another proof, or a worker can rediscover what was removed. The [examples](examples/verification/engine/Rollout.lean) show why an identical final state, a higher total score or a lower bill can each be misleading. A favorable comparison sends a proposal for review. Only an owner can authorize a change.
+
 ## Verifiable coding and systems engineering
 
 Start with a promise someone can check from outside the implementation. For a reservation service, a batch must succeed in full or leave the balance unchanged. A client that loses the reply must be able to retry without reserving the same units twice.
