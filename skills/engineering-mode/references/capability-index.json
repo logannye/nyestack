@@ -400,6 +400,11 @@
     "examples/verification/capacity/test_capacity.py": "78e2d95739bceeb855a04664845d907b5ba369623e3dce5b4059b3dbafc20320",
     "examples/verification/capacity/workload.json": "6cdfb0706b5f1c2d4a3dc82b5676277004789b0f9dbbf4be642cd685bd4cdcb0",
     "examples/verification/capacity/workload.sha256": "5013466361280a00cd7313353f639e429b17ee847b56294c5f997301d39bc69e",
+    "examples/verification/discrete/AllocationUse.lean": "b99f594873e55dfe9dcbdf3e430c4645cc43ef996a71cbd7a08a24a9176a4052",
+    "examples/verification/discrete/ArithmeticUse.lean": "83e1cc2f7a26dc6c5651423fbcfd8ddab6708d777f4908ac8a5b90fe224ed3d1",
+    "examples/verification/discrete/ChangeUse.lean": "33a92839c1426290be83b78f9a4aa65b22f157ba73f035db10b180d0b5850de1",
+    "examples/verification/discrete/DecisionUse.lean": "f67c096634112287bbef1cd0f715d4fe861aaa42b5aded02e93ac5b0c0c29f18",
+    "examples/verification/discrete/ProgramBoundary.lean": "11f991304bd95332fc8db1e6177a0dbca7a52d5886712fd589eb00a3c87cd504",
     "examples/verification/engine/Accumulator.lean": "047fbb3e4d1b2dc92b963aec8fd92a90485e818601864c3b2b866205d33d1647",
     "examples/verification/engine/Continuation.lean": "6addf8298ad4ca525cd4d65f7e9b4451a1ba34c9c6dd1778a39ec86809b2dd58",
     "examples/verification/engine/Endpoint.lean": "fafc19fa5aa880bb15cd9c8a7f620085da0fbb1ebd83ac20b64baec2e3f1e627",
@@ -715,49 +720,63 @@
     "skills/engineering-mode/examples/witnesses.json": "9da1e7508e2ab6caffd4e9ebc9ff2be8f6601dfc0bc4610cfa8032a1565df107",
     "skills/engineering-mode/references/Abstraction.lean": "1582d104651ff631cac2ccdc372993c2e5c61ebee24687f436cd3a9557667198",
     "skills/engineering-mode/references/Acquisition.lean": "755aa1a6c2e2bab7f2f5010e1c651f005110a7211d7ba2bb77d87f471baf73d9",
+    "skills/engineering-mode/references/Automata.lean": "69088077aec49b837f9bc527f0f839ccfabd73f026e727439fa197f179e52849",
+    "skills/engineering-mode/references/Budget.lean": "5e39a44ecbf046ca1c528e681bc4e5093a8bf639bc3f8cdc9269828960793ebd",
+    "skills/engineering-mode/references/Convolution.lean": "17945b33e6b1ca81d63c182d278ad5ec211684a4c880f0a5226f93e8417d5e01",
     "skills/engineering-mode/references/CutWire.lean": "ec102b86581e252300a92b3885e288a02155f76725d3803ce9307a41e7e0e09e",
+    "skills/engineering-mode/references/Definability.lean": "72226499751a6b465cccb5fb8536b856f3f4e99681a91368a0f7c8bbce2f1cab",
+    "skills/engineering-mode/references/Deviations.lean": "3e0b0ff86712cb6eea12a19219248416d61931389fc75da6901a65bf6e068207",
     "skills/engineering-mode/references/EngineRead.lean": "f1ae7a572a58395888fa8ede6a01cae6e8d1477af7fd5d496fb04e338578bc61",
     "skills/engineering-mode/references/EngineTrace.lean": "0ff4cc26e67de25149e7fcc292ea1286d4180ae25cdd88170e656f7939955d89",
     "skills/engineering-mode/references/Envelope.lean": "064197d4c6b64ae4ae36fbb86923a3f6cae4b8080b4f00ce48a8908eee4b68c8",
     "skills/engineering-mode/references/Erasure.lean": "24ee8b71e344334450a999f31862967a4e9751fa3dbed4c74fe720aad33b50ca",
+    "skills/engineering-mode/references/Execution.lean": "dd17c9d0e7e7fef973ac2b19674af1c3d7ff3036aa6e880f018b1dbe016e71d9",
     "skills/engineering-mode/references/Extension.lean": "cdc903248d7e27b77f4665777b2143b82848961c5b7e96cf5d2723a3ddc7fe1e",
     "skills/engineering-mode/references/Extraction.lean": "a9561f751fb95620ff56a9fbdf93632740105186da22861055a96e98a63ead37",
     "skills/engineering-mode/references/FixedPoints.lean": "d52b1cd9b05b069ded7075de715862325a72a5b5b30fceb5363712ee8e902597",
+    "skills/engineering-mode/references/Generators.lean": "9cbd030f84b7e57c30fdf06db42331b5a345ce671690b47be7d7c4de5374b4cb",
     "skills/engineering-mode/references/Images.lean": "9eacb011fcd80a473a528d043aa5c07aee4c107abe580cbeffc12a2cbe7fed9b",
     "skills/engineering-mode/references/Improvement.lean": "916dbdcbc53c5aaff363ee2b18c5ec7d51b056985d1c11afa01c722ff7d43bd1",
     "skills/engineering-mode/references/Interpretation.lean": "03bc73dbc3c357d815073a9de8875bea5b3f6bf00973a7867b37b780b4f6ffd9",
     "skills/engineering-mode/references/Intervention.lean": "748f9e497e1a92960d455c9f6f6593fc55604c3908ec34a428d0e7bfad55bec5",
+    "skills/engineering-mode/references/Lifetime.lean": "a231c39295212bcdea14cfde2ceedee0905ea6086c8811e9abf8d77fef5a8e6d",
     "skills/engineering-mode/references/Observation.lean": "506b2a2b54011ecf3b65c5ef139c78a6570bf2e204b7132de7c4dab2d21cef8b",
+    "skills/engineering-mode/references/Ownership.lean": "75589265dc7573b28526bfc0f15801702133cd5fa97ff9675afbe08c0f08eee3",
+    "skills/engineering-mode/references/Policies.lean": "43a75ce6a4e7ca0db07cba9add96c0d08ecb421db2fe3ec03b0fcc1b61d62f38",
     "skills/engineering-mode/references/ProjectUse.lean": "5a9368ae484643939eb82a4318b0458f9b509b1efe1c6f445de97b3872f4c34e",
     "skills/engineering-mode/references/Ranked.lean": "080c30106aa38982ded394d94adfd563c6040dc6a7b5f519eb11cbe37d86900e",
     "skills/engineering-mode/references/Residual.lean": "7f87cc8df684f8d69aacd2dafdfbabc80bf962e2eae5f8cc7740293a7d88b25a",
     "skills/engineering-mode/references/Retained.lean": "cb83aa136cbac34392ec54666ccdeead23b724a4aebab89197c2770602af9baf",
+    "skills/engineering-mode/references/Rulebook.lean": "adcdafd07e39d44defbd086c9437364d2b45274b6be47c4430fc2b69e3171926",
     "skills/engineering-mode/references/Semantics.lean": "d04af30fd6f1cfcb9e429f7fa5e620305bfca6914999ded48e9a255a4f95edbd",
     "skills/engineering-mode/references/Slate.lean": "3f16a38003cdf5c523400a0be7bbc6514a023f8f8dd4276b62a27d11e21cf74f",
     "skills/engineering-mode/references/Sufficiency.lean": "121127748d0c128097f6585addefc91a3d9074813dcb8e9116150dda719c646e",
     "skills/engineering-mode/references/Synthesis.lean": "a1018bf74dc03ab5741e45faebd078d268b85619bcf4e1effdd8199ccb56825e",
     "skills/engineering-mode/references/Tangent.lean": "20cabeb7582d310a192a555d016339e2cfb6cfe1785e23c97310060598cd352c",
     "skills/engineering-mode/references/Telescope.lean": "573426b0268fde84206bc2bc43f354a95b7b116d2facc2311b589497fbbe9aa8",
+    "skills/engineering-mode/references/Truncation.lean": "722f672408bda05948858cb5ed22a025c604fb4d81dfe884a812e5c9b48239eb",
     "skills/engineering-mode/references/Universal.lean": "a599c2beb9a828776e5a43d48b57b1fe96e0ba64ce11c5ffe50f8e77596d8ded",
     "skills/engineering-mode/references/Valuation.lean": "601d3372bfd6846aeac7c654b4029564ef2706b31c695159c2a19478640e7321",
+    "skills/engineering-mode/references/VectorTail.lean": "316e01c28791527321228ed3a012d2dd704866b67fc122beab037c1470b4310e",
     "skills/engineering-mode/references/Weighted.lean": "cbae9f326b5120513e46ed1d49ab47991f6b00b8d19c2c6f4e84af1c53bda5ec",
     "skills/engineering-mode/references/WordTransport.lean": "72c1c16d32d1064fb6d07a58fd6deed3c3f447304f0fdd8dc08b0b43deb5da15",
     "skills/engineering-mode/references/WorkPlan.lean": "6fa695fb42913b443533a680546d8296d1cbebcdb202e697f961da33f4128fbc",
     "skills/engineering-mode/references/adaptation.md": "a222ca7402cd19692b8b3974342505cd416984f09b84a74de98f40b855c7b326",
     "skills/engineering-mode/references/assurance.json": "5980a8b607619a9f8435df71f6bf9828201ecfa99714000a0352951b55ba6e90",
-    "skills/engineering-mode/references/capabilities.json": "9c75fc6044929179334e9b79ae2d83f29ce597ad2519073d3aad37631805855f",
+    "skills/engineering-mode/references/capabilities.json": "7400f5c45484ff252c12d0545e3c1e226ee005a2929e7ed03647087fbc86cce9",
     "skills/engineering-mode/references/computer-science.md": "626fb2f14ce2ac4c58f15dd233880ca9481416bb9043f0e0dc705a4a0108482a",
     "skills/engineering-mode/references/cybernetics.md": "60c50760d170a0a9d637e955995fa961413e41d5bfc0ddb312d7c298b5b12605",
     "skills/engineering-mode/references/decision-registry.json": "0086776060788c335a8c555d743a16c807113435dba26d8688844fc46687958d",
     "skills/engineering-mode/references/decision-routing.md": "66cd4f359b793c47c15caadb4370e00bf8d89453ee1ca22d868143b6e99fbe4f",
     "skills/engineering-mode/references/discovery.md": "f489d7eedc5ad0a2c17a4c12124e30bb5612c868565a9a7430fe7af005191e95",
+    "skills/engineering-mode/references/discrete.md": "93b7f04177b2752e6301dcda5023239d3c7b750ae55f21a4c77d8bbae66f75be",
     "skills/engineering-mode/references/engine-methods.md": "d3ff89f09128db01b50871a8c8126c7dbc240b0d9e4c9982f187b8f9ded7280e",
     "skills/engineering-mode/references/engine-observation.md": "41c1f4866072b30f5d4f9fd7d1622ac171bd7291d5d504e19bba3bd89c4dddec",
     "skills/engineering-mode/references/engine-qualification.md": "0fcf267d4367e137e3d40d9795c93b5d498d2174ff5f1d1c6923eca4815b12ca",
     "skills/engineering-mode/references/engine-read.md": "3b1133d21ded93be7ffacad5618c276fe5d9e31d659d7d022ee70fef3c4eace3",
     "skills/engineering-mode/references/engine-use.md": "d2268e69606ffbc8451313ba583afabd76b179c6e751f823139894f18acfdf52",
     "skills/engineering-mode/references/formal-physics.md": "0ac3c58bbeb04777e355ac047a5590fb00449f66f5c0f54d37c72b24b642aa82",
-    "skills/engineering-mode/references/formal-targets.json": "b4a4bbb41c69b830dad78fb5a1b8b34813570db2916a96539f73ccaf518ba816",
+    "skills/engineering-mode/references/formal-targets.json": "d148877fac74a9392e152ea225b9fbe2d53492a23057bc338bec56737d2f7761",
     "skills/engineering-mode/references/foundations.md": "0f1ae64b14b7d03861c3877911458eb9dde816a9e95bc7ab9dc3172275a13149",
     "skills/engineering-mode/references/instance-controls.json": "be03c20a5b0c1b7c2ab7fc48bfc7db3a75c7727f0725fdf71e39062b504e13a5",
     "skills/engineering-mode/references/interactions.md": "2ab0673d02316ccc2461f5c9b32ed98b7aa1d34c518cb8665bbd222c09d6e2b2",
@@ -769,8 +788,9 @@
     "skills/engineering-mode/references/physics-problems.md": "209f5ba5f3be35ae6dbc46e90648e6e2d0044070854533f4b57c6e21b799687f",
     "skills/engineering-mode/references/physics.md": "49fda2cf89a4262843bf39a557190f2b0c73eff85b3c72f0d6114221c63c9dfd",
     "skills/engineering-mode/references/project-adoption.md": "460205ee44f9e595a56bed57703037a813d519d6e0ef0f3daaf5063245c1558b",
+    "skills/engineering-mode/references/proof-discrete.json": "6058e976b44c0b81f51df282cb5742461061221de9d1c32230f4686be7ff50ac",
     "skills/engineering-mode/references/proof-foundations.json": "8bab4a896d5865e25bba21502a366b13c99de8c3ea37f61bdaa509e410efaa99",
-    "skills/engineering-mode/references/proof-sources.json": "207ea4377fc324ed6a9492a3c9b9120addd00797ef264f076684ce91c8568a47",
+    "skills/engineering-mode/references/proof-sources.json": "66c59c94d8c07dea6a38fd8c37531c82186a7233d44842d21b3d486681de4d38",
     "skills/engineering-mode/references/required-instructions.md": "d47da485956e4096ceac3e70b95aa18da6d73746038d154bb4b9c64e351aaad6",
     "skills/engineering-mode/references/research.md": "7027bb2a786d691d2b7c0556af16c30139bba6cda859d839e5ae5cd1f0ccc641",
     "skills/engineering-mode/references/resilience.md": "19ce5c6be9fc1e897c3aec26109dedacb0f289c12b93c6a66aaef6b627b18bf6",
@@ -815,7 +835,7 @@
     "skills/engineering-mode/scripts/outputs.py": "2596b3f209826c589438810ee6a264c18e639e862a8a00c8cc2ee986a5eeb907",
     "skills/engineering-mode/scripts/project_events.py": "5bf48d01bd8d842f76bfb05da9f0c8a2d20187756a421ad5992e162c7e060c8b",
     "skills/engineering-mode/scripts/project_inventory.py": "6bf32326bcc8ebd0b8b991789c1a21a1f884fdaea7b9ba2a7906afc8303c3fee",
-    "skills/engineering-mode/scripts/proof_catalog.py": "ec98cbcbd070cb955c0920139c72bbea7c97559ba8ff779a5d2f1bf3fdebe3a1",
+    "skills/engineering-mode/scripts/proof_catalog.py": "23d34b18d7ba6bd003aec657458353ef40ef83778d638dbd3f484df3bff258c9",
     "skills/engineering-mode/scripts/proof_library.py": "03aacf9e5661dae03bfe7622a768f2541ea1adfc19985b6375721b126e63260e",
     "skills/engineering-mode/scripts/proof_pack.py": "fd094f78e97781ef8fbf0bd42ba286ba33015b01b775b3120598b4b4d6c883fc",
     "skills/engineering-mode/scripts/ranked_certificate.py": "48f6a50f7f6e0b42a44d6924a11339d8f510a830f13a2ab34acaa79360bcc813",
@@ -1191,7 +1211,7 @@
     "allocate-work": {
       "assumptions": "Assignment, owner, isolation, admissible work and independent result. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "9aa6bbe6630d76a5554a7235ab49b21a888b7ef28e9498b032b6a17b390cac04",
+      "closure_sha256": "a7d2bdb3a38af343cafd8a210e7316dd7bc2d3cc50512c52a10b406b75b06715",
       "consumer": "Direction and coordination maintainers reviewing allocate-work.v1",
       "consumes": [],
       "examples": {},
@@ -1207,7 +1227,7 @@
     "analyze-automata-and-words": {
       "assumptions": "Instance generator, checked construction and quantified extension argument. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "d76357b80a0d8ffb040838314574f7d22682a3619d412d9b4dfd0c1372fb5994",
+      "closure_sha256": "f0d78dad6da413c64917f19f0cc4c586daf90a76186213285428b3df6f7ed044",
       "consumer": "Theoretical computer science maintainers reviewing analyze-automata-and-words.v1",
       "consumes": [],
       "examples": {
@@ -1231,7 +1251,7 @@
     "analyze-collective-dynamics": {
       "assumptions": "Shared model identity, event map and transfer certificate. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "db5fd03ee84dc8c7c3dfe7d94d00348e780fd0e8bc6631331f92d1759f81ff8a",
+      "closure_sha256": "74ac1323d829f5469481ae3870137cbe10005250da176430be4e37fe1d64c0b0",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing analyze-collective-dynamics.v1",
       "consumes": [
         "engineering-mode"
@@ -1258,7 +1278,7 @@
     "analyze-definability": {
       "assumptions": "Formal language, theory, interpretation, witnesses and assumptions. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "8bb7a32842d4bb1a6cd35bd68e15719fff88a6b347bcc0573798e998f4745cc8",
+      "closure_sha256": "1edaad43e2e53e444303770cda264d77271789e6b659970e2d2f46721c3ace76",
       "consumer": "Mathematical research and proof methods maintainers reviewing analyze-definability.v1",
       "consumes": [],
       "examples": {
@@ -1280,7 +1300,7 @@
     "analyze-dynamical-systems": {
       "assumptions": "Independent problem, certificate, coverage and relation to the final claim. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "8b11779ce1a49de499fe57f30983290ac4e5fe90635e90d28684b1bdeb7ca8d4",
+      "closure_sha256": "bd0958dbf4f30e5d9e11d5b698478c5b31813be5eddaeddc116cd3d0ea3f6528",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing analyze-dynamical-systems.v1",
       "consumes": [
         "engineering-mode"
@@ -1307,7 +1327,7 @@
     "analyze-geometric-fibers": {
       "assumptions": "Definitions, maps, coefficient domain and a checked transport or witness. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "0f10e61f94a4c935213f7bbcde9db095891f9d7703342afe0c11045867f6d67c",
+      "closure_sha256": "2b579f449fe170adbf2b1c95b922f7ef3a73844fb860e937b6b90d1bcef6138e",
       "consumer": "Mathematical research and proof methods maintainers reviewing analyze-geometric-fibers.v1",
       "consumes": [],
       "examples": {
@@ -1329,7 +1349,7 @@
     "analyze-interaction-networks": {
       "assumptions": "Shared model identity, event map and transfer certificate. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "fc56c5c072b11adade967d907c6bedc6545221ef0308e49c2a71498caf50fc91",
+      "closure_sha256": "2d3a5d81ef2c3763c4ec499a29710a0fb2d848b0a2485dccac762269adfebcc6",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing analyze-interaction-networks.v1",
       "consumes": [
         "engineering-mode"
@@ -1356,7 +1376,7 @@
     "analyze-local-global-obstructions": {
       "assumptions": "Domain, divisibility and local conditions, exact constants and witness. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "779ce99e227a870de4dd87b5f42af63ceb57b235687750b607044145458eb909",
+      "closure_sha256": "9baf28e988c36073b49753cf8c4a13ab085b2177029a0ebc717b77c5e501d8a4",
       "consumer": "Mathematical research and proof methods maintainers reviewing analyze-local-global-obstructions.v1",
       "consumes": [],
       "examples": {
@@ -1378,7 +1398,7 @@
     "analyze-minimal-counterexamples": {
       "assumptions": "Generator, coverage, symmetry justification and explicit strategy or extremizer. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "d0e886d03fad2cb583df718f64437b00e361262ea2a82bdb8b46929981736f97",
+      "closure_sha256": "431f01eaa92d55d21fbd983680bb242cacaaef1a08611e3c5e07a2bf2f5aab0e",
       "consumer": "Mathematical research and proof methods maintainers reviewing analyze-minimal-counterexamples.v1",
       "consumes": [],
       "examples": {
@@ -1405,7 +1425,7 @@
     "analyze-nonequilibrium-systems": {
       "assumptions": "Level of description, size range, closure, currents and rival explanations. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "3d0de78f1da978c51ea1f88bb1b2f0737f8ad9131e9afad01b9a337c30d71d16",
+      "closure_sha256": "d8a03f9ae31e8811239041cbdec7c2cb8112e8027f689960e73a2ac93cc50021",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing analyze-nonequilibrium-systems.v1",
       "consumes": [
         "engineering-mode"
@@ -1434,7 +1454,7 @@
     "analyze-open-quantum-dynamics": {
       "assumptions": "Hilbert spaces, channels, truncation and error budget. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "8f3da9fccffbda0fe07db904630dbb31c2651a17cf9cb5268c0032aea6bc9dd9",
+      "closure_sha256": "e770018f7c3997789c60dc4878f849f2f7c4f8ae7f24721b82e9e64b810a0131",
       "consumer": "Physics maintainers reviewing analyze-open-quantum-dynamics.v1",
       "consumes": [],
       "examples": {
@@ -1456,7 +1476,7 @@
     "analyze-orbits-and-recurrence": {
       "assumptions": "Quantifiers, domains, convergence hypotheses and error terms. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "c0f983ab868aa55350c9cb2d6ea06a3f10a3748ded4efbe27468c1d8d784e7e5",
+      "closure_sha256": "cda34eb873f71cfb1a5c88a45ba056887f65695c030bee4109be45daeb0eb7cb",
       "consumer": "Mathematical research and proof methods maintainers reviewing analyze-orbits-and-recurrence.v1",
       "consumes": [],
       "examples": {
@@ -1478,7 +1498,7 @@
     "analyze-quantum-spectra": {
       "assumptions": "Frozen hypothesis set, theorem type, bounds, witness or obstruction. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "a46f60b5122b9d015f98f1d93e523d519b774ff8f3a03917dbcff062658f8211",
+      "closure_sha256": "ef4a8df79e7d54617fc41390047fb2c87a01670cd40095cc2835b6065a51ef76",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing analyze-quantum-spectra.v1",
       "consumes": [],
       "examples": {},
@@ -1494,7 +1514,7 @@
     "analyze-research-evidence": {
       "assumptions": "Question, design, inputs, attempts, support, limitations and claim lineage. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "f5f585d471eecebfcbfe816a2210e98a061ee232d61e51ab72ac82f83322b402",
+      "closure_sha256": "650c9ba0c336e00ecf1eace1fc3cd86f2e7139df31e4019a1225ee9a74d30052",
       "consumer": "Study design and publication maintainers reviewing analyze-research-evidence.v1",
       "consumes": [],
       "examples": {},
@@ -1510,7 +1530,7 @@
     "analyze-scattering-amplitudes": {
       "assumptions": "Symmetry action, conserved quantity, matching assumptions and domain. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "9d860e631dffdc25f1ee16f9176c44c0594896768533682a7ab8cf7ba595510b",
+      "closure_sha256": "f294e0269063e6f53eeff8e433bb66d8f26782034aeaf7528b2847e08604d492",
       "consumer": "Physics maintainers reviewing analyze-scattering-amplitudes.v1",
       "consumes": [],
       "examples": {
@@ -1532,7 +1552,7 @@
     "analyze-stochastic-dynamics": {
       "assumptions": "Component law, coupling, environment, horizon and joint dynamics. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "775a3445f1c8dc34adf71f8d9a1837b1d40e873d2485659bd2870d7f952b4115",
+      "closure_sha256": "3f485f22efce3908103e2fbf6f41737ad6e35780fec3b0d0c4c3c8421b5c20eb",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing analyze-stochastic-dynamics.v1",
       "consumes": [
         "engineering-mode"
@@ -1559,7 +1579,7 @@
     "analyze-strategic-interactions": {
       "assumptions": "Population, rule, strategy, observer effect and closed-loop history. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "9361f7c53cdce644a57df9c7b2a1049e709d35902810f25151b509975d10eee1",
+      "closure_sha256": "2ce76c2f62f2478bf91a4bc2488148b4877154cbe2ada420a7511121709b173e",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing analyze-strategic-interactions.v1",
       "consumes": [
         "engineering-mode"
@@ -1586,7 +1606,7 @@
     "apply-information-theory": {
       "assumptions": "Frozen hypothesis set, theorem type, bounds, witness or obstruction. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "93329da8f27c9166e95632d003db1fffa232c84b443a5d7e9101a5d5135186ee",
+      "closure_sha256": "d90da09a17dcaaf8e6a12b526e008bd44228f3791db7ccb8a00a9bbbb8a78409",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing apply-information-theory.v1",
       "consumes": [],
       "examples": {},
@@ -1602,7 +1622,7 @@
     "architect-systems": {
       "assumptions": "Decision, intended observable effects, rejected alternatives and constraints. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "0b09f0c791feeaad5d10d5993ef5f91c3c727ba4f39321e54a10a35b52dd2918",
+      "closure_sha256": "b703526e47b99a7b6cac991b6f3644b0ad19a340c53082738758c5c2bdaee147",
       "consumer": "Product and implementation maintainers reviewing architect-systems.v1",
       "consumes": [],
       "examples": {},
@@ -1618,7 +1638,7 @@
     "assess-impact": {
       "assumptions": "Interface change, effects, overlap, supported versions and joint replay. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "e5726d688e9f658ce714c6b6f687d9491c4cf0e27a099c16e8ab6d5d6ee2165d",
+      "closure_sha256": "c5ca045b133f1433588d71ee4e1694b5f73f214c65fe1ae028507a0873e0b21c",
       "consumer": "Product and implementation maintainers reviewing assess-impact.v1",
       "consumes": [
         "engineering-mode"
@@ -1636,7 +1656,7 @@
     "audit-assessment-blueprints": {
       "assumptions": "Blueprint, independent key, eligible items, controls and scoring rule. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "8ef8f22ec8b37e7747846fd39ae5f8a8430d692b637ead1b0e8e58a392268d12",
+      "closure_sha256": "dd35d7988ba9e2af31b13bc4a7c3c5b65798f985039b783615c72b102dc9ca6d",
       "consumer": "Operations and applications maintainers reviewing audit-assessment-blueprints.v1",
       "consumes": [],
       "examples": {},
@@ -1652,7 +1672,7 @@
     "audit-data-exposure": {
       "assumptions": "Question, design, inputs, attempts, support, limitations and claim lineage. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "aa06fe116c3564479dd0a5fe58ec4b28ca5392698c937aa4a03698b0cf8efd28",
+      "closure_sha256": "643d5c667dc198e365c8625c846d6b6600ffcdb2dfbf27b3230c3422effc2736",
       "consumer": "Study design and publication maintainers reviewing audit-data-exposure.v1",
       "consumes": [],
       "examples": {},
@@ -1668,7 +1688,7 @@
     "audit-fermion-algebra": {
       "assumptions": "Frozen hypothesis set, theorem type, bounds, witness or obstruction. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "e4d9648da80cdb50e812c2605df1bac0917d52ce6a8206bdc1853db535d238e0",
+      "closure_sha256": "0d21f42faaeb342b63f9d13dd2d33e56b9cf338ca9e46d9d24c32bdba6bdfe12",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing audit-fermion-algebra.v1",
       "consumes": [],
       "examples": {},
@@ -1684,7 +1704,7 @@
     "audit-paper-claims": {
       "assumptions": "Question, design, inputs, attempts, support, limitations and claim lineage. Custody, permitted purpose, ordered units, attempts, exposure and uncertainty match the diagnostic design.",
       "authority": "scoped-evidence",
-      "closure_sha256": "437e418be484cc5d98cd43b7e6b886d4345400162c74d6564b54116c56ee8893",
+      "closure_sha256": "8deeed1e626226bf6c26c9c4c6aee14ea4951196eb0dbb861422c728a0fafa11",
       "consumer": "Study design and publication maintainers reviewing audit-paper-claims.v1",
       "consumes": [],
       "examples": {},
@@ -1700,7 +1720,7 @@
     "audit-physical-assumptions": {
       "assumptions": "Dictionary from physical quantity to formal object, domain and joint assumptions. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "e38666a5f4cbfc4b6733f2b6e7a3feead216f3ad5563d3d91416186a5598e28d",
+      "closure_sha256": "d49b0ce65f8d99d45a3228868ecd5bf7626f89f34f362564ac7210765acd661f",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing audit-physical-assumptions.v1",
       "consumes": [],
       "examples": {},
@@ -1716,7 +1736,7 @@
     "audit-proof-barriers": {
       "assumptions": "Machine model, reduction, quantifiers, cost and obstruction. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "93ec6cdea3a8179d26ecd98daafae2ee703401651cb2f4f493e59ca209e1669e",
+      "closure_sha256": "a9602c8526db117bbe0275a0ca636c26a9c69267668714dc8b04a9561d738bac",
       "consumer": "Theoretical computer science maintainers reviewing audit-proof-barriers.v1",
       "consumes": [],
       "examples": {
@@ -1738,7 +1758,7 @@
     "audit-proof-dependencies": {
       "assumptions": "Dictionary from physical quantity to formal object, domain and joint assumptions. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "f2b88661aa15d0073655d88fa152eca59af0d5857ba39c1d23781e48be989874",
+      "closure_sha256": "f34846e251deaffc6530f829fc0713f1d748943b403a534473c06dc1144b87c3",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing audit-proof-dependencies.v1",
       "consumes": [],
       "examples": {},
@@ -1754,7 +1774,7 @@
     "audit-quantum-symmetries": {
       "assumptions": "Symmetry action, conserved quantity, matching assumptions and domain. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "a98b4837a9e37b422e768ec01988918fb7259f643565b2757e69744283bc0f4c",
+      "closure_sha256": "059085323d1d970eea2686ccf090c6a523539551ffa679e1ebafca8707e261b6",
       "consumer": "Physics maintainers reviewing audit-quantum-symmetries.v1",
       "consumes": [],
       "examples": {
@@ -1776,7 +1796,7 @@
     "audit-sieve-arguments": {
       "assumptions": "Domain, divisibility and local conditions, exact constants and witness. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "37d19988f989af9f5838dbe337735ff51666db69764ea8c7698092ae67e24c8a",
+      "closure_sha256": "b2a6aa12afdf740af2ae69025ee1df24c3442b55e1d44513595a236582d03c22",
       "consumer": "Mathematical research and proof methods maintainers reviewing audit-sieve-arguments.v1",
       "consumes": [],
       "examples": {
@@ -1798,7 +1818,7 @@
     "automate-change": {
       "assumptions": "Interface change, effects, overlap, supported versions and joint replay. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "9f5eff6c90f3323192a1a0ea548f2ae2299c9fdc9cf48a9c4db8454cc27dd50b",
+      "closure_sha256": "6189c45dd166a9df8348cffe7a69e1fd840cecd1bd83dea77063f1b4d5841378",
       "consumer": "Product and implementation maintainers reviewing automate-change.v1",
       "consumes": [],
       "examples": {},
@@ -1814,7 +1834,7 @@
     "bound-arithmetic-sums": {
       "assumptions": "Domain, divisibility and local conditions, exact constants and witness. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "8a058890edb42075ca40add44ad27ff6e9b292fcd3fa3b793ff7a1995a9f13e9",
+      "closure_sha256": "da70bfe3dfe8b3feda5fc09ea95e030e91078d7ae29b464d686d3b0a9535b58a",
       "consumer": "Mathematical research and proof methods maintainers reviewing bound-arithmetic-sums.v1",
       "consumes": [],
       "examples": {
@@ -1836,7 +1856,7 @@
     "bound-diophantine-approximation": {
       "assumptions": "Domain, divisibility and local conditions, exact constants and witness. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "5168d70bfc59627933c763c24e27acadc7030779ff6eaa2ce42b9748f6b11a54",
+      "closure_sha256": "4c1ea158f43ec98f0d311a1a645a92ed96845a42cc401433ea7b030c0b2688c0",
       "consumer": "Mathematical research and proof methods maintainers reviewing bound-diophantine-approximation.v1",
       "consumes": [],
       "examples": {
@@ -1858,7 +1878,7 @@
     "bound-inverse-problems": {
       "assumptions": "Calibration, sensor map, sampling law and inverse uncertainty. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "fa6a3510add584f361af742259c2870fa6ad39a6c12197fc6eb8336e7ca86ad5",
+      "closure_sha256": "6d8397a1b767c2b2f6f81825ad32088dd64e88580cafc047b70afe8b501d2b8a",
       "consumer": "Physics maintainers reviewing bound-inverse-problems.v1",
       "consumes": [],
       "examples": {
@@ -1882,7 +1902,7 @@
     "bound-many-body-truncation": {
       "assumptions": "Hilbert spaces, channels, truncation and error budget. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "8cc11c799018bf65d5da98d27bf864ad94b407688355f445768a8bda563f086e",
+      "closure_sha256": "6b92bf323b0aa32f4a4f68c49589f909e67bd4b4857f7ee2a33c3cac26a72fb9",
       "consumer": "Physics maintainers reviewing bound-many-body-truncation.v1",
       "consumes": [],
       "examples": {
@@ -1904,7 +1924,7 @@
     "build-with-system-one": {
       "assumptions": "Preserve the model contract, adapter identity and independently observed outcomes. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "f340b490a63bdf565ab8f0e11e81704a709d9e50d3c904f00d52e20e214241f4",
+      "closure_sha256": "fe8a92d97e74447cd91069aae385875bcfd9118392dc764d37154f8ee51a5680",
       "consumer": "Operations and applications maintainers reviewing build-with-system-one.v1",
       "consumes": [],
       "examples": {},
@@ -1923,7 +1943,7 @@
     "calibrate-lattice-models": {
       "assumptions": "Frozen hypothesis set, theorem type, bounds, witness or obstruction. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "ef47483a967f959528839266b316dccd66fede4c848d1f763d4befe8e7558253",
+      "closure_sha256": "c99c0d7cb37a379ae11177622d4993d0733b9e235e0d639617e5cf44f71edbcb",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing calibrate-lattice-models.v1",
       "consumes": [],
       "examples": {},
@@ -1939,7 +1959,7 @@
     "certify-game-strategies": {
       "assumptions": "Generator, coverage, symmetry justification and explicit strategy or extremizer. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "877f273a33373755754fd0a71c4fd41af3f5bbdc963b4f149146c03c8b856da3",
+      "closure_sha256": "cb4f602443569f644a3a8f863f5ce1561e274393008e6ef794a464bb0c34c01a",
       "consumer": "Mathematical research and proof methods maintainers reviewing certify-game-strategies.v1",
       "consumes": [],
       "examples": {
@@ -1961,7 +1981,7 @@
     "certify-geometric-realizations": {
       "assumptions": "Definitions, maps, coefficient domain and a checked transport or witness. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "dbf1575706618dfc2223ea6bbf05439733473135f765ff621b16f7cf2fa0c7b0",
+      "closure_sha256": "89d27ccb9c42ce3079e38d410f7dccb9daa76bdc5d3f2ce031728c17e5a30ef8",
       "consumer": "Mathematical research and proof methods maintainers reviewing certify-geometric-realizations.v1",
       "consumes": [],
       "examples": {
@@ -1988,7 +2008,7 @@
     "certify-numerical-computation": {
       "assumptions": "Independent problem, certificate, coverage and relation to the final claim. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "1fb1328a81672d9b22ef49ad9903a829ac50e1f2955db6b6fb461bcbdb282210",
+      "closure_sha256": "4075dc324af80d496d878928e09290f269ea58ea436af01c9a0209ffb03c0df6",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing certify-numerical-computation.v1",
       "consumes": [
         "engineering-mode"
@@ -2015,7 +2035,7 @@
     "certify-optimization": {
       "assumptions": "Independent problem, certificate, coverage and relation to the final claim. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "421f2578e5c70f25025e1819e8f1aa04095843b25cf416f95f7f389be36d1448",
+      "closure_sha256": "8f1ff29a7970f09d143ecf52fc0156c86628e5bb3201b42586d25fb8b5fe685e",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing certify-optimization.v1",
       "consumes": [
         "engineering-mode"
@@ -2047,7 +2067,7 @@
     "certify-results": {
       "assumptions": "Goal, provider implications, verified core, adapter links and release observation. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "ef40ce581a42b28c7f9568d4392baa46aaf7cc2b1da4ffac73304a415a8e70a0",
+      "closure_sha256": "b71b929f5c04c880d4656b233de628f014e4238ccb749670d22d86dd31fab6b4",
       "consumer": "Systems and assurance maintainers reviewing certify-results.v1",
       "consumes": [],
       "examples": {},
@@ -2063,7 +2083,7 @@
     "challenge-baselines": {
       "assumptions": "Question, design, inputs, attempts, support, limitations and claim lineage. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "2da209d2101fe6a5bdf43c8f642fecd6775f6aac585f45ecae0c313d4fd4c93e",
+      "closure_sha256": "49d8da4583620e48434b63fb4a82ccaab33ae0cbb53e970cdb14e9fc19de2d14",
       "consumer": "Study design and publication maintainers reviewing challenge-baselines.v1",
       "consumes": [],
       "examples": {},
@@ -2079,7 +2099,7 @@
     "challenge-change": {
       "assumptions": "Caller promise, protected oracle, target, negative control and observation. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "961b67ed2149bed64d42b677d8d0ae0135808ece0453a6a4a102595937bf4f6f",
+      "closure_sha256": "dfda4e2db3b24922c70de346d4c8c3c996d61c84c745f843aebe5d0ee3e5d72c",
       "consumer": "Systems and assurance maintainers reviewing challenge-change.v1",
       "consumes": [],
       "examples": {},
@@ -2095,7 +2115,7 @@
     "challenge-research": {
       "assumptions": "Exact exhibit, support links, disclosure, uncertainty and approval status. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "dcc38cecb13ccdc87b8e62931144ab74d9d469434940d45f885d1ff1e29694ae",
+      "closure_sha256": "ea0720e88b2d8a43702b08f79ac5cc06fa35238c6d3209d56caf858576f064bf",
       "consumer": "Study design and publication maintainers reviewing challenge-research.v1",
       "consumes": [],
       "examples": {},
@@ -2111,7 +2131,7 @@
     "check-field-reconstruction": {
       "assumptions": "Frozen hypothesis set, theorem type, bounds, witness or obstruction. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "1a193bee914fe330e946d6768157c2b4a3e651ccd24f9c0744448f68a65914fb",
+      "closure_sha256": "8c6854ea58c729d7ba453b5188d424007c53c68cc5390013dacaafa1e3d202e6",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing check-field-reconstruction.v1",
       "consumes": [],
       "examples": {},
@@ -2127,7 +2147,7 @@
     "check-refinement": {
       "assumptions": "Goal, provider implications, verified core, adapter links and release observation. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "5b3b79296fa2008de6760cdeda0473fbf73e103ff473a301921b122245abaf54",
+      "closure_sha256": "690825201122a7f05aa0cc088751a0932b5ddfbc7c0dfb167f939af2cfc81fe7",
       "consumer": "Systems and assurance maintainers reviewing check-refinement.v1",
       "consumes": [],
       "examples": {},
@@ -2143,7 +2163,7 @@
     "comment-code": {
       "assumptions": "Interface change, effects, overlap, supported versions and joint replay. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "27d9be5c946428ddf57aec70b24d5a287fb8578fcbf4d09815f282045cdf0d5c",
+      "closure_sha256": "508201ea4e4083e8c5aa2777ce9f245e8628bf084f84d6a43a6499ceb1119515",
       "consumer": "Product and implementation maintainers reviewing comment-code.v1",
       "consumes": [
         "enforce-lint-rules"
@@ -2161,7 +2181,7 @@
     "compare-algebraic-structures": {
       "assumptions": "Definitions, maps, coefficient domain and a checked transport or witness. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "a173ebec64738a101a8f16180193a5514c529bbb9df1518e1c726e6021ec7451",
+      "closure_sha256": "debe2910996b419deb1c9c722302fee44768558de990b95bf9e7587f95542ad0",
       "consumer": "Mathematical research and proof methods maintainers reviewing compare-algebraic-structures.v1",
       "consumes": [],
       "examples": {
@@ -2188,7 +2208,7 @@
     "compare-designs": {
       "assumptions": "Decision, intended observable effects, rejected alternatives and constraints. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "6878b53c538b13306d9843e8a99f5bbc71e86b65eef5d4e5e91efcec8725ba90",
+      "closure_sha256": "2fc12efa06e0ccc4415f1e10d88cb34f16da36cab739f3035ca75949f99650ee",
       "consumer": "Product and implementation maintainers reviewing compare-designs.v1",
       "consumes": [],
       "examples": {},
@@ -2204,7 +2224,7 @@
     "compose-dynamical-systems": {
       "assumptions": "Component law, coupling, environment, horizon and joint dynamics. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "07590b3733a19f2418cd93c609b294b518b9c30d4f3ea6a9e3dd1b5afbe545ec",
+      "closure_sha256": "c93c8ec04d5317cd5e63439ed54dcf3698f88eae4b19258d3ccafe2b1b844389",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing compose-dynamical-systems.v1",
       "consumes": [
         "engineering-mode"
@@ -2231,7 +2251,7 @@
     "compose-guarantees": {
       "assumptions": "Goal, provider implications, verified core, adapter links and release observation. The controller rechecks the combined subject, authority, assignments and current plan at use.",
       "authority": "scoped-evidence",
-      "closure_sha256": "ef8ef47a18328703bbede0a33cfb7fbed0073652fdfb7927128ebff064c060ff",
+      "closure_sha256": "df36b0720b67583cd85dad81ca2789e542efbd58feb87203f936ca5c2895faea",
       "consumer": "Systems and assurance maintainers reviewing compose-guarantees.v1",
       "consumes": [
         "engineering-mode"
@@ -2252,7 +2272,7 @@
     "compose-system-one-workflows": {
       "assumptions": "Preserve the model contract, adapter identity and independently observed outcomes. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "032f9974c0b2231e225a73490552e677994d1913c47ad3f25a6b7c479dc2bd28",
+      "closure_sha256": "dd1da80dab5e7cb0d2a417a1fe114760ed71f4f08f5f005d709f11ae7aec692b",
       "consumer": "Operations and applications maintainers reviewing compose-system-one-workflows.v1",
       "consumes": [],
       "examples": {},
@@ -2268,7 +2288,7 @@
     "construct-derandomizations": {
       "assumptions": "Instance generator, checked construction and quantified extension argument. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "16699fa91351d22cba8bbea4dd748860c45b394ae902afeb77f8e26af0694abe",
+      "closure_sha256": "032335f4dcc528fbdfa39a88166e147d3fd4b533d893b598042f6b8e57bdd1dc",
       "consumer": "Theoretical computer science maintainers reviewing construct-derandomizations.v1",
       "consumes": [],
       "examples": {
@@ -2290,7 +2310,7 @@
     "control-renormalization-flows": {
       "assumptions": "Frozen hypothesis set, theorem type, bounds, witness or obstruction. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "a0849a84dfce2420bd2b1951eb8608833451ea127d5ee9ce30c8c397687f81f5",
+      "closure_sha256": "5aa5f667a969da79cf4b2795940d1c98f5360b1d69fad6cc5902210e95d14210",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing control-renormalization-flows.v1",
       "consumes": [],
       "examples": {},
@@ -2308,7 +2328,7 @@
     "control-statistical-error": {
       "assumptions": "Independent problem, certificate, coverage and relation to the final claim. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "a49038880c1bc5a152df0d41e3dc18dc8286006a1c50cb5221da564db64a311c",
+      "closure_sha256": "3adac6ab42ffee482cb897f3ddad84bbb06432683830605ca710ae31de4af9f6",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing control-statistical-error.v1",
       "consumes": [
         "engineering-mode"
@@ -2335,7 +2355,7 @@
     "coordinate-workers": {
       "assumptions": "Interface change, effects, overlap, supported versions and joint replay. The controller rechecks the combined subject, authority, assignments and current plan at use.",
       "authority": "scoped-evidence",
-      "closure_sha256": "f60fc70ec41ad7c238295edaa60bd05f98356ac92057e7ad770e1997efef3c31",
+      "closure_sha256": "6d2932efab279f562c200c9687fd844003ba58c292ca6780a41d904c54010948",
       "consumer": "Product and implementation maintainers reviewing coordinate-workers.v1",
       "consumes": [
         "engineering-mode"
@@ -2353,7 +2373,7 @@
     "decompose-representations": {
       "assumptions": "Definitions, maps, coefficient domain and a checked transport or witness. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "c151029b45aae794f2e99dfb5d115d0236a934b2e08d90cb498287910852a9af",
+      "closure_sha256": "98e58f38f8d651d9e99e581c61ed2d404d6c55b5fe139a4042e471ba3ab39ebf",
       "consumer": "Mathematical research and proof methods maintainers reviewing decompose-representations.v1",
       "consumes": [],
       "examples": {
@@ -2375,7 +2395,7 @@
     "derive-amortized-bounds": {
       "assumptions": "Cost model, input map, computational operations and proof. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "b606ef44d625493a382dc41d81a4e52d6945d7d16081b56d64c3d6e916472f24",
+      "closure_sha256": "e93236e49336dc4d5f8e1abd23a194d995649828e03d4f9129512cd6f3122f07",
       "consumer": "Theoretical computer science maintainers reviewing derive-amortized-bounds.v1",
       "consumes": [],
       "examples": {
@@ -2399,7 +2419,7 @@
     "derive-graph-decompositions": {
       "assumptions": "Instance generator, checked construction and quantified extension argument. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "b09908097caaab0de9f4ce745ba02899eb2d72160b5e41765242eaf7900359af",
+      "closure_sha256": "aedbd59e9bd818e58ae0df2549d189de6c2fce1c1db691a95a441045abc97d45",
       "consumer": "Theoretical computer science maintainers reviewing derive-graph-decompositions.v1",
       "consumes": [],
       "examples": {
@@ -2421,7 +2441,7 @@
     "design-algorithms": {
       "assumptions": "Existing specialist certificate bound to exact operations and their implementation. The specialist replays facts independently collected for the precise operations and implementation.",
       "authority": "scoped-evidence",
-      "closure_sha256": "6549233efffb2f954abaa257c66bb661183db0067da416b8b61cd5c182ab70b0",
+      "closure_sha256": "87b141149d79399094765e994573827c427d64403fd314bbb3b1375ffc2d0105",
       "consumer": "Systems and assurance maintainers reviewing design-algorithms.v1",
       "consumes": [
         "compose-guarantees",
@@ -2449,7 +2469,7 @@
     "design-concurrency": {
       "assumptions": "Interface change, effects, overlap, supported versions and joint replay. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "60efbe930734d3c7cfe5021c832ecf5210ef48458ff793c92dfadc9fbdb58313",
+      "closure_sha256": "bccb4ac62aa1ab0848508bba81a1fac63f2471ff0b542d1c190cf9f0066decdd",
       "consumer": "Product and implementation maintainers reviewing design-concurrency.v1",
       "consumes": [],
       "examples": {},
@@ -2465,7 +2485,7 @@
     "design-feedback-control": {
       "assumptions": "Plant, controller, sampled dynamics, disturbance class and stability certificate. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "15e4848c53a0750039b8af3229b0432ec403cce3a8d882f181da30425069665b",
+      "closure_sha256": "955ab700cda986382a2dce779f5c0881413d661e196de1379422474106022df1",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing design-feedback-control.v1",
       "consumes": [
         "engineering-mode"
@@ -2492,7 +2512,7 @@
     "design-interface": {
       "assumptions": "Decision, intended observable effects, rejected alternatives and constraints. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "9a8fa825c68b436138a9940eb61462213749380c67367cdbd1de479116c53fac",
+      "closure_sha256": "79720e088597f7770c7bb2c8da0fd4988f19adbaaa523c735bbbee19dacc7ec4",
       "consumer": "Product and implementation maintainers reviewing design-interface.v1",
       "consumes": [],
       "examples": {},
@@ -2508,7 +2528,7 @@
     "design-representations": {
       "assumptions": "Target population, comparator, causal or predictive estimand and uncertainty. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "3980402a0202db31eb9bb2515bab03cef9e6ea6f59149de02b1f7c608dce30be",
+      "closure_sha256": "e2a42a9688ca335f1e21c0e886b98327e3cafacde69a00d846c6916a384c2749",
       "consumer": "Learning and empirical inference maintainers reviewing design-representations.v1",
       "consumes": [],
       "examples": {
@@ -2530,7 +2550,7 @@
     "design-research-studies": {
       "assumptions": "Question, design, inputs, attempts, support, limitations and claim lineage. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "f2988eef3238d64be489b700b6977837d602075c58169f8ecf78383e4bd7d398",
+      "closure_sha256": "70019be24d8b32fde67dee4f0331d3994071d9455b0ad70e1c0f62276b15224e",
       "consumer": "Study design and publication maintainers reviewing design-research-studies.v1",
       "consumes": [],
       "examples": {},
@@ -2546,7 +2566,7 @@
     "design-responsive-interactions": {
       "assumptions": "Model identity, coordinates, units, projection and observed user task. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "888e4b162942d41ff53cec9f0509f939a26d706a076b6dfdd34bbd56f36dcc6e",
+      "closure_sha256": "0b2be46d109886984d91880fc71ebf6b5249fdd9e5b34f8586c685fb0f84382a",
       "consumer": "Product and implementation maintainers reviewing design-responsive-interactions.v1",
       "consumes": [],
       "examples": {},
@@ -2562,7 +2582,7 @@
     "design-retries": {
       "assumptions": "Interface change, effects, overlap, supported versions and joint replay. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "2663ee34a523a9109df58ba3069a2ace9ffeaa8e87d4264824ad414ef6df4d45",
+      "closure_sha256": "29aa3ceff8426dfbe7798aec91b750a5642f788482bdcf14d7904918982a5708",
       "consumer": "Product and implementation maintainers reviewing design-retries.v1",
       "consumes": [],
       "examples": {},
@@ -2578,7 +2598,7 @@
     "design-rust-systems": {
       "assumptions": "Decision, intended observable effects, rejected alternatives and constraints. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "9546b842da846a6c88f995019f776bc6bfba31a7f00ece91e4f942372430552a",
+      "closure_sha256": "9059921496529008b14a00b222095bbddbe2ed492c9699deb0d5f0bcbaaf45bc",
       "consumer": "Product and implementation maintainers reviewing design-rust-systems.v1",
       "consumes": [],
       "examples": {},
@@ -2594,7 +2614,7 @@
     "design-system-one-questions": {
       "assumptions": "Preserve the model contract, adapter identity and independently observed outcomes. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "eec859746ae5330d42e5d43041b7a0346ffe809d6b138ba7b011a2a3b5183aef",
+      "closure_sha256": "96b5262e84bd654649b2160884a56dd28a5963723baa531b451ae288ca2efa96",
       "consumer": "Operations and applications maintainers reviewing design-system-one-questions.v1",
       "consumes": [],
       "examples": {},
@@ -2610,7 +2630,7 @@
     "design-user-experience": {
       "assumptions": "Decision, intended observable effects, rejected alternatives and constraints. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "390da563818d1e96c5e3411ef832fed944d1b9ef4100027db994a38fd7704d8d",
+      "closure_sha256": "b8d76aa61247c41f6d9277c844ff8a5608c2734ce9982c88f802ac0538208631",
       "consumer": "Product and implementation maintainers reviewing design-user-experience.v1",
       "consumes": [],
       "examples": {},
@@ -2626,7 +2646,7 @@
     "design-verified-core": {
       "assumptions": "Goal, provider implications, verified core, adapter links and release observation. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "895690e48d00183a7d26e96ea4e30649fd9a1e9fc1db4dc2a5ae4d5ac7f60c26",
+      "closure_sha256": "2922ea696297924d8ee796a15611ee1b77e3555a8ebe605ee4759a5404fe4f9e",
       "consumer": "Systems and assurance maintainers reviewing design-verified-core.v1",
       "consumes": [],
       "examples": {},
@@ -2642,7 +2662,7 @@
     "develop-learning-theory": {
       "assumptions": "Frozen hypothesis set, theorem type, bounds, witness or obstruction. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "b0626743fc2256ef2c6acde4dd0e39b536fc6086d501f5a54333c16b25e1951e",
+      "closure_sha256": "8939e499ca2690acd639e14ea28599a12a8c805d6568066f013e303b00d2fa52",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing develop-learning-theory.v1",
       "consumes": [],
       "examples": {},
@@ -2658,7 +2678,7 @@
     "develop-mathematical-theory": {
       "assumptions": "Question, design, inputs, attempts, support, limitations and claim lineage. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "5a0549f12a2e37b23689e3614cd7661de7163464636053498dbd687a585a9196",
+      "closure_sha256": "d7729bf169527fb0ea16f1abf4b39440a69098e1af8e5e476533a7e19133f480",
       "consumer": "Study design and publication maintainers reviewing develop-mathematical-theory.v1",
       "consumes": [],
       "examples": {
@@ -2680,7 +2700,7 @@
     "diagnose-defect": {
       "assumptions": "Decision owner, rationale, observations, permissions and reopening events. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "d41fca720223778514bf06b3b2d34c3aeaa25092baa43bf19ebfa3818f9118f2",
+      "closure_sha256": "5de696c5321314819e67bee4556969d57dafcd20037b6def97a912d73afddafe",
       "consumer": "Direction and coordination maintainers reviewing diagnose-defect.v1",
       "consumes": [],
       "examples": {},
@@ -2696,7 +2716,7 @@
     "discover-conjectures": {
       "assumptions": "Frozen hypothesis set, theorem type, bounds, witness or obstruction. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "4b80203150c1e376acc9c6c14714559e13234cc03f1ac859188b127bb296d052",
+      "closure_sha256": "8acdc79bd44ec6f7be0dc104acc72c3731ce630e554ad822b1eeb1cb815600a0",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing discover-conjectures.v1",
       "consumes": [],
       "examples": {},
@@ -2714,7 +2734,7 @@
     "draft-engineering-drawings": {
       "assumptions": "Model identity, coordinates, units, projection and observed user task. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "ba549cfd19bfa625cd772d572de1c3ba84ffe650e19a1e70b62396ef65d306fe",
+      "closure_sha256": "3dfbc17d2f28ed253b189d7154a0a2a849af2daecd0e0fe7e064df87f3a5c683",
       "consumer": "Product and implementation maintainers reviewing draft-engineering-drawings.v1",
       "consumes": [],
       "examples": {},
@@ -2730,7 +2750,7 @@
     "enforce-architecture": {
       "assumptions": "Decision, intended observable effects, rejected alternatives and constraints. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "538047a8d2333a4fec44864ecaba9def763166006be75fac7143d7210b630e94",
+      "closure_sha256": "828f467deb27c2bf52c3f1aeae27f0487fb051868c51a7a5a894025c19c8af2a",
       "consumer": "Product and implementation maintainers reviewing enforce-architecture.v1",
       "consumes": [],
       "examples": {},
@@ -2746,7 +2766,7 @@
     "enforce-authority": {
       "assumptions": "Existing specialist certificate bound to exact operations and their implementation. The specialist replays facts independently collected for the precise operations and implementation.",
       "authority": "scoped-evidence",
-      "closure_sha256": "d1d07be1f693fcf1ad7cc0d49986bbad42afa4979ec5b5ff8838a2797fda78c9",
+      "closure_sha256": "af9fdf814395890bbec80818256f18fca3d3a6034a2271be1129a8b9714139ec",
       "consumer": "Systems and assurance maintainers reviewing enforce-authority.v1",
       "consumes": [
         "compose-guarantees",
@@ -2772,7 +2792,7 @@
     "enforce-lint-rules": {
       "assumptions": "Interface change, effects, overlap, supported versions and joint replay. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "2708813a291070f52dc1ed95fc36797920a101a9090f14221248fd1fa5ff5fa6",
+      "closure_sha256": "f5566303a3ed0d79ecfcef903a35826d30f7b4ce3c0da3352d807cb2e04dc639",
       "consumer": "Product and implementation maintainers reviewing enforce-lint-rules.v1",
       "consumes": [],
       "examples": {},
@@ -2788,7 +2808,7 @@
     "engineer-databases": {
       "assumptions": "Decision, intended observable effects, rejected alternatives and constraints. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "aa307fb77d26f9c7df642d2d85f5c0776e23c4377fb653d080f014e0c179e36e",
+      "closure_sha256": "7469258f71a84db451745447ad416be6dfdc392c14969c4f561e1569c34794a6",
       "consumer": "Product and implementation maintainers reviewing engineer-databases.v1",
       "consumes": [],
       "examples": {},
@@ -2804,7 +2824,7 @@
     "engineering-mode": {
       "assumptions": "Full expected claims, inputs, verifier IDs and actual observations. The controller rechecks the combined subject, authority, assignments and current plan at use.",
       "authority": "scoped-evidence",
-      "closure_sha256": "41826e7634ada03eb8253c454f2a2ae35fe5237b0f6ca177590f5dc73d1c875e",
+      "closure_sha256": "5adb44f46059242372738d73a04ba0709260aa0c891ef9b998f500560a3f40eb",
       "consumer": "Controller maintainers reviewing engineering-mode.v1",
       "consumes": [],
       "examples": {},
@@ -2812,31 +2832,44 @@
       "formal": [
         "skills/engineering-mode/references/Abstraction.lean",
         "skills/engineering-mode/references/Acquisition.lean",
+        "skills/engineering-mode/references/Automata.lean",
+        "skills/engineering-mode/references/Budget.lean",
+        "skills/engineering-mode/references/Convolution.lean",
         "skills/engineering-mode/references/CutWire.lean",
+        "skills/engineering-mode/references/Definability.lean",
+        "skills/engineering-mode/references/Deviations.lean",
         "skills/engineering-mode/references/EngineRead.lean",
         "skills/engineering-mode/references/EngineTrace.lean",
         "skills/engineering-mode/references/Envelope.lean",
         "skills/engineering-mode/references/Erasure.lean",
+        "skills/engineering-mode/references/Execution.lean",
         "skills/engineering-mode/references/Extension.lean",
         "skills/engineering-mode/references/Extraction.lean",
         "skills/engineering-mode/references/FixedPoints.lean",
+        "skills/engineering-mode/references/Generators.lean",
         "skills/engineering-mode/references/Images.lean",
         "skills/engineering-mode/references/Improvement.lean",
         "skills/engineering-mode/references/Interpretation.lean",
         "skills/engineering-mode/references/Intervention.lean",
+        "skills/engineering-mode/references/Lifetime.lean",
         "skills/engineering-mode/references/Observation.lean",
+        "skills/engineering-mode/references/Ownership.lean",
+        "skills/engineering-mode/references/Policies.lean",
         "skills/engineering-mode/references/ProjectUse.lean",
         "skills/engineering-mode/references/Ranked.lean",
         "skills/engineering-mode/references/Residual.lean",
         "skills/engineering-mode/references/Retained.lean",
+        "skills/engineering-mode/references/Rulebook.lean",
         "skills/engineering-mode/references/Semantics.lean",
         "skills/engineering-mode/references/Slate.lean",
         "skills/engineering-mode/references/Sufficiency.lean",
         "skills/engineering-mode/references/Synthesis.lean",
         "skills/engineering-mode/references/Tangent.lean",
         "skills/engineering-mode/references/Telescope.lean",
+        "skills/engineering-mode/references/Truncation.lean",
         "skills/engineering-mode/references/Universal.lean",
         "skills/engineering-mode/references/Valuation.lean",
+        "skills/engineering-mode/references/VectorTail.lean",
         "skills/engineering-mode/references/Weighted.lean",
         "skills/engineering-mode/references/WordTransport.lean",
         "skills/engineering-mode/references/WorkPlan.lean"
@@ -2851,7 +2884,7 @@
     "establish-continuum-limits": {
       "assumptions": "Frozen hypothesis set, theorem type, bounds, witness or obstruction. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "7cfdc6bd590a5b4b4b4feb9c7907338b337f83de1de166c2dda8b40b94b40be8",
+      "closure_sha256": "3dbf3c30da007ef0d5a9a43bf1d930f511cf6253b3e41d7288f5bc3c4328898f",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing establish-continuum-limits.v1",
       "consumes": [],
       "examples": {},
@@ -2870,7 +2903,7 @@
     "evaluate-canary": {
       "assumptions": "Build, deployment, authorized cohort, observation window and rollback trigger. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "fc7027f3aec2d4004642e685ebf5316435448cee4364a25fb067654f4cd16c8c",
+      "closure_sha256": "0cbd8962c96863a340b6f7d1631ae91ff10be04342d5409eb95fc41dcd4098a4",
       "consumer": "Operations and applications maintainers reviewing evaluate-canary.v1",
       "consumes": [],
       "examples": {},
@@ -2886,7 +2919,7 @@
     "evaluate-reasoning-agents": {
       "assumptions": "Matched baseline, training and evaluation lineage, attribution and uncertainty. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "3c57884e6f8283723693e2648cdb851956e1839bdc05273d8f5f473b689e8430",
+      "closure_sha256": "b88b90ec2f4c76904017d51e359ec5f395c312139e2a34bd838743a963750577",
       "consumer": "Learning and empirical inference maintainers reviewing evaluate-reasoning-agents.v1",
       "consumes": [],
       "examples": {},
@@ -2902,7 +2935,7 @@
     "evaluate-sequential-decisions": {
       "assumptions": "Target population, comparator, causal or predictive estimand and uncertainty. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "ef0452fec8fb18df7f0f005a8e3c95874e14c950277a9b17bc294ae5d052ea45",
+      "closure_sha256": "8ce88a615bb798839f21654661371cc12f48775c0b5bc5c55d5538e716bc2c7a",
       "consumer": "Learning and empirical inference maintainers reviewing evaluate-sequential-decisions.v1",
       "consumes": [],
       "examples": {
@@ -2924,7 +2957,7 @@
     "evaluate-system-one-decisions": {
       "assumptions": "Preserve the model contract, adapter identity and independently observed outcomes. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "761820eb97f53337b7f4658f8d3059694cdbada5e3f01dd9c82d624958667a70",
+      "closure_sha256": "4cdd7c5aa9fde87564415dca00ae2c299bef12e9ec5aaad260339f1c237bf483",
       "consumer": "Operations and applications maintainers reviewing evaluate-system-one-decisions.v1",
       "consumes": [],
       "examples": {},
@@ -2940,7 +2973,7 @@
     "explain-proofs": {
       "assumptions": "One pinned text and a reader who checks the cited passages and exceptional cases.",
       "authority": "scoped-evidence",
-      "closure_sha256": "4363a2e341ff3c19afb59e7e7a37dd9fd876418c9358f2f9e59b53949ddead14",
+      "closure_sha256": "929d4c31973bdede1af4e830c04917f3280be9ce26c99daa200d93d4090d5f05",
       "consumer": "Readers reconstructing a proof and assessing which insights follow.",
       "consumes": [],
       "examples": {
@@ -2962,7 +2995,7 @@
     "formalize-mathematical-physics": {
       "assumptions": "Dictionary from physical quantity to formal object, domain and joint assumptions. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "67c43158ae3c463f802199a734f8d01a9dfb938f72969427086314aa6badc449",
+      "closure_sha256": "2718d1486203b534437a89ea265d70b168ac68c1510bc57f0aecd5aaa1dce785",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing formalize-mathematical-physics.v1",
       "consumes": [],
       "examples": {},
@@ -2978,7 +3011,7 @@
     "formalize-mathematics": {
       "assumptions": "Independent problem, certificate, coverage and relation to the final claim. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "117b43dd47ee2a5035d5ead875f13d89ebd81abe5e9ef985cfb1eb1ec149232d",
+      "closure_sha256": "8a22c04bc4434a1e19a81ded49e2a8f02ad80367406e2a9c3a3f3716b83ca833",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing formalize-mathematics.v1",
       "consumes": [
         "engineering-mode",
@@ -3006,7 +3039,7 @@
     "founder-brief": {
       "assumptions": "Decision owner, rationale, observations, permissions and reopening events. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "e12eddf8ac6284bfef5ce0788ee43dfa44c06f410eb54cadccaa02783f8d1648",
+      "closure_sha256": "afa714959c724adf88e58f8b46d5e9ea1ad7cd7ce87921f56f6849a37126c569",
       "consumer": "Direction and coordination maintainers reviewing founder-brief.v1",
       "consumes": [],
       "examples": {},
@@ -3022,7 +3055,7 @@
     "frame-research-questions": {
       "assumptions": "Question, design, inputs, attempts, support, limitations and claim lineage. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "f7bdf2fb9b3ec685e095e0474423e1b30a9992517140224d08977d98e9e7ed7d",
+      "closure_sha256": "18e5a576fc96e5c20f61cf4a3737553c33743bfb1ae2c2c94ff016940b429855",
       "consumer": "Study design and publication maintainers reviewing frame-research-questions.v1",
       "consumes": [],
       "examples": {},
@@ -3038,7 +3071,7 @@
     "gate-integration": {
       "assumptions": "Goal, provider implications, verified core, adapter links and release observation. The controller rechecks the combined subject, authority, assignments and current plan at use.",
       "authority": "scoped-evidence",
-      "closure_sha256": "4d0193e6c2527010a4e00f896394793feea2dd8cfd9ba58ae7de3a56d2d9cecb",
+      "closure_sha256": "6734fc92b7bfcf58b22b57ecd85c6947b54732725e4af62d1e50e071012fa166",
       "consumer": "Systems and assurance maintainers reviewing gate-integration.v1",
       "consumes": [
         "compose-guarantees",
@@ -3057,7 +3090,7 @@
     "identify-causal-effects": {
       "assumptions": "Target population, comparator, causal or predictive estimand and uncertainty. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "3c98d0702b8fefd50d1753b15693d2577551622ec6bf25e2815e2ece2164b42d",
+      "closure_sha256": "bd9e37463cca3950cd2a3d3a5ec4d8551c4da4a393d70880e5f99b516ba351f2",
       "consumer": "Learning and empirical inference maintainers reviewing identify-causal-effects.v1",
       "consumes": [],
       "examples": {
@@ -3079,7 +3112,7 @@
     "identify-quantum-subsystems": {
       "assumptions": "Frozen hypothesis set, theorem type, bounds, witness or obstruction. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "4fcdeb312c6f25e2eb4ed68a634c14b3cbdbe3b32a80ccbbda94a33e47c6d515",
+      "closure_sha256": "6f164f45790209b8be5efabb3ce4d614412b08d013f831e9ebd6e30812ffe1dc",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing identify-quantum-subsystems.v1",
       "consumes": [],
       "examples": {},
@@ -3095,7 +3128,7 @@
     "identify-system-dynamics": {
       "assumptions": "Plant, controller, sampled dynamics, disturbance class and stability certificate. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "42d3421855bce1160402b0ad47778cf6b294e4ffbdf5ea27ad919bda240b74f4",
+      "closure_sha256": "7301c434d52d360706f2bda45625fdc313144987992e591621ed5f5075e9ac85",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing identify-system-dynamics.v1",
       "consumes": [
         "engineering-mode"
@@ -3122,7 +3155,7 @@
     "integrate-formal-theories": {
       "assumptions": "Dictionary from physical quantity to formal object, domain and joint assumptions. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "7894e9e6d9a7bf98b74816756c0f22111001a095782cb7b03c157502049105eb",
+      "closure_sha256": "2c58e6c117cfaa88a5054f9a452cb965002175712d1e23bd64407733c28c11d5",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing integrate-formal-theories.v1",
       "consumes": [],
       "examples": {},
@@ -3138,7 +3171,7 @@
     "integrate-jev-api": {
       "assumptions": "Preserve the model contract, adapter identity and independently observed outcomes. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "d32ac9f3c880d3eaa24f8a073737505a76f9c0619071d52610e171870c1b02ef",
+      "closure_sha256": "17db966e2de3682cd712ea2a9a6ea9f7860a074289f616034a89a9c8b5ce9b2f",
       "consumer": "Operations and applications maintainers reviewing integrate-jev-api.v1",
       "consumes": [],
       "examples": {},
@@ -3154,7 +3187,7 @@
     "invent-computational-methods": {
       "assumptions": "Question, design, inputs, attempts, support, limitations and claim lineage. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "0d4f37f0a13b14a83645e3ff920efab03de87655f131d8d9e98f39313584e801",
+      "closure_sha256": "40a5b6b522cc3d2d14e6290f11d2470e008b441916130e19fadc438e5d3eb183",
       "consumer": "Study design and publication maintainers reviewing invent-computational-methods.v1",
       "consumes": [],
       "examples": {},
@@ -3170,7 +3203,7 @@
     "isolate-workspaces": {
       "assumptions": "Assignment, owner, isolation, admissible work and independent result. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "303d7f55df6af3ed4ee3dfe8bf877ef6840202d17dcf80e87508520127890df6",
+      "closure_sha256": "e71fa4492fda7d79841ce3b4f47337db56338b8ce6c58cc1178b48304b642194",
       "consumer": "Direction and coordination maintainers reviewing isolate-workspaces.v1",
       "consumes": [],
       "examples": {},
@@ -3186,7 +3219,7 @@
     "justify-analytic-transforms": {
       "assumptions": "Quantifiers, domains, convergence hypotheses and error terms. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "049615203e3ad370da7ffab77f25b576ac24cd43c47af03a435f2929ddb3b7af",
+      "closure_sha256": "7eb916d1c9fb60a241d65cc33cffdce16c8f0b67f7a0c7140f93f96c88790142",
       "consumer": "Mathematical research and proof methods maintainers reviewing justify-analytic-transforms.v1",
       "consumes": [],
       "examples": {
@@ -3208,7 +3241,7 @@
     "justify-symmetry-reductions": {
       "assumptions": "Generator, coverage, symmetry justification and explicit strategy or extremizer. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "2b47658b279d56ba70472d3eaf48a3d64b5385661d99d2760dc5accd8e15e81d",
+      "closure_sha256": "5478e02a5929bb1d76fc52ec425a247c466c94edf7f87961f398ef242433a3c2",
       "consumer": "Mathematical research and proof methods maintainers reviewing justify-symmetry-reductions.v1",
       "consumes": [],
       "examples": {
@@ -3230,7 +3263,7 @@
     "lift-computational-certificates": {
       "assumptions": "Fixed target, alternative proof routes, dependencies, terms and witnesses. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "b08a03426d16f975390d807ade9ed53b658e28b0ea5f1c3e4595c7112fd307a7",
+      "closure_sha256": "bff64485e9e7c97468f51b554872123754d15c852f5f1bba9234f6e219db5797",
       "consumer": "Mathematical research and proof methods maintainers reviewing lift-computational-certificates.v1",
       "consumes": [],
       "examples": {
@@ -3254,7 +3287,7 @@
     "maintain-proofs": {
       "assumptions": "Caller promise, protected oracle, target, negative control and observation. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "ff6be45d5d7d264dd360bef94cd5243da4edb39573d91d82c6e52b896ab65cb4",
+      "closure_sha256": "87fa201fc3b8d3d7d036403fe9f367d1cd28f5153178b3320189588671bda933",
       "consumer": "Systems and assurance maintainers reviewing maintain-proofs.v1",
       "consumes": [],
       "examples": {},
@@ -3270,7 +3303,7 @@
     "map-formal-prerequisites": {
       "assumptions": "Fixed target, alternative proof routes, dependencies, terms and witnesses. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "fcb4efcdabef650a295125f7497f6b7976db508e0b360f748888a671c5c9a356",
+      "closure_sha256": "b320ae53f4eb16cb6ef448674150e3a970ed98c960ffb7f23100785059571f0d",
       "consumer": "Mathematical research and proof methods maintainers reviewing map-formal-prerequisites.v1",
       "consumes": [],
       "examples": {
@@ -3292,7 +3325,7 @@
     "map-guarantees": {
       "assumptions": "Goal, provider implications, verified core, adapter links and release observation. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "fdd6d2327e3f8c0752296b5b2160c34195002dc5d8c0923678279aa8ae3bcb46",
+      "closure_sha256": "63f498fa12ec74c844ec43fa8a0b4e73e74534e4fd25643389d4cb5f99e7c2f3",
       "consumer": "Systems and assurance maintainers reviewing map-guarantees.v1",
       "consumes": [],
       "examples": {},
@@ -3308,7 +3341,7 @@
     "map-prior-art": {
       "assumptions": "Question, design, inputs, attempts, support, limitations and claim lineage. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "de78961075f8796a2dc3fec90697274024ed2174d5e569cdc8ac0a7c05e9da23",
+      "closure_sha256": "2f6439c9203f6ad71d848a68b557fb75a390ec22aae4452f2fdecd23996f3cf9",
       "consumer": "Study design and publication maintainers reviewing map-prior-art.v1",
       "consumes": [],
       "examples": {},
@@ -3324,7 +3357,7 @@
     "map-service-capacity": {
       "assumptions": "Build, deployment, authorized cohort, observation window and rollback trigger. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "76111efc23a72d53146a14e313b9d953438fef373e4d80d0d4c5828535cdf3e9",
+      "closure_sha256": "7b00506d4749528a1d329d6f57c54bb19d8c6bd7e428736b26c085059242b07e",
       "consumer": "Operations and applications maintainers reviewing map-service-capacity.v1",
       "consumes": [],
       "examples": {},
@@ -3340,7 +3373,7 @@
     "match-effective-theories": {
       "assumptions": "Symmetry action, conserved quantity, matching assumptions and domain. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "eef1803b1aa59beb584ec042ab1fd5b76da89dbbdc73a922c5e9f71c4f26d4f4",
+      "closure_sha256": "1eabb44e4405e06f0b5f9211e62794a6d0daf8aa5526f8c6af7ba3e7bcb39702",
       "consumer": "Physics maintainers reviewing match-effective-theories.v1",
       "consumes": [],
       "examples": {
@@ -3362,7 +3395,7 @@
     "measure-performance": {
       "assumptions": "Caller promise, protected oracle, target, negative control and observation. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "fe83b00f43d896c37939e7c3221ccbefde76a63c17556299a71f8560ca5ab6ef",
+      "closure_sha256": "d49b416bd398942f3543909ba9fdad18e00ef1500453f29a83524f204268786c",
       "consumer": "Systems and assurance maintainers reviewing measure-performance.v1",
       "consumes": [],
       "examples": {},
@@ -3378,7 +3411,7 @@
     "measure-predictive-complexity": {
       "assumptions": "Level of description, size range, closure, currents and rival explanations. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "4e7f6e8b06eb1fe7cecbb1fdeb4c2c4367cb369b1f2c345db197c40a8af487e7",
+      "closure_sha256": "2d6eb8d29fdf2bdf28a9af7b38f81ca667330d90f53860c02ea86b4cc35baee0",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing measure-predictive-complexity.v1",
       "consumes": [
         "engineering-mode"
@@ -3405,7 +3438,7 @@
     "migrate-interface": {
       "assumptions": "Interface change, effects, overlap, supported versions and joint replay. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "44e5e2134a631453742e95bbf772c879051adde2028108bf5e6b05e133db2a40",
+      "closure_sha256": "4d5a1e623b6c40da207f36f995e0a52c74bc80fac270a5a4adfdc74ec37ad94a",
       "consumer": "Product and implementation maintainers reviewing migrate-interface.v1",
       "consumes": [],
       "examples": {},
@@ -3421,7 +3454,7 @@
     "model-agent-interactions": {
       "assumptions": "Shared model identity, event map and transfer certificate. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "8a52b997fe1a144c30afc1911192b80a1927b5d6d03c67d57b8fbf9fdbc30e9a",
+      "closure_sha256": "23601240c0d3d1658ead3ffb9fea9b67d27c9fe020a296c4afba058f30706084",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing model-agent-interactions.v1",
       "consumes": [
         "engineering-mode"
@@ -3448,7 +3481,7 @@
     "model-domain": {
       "assumptions": "Decision, intended observable effects, rejected alternatives and constraints. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "97c644452da839cf047ef2b3ffded9362beefa51b03180e25c0974ceed5ee0c4",
+      "closure_sha256": "68b1f9088908c80b8203cbb2b318ab7788ee2c538b0e7f11f7681743a14b63c9",
       "consumer": "Product and implementation maintainers reviewing model-domain.v1",
       "consumes": [],
       "examples": {},
@@ -3464,7 +3497,7 @@
     "monitor-assumptions": {
       "assumptions": "Goal, provider implications, verified core, adapter links and release observation. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "f2b7135c93ab41d65e194fdc29d7b70f0391eb68ea71cc47a55339f1bbb77998",
+      "closure_sha256": "c815b89bde42e009b3660cb3e7e7bcb535a87eae1245c24ff8e4c44ec00bce52",
       "consumer": "Systems and assurance maintainers reviewing monitor-assumptions.v1",
       "consumes": [],
       "examples": {},
@@ -3480,7 +3513,7 @@
     "optimize-kernels": {
       "assumptions": "Existing specialist certificate bound to exact operations and their implementation. The specialist replays facts independently collected for the precise operations and implementation.",
       "authority": "scoped-evidence",
-      "closure_sha256": "8130b8d9cd7d30e70a096b744278be9023b876dd6271932b80fae7bbcdb64087",
+      "closure_sha256": "35d25c9413851b741c090661c04f81783d534edfa36ae11b6467c80285aa20bb",
       "consumer": "Systems and assurance maintainers reviewing optimize-kernels.v1",
       "consumes": [
         "compose-guarantees",
@@ -3506,7 +3539,7 @@
     "partition-failures": {
       "assumptions": "Assignment, owner, isolation, admissible work and independent result. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "80f28eea48b9b198b873ec6be630b194e7896723f451bad819126f5f0cc18d9a",
+      "closure_sha256": "6813b04d262b04e355da4c69e1acd61569f722c94ab0145e3f3985a69517a87b",
       "consumer": "Direction and coordination maintainers reviewing partition-failures.v1",
       "consumes": [],
       "examples": {},
@@ -3522,7 +3555,7 @@
     "perform-symbolic-computation": {
       "assumptions": "Independent problem, certificate, coverage and relation to the final claim. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "c055ebcd70894a65331edddca71ef301ea0b7a3b9e98442cd31241eb85c230c8",
+      "closure_sha256": "660c9453377d57cf861737cfc26d63ffc82403b448a2cf59b2c60a4f8b879648",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing perform-symbolic-computation.v1",
       "consumes": [
         "engineering-mode"
@@ -3549,7 +3582,7 @@
     "plan-delivery": {
       "assumptions": "Interface change, effects, overlap, supported versions and joint replay. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "7deef4f3f66b9bbbf08c3d2dced72f1ecea7db70f939946511bd89e4751c37a3",
+      "closure_sha256": "5cbec77ccb6abd1e2137a326ab800cb36e3bce76b77b11cc676fa5209b273fd4",
       "consumer": "Product and implementation maintainers reviewing plan-delivery.v1",
       "consumes": [],
       "examples": {},
@@ -3565,7 +3598,7 @@
     "plan-proof-reductions": {
       "assumptions": "Fixed target, alternative proof routes, dependencies, terms and witnesses. Each premise resolves to independently checked evidence under the exact definitions.",
       "authority": "scoped-evidence",
-      "closure_sha256": "2ab98e6a2f92da19d9eb83f8eeff0444ca19d82d6145eee71cbabb41911a3031",
+      "closure_sha256": "ed5fed9f95f4ec82d71a42ac53464564776fc739dcf706d33e207f00a4a6c453",
       "consumer": "Mathematical research and proof methods maintainers reviewing plan-proof-reductions.v1",
       "consumes": [
         "engineering-mode"
@@ -3590,7 +3623,7 @@
     "prepare-research-submissions": {
       "assumptions": "Exact exhibit, support links, disclosure, uncertainty and approval status. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "5f70e015bab2a392b6dc90f8254a6b31880d51458338a49fc5f2fd2117c7b4d3",
+      "closure_sha256": "031eb09b4505e771b47df5b0a5c0e77d78ee5de5d4929efc17502276346baea0",
       "consumer": "Study design and publication maintainers reviewing prepare-research-submissions.v1",
       "consumes": [],
       "examples": {},
@@ -3606,7 +3639,7 @@
     "prepare-system-one-evidence": {
       "assumptions": "Preserve the model contract, adapter identity and independently observed outcomes. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "035ad748097938e94382adcaa4a720906cda4f1a53274b8ed5fed88f0e6dbce2",
+      "closure_sha256": "ed179d18a9fedc2fbdfb9a6e2a19b2e0e22a1cf40c68d95b47218f95c70c1a6c",
       "consumer": "Operations and applications maintainers reviewing prepare-system-one-evidence.v1",
       "consumes": [],
       "examples": {},
@@ -3622,7 +3655,7 @@
     "prevent-recurrence": {
       "assumptions": "Decision owner, rationale, observations, permissions and reopening events. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "6f0f618eacfa6bc9cdeb6bf2587d78217204713146957d203663af5172a404e3",
+      "closure_sha256": "daf658cd49e6bff529fba90596ec7b4aab060e14cf7a0c99c6c05098542a26b8",
       "consumer": "Direction and coordination maintainers reviewing prevent-recurrence.v1",
       "consumes": [],
       "examples": {},
@@ -3638,7 +3671,7 @@
     "protect-data-flow": {
       "assumptions": "Existing specialist certificate bound to exact operations and their implementation. The specialist replays facts independently collected for the precise operations and implementation.",
       "authority": "scoped-evidence",
-      "closure_sha256": "33ba94e262ce394debfa555604033c5c35ecebbeb2073a54bdc0a05ced9e2d78",
+      "closure_sha256": "87a6d8970276dd5ac15e722dddde37d7008b8e7c75b3faf68fa2a92888b55851",
       "consumer": "Systems and assurance maintainers reviewing protect-data-flow.v1",
       "consumes": [
         "compose-guarantees",
@@ -3664,7 +3697,7 @@
     "prove-arithmetic-reductions": {
       "assumptions": "Domain, divisibility and local conditions, exact constants and witness. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "bb92d6713bbd83092723e3888eb4d9b4dac4546991483bcc2b16fc48f491bb54",
+      "closure_sha256": "f4f5eb841b7171b1ca0a8f636b03f8e1a4205ac87d925f16a54c378f036723f2",
       "consumer": "Mathematical research and proof methods maintainers reviewing prove-arithmetic-reductions.v1",
       "consumes": [],
       "examples": {
@@ -3693,7 +3726,7 @@
     "prove-circuit-lower-bounds": {
       "assumptions": "Machine model, reduction, quantifiers, cost and obstruction. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "b2a5c1a853268870517658ac5857ea95c8baeea880e15f99b2710e0ee3c30307",
+      "closure_sha256": "0dc60302e77595fb7f161e66b1961e1cef8b1f04448b1da4e5a508d739822115",
       "consumer": "Theoretical computer science maintainers reviewing prove-circuit-lower-bounds.v1",
       "consumes": [],
       "examples": {
@@ -3715,7 +3748,7 @@
     "prove-communication-bounds": {
       "assumptions": "Machine model, reduction, quantifiers, cost and obstruction. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "27e947a6d8d2c10502ca1019e007a01e9574b8b1d9e0c335e47ae9e5cada850d",
+      "closure_sha256": "13e9f7d85089ed08b72cb39c24f7ecbfe031fd1572cceb8f50a7aa7eaac71455",
       "consumer": "Theoretical computer science maintainers reviewing prove-communication-bounds.v1",
       "consumes": [],
       "examples": {
@@ -3737,7 +3770,7 @@
     "prove-complexity-bounds": {
       "assumptions": "Frozen hypothesis set, theorem type, bounds, witness or obstruction. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "cd59c0e341c1901fe8b30ae511123535d9aa227a630ee69f8f282ebdacf85cd5",
+      "closure_sha256": "32d6580e5f712e4499985f01f1a3ed176eb3492f3fe4354880d8a1808d30b95f",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing prove-complexity-bounds.v1",
       "consumes": [],
       "examples": {
@@ -3759,7 +3792,7 @@
     "prove-decidability-reductions": {
       "assumptions": "Formal language, theory, interpretation, witnesses and assumptions. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "ba586c7260d5ee80353452770711dbb6551c6487b7d2959903c7dc98d8b62527",
+      "closure_sha256": "8984fb8d239e329a6c11920db542a2d5a8264f28ffc8172e85e9a44de0438c8a",
       "consumer": "Mathematical research and proof methods maintainers reviewing prove-decidability-reductions.v1",
       "consumes": [],
       "examples": {
@@ -3781,7 +3814,7 @@
     "prove-extremal-bounds": {
       "assumptions": "Generator, coverage, symmetry justification and explicit strategy or extremizer. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "6e76bb26bccf749d072a39d40bc2e7b2a86a7c34ae2e62cfc1861b9be0babe05",
+      "closure_sha256": "43d9b3e06c4c469c50e10594f6cee1440b9313a6f9fcf0841ba56c4ae21d3d61",
       "consumer": "Mathematical research and proof methods maintainers reviewing prove-extremal-bounds.v1",
       "consumes": [],
       "examples": {
@@ -3803,7 +3836,7 @@
     "prove-nonlinear-existence": {
       "assumptions": "Boundary and initial conditions, model, residual, norm and convergence argument. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "9b5b57903d3db00e0a9c14787c841b4cab0bef05844653aadea7b968d930076d",
+      "closure_sha256": "1820604e421db39682811bd4b1c2745c79d14d65a8117fe68f90a1dd825ec404",
       "consumer": "Physics maintainers reviewing prove-nonlinear-existence.v1",
       "consumes": [],
       "examples": {
@@ -3825,7 +3858,7 @@
     "prove-probabilistic-bounds": {
       "assumptions": "Quantifiers, domains, convergence hypotheses and error terms. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "f453db819c5dca7c68e96e8134c6d5036b88457d995128b4c8d6c2305f5c5e92",
+      "closure_sha256": "9f08ea337be5e661653650e9b2bb3ce4b02cbe74ddd48539b97dff42b571816e",
       "consumer": "Mathematical research and proof methods maintainers reviewing prove-probabilistic-bounds.v1",
       "consumes": [],
       "examples": {
@@ -3847,7 +3880,7 @@
     "prove-regularity-estimates": {
       "assumptions": "Quantifiers, domains, convergence hypotheses and error terms. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "e62a994f4f884f2d8d2166af0a14be6a8d39add17032006221665f2119eddb02",
+      "closure_sha256": "f5e372b323b530fff7cf5b14dee689a69b401616e2fffde7baf400541df2c3e2",
       "consumer": "Mathematical research and proof methods maintainers reviewing prove-regularity-estimates.v1",
       "consumes": [],
       "examples": {
@@ -3869,7 +3902,7 @@
     "prove-uniform-bounds": {
       "assumptions": "Frozen hypothesis set, theorem type, bounds, witness or obstruction. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "0873a1ae9c6dd3eb485b1492d19239be6251be761953647bbaf59f1e26789e81",
+      "closure_sha256": "a9e35eed90b74af920c837e5e82ab34e3edea8abfbec2ab5e880bb093b7a7f45",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing prove-uniform-bounds.v1",
       "consumes": [],
       "examples": {},
@@ -3885,7 +3918,7 @@
     "qualify-agent-workflows": {
       "assumptions": "Assignment, owner, isolation, admissible work and independent result. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "581234d2d2226bdaec26095b8ff66727dc358bf0318e7ef7a9c32259b8e952c2",
+      "closure_sha256": "fe27d75f73ccce3161c7b83a1ae8afe4b734335a6f4b613f85e850685ed5ed80",
       "consumer": "Direction and coordination maintainers reviewing qualify-agent-workflows.v1",
       "consumes": [
         "engineering-mode"
@@ -3903,7 +3936,7 @@
     "qualify-release": {
       "assumptions": "Goal, provider implications, verified core, adapter links and release observation. The controller rechecks the combined subject, authority, assignments and current plan at use.",
       "authority": "scoped-evidence",
-      "closure_sha256": "8edad92f60724f6fafcc198579cbd7b9ab52e40b9bccb219c232b3aa92519db3",
+      "closure_sha256": "e60b776f708fa9d0fc13c0a29ac097c459bde74db25c4d26d703b9c0b4d33b1f",
       "consumer": "Systems and assurance maintainers reviewing qualify-release.v1",
       "consumes": [
         "engineering-mode"
@@ -3921,7 +3954,7 @@
     "reconcile-data": {
       "assumptions": "Existing specialist certificate bound to exact operations and their implementation. The specialist replays facts independently collected for the precise operations and implementation.",
       "authority": "scoped-evidence",
-      "closure_sha256": "674f0ccdc6a06970ec07faf34078ea437561dab0b605d9629e8957dffed849e0",
+      "closure_sha256": "26a3448183d7ea0f5a9d2c072cb1970fe4f8e5e66b96bb3867b6cd1f641f88dc",
       "consumer": "Systems and assurance maintainers reviewing reconcile-data.v1",
       "consumes": [
         "compose-guarantees",
@@ -3947,7 +3980,7 @@
     "record-decisions": {
       "assumptions": "Decision owner, rationale, observations, permissions and reopening events. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "450863635916935a9ae67d9e2fe448b07e61a666088714da6ef40a70761615f7",
+      "closure_sha256": "002f066aae69d40c7bd2fc9a84c49f587e26ca7bb8107731fe3d4a52e7242241",
       "consumer": "Direction and coordination maintainers reviewing record-decisions.v1",
       "consumes": [],
       "examples": {},
@@ -3963,7 +3996,7 @@
     "recover-disk-space": {
       "assumptions": "Decision owner, rationale, observations, permissions and reopening events. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "30e0e0c3efc55224e48169a4638c6997c429a421f3bb5dd9dc8474ab116a10a0",
+      "closure_sha256": "6231983d69a0a19085fc76328d5390d6beff0706cb1ad86b63c4b4356df31f69",
       "consumer": "Direction and coordination maintainers reviewing recover-disk-space.v1",
       "consumes": [
         "engineering-mode"
@@ -3981,7 +4014,7 @@
     "rehearse-recovery": {
       "assumptions": "Build, deployment, authorized cohort, observation window and rollback trigger. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "137b74ceffaed5c5434c93bb96a3a7ec035b70e2d6dc6a7888c4e79d9dd0da00",
+      "closure_sha256": "4f0c034d175220ac5ae602ef545abefc20811f1b5cdb05916a9f50fc866425c9",
       "consumer": "Operations and applications maintainers reviewing rehearse-recovery.v1",
       "consumes": [],
       "examples": {},
@@ -3997,7 +4030,7 @@
     "render-3d-scenes": {
       "assumptions": "Model identity, coordinates, units, projection and observed user task. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "539f5602cc791f0a2226130f8801e5f257ae6d760c01bd1cd810a0ce7a2c4842",
+      "closure_sha256": "63fae81b132f70d3a170ea4d7118f791411c5c201676323ada32df062b55db04",
       "consumer": "Product and implementation maintainers reviewing render-3d-scenes.v1",
       "consumes": [],
       "examples": {},
@@ -4013,7 +4046,7 @@
     "reproduce-research": {
       "assumptions": "Question, design, inputs, attempts, support, limitations and claim lineage. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "037fc07db99c447cc3a9e14d9144f8bd15ee9730611e0c18749d7218f4b6f82f",
+      "closure_sha256": "182a29a3b1d59861354104c6f2f4dee256d1b5b1166f94853bd62820472d9872",
       "consumer": "Study design and publication maintainers reviewing reproduce-research.v1",
       "consumes": [],
       "examples": {},
@@ -4029,7 +4062,7 @@
     "resolve-problem-status": {
       "assumptions": "Fixed target, alternative proof routes, dependencies, terms and witnesses. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "443d71e821ed201022cad3bdef47033bd624c44eff55185208a2302a38bd51f5",
+      "closure_sha256": "0ee4ec6f88de788f3f01acfd98f7fcc9562b8ecab163059f71bfc9a848d70155",
       "consumer": "Mathematical research and proof methods maintainers reviewing resolve-problem-status.v1",
       "consumes": [],
       "examples": {
@@ -4051,7 +4084,7 @@
     "review-readability": {
       "assumptions": "Caller promise, protected oracle, target, negative control and observation. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "f2419a83bca6d3898d8674c3f1901058d4c59ed7a6ece2e00967f62f602ff908",
+      "closure_sha256": "dbaad751bbb9660dbbe707b662defec6fbff8653eb3274245d3c4033abb017ed",
       "consumer": "Systems and assurance maintainers reviewing review-readability.v1",
       "consumes": [],
       "examples": {},
@@ -4067,7 +4100,7 @@
     "review-research-ethics": {
       "assumptions": "Exact exhibit, support links, disclosure, uncertainty and approval status. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "8e9a3a342d2e1899af1cf9bd758b4c5b7badb7fde61132cc35dd20dbeb296928",
+      "closure_sha256": "2ebdeba9f493f44671168f7520ed89b20db4aa91c6f9fc64a3c5e92856c1bf06",
       "consumer": "Study design and publication maintainers reviewing review-research-ethics.v1",
       "consumes": [],
       "examples": {},
@@ -4083,7 +4116,7 @@
     "run-experiment-campaigns": {
       "assumptions": "Question, design, inputs, attempts, support, limitations and claim lineage. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "4b2f9344cb92b37504b9dff1afd6b90fc440713292ea41c7ab533ba2f8a0ff5a",
+      "closure_sha256": "9202096e6841ca4d83cdae9ebdef7ad8a77dec6f10e408de187e0d59f531e20e",
       "consumer": "Study design and publication maintainers reviewing run-experiment-campaigns.v1",
       "consumes": [],
       "examples": {},
@@ -4099,7 +4132,7 @@
     "search-formal-proofs": {
       "assumptions": "Fixed target, alternative proof routes, dependencies, terms and witnesses. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "d15c7ad337716771d9fe4312be9f65f83181d97d45074ab9aa99094ebfe3f492",
+      "closure_sha256": "47f96837e3e9307350432eafdc2d349f387694ddebf20681973528dea9732130",
       "consumer": "Mathematical research and proof methods maintainers reviewing search-formal-proofs.v1",
       "consumes": [
         "engineering-mode",
@@ -4127,7 +4160,7 @@
     "select-atlas-results": {
       "assumptions": "The editor checks private catalog provenance, project originals, search coverage, review independence and unresolved objections.",
       "authority": "scoped-evidence",
-      "closure_sha256": "bc87d8bfb40f14eb92bea72a457a18aa96a26947b9404fa562a8810fb14f11d6",
+      "closure_sha256": "365d92ef001c2e291c88e754809a64f49b983ce3dd9bd44f6846e2c6f440e147",
       "consumer": "Research editor reviewing select-atlas-results.v1",
       "consumes": [
         "formalize-mathematics",
@@ -4150,7 +4183,7 @@
     "solve-constraints": {
       "assumptions": "Independent problem, certificate, coverage and relation to the final claim. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "57135c8891fc6de4fc2ba8566f4b7231d8cf4dffb93e5519fbdf09c0423a012b",
+      "closure_sha256": "1050e57976bbc7c4b14e5869c7d66d914572d4a81e8617ec4567669173f7e922",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing solve-constraints.v1",
       "consumes": [
         "engineering-mode"
@@ -4177,7 +4210,7 @@
     "stress-test-generalization": {
       "assumptions": "Target population, comparator, causal or predictive estimand and uncertainty. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "42c50e11dd3e3fc5d656b32e761f08afd155327f8a2d065292098c78c38a0e36",
+      "closure_sha256": "ae5b8922319d3a059bc56495a05557320f68196888dad49eeaa3b00bba22964a",
       "consumer": "Learning and empirical inference maintainers reviewing stress-test-generalization.v1",
       "consumes": [],
       "examples": {
@@ -4199,7 +4232,7 @@
     "study-adaptive-systems": {
       "assumptions": "Population, rule, strategy, observer effect and closed-loop history. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "5116cbce16e32a4bdc4422d1b8552d9b70f7048a15fb62a09cf4d54f832631ab",
+      "closure_sha256": "8b81a809a22353562f94734f8da7808b7adf18da1356347bd66b5e7e785786c7",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing study-adaptive-systems.v1",
       "consumes": [
         "engineering-mode"
@@ -4226,7 +4259,7 @@
     "study-data-value": {
       "assumptions": "Target population, comparator, causal or predictive estimand and uncertainty. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "1c8e6f55bc1ffc7d775cde34e7899af33d264313678c1a5a8059e219f3363b99",
+      "closure_sha256": "f672109759b9c1c237d2fbe4c11359eee8804bfe4dced9fd59a37c65ca45be37",
       "consumer": "Learning and empirical inference maintainers reviewing study-data-value.v1",
       "consumes": [],
       "examples": {
@@ -4248,7 +4281,7 @@
     "study-evolutionary-dynamics": {
       "assumptions": "Population, rule, strategy, observer effect and closed-loop history. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "29d61a18311ff7862740aafbbb8d70808b9c1c1eb2fd6120c292720d2761c2c9",
+      "closure_sha256": "2667a057b0c140bb6fd402c2fbaca1c4075c6b8d106d5dbd1620ea6ac60ec1d2",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing study-evolutionary-dynamics.v1",
       "consumes": [
         "engineering-mode"
@@ -4277,7 +4310,7 @@
     "study-generative-models": {
       "assumptions": "Target population, comparator, causal or predictive estimand and uncertainty. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "36df9688159a7e7c7e69105449e0e68312a1a2d193cfd6a54963c7b34e4d9067",
+      "closure_sha256": "a078e1bc53c9e5218eb4a04d42a885a928144765ab6823633f11e21c35d9558c",
       "consumer": "Learning and empirical inference maintainers reviewing study-generative-models.v1",
       "consumes": [],
       "examples": {
@@ -4299,7 +4332,7 @@
     "study-observer-effects": {
       "assumptions": "Population, rule, strategy, observer effect and closed-loop history. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "313c9901bcd43e4b280c3f2fee1d25f6057b1447a36452f08cdc2d638397d67d",
+      "closure_sha256": "5c2aff1d759a4df7aeb98322ec168f2def6de029bdf167995b76efe1b290ad3c",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing study-observer-effects.v1",
       "consumes": [
         "engineering-mode"
@@ -4326,7 +4359,7 @@
     "study-post-training": {
       "assumptions": "Target population, comparator, causal or predictive estimand and uncertainty. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "73305d982db4f0fdbd719edf1c92f15eaa9900420a2a87d74c3c60537dbaeebf",
+      "closure_sha256": "aadeae55fe8cdd94fc3e94d81f4585304c68fce4169518d8924292dd8a8dd3be",
       "consumer": "Learning and empirical inference maintainers reviewing study-post-training.v1",
       "consumes": [],
       "examples": {
@@ -4348,7 +4381,7 @@
     "study-training-dynamics": {
       "assumptions": "Matched baseline, training and evaluation lineage, attribution and uncertainty. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "69c7d6b06f47344c0f293d1a6379bdcbb748c6f43c2ebfaf29b64aa53799423e",
+      "closure_sha256": "cd7a6500feb303df0a6f638225283b3cd2b4182dbe9d88d7b6567be67d01a8cb",
       "consumer": "Learning and empirical inference maintainers reviewing study-training-dynamics.v1",
       "consumes": [],
       "examples": {},
@@ -4364,7 +4397,7 @@
     "summit-training-data-test-questions": {
       "assumptions": "Blueprint, independent key, eligible items, controls and scoring rule. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "3faf02ef31ee9c528d834239d1e6099d96d930c7a777523433a35453b10796f2",
+      "closure_sha256": "3a48dfa5f26890428625c47649b55b0941057bffb23b6a995ff330df3a797cd3",
       "consumer": "Operations and applications maintainers reviewing summit-training-data-test-questions.v1",
       "consumes": [],
       "examples": {},
@@ -4380,7 +4413,7 @@
     "synthesize-auxiliary-lemmas": {
       "assumptions": "Fixed target, alternative proof routes, dependencies, terms and witnesses. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "011bd3ec3e467296bed9c7b0677227ed4e15e1fd0d7e54edc7e9bab7ff6758f6",
+      "closure_sha256": "74a8ebe5c4f65bf0acf758d8aada1e67e38deef0ceb6986672c2529cbb5a6803",
       "consumer": "Mathematical research and proof methods maintainers reviewing synthesize-auxiliary-lemmas.v1",
       "consumes": [],
       "examples": {
@@ -4402,7 +4435,7 @@
     "test-contract": {
       "assumptions": "Caller promise, protected oracle, target, negative control and observation. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "8e02c39c0b5df96a83bb4207ba86284bb777ddc75c5ea32751d20c1bfe78da08",
+      "closure_sha256": "cc54761f082e6e17633a1eece033a7093e0e6177ed511c94b05117a724cf69d7",
       "consumer": "Systems and assurance maintainers reviewing test-contract.v1",
       "consumes": [],
       "examples": {},
@@ -4418,7 +4451,7 @@
     "test-critical-phenomena": {
       "assumptions": "Level of description, size range, closure, currents and rival explanations. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "cd543cf2c6c98347faec20a2ad0c7b8ca71c2c17057edc6d32e3bcbf4aa0abef",
+      "closure_sha256": "ee6e8abb1f64d8c82bf94cd83448dcbef5ca5644e019df331c22dcde02ba21a6",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing test-critical-phenomena.v1",
       "consumes": [
         "engineering-mode"
@@ -4445,7 +4478,7 @@
     "test-emergent-geometry": {
       "assumptions": "Frozen hypothesis set, theorem type, bounds, witness or obstruction. The independent reviewer sees the original inputs, full tool output, run identity and remaining limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "ad73d382ded49238f288a88fc9868ba0206ae1dbb3ec492fc6c81c14936af266",
+      "closure_sha256": "374105ebe292e18661ba022649b2236da82a72de5891b91a201b280f8e6696e7",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing test-emergent-geometry.v1",
       "consumes": [],
       "examples": {},
@@ -4463,7 +4496,7 @@
     "test-emergent-mechanisms": {
       "assumptions": "Level of description, size range, closure, currents and rival explanations. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "a996fc013aebae0c78b4bd3672a366ec9a8ef403bf99a6e5d5f5f94ce15e065b",
+      "closure_sha256": "c2908734fd0d1b8ee1d3b9ca6a549a6f6363e7edeee789d253a9153950e3c628",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing test-emergent-mechanisms.v1",
       "consumes": [
         "engineering-mode"
@@ -4490,7 +4523,7 @@
     "test-measurement-consistency": {
       "assumptions": "Calibration, sensor map, sampling law and inverse uncertainty. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "2deadfd30c8fd486ec7a0adc66a31bedeafdce623b5c15a79b5bf5a6dfac1cd4",
+      "closure_sha256": "667d562d0bc533de7426debe62fd53b25789a583b94952a554843e60d6bd6b79",
       "consumer": "Physics maintainers reviewing test-measurement-consistency.v1",
       "consumes": [],
       "examples": {
@@ -4512,7 +4545,7 @@
     "test-model-mechanisms": {
       "assumptions": "Matched baseline, training and evaluation lineage, attribution and uncertainty. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "bbcf1ea7444e9a250f88ea41cf46bd967aa2da47ed09e0dd9e401759beb403f2",
+      "closure_sha256": "ad13f81425f0285f602b387e171c0a029efe3a7ae498892d7beaad8335764a07",
       "consumer": "Learning and empirical inference maintainers reviewing test-model-mechanisms.v1",
       "consumes": [],
       "examples": {},
@@ -4528,7 +4561,7 @@
     "test-scaling-laws": {
       "assumptions": "Matched baseline, training and evaluation lineage, attribution and uncertainty. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "46005188527321b85ad09962a6a65ad5a54ce0e6ba4c8110f5bf14e709b9e7a7",
+      "closure_sha256": "addc2a4f02671f4655c68b3f10ff0a4ad9339305065987153b293acd0c22bb1b",
       "consumer": "Learning and empirical inference maintainers reviewing test-scaling-laws.v1",
       "consumes": [],
       "examples": {},
@@ -4544,7 +4577,7 @@
     "test-simulation-fidelity": {
       "assumptions": "Blueprint, independent key, eligible items, controls and scoring rule. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "83c824aab5d25fa393c4e193a552fdadb34c6c42f6ba5bb79c82e5b72328be16",
+      "closure_sha256": "b4baa2f333ee8e0deaf549909f74df29e318d8515025207de4cf05bb4c20e882",
       "consumer": "Operations and applications maintainers reviewing test-simulation-fidelity.v1",
       "consumes": [],
       "examples": {},
@@ -4560,7 +4593,7 @@
     "test-stateful-features": {
       "assumptions": "Caller promise, protected oracle, target, negative control and observation. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "a2422945afe2ea640261470a9296d50e4fd56c58544b4fe322868f4101f60ecf",
+      "closure_sha256": "2a0f611e7d9175015b7ccf3c8e0d17c9397a2c9319139b5c84b85db40600d974",
       "consumer": "Systems and assurance maintainers reviewing test-stateful-features.v1",
       "consumes": [],
       "examples": {},
@@ -4576,7 +4609,7 @@
     "trace-cascades": {
       "assumptions": "Component law, coupling, environment, horizon and joint dynamics. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "36dee9ddb827c51a7ede518c2712a6d05d5e8a7fd8d39b0637dcb9710f824ad7",
+      "closure_sha256": "b81f9da8c3e2683cad242d2a0fef617f5a3811ec26ca30f8120e34e898cae544",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing trace-cascades.v1",
       "consumes": [
         "engineering-mode"
@@ -4603,7 +4636,7 @@
     "trace-homological-arguments": {
       "assumptions": "Definitions, maps, coefficient domain and a checked transport or witness. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "1213ff35ae28a39c8e5ac0f63236d655f4668f2c4d5b1e7003723deafff32c93",
+      "closure_sha256": "c45a8ae7c2b41822a6e649b53de91da7d814efdc617a0179d57693ecd9734279",
       "consumer": "Mathematical research and proof methods maintainers reviewing trace-homological-arguments.v1",
       "consumes": [],
       "examples": {
@@ -4625,7 +4658,7 @@
     "transfer-proof-methods": {
       "assumptions": "Fixed target, alternative proof routes, dependencies, terms and witnesses. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "04d4497b9ec9f6a02a9d94a8605b223fba5df20ab0e2622f8a1c58d49bbb181d",
+      "closure_sha256": "236da4e142931af1613798f7749e69aec42cd276200f8b50212c7b77453b1024",
       "consumer": "Mathematical research and proof methods maintainers reviewing transfer-proof-methods.v1",
       "consumes": [],
       "examples": {
@@ -4647,7 +4680,7 @@
     "validate-assessment-items": {
       "assumptions": "Blueprint, independent key, eligible items, controls and scoring rule. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "ec88dbb097bda7e8ef2bb39a1ced74ea9a4d09741a0f79cd9d34f8a8d0ae7201",
+      "closure_sha256": "8be08cfb0187ee7def480faa9b2c46d862712d2ec7bc225e0245a6697a172d84",
       "consumer": "Operations and applications maintainers reviewing validate-assessment-items.v1",
       "consumes": [],
       "examples": {},
@@ -4663,7 +4696,7 @@
     "validate-benchmarks": {
       "assumptions": "Matched baseline, training and evaluation lineage, attribution and uncertainty. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "c5405d0a71eb8a8446ad6cb58953a5c499e6395af8035cad95b6ba9a7569ac0b",
+      "closure_sha256": "28270e84c368ad0514c7df14ec16bc64714a8fd9dd8d20f9f0d38b6c01e69c6a",
       "consumer": "Learning and empirical inference maintainers reviewing validate-benchmarks.v1",
       "consumes": [],
       "examples": {},
@@ -4679,7 +4712,7 @@
     "validate-boundaries": {
       "assumptions": "Decision, intended observable effects, rejected alternatives and constraints. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "18aaf1c2bda76d16470e4e524307e2fcbd09a926169605fe522bbe6b4b476848",
+      "closure_sha256": "c889346cbac99cdd619921e6cc49884980969987187e5ca1d2b44724af9c33a9",
       "consumer": "Product and implementation maintainers reviewing validate-boundaries.v1",
       "consumes": [],
       "examples": {},
@@ -4695,7 +4728,7 @@
     "validate-ensemble-sampling": {
       "assumptions": "Calibration, sensor map, sampling law and inverse uncertainty. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "46538fb6571c37aa396efc0f81bae7b52c157d50933b604f4a22f811072d769d",
+      "closure_sha256": "dc4da53744680bc9de53b9a53fd5c017cb8655f9f55f52fcd7602631224c5157",
       "consumer": "Physics maintainers reviewing validate-ensemble-sampling.v1",
       "consumes": [],
       "examples": {
@@ -4717,7 +4750,7 @@
     "validate-equations-of-state": {
       "assumptions": "Boundary and initial conditions, model, residual, norm and convergence argument. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "25dd7ce76cbb3b94f01e3a58df688fd26133411fe18f123d630b98217cbbfbab",
+      "closure_sha256": "f89782cebc952519fa09e44d54031e4fe1a9ee75339c6581804fe2a3dad6eef5",
       "consumer": "Physics maintainers reviewing validate-equations-of-state.v1",
       "consumes": [],
       "examples": {
@@ -4739,7 +4772,7 @@
     "validate-kinetic-closures": {
       "assumptions": "Boundary and initial conditions, model, residual, norm and convergence argument. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "a80135bec042bdf43e08d7d18b39dc9491c0b65bdba9dd409b9aa92c67b6cc92",
+      "closure_sha256": "d33321c57d44c6e62aa2e1c848dfde950676bbed5b2bfbf295480e3636212054",
       "consumer": "Physics maintainers reviewing validate-kinetic-closures.v1",
       "consumes": [],
       "examples": {
@@ -4763,7 +4796,7 @@
     "validate-observation-models": {
       "assumptions": "Calibration, sensor map, sampling law and inverse uncertainty. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "7019a3283570e7eae49ec406d4fb7aa63e643de7cefa49342007378c8c2cdf16",
+      "closure_sha256": "5c4f2712f48baa7968fc760d4365f2e0ce08e943399b0ae9b572040011544377",
       "consumer": "Physics maintainers reviewing validate-observation-models.v1",
       "consumes": [],
       "examples": {
@@ -4785,7 +4818,7 @@
     "validate-probabilistic-inference": {
       "assumptions": "Frozen hypothesis set, theorem type, bounds, witness or obstruction. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "6525c6e0a8262d070eb8b3b8cc992bcdc385f7d3419eea20e8f8e9da5333bdc4",
+      "closure_sha256": "3cfb39bbb0ebabca06fa19a3d328da17870e420930eda216dafdb0fceaeb6e55",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing validate-probabilistic-inference.v1",
       "consumes": [],
       "examples": {},
@@ -4801,7 +4834,7 @@
     "validate-rare-event-rates": {
       "assumptions": "Calibration, sensor map, sampling law and inverse uncertainty. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "d611ad72d0ea4550d0a5150334f76393a5189ec15949a089035efdc6a325a30a",
+      "closure_sha256": "6d1c2fe88dc07320e2982f1f7f2b9bee2e07beb1e75fef80f01e8ce8de2e9613",
       "consumer": "Physics maintainers reviewing validate-rare-event-rates.v1",
       "consumes": [],
       "examples": {
@@ -4823,7 +4856,7 @@
     "validate-scientific-ml": {
       "assumptions": "Target population, comparator, causal or predictive estimand and uncertainty. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "c87d0c5bcd20c656508dbc44f96ffa5c564a88cc7876b2a4b1b8267209a795a0",
+      "closure_sha256": "aabe8b491e23d317ff3cd10c9872aa72552c8081ae0b259b05307cc2c1ebdfcc",
       "consumer": "Learning and empirical inference maintainers reviewing validate-scientific-ml.v1",
       "consumes": [],
       "examples": {
@@ -4845,7 +4878,7 @@
     "validate-system-one-signals": {
       "assumptions": "Preserve the model contract, adapter identity and independently observed outcomes. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "5ad3c4ac9f509bd451552e1fd2c6ea57db2df63601358483c2fa30cc91a81576",
+      "closure_sha256": "d53cb185e4cec25881d600c42f6db3be5ddf6d1a6589433c3aca2e2f3aa3b8e8",
       "consumer": "Operations and applications maintainers reviewing validate-system-one-signals.v1",
       "consumes": [],
       "examples": {},
@@ -4861,7 +4894,7 @@
     "validate-workflow": {
       "assumptions": "Decision, intended observable effects, rejected alternatives and constraints. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "4ffc459946f64ce468bf05b0aae9b21934d5e56d9a024fe39361ac05b6f18720",
+      "closure_sha256": "76975dacf63afabd63e8c7ced0e0047cb3ca1a10883369d5ea494ae1fad4a496",
       "consumer": "Product and implementation maintainers reviewing validate-workflow.v1",
       "consumes": [],
       "examples": {},
@@ -4877,7 +4910,7 @@
     "verify-algebraic-algorithms": {
       "assumptions": "Cost model, input map, computational operations and proof. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "40446226d6b114de68e36aa6cb171f60976a60890e4055f7564681eb435de167",
+      "closure_sha256": "4bc3d572223e6935e8452e54319d637b20f904a2a207c769ffd853309e037c57",
       "consumer": "Theoretical computer science maintainers reviewing verify-algebraic-algorithms.v1",
       "consumes": [],
       "examples": {
@@ -4899,7 +4932,7 @@
     "verify-atomics": {
       "assumptions": "Existing specialist certificate bound to exact operations and their implementation. The specialist replays facts independently collected for the precise operations and implementation.",
       "authority": "scoped-evidence",
-      "closure_sha256": "e76fa87709381ca03a47669104d76651e3417d9713061fc471e076ea5984e449",
+      "closure_sha256": "bcaf92288c257ce5183ac1b82dd2fdf5f7ff10d99463dfa70e405f99f2893fa1",
       "consumer": "Systems and assurance maintainers reviewing verify-atomics.v1",
       "consumes": [
         "compose-guarantees",
@@ -4925,7 +4958,7 @@
     "verify-coarse-graining": {
       "assumptions": "Shared model identity, event map and transfer certificate. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "3f8c329369d519ed8202beafa827157763bc433d362063e3bd0e2b29d1c654a0",
+      "closure_sha256": "55657d81fcf69c1fdfbec4df86b3f3eab932e161dbf5c8e3af86c671749b0d64",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing verify-coarse-graining.v1",
       "consumes": [
         "engineering-mode"
@@ -4954,7 +4987,7 @@
     "verify-computational-models": {
       "assumptions": "Independent problem, certificate, coverage and relation to the final claim. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "2dde9ab5133254b7d6e5a732e1a7d919bce33864d1861b128359799a53421705",
+      "closure_sha256": "176bbd37be9eb19d63454707845c37538c8ade1b381ae0e06d82ac0b82ba56aa",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing verify-computational-models.v1",
       "consumes": [
         "engineering-mode"
@@ -4981,7 +5014,7 @@
     "verify-conservative-discretizations": {
       "assumptions": "Boundary and initial conditions, model, residual, norm and convergence argument. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "d9f7124f46f382d00795e1f3423011bc8fb0f5063ae87e44f31b3efa6cbe25d2",
+      "closure_sha256": "68cd7d4280fc1e7cdd327595d104e7c63e4f58727e942330fe82e6f88defaee4",
       "consumer": "Physics maintainers reviewing verify-conservative-discretizations.v1",
       "consumes": [],
       "examples": {
@@ -5003,7 +5036,7 @@
     "verify-contracts": {
       "assumptions": "Caller promise, protected oracle, target, negative control and observation. Only the named reviewed exports and exact model configurations have been independently replayed.",
       "authority": "scoped-evidence",
-      "closure_sha256": "6e9129622b7a074ade70693146dcbfc9698b283a8fbdc045107daa554ca7b41f",
+      "closure_sha256": "b2440671687c2ac9249e4d36f3fd16dd5df0ac505caf47d8f46d059fae4c4701",
       "consumer": "Systems and assurance maintainers reviewing verify-contracts.v1",
       "consumes": [
         "engineering-mode"
@@ -5023,7 +5056,7 @@
     "verify-cryptographic-reductions": {
       "assumptions": "Machine model, reduction, quantifiers, cost and obstruction. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "58a3facf83abc7edd99998cae7c5e59e2e6ccd0365940f16c2fac9b9e7377c5b",
+      "closure_sha256": "ca7c47875174ede9a40f4453451421fbdca3f02fbb119fa2454b65dbae50beff",
       "consumer": "Theoretical computer science maintainers reviewing verify-cryptographic-reductions.v1",
       "consumes": [],
       "examples": {
@@ -5045,7 +5078,7 @@
     "verify-developer-docs": {
       "assumptions": "Decision owner, rationale, observations, permissions and reopening events. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "c82d0916f26c00de3fb4bc9412cce4ba9c587fe6aee5c37c021236d88e0ddc8c",
+      "closure_sha256": "f1202ca5042609745c61c533144595254b6d16edf85bcec440b8bb2d7fea18d9",
       "consumer": "Direction and coordination maintainers reviewing verify-developer-docs.v1",
       "consumes": [],
       "examples": {},
@@ -5061,7 +5094,7 @@
     "verify-differential-equations": {
       "assumptions": "Independent problem, certificate, coverage and relation to the final claim. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "c9827d8f891a134aa1d4dd44ade1a59466b39d5471e4c8825efc508257eb5235",
+      "closure_sha256": "4d2103135bb73e2ebe56c0993662c7fc75303d16beddce951744c35f5a5997b7",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing verify-differential-equations.v1",
       "consumes": [
         "engineering-mode"
@@ -5088,7 +5121,7 @@
     "verify-exhaustive-search": {
       "assumptions": "Independent problem, certificate, coverage and relation to the final claim. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "d20f8520e9750fa8220a934b9a9f51edc42d3f23aa0163efa72b2f7dbc3f6ac1",
+      "closure_sha256": "14c90f60ba4589c8d9248abda3ad68f71716580c054027fd10f76b70b46b9c26",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing verify-exhaustive-search.v1",
       "consumes": [
         "engineering-mode"
@@ -5115,7 +5148,7 @@
     "verify-failure-atomicity": {
       "assumptions": "Existing specialist certificate bound to exact operations and their implementation. The specialist replays facts independently collected for the precise operations and implementation.",
       "authority": "scoped-evidence",
-      "closure_sha256": "01ff9d562e79541f39ae8dabc3d5ec46f9a568d8963c0a61d6b17abd62264ce6",
+      "closure_sha256": "f5efdc6e181580eca7ce975df2cc2d3fe3955931ad1f493e61771b339a875467",
       "consumer": "Systems and assurance maintainers reviewing verify-failure-atomicity.v1",
       "consumes": [
         "compose-guarantees",
@@ -5141,7 +5174,7 @@
     "verify-gauge-reductions": {
       "assumptions": "Symmetry action, conserved quantity, matching assumptions and domain. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "354b6aaf1dca489d61db39633ed228309aabc69812573aeb98b850a83ce0494f",
+      "closure_sha256": "fe83e59e41385f0491922a8a7f30c476c4377078215c0379cd4187d6b1e205a6",
       "consumer": "Physics maintainers reviewing verify-gauge-reductions.v1",
       "consumes": [],
       "examples": {
@@ -5163,7 +5196,7 @@
     "verify-incremental-computation": {
       "assumptions": "Existing specialist certificate bound to exact operations and their implementation. The specialist replays facts independently collected for the precise operations and implementation.",
       "authority": "scoped-evidence",
-      "closure_sha256": "cd98ff7113fa2a81ea0eedcec633eea29ef35fd41fa0d2069d051d86594497dd",
+      "closure_sha256": "a4a67d505ea3108ad7dace0cbe9b26e8dd5ceb4eba0ef7d37af85937ce79884b",
       "consumer": "Systems and assurance maintainers reviewing verify-incremental-computation.v1",
       "consumes": [
         "compose-guarantees",
@@ -5191,7 +5224,7 @@
     "verify-journey": {
       "assumptions": "Caller promise, protected oracle, target, negative control and observation. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "a563b0462dd9201a4d2a39b71222e6d9b3b8dfb05865d5a7e7bad1d678ab3308",
+      "closure_sha256": "3a3c81e5741d0fe0fed223617b16d2e905cdad6c042f81765da187568f502861",
       "consumer": "Systems and assurance maintainers reviewing verify-journey.v1",
       "consumes": [],
       "examples": {},
@@ -5207,7 +5240,7 @@
     "verify-memory-safety": {
       "assumptions": "Existing specialist certificate bound to exact operations and their implementation. The specialist replays facts independently collected for the precise operations and implementation.",
       "authority": "scoped-evidence",
-      "closure_sha256": "79022692fcf346ab7de312f829a271f5a7295f347794d61bc3657f621775d4ec",
+      "closure_sha256": "bf9ce964a62b7c7055c180873a757bf3cf4642e06d0d795f94c32093d31ed1da",
       "consumer": "Systems and assurance maintainers reviewing verify-memory-safety.v1",
       "consumes": [
         "compose-guarantees",
@@ -5233,7 +5266,7 @@
     "verify-model-simulations": {
       "assumptions": "Cost model, input map, computational operations and proof. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "84f022b461dcf8087e777c66283752c21d9ce01f96af6254b7ec9807b183f86c",
+      "closure_sha256": "04845ab160f2268064c3415c675edbdfc3dfd40aa05d3a1e9e588f12e9ab5eb7",
       "consumer": "Theoretical computer science maintainers reviewing verify-model-simulations.v1",
       "consumes": [],
       "examples": {
@@ -5260,7 +5293,7 @@
     "verify-numerics": {
       "assumptions": "Existing specialist certificate bound to exact operations and their implementation. The specialist replays facts independently collected for the precise operations and implementation.",
       "authority": "scoped-evidence",
-      "closure_sha256": "5d115a4c427235512c4d5b6878c8028e787ae611c0634a5d765db223f8b04447",
+      "closure_sha256": "12296dec322da4c3f46d7a68b2cf7b15d619c4d64e1ccfe0d3ec141ab4b62fad",
       "consumer": "Systems and assurance maintainers reviewing verify-numerics.v1",
       "consumes": [
         "compose-guarantees",
@@ -5286,7 +5319,7 @@
     "verify-operator-theory": {
       "assumptions": "Dictionary from physical quantity to formal object, domain and joint assumptions. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "346b6b9af9fa76b4744de5cbacd6f089fd30a7b02b03ac7e40b4f9e1a18c8979",
+      "closure_sha256": "c534aaf898c86944aa8cd59b0995e2d4ae393e865f3363fdf57cf717962920d1",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing verify-operator-theory.v1",
       "consumes": [],
       "examples": {},
@@ -5302,7 +5335,7 @@
     "verify-protocol": {
       "assumptions": "Goal, provider implications, verified core, adapter links and release observation. Only the named reviewed exports and exact model configurations have been independently replayed.",
       "authority": "scoped-evidence",
-      "closure_sha256": "c36ae4ed91e6e4e7fb0dfe12ee1777e3b51e4235aa3808d87fad131743e43fff",
+      "closure_sha256": "620d00271ead91f4185202f8a7acdb4451cf8d20afbb65db275519aac2d172d6",
       "consumer": "Systems and assurance maintainers reviewing verify-protocol.v1",
       "consumes": [
         "engineering-mode",
@@ -5324,7 +5357,7 @@
     "verify-quantum-channels": {
       "assumptions": "Hilbert spaces, channels, truncation and error budget. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "619b930e38d23a66f0c1b8f769e7cfe57c6f1ec2f8b49ee36bb209b6636480d3",
+      "closure_sha256": "ec099a327978f7c062ee8ebcac4e1512e5349345a0a081c245672da74b18dd77",
       "consumer": "Physics maintainers reviewing verify-quantum-channels.v1",
       "consumes": [],
       "examples": {
@@ -5346,7 +5379,7 @@
     "verify-quantum-error-correction": {
       "assumptions": "Hilbert spaces, channels, truncation and error budget. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "cd1625b7897f8b4eb6d90b0cfbdc1d1abaffebb1e8c7817f0539312287f6cc6b",
+      "closure_sha256": "d32ea5b6e894ec0ffaf4fe8910b64fbc429c3f5acac1b0b24d6d1ea5f2dbd23d",
       "consumer": "Physics maintainers reviewing verify-quantum-error-correction.v1",
       "consumes": [],
       "examples": {
@@ -5368,7 +5401,7 @@
     "verify-radiative-transfer": {
       "assumptions": "Boundary and initial conditions, model, residual, norm and convergence argument. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "f470827fd08cb516c5218905cb63a33b8466fb21d977abb60f3cfc5c8c39e6d8",
+      "closure_sha256": "229e44726c55fea36a2d299e22d96ed9db4912d1123b9c440ee92f93d6590a01",
       "consumer": "Physics maintainers reviewing verify-radiative-transfer.v1",
       "consumes": [],
       "examples": {
@@ -5390,7 +5423,7 @@
     "verify-regulation": {
       "assumptions": "Plant, controller, sampled dynamics, disturbance class and stability certificate. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "e0ee75225900c2363bc166550d41eed713ab7de3c82aabea12c380d0da526dae",
+      "closure_sha256": "29adb5a740a96554ce4ba8bdd4cfe73f40fdf6e3c2719b73f385228bedf5d7bb",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing verify-regulation.v1",
       "consumes": [
         "engineering-mode"
@@ -5419,7 +5452,7 @@
     "verify-relative-consistency": {
       "assumptions": "Formal language, theory, interpretation, witnesses and assumptions. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "ee67cb7eddb0789dfb053d53ff094a8d0abad360bdd34dd4e3833f682abb6ca2",
+      "closure_sha256": "ad729710c96fa87023eebc52ec87efedf8fab58fece91091bd03365978afcb30",
       "consumer": "Mathematical research and proof methods maintainers reviewing verify-relative-consistency.v1",
       "consumes": [],
       "examples": {
@@ -5443,7 +5476,7 @@
     "verify-relativistic-evolution": {
       "assumptions": "Geometric domain, coordinate conventions, initial constraints and scope. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "2a895265e4b410e655e51b6439b0187a14c485a0322a9385f53b74b7709aae45",
+      "closure_sha256": "a583782a5aee264b180bf69cf0c208d7a0a2d2e74dd0554e28fd9775596cfd34",
       "consumer": "Physics maintainers reviewing verify-relativistic-evolution.v1",
       "consumes": [],
       "examples": {
@@ -5465,7 +5498,7 @@
     "verify-robust-control": {
       "assumptions": "Plant, controller, sampled dynamics, disturbance class and stability certificate. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "9209f4e65e033b67d636179845f6e4cb7bcb9a24be0e14534809fe470587eb0b",
+      "closure_sha256": "9b1d87cbd601d422ce377cdfe3b738abfb62ade066137f1628358f83b2ea320e",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing verify-robust-control.v1",
       "consumes": [
         "engineering-mode"
@@ -5492,7 +5525,7 @@
     "verify-spacetime-extensions": {
       "assumptions": "Geometric domain, coordinate conventions, initial constraints and scope. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "17dc7f9f84e6da25e8cde15462fe0c7986e078621c6763644b0ce7551ee28e2e",
+      "closure_sha256": "3206c710e5da4a0bb898d2366ca6d5bf8de889dff683b7c14955115f1c1d3a77",
       "consumer": "Physics maintainers reviewing verify-spacetime-extensions.v1",
       "consumes": [],
       "examples": {
@@ -5514,7 +5547,7 @@
     "verify-stochastic-analysis": {
       "assumptions": "Dictionary from physical quantity to formal object, domain and joint assumptions. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "2e2e00a49b5a30a363dae8b649afe16ade60076bbd1514fa03fec2b99cf3b209",
+      "closure_sha256": "a272f48749637f33f01abfa10bc4707e7c2d7955894920f08b0bc2879705349c",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing verify-stochastic-analysis.v1",
       "consumes": [],
       "examples": {},
@@ -5530,7 +5563,7 @@
     "verify-system-viability": {
       "assumptions": "Component law, coupling, environment, horizon and joint dynamics. The controller pins the original problem, certificate checker, required relations and finite scope.",
       "authority": "scoped-evidence",
-      "closure_sha256": "5b3984788494e69c3b74c894bca07b15d0fdda74f504ce9d1eb45c82aec11996",
+      "closure_sha256": "5f7d4cb84b6066df1e36b5e01424b0670f56566321c359274332b747da3dfcc8",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing verify-system-viability.v1",
       "consumes": [
         "engineering-mode"
@@ -5559,7 +5592,7 @@
     "verify-theorem-correspondence": {
       "assumptions": "Dictionary from physical quantity to formal object, domain and joint assumptions. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "e5703c3c644cdf856d63ae1aa286cc2d1956f4be9af76ce8425856dccce18b5a",
+      "closure_sha256": "5c6f1e801bba1ee07054a7d1dd8f9199898b68b3d64a32ae761626f9e959a0b1",
       "consumer": "Mathematics, physical and complex systems maintainers reviewing verify-theorem-correspondence.v1",
       "consumes": [],
       "examples": {},
@@ -5575,7 +5608,7 @@
     "verify-topological-invariants": {
       "assumptions": "Definitions, maps, coefficient domain and a checked transport or witness. The installed operation and ordered cases are pinned. The result covers only their computed values.",
       "authority": "scoped-evidence",
-      "closure_sha256": "384da016d60aa83b0c786b2f7f8eb7467bc224bf84b5afcc83e4afd8bfaff4c9",
+      "closure_sha256": "42fb85a924ae89c05b28a8b209e48020da4bd7c07645ba3a83d156197f4b235b",
       "consumer": "Mathematical research and proof methods maintainers reviewing verify-topological-invariants.v1",
       "consumes": [],
       "examples": {
@@ -5597,7 +5630,7 @@
     "write-lean-notes": {
       "assumptions": "The editor checks the accepted claim, evidence, prose correspondence, approved attribution and whole source including metadata.",
       "authority": "scoped-evidence",
-      "closure_sha256": "0f720fc65bf70f69961d8cd830539ace9dc5641b1a3de1d2c0f77748e2d02d74",
+      "closure_sha256": "546f0d555483c56ebb7eb3db38943358e2c39868881e479ad9b82f6afc12ebd7",
       "consumer": "Research editor reviewing write-lean-notes.v1",
       "consumes": [
         "select-atlas-results",
@@ -5618,7 +5651,7 @@
     "write-research-papers": {
       "assumptions": "Exact exhibit, support links, disclosure, uncertainty and approval status. The reviewer is accountable for the named question, version, evidence, dissent and limits.",
       "authority": "scoped-evidence",
-      "closure_sha256": "9a4778d996b8b87a4038998805785859cce8063723b2886ff71dfca55addac13",
+      "closure_sha256": "97586b5755722eb2abce296d1a72d8346f8ce85a78671cfe5118a49010f66c2a",
       "consumer": "Study design and publication maintainers reviewing write-research-papers.v1",
       "consumes": [],
       "examples": {},

@@ -76,6 +76,8 @@ python3 -IB skills/engineering-mode/scripts/proof_library.py find --query "forwa
 python3 -IB skills/engineering-mode/scripts/proof_library.py show semantics compilation synthesis
 ```
 
+The [discrete contracts](skills/engineering-mode/references/discrete.md) cover 21 questions about programs, algorithms and decisions. For example, a canceled task can still hold a buffer. The lifetime proof follows the pending read through its final return. The installed checker rejects a trace that frees the buffer early.
+
 ### Epistemic Engine
 
 The [read-only integration](skills/engineering-mode/references/engine-read.md) checks one formal answer at a receiver-selected checkpoint. A journal read rebuilds support, replays the signed Lean proposition and returns a compact receipt. A withdrawal invalidates dependent versions. Using a replacement requires a fresh selection. Trial outcomes, measurements and search scores cannot supply a proof.

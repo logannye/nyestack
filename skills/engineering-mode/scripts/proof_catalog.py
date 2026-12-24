@@ -9,7 +9,7 @@ from formal import import_order
 
 SCHEMA = "nyestack.proof-library/1"
 REF = "skills/engineering-mode/references/"
-TABLES = ("proof-foundations.json",)
+TABLES = ("proof-foundations.json", "proof-discrete.json")
 FIELDS = "topic guides direction goal claim requires observable rejection limit law application challenge related"
 ROOTS = ("law", "application", "challenge")
 MODES = ("construct", "transport", "equivalence", "bound", "obstruction", "guard")
