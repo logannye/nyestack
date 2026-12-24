@@ -82,6 +82,8 @@ The [transfer examples](skills/engineering-mode/references/transfer.md) ask what
 
 The [finite systems](skills/engineering-mode/references/systems.md) show why the choice of observation matters. Two rings with two votes each reach agreement within two ticks with probabilities of 1/8 and 1/4 under the same update rule. The proof library also connects an identification problem to a feedback law, distinguishes a sustainable policy from a dead end and checks changes of probability law on observed prefixes.
 
+The [model examples](skills/engineering-mode/references/models.md) show how a three-state cycle can carry a current that disappears under every binary observation. Other examples reconstruct a potential from derivatives, recover labeled counts from symmetry classes and prove an eventual hitting probability from all finite deadlines.
+
 ### Epistemic Engine
 
 Before repeating deterministic work, an agent can [check a proposed restart](skills/engineering-mode/references/transfer.md#check-a-proposed-restart). The check keeps the original order and charges. A complete empty answer differs from a missing one. A withdrawn result reopens the call. The agent still needs separate permission to run it.
