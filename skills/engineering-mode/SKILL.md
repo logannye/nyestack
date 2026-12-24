@@ -44,6 +44,8 @@ For a reusable mathematical rule, [search the proof library](references/foundati
 
 Before reusing earlier work on a deterministic queue, [check the proposed restart](references/transfer.md). Bind the approved view, grants, ordered inputs, complete returns, live support and full charges. Treat the result as scheduling advice.
 
+For [dynamics or a finite probability law](references/systems.md), fix the update order, clock, input law and observation. Separate a first hit from the endpoint and persistence.
+
 For a summary or a checkpoint, [prove what can be recovered](references/engine-observation.md). Fix the observable, assumptions, direction, units and horizon before checking the decoder. A change to any of these reopens the claim.
 
 Before proposing a change in how formal work is selected, [check the comparison](references/engine-qualification.md). Use a prior plan and independent receipts. Keep the comparison, the right to reuse a proof and the owner's authority to change defaults separate.
