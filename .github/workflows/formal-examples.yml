@@ -7,6 +7,8 @@ on:
       - 'tests/check_target_controls.py'
       - 'tests/check_engine_read.py'
       - 'tests/check_engine_methods.py'
+      - 'tests/check_observation_cut.py'
+      - 'tests/check_observation_bounds.py'
       - 'tests/check_method_work.py'
       - 'tests/check_ranked_search.py'
       - 'skills/engineering-mode/scripts/method_work.py'
@@ -122,7 +124,7 @@ jobs:
     # A check on a branch push must not satisfy the check reserved for a combined PR candidate.
     name: ${{ github.event_name == 'pull_request' && 'NyeStack / formal examples' || 'examples' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -148,6 +150,7 @@ jobs:
                 '*.lean' '*.cfg' '*.tla' tests/check_target_controls.py skills/engineering-mode/scripts/formal.py \
                 tests/check_engine_read.py 'skills/engineering-mode/scripts/engine_*.py' \
                 tests/check_engine_methods.py tests/check_method_work.py tests/check_ranked_search.py \
+                tests/check_observation_cut.py tests/check_observation_bounds.py \
                 skills/engineering-mode/scripts/method_work.py skills/engineering-mode/scripts/work_shape.py \
                 'skills/engineering-mode/scripts/ranked_*.py' \
                 tests/check_engine_use.py tests/check_project_fence.py skills/engineering-mode/scripts/adopt.py \
@@ -250,6 +253,14 @@ jobs:
           python3 -IB tests/check_target_controls.py --lean "$lean"
           python3 -IB tests/check_engine_read.py --lean "$lean"
           python3 -IB tests/check_engine_methods.py --lean "$lean"
+          python3 -IB tests/check_observation_cut.py --lean "$lean" &
+          cut_pid=$!
+          python3 -IB tests/check_observation_bounds.py --lean "$lean" &
+          bound_pid=$!
+          failed=0
+          wait "$cut_pid" || failed=1
+          wait "$bound_pid" || failed=1
+          test "$failed" = 0
           PATH="$(dirname "$lean"):$PATH" python3 -IB tests/check_method_work.py --lean "$lean" &
           work_pid=$!
           PATH="$(dirname "$lean"):$PATH" python3 -IB tests/check_ranked_search.py --lean "$lean" &

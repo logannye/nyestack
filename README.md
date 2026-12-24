@@ -92,6 +92,12 @@ A [method application](skills/engineering-mode/references/engine-methods.md) can
 
 The [ordered table example](tests/check_ranked_search.py) asks whether two implementations agree on trees of every finite depth. The initial observation loses information. The search exhibits the loss and constructs an intermediate representation. Lean checks both projections and their shared output. Reversing two arguments gives a concrete counterexample. A separate example applies the same [induction principle](skills/engineering-mode/references/Images.lean) to parity with three children. Search limits leave a question open.
 
+### What can an agent recover from a summary?
+
+Two states can look identical and require different answers. The [observation receiver](skills/engineering-mode/references/engine-observation.md) certifies a decoder for a finite formal model and exhibits a pair of states that proves the smallest possible one-sided error. In the [two-bit example](examples/verification/engine/Resolution.lean), every translated step agrees. The hidden bit still prevents exact reconstruction. A second example shows how the error grows with the number of steps.
+
+The same question matters when resuming work. A missing row and a deleted row look alike until a delayed update arrives. The [checkpoint example](examples/verification/engine/Window.lean) retains the revision and proves agreement with cold replay for every future suffix. The [public SQLite test](tests/check_observation_cut.py) checks the local cache against that model, including interruption, a late writer and an expired grant.
+
 ## Verifiable coding and systems engineering
 
 Start with a promise someone can check from outside the implementation. For a reservation service, a batch must succeed in full or leave the balance unchanged. A client that loses the reply must be able to retry without reserving the same units twice.
