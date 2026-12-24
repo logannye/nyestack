@@ -15,6 +15,18 @@ on:
       - 'tests/check_transfer.py'
       - 'tests/proof_cases.py'
       - 'tests/check_systems.py'
+      - 'tests/check_models.py'
+      - 'skills/analyze-dynamical-systems/**'
+      - 'skills/compare-algebraic-structures/**'
+      - 'skills/decompose-representations/**'
+      - 'skills/justify-symmetry-reductions/**'
+      - 'skills/validate-ensemble-sampling/**'
+      - 'skills/validate-equations-of-state/**'
+      - 'skills/validate-rare-event-rates/**'
+      - 'skills/validate-scientific-ml/**'
+      - 'skills/verify-conservative-discretizations/**'
+      - 'skills/verify-radiative-transfer/**'
+      - 'skills/analyze-stochastic-dynamics/examples/**'
       - 'skills/model-agent-interactions/**'
       - 'skills/analyze-interaction-networks/**'
       - 'skills/identify-system-dynamics/**'
@@ -186,6 +198,18 @@ jobs:
                 skills/prove-probabilistic-bounds \
                 skills/trace-cascades/examples \
                 skills/compose-dynamical-systems/examples \
+                tests/check_models.py \
+                skills/analyze-dynamical-systems \
+                skills/compare-algebraic-structures \
+                skills/decompose-representations \
+                skills/justify-symmetry-reductions \
+                skills/validate-ensemble-sampling \
+                skills/validate-equations-of-state \
+                skills/validate-rare-event-rates \
+                skills/validate-scientific-ml \
+                skills/verify-conservative-discretizations \
+                skills/verify-radiative-transfer \
+                skills/analyze-stochastic-dynamics/examples \
                 tests/check_discrete.py tests/check_transfer.py skills/engineering-mode/scripts/lint_source.py \
                 skills/verify-atomics/scripts/check.py skills/verify-memory-safety/scripts/check.py \
                 'skills/engineering-mode/references/proof-*.json' \
@@ -307,6 +331,8 @@ jobs:
           transfer_pid=$!
           python3 -IB tests/check_systems.py --lean "$lean" --checkout &
           systems_pid=$!
+          python3 -IB tests/check_models.py --lean "$lean" --checkout &
+          models_pid=$!
           failed=0
           wait "$cut_pid" || failed=1
           wait "$bound_pid" || failed=1
@@ -315,6 +341,7 @@ jobs:
           wait "$discrete_pid" || failed=1
           wait "$transfer_pid" || failed=1
           wait "$systems_pid" || failed=1
+          wait "$models_pid" || failed=1
           test "$failed" = 0
           PATH="$(dirname "$lean"):$PATH" python3 -IB tests/check_method_work.py --lean "$lean" &
           work_pid=$!
