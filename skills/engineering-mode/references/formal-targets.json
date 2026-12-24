@@ -13175,6 +13175,134 @@
         }
       }
     },
+    "examples/verification/engine/ReadCapability.lean": {
+      "exports": {
+        "NyeStack.ReadCapability.accepted": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "5b7ee54b2bd2ab5da30910ce29cb970a05c8a3412ed86d4df250d602ffcb5c0b"
+        },
+        "NyeStack.ReadCapability.alternative": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "fc50b8e228eac491766c6412bd35bdb1a777468e3a8f14fabd4fa0bcf96b451d"
+        },
+        "NyeStack.ReadCapability.book": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "07ba88fb4e59dc6ac0a1747feb23f33cedf46a0f79d228dda6a222d31041e363"
+        },
+        "NyeStack.ReadCapability.changed": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "3fc622faef3eb3d5cd7c8954b8b4d29c715a817a8d02b95b45dc5c088d0af807"
+        },
+        "NyeStack.ReadCapability.checker": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "77c18fc08890ff99bf69e1ee9e985e48fe9acfcdb104619a98c9f6fdc0150317"
+        },
+        "NyeStack.ReadCapability.corrected": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "292f12ef15999767b0816a4a1a933eddefb1ea09cbcfbcd069f416375cdd26be"
+        },
+        "NyeStack.ReadCapability.correctedLog": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "33dd567ad35091a86024ed6583a96b098aca6e6eff9f8d2bc8a4beedea3381d5"
+        },
+        "NyeStack.ReadCapability.cut": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "fe1c963bec45c7ee4d4be2206724ccef39c48e41794785d90686aafc50442e28"
+        },
+        "NyeStack.ReadCapability.fresh": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "b56951de95c30b24b072a97d30f8842be1a81a4262a67a7b2dccca5862a92319"
+        },
+        "NyeStack.ReadCapability.initial": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "a726425a1417474c5381ba713508d4c555fe32cadcd01d03a0c485e46df6aa83"
+        },
+        "NyeStack.ReadCapability.invalidHistory": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "2f44bd04f805db63b5432dd95cda50e017e84a2f8d7c9a814db9fc57e2284660"
+        },
+        "NyeStack.ReadCapability.journal": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "9f408880c78993479414eca021de6dbbf8f59d34f587d8e3221e13e3b9d94018"
+        },
+        "NyeStack.ReadCapability.obligation": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "e1b5f718fe809dba443474c39449b6f002025b86fc155a2443dc85b6f48d16a5"
+        },
+        "NyeStack.ReadCapability.original": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "631b742538c6758f7033f7b993ec30722ea348122222106a827ece7d05617554"
+        },
+        "NyeStack.ReadCapability.profile": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "99f7c45bc4728974d725621563f27d4ddd631828c5985fc549bd2bd52c2f7deb"
+        },
+        "NyeStack.ReadCapability.query": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "72055e9169e87b1d865f982bace884938b41bfd6f333611bc568d33acd90e6aa"
+        },
+        "NyeStack.ReadCapability.specialize": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "9fb77bc87b01bd889d685a5d677b2c40bd5d8d536b129bba2a3bd4c6b71b9c1a"
+        },
+        "NyeStack.ReadCapability.submitted": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "9a524b81d73fa72bd1a553bc5f34c09e85de1d4fc4bcabed21e8b5d125b4f91d"
+        },
+        "NyeStack.ReadCapability.theory": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "8d7caae9ce5010feef7d753d986b2e02977dbec3ddf272451d1502c5e6c3a338"
+        },
+        "NyeStack.ReadCapability.transfer": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "9605b9737d5efa08ba95956adf2a3d6adf75d5956a61000b338e6998197d5e08"
+        },
+        "NyeStack.ReadCapability.useNew": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "f570e50d9c75baa1f53ece38193b1ebede780039bc3ee85dc79aa96de9556879"
+        },
+        "NyeStack.ReadCapability.useOld": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "9af602b29fa65ff438d16263bde3c5e439ee5ca33446f21b02869669ab7a3028"
+        }
+      },
+      "imports": {
+        "Capability": {
+          "path": "examples/verification/capability/Capability.lean",
+          "sha256": "f6b14898a13df17fbeddb503e815e6619d055af645bae2628f82ba6b73ed4020"
+        },
+        "EngineRead": {
+          "path": "skills/engineering-mode/references/EngineRead.lean",
+          "sha256": "f1ae7a572a58395888fa8ede6a01cae6e8d1477af7fd5d496fb04e338578bc61"
+        },
+        "EngineTrace": {
+          "path": "skills/engineering-mode/references/EngineTrace.lean",
+          "sha256": "0ff4cc26e67de25149e7fcc292ea1286d4180ae25cdd88170e656f7939955d89"
+        }
+      }
+    },
     "examples/verification/formal/Acceptance.lean": {
       "exports": {
         "NyeStack.Plan": {
@@ -15067,6 +15195,1136 @@
         }
       },
       "imports": {}
+    },
+    "skills/engineering-mode/references/EngineRead.lean": {
+      "exports": {
+        "NyeStack.EngineRead.Derives": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "baa0057e018a7ee5fc065a6922e6738bcb9cd8a9df6d998f32dc34c142fb8418"
+        },
+        "NyeStack.EngineRead.Derives._sunfold": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "778f6890dbc2fb940d085f1d90d8825a5c35488691458d17870058f27bedebe9"
+        },
+        "NyeStack.EngineRead.Derives._unsafe_rec": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "4179bd90e5c967f18d0cfd6349ac6ac59de7113442fc31a99d8aee3b21175c4d"
+        },
+        "NyeStack.EngineRead.Derives.eq_1": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "8796e23dd73fffe4fb1b3391c64dc61dd816ddb0bd046bee637d875aefdb38e9"
+        },
+        "NyeStack.EngineRead.Derives.eq_2": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "b4cf1ae8d19cdf975d82cc39f911b4a965ff4a32b7f16661168b3a464c7752d1"
+        },
+        "NyeStack.EngineRead.Derives.eq_def": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "697e634127644fc81c996c33320cf694d4659fa56bdecd54a88efae66ec0cb77"
+        },
+        "NyeStack.EngineRead.Derives.match_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "7f6c2c3b80d1615639f57bb55129ac7d3a685cfdec6e6a742733f55cffa3e55a"
+        },
+        "NyeStack.EngineRead.Eligible": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "1124000565aebf1fcef7d108a332613e1739b6650a9cd31aae09b27feb63d123"
+        },
+        "NyeStack.EngineRead.Row": {
+          "axioms": [],
+          "kind": "inductive",
+          "shape": "b3d9b0d643c3ca6d7f52fb563e1c0c6f3958c249a2389e2656a762c805fb3649"
+        },
+        "NyeStack.EngineRead.Row._sizeOf_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "9b6db9a6ad0be9bd800b6cabba3f8444cf18c11be0c98d3a0c39d6aba760f187"
+        },
+        "NyeStack.EngineRead.Row._sizeOf_inst": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "4d70ad864e89dea5a062937a4ba6e850b103c36d86c296a55839b5c02770c590"
+        },
+        "NyeStack.EngineRead.Row.affirmative": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "370b792b0fc669c13bf7d814146c31e3bd57c9f39deb322cca2e58cd05f705e5"
+        },
+        "NyeStack.EngineRead.Row.casesOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "ca667a85eba952058cebcb07614a08fd6c10e2f9a63b8b95c93ea322fe4b5613"
+        },
+        "NyeStack.EngineRead.Row.claim": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "6bae3c44aad8a488633f90c04b719aa9c643aeac13d6faffd8f136e7c65066a6"
+        },
+        "NyeStack.EngineRead.Row.ctorIdx": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "13e18f8b550e84b2e5bf4a0636dd596d8380afed297cd3065bc58391835d7071"
+        },
+        "NyeStack.EngineRead.Row.mk": {
+          "axioms": [],
+          "kind": "constructor",
+          "shape": "a43007e48330f9d40b6d62acdfafba74f9b58c287519f959aa9f2e98fd89390a"
+        },
+        "NyeStack.EngineRead.Row.mk._flat_ctor": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "b6064a9542035e146c0ef0b3acde8e1418d47fe75b8d7d2ae4519d4962da1dd1"
+        },
+        "NyeStack.EngineRead.Row.mk.noConfusion": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "16a56482899de56b9e6b0ef6d3cecccfde3a9ad3f37eb3db82599860bd0780a4"
+        },
+        "NyeStack.EngineRead.Row.mk.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "0ea1ed9cc81cde14d9239a9047343b79f5561f0b63f6898c987a443208ceb407"
+        },
+        "NyeStack.EngineRead.Row.noConfusion": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "dd99d8b1f40e42ba16c9a1e210093009e859a1c160a59bbc2bb370d0eeb7e855"
+        },
+        "NyeStack.EngineRead.Row.noConfusionType": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "9c7ab5721bfd7a24232d2a4871456bda20c9352b143d48338f537e54255e6179"
+        },
+        "NyeStack.EngineRead.Row.origin": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "265eaca3cbdc1a2e582b7b309f1c2ac93c24e0b6ad33aa1e5a17f3b2fda062b3"
+        },
+        "NyeStack.EngineRead.Row.premises": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "5886a02392ca49651b2db928f4638e4f83ef8c86f869435d985369838402b59f"
+        },
+        "NyeStack.EngineRead.Row.rec": {
+          "axioms": [],
+          "kind": "recursor",
+          "shape": "77e9f1d4270ae9f6f7e2a55de15d4e6e376eebe829afa7183394fcd56fcb8739"
+        },
+        "NyeStack.EngineRead.Row.recOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "a124accfa72a2d3670cb537866be06af283ffc8e4409b370311ca1ead72a06c9"
+        },
+        "NyeStack.EngineRead.Row.version": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "a9b2289823ca2cb511d35f7c4e70f4fab2b6e941d93052c72a6eb8c1e8b1f5bf"
+        },
+        "NyeStack.EngineRead.Scope": {
+          "axioms": [],
+          "kind": "inductive",
+          "shape": "b3d9b0d643c3ca6d7f52fb563e1c0c6f3958c249a2389e2656a762c805fb3649"
+        },
+        "NyeStack.EngineRead.Scope._sizeOf_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "7b68e53cdd97ca652bb03d7e3caa3d873a9856a6f039680cccac08f40551ccf7"
+        },
+        "NyeStack.EngineRead.Scope._sizeOf_inst": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "690aab26e2d38f57f822b1e6af7d1a36678ee08d64364f352981c5c01026ef15"
+        },
+        "NyeStack.EngineRead.Scope.acquisition": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "c995bef4c76acc141348821be5fdb3e1d7ef0ebe9560437e24f31e8a0ba6a4dc"
+        },
+        "NyeStack.EngineRead.Scope.casesOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "ff47e45400ee1035edccf1a528659f880bbead8bf3ccdd72af8f13bc8725de2c"
+        },
+        "NyeStack.EngineRead.Scope.consumer": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "9707c8abf1e1f47c04611f44f62a0eaf34a78676537f8f12ad65d7071c1e2272"
+        },
+        "NyeStack.EngineRead.Scope.ctorIdx": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "3a4a31fe8fb61467e827e421d361f9dd755dc8fe17e1be9bd0718646ed56bde5"
+        },
+        "NyeStack.EngineRead.Scope.epoch": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "ecf0ad7e57a7eaa271ad9456db7feb300ae68a7b9c0847f193ca6f09d96a2db8"
+        },
+        "NyeStack.EngineRead.Scope.head": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "113a123f8f9f6bba20ff285543ea641a68701fb3ed9fa05bef7597bd8fc140d7"
+        },
+        "NyeStack.EngineRead.Scope.mk": {
+          "axioms": [],
+          "kind": "constructor",
+          "shape": "d065d89eb637da9bfe09d9901ea69731a112551b63b5bf25de4e57e7e94d9d42"
+        },
+        "NyeStack.EngineRead.Scope.mk._flat_ctor": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "992b94728883a8761141104fb1f8965b69d5dbffc385e8879d41c08d2c9a4bb9"
+        },
+        "NyeStack.EngineRead.Scope.mk.noConfusion": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "2c61dc7e839b12e30103c015f2635830ee37e7955b173c80daf854a57f4afb85"
+        },
+        "NyeStack.EngineRead.Scope.mk.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "bba6ded40cd2d282d4db612c4696ede0067903c904261cc37d027e6f0a4dd8ea"
+        },
+        "NyeStack.EngineRead.Scope.noConfusion": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "60a24e3b661b0a6e88685ebad6196f5bd560fe8f94b5cf7d256de640e8c94721"
+        },
+        "NyeStack.EngineRead.Scope.noConfusionType": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "ac0d897b10921b7ec6c0d35477b1865f96bedc46f6f0e20917e60c81257601d5"
+        },
+        "NyeStack.EngineRead.Scope.provider": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "234347673250877ff38f3705e9560e1895525935fee6fee787756c9549b8d9d8"
+        },
+        "NyeStack.EngineRead.Scope.purpose": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "2ea1d272fcc3c13e98ab8cd5fca805a7c1604e79883a11c2d2f65c202335d241"
+        },
+        "NyeStack.EngineRead.Scope.rec": {
+          "axioms": [],
+          "kind": "recursor",
+          "shape": "20f6b731f58a49e3bb54010a7dbe552937664fde5bbe21f40d0d822bd208c505"
+        },
+        "NyeStack.EngineRead.Scope.recOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "7fd31c6eb5dae014826883dfd818c573fe9cee6d4a3e0834b31480e383c81988"
+        },
+        "NyeStack.EngineRead.Scope.request": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "e02e7718534f2b9f3814cee40b7bd83ee12f4c2254c331c4a5e8bd519cf68477"
+        },
+        "NyeStack.EngineRead.Scope.run": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "c6334578d217d5bea59febff15cac7ea32feb97ba1e22d8bb847e4da4940f7c2"
+        },
+        "NyeStack.EngineRead.Scope.theory": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "85285de86fa5a88fe3399e98d617032ed4211237643effda70e60d7058d5a220"
+        },
+        "NyeStack.EngineRead.Selection": {
+          "axioms": [],
+          "kind": "inductive",
+          "shape": "b3d9b0d643c3ca6d7f52fb563e1c0c6f3958c249a2389e2656a762c805fb3649"
+        },
+        "NyeStack.EngineRead.Selection._sizeOf_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "b07571466980f73a226f902180c4f1bb31b55adbf8a77beaaca63796683b28a3"
+        },
+        "NyeStack.EngineRead.Selection._sizeOf_inst": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "9162e3159d99e09a5c55a00c55bbf8d4bd1c269f97e6f9dd098c7204814419f5"
+        },
+        "NyeStack.EngineRead.Selection.casesOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "95ed859040cdb0fd8353f5167880c22e662aa7d3e782017a2f9811dd0225b85b"
+        },
+        "NyeStack.EngineRead.Selection.ctorIdx": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "14bd64f605d8a04ffdf846fe8b9c65682246cf6d930170e30bbb116f1faa8689"
+        },
+        "NyeStack.EngineRead.Selection.mk": {
+          "axioms": [],
+          "kind": "constructor",
+          "shape": "dfacd4658494f905450281adf7901a580ec32d730f1ea3ed33378b88a217d1f9"
+        },
+        "NyeStack.EngineRead.Selection.mk._flat_ctor": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "9f13558c74d45edfba7e7ca112195a95b7bd39caadee3b6752e903ef3edd9fc8"
+        },
+        "NyeStack.EngineRead.Selection.mk.noConfusion": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "20a97d8778f3f44078cd551cc9ce426a2dee508cab3e08c3dc2b4063c2d7913a"
+        },
+        "NyeStack.EngineRead.Selection.mk.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "7f1cba5ad2214b79da70d9237e91c63e81117f1aea17a39f1c62f99bc615a28f"
+        },
+        "NyeStack.EngineRead.Selection.noConfusion": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "9fdbde2a108fa12104fa439a6baabe52d94f51b4172a8034eb8804ef25bc425a"
+        },
+        "NyeStack.EngineRead.Selection.noConfusionType": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "eb530fc0da08a159a4b5285910ef091511e614bd41310cc9c8ac582adb5d7c26"
+        },
+        "NyeStack.EngineRead.Selection.rec": {
+          "axioms": [],
+          "kind": "recursor",
+          "shape": "e2da8b1c122c4aef77767cd08a69ab5ceefd1217518124faf9ca68d1b5016b5a"
+        },
+        "NyeStack.EngineRead.Selection.recOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "106d0bbed85e5db3f8c1b2ab9cdbea0c0d3e41ba0c7abf5ad8d463d1e2c75ac2"
+        },
+        "NyeStack.EngineRead.Selection.row": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "5079eb3bfe31d43c467c4e4799d87e775e1079cf29238cd9caa223a6788bebf5"
+        },
+        "NyeStack.EngineRead.Selection.scope": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "e4cadf895183a1dc21df61f75a035ffaf6edb3800d7084466124d2adb7bc4b9f"
+        },
+        "NyeStack.EngineRead.Statement": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "61ab63caeed94173c0bd983998cc8f4cac1b74556bfdba9abb6b55d99324d2ee"
+        },
+        "NyeStack.EngineRead.Statement.match_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "7f62d288ae8c4f82016384427960733c3abcd7f5d4b64c1927dc8ea1a8daf41e"
+        },
+        "NyeStack.EngineRead.atIndex": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "36a0c0494dc645c87cd880cca5313a08ae7feec731bbbd2b23b42a0966a50a4b"
+        },
+        "NyeStack.EngineRead.atIndex._sunfold": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "9dff25f75e75b87c105e2613abf70fe41303ad2c17ce58919bd9432034d75915"
+        },
+        "NyeStack.EngineRead.atIndex._unsafe_rec": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "ae52e592c47b50683edaa8f6daa203445520b9282b1a4385bc3280f26cc787c3"
+        },
+        "NyeStack.EngineRead.atIndex.match_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "6be7f0a7ed03565fd896db7d8212350c214d226ae4446a17bdcefbd3842e8010"
+        },
+        "NyeStack.EngineRead.attach": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "e10038ce9cfcb953fe5a9064da713a0c970ea3dd4b867541a14a991f8abc4688"
+        },
+        "NyeStack.EngineRead.consume": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "ff5327e7f852b993b4311c4dcb0dcb7daa5cc0e80d63606874253bf2833e8028"
+        },
+        "NyeStack.EngineRead.excludes": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "407eb03a16ca26ca4d790aa22a2858643af4f4cd26c64c7f3bcb59fe93fd0621"
+        },
+        "NyeStack.EngineRead.instDecidableEqRow": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "2dc56e79166d29bb4944d2d2a6a09ecb206869f6f2ad6501f169503654e200c9"
+        },
+        "NyeStack.EngineRead.instDecidableEqRow.decEq": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "5f92c5dcc7b5038a18e7187fd718f7a688bff051359b9ea1d4a0b57173693302"
+        },
+        "NyeStack.EngineRead.instDecidableEqRow.decEq.match_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "db120dd1133c727316521b678367cafdcdee232ec8c634bea1e02ef9a9f84eaf"
+        },
+        "NyeStack.EngineRead.instDecidableEqScope": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "4ca293884608ffb77f4cf4403932563b590ea132bc034fcbf4794e8ca91b218d"
+        },
+        "NyeStack.EngineRead.instDecidableEqScope.decEq": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "f3cf046b33a1efe2165d853ab70dcb7ad26488c4d33786c5c79319c2b89dc5af"
+        },
+        "NyeStack.EngineRead.instDecidableEqScope.decEq.match_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "b58d70d2badff1a68cbe156f0ab6219e135c1fde52b281c642d4799cf28e836d"
+        },
+        "NyeStack.EngineRead.instDecidableEqSelection": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "563cb3c12cf6cce7597d70ec00014e81738dcf3761c7dbf9e49904aaedc4c22e"
+        },
+        "NyeStack.EngineRead.instDecidableEqSelection.decEq": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "d6217d7a1bc2bd16f5192c11884e8203cc6c017ab7a2911d6282ec632d49df88"
+        },
+        "NyeStack.EngineRead.instDecidableEqSelection.decEq.match_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "ab4bfda7ae3e64e2e605226a7e9e623e14eef63813dddfd83934f4211c65e892"
+        },
+        "NyeStack.EngineRead.interpret": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "477891923fd597045d62705d2481ba54ec445dbfe1edf38130f49cf81bb6971c"
+        },
+        "NyeStack.EngineRead.live": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "24f41062fae112d9bf86289707d8ba0518777ed4dbe20aca0e462c87a256a93b"
+        },
+        "NyeStack.EngineRead.live._sunfold": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "94ca219fd5354cf14172ecb89e7348f353752bb3e7c6a1b209105ea07c3c4ccd"
+        },
+        "NyeStack.EngineRead.live._unsafe_rec": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "361094100b9b3b20fe63e2334f6b1f3239b929e0cc592f6c8394c681335fc458"
+        },
+        "NyeStack.EngineRead.live.eq_1": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "36a5235ae257bf0fc023ab9089bc703a27ca9884e61c0a388be6064b88c58528"
+        },
+        "NyeStack.EngineRead.live.eq_2": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "28eb8479a58b969f886530bade08566f51c6136cc614f61af930642cc32d7fdb"
+        },
+        "NyeStack.EngineRead.live.eq_def": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "8e8974c7d201e4220546912bb11be222c1c7589c3b35441ab99d3d9f325538bd"
+        },
+        "NyeStack.EngineRead.live.match_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "0bd42b80f3695737c83d0ef7e4849cc13c5cb52376a8c8af811cf9c796f8ba46"
+        },
+        "NyeStack.EngineRead.live_iff": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "add27ed4e15e505f6df65a9fd7a507f6798a390aa44ee5aab4b05feac5e3ce36"
+        },
+        "NyeStack.EngineRead.live_iff.match_1_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "c8ab26ce5e104bd6c68e309d278eaf581449e0647eaaf9d2eebd7e99356fd069"
+        },
+        "NyeStack.EngineRead.member": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "2667593a580866a796d0b760c0912c976dd0a54413ddb713e5afb287c8d29b6c"
+        },
+        "NyeStack.EngineRead.member._sunfold": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "cd9388f355acb2bc9564128163b7c2102d0846cff23f52a5e869c5166b34ca87"
+        },
+        "NyeStack.EngineRead.member._unsafe_rec": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "0673085f8ff9bf536c58c23a42c65e294a7dc6279cc099d2efb7a3cd9d1e2841"
+        },
+        "NyeStack.EngineRead.member.match_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "d09827047fd0ccdcc37cbc4d54124fcb5a94c5012e739c94d84735295a45bbb9"
+        },
+        "NyeStack.EngineRead.member.match_3": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "54ba8fd1823f1e4c278e43a0b08f7536d0631b00edb6b0ad8ca36722fe95f45d"
+        },
+        "NyeStack.EngineRead.member.match_5": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "c0e54e426492d543b3286e8685e205ff4a5c4dd537e6ac554c29964818fe8aa0"
+        },
+        "NyeStack.EngineRead.occurrence": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "e91987264f93c89540437aa9400325faa09a3bc107ede30e928742d20cc019e8"
+        },
+        "NyeStack.EngineRead.read": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "5eb231bef75a90026a2bee1c30b276bc7772f9a2da98039327911a9af3f9f647"
+        },
+        "NyeStack.EngineRead.read_iff": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "ff9311ee89abc7ddc463d327af74447dfb033de7eff2a1ba00814eba27c2a080"
+        },
+        "NyeStack.EngineRead.ready": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "d18338424d7936f00094a39b81b02f4088b34ff54fc160f7dc0cd2308ca3d5f7"
+        },
+        "NyeStack.EngineRead.ready._sunfold": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "e1b7711e20b1297962341b8bf65592d2ee0e6552cdb93037108b0f1a67db16fe"
+        },
+        "NyeStack.EngineRead.ready._unsafe_rec": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "accf6a941b1510d736d8066cff4fef8da46139dde59308c52c2ed6a9edcdc0d7"
+        },
+        "NyeStack.EngineRead.ready.eq_1": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "219f54d8f67876a005040276efa51eee12b607a02a666012db61220ddd123600"
+        },
+        "NyeStack.EngineRead.ready.eq_2": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "98729e0906e924f41d3baf1cf44cc8dcc8fec1dbcf984c5722bb50cb23684392"
+        },
+        "NyeStack.EngineRead.ready.eq_def": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "a3629b7afbe021052fa24fe00184b4d21234cb19e51e41d3d5e3130b5206d9f4"
+        },
+        "NyeStack.EngineRead.ready.match_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "d09a00a53203d057b015fdc425761b4270ecdcf4923fda839afb6660e69e5aef"
+        },
+        "NyeStack.EngineRead.ready_iff": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "423b2c638bb38483994c7734404e3963e6bf4f538c297834da539abc6049c066"
+        },
+        "NyeStack.EngineRead.ready_iff.match_1_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "abeb4ee7d759ee44ee1d378ad899c7f81082d84f870f2a59e6b04990bb7ca592"
+        },
+        "NyeStack.EngineRead.ready_iff.match_1_6": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "b0b7cd1375ca9fef2696bbef0fe5446f83391aef71773a786a57797dd29927f1"
+        },
+        "NyeStack.EngineRead.restrict": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "ebc201c82e42ffe2c74cddfd65c4c11c13aa6bfd1f7aa0a5397dbc89e77a4cbc"
+        },
+        "_private.Spec.0.NyeStack.EngineRead.Derives.match_1.splitter": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "d656632a850505f2ee65e787c688cecbd0fad2c5bdde806271aa33117d578183"
+        },
+        "_private.Spec.0.NyeStack.EngineRead.live.match_1.splitter": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "a46ecfdfe497c20bb6d4126ce3197581db8b133d695e0921012be9c483d7e393"
+        },
+        "_private.Spec.0.NyeStack.EngineRead.ready.match_1.splitter": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "f4c0e820e37b94ecb732f4a6996b2011745ac4448bfb3efaa7c9a537cf7a72bd"
+        }
+      },
+      "imports": {}
+    },
+    "skills/engineering-mode/references/EngineTrace.lean": {
+      "exports": {
+        "NyeStack.EngineRead.CanAdd": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "1f074dc00e9a1d91edcb93e48cd8ffd5a75501bc43172fefac12ca0d9192d44e"
+        },
+        "NyeStack.EngineRead.Edit": {
+          "axioms": [],
+          "kind": "inductive",
+          "shape": "b3d9b0d643c3ca6d7f52fb563e1c0c6f3958c249a2389e2656a762c805fb3649"
+        },
+        "NyeStack.EngineRead.Edit._sizeOf_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "ebee20dc2179d92c67f7ca0ccc0ac5702f4def0e644fc537bdb0370a4fccebd7"
+        },
+        "NyeStack.EngineRead.Edit._sizeOf_inst": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "db47688ed73d898a196c34d69d3b97e8201172143d6cfddd344803b17169476a"
+        },
+        "NyeStack.EngineRead.Edit.casesOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "fa31b4b69e79564983a7951400da6ed23c55f3fe3c72209209f46fb7f8433476"
+        },
+        "NyeStack.EngineRead.Edit.ctorElim": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "51ce85ae308a257f97afcaea9b827a379742ed061b340ec7e9f2eb402c354b78"
+        },
+        "NyeStack.EngineRead.Edit.ctorElimType": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "82512ad4cea20da77eafb915dda3e73a2c72a167bb348675ef314d35db4b5d2d"
+        },
+        "NyeStack.EngineRead.Edit.ctorIdx": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "0f384dd6b55f05336d065f1b4ec52b0666c15a223b4c871a5a7b1b3c0c30314f"
+        },
+        "NyeStack.EngineRead.Edit.issue": {
+          "axioms": [],
+          "kind": "constructor",
+          "shape": "d07d824d0acc7cafeeb6c1c8e122a92899a456c79fa27d8c7a0399a0f092a33e"
+        },
+        "NyeStack.EngineRead.Edit.issue.elim": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "680b752646c7998cec8d2ef87b73f92aadbfa23a5dd4324e472eef01da666842"
+        },
+        "NyeStack.EngineRead.Edit.issue.noConfusion": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "ba3015a67b5d7b04518d92a1105a257e042523832d87f8f9371fba0df9c87629"
+        },
+        "NyeStack.EngineRead.Edit.issue.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "88261c4a8bc236556244c314118c47712247bbebdf8ab65bf15f0aa61b4a978f"
+        },
+        "NyeStack.EngineRead.Edit.noConfusion": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "3989a9871b31bd7f47e74ddba35e388f9a8754b5b916b73351c140d794563a8b"
+        },
+        "NyeStack.EngineRead.Edit.noConfusionType": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "b38ee49353c5feb614c9e6cf1724e5896da012de3b708e466a4b4b75f71a391b"
+        },
+        "NyeStack.EngineRead.Edit.rec": {
+          "axioms": [],
+          "kind": "recursor",
+          "shape": "5e73690525c0bfeb1a0798dbfb4e25681b1ce72935186089f5476938355ef39c"
+        },
+        "NyeStack.EngineRead.Edit.recOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "699d0983c64f0f2512fd3eb70a90bff2b26d7ef172e5a888e561fe3f7a45f3a6"
+        },
+        "NyeStack.EngineRead.Edit.restore": {
+          "axioms": [],
+          "kind": "constructor",
+          "shape": "5ad449e7697f45b73548c37f7bd519c3e1c310c0a4252a60ed90a4874ad98a5e"
+        },
+        "NyeStack.EngineRead.Edit.restore.elim": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "237a502c8e212a4021e53812f50c18374dfa3c99eb8abb9a97793078084491d6"
+        },
+        "NyeStack.EngineRead.Edit.restore.noConfusion": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "aed44644e9eff194973dc14c3e70ba124dbda978f9b0a653826ad11fea717b61"
+        },
+        "NyeStack.EngineRead.Edit.restore.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "dc1a349caed11c8ae60338f32b3a75e8a5e874ba17f0357ca191334a1ff876ed"
+        },
+        "NyeStack.EngineRead.Edit.withdraw": {
+          "axioms": [],
+          "kind": "constructor",
+          "shape": "d07d824d0acc7cafeeb6c1c8e122a92899a456c79fa27d8c7a0399a0f092a33e"
+        },
+        "NyeStack.EngineRead.Edit.withdraw.elim": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "933c7fceec34a260044cf87ebde723ab946d47af863b0bcdd4e5d70b74dc5fdc"
+        },
+        "NyeStack.EngineRead.Edit.withdraw.noConfusion": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "690096cfec70f692766aeffb097c47660caed77fc4a4333ecfd761ed151699d9"
+        },
+        "NyeStack.EngineRead.Edit.withdraw.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "53d45bc87ff5a17517a388fad24f6f2c6d1647724a93c5044490c03b0c3f162e"
+        },
+        "NyeStack.EngineRead.History": {
+          "axioms": [],
+          "kind": "inductive",
+          "shape": "69d0f8d346097b4dc836625636941e1af9b45828b53d566438325c959d5891e7"
+        },
+        "NyeStack.EngineRead.History.below": {
+          "axioms": [],
+          "kind": "inductive",
+          "shape": "62f5ddf9bb88cf06db4fb144d2ed0c391446616ae22036c93cc77767225cef9f"
+        },
+        "NyeStack.EngineRead.History.below.casesOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "5cca3923baef53b5dc059bf1bf2d78ed5b0b0fa08542515ffc44acc6de2dd99c"
+        },
+        "NyeStack.EngineRead.History.below.rec": {
+          "axioms": [],
+          "kind": "recursor",
+          "shape": "12b0a3c0dc7002405cc67fc40d5383316cb813d232278ba8029ad8a1b7e4dbd5"
+        },
+        "NyeStack.EngineRead.History.below.start": {
+          "axioms": [],
+          "kind": "constructor",
+          "shape": "42d52f2ecc440e38e67b4bbf1716312715d859ad2dfa8add78ef038d5b4921c1"
+        },
+        "NyeStack.EngineRead.History.below.step": {
+          "axioms": [],
+          "kind": "constructor",
+          "shape": "9c572049b069ddc393343edad89f1e74ae93a28e74a1e8a4e479212c1e957350"
+        },
+        "NyeStack.EngineRead.History.brecOn": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "1b2000e4614a4f954654f6e06bae92ec9dbf70eb862fcf209fc9a1d650ef0417"
+        },
+        "NyeStack.EngineRead.History.casesOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "d9dfbe3135e86bcdd2125811dd54f4dda2fd19425af8803747a51c4f4851471d"
+        },
+        "NyeStack.EngineRead.History.rec": {
+          "axioms": [],
+          "kind": "recursor",
+          "shape": "8350ec7c017467fc6597867b0ce221e8e8c437506049f6a4f8aea99410a7d2fe"
+        },
+        "NyeStack.EngineRead.History.recOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "f721398bc523bb4b53ef8efd0d59007c13c6dd78f23703bf0c1b509b1900bd38"
+        },
+        "NyeStack.EngineRead.History.start": {
+          "axioms": [],
+          "kind": "constructor",
+          "shape": "a0dfcc2b5e78cb7aea3539d65c792c058397c73b08f29d79bd31260d366b4e35"
+        },
+        "NyeStack.EngineRead.History.step": {
+          "axioms": [],
+          "kind": "constructor",
+          "shape": "e2da1036a71ae726a09694ffe24e9e1297fae9d9a1a9eb58012f8e64d88f8d33"
+        },
+        "NyeStack.EngineRead.Law": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "fc92ef3f4a565d1f65a87da2011aa35835955f90808d905c23a259bf4de94f4c"
+        },
+        "NyeStack.EngineRead.Law.eq_1": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "a74f9c7b63cbeb7920507b77828cd5a16785946051ee4747b1fba4cce018e091"
+        },
+        "NyeStack.EngineRead.Law.eq_2": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "2edc975bdfc8b90650d7a9d44f2b185b8f337599b414895684e9617bd1b92b8a"
+        },
+        "NyeStack.EngineRead.Law.eq_3": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "db0a966f69c722b6fed873519e7ad38d14affee479269859b2f35bdfdc5c5af5"
+        },
+        "NyeStack.EngineRead.Law.match_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "50c3a96b6901242f9d2d295705cc9bf61583f45c5cbd141a51e2e4f1e8fe21e8"
+        },
+        "NyeStack.EngineRead.Profile": {
+          "axioms": [],
+          "kind": "inductive",
+          "shape": "b3d9b0d643c3ca6d7f52fb563e1c0c6f3958c249a2389e2656a762c805fb3649"
+        },
+        "NyeStack.EngineRead.Profile._sizeOf_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "dae7068467e02daa0684f715777694c2e313101925fce5ab44b88f76ca0a1246"
+        },
+        "NyeStack.EngineRead.Profile._sizeOf_inst": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "72af82ac303442959a72798472832f07f7415c6237b688042dcae5c4ff2b8881"
+        },
+        "NyeStack.EngineRead.Profile.casesOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "6eda8f61cd5d72c1f33995ee2070050ac2df9f436b35faa155740fae7f30a5a9"
+        },
+        "NyeStack.EngineRead.Profile.ctorIdx": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "41389980e5272cd2c09da058eea3c059449989e521b552ea51fecb74ee9ecbf8"
+        },
+        "NyeStack.EngineRead.Profile.mk": {
+          "axioms": [],
+          "kind": "constructor",
+          "shape": "106d3e3e31a5fac6d29cab9c9f2fe05a2879341bfc6a9b38add94840e907de21"
+        },
+        "NyeStack.EngineRead.Profile.mk._flat_ctor": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "3f09b41367f87cae05eab5bf647c038948ed45459799f2078abeaecabed2ee17"
+        },
+        "NyeStack.EngineRead.Profile.mk.noConfusion": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "66ccfc0f7f0fcdfefe58446ed838d3f53695ecc235b7b8856879ff7fb83b64e4"
+        },
+        "NyeStack.EngineRead.Profile.mk.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "213188dfd79ba6857fa6dd341d2c4768887f13bb2403eea0278dd41179b08968"
+        },
+        "NyeStack.EngineRead.Profile.noConfusion": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "749a48c150f7df4bbaa17180fad7bd010996c1156683be5c03856007427d115c"
+        },
+        "NyeStack.EngineRead.Profile.noConfusionType": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "bc984f1156d937d8dd4857c8f8c04f71e9ef9d72c2f749fa6b63665fddc4b688"
+        },
+        "NyeStack.EngineRead.Profile.rec": {
+          "axioms": [],
+          "kind": "recursor",
+          "shape": "49cd3ec8f2f8e3ce52fdaf019fb869c25a530a12d9032c4793172b6ea29e6eda"
+        },
+        "NyeStack.EngineRead.Profile.recOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "052f93a4c6b77dcb549c597fc33b6b99e01b5dc8063b79a17447fc55881345c9"
+        },
+        "NyeStack.EngineRead.Profile.resultType": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "bc7757416da5d598921ff561694e7d4e2c0dd5726555045217ae65240893689e"
+        },
+        "NyeStack.EngineRead.Profile.rule": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "ed13a686f609f88d74405e5fad474d6e7fc0d9072bc9c3d32962e4c13c1095da"
+        },
+        "NyeStack.EngineRead.SameRule": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "b9991f03802a92de9daa1127212f7429ce266633374e6fa4e0c9974c826c7c00"
+        },
+        "NyeStack.EngineRead.State": {
+          "axioms": [],
+          "kind": "inductive",
+          "shape": "b3d9b0d643c3ca6d7f52fb563e1c0c6f3958c249a2389e2656a762c805fb3649"
+        },
+        "NyeStack.EngineRead.State._sizeOf_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "c304640144886ed75abb34322b29c9028bf504e7c2a3729961933a2f647a9689"
+        },
+        "NyeStack.EngineRead.State._sizeOf_inst": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "c6f3512db0d1cd3d084f638723b63d7c7d00bd5a290941afe308dbe600ff05b7"
+        },
+        "NyeStack.EngineRead.State.casesOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "89ab4d4ab0d160473900692fa820c85153f8482bff82a2ab63c2bc754745d060"
+        },
+        "NyeStack.EngineRead.State.ctorIdx": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "37d667cb4cde349df68376becd2fc0f2d719b3548cfe70f69fe2e908f3117fef"
+        },
+        "NyeStack.EngineRead.State.dead": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "9c64e3f89e8e3897937eab6d07e113492c1a915431086bc44d38113c896ef601"
+        },
+        "NyeStack.EngineRead.State.mk": {
+          "axioms": [],
+          "kind": "constructor",
+          "shape": "dd8ccae350e3734a9f639872138992567800d7b1b8cf18bb75d1cdca1dd1687a"
+        },
+        "NyeStack.EngineRead.State.mk._flat_ctor": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "9bf868ccd72a4c1c78120255ca76ed6e991a392a015adfd449fad4b73572133d"
+        },
+        "NyeStack.EngineRead.State.mk.noConfusion": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "4b2daa68a86e0398fea9af12b825ac6f26e469151b4effcef805e9c900dd9457"
+        },
+        "NyeStack.EngineRead.State.mk.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "cfcda318db341b4a3852b328430916a2f6d1051f86c44ac6872d6efe475c6896"
+        },
+        "NyeStack.EngineRead.State.noConfusion": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "edbca97e415971ef94868b0164bcf3a390d41fa21bafd9ff479aea7306815201"
+        },
+        "NyeStack.EngineRead.State.noConfusionType": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "e3b21928fd8fd1cdfcbd8910c16c8fd951c0d0d0fe3b261f625bc4c41d4d2aff"
+        },
+        "NyeStack.EngineRead.State.rec": {
+          "axioms": [],
+          "kind": "recursor",
+          "shape": "029142f7ed477464d2a561c8288ba05a19aefbd521512095af26f2ef3f048049"
+        },
+        "NyeStack.EngineRead.State.recOn": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "9cc77a6c73f4ddd320ef4f26307d42a7359c734d584aef5ed8d1dc5453d5bd82"
+        },
+        "NyeStack.EngineRead.State.rows": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "6a3c9685200a0fd4dcc3f91155870a3587edbe265152f33fbc3eee2bd7ff9515"
+        },
+        "NyeStack.EngineRead.canAdd": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "83ae1c44c69ffebb8dc281aedc63d435fd57e91e86dc866aafb506ed73682ee7"
+        },
+        "NyeStack.EngineRead.canAdd_iff": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "a08c96b5af5bfa62a04ecd3c4f05db2aa73e48d7eaf71d0166890656412e5a22"
+        },
+        "NyeStack.EngineRead.certify": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "045a8b481c8cfb8fe0e475a6a5235083673cad3d9581a6a7a7439dc7d3c18b5d"
+        },
+        "NyeStack.EngineRead.empty": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "f2394dd0924cc711a0b9c29061ff3f91132ee7aeead6b641f2c679c2af7fd462"
+        },
+        "NyeStack.EngineRead.instDecidableEqState": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "45258ce7930c28c51df49135b671c050eb957dd7aa09781ec40b0e8e64ec843e"
+        },
+        "NyeStack.EngineRead.instDecidableEqState.decEq": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "4ef2b5e73e6bc05b058369440dfef9219d04f880c0f8c158d72f0b504084f5e9"
+        },
+        "NyeStack.EngineRead.instDecidableEqState.decEq.match_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "0d27bcdcf235a8c4d61fb0a8fe303759844c143f3eb5afd39a90ecf42cfa5c71"
+        },
+        "NyeStack.EngineRead.replay": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "133a7a5bca35c3a884934215750dfff54f5ef9c5f705b85b9762a42314d97efd"
+        },
+        "NyeStack.EngineRead.replay._sunfold": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "ccd3ec6fc8ca22848e321d85b94b03457c9deaa275f7131c884fa0aacb364666"
+        },
+        "NyeStack.EngineRead.replay._unsafe_rec": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "a7b5c9706265cf247809ec3a3f5a29d81e1ca19296a2ea2eb249233f3eaa0d0e"
+        },
+        "NyeStack.EngineRead.replay.eq_1": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "cc4c1d5d8b56235f2222267b231fc63710c41723eb23c7602ef5767461cb5624"
+        },
+        "NyeStack.EngineRead.replay.eq_2": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "0e9b04395fb1050918568393050facfbc060c27c042b2eb7c1c6084e8723257b"
+        },
+        "NyeStack.EngineRead.replay.eq_def": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "3c61e419e7db3f14bf3db3a13d30ba4f9cb0069d2668406c66c64ab81d9057d2"
+        },
+        "NyeStack.EngineRead.replay.match_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "64aa3eaa95be642a0248655715c2b48931011c3977948bd458a4513883b5f51d"
+        },
+        "NyeStack.EngineRead.replay_iff": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "d690d140fbfe9801131a1231bf4e798f8f9d78cebf0512e8198af1798ff674e5"
+        },
+        "NyeStack.EngineRead.replay_iff.match_1_4": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "16e26ecfee49d8d4a13fd76c541b5724b009eb8c40135177ef66fd1e20952396"
+        },
+        "NyeStack.EngineRead.replay_iff.match_1_6": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "31dfebea641c22333541d44c19455e53485def14dc42e10b9f0db80729f36b27"
+        },
+        "NyeStack.EngineRead.update": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "824a5bff8bced1c90bd37fc69f986b617588965e0aa36b1a8ab7d63649a5274d"
+        },
+        "NyeStack.EngineRead.update.match_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "729d3864a195aee4591a9dc272a2f7f022c5ec75af96a7a5499f579b182348da"
+        },
+        "NyeStack.EngineRead.vacant": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "6ab76e152bd5244ef19a4db4f1e5bbab071c745a52545ed002631b71d0d053c2"
+        },
+        "NyeStack.EngineRead.vacant._sunfold": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "6c1d22fabfecac228097a426a8030d98f79fb4c5c1e79ab03c1ebb40a7b8fcc8"
+        },
+        "NyeStack.EngineRead.vacant._unsafe_rec": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "cb805dfd9c4415cb2d9c5bb13720f988243cd675d6974e77d9edb7d54ce24e31"
+        },
+        "NyeStack.EngineRead.vacant.eq_1": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "8a6fddcb72e8942517e1487f6482585da727dc58fd76c7c1425478bbdebcf56d"
+        },
+        "NyeStack.EngineRead.vacant.eq_2": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "e7525388b785f0fb31c99f2fa3369bc1d2d0672d53da11a6ed568e731f824f8b"
+        },
+        "NyeStack.EngineRead.vacant.eq_def": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "f63349a05f1a59bf8d95279a3cd8154df608bc4f1b41873c01d299772918fea2"
+        },
+        "NyeStack.EngineRead.vacant.match_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "0bd42b80f3695737c83d0ef7e4849cc13c5cb52376a8c8af811cf9c796f8ba46"
+        },
+        "NyeStack.EngineRead.vacant_iff": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "6d4db36406167b3f875a8eb25f41d52758c48c5462964e87fc82d6e921c25d1e"
+        },
+        "NyeStack.EngineRead.vacant_iff.match_1_1": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "ffb6ce53c8161615b5d498da2c36bd8faa8dc69f64a6363a442128353ae65175"
+        },
+        "NyeStack.EngineRead.vacant_iff.match_1_6": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "b0b7cd1375ca9fef2696bbef0fe5446f83391aef71773a786a57797dd29927f1"
+        },
+        "NyeStack.EngineRead.valid": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "c4a4e4c8a5bbdfebdf262c3b0862b3e950a0e10e1e2e4af018e97c635498ee8f"
+        },
+        "NyeStack.EngineRead.valid.eq_1": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "c504ff4f3b3dfb7459627c813b2e2636e0bd1a7a772efa99d18adda787e7399d"
+        },
+        "NyeStack.EngineRead.valid.eq_2": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "8c54c69bb1e0ccf03e386f9c02f5d2a8288b2c5e5d829f7217e4d7b4e9541fa9"
+        },
+        "NyeStack.EngineRead.valid.eq_3": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "068e9f6d36a28f893cf2e7f4e6555b58507277a05434083e1c4ac5bbcebd2440"
+        },
+        "NyeStack.EngineRead.valid_iff": {
+          "axioms": [],
+          "kind": "theorem",
+          "shape": "ff4ae4c8ceafa2e6c47c99a2f8d37349faf6070bf4e3402dd74292a37103d7b2"
+        },
+        "_private.Spec.0.NyeStack.EngineRead.Law.match_1.splitter": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "d46e4509e1d7fd0fc0c39918d90cfb66eaf39d90cfa5ddf84ebc5e768d091985"
+        },
+        "_private.Spec.0.NyeStack.EngineRead.replay.match_1.splitter": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "e40044c45af715701e223875602a6908bc5a5229323aac4fef2d49ddace2f0fd"
+        },
+        "_private.Spec.0.NyeStack.EngineRead.vacant.match_1.splitter": {
+          "axioms": [],
+          "kind": "definition",
+          "shape": "33f9b320e6a9b363bfc07755ae0bf38b176daedbddca82b69f7a39ec41449481"
+        }
+      },
+      "imports": {
+        "EngineRead": {
+          "path": "skills/engineering-mode/references/EngineRead.lean",
+          "sha256": "f1ae7a572a58395888fa8ede6a01cae6e8d1477af7fd5d496fb04e338578bc61"
+        }
+      }
     },
     "skills/establish-continuum-limits/references/Tail.lean": {
       "exports": {
