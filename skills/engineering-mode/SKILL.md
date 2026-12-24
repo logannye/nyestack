@@ -38,6 +38,8 @@ The second command reads a full guide even when the client omits it from the ini
 
 For a formal answer from the Epistemic Engine, use the [read-only receiver](references/engine-read.md). Check the active provider and obtain the exact receiver request, approved theory and checkpoint independently of the proposal. Reopen a read after any change of support or authority. Only compose at the checked type under its formal assumptions. Measurements, experiments and search scores cannot discharge this obligation.
 
+For an unfinished question, [find and apply a method](references/engine-methods.md). Keep every client's goal, constraints, costs and ordered premises. A new method can justify another attempt. Require a checked application to close the question.
+
 For an authorized local artifact that consumes a journal answer, [check the project application](references/engine-use.md). Pin the exact selection and complete shadow receipt. Before retrying a write, reconcile its original operation at the current tip. Revalidate on every use. A changed selection needs a fresh grant.
 
 | Observed circumstance | Required route and result |

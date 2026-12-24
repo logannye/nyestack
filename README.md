@@ -75,6 +75,9 @@ LEAN_BIN="$(ELAN_TOOLCHAIN=leanprover/lean4:v4.29.1 elan which lean)"
 python3 -IB tests/check_engine_read.py --lean "$LEAN_BIN"
 python3 -IB tests/check_engine_use.py --lean "$LEAN_BIN"
 python3 -IB tests/check_project_fence.py --lean "$LEAN_BIN"
+python3 -IB tests/check_engine_methods.py --lean "$LEAN_BIN"
+python3 -IB tests/check_method_work.py --lean "$LEAN_BIN"
+python3 -IB tests/check_ranked_search.py --lean "$LEAN_BIN"
 ```
 
 The public exercises use a small arithmetic theory. The [reader laws](skills/engineering-mode/references/EngineRead.lean) and [typed application](examples/verification/engine/ReadCapability.lean) connect a checked answer to a downstream capability. The receiver chooses the theory, read authority, checkpoint and interpretation.
@@ -82,6 +85,12 @@ The public exercises use a small arithmetic theory. The [reader laws](skills/eng
 A [project controller](skills/engineering-mode/references/engine-use.md) can separately approve one local artifact registration. It seals the exact proof application, checks the current worker assignment and replays the receipt on read. If a reply is lost, look up the original operation. A correction requires a fresh application. The [Lean model](skills/engineering-mode/references/ProjectUse.lean) proves preservation of committed results. The interruption tests cover the SQLite adapter under the stated host assumptions.
 
 The [Phase 0 clients](examples/verification/assurance/Interop.md) reconstruct applications over an explicit context, import dependent arguments, check a proof against a selected ledger history and return the resulting proof bytes. [Replay the exchange](examples/verification/assurance/README.md#engine-replay) locally with the matching release and Lean 4.37.1. The [earlier clients](examples/verification/capability/README.md#replay) remain available for their original source snapshots.
+
+### Apply and improve a method
+
+A [method application](skills/engineering-mode/references/engine-methods.md) can leave an ordered list of premises. One substitution must satisfy every use of a shared witness. The receiver plans the remaining work, then rechecks the exact proof and context. A change of evidence reopens the affected use. The public tests cover the work planner and refusal of unapproved method libraries. Replaying external records requires separately obtained, pinned Engine modules.
+
+The [ordered table example](tests/check_ranked_search.py) asks whether two implementations agree on trees of every finite depth. The initial observation loses information. The search exhibits the loss and constructs an intermediate representation. Lean checks both projections and their shared output. Reversing two arguments gives a concrete counterexample. A separate example applies the same [induction principle](skills/engineering-mode/references/Images.lean) to parity with three children. Search limits leave a question open.
 
 ## Verifiable coding and systems engineering
 
