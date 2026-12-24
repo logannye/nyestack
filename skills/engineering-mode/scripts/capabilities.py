@@ -154,7 +154,9 @@ def validate(files):
         require(type(role) is str and role in ROLES.get(p.suffix, set()) and
                 ((role == "guide") == (p.name == "SKILL.md")), path, "Declare the registered resource role")
         require(not path.startswith("skills/") or p.parts[1] in skills, path, "Restore the owning capability")
-    targets = GATE["load"](files[FORMAL["TARGETS"]], FORMAL["TARGETS"])
+    targets, commitments = FORMAL["tree_registry"](files)
+    for path in commitments:
+        require(roles.get(path) == "policy", path, "Protect every target registry file as policy")
     FORMAL["inventory"](files, targets)
     for path in targets["modules"]:
         require(roles.get(path) == "target", path, "Register the theorem as a replay target")

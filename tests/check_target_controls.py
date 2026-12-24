@@ -1,7 +1,6 @@
 """Distinguish a changed proof, a changed subject, a hidden assumption and a missing dependency."""
 
 import argparse
-import json
 from pathlib import Path
 from runpy import run_path
 
@@ -23,7 +22,7 @@ def reject(reason, action):
 def check(lean):
     runner = FORMAL["Runner"](lean)
     path = "skills/verify-contracts/references/lean/Reserve.lean"
-    expected = json.loads((ROOT / FORMAL["TARGETS"]).read_bytes())["modules"][path]["exports"]
+    expected = FORMAL["disk_registry"]()[0]["modules"][path]["exports"]
     data = (ROOT / path).read_text()
     alt = data[:data.index("  unfold reserve")] + """  by_cases fits : requested ≤ free
   · simp [reserve, fits]

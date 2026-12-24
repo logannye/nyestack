@@ -1,7 +1,6 @@
 """Keep the checked lease counterexample alongside the positive bounded result in a fresh controller."""
 
 import argparse
-import json
 from pathlib import Path
 from runpy import run_path
 import tempfile
@@ -11,11 +10,11 @@ R = run_path(str(Path(__file__).with_name("check_evidence_reuse.py")))
 ROOT, SCRIPT, run, require = R["ROOT"], R["SCRIPT"], R["run"], R["require"]
 K = run_path(str(SCRIPT))
 S = K["S"]
-TARGETS = ROOT / "skills/engineering-mode/references/formal-targets.json"
+FORMAL = run_path(str(ROOT / "skills/engineering-mode/scripts/formal.py"))
 
 
 def exercise(lean, jar):
-    targets = json.loads(TARGETS.read_bytes())["runs"]
+    targets = FORMAL["disk_registry"]()[0]["runs"]
     goals, sources = {}, {}
     for name, kind, config in (("lease", "finite", "Fenced"), ("stale", "counterexample", "Unfenced")):
         path = f"skills/verify-protocol/references/tlc/{config}.cfg"

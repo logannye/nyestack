@@ -22,7 +22,7 @@ API, PROFILES = CHECK["CAT"], CHECK["PROFILES"]
 GUIDE = run_path(str(HERE / "guide.py"))
 EE, TRIAL = CHECK["ENGINE"], CHECK["TRIAL"]
 DATA = API["catalog"]()
-TARGETS = json.loads((API["REF"] / "formal-targets.json").read_bytes())
+TARGETS = run_path(str(CLI.with_name("formal.py")))["disk_registry"]()[0]
 LAW = "NyeStack.CNF.Resolution.sound"
 
 

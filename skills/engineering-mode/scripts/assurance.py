@@ -6,8 +6,8 @@ from graphlib import TopologicalSorter
 from hashlib import sha256
 import json
 from pathlib import Path
+from runpy import run_path
 import re
-import sys
 
 REF = Path(__file__).resolve().parents[1] / "references"
 BASE = "examples/verification/assurance/"
@@ -136,7 +136,8 @@ def validate(data, targets):
 def catalog(directory=REF):
     def read(name):
         return json.loads((directory / name).read_bytes(), object_pairs_hook=unique)
-    return validate(read("assurance.json"), read("formal-targets.json"))
+    formal = run_path(str(Path(__file__).with_name("formal.py")))
+    return validate(read("assurance.json"), formal["disk_registry"](directory)[0])
 
 
 def source(root, name, digest):
