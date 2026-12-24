@@ -1,0 +1,789 @@
+{
+  "entries": {
+    "attempts": {
+      "application": {
+        "path": "skills/engineering-mode/references/AttemptBudget.lean",
+        "theorem": "NyeStack.AttemptBudget.restart"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/AttemptBudget.lean",
+        "theorem": "NyeStack.AttemptBudget.retry"
+      },
+      "claim": "Successful admission retains prior costs, charges every fresh identity once, credits completed identities once and respects the ceiling.",
+      "direction": "guard",
+      "goal": "Can the next reservations fit without forgetting a previous failure?",
+      "guides": [
+        "run-experiment-campaigns"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/AttemptBudget.lean",
+        "theorem": "NyeStack.AttemptBudget.account"
+      },
+      "limit": "A complete controller trace and an accurate initial ledger are required. No observation of the outside system is inferred.",
+      "observable": "Cumulative charged and completed attempts in the supplied controller order.",
+      "rejection": "A failed attempt and its successful retry both cost money. A duplicate receipt supplies no further success.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/AttemptBudget.lean",
+          "theorem": "NyeStack.AttemptBudget.noReset"
+        },
+        {
+          "path": "skills/engineering-mode/references/AttemptBudget.lean",
+          "theorem": "NyeStack.AttemptBudget.exact"
+        },
+        {
+          "path": "skills/engineering-mode/references/AttemptBudget.lean",
+          "theorem": "NyeStack.AttemptBudget.repeatId"
+        },
+        {
+          "path": "examples/verification/transfer/PrunedUse.lean",
+          "theorem": "NyeStack.PrunedUse.resume"
+        }
+      ],
+      "requires": [
+        "fixed-tariff",
+        "terminal-status",
+        "complete-attempts",
+        "distinct-retries"
+      ],
+      "topic": "Cost and settlement of distinct attempts"
+    },
+    "correction": {
+      "application": {
+        "path": "skills/engineering-mode/references/Adjudication.lean",
+        "theorem": "NyeStack.Adjudication.corrected"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Adjudication.lean",
+        "theorem": "NyeStack.Adjudication.reversal"
+      },
+      "claim": "Reported wins plus missed wins equal corrected wins plus false accepts exactly at the adjudicated total.",
+      "direction": "equivalence",
+      "goal": "What corrected win count is compatible with both directions of adjudication error?",
+      "guides": [
+        "validate-benchmarks"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Adjudication.lean",
+        "theorem": "NyeStack.Adjudication.correction"
+      },
+      "limit": "The panel is given. Its labels, sampling, independence and external validity receive no guarantee.",
+      "observable": "Wins for each separate system after adjudication.",
+      "rejection": "Thirty-five agreements among forty decisions coexist with reversed rankings.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Adjudication.lean",
+          "theorem": "NyeStack.Adjudication.paired"
+        },
+        {
+          "path": "examples/verification/transfer/ScoringUse.lean",
+          "theorem": "NyeStack.ScoringUse.audit"
+        },
+        {
+          "path": "examples/verification/transfer/ScoringUse.lean",
+          "theorem": "NyeStack.ScoringUse.aggregateOnly"
+        }
+      ],
+      "requires": [
+        "paired-decisions",
+        "fixed-panel",
+        "multiplicities"
+      ],
+      "topic": "Corrected comparisons on adjudicated panels"
+    },
+    "deadline": {
+      "application": {
+        "path": "skills/engineering-mode/references/Expiry.lean",
+        "theorem": "NyeStack.Expiry.pickup"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Expiry.lean",
+        "theorem": "NyeStack.Expiry.resetFails"
+      },
+      "claim": "Every event preserves the deadline. A scan at or after the deadline fails. A successful scan consumes all later opportunities in this trace model.",
+      "direction": "guard",
+      "goal": "May a scan open a second time or at the original deadline after reconnection?",
+      "guides": [
+        "test-simulation-fidelity"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Expiry.lean",
+        "theorem": "NyeStack.Expiry.atExpiry"
+      },
+      "limit": "A model of clock readings and transitions. Physical timing and actual deployment remain outside the theorem.",
+      "observable": "The stored deadline, consumed flag and scan result.",
+      "rejection": "Restarting the count at reconnect permits a scan that the original deadline refuses.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Expiry.lean",
+          "theorem": "NyeStack.Expiry.fixed"
+        },
+        {
+          "path": "skills/engineering-mode/references/Expiry.lean",
+          "theorem": "NyeStack.Expiry.expired"
+        },
+        {
+          "path": "skills/engineering-mode/references/Expiry.lean",
+          "theorem": "NyeStack.Expiry.sticky"
+        },
+        {
+          "path": "skills/engineering-mode/references/Expiry.lean",
+          "theorem": "NyeStack.Expiry.once"
+        }
+      ],
+      "requires": [
+        "fixed-deadline",
+        "specified-clock",
+        "trace-order"
+      ],
+      "topic": "Expiry across a disconnection"
+    },
+    "distance": {
+      "application": {
+        "path": "examples/verification/transfer/TriangleUse.lean",
+        "theorem": "NyeStack.TriangleUse.interval"
+      },
+      "challenge": {
+        "path": "examples/verification/transfer/TriangleUse.lean",
+        "theorem": "NyeStack.TriangleUse.nonunique"
+      },
+      "claim": "The path upper bound and the two orientations of every observed edge give necessary and sufficient conditions. A single shortcut constructs a completion.",
+      "direction": "equivalence",
+      "goal": "Which positive lengths can complete a partially observed metric?",
+      "guides": [
+        "test-emergent-geometry"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/DistanceCut.lean",
+        "theorem": "NyeStack.DistanceCut.attain"
+      },
+      "limit": "Lengths are exact ticks on a shared scale. A new rational candidate requires a compatible common scale. No embedding in a particular space is asserted.",
+      "observable": "A specified missing distance with all observed lengths unchanged.",
+      "rejection": "A pair of unit edges admits both one and two for the missing side. The shortest path alone does not force equality.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/DistanceCut.lean",
+          "theorem": "NyeStack.DistanceCut.necessary"
+        },
+        {
+          "path": "skills/engineering-mode/references/DistanceCut.lean",
+          "theorem": "NyeStack.DistanceCut.metric"
+        },
+        {
+          "path": "examples/verification/transfer/TriangleUse.lean",
+          "theorem": "NyeStack.TriangleUse.endpoint"
+        },
+        {
+          "path": "examples/verification/transfer/TriangleUse.lean",
+          "theorem": "NyeStack.TriangleUse.openEnd"
+        },
+        {
+          "path": "examples/verification/transfer/TriangleUse.lean",
+          "theorem": "NyeStack.TriangleUse.shorter"
+        }
+      ],
+      "requires": [
+        "common-scale",
+        "positive-metric",
+        "witnessed-paths"
+      ],
+      "topic": "Attainable missing distances"
+    },
+    "distinguishing-counts": {
+      "application": {
+        "path": "examples/verification/transfer/ObservationUse.lean",
+        "theorem": "NyeStack.ObservationUse.predicts"
+      },
+      "challenge": {
+        "path": "examples/verification/transfer/ObservationUse.lean",
+        "theorem": "NyeStack.ObservationUse.blurred"
+      },
+      "claim": "For the delayed binary source the expected bin count is sufficient exactly when its two numerators differ.",
+      "direction": "equivalence",
+      "goal": "Does the detector retain every future query about the supplied source?",
+      "guides": [
+        "measure-predictive-complexity",
+        "validate-observation-models"
+      ],
+      "law": {
+        "path": "examples/verification/transfer/ObservationUse.lean",
+        "theorem": "NyeStack.ObservationUse.separating"
+      },
+      "limit": "Only the expected output under these two specified alternatives is compared. This gives no recovery guarantee from a random sample.",
+      "observable": "The full family of binary continuation weights for each of two histories.",
+      "rejection": "A detector with constant efficiency and one pooled bin erases the distinction. Zero exposure also loses it.",
+      "related": [
+        {
+          "path": "examples/verification/transfer/ObservationUse.lean",
+          "theorem": "NyeStack.ObservationUse.dark"
+        },
+        {
+          "path": "skills/engineering-mode/references/Forecast.lean",
+          "theorem": "NyeStack.Forecast.classify"
+        },
+        {
+          "path": "skills/engineering-mode/references/Detection.lean",
+          "theorem": "NyeStack.Detection.response"
+        }
+      ],
+      "requires": [
+        "delayed-source",
+        "normalized-response",
+        "fixed-exposure",
+        "fixed-background"
+      ],
+      "topic": "When expected counts suffice for prediction"
+    },
+    "forecast": {
+      "application": {
+        "path": "skills/engineering-mode/references/Forecast.lean",
+        "theorem": "NyeStack.Forecast.classify"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Forecast.lean",
+        "theorem": "NyeStack.Forecast.adjacent"
+      },
+      "claim": "A representation retains every finite continuation weight precisely when it refines the partition by complete forecast equality.",
+      "direction": "equivalence",
+      "goal": "Which histories may a predictor identify?",
+      "guides": [
+        "measure-predictive-complexity"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Forecast.lean",
+        "theorem": "NyeStack.Forecast.enough"
+      },
+      "limit": "All cylinder weights use a single positive integer denominator. No data fitting or stationarity claim.",
+      "observable": "Every binary continuation on the allowed histories.",
+      "rejection": "Agreement on the next bit can hide disagreement on the second.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Forecast.lean",
+          "theorem": "NyeStack.Forecast.classes"
+        },
+        {
+          "path": "skills/engineering-mode/references/Forecast.lean",
+          "theorem": "NyeStack.Forecast.exactClass"
+        },
+        {
+          "path": "skills/engineering-mode/references/Forecast.lean",
+          "theorem": "NyeStack.Forecast.insufficient"
+        },
+        {
+          "path": "skills/engineering-mode/references/Forecast.lean",
+          "theorem": "NyeStack.Forecast.bound"
+        }
+      ],
+      "requires": [
+        "allowed-histories",
+        "coherent-cylinders",
+        "fixed-denominator",
+        "exact-classes"
+      ],
+      "topic": "Minimal states for continuation probabilities"
+    },
+    "leaf-extension": {
+      "application": {
+        "path": "skills/engineering-mode/references/Graceful.lean",
+        "theorem": "NyeStack.Graceful.attachFirst"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Graceful.lean",
+        "theorem": "NyeStack.Graceful.changedQuestion"
+      },
+      "claim": "With the old labels and differences fixed, both intervals remain exact precisely at a vertex labeled zero.",
+      "direction": "equivalence",
+      "goal": "When does appending the new maximum preserve a graceful labeling?",
+      "guides": [
+        "analyze-minimal-counterexamples"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Graceful.lean",
+        "theorem": "NyeStack.Graceful.attach"
+      },
+      "limit": "The given arrays and difference equation encode incidence. This does not decide graceful labelability of arbitrary trees.",
+      "observable": "Every old vertex and edge keeps its label. The attached edge has the specified difference.",
+      "rejection": "Relabeling the same graph changes the extension problem.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Graceful.lean",
+          "theorem": "NyeStack.Graceful.wrongEndpoint"
+        },
+        {
+          "path": "skills/engineering-mode/references/Graceful.lean",
+          "theorem": "NyeStack.Graceful.onlyNext"
+        },
+        {
+          "path": "skills/engineering-mode/references/Graceful.lean",
+          "theorem": "NyeStack.Graceful.grow"
+        }
+      ],
+      "requires": [
+        "vertex-interval",
+        "edge-interval",
+        "fixed-attachment"
+      ],
+      "topic": "Graceful extension by one fixed leaf"
+    },
+    "peak": {
+      "application": {
+        "path": "skills/engineering-mode/references/SignedPeak.lean",
+        "theorem": "NyeStack.SignedPeak.blocks"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/SignedPeak.lean",
+        "theorem": "NyeStack.SignedPeak.crossing"
+      },
+      "claim": "Composition returns the exact summary of concatenation and recognizes a cap on all prefixes, including the empty prefix.",
+      "direction": "construct",
+      "goal": "How can two scans certify all prefixes of their combined input?",
+      "guides": [
+        "invent-computational-methods"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/SignedPeak.lean",
+        "theorem": "NyeStack.SignedPeak.append"
+      },
+      "limit": "The order and scale must agree. No bound on machine arithmetic follows.",
+      "observable": "Net change and largest prefix in a representation using two natural counts.",
+      "rejection": "Two separate increases of two each pass a cap of three. Together they fail.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/SignedPeak.lean",
+          "theorem": "NyeStack.SignedPeak.assoc"
+        },
+        {
+          "path": "skills/engineering-mode/references/SignedPeak.lean",
+          "theorem": "NyeStack.SignedPeak.attained"
+        },
+        {
+          "path": "skills/engineering-mode/references/SignedPeak.lean",
+          "theorem": "NyeStack.SignedPeak.orderMatters"
+        },
+        {
+          "path": "skills/engineering-mode/references/SignedPeak.lean",
+          "theorem": "NyeStack.SignedPeak.emptyPrefix"
+        }
+      ],
+      "requires": [
+        "ordered-blocks",
+        "signed-pairs",
+        "common-scale"
+      ],
+      "topic": "Ordered concatenation of signed prefix summaries"
+    },
+    "pruning": {
+      "application": {
+        "path": "examples/verification/transfer/PrunedUse.lean",
+        "theorem": "NyeStack.PrunedUse.resume"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Restart.lean",
+        "theorem": "NyeStack.Restart.lost"
+      },
+      "claim": "Skipping only permitted calls with complete answers whose every row remains live preserves obtainable rows. The combined receiver also checks disjoint parts and an admitted attempt budget.",
+      "direction": "equivalence",
+      "goal": "When may a restarted work list omit a call?",
+      "guides": [
+        "verify-incremental-computation"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Restart.lean",
+        "theorem": "NyeStack.Restart.preserve"
+      },
+      "limit": "This is a fixed read-only view. Authorization, named terms, all local references and exact call correspondence are receiver obligations. It proves no scheduling speedup.",
+      "observable": "The union of live rows and results of calls in the fixed queue. An empty result and an unknown return remain distinct.",
+      "rejection": "Removing a call with a withdrawn result loses an obtainable row. Reordering repeated ports changes the row.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Restart.lean",
+          "theorem": "NyeStack.Restart.repeatable"
+        },
+        {
+          "path": "skills/engineering-mode/references/Restart.lean",
+          "theorem": "NyeStack.Restart.retained"
+        },
+        {
+          "path": "skills/engineering-mode/references/Restart.lean",
+          "theorem": "NyeStack.Restart.wrongOccurrence"
+        },
+        {
+          "path": "skills/engineering-mode/references/Restart.lean",
+          "theorem": "NyeStack.Restart.withdrawn"
+        },
+        {
+          "path": "skills/engineering-mode/references/Restart.lean",
+          "theorem": "NyeStack.Restart.unknown"
+        },
+        {
+          "path": "skills/engineering-mode/references/Restart.lean",
+          "theorem": "NyeStack.Restart.miss"
+        },
+        {
+          "path": "skills/engineering-mode/references/Restart.lean",
+          "theorem": "NyeStack.Restart.revoke"
+        },
+        {
+          "path": "examples/verification/transfer/PrunedUse.lean",
+          "theorem": "NyeStack.PrunedUse.receipt"
+        },
+        {
+          "path": "examples/verification/transfer/PrunedUse.lean",
+          "theorem": "NyeStack.PrunedUse.eraseUnknown"
+        }
+      ],
+      "requires": [
+        "exact-keys",
+        "deterministic-calls",
+        "grants",
+        "current-rows"
+      ],
+      "topic": "Pruning deterministic work under live support"
+    },
+    "quadratic": {
+      "application": {
+        "path": "skills/engineering-mode/references/OrbitSign.lean",
+        "theorem": "NyeStack.OrbitSign.alternating"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/OrbitSign.lean",
+        "theorem": "NyeStack.OrbitSign.vacuous"
+      },
+      "claim": "Polynomial substitution changes the sign of the quadratic at every step. The initial value forces alternating unit magnitude and excludes the pair two, two.",
+      "direction": "obstruction",
+      "goal": "Which pairs can be ruled out along the recurrence from zero and one?",
+      "guides": [
+        "synthesize-auxiliary-lemmas"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/OrbitSign.lean",
+        "theorem": "NyeStack.OrbitSign.polynomial"
+      },
+      "limit": "A necessary orbit condition. A candidate satisfying the quadratic still requires a reachability argument.",
+      "observable": "The relation between the two nonnegative sides of the signed expression.",
+      "rejection": "A candidate vanishing twice can pass the first comparison and fail on the next state.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/OrbitSign.lean",
+          "theorem": "NyeStack.OrbitSign.necessary"
+        },
+        {
+          "path": "skills/engineering-mode/references/OrbitSign.lean",
+          "theorem": "NyeStack.OrbitSign.unreachable"
+        },
+        {
+          "path": "skills/engineering-mode/references/OrbitSign.lean",
+          "theorem": "NyeStack.OrbitSign.turnNegative"
+        },
+        {
+          "path": "skills/engineering-mode/references/OrbitSign.lean",
+          "theorem": "NyeStack.OrbitSign.turnPositive"
+        }
+      ],
+      "requires": [
+        "scalar-laws",
+        "recurrence",
+        "initial-state"
+      ],
+      "topic": "A sign-changing quadratic for a recurrence"
+    },
+    "registry-split": {
+      "application": {
+        "path": "skills/engineering-mode/references/Partition.lean",
+        "theorem": "NyeStack.Partition.release"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Partition.lean",
+        "theorem": "NyeStack.Partition.shadow"
+      },
+      "claim": "A universal entry predicate holds after collection exactly when it holds in every separated part. Preserving every old binding then preserves its check.",
+      "direction": "equivalence",
+      "goal": "Can each part be checked separately while retaining the old obligations?",
+      "guides": [
+        "reconcile-data"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Partition.lean",
+        "theorem": "NyeStack.Partition.complete"
+      },
+      "limit": "The caller must establish parsing, disjointness, coverage and authority for the actual bytes.",
+      "observable": "Every key and value accepted in the old map.",
+      "rejection": "A first match can conceal a failed check in a second part.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Partition.lean",
+          "theorem": "NyeStack.Partition.both"
+        },
+        {
+          "path": "skills/engineering-mode/references/Partition.lean",
+          "theorem": "NyeStack.Partition.checkParts"
+        },
+        {
+          "path": "skills/engineering-mode/references/Partition.lean",
+          "theorem": "NyeStack.Partition.preserves"
+        },
+        {
+          "path": "examples/verification/transfer/PrunedUse.lean",
+          "theorem": "NyeStack.PrunedUse.combine"
+        }
+      ],
+      "requires": [
+        "separated-parts",
+        "old-bindings",
+        "common-predicate"
+      ],
+      "topic": "Disjoint obligations in a split registry"
+    },
+    "response": {
+      "application": {
+        "path": "skills/engineering-mode/references/Detection.lean",
+        "theorem": "NyeStack.Detection.counts"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Detection.lean",
+        "theorem": "NyeStack.Detection.twice"
+      },
+      "claim": "The expected bin count is the nested weighted selection multiplied by exposure, plus background on the same denominator. Recorded mass and loss recover the full input mass on the product scale.",
+      "direction": "transport",
+      "goal": "What count does a response model predict after selection and background?",
+      "guides": [
+        "validate-observation-models"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Detection.lean",
+        "theorem": "NyeStack.Detection.response"
+      },
+      "limit": "There is at most one output per input. Calibration and empirical validity are outside the statement.",
+      "observable": "Exact rational expected count in a specified bin.",
+      "rejection": "Applying the loss probability again to a selected population changes the answer.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Detection.lean",
+          "theorem": "NyeStack.Detection.retained"
+        },
+        {
+          "path": "skills/engineering-mode/references/Detection.lean",
+          "theorem": "NyeStack.Detection.lostThree"
+        },
+        {
+          "path": "skills/engineering-mode/references/Detection.lean",
+          "theorem": "NyeStack.Detection.separate"
+        },
+        {
+          "path": "examples/verification/transfer/ObservationUse.lean",
+          "theorem": "NyeStack.ObservationUse.calibration"
+        }
+      ],
+      "requires": [
+        "source-law",
+        "normalized-response",
+        "exposure",
+        "background"
+      ],
+      "topic": "One-output response with a loss channel"
+    },
+    "schedule": {
+      "application": {
+        "path": "skills/engineering-mode/references/Schedule.lean",
+        "theorem": "NyeStack.Schedule.soundPlan"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Schedule.lean",
+        "theorem": "NyeStack.Schedule.reordered"
+      },
+      "claim": "The executable omission predicate agrees exactly with permission and complete live support. The retained positions preserve obtainable rows for every deterministic worker agreeing with the notes. Each proposed attempt has its own price.",
+      "direction": "guard",
+      "goal": "Which positions remain after checking each authorized saved answer?",
+      "guides": [
+        "verify-incremental-computation",
+        "run-experiment-campaigns"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Schedule.lean",
+        "theorem": "NyeStack.Schedule.exactDecision"
+      },
+      "limit": "The comparison uses a separately approved immutable view and a faithful local naming table. It grants no permission and does not verify the source of the evidence.",
+      "observable": "Ordered positions, first remaining call, sunk costs, overhead, total and cap comparison.",
+      "rejection": "Reordering repeated local references or ordered arguments invalidates the match.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Schedule.lean",
+          "theorem": "NyeStack.Schedule.recalled"
+        },
+        {
+          "path": "skills/engineering-mode/references/Schedule.lean",
+          "theorem": "NyeStack.Schedule.identical"
+        },
+        {
+          "path": "skills/engineering-mode/references/Schedule.lean",
+          "theorem": "NyeStack.Schedule.found"
+        },
+        {
+          "path": "skills/engineering-mode/references/Schedule.lean",
+          "theorem": "NyeStack.Schedule.allLive"
+        },
+        {
+          "path": "skills/engineering-mode/references/Schedule.lean",
+          "theorem": "NyeStack.Schedule.uniqueBill"
+        },
+        {
+          "path": "skills/engineering-mode/references/Schedule.lean",
+          "theorem": "NyeStack.Schedule.affordable"
+        }
+      ],
+      "requires": [
+        "exact-view",
+        "current-grants",
+        "deterministic-calls",
+        "complete-notes",
+        "live-rows",
+        "priced-attempts"
+      ],
+      "topic": "Advisory scheduling under a pinned view"
+    },
+    "shared-error": {
+      "application": {
+        "path": "skills/engineering-mode/references/SharedError.lean",
+        "theorem": "NyeStack.SharedError.compare"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/SharedError.lean",
+        "theorem": "NyeStack.SharedError.wrongNoise"
+      },
+      "claim": "The two marginal variances sum to the contrast variance plus twice the common term. A nonzero gap at zero variance gives a support conflict.",
+      "direction": "construct",
+      "goal": "How does shared calibration affect the contrast variance?",
+      "guides": [
+        "test-measurement-consistency"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/SharedError.lean",
+        "theorem": "NyeStack.SharedError.variance"
+      },
+      "limit": "A supplied joint factorization with nonnegative loadings is required. It does not certify fitted covariances or a sampling law.",
+      "observable": "The contrast variance and the exact score branch.",
+      "rejection": "Counting the shared calibration twice gives twenty ticks in place of two.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/SharedError.lean",
+          "theorem": "NyeStack.SharedError.squared"
+        },
+        {
+          "path": "skills/engineering-mode/references/SharedError.lean",
+          "theorem": "NyeStack.SharedError.exclusive"
+        },
+        {
+          "path": "skills/engineering-mode/references/SharedError.lean",
+          "theorem": "NyeStack.SharedError.singular"
+        }
+      ],
+      "requires": [
+        "orthogonal-factors",
+        "matched-units",
+        "common-scale",
+        "exact-loadings"
+      ],
+      "topic": "A contrast with shared error"
+    },
+    "unit-weights": {
+      "application": {
+        "path": "examples/verification/transfer/ScoringUse.lean",
+        "theorem": "NyeStack.ScoringUse.audit"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/UnitContrast.lean",
+        "theorem": "NyeStack.UnitContrast.repeated"
+      },
+      "claim": "The complete descending roster yields the reference pair of weighted sums with a positive common weight. Each accepted task in the adjudicated receiver satisfies both correction identities.",
+      "direction": "guard",
+      "goal": "What does a successful paired comparison actually aggregate?",
+      "guides": [
+        "analyze-research-evidence"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/UnitContrast.lean",
+        "theorem": "NyeStack.UnitContrast.weighted"
+      },
+      "limit": "The formal statement covers the reference roster only. It cannot validate an inference to unobserved tasks.",
+      "observable": "Two weighted numerators and the common denominator, including zero-weight tasks in the census.",
+      "rejection": "An extra task or a repeated task fails. The selected weighting can reverse the ordering.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/UnitContrast.lean",
+          "theorem": "NyeStack.UnitContrast.tasks"
+        },
+        {
+          "path": "skills/engineering-mode/references/UnitContrast.lean",
+          "theorem": "NyeStack.UnitContrast.noneEligible"
+        },
+        {
+          "path": "skills/engineering-mode/references/UnitContrast.lean",
+          "theorem": "NyeStack.UnitContrast.recover"
+        },
+        {
+          "path": "examples/verification/transfer/ScoringUse.lean",
+          "theorem": "NyeStack.ScoringUse.equalTotals"
+        },
+        {
+          "path": "examples/verification/transfer/ScoringUse.lean",
+          "theorem": "NyeStack.ScoringUse.aggregateOnly"
+        }
+      ],
+      "requires": [
+        "fixed-roster",
+        "task-count",
+        "declared-weights",
+        "exact-scores"
+      ],
+      "topic": "Task weights and the comparison roster"
+    },
+    "volume": {
+      "application": {
+        "path": "skills/engineering-mode/references/LinearMass.lean",
+        "theorem": "NyeStack.LinearMass.unequal"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/LinearMass.lean",
+        "theorem": "NyeStack.LinearMass.wrongSide"
+      },
+      "claim": "For every finite size the integrated update preserves all states\u2019 weighted totals exactly when the weight row is left fixed.",
+      "direction": "equivalence",
+      "goal": "Which volumes make the integral invariant on every state?",
+      "guides": [
+        "develop-mathematical-theory"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/LinearMass.lean",
+        "theorem": "NyeStack.LinearMass.fixed"
+      },
+      "limit": "The receiver supplies the scalar laws and the finite matrix. No convergence or physical model is asserted.",
+      "observable": "The dot product of the volume vector with a state.",
+      "rejection": "Swapping two cells preserves constants and changes the total for unequal volumes.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/LinearMass.lean",
+          "theorem": "NyeStack.LinearMass.shift"
+        },
+        {
+          "path": "skills/engineering-mode/references/LinearMass.lean",
+          "theorem": "NyeStack.LinearMass.basis"
+        },
+        {
+          "path": "skills/engineering-mode/references/LinearMass.lean",
+          "theorem": "NyeStack.LinearMass.constant"
+        },
+        {
+          "path": "skills/engineering-mode/references/LinearMass.lean",
+          "theorem": "NyeStack.LinearMass.transpose"
+        }
+      ],
+      "requires": [
+        "scalar-laws",
+        "volume-row",
+        "finite-update"
+      ],
+      "topic": "Conservation of weighted mass by a linear update"
+    }
+  },
+  "schema": "nyestack.proof-library/1"
+}
