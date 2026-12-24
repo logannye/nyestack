@@ -40,6 +40,8 @@ For a formal answer from the Epistemic Engine, use the [read-only receiver](refe
 
 For an unfinished question, [find and apply a method](references/engine-methods.md). Keep every client's goal, constraints, costs and ordered premises. A new method can justify another attempt. Require a checked application to close the question.
 
+For a summary or a checkpoint, [prove what can be recovered](references/engine-observation.md). Fix the observable, assumptions, direction, units and horizon before checking the decoder. A change to any of these reopens the claim.
+
 For an authorized local artifact that consumes a journal answer, [check the project application](references/engine-use.md). Pin the exact selection and complete shadow receipt. Before retrying a write, reconcile its original operation at the current tip. Revalidate on every use. A changed selection needs a fresh grant.
 
 | Observed circumstance | Required route and result |
