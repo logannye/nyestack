@@ -16,6 +16,22 @@ on:
       - 'tests/proof_cases.py'
       - 'tests/check_systems.py'
       - 'tests/check_models.py'
+      - 'tests/check_inference.py'
+      - 'skills/identify-causal-effects/**'
+      - 'skills/evaluate-sequential-decisions/**'
+      - 'skills/stress-test-generalization/**'
+      - 'skills/study-generative-models/**'
+      - 'skills/study-data-value/**'
+      - 'skills/study-post-training/**'
+      - 'skills/analyze-orbits-and-recurrence/**'
+      - 'skills/certify-geometric-realizations/**'
+      - 'skills/trace-homological-arguments/**'
+      - 'skills/analyze-geometric-fibers/**'
+      - 'skills/verify-topological-invariants/**'
+      - 'skills/prove-uniform-bounds/**'
+      - 'skills/justify-analytic-transforms/**'
+      - 'skills/prove-nonlinear-existence/**'
+      - 'skills/prove-regularity-estimates/**'
       - 'skills/analyze-dynamical-systems/**'
       - 'skills/compare-algebraic-structures/**'
       - 'skills/decompose-representations/**'
@@ -210,6 +226,22 @@ jobs:
                 skills/verify-conservative-discretizations \
                 skills/verify-radiative-transfer \
                 skills/analyze-stochastic-dynamics/examples \
+                tests/check_inference.py \
+                skills/identify-causal-effects \
+                skills/evaluate-sequential-decisions \
+                skills/stress-test-generalization \
+                skills/study-generative-models \
+                skills/study-data-value \
+                skills/study-post-training \
+                skills/analyze-orbits-and-recurrence \
+                skills/certify-geometric-realizations \
+                skills/trace-homological-arguments \
+                skills/analyze-geometric-fibers \
+                skills/verify-topological-invariants \
+                skills/prove-uniform-bounds \
+                skills/justify-analytic-transforms \
+                skills/prove-nonlinear-existence \
+                skills/prove-regularity-estimates \
                 tests/check_discrete.py tests/check_transfer.py skills/engineering-mode/scripts/lint_source.py \
                 skills/verify-atomics/scripts/check.py skills/verify-memory-safety/scripts/check.py \
                 'skills/engineering-mode/references/proof-*.json' \
@@ -333,6 +365,8 @@ jobs:
           systems_pid=$!
           python3 -IB tests/check_models.py --lean "$lean" --checkout &
           models_pid=$!
+          python3 -IB tests/check_inference.py --lean "$lean" --checkout &
+          inference_pid=$!
           failed=0
           wait "$cut_pid" || failed=1
           wait "$bound_pid" || failed=1
@@ -342,6 +376,7 @@ jobs:
           wait "$transfer_pid" || failed=1
           wait "$systems_pid" || failed=1
           wait "$models_pid" || failed=1
+          wait "$inference_pid" || failed=1
           test "$failed" = 0
           PATH="$(dirname "$lean"):$PATH" python3 -IB tests/check_method_work.py --lean "$lean" &
           work_pid=$!

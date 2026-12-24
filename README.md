@@ -84,6 +84,8 @@ The [finite systems](skills/engineering-mode/references/systems.md) show why the
 
 The [model examples](skills/engineering-mode/references/models.md) show how a three-state cycle can carry a current that disappears under every binary observation. Other examples reconstruct a potential from derivatives, recover labeled counts from symmetry classes and prove an eventual hitting probability from all finite deadlines.
 
+The [inference examples](skills/engineering-mode/references/inference.md) ask what two worlds can hide behind the same sample. For a learner with an unknown label on one input, five draws meet the stated failure budget. Four cannot. The proof covers all learners in the finite coin model and shows exactly where the strict error threshold matters.
+
 ### Epistemic Engine
 
 Before repeating deterministic work, an agent can [check a proposed restart](skills/engineering-mode/references/transfer.md#check-a-proposed-restart). The check keeps the original order and charges. A complete empty answer differs from a missing one. A withdrawn result reopens the call. The agent still needs separate permission to run it.
