@@ -18,6 +18,8 @@ The inventory compares every Git path, mode, object and removal between two comm
 
 ## Plan a destination
 
+For an output consuming an Epistemic Engine proof, use the [version 2 project protocol](engine-use.md). It pins an exact selection and a checked Lean application. A destination upgraded to version 2 keeps those requirements across retirement.
+
 Use `outputs.py propose` to draft each binding after admission. Have the consumer check every question and corresponding artifact. Keep the approved plan, file of evidence IDs and their SHA-256 values outside the candidate. A version 1 plan contains precisely the following fields.
 
 | Field | Decision |

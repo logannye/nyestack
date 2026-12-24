@@ -208,7 +208,8 @@ class Ledger:
             elif tag == "project":
                 if registry is None:
                     registry = run_path(str(HERE / "project_events.py"))
-                registry["transition"](self.slots, self.attempts, self.publications, name, row, self.policy_id, self.evidence)
+                registry["transition"](self.slots, self.attempts, self.publications, name, row, self.policy_id,
+                                       self.evidence, self.revoked)
             elif tag == "withdraw":
                 self.revoked[row["selector"]] = row["reason"]
             else:
@@ -216,6 +217,8 @@ class Ledger:
         need(self.policy is not None, "store", "initialize a controller-owned policy")
 
     def append(self, tag, row, validate=None):
+        if tag == "project" and row.get("version") == 2:
+            need(callable(validate), "project", "use adopt.py project to recheck version 2 inputs at the write fence")
         event = record(tag, row)
         need(len(self.events) < 10000 and len(encode(event)) <= LIMIT, tag, "split the project at a checked boundary")
 

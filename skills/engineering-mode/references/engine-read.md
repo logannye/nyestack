@@ -4,6 +4,8 @@ Use this receiver when a task needs one specific proof at an independently chose
 
 A proof of a statement in a formal model stays within that model. Observations, experiments, search outcomes, rankings and costs cannot establish a premise. A negative answer needs a proof of the negation. Missing evidence leaves the question open.
 
+A project with separate authorization can [consume a journal answer](engine-use.md) through a checked Lean continuation. The reader itself never registers the output.
+
 ## Try a correction
 
 From a trusted source checkout with Python 3.10 or newer, Elan and the pinned Lean toolchain installed, run the public arithmetic example. It checks a repeated premise, two proofs of one claim, a withdrawal, a new application and a refutation. It also challenges the receiver with an invalid proof and a coherent journal.

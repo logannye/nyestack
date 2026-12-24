@@ -16,8 +16,12 @@ def capacity(slots, now):
 
 
 def envelope(plan):
-    fields(plan, "version project destination mode priority policy generation base candidate outputs", "plan")
-    need(type(plan["version"]) is int and plan["version"] == 1, "plan", "require a version 1 project plan")
+    upgraded = type(plan) is dict and plan.get("version") == 2
+    need(not upgraded or "applications" in plan, "plan",
+         "use version 1 for legacy plans or specify an application for every version 2 output")
+    names = "version project destination mode priority policy generation base candidate outputs"
+    fields(plan, names + (" applications" if upgraded else ""), "plan")
+    need(type(plan["version"]) is int and plan["version"] in (1, 2), "plan", "use project plan version 1 or 2")
     for k in ("project", "destination"):
         key(plan[k], k)
     integer(plan["generation"], "generation")
@@ -26,22 +30,30 @@ def envelope(plan):
          "plan", "select an adoption mode and an approved priority")
     need(type(plan["outputs"]) is dict and 0 < len(plan["outputs"]) <= 256, "outputs",
          "enroll between one and 256 material outputs per destination")
+    if upgraded:
+        run_path(str(HERE / "engine_use.py"))["validate"](plan)
     return plan
 
 
-def transition(slots, attempts, publications, item, row, policy, evidence):
+def transition(slots, attempts, publications, item, row, policy, evidence, revoked=None):
     """Use this same transition before the insert and on reconstruction. Never restore old authority on rollback."""
     action = row["action"]
     extra = {"activate": "plan", "retire": "active reason", "assign": "active worker attempt expires",
              "publish": "active lease worker attempt operation selection artifacts support"}
     need(type(action) is str and action in extra, item, "use a supported registry action")
+    version = row["version"]
+    upgraded = version == 2 and action in ("publish", "activate")
+    if upgraded and action == "publish":
+        extra[action] += " applications"
     fields(row, "version action policy destination time " + extra[action], item)
     name, now = key(row["destination"]), integer(row["time"], "time")
-    need(type(row["version"]) is int and row["version"] == 1 and row["policy"] == policy, name,
-         "require the current policy and a version 1 event")
+    need(type(version) is int and (version == 1 or upgraded) and row["policy"] == policy, name,
+         "require the current policy and a supported event version")
     slot = slots.get(name)
     if action == "activate":
         plan = envelope(row["plan"])
+        need(plan["version"] == version and (not slot or version >= slot["plan"]["version"]), name,
+             "preserve Engine requirements across generations and rollback")
         need(plan["policy"] == policy and plan["mode"] == "enforced" and name == plan["destination"], name,
              "approve an enforced plan for this destination")
         need(not slot or slot["plan"]["generation"] < plan["generation"], name,
@@ -75,5 +87,14 @@ def transition(slots, attempts, publications, item, row, policy, evidence):
          "require the complete output and support set")
     for path, value in row["artifacts"].items():
         need(digest(value) in evidence[selected[path]]["files"].values(), path, "store only the replayed bytes")
+    need(version == slot["plan"]["version"], name, "use the publication protocol of the active plan")
+    if upgraded:
+        need(revoked is not None, name, "reconstruct all withdrawals before publication")
+        for ref in selected.values():
+            proof = evidence[ref]
+            need(not S["dependencies"](ref, proof).intersection(revoked) and not proof["using"] and
+                 proof["method"] == "lean" and not proof["result"]["axioms"] and "origin" not in proof, name,
+                 "restore the active standalone local Lean proof or reapply under a new plan")
+        run_path(str(HERE / "engine_use.py"))["reconcile"](slot["plan"], row)
     slot.update(phase="published", operation=op, publication=item)
     publications[op] = row

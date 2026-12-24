@@ -9,9 +9,9 @@ import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
-O = run_path(str(HERE / "outputs.py"))
-K, S = O["K"], O["S"]
-I = run_path(str(HERE / "project_inventory.py"))
+OUTPUTS = run_path(str(HERE / "outputs.py"))
+K, S = OUTPUTS["K"], OUTPUTS["S"]
+INVENTORY = run_path(str(HERE / "project_inventory.py"))
 E = run_path(str(HERE / "project_events.py"))
 need, sha, digest, key, now = S["need"], S["sha"], S["digest"], S["key"], K["now"]
 GUIDANCE = {
@@ -32,16 +32,25 @@ def report(log):
         if slot["phase"] == "assigned" and now() >= slot["expires"]:
             state["phase"] = "expired"
         slots[name] = state
-    return {"destinations": slots, "capacity": E["capacity"](log.slots, now()),
+    affected = {}
+    unavailable = K["State"](log).problems if any(x["version"] == 2 for x in log.publications.values()) else {}
+    for operation, item in log.publications.items():
+        if item["version"] == 2:
+            slot = log.slots[item["destination"]]
+            affected[operation] = {"destination": item["destination"], "applications": item["applications"],
+                                   "open_support": {r: unavailable[r] for r in item["support"] if r in unavailable},
+                                   "retired": slot["active"] != item["active"] or slot["phase"] == "retired",
+                                   "historical_only": True}
+    return {"applications": affected, "destinations": slots, "capacity": E["capacity"](log.slots, now()),
             "operations": sorted(log.publications), "authority": "history only. Use read to revalidate the result"}
 
 
 def coverage(a, plan, log):
     need(plan["project"] == log.policy["project"] and plan["policy"] == log.policy_id,
          "policy", "enroll the current policy in its own project")
-    audit, files = I["inspect"](a.root, plan["base"], plan["candidate"], plan["outputs"])
+    audit, files = INVENTORY["inspect"](a.root, plan["base"], plan["candidate"], plan["outputs"])
     reasons, requirements = [], {}
-    if I["git"](a.root, "rev-parse", "--verify", "HEAD").decode("ascii").strip() != plan["candidate"]:
+    if INVENTORY["git"](a.root, "rev-parse", "--verify", "HEAD").decode("ascii").strip() != plan["candidate"]:
         reasons.append("HEAD differs from the planned Git subject. Freeze the active commit and review the new plan.")
     if audit["unknown"] or audit["missing"] or audit["unsupported"]:
         reasons.append("Inspect and bind each unknown, missing or unsupported path. Approve removals separately.")
@@ -49,7 +58,7 @@ def coverage(a, plan, log):
     edits = [v.path.name for v in adopt["plan"](a.root, False, False)]
     for path, binding in plan["outputs"].items():
         try:
-            skill = O["validate"](binding, log.policy)
+            skill = OUTPUTS["validate"](binding, log.policy)
             method = binding["method"]
             requested = {"python3", "git"}
             if method == "review":
@@ -79,7 +88,8 @@ def coverage(a, plan, log):
             "runtime": {"python": list(sys.version_info[:3]), "sqlite": S["sqlite3"].sqlite_version},
             "instructions_pending": edits, "instructions_active": "client load requires independent observation",
             "protected_jobs": "unobserved. This registry cannot gate other writers, merges or deployments",
-            "activated": bool(current and current["phase"] != "retired" and current["plan"] == plan),
+            "activated": bool(current and current["phase"] != "retired" and
+                              S["encode"](current["plan"]) == S["encode"](plan)),
             "problems": reasons, "authority": "none"}, files
 
 
@@ -90,7 +100,10 @@ def verified(a, plan, log, files, selection):
     observations = {}
     for path, binding in plan["outputs"].items():
         try:
-            item = O["verify"](state, binding, digest(selection[path]), files[path], plan["destination"])
+            ref = digest(selection[path])
+            if plan["version"] == 2 and ref in state.problems:
+                raise ValueError(state.problems[ref])
+            item = OUTPUTS["verify"](state, binding, ref, files[path], plan["destination"])
             if binding["method"] == "review":
                 need(item["limitations"]["review"]["decision"] == "approve-for-stated-purpose",
                      path, "obtain explicit signed approval for this scope. Preserve dissent and limits")
@@ -105,12 +118,33 @@ def command(a, log):
     if op == "status":
         return report(log)
     need(log.token == digest(a.expect), "tip", "stale history. Read status and reconcile the current independent tip")
+    if op == "lookup":
+        selected = K["pinned"](a.selection, a.expect_selection)
+        application = run_path(str(HERE / "engine_use.py"))
+        identify = application["operation"]
+        expected = identify(a.active, a.destination, a.worker, a.attempt, a.lease, a.operation, selected)
+        old = log.publications.get(a.operation)
+        status = "absent"
+        if old:
+            actual = identify(old["active"], old["destination"], old["worker"], old["attempt"], old["lease"],
+                              old["operation"], old["selection"])
+            status = "known" if actual == expected else "conflict"
+        need(K["Ledger"](a.store).token == log.token, "lookup", "reconcile the changed tip")
+        return {"outcome": status, "operation": a.operation, "intent": expected,
+                "publication": S["identity"]("project", old) if status == "known" else None,
+                "authority": "history only. A new use requires a fresh read"}
     if op == "retire":
         row = {"version": 1, "action": op, "time": now(), "policy": log.policy_id, "destination": key(a.destination),
                "active": digest(a.active), "reason": S["short"](a.reason, "reason")}
         return {"retirement": log.append("project", row)}
     plan = E["envelope"](K["pinned"](a.plan, a.expect_plan))
     audit, files = coverage(a, plan, log)
+    upgraded = plan["version"] == 2
+    if upgraded:
+        application = run_path(str(HERE / "engine_use.py"))
+        audit["contexts"] = {path: application["context"](plan, path) for path in plan["outputs"]}
+        if not (a.engine_inputs and a.engine_lean and a.trusted_local):
+            audit["problems"].append("Use approved local inputs, --engine-inputs, --engine-lean and --trusted-local.")
     if op == "preview":
         return audit
     need(not audit["problems"], "coverage", f"{audit['problems']} Review project preview and repeat the checks")
@@ -123,6 +157,8 @@ def command(a, log):
         need(not fresh["problems"] and audit["inventory"] == fresh["inventory"], name,
              "reconcile changed inputs and recheck the complete tree")
 
+    if op in ("activate", "publish"):
+        row["version"] = plan["version"]
     if op == "activate":
         return {"active": log.append("project", {**row, "plan": plan}, recheck), "mode": plan["mode"]}
     if op == "check":
@@ -150,9 +186,20 @@ def command(a, log):
     observations, state = verified(a, plan, log, files, selection)
     result = {"outputs": observations, "plan_sha256": audit["plan_sha256"], "authority": "replay only"}
     artifacts = {path: value["artifact_sha256"] for path, value in observations.items()}
+    if upgraded:
+        applications, confirm = application["apply"](a, plan, log, files, selection)
+        result["applications"] = applications
+        result["seals"] = {path: application["seal"](plan, path, entry) for path, entry in applications.items()}
+        if op == "publish":
+            row["applications"] = applications
+        if op == "read":
+            need(stored["applications"] == applications, name,
+                 "recover the original interpretation or activate a new generation")
 
     def eligible():
         recheck()
+        if upgraded:
+            confirm()
         if op != "read":
             need(K["pinned"](a.selection, a.expect_selection) == selection, name, "replay the changed evidence set")
         for ref in state.replayed:
@@ -183,7 +230,7 @@ def command(a, log):
 def parser():
     p = K["PARSER"](description=__doc__, allow_abbrev=False, prog="adopt.py project")
     subs = p.add_subparsers(dest="action", required=True)
-    for name in ("inspect", "preview", "check", "activate", "assign", "publish", "read", "retire", "status"):
+    for name in ("inspect", "preview", "check", "activate", "assign", "publish", "read", "retire", "status", "lookup"):
         q = subs.add_parser(name, allow_abbrev=False)
         if name == "inspect":
             q.add_argument("--base", required=True)
@@ -194,6 +241,11 @@ def parser():
         if name == "status":
             continue
         q.add_argument("--expect", required=True)
+        if name == "lookup":
+            for field in ("destination", "active", "worker", "attempt", "lease", "operation", "expect-selection"):
+                q.add_argument("--" + field, required=True)
+            q.add_argument("--selection", type=Path, required=True)
+            continue
         if name in ("assign", "publish", "read", "retire"):
             q.add_argument("--active", required=True)
         if name == "retire":
@@ -205,6 +257,8 @@ def parser():
         q.add_argument("--expect-plan", required=True)
         q.add_argument("--lean", type=Path)
         q.add_argument("--jar", type=Path)
+        q.add_argument("--engine-lean", type=Path, help="Lean binary approved for the Engine interpretation.")
+        q.add_argument("--engine-inputs", type=Path, help="Receiver-owned directories named by read policy digest.")
         mode = q.add_mutually_exclusive_group()
         mode.add_argument("--isolated", action="store_true")
         mode.add_argument("--trusted-local", action="store_true")
@@ -227,7 +281,7 @@ def main(argv=None):
     a = parser().parse_args(argv)
     try:
         if a.action == "inspect":
-            result = I["inspect"](a.root, a.base, a.candidate, {})[0]
+            result = INVENTORY["inspect"](a.root, a.base, a.candidate, {})[0]
         else:
             log = K["Ledger"](a.store)
             result = command(a, log)

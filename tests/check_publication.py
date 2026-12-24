@@ -25,7 +25,7 @@ def accepted(case):
     record = {"action": "publish", "destination": "local", "worker": label(worker), "attempt": label(attempt),
               "time": time, "active": label(plan), "lease": label(lease), "operation": "effect", "version": 1,
               "selection": {"out": "ref"}, "support": ["ref"], "artifacts": {"out": "a" * 64}, "policy": "policy"}
-    slot["plan"] = {"outputs": {"out": {}}}
+    slot["plan"] = {"version": 1, "outputs": {"out": {}}}
     try:
         E["transition"]({"local": slot}, set(), public, "event", record, "policy",
                         {"ref": {"files": {"artifact": "a" * 64}}})
