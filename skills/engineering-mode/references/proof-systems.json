@@ -1,0 +1,834 @@
+{
+  "entries": {
+    "cascade": {
+      "application": {
+        "path": "skills/engineering-mode/references/Cascade.lean",
+        "theorem": "NyeStack.Cascade.closure"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Cascade.lean",
+        "theorem": "NyeStack.Cascade.unseeded"
+      },
+      "claim": "A stable round of progressive threshold updates equals the least closed set. Two branches activate together before their joint target. The last node stays below threshold.",
+      "direction": "equivalence",
+      "goal": "Does the claimed active set follow from the seeds?",
+      "guides": [
+        "trace-cascades"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Cascade.lean",
+        "theorem": "NyeStack.Cascade.exactRound"
+      },
+      "limit": "Each listed nonnegative contribution counts once. A claimed stopping round must be checked.",
+      "observable": "Every derived activation and the final region.",
+      "rejection": "A two-node cycle can justify both nodes together while neither is generated from the empty seed set.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Cascade.lean",
+          "theorem": "NyeStack.Cascade.weightLe"
+        },
+        {
+          "path": "skills/engineering-mode/references/Cascade.lean",
+          "theorem": "NyeStack.Cascade.testLaw"
+        },
+        {
+          "path": "skills/engineering-mode/references/Cascade.lean",
+          "theorem": "NyeStack.Cascade.monotone"
+        },
+        {
+          "path": "skills/engineering-mode/references/Cascade.lean",
+          "theorem": "NyeStack.Cascade.stepLaw"
+        },
+        {
+          "path": "skills/engineering-mode/references/Cascade.lean",
+          "theorem": "NyeStack.Cascade.marked"
+        },
+        {
+          "path": "skills/engineering-mode/references/Cascade.lean",
+          "theorem": "NyeStack.Cascade.generated"
+        },
+        {
+          "path": "skills/engineering-mode/references/Cascade.lean",
+          "theorem": "NyeStack.Cascade.waves"
+        }
+      ],
+      "requires": [
+        "seeds",
+        "incoming-weights",
+        "thresholds",
+        "synchronous-rounds",
+        "stabilization"
+      ],
+      "topic": "Least seeded cascade"
+    },
+    "conditional": {
+      "application": {
+        "path": "skills/engineering-mode/references/Posterior.lean",
+        "theorem": "NyeStack.Posterior.prediction"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Posterior.lean",
+        "theorem": "NyeStack.Posterior.pooled"
+      },
+      "claim": "The probability after conditioning is the joint mass divided by the evidence mass. In the two-reading model the two answers are 82 and 18 out of 100. A threshold margin protects the decision.",
+      "direction": "equivalence",
+      "goal": "How does a shared hidden bit change a predictive decision?",
+      "guides": [
+        "validate-probabilistic-inference"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Posterior.lean",
+        "theorem": "NyeStack.Posterior.conditional"
+      },
+      "limit": "The joint law is fixed. This gives no calibration guarantee about external observations.",
+      "observable": "The conditional binary forecast and a decision at or above the cutoff.",
+      "rejection": "A pooled half ignores the observation. The high forecast tolerates an error of 32 ticks but can cross the threshold at 33.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Posterior.lean",
+          "theorem": "NyeStack.Posterior.select"
+        },
+        {
+          "path": "skills/engineering-mode/references/Posterior.lean",
+          "theorem": "NyeStack.Posterior.complement"
+        },
+        {
+          "path": "skills/engineering-mode/references/Posterior.lean",
+          "theorem": "NyeStack.Posterior.stable"
+        },
+        {
+          "path": "skills/engineering-mode/references/Posterior.lean",
+          "theorem": "NyeStack.Posterior.factors"
+        },
+        {
+          "path": "skills/engineering-mode/references/Posterior.lean",
+          "theorem": "NyeStack.Posterior.robust"
+        }
+      ],
+      "requires": [
+        "finite-law",
+        "positive-evidence",
+        "shared-latent",
+        "fixed-cutoff",
+        "common-scale"
+      ],
+      "topic": "Forecast after a positive observation"
+    },
+    "consensus": {
+      "application": {
+        "path": "skills/engineering-mode/references/RingVote.lean",
+        "theorem": "NyeStack.RingVote.hit"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/RingVote.lean",
+        "theorem": "NyeStack.RingVote.distinct"
+      },
+      "claim": "Every payoff agrees at every finite horizon under a common positive row scale. Stopping at first agreement gives two successful schedules out of sixteen from 1100.",
+      "direction": "equivalence",
+      "goal": "Do the backward values give the same probabilities as forward propagation?",
+      "guides": [
+        "analyze-collective-dynamics"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Deadline.lean",
+        "theorem": "NyeStack.Deadline.exactValue"
+      },
+      "limit": "Fresh choices from the fixed kernel. No inference about an infinite horizon.",
+      "observable": "The probability of reaching a target by a specified tick including time zero.",
+      "rejection": "Starting at 1010 gives four out of sixteen despite the same number of votes.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Deadline.lean",
+          "theorem": "NyeStack.Deadline.stopped"
+        },
+        {
+          "path": "skills/engineering-mode/references/RingVote.lean",
+          "theorem": "NyeStack.RingVote.two"
+        },
+        {
+          "path": "skills/engineering-mode/references/RingVote.lean",
+          "theorem": "NyeStack.RingVote.startsCount"
+        },
+        {
+          "path": "skills/engineering-mode/references/Weighted.lean",
+          "theorem": "NyeStack.Weighted.expectationMix"
+        }
+      ],
+      "requires": [
+        "common-denominator",
+        "finite-rows",
+        "fixed-target",
+        "deadline"
+      ],
+      "topic": "Consensus by a fixed deadline"
+    },
+    "fair-triples": {
+      "application": {
+        "path": "skills/engineering-mode/references/FairTriples.lean",
+        "theorem": "NyeStack.FairTriples.eighths"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/FairTriples.lean",
+        "theorem": "NyeStack.FairTriples.notProduct"
+      },
+      "claim": "Every mass from zero through a quarter is realized by a parity mixture. Fixing that mass determines every cell by cancellation.",
+      "direction": "equivalence",
+      "goal": "Which masses of three zeros are consistent with three uniform pair projections?",
+      "guides": [
+        "prove-probabilistic-bounds"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/FairTriples.lean",
+        "theorem": "NyeStack.FairTriples.range"
+      },
+      "limit": "Order is additive extension. The abstract unit is four quarters. Use a nonzero unit for probabilities. The example uses eighths.",
+      "observable": "All possible masses of the all-zero cell.",
+      "rejection": "Even and odd parity have the same pair margins and different all-zero masses. Multiplying the three marginals need not work.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/FairTriples.lean",
+          "theorem": "NyeStack.FairTriples.fair"
+        },
+        {
+          "path": "skills/engineering-mode/references/FairTriples.lean",
+          "theorem": "NyeStack.FairTriples.normalized"
+        },
+        {
+          "path": "skills/engineering-mode/references/FairTriples.lean",
+          "theorem": "NyeStack.FairTriples.fill"
+        },
+        {
+          "path": "skills/engineering-mode/references/FairTriples.lean",
+          "theorem": "NyeStack.FairTriples.oneFreedom"
+        }
+      ],
+      "requires": [
+        "nonnegative-masses",
+        "additive-order",
+        "common-unit",
+        "quarter",
+        "pair-margins"
+      ],
+      "topic": "Sharp range under pairwise independence"
+    },
+    "false-rejections": {
+      "application": {
+        "path": "skills/engineering-mode/references/LookBudget.lean",
+        "theorem": "NyeStack.LookBudget.spent"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/LookBudget.lean",
+        "theorem": "NyeStack.LookBudget.omitted"
+      },
+      "claim": "Marginal error bounds on one finite joint law give a family bound if all possible false rejections are covered and the charges fit the allocation.",
+      "direction": "bound",
+      "goal": "Which looks are charged against the error budget?",
+      "guides": [
+        "control-statistical-error"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/LookBudget.lean",
+        "theorem": "NyeStack.LookBudget.control"
+      },
+      "limit": "Validity of each marginal test and complete coverage are premises. No independence is required.",
+      "observable": "The probability of any false rejection, with restarts included.",
+      "rejection": "One disjoint omitted look increases the false alarm mass from four to five out of eighty.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/LookBudget.lean",
+          "theorem": "NyeStack.LookBudget.covered"
+        },
+        {
+          "path": "skills/engineering-mode/references/LookBudget.lean",
+          "theorem": "NyeStack.LookBudget.either"
+        },
+        {
+          "path": "skills/engineering-mode/references/LookBudget.lean",
+          "theorem": "NyeStack.LookBudget.never"
+        },
+        {
+          "path": "skills/engineering-mode/references/LookBudget.lean",
+          "theorem": "NyeStack.LookBudget.union"
+        }
+      ],
+      "requires": [
+        "joint-law",
+        "frozen-roster",
+        "marginal-validity",
+        "complete-coverage",
+        "total-budget"
+      ],
+      "topic": "Union bound for a fixed roster"
+    },
+    "feedback": {
+      "application": {
+        "path": "examples/verification/systems/LoopUse.lean",
+        "theorem": "NyeStack.LoopUse.calibratedDecay"
+      },
+      "challenge": {
+        "path": "examples/verification/systems/LoopUse.lean",
+        "theorem": "NyeStack.LoopUse.delayed"
+      },
+      "claim": "For every admitted trajectory the final magnitude times the denominator power equals the initial magnitude times the gain numerator power. The two readings give a factor of one half per tick.",
+      "direction": "bound",
+      "goal": "What decay follows from the exact zero-delay update?",
+      "guides": [
+        "design-feedback-control"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/SampledLoop.lean",
+        "theorem": "NyeStack.SampledLoop.iterated"
+      },
+      "limit": "The integer equations require exact divisibility. The receiver constructs a nonzero trajectory for every finite length on a scaled grid.",
+      "observable": "State magnitude after any finite number of steps.",
+      "rejection": "A one-tick delay maps state 2 and previous state -2 to 5. The half-gain identity fails.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/SampledLoop.lean",
+          "theorem": "NyeStack.SampledLoop.magnitude"
+        },
+        {
+          "path": "skills/engineering-mode/references/SampledLoop.lean",
+          "theorem": "NyeStack.SampledLoop.size"
+        },
+        {
+          "path": "skills/engineering-mode/references/SampledLoop.lean",
+          "theorem": "NyeStack.SampledLoop.close"
+        },
+        {
+          "path": "skills/engineering-mode/references/SampledLoop.lean",
+          "theorem": "NyeStack.SampledLoop.oneStep"
+        },
+        {
+          "path": "skills/engineering-mode/references/SampledLoop.lean",
+          "theorem": "NyeStack.SampledLoop.half"
+        },
+        {
+          "path": "skills/engineering-mode/references/SampledLoop.lean",
+          "theorem": "NyeStack.SampledLoop.late"
+        },
+        {
+          "path": "examples/verification/systems/LoopUse.lean",
+          "theorem": "NyeStack.LoopUse.realized"
+        },
+        {
+          "path": "examples/verification/systems/LoopUse.lean",
+          "theorem": "NyeStack.LoopUse.exampleRun"
+        }
+      ],
+      "requires": [
+        "sample-law",
+        "zero-delay",
+        "exact-run",
+        "endpoint-magnitudes"
+      ],
+      "topic": "Sampled feedback and delay"
+    },
+    "matched-flip": {
+      "application": {
+        "path": "skills/engineering-mode/references/Counterfactual.lean",
+        "theorem": "NyeStack.Counterfactual.detected"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Counterfactual.lean",
+        "theorem": "NyeStack.Counterfactual.confounded"
+      },
+      "claim": "Copying and the common drive agree for every baseline payoff. A first-output flip separates their agreement probabilities by one half on the specified law.",
+      "direction": "obstruction",
+      "goal": "Can indistinguishable baseline laws disagree after the same intervention?",
+      "guides": [
+        "test-emergent-mechanisms"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Counterfactual.lean",
+        "theorem": "NyeStack.Counterfactual.separate"
+      },
+      "limit": "Two specified data-generating rules on finite inputs. The calculation does not select a mechanism in the world.",
+      "observable": "Every baseline payoff and the intervened agreement, with a matched removal.",
+      "rejection": "Changing the drive as well as removing the link can turn a constant pattern into an apparent loss of necessity.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Counterfactual.lean",
+          "theorem": "NyeStack.Counterfactual.coincident"
+        },
+        {
+          "path": "skills/engineering-mode/references/Counterfactual.lean",
+          "theorem": "NyeStack.Counterfactual.weights"
+        },
+        {
+          "path": "skills/engineering-mode/references/Counterfactual.lean",
+          "theorem": "NyeStack.Counterfactual.matched"
+        },
+        {
+          "path": "skills/engineering-mode/references/Counterfactual.lean",
+          "theorem": "NyeStack.Counterfactual.flipped"
+        }
+      ],
+      "requires": [
+        "common-input-law",
+        "binary-switch",
+        "fixed-flip",
+        "distinguishing-payoff"
+      ],
+      "topic": "Matched interventions on two mechanisms"
+    },
+    "observed-range": {
+      "application": {
+        "path": "skills/engineering-mode/references/ObservableRange.lean",
+        "theorem": "NyeStack.ObservableRange.decode"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/ObservableRange.lean",
+        "theorem": "NyeStack.ObservableRange.restricted"
+      },
+      "claim": "Agreement with each designated start on its whole measurement fiber is exactly sufficiency on the preimage of all designated readings. Explicit representatives give a decoder.",
+      "direction": "equivalence",
+      "goal": "Where must a decoder be right if the requested observations come from designated starts?",
+      "guides": [
+        "identify-system-dynamics"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/ObservableRange.lean",
+        "theorem": "NyeStack.ObservableRange.whole"
+      },
+      "limit": "Correctness need not extend to readings outside the image. A receiver supplies representatives and a fallback.",
+      "observable": "The wanted value at every state sharing an admitted reading.",
+      "rejection": "The designated starts alone may agree while an unlisted state sharing a reading disagrees.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/ObservableRange.lean",
+          "theorem": "NyeStack.ObservableRange.inRange"
+        },
+        {
+          "path": "skills/engineering-mode/references/ObservableRange.lean",
+          "theorem": "NyeStack.ObservableRange.smaller"
+        },
+        {
+          "path": "skills/engineering-mode/references/ObservableRange.lean",
+          "theorem": "NyeStack.ObservableRange.sufficient"
+        },
+        {
+          "path": "skills/engineering-mode/references/ObservableRange.lean",
+          "theorem": "NyeStack.ObservableRange.lessThanGlobal"
+        }
+      ],
+      "requires": [
+        "designated-states",
+        "measurement",
+        "wanted-value",
+        "representatives"
+      ],
+      "topic": "Recovery on a measured range"
+    },
+    "plant": {
+      "application": {
+        "path": "skills/engineering-mode/references/PlantProbe.lean",
+        "theorem": "NyeStack.PlantProbe.calibrated"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/PlantProbe.lean",
+        "theorem": "NyeStack.PlantProbe.rivals"
+      },
+      "claim": "The controlled experiment fixes the coefficient difference. An independent command fixes the remaining coefficient and the pair uniquely.",
+      "direction": "equivalence",
+      "goal": "Do two exact input and output readings identify the plant?",
+      "guides": [
+        "identify-system-dynamics"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/PlantProbe.lean",
+        "theorem": "NyeStack.PlantProbe.determine"
+      },
+      "limit": "Two nonnegative coefficient numerators with a fixed positive denominator. The two readings are assumptions.",
+      "observable": "All compatible parameter pairs on the chosen grid.",
+      "rejection": "Two different pairs have the same feedback response. A second pair fails the probe.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/PlantProbe.lean",
+          "theorem": "NyeStack.PlantProbe.samples"
+        },
+        {
+          "path": "skills/engineering-mode/references/PlantProbe.lean",
+          "theorem": "NyeStack.PlantProbe.unique"
+        },
+        {
+          "path": "skills/engineering-mode/references/PlantProbe.lean",
+          "theorem": "NyeStack.PlantProbe.response"
+        },
+        {
+          "path": "skills/engineering-mode/references/PlantProbe.lean",
+          "theorem": "NyeStack.PlantProbe.falseFit"
+        }
+      ],
+      "requires": [
+        "positive-scale",
+        "feedback-reading",
+        "independent-probe"
+      ],
+      "topic": "Separate two plant coefficients"
+    },
+    "prefix-density": {
+      "application": {
+        "path": "skills/engineering-mode/references/PrefixDensity.lean",
+        "theorem": "NyeStack.PrefixDensity.examplePrefix"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/PrefixDensity.lean",
+        "theorem": "NyeStack.PrefixDensity.singular"
+      },
+      "claim": "At every depth, reweighting each observed block by its target to source ratio recovers the target mass for every event depending only on that prefix.",
+      "direction": "transport",
+      "goal": "Does a projected likelihood ratio reproduce the requested target law?",
+      "guides": [
+        "verify-stochastic-analysis"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/PrefixDensity.lean",
+        "theorem": "NyeStack.PrefixDensity.transport"
+      },
+      "limit": "The tree and both measures are inputs. No infinite stopping theorem or uniform integrability bound follows.",
+      "observable": "Exact integrals over prefix events including paths terminating early.",
+      "rejection": "No finite density can recover unit target mass from zero source mass.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/PrefixDensity.lean",
+          "theorem": "NyeStack.PrefixDensity.absolute"
+        },
+        {
+          "path": "skills/engineering-mode/references/PrefixDensity.lean",
+          "theorem": "NyeStack.PrefixDensity.combine"
+        },
+        {
+          "path": "skills/engineering-mode/references/PrefixDensity.lean",
+          "theorem": "NyeStack.PrefixDensity.block"
+        },
+        {
+          "path": "skills/engineering-mode/references/PrefixDensity.lean",
+          "theorem": "NyeStack.PrefixDensity.whole"
+        },
+        {
+          "path": "skills/engineering-mode/references/PrefixDensity.lean",
+          "theorem": "NyeStack.PrefixDensity.unit"
+        }
+      ],
+      "requires": [
+        "finite-tree",
+        "common-positive-total",
+        "absolute-continuity",
+        "depth",
+        "prefix-event"
+      ],
+      "topic": "Changing law on observed prefixes"
+    },
+    "returns": {
+      "application": {
+        "path": "skills/engineering-mode/references/VisitRecord.lean",
+        "theorem": "NyeStack.VisitRecord.initial"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/VisitRecord.lean",
+        "theorem": "NyeStack.VisitRecord.splitScores"
+      },
+      "claim": "The running record tracks the endpoint, every hit and the absence of any exit. A single distribution supplies three scores.",
+      "direction": "equivalence",
+      "goal": "Which event survives an exit and a return?",
+      "guides": [
+        "analyze-collective-dynamics"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/VisitRecord.lean",
+        "theorem": "NyeStack.VisitRecord.scan"
+      },
+      "limit": "Legal event lists are supplied. Persistent entry here requires the endpoint inside and no earlier exit.",
+      "observable": "Endpoint, ever entered and stayed after entry through the deadline.",
+      "rejection": "A toggling bit starts inside and returns at time two but has failed persistence.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/VisitRecord.lean",
+          "theorem": "NyeStack.VisitRecord.nextExit"
+        },
+        {
+          "path": "skills/engineering-mode/references/VisitRecord.lean",
+          "theorem": "NyeStack.VisitRecord.allScores"
+        },
+        {
+          "path": "skills/engineering-mode/references/VisitRecord.lean",
+          "theorem": "NyeStack.VisitRecord.reentry"
+        }
+      ],
+      "requires": [
+        "initial-record",
+        "update-law",
+        "target-predicate",
+        "ordered-events"
+      ],
+      "topic": "Hitting, ending and staying"
+    },
+    "robust-band": {
+      "application": {
+        "path": "skills/engineering-mode/references/Disturbance.lean",
+        "theorem": "NyeStack.Disturbance.invariant"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Disturbance.lean",
+        "theorem": "NyeStack.Disturbance.impossibleCorner"
+      },
+      "claim": "A gain numerator at most three over four, noise at most one and shock at most two preserve the sixteen-tick band. The next state is within fifteen ticks and the command within seventeen.",
+      "direction": "bound",
+      "goal": "Does every permitted input preserve the specified state band?",
+      "guides": [
+        "verify-robust-control"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Disturbance.lean",
+        "theorem": "NyeStack.Disturbance.hard"
+      },
+      "limit": "The equations use the same disturbance value throughout the tick. The result assumes no clipping or delay.",
+      "observable": "Both one-step bounds and containment through every finite history.",
+      "rejection": "Two independent values for one repeated noise term give an impossible corner.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Disturbance.lean",
+          "theorem": "NyeStack.Disturbance.combine"
+        },
+        {
+          "path": "skills/engineering-mode/references/Disturbance.lean",
+          "theorem": "NyeStack.Disturbance.gain"
+        },
+        {
+          "path": "skills/engineering-mode/references/Disturbance.lean",
+          "theorem": "NyeStack.Disturbance.divide"
+        },
+        {
+          "path": "skills/engineering-mode/references/Disturbance.lean",
+          "theorem": "NyeStack.Disturbance.transport"
+        },
+        {
+          "path": "skills/engineering-mode/references/Disturbance.lean",
+          "theorem": "NyeStack.Disturbance.contain"
+        },
+        {
+          "path": "skills/engineering-mode/references/Disturbance.lean",
+          "theorem": "NyeStack.Disturbance.sharp"
+        },
+        {
+          "path": "skills/engineering-mode/references/Disturbance.lean",
+          "theorem": "NyeStack.Disturbance.shared"
+        }
+      ],
+      "requires": [
+        "signed-ticks",
+        "common-gain",
+        "common-noise",
+        "shock-bound",
+        "initial-band"
+      ],
+      "topic": "Containment under correlated inputs"
+    },
+    "safe-game": {
+      "application": {
+        "path": "examples/verification/systems/GameUse.lean",
+        "theorem": "NyeStack.GameUse.onlyReady"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/SafetyGame.lean",
+        "theorem": "NyeStack.SafetyGame.deadEnd"
+      },
+      "claim": "An enabled strategy and ranks for excluded states certify exactly the greatest fixed point of safe controllable predecessors. Only the ready state wins the four-state game.",
+      "direction": "equivalence",
+      "goal": "Which states can stay safe for every possible reply?",
+      "guides": [
+        "verify-system-viability"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/SafetyGame.lean",
+        "theorem": "NyeStack.SafetyGame.certify"
+      },
+      "limit": "Perfect information with existential action and adversarial successor. The rank certificate is supplied.",
+      "observable": "Membership of each state in the sustainable region.",
+      "rejection": "An action with no reply satisfies a universal check vacuously. Even one safe reply can conceal a losing one.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/SafetyGame.lean",
+          "theorem": "NyeStack.SafetyGame.monotone"
+        },
+        {
+          "path": "skills/engineering-mode/references/SafetyGame.lean",
+          "theorem": "NyeStack.SafetyGame.resolve"
+        },
+        {
+          "path": "skills/engineering-mode/references/SafetyGame.lean",
+          "theorem": "NyeStack.SafetyGame.maximal"
+        },
+        {
+          "path": "skills/engineering-mode/references/SafetyGame.lean",
+          "theorem": "NyeStack.SafetyGame.greatest"
+        },
+        {
+          "path": "examples/verification/systems/GameUse.lean",
+          "theorem": "NyeStack.GameUse.available"
+        },
+        {
+          "path": "examples/verification/systems/GameUse.lean",
+          "theorem": "NyeStack.GameUse.keeps"
+        },
+        {
+          "path": "examples/verification/systems/GameUse.lean",
+          "theorem": "NyeStack.GameUse.losing"
+        },
+        {
+          "path": "examples/verification/systems/GameUse.lean",
+          "theorem": "NyeStack.GameUse.oneReply"
+        }
+      ],
+      "requires": [
+        "safety-predicate",
+        "enabled-moves",
+        "chosen-policy",
+        "descending-ranks"
+      ],
+      "topic": "Greatest viable region"
+    },
+    "site-law": {
+      "application": {
+        "path": "skills/engineering-mode/references/RingVote.lean",
+        "theorem": "NyeStack.RingVote.contributions"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/RingVote.lean",
+        "theorem": "NyeStack.RingVote.double"
+      },
+      "claim": "Pushing the event distribution through the local update preserves every natural payoff and the denominator. Two choices out of four keep the initial state 1100 unchanged.",
+      "direction": "transport",
+      "goal": "Does the transition kernel count each update choice with its original weight?",
+      "guides": [
+        "model-agent-interactions"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Deadline.lean",
+        "theorem": "NyeStack.Deadline.eventLaw"
+      },
+      "limit": "The update for each event is supplied. The example uses one uniformly selected clockwise copy on four bits.",
+      "observable": "The full successor law including repeated outcomes.",
+      "rejection": "Deduplicating successors gives one third in place of one half.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/RingVote.lean",
+          "theorem": "NyeStack.RingVote.path"
+        },
+        {
+          "path": "skills/engineering-mode/references/Weighted.lean",
+          "theorem": "NyeStack.Weighted.image"
+        }
+      ],
+      "requires": [
+        "positive-event-law",
+        "local-update",
+        "common-read-state"
+      ],
+      "topic": "Scheduler multiplicity"
+    },
+    "stock": {
+      "application": {
+        "path": "skills/engineering-mode/references/Transit.lean",
+        "theorem": "NyeStack.Transit.unique"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Transit.lean",
+        "theorem": "NyeStack.Transit.misplaced"
+      },
+      "claim": "The legal successor exists exactly for a funded departure and is unique. The stock ledger telescopes through every finite chain.",
+      "direction": "construct",
+      "goal": "Do the ports and the quantities in transit determine the next state?",
+      "guides": [
+        "compose-dynamical-systems"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Transit.lean",
+        "theorem": "NyeStack.Transit.exactStep"
+      },
+      "limit": "Departures can use the previous shipment but must wait for the next one. No instantaneous cycles.",
+      "observable": "Available stock and shipment in flight separately.",
+      "rejection": "A misplaced unit can satisfy total balance while violating the shipping equation.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Transit.lean",
+          "theorem": "NyeStack.Transit.remainder"
+        },
+        {
+          "path": "skills/engineering-mode/references/Transit.lean",
+          "theorem": "NyeStack.Transit.balance"
+        },
+        {
+          "path": "skills/engineering-mode/references/Transit.lean",
+          "theorem": "NyeStack.Transit.ledger"
+        },
+        {
+          "path": "skills/engineering-mode/references/Transit.lean",
+          "theorem": "NyeStack.Transit.delayed"
+        },
+        {
+          "path": "skills/engineering-mode/references/Transit.lean",
+          "theorem": "NyeStack.Transit.overdraw"
+        }
+      ],
+      "requires": [
+        "stock",
+        "previous-shipment",
+        "nonnegative-inflow",
+        "funded-outflow"
+      ],
+      "topic": "One tick in transit"
+    },
+    "timed-path": {
+      "application": {
+        "path": "skills/engineering-mode/references/ContactPath.lean",
+        "theorem": "NyeStack.ContactPath.firstArrival"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/ContactPath.lean",
+        "theorem": "NyeStack.ContactPath.noEarlySend"
+      },
+      "claim": "Path witnesses and closure under every available contact characterize the earliest arrival within the deadline and certify a missing path.",
+      "direction": "equivalence",
+      "goal": "Which reported arrivals are both feasible and earliest?",
+      "guides": [
+        "analyze-interaction-networks"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/ContactPath.lean",
+        "theorem": "NyeStack.ContactPath.earliest"
+      },
+      "limit": "Integer times with strictly positive transit. Contact opportunities do not guarantee influence.",
+      "observable": "Earliest arrival including waiting and immediate onward departure.",
+      "rejection": "A relay transmits at zero before it receives at three. Its static path cannot reach the target by three.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/ContactPath.lean",
+          "theorem": "NyeStack.ContactPath.lower"
+        },
+        {
+          "path": "skills/engineering-mode/references/ContactPath.lean",
+          "theorem": "NyeStack.ContactPath.missed"
+        },
+        {
+          "path": "skills/engineering-mode/references/ContactPath.lean",
+          "theorem": "NyeStack.ContactPath.ordered"
+        },
+        {
+          "path": "skills/engineering-mode/references/ContactPath.lean",
+          "theorem": "NyeStack.ContactPath.reversed"
+        }
+      ],
+      "requires": [
+        "source-zero",
+        "contact-times",
+        "closed-table",
+        "path-witnesses",
+        "deadline"
+      ],
+      "topic": "Earliest arrival with waiting"
+    }
+  },
+  "schema": "nyestack.proof-library/1"
+}

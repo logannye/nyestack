@@ -80,6 +80,8 @@ The [discrete contracts](skills/engineering-mode/references/discrete.md) cover 2
 
 The [transfer examples](skills/engineering-mode/references/transfer.md) ask what an answer must preserve across tasks. Two histories can agree on the next observation and disagree on the second. A detector that separates their expected counts retains every forecast in the example. A detector that pools both outcomes loses that information.
 
+The [finite systems](skills/engineering-mode/references/systems.md) show why the choice of observation matters. Two rings with two votes each reach agreement within two ticks with probabilities of 1/8 and 1/4 under the same update rule. The proof library also connects an identification problem to a feedback law, distinguishes a sustainable policy from a dead end and checks changes of probability law on observed prefixes.
+
 ### Epistemic Engine
 
 Before repeating deterministic work, an agent can [check a proposed restart](skills/engineering-mode/references/transfer.md#check-a-proposed-restart). The check keeps the original order and charges. A complete empty answer differs from a missing one. A withdrawn result reopens the call. The agent still needs separate permission to run it.
