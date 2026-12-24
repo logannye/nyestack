@@ -1,21 +1,20 @@
 {
-  "from": "8e0b6f9fc55ad6de803d4dcbc9d1ffa76b0617a76deea069230cb352539d23f8",
+  "from": "cb8e92f98f6d37e459e2467d808f8e7ba0c1f2ba920c4d842911c548f872a68a",
   "paths": [
     ".github/workflows/formal-examples.yml",
+    ".github/workflows/skill-package.yml",
+    ".github/workflows/target-replay.yml",
     "skills/engineering-mode/references/capabilities.json",
     "skills/engineering-mode/references/formal-targets.json",
-    "skills/engineering-mode/scripts/engine_methods.py",
-    "skills/engineering-mode/scripts/method_work.py",
-    "skills/engineering-mode/scripts/ranked_certificate.py",
-    "skills/engineering-mode/scripts/ranked_search.py",
-    "skills/engineering-mode/scripts/work_shape.py",
-    "tests/check_engine_methods.py",
-    "tests/check_method_work.py",
-    "tests/check_ranked_search.py",
+    "skills/engineering-mode/scripts/engine_bounds.py",
+    "skills/engineering-mode/scripts/engine_checkpoint.py",
+    "skills/engineering-mode/scripts/engine_cut.py",
+    "tests/check_observation_bounds.py",
+    "tests/check_observation_cut.py",
     "tests/test_formal_policy.py"
   ],
-  "reason": "Review the pinned receiver, conditional method replay, work proposals and ordered table proofs with mandatory public receiver tests. The change carries no Engine write authority or automated admission.",
+  "reason": "Review a bounded local observation receiver with certified sharp readouts, typed transport and fenced cache resumption. Require both public controls on formal examples and extend workflow time limits to accommodate the enlarged replay without skipping any gate.",
   "successor_sha256": "7c14b314dc2131a862d74ba1c0fdd023b2cec39ef561f727931befe0fa17bbed",
-  "to": "cb8e92f98f6d37e459e2467d808f8e7ba0c1f2ba920c4d842911c548f872a68a",
+  "to": "ef932af0dd8b7ce5bcfd48b8cf81451aaa93086d0b9ffbef07e5ee1ee225b532",
   "version": 1
 }
