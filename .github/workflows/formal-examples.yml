@@ -12,6 +12,7 @@ on:
       - 'tests/check_formal_comparison.py'
       - 'tests/check_foundations.py'
       - 'tests/check_discrete.py'
+      - 'tests/check_transfer.py'
       - 'skills/engineering-mode/scripts/lint_source.py'
       - 'skills/verify-atomics/scripts/check.py'
       - 'skills/verify-memory-safety/scripts/check.py'
@@ -164,7 +165,7 @@ jobs:
                 tests/check_observation_cut.py tests/check_observation_bounds.py \
                 tests/check_formal_comparison.py \
                 tests/check_foundations.py 'skills/engineering-mode/scripts/proof_*.py' \
-                tests/check_discrete.py skills/engineering-mode/scripts/lint_source.py \
+                tests/check_discrete.py tests/check_transfer.py skills/engineering-mode/scripts/lint_source.py \
                 skills/verify-atomics/scripts/check.py skills/verify-memory-safety/scripts/check.py \
                 'skills/engineering-mode/references/proof-*.json' \
                 skills/engineering-mode/scripts/method_work.py skills/engineering-mode/scripts/work_shape.py \
@@ -281,12 +282,15 @@ jobs:
           foundations_pid=$!
           python3 -IB tests/check_discrete.py --lean "$lean" --checkout &
           discrete_pid=$!
+          python3 -IB tests/check_transfer.py --lean "$lean" --checkout &
+          transfer_pid=$!
           failed=0
           wait "$cut_pid" || failed=1
           wait "$bound_pid" || failed=1
           wait "$comparison_pid" || failed=1
           wait "$foundations_pid" || failed=1
           wait "$discrete_pid" || failed=1
+          wait "$transfer_pid" || failed=1
           test "$failed" = 0
           PATH="$(dirname "$lean"):$PATH" python3 -IB tests/check_method_work.py --lean "$lean" &
           work_pid=$!
