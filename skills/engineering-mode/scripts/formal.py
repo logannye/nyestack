@@ -37,6 +37,83 @@ def identity(record):
     return GATE["canonical_sha"](record)
 
 
+PART_PREFIX = str(PurePosixPath(TARGETS).with_name("formal-part-"))
+PART = re.compile(re.escape(PART_PREFIX) + r"[a-z][a-z0-9-]{0,63}\.json")
+PART_LIMIT = 16
+COLUMNS = ("version", "lean", "tlc", "observer", "modules", "runs")
+
+
+def registry(read, paths):
+    """Resolve bounded data only. Return the logical obligations and the exact physical commitments."""
+    raw = read(TARGETS)
+    check(type(raw) is bytes, TARGETS, "restore the reviewed target index")
+    root = GATE["load"](raw, TARGETS)
+    version = root.get("version") if type(root) is dict else None
+    check(type(version) is int and version in (1, 2), TARGETS, "use schema 1 or 2")
+    GATE["fields"](root, COLUMNS if version == 1 else (*COLUMNS, "parts"), TARGETS)
+    check(type(root["modules"]) is dict and type(root["runs"]) is dict, TARGETS,
+          "supply the reviewed module and run maps")
+    parts = root.get("parts", {})
+    check(version == 1 or type(parts) is dict and 1 <= len(parts) <= PART_LIMIT, TARGETS,
+          f"list between one and {PART_LIMIT} nonempty parts for schema 2")
+    pins = {TARGETS: digest(raw)}
+    for path, value in parts.items():
+        check(PART.fullmatch(path) and type(value) is str and GATE["DIGEST"].fullmatch(value), path,
+              "use a lowercase formal-part-<name>.json path under engineering-mode references and its SHA-256")
+    observed = {p for p in paths if p.startswith(PART_PREFIX) and p.endswith(".json")}
+    check(observed == set(parts), TARGETS,
+          f"reconcile missing or unlisted parts {sorted(observed ^ set(parts))}")
+    modules = dict(root["modules"])
+    for path, expected in sorted(parts.items()):
+        data = read(path)
+        check(type(data) is bytes and digest(data) == expected, path,
+              "restore the exact reviewed part or seek approval for an updated index")
+        part = GATE["load"](data, path)
+        GATE["fields"](part, ("version", "modules"), path)
+        rows = part["modules"]
+        check(type(part["version"]) is int and part["version"] == 1 and type(rows) is dict and rows, path,
+              "supply a nonempty version 1 module part")
+        duplicate = rows.keys() & modules.keys()
+        check(not duplicate, path, f"give each module one owner, including {sorted(duplicate)}")
+        modules.update(rows)
+        pins[path] = expected
+    logical = {k: root[k] for k in COLUMNS}
+    logical.update(version=1, modules=dict(sorted(modules.items())))
+    return logical, pins
+
+
+def tree_registry(files):
+    return registry(files.get, files)
+
+
+def disk_registry(directory=HERE.parent / "references"):
+    """Read only flat, regular, bounded registry files in the selected trusted directory."""
+    def read(path):
+        local = directory / PurePosixPath(path).name
+        check(local.is_file() and not local.is_symlink(), path, "restore a regular registry file")
+        with local.open("rb") as stream:
+            return stream.read(GATE["LIMIT"] + 1)
+
+    names = (str(PurePosixPath(TARGETS).with_name(f.name)) for f in directory.glob("formal-part-*.json"))
+    return registry(read, names)
+
+
+def select_registry(repo, files, parent):
+    """Changing even the physical partition needs the prior, independently protected transition."""
+    trusted, pins = disk_registry()
+    candidate, proposed = tree_registry(files)
+    if pins == proposed:
+        check(trusted == candidate, TARGETS, "recheck parsing of matching registry bytes")
+        return trusted
+    check(parent, TARGETS, "supply the protected parent to authorize changed registry files")
+    transition = run_path(str(HERE / "successor.py"))
+    _, before = INV["read_tree"](repo, parent)
+    check(tree_registry(before) == (trusted, pins), TARGETS, "use the entire protected base registry")
+    check(transition["authorize"](before, files), TARGETS, "obtain prior approval for new formal inputs")
+    transition["obligations"](before, files)
+    return candidate
+
+
 def declarations(raw, path):
     """Keep elaborated statements, definitions and axiom sets separate from replaceable proofs."""
     rows = {}
@@ -79,7 +156,7 @@ def compare(path, expected, actual):
 
 def inventory(files, targets):
     """Every formal input belongs to one observer, export group, reachable import or finite run."""
-    GATE["fields"](targets, ("version", "lean", "tlc", "observer", "modules", "runs"), TARGETS)
+    GATE["fields"](targets, COLUMNS, TARGETS)
     check(type(targets["version"]) is int and targets["version"] == 1
           and targets["lean"] == LEAN and targets["tlc"] == JAR, TARGETS, "restore the reviewed trust policy")
     check(OBSERVER in files and digest(files[OBSERVER]) == targets["observer"], OBSERVER,
@@ -318,17 +395,8 @@ def main():
     mode.add_argument("--trusted-local", action="store_true", help="only for source already trusted to execute locally")
     args = parser.parse_args()
     tree, files = INV["read_tree"](args.repo, args.revision)
-    targets = GATE["read_json"](HERE.parents[2] / TARGETS)
-    # The parent deployed before additive targets understands the original argv.
-    # Bind the parent via the controller environment during the mixed-version transition.
     parent = args.base or (os.environ.get("TRUSTED_PARENT") if args.isolated else None)
-    if parent and targets != GATE["load"](files[TARGETS], TARGETS):
-        transition = run_path(str(HERE / "successor.py"))
-        _, before = INV["read_tree"](args.repo, parent)
-        check(before[TARGETS] == (HERE.parents[2] / TARGETS).read_bytes(), TARGETS, "use the protected base")
-        check(transition["authorize"](before, files), TARGETS, "obtain prior approval for new formal inputs")
-        transition["obligations"](before, files)
-        targets = GATE["load"](files[TARGETS], TARGETS)
+    targets = select_registry(args.repo, files, parent)
     expected = plan(files, targets, tree, args.run)
     runner = Runner(args.lean, args.jar, args.isolated)
     check(digest(runner.observer.read_bytes()) == targets["observer"], OBSERVER, "restore the controller inspection tool")

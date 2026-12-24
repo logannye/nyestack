@@ -48,6 +48,9 @@ on:
       - '**/*.tla'
       - 'skills/engineering-mode/scripts/formal.py'
       - 'skills/engineering-mode/references/formal-targets.json'
+      - 'skills/engineering-mode/references/formal-part-*.json'
+      - 'skills/engineering-mode/scripts/successor.py'
+      - 'tests/test_target_replay.py'
       - 'skills/build-with-system-one/**'
       - 'tests/check_system_one_proofs.py'
       - 'tests/test_system_one_proofs.py'
@@ -132,7 +135,7 @@ jobs:
     # A check on a branch push must not satisfy the check reserved for a combined PR candidate.
     name: ${{ github.event_name == 'pull_request' && 'NyeStack / formal examples' || 'examples' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -175,6 +178,8 @@ jobs:
                 tests/check_math_consumer.py tests/check_model_evidence.py 'skills/engineering-mode/scripts/*reservations.py' \
                 tests/check_evidence_reuse.py 'skills/engineering-mode/scripts/knowledge*.py' examples/verification/knowledge \
                 skills/plan-proof-reductions/scripts/plan.py skills/engineering-mode/references/formal-targets.json \
+                'skills/engineering-mode/references/formal-part-*.json' skills/engineering-mode/scripts/successor.py \
+                tests/test_target_replay.py \
                 skills/build-with-system-one tests/check_system_one_proofs.py tests/test_system_one_proofs.py \
                 tests/test_system_one_enrollment.py \
                 skills/verify-incremental-computation tests/check_replay.py \

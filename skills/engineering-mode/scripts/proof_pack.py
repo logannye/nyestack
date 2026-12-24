@@ -4,6 +4,7 @@ import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
+from runpy import run_path
 import sys
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -18,7 +19,8 @@ def require(condition, path, remedy):
 
 def pack(root):
     require((root / "examples/verification").is_dir(), root, "Use the reviewed repository checkout.")
-    targets = json.loads((root / REF / "formal-targets.json").read_bytes())["modules"]
+    formal = run_path(str(Path(__file__).with_name("formal.py")))
+    targets = formal["disk_registry"](root / REF)[0]["modules"]
     examples = {}
     for path in sorted(targets):
         if path.startswith("skills/"):

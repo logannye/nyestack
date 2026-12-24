@@ -110,11 +110,15 @@ def obligations(before, after):
     prior_caps, caps = [GATE["load"](f[CAPS["CONTRACTS"]], CAPS["CONTRACTS"]) for f in (before, after)]
     require(set(caps["legacy"]) <= set(prior_caps["legacy"]), CAPS["CONTRACTS"],
             "do not grow, transfer or rename the legacy list")
+    (left, earlier), (right, later) = [CAPS["FORMAL"]["tree_registry"](f) for f in (before, after)]
     path = CAPS["FORMAL"]["TARGETS"]
-    left, right = [GATE["load"](f[path], path) for f in (before, after)]
+    require(len(earlier) == 1 or len(later) > 1, path,
+            "retain the partitioned registry after migration and restore older clients as complete releases")
+    for anchor in ("lean", "tlc", "observer"):
+        require(left[anchor] == right[anchor], path, f"retain the reviewed {anchor} trust anchor")
     for group in ("modules", "runs"):
         for name, rule in left[group].items():
-            require(right[group].get(name) == rule, name,
+            require(name in right[group] and GATE["canonical_sha"](right[group][name]) == GATE["canonical_sha"](rule), name,
                     "retain the existing target and enroll a separate replacement with its own controls")
     return REQUIRED in new["contracts"]["source-coverage"]["stages"]["merge"]["checks"]
 

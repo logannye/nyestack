@@ -5,7 +5,7 @@ import re
 
 from engine_io import Inputs, MIB, decode, key, sha
 from engine_read import INDEX, SKILLS, provider
-from formal import import_order
+from formal import import_order, registry
 
 SCHEMA = "nyestack.proof-library/1"
 REF = "skills/engineering-mode/references/"
@@ -80,7 +80,8 @@ class Library:
         self.release = self.status["provider"]
         index = self.files.read(SKILLS / INDEX, 4 * MIB, INDEX, self.release)
         self.resources = decode(index, INDEX)["resources"]
-        self.modules = self.table("formal-targets.json")["modules"]
+        targets, _ = registry(self.asset, self.resources)
+        self.modules = targets["modules"]
         self.copies = self.table("proof-sources.json")
         examples = {p for p in self.modules if p.startswith("examples/verification/")}
         require(self.copies.keys() == examples, "proof-sources.json",

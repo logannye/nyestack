@@ -62,7 +62,7 @@ class Project:
         path = "examples/verification/engine/" + self.file
         self.artifact.write_bytes((ROOT / path).read_bytes())
         self.tip = self.commit()
-        targets = json.loads((self.scripts.parent / "references/formal-targets.json").read_bytes())
+        targets = run_path(str(self.scripts / "formal.py"))["disk_registry"]()[0]
         target = targets["modules"][path]
         expected = freeze(root / "target", target)
         declaration = name + ".transfer"
