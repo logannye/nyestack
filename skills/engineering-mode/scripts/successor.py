@@ -30,7 +30,7 @@ def projection(files):
     return {path: INV["digest"](data) for path, data in files.items() if path != TICKET and (
         path.startswith((".github/", ".nyestack/", "tests/baselines/", "tests/check_", "skills/engineering-mode/scripts/",
                          "skills/compose-guarantees/scripts/"))
-        or path in ("tests/lean_contract.py", "tests/test_target_replay.py", "tests/test_formal_policy.py",
+        or path in ("lean-toolchain", "tests/lean_contract.py", "tests/test_target_replay.py", "tests/test_formal_policy.py",
                     CAPS["CONTRACTS"], CAPS["REGISTRY"], CAPS["FORMAL"]["TARGETS"])
         or roles.get(path) in {"checker", "controller", "generator", "policy", "model", "model-config", "counterexample"})}
 
@@ -78,8 +78,44 @@ def authorize(before, after):
     return {"successor_sha256": approved["successor_sha256"]}
 
 
+def lean_port(before, after, left, right):
+    """Constrain the one reviewed re-elaboration. Authorization and fresh execution remain separate."""
+    formal = CAPS["FORMAL"]
+    path = formal["TARGETS"]
+    require(left["lean"] == formal["LEAN"] and right["lean"] == formal["PORT"], path,
+            "use the reviewed, forward-only lean compiler transition")
+    for source, targets, prefix in ((before, left, "PARENT"), (after, right, "PORT")):
+        require(formal["identity"](targets) == formal[prefix + "_REGISTRY"]
+                and formal["lean_sources"](source) == formal[prefix + "_SOURCES"], path,
+                f"restore the {prefix.lower()} registry and complete Lean source inventory")
+        resolved, pins = formal["tree_registry"](source)
+        require(resolved == targets and formal["identity"](pins) == formal[prefix + "_PARTS"],
+                path, f"restore the {prefix.lower()} index and all reviewed part files")
+        formal["inventory"](source, targets)
+    require(after.get("lean-toolchain") == b"leanprover/lean4:v4.37.1\n", "lean-toolchain",
+            "pin the reviewed Lean release for local execution")
+    require(left["tlc"] == right["tlc"] and left["runs"] == right["runs"]
+            and left["modules"].keys() == right["modules"].keys(), path, "retain every model and proof module")
+    removed = []
+    for module, prior in left["modules"].items():
+        current = right["modules"][module]
+        edges = [{n: row["path"] for n, row in entry["imports"].items()} for entry in (prior, current)]
+        require(edges[0] == edges[1], module, "restore the complete import graph")
+        for name, row in prior["exports"].items():
+            site = f"{module}#{name}"
+            if name not in current["exports"]:
+                removed.append(site)
+                continue
+            actual = current["exports"][name]
+            require(actual["kind"] == row["kind"] and set(actual["axioms"]) <= set(row["axioms"]),
+                    site, "retain the declaration kind and remove additional axioms")
+    require(len(removed) == 55 and formal["identity"](sorted(removed)) ==
+            "b6dcdedb512b489670150e232e431b06bb6073ae14d6937ea29b7829fb80d93e", path,
+            "restrict omissions to the 55 reviewed generated names")
+
+
 def obligations(before, after):
-    """Support additive enrollment only. Reservation of an ID does not install a new observer."""
+    """Require additive enrollment apart from one exact, independently reviewed compiler port."""
     old_policy, old = manifest(before)
     new_policy, new = manifest(after)
     base = GATE["validate_policy"](old_policy)
@@ -114,6 +150,9 @@ def obligations(before, after):
     path = CAPS["FORMAL"]["TARGETS"]
     require(len(earlier) == 1 or len(later) > 1, path,
             "retain the partitioned registry after migration and restore older clients as complete releases")
+    if left["lean"] != right["lean"]:
+        lean_port(before, after, left, right)
+        return REQUIRED in new["contracts"]["source-coverage"]["stages"]["merge"]["checks"]
     for anchor in ("lean", "tlc", "observer"):
         require(left[anchor] == right[anchor], path, f"retain the reviewed {anchor} trust anchor")
     for group in ("modules", "runs"):
