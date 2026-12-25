@@ -86,6 +86,8 @@ The [model examples](skills/engineering-mode/references/models.md) show how a th
 
 The [inference examples](skills/engineering-mode/references/inference.md) ask what two worlds can hide behind the same sample. For a learner with an unknown label on one input, five draws meet the stated failure budget. Four cannot. The proof covers all learners in the finite coin model and shows exactly where the strict error threshold matters.
 
+The [arithmetic and computation examples](skills/engineering-mode/references/arithmetic.md) show why the order of quantifiers matters. One polynomial has a root modulo every positive integer and no rational root. A separate proof shows exactly how a coding bound changes when the sender can see the decoder’s private information.
+
 ### Epistemic Engine
 
 Before repeating deterministic work, an agent can [check a proposed restart](skills/engineering-mode/references/transfer.md#check-a-proposed-restart). The check keeps the original order and charges. A complete empty answer differs from a missing one. A withdrawn result reopens the call. The agent still needs separate permission to run it.

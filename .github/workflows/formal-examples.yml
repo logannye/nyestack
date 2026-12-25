@@ -17,6 +17,17 @@ on:
       - 'tests/check_systems.py'
       - 'tests/check_models.py'
       - 'tests/check_inference.py'
+      - 'tests/check_arithmetic.py'
+      - 'skills/bound-arithmetic-sums/**'
+      - 'skills/bound-diophantine-approximation/**'
+      - 'skills/audit-sieve-arguments/**'
+      - 'skills/analyze-local-global-obstructions/**'
+      - 'skills/derive-graph-decompositions/**'
+      - 'skills/prove-extremal-bounds/**'
+      - 'skills/prove-communication-bounds/**'
+      - 'skills/prove-circuit-lower-bounds/**'
+      - 'skills/audit-proof-barriers/**'
+      - 'skills/construct-derandomizations/**'
       - 'skills/identify-causal-effects/**'
       - 'skills/evaluate-sequential-decisions/**'
       - 'skills/stress-test-generalization/**'
@@ -242,6 +253,17 @@ jobs:
                 skills/justify-analytic-transforms \
                 skills/prove-nonlinear-existence \
                 skills/prove-regularity-estimates \
+                tests/check_arithmetic.py \
+                skills/bound-arithmetic-sums \
+                skills/bound-diophantine-approximation \
+                skills/audit-sieve-arguments \
+                skills/analyze-local-global-obstructions \
+                skills/derive-graph-decompositions \
+                skills/prove-extremal-bounds \
+                skills/prove-communication-bounds \
+                skills/prove-circuit-lower-bounds \
+                skills/audit-proof-barriers \
+                skills/construct-derandomizations \
                 tests/check_discrete.py tests/check_transfer.py skills/engineering-mode/scripts/lint_source.py \
                 skills/verify-atomics/scripts/check.py skills/verify-memory-safety/scripts/check.py \
                 'skills/engineering-mode/references/proof-*.json' \
@@ -367,6 +389,8 @@ jobs:
           models_pid=$!
           python3 -IB tests/check_inference.py --lean "$lean" --checkout &
           inference_pid=$!
+          python3 -IB tests/check_arithmetic.py --lean "$lean" --checkout &
+          arithmetic_pid=$!
           failed=0
           wait "$cut_pid" || failed=1
           wait "$bound_pid" || failed=1
@@ -377,6 +401,7 @@ jobs:
           wait "$systems_pid" || failed=1
           wait "$models_pid" || failed=1
           wait "$inference_pid" || failed=1
+          wait "$arithmetic_pid" || failed=1
           test "$failed" = 0
           PATH="$(dirname "$lean"):$PATH" python3 -IB tests/check_method_work.py --lean "$lean" &
           work_pid=$!

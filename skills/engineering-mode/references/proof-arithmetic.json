@@ -1,0 +1,932 @@
+{
+  "entries": {
+    "all-moduli": {
+      "application": {
+        "path": "skills/engineering-mode/references/Intersective.lean",
+        "theorem": "NyeStack.Intersective.refutation"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Intersective.lean",
+        "theorem": "NyeStack.Intersective.mixed"
+      },
+      "claim": "The product of x squared minus each of 13, 17 and 221 has a zero at every positive modulus. The cleared numerator is nonzero at every rational magnitude with positive denominator.",
+      "direction": "obstruction",
+      "goal": "Does a root modulo every positive integer imply a rational root?",
+      "guides": [
+        "analyze-local-global-obstructions"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Intersective.lean",
+        "theorem": "NyeStack.Intersective.separation"
+      },
+      "limit": "The polynomial is fixed. The pair representation tracks both signs after clearing the denominator. There is no decision procedure for arbitrary equations here.",
+      "observable": "The witness at modulus 15 can annihilate the product while leaving all three factors nonzero at that witness.",
+      "rejection": "Applying the local-to-global implication to this product yields a contradiction.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Intersective.lean",
+          "theorem": "NyeStack.Intersective.all"
+        },
+        {
+          "path": "skills/engineering-mode/references/Intersective.lean",
+          "theorem": "NyeStack.Intersective.select"
+        },
+        {
+          "path": "skills/engineering-mode/references/Intersective.lean",
+          "theorem": "NyeStack.Intersective.localPower"
+        },
+        {
+          "path": "skills/engineering-mode/references/Intersective.lean",
+          "theorem": "NyeStack.Intersective.join"
+        },
+        {
+          "path": "skills/engineering-mode/references/SignedProduct.lean",
+          "theorem": "NyeStack.SignedProduct.transport"
+        },
+        {
+          "path": "skills/engineering-mode/references/SignedProduct.lean",
+          "theorem": "NyeStack.SignedProduct.zeroProduct"
+        },
+        {
+          "path": "skills/engineering-mode/references/SignedProduct.lean",
+          "theorem": "NyeStack.SignedProduct.square"
+        },
+        {
+          "path": "skills/engineering-mode/references/SignedProduct.lean",
+          "theorem": "NyeStack.SignedProduct.global"
+        },
+        {
+          "path": "skills/engineering-mode/references/SignedProduct.lean",
+          "theorem": "NyeStack.SignedProduct.denominator"
+        },
+        {
+          "path": "skills/engineering-mode/references/PrimeParts.lean",
+          "theorem": "NyeStack.PrimeParts.glue"
+        },
+        {
+          "path": "skills/engineering-mode/references/PrimeParts.lean",
+          "theorem": "NyeStack.PrimeParts.decompose"
+        },
+        {
+          "path": "skills/engineering-mode/references/PrimeParts.lean",
+          "theorem": "NyeStack.PrimeParts.strip"
+        },
+        {
+          "path": "skills/engineering-mode/references/CommonFactor.lean",
+          "theorem": "NyeStack.CommonFactor.combine"
+        },
+        {
+          "path": "skills/engineering-mode/references/SquareCover.lean",
+          "theorem": "NyeStack.SquareCover.cover"
+        },
+        {
+          "path": "skills/engineering-mode/references/SquareCover.lean",
+          "theorem": "NyeStack.SquareCover.collision"
+        },
+        {
+          "path": "skills/engineering-mode/references/SquareCover.lean",
+          "theorem": "NyeStack.SquareCover.sameSquare"
+        },
+        {
+          "path": "skills/engineering-mode/references/Hole.lean",
+          "theorem": "NyeStack.Hole.onto"
+        },
+        {
+          "path": "skills/engineering-mode/references/LiftSquare.lean",
+          "theorem": "NyeStack.LiftSquare.linearize"
+        },
+        {
+          "path": "skills/engineering-mode/references/LiftSquare.lean",
+          "theorem": "NyeStack.LiftSquare.step"
+        },
+        {
+          "path": "skills/engineering-mode/references/LiftSquare.lean",
+          "theorem": "NyeStack.LiftSquare.oddLift"
+        },
+        {
+          "path": "skills/engineering-mode/references/LiftSquare.lean",
+          "theorem": "NyeStack.LiftSquare.evenStep"
+        },
+        {
+          "path": "skills/engineering-mode/references/LiftSquare.lean",
+          "theorem": "NyeStack.LiftSquare.evenLift"
+        }
+      ],
+      "requires": [
+        "varying-local-witness",
+        "signed-products",
+        "positive-denominator"
+      ],
+      "topic": "Local solvability without a rational root"
+    },
+    "binary-gates": {
+      "application": {
+        "path": "skills/engineering-mode/references/FanIn.lean",
+        "theorem": "NyeStack.FanIn.depth"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/FanIn.lean",
+        "theorem": "NyeStack.FanIn.unrestricted"
+      },
+      "claim": "An output of rank at most d depends on at most two to the d coordinates. Parity on n coordinates therefore requires n at most two to the d.",
+      "direction": "bound",
+      "goal": "How many inputs can a bounded-depth gate depend on?",
+      "guides": [
+        "prove-circuit-lower-bounds"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/FanIn.lean",
+        "theorem": "NyeStack.FanIn.support"
+      },
+      "limit": "The bound concerns depth, including shared predecessors. A circuit size bound requires a separate argument.",
+      "observable": "Each single spike among the first n inputs changes parity relative to the zero input.",
+      "rejection": "A single unrestricted five-input parity gate exceeds the depth-one binary bound.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/FanIn.lean",
+          "theorem": "NyeStack.FanIn.pin"
+        },
+        {
+          "path": "skills/engineering-mode/references/FanIn.lean",
+          "theorem": "NyeStack.FanIn.fixed"
+        },
+        {
+          "path": "skills/engineering-mode/references/FanIn.lean",
+          "theorem": "NyeStack.FanIn.join"
+        },
+        {
+          "path": "skills/engineering-mode/references/FanIn.lean",
+          "theorem": "NyeStack.FanIn.weaken"
+        },
+        {
+          "path": "skills/engineering-mode/references/FanIn.lean",
+          "theorem": "NyeStack.FanIn.essential"
+        },
+        {
+          "path": "skills/engineering-mode/references/FanIn.lean",
+          "theorem": "NyeStack.FanIn.needs"
+        },
+        {
+          "path": "skills/engineering-mode/references/Ticks.lean",
+          "theorem": "NyeStack.Ticks.single"
+        }
+      ],
+      "requires": [
+        "decreasing-ranks",
+        "binary-gates",
+        "boolean-inputs"
+      ],
+      "topic": "Depth and essential inputs with shared wires"
+    },
+    "cycle-packing": {
+      "application": {
+        "path": "skills/engineering-mode/references/CyclePacking.lean",
+        "theorem": "NyeStack.CyclePacking.every"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/CyclePacking.lean",
+        "theorem": "NyeStack.CyclePacking.closing"
+      },
+      "claim": "For every simple cycle of length at least three, counting the two incidences per selected vertex gives the upper bound and a paired construction attains the rounded half length.",
+      "direction": "construct",
+      "goal": "How many vertices can be selected on a cycle?",
+      "guides": [
+        "prove-extremal-bounds"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/CyclePacking.lean",
+        "theorem": "NyeStack.CyclePacking.optimum"
+      },
+      "limit": "A selection is a word with matching endpoint and start. Weighted or noncyclic graphs require a different argument.",
+      "observable": "The last edge returns to the initial vertex even at odd length.",
+      "rejection": "Selecting both even endpoints of an odd indexed cycle violates the closing edge.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/CyclePacking.lean",
+          "theorem": "NyeStack.CyclePacking.step"
+        },
+        {
+          "path": "skills/engineering-mode/references/CyclePacking.lean",
+          "theorem": "NyeStack.CyclePacking.boundary"
+        },
+        {
+          "path": "skills/engineering-mode/references/CyclePacking.lean",
+          "theorem": "NyeStack.CyclePacking.upper"
+        },
+        {
+          "path": "skills/engineering-mode/references/CyclePacking.lean",
+          "theorem": "NyeStack.CyclePacking.prepend"
+        },
+        {
+          "path": "skills/engineering-mode/references/CyclePacking.lean",
+          "theorem": "NyeStack.CyclePacking.build"
+        }
+      ],
+      "requires": [
+        "cyclic-indexing",
+        "binary-selection",
+        "closing-edge"
+      ],
+      "topic": "Exact independent set size on cycles"
+    },
+    "evaluation-points": {
+      "application": {
+        "path": "skills/engineering-mode/references/FivePoints.lean",
+        "theorem": "NyeStack.FivePoints.threePoints"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/FivePoints.lean",
+        "theorem": "NyeStack.FivePoints.fifthMiss"
+      },
+      "claim": "At least one distinct point per coefficient, including any padding, suffices over the supplied scalar operations with every element zero or invertible. Synthetic division gives the coefficient conclusion.",
+      "direction": "guard",
+      "goal": "When does vanishing on a test set certify a univariate polynomial?",
+      "guides": [
+        "construct-derandomizations"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/HittingSet.lean",
+        "theorem": "NyeStack.HittingSet.hit"
+      },
+      "limit": "An evaluation oracle on the whole field cannot recover arbitrary degrees. This certificate requires the coefficient bound.",
+      "observable": "The concrete field of five elements certifies quadratics at zero, one and two.",
+      "rejection": "The nonzero coefficient vector of x to the fifth minus x vanishes on every element of this field.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/HittingSet.lean",
+          "theorem": "NyeStack.HittingSet.identity"
+        },
+        {
+          "path": "skills/engineering-mode/references/HittingSet.lean",
+          "theorem": "NyeStack.HittingSet.other"
+        },
+        {
+          "path": "skills/engineering-mode/references/HittingSet.lean",
+          "theorem": "NyeStack.HittingSet.back"
+        },
+        {
+          "path": "skills/engineering-mode/references/HittingSet.lean",
+          "theorem": "NyeStack.HittingSet.drop"
+        },
+        {
+          "path": "skills/engineering-mode/references/HittingSet.lean",
+          "theorem": "NyeStack.HittingSet.anywhere"
+        },
+        {
+          "path": "skills/engineering-mode/references/FivePoints.lean",
+          "theorem": "NyeStack.FivePoints.units"
+        },
+        {
+          "path": "skills/engineering-mode/references/FivePoints.lean",
+          "theorem": "NyeStack.FivePoints.five"
+        },
+        {
+          "path": "skills/engineering-mode/references/FivePoints.lean",
+          "theorem": "NyeStack.FivePoints.twoMiss"
+        }
+      ],
+      "requires": [
+        "scalar-laws",
+        "constructive-inverses",
+        "distinct-points",
+        "coefficient-count"
+      ],
+      "topic": "Zero coefficients from distinct evaluations"
+    },
+    "fixed-query": {
+      "application": {
+        "path": "skills/engineering-mode/references/UniformQuery.lean",
+        "theorem": "NyeStack.UniformQuery.uniform"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/UniformQuery.lean",
+        "theorem": "NyeStack.UniformQuery.reversal"
+      },
+      "claim": "For every fixed coordinate there are inputs with identical transcripts and opposite answers. Every fixed reply rule therefore fails somewhere.",
+      "direction": "obstruction",
+      "goal": "Can one fixed coordinate query decide an unrestricted two-bit OR?",
+      "guides": [
+        "audit-proof-barriers"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/UniformQuery.lean",
+        "theorem": "NyeStack.UniformQuery.barrier"
+      },
+      "limit": "The barrier concerns one query and one input promise. It cannot exclude more powerful policies.",
+      "observable": "The agreement promise permits the first bit to answer the question.",
+      "rejection": "Choosing the reply rule after seeing the oracle satisfies the weaker quantifier order.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/UniformQuery.lean",
+          "theorem": "NyeStack.UniformQuery.record"
+        },
+        {
+          "path": "skills/engineering-mode/references/UniformQuery.lean",
+          "theorem": "NyeStack.UniformQuery.promise"
+        },
+        {
+          "path": "skills/engineering-mode/references/ProbeTree.lean",
+          "theorem": "NyeStack.ProbeTree.indistinguishable"
+        },
+        {
+          "path": "skills/engineering-mode/references/ProbeTree.lean",
+          "theorem": "NyeStack.ProbeTree.exactLower"
+        },
+        {
+          "path": "skills/engineering-mode/references/ProbeTree.lean",
+          "theorem": "NyeStack.ProbeTree.tight"
+        }
+      ],
+      "requires": [
+        "fixed-policy",
+        "one-probe",
+        "deterministic-reply"
+      ],
+      "topic": "The order of quantifiers in an oracle barrier"
+    },
+    "future-reading": {
+      "application": {
+        "path": "skills/engineering-mode/references/ForecastCut.lean",
+        "theorem": "NyeStack.ForecastCut.coarse"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/ForecastCut.lean",
+        "theorem": "NyeStack.ForecastCut.missing"
+      },
+      "claim": "A selected continuation must predict the requested answer and agree with all alternatives on reachable states. Under exactness, a shared reading suffices precisely when it determines this selected outcome, given representatives.",
+      "direction": "equivalence",
+      "goal": "How much of an intermediate state is needed for a later output?",
+      "guides": [
+        "apply-information-theory"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/ForecastCut.lean",
+        "theorem": "NyeStack.ForecastCut.split"
+      },
+      "limit": "The necessity direction needs no choice. The decoder construction uses supplied representatives on the reachable domain and a default value.",
+      "observable": "A final output can be uniquely determined even when the intermediate state is ambiguous.",
+      "rejection": "A selected continuation alone can fit the target while another legal continuation disagrees.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/ForecastCut.lean",
+          "theorem": "NyeStack.ForecastCut.decode"
+        },
+        {
+          "path": "skills/engineering-mode/references/ForecastCut.lean",
+          "theorem": "NyeStack.ForecastCut.sufficient"
+        },
+        {
+          "path": "skills/engineering-mode/references/ForecastCut.lean",
+          "theorem": "NyeStack.ForecastCut.lower"
+        },
+        {
+          "path": "skills/engineering-mode/references/Sufficiency.lean",
+          "theorem": "NyeStack.Sufficiency.necessary"
+        }
+      ],
+      "requires": [
+        "reachable-states",
+        "selected-continuation",
+        "exact-readout",
+        "representatives"
+      ],
+      "topic": "Sufficient information across a nondeterministic cut"
+    },
+    "leaf-order": {
+      "application": {
+        "path": "skills/engineering-mode/references/LeafOrder.lean",
+        "theorem": "NyeStack.LeafOrder.obstruct"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/LeafOrder.lean",
+        "theorem": "NyeStack.LeafOrder.defective"
+      },
+      "claim": "On a finite simple graph, checking at most one later neighbor on original edges is equivalent to width at most one with fill. A nonempty residual set of minimum internal degree two excludes every such ranking.",
+      "direction": "equivalence",
+      "goal": "Does the order avoid fill, or is there an obstruction to every order?",
+      "guides": [
+        "derive-graph-decompositions"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/LeafOrder.lean",
+        "theorem": "NyeStack.LeafOrder.certify"
+      },
+      "limit": "Ranks are bounded and injective on active vertices. Higher width may require fill edges.",
+      "observable": "The four-cycle has an obstruction for every ranking.",
+      "rejection": "Deleting an internal vertex of a path first can fail while another order succeeds.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/LeafOrder.lean",
+          "theorem": "NyeStack.LeafOrder.keep"
+        },
+        {
+          "path": "skills/engineering-mode/references/LeafOrder.lean",
+          "theorem": "NyeStack.LeafOrder.noFill"
+        },
+        {
+          "path": "skills/engineering-mode/references/LeafOrder.lean",
+          "theorem": "NyeStack.LeafOrder.path"
+        },
+        {
+          "path": "skills/engineering-mode/references/LeafOrder.lean",
+          "theorem": "NyeStack.LeafOrder.square"
+        }
+      ],
+      "requires": [
+        "simple-graph",
+        "bounded-distinct-ranks",
+        "later-neighbors"
+      ],
+      "topic": "Validate width one and rule out all orders"
+    },
+    "lift-classes": {
+      "application": {
+        "path": "skills/engineering-mode/references/CongruenceClass.lean",
+        "theorem": "NyeStack.CongruenceClass.total"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Lifts.lean",
+        "theorem": "NyeStack.Lifts.dropped"
+      },
+      "claim": "Solubility is equivalent to divisibility of the right side by the greatest common divisor. All solutions in the original range then have distinct indices below that divisor.",
+      "direction": "equivalence",
+      "goal": "When does division by a common divisor retain every solution?",
+      "guides": [
+        "prove-arithmetic-reductions"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/CongruenceClass.lean",
+        "theorem": "NyeStack.CongruenceClass.complete"
+      },
+      "limit": "One linear congruence. The theorem exhibits an indexing, with no claim about the run time of finding it.",
+      "observable": "The solutions for coefficient 6 and target 9 modulo 15 are 4, 9 and 14.",
+      "rejection": "Keeping modulus 15 after dividing by three loses 4 and 14.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/CongruenceClass.lean",
+          "theorem": "NyeStack.CongruenceClass.classify"
+        },
+        {
+          "path": "skills/engineering-mode/references/Lifts.lean",
+          "theorem": "NyeStack.Lifts.enumerate"
+        },
+        {
+          "path": "skills/engineering-mode/references/Lifts.lean",
+          "theorem": "NyeStack.Lifts.indices"
+        },
+        {
+          "path": "skills/engineering-mode/references/Lifts.lean",
+          "theorem": "NyeStack.Lifts.fifteen"
+        },
+        {
+          "path": "skills/engineering-mode/references/Lifts.lean",
+          "theorem": "NyeStack.Lifts.reduced"
+        },
+        {
+          "path": "skills/engineering-mode/references/Lifts.lean",
+          "theorem": "NyeStack.Lifts.necessary"
+        },
+        {
+          "path": "skills/engineering-mode/references/CommonFactor.lean",
+          "theorem": "NyeStack.CommonFactor.greatest"
+        },
+        {
+          "path": "skills/engineering-mode/references/CommonFactor.lean",
+          "theorem": "NyeStack.CommonFactor.inverse"
+        },
+        {
+          "path": "skills/engineering-mode/references/Residue.lean",
+          "theorem": "NyeStack.Residue.division"
+        },
+        {
+          "path": "skills/engineering-mode/references/Residue.lean",
+          "theorem": "NyeStack.Residue.exactly"
+        }
+      ],
+      "requires": [
+        "positive-modulus",
+        "greatest-common-divisor",
+        "natural-coefficients"
+      ],
+      "topic": "Recover every original congruence class"
+    },
+    "pair-code": {
+      "application": {
+        "path": "skills/engineering-mode/references/BitChannel.lean",
+        "theorem": "NyeStack.BitChannel.triangle"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/BitChannel.lean",
+        "theorem": "NyeStack.BitChannel.confused"
+      },
+      "claim": "For n at least two, if only the decoder sees the pair, a fixed length code exists exactly when the number of labels covers all n symbols. When both parties see the pair, the minimum is one bit. The two minima agree at n = 2.",
+      "direction": "equivalence",
+      "goal": "How many bits identify a symbol when the decoder sees a pair?",
+      "guides": [
+        "apply-information-theory"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/BitChannel.lean",
+        "theorem": "NyeStack.BitChannel.alphabet"
+      },
+      "limit": "Each pair has two distinct members and either order is allowed. The result concerns exact deterministic single-use coding.",
+      "observable": "For three symbols the required length is two bits with the private pair and one when shared.",
+      "rejection": "A collision of two encoded symbols cannot be repaired by decoding on their common pair.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/BitChannel.lean",
+          "theorem": "NyeStack.BitChannel.informed"
+        },
+        {
+          "path": "skills/engineering-mode/references/BitChannel.lean",
+          "theorem": "NyeStack.BitChannel.twoInputs"
+        },
+        {
+          "path": "skills/engineering-mode/references/BitChannel.lean",
+          "theorem": "NyeStack.BitChannel.both"
+        },
+        {
+          "path": "skills/engineering-mode/references/BitChannel.lean",
+          "theorem": "NyeStack.BitChannel.fits"
+        },
+        {
+          "path": "skills/engineering-mode/references/Hole.lean",
+          "theorem": "NyeStack.Hole.bound"
+        }
+      ],
+      "requires": [
+        "at-least-two-symbols",
+        "full-pair-support",
+        "fixed-length",
+        "zero-error"
+      ],
+      "topic": "Exact communication with a private pair"
+    },
+    "pell-sequence": {
+      "application": {
+        "path": "skills/engineering-mode/references/PellTrace.lean",
+        "theorem": "NyeStack.PellTrace.trace"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/PellTrace.lean",
+        "theorem": "NyeStack.PellTrace.multiples"
+      },
+      "claim": "Starting at (1,1), the update (p+2q,p+q) flips the unit norm, preserves coprimality and strictly increases the positive denominator.",
+      "direction": "construct",
+      "goal": "Does the recurrence generate reduced fractions with increasing denominators?",
+      "guides": [
+        "bound-diophantine-approximation"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/PellTrace.lean",
+        "theorem": "NyeStack.PellTrace.all"
+      },
+      "limit": "This is a result about integer pairs. A best approximation or transcendence claim would require more.",
+      "observable": "The signed difference of p squared and twice q squared alternates between minus one and one.",
+      "rejection": "Increasing both coordinates by a common factor can leave a single unreduced fraction.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/PellTrace.lean",
+          "theorem": "NyeStack.PellTrace.balance"
+        },
+        {
+          "path": "skills/engineering-mode/references/PellTrace.lean",
+          "theorem": "NyeStack.PellTrace.flips"
+        },
+        {
+          "path": "skills/engineering-mode/references/PellTrace.lean",
+          "theorem": "NyeStack.PellTrace.preserve"
+        },
+        {
+          "path": "skills/engineering-mode/references/PellTrace.lean",
+          "theorem": "NyeStack.PellTrace.grows"
+        },
+        {
+          "path": "skills/engineering-mode/references/PellTrace.lean",
+          "theorem": "NyeStack.PellTrace.strict"
+        },
+        {
+          "path": "skills/engineering-mode/references/CommonFactor.lean",
+          "theorem": "NyeStack.CommonFactor.cut"
+        }
+      ],
+      "requires": [
+        "simultaneous-update",
+        "positive-start",
+        "exact-integers"
+      ],
+      "topic": "Positive reduced approximants with alternating norm"
+    },
+    "probe-budget": {
+      "application": {
+        "path": "skills/engineering-mode/references/ProbePlans.lean",
+        "theorem": "NyeStack.ProbePlans.attainable"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/ProbePlans.lean",
+        "theorem": "NyeStack.ProbePlans.gap"
+      },
+      "claim": "With at most one positive coordinate, the least hard cap at error at most one third is the ceiling of half the input length. The optimal worst-case mean cost is one third of the length.",
+      "direction": "bound",
+      "goal": "Which budget is attained under a pointwise error guarantee?",
+      "guides": [
+        "prove-complexity-bounds"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/ProbeBounds.lean",
+        "theorem": "NyeStack.ProbeBounds.half"
+      },
+      "limit": "Each tree is fixed before the input. The seed is uniform over a nonempty finite set. Off-range coordinates return false. The proof does not compare running time.",
+      "observable": "At length six a mean of two suffices while the hard budget requires three.",
+      "rejection": "A full scan on one seed and two immediate answers meet the mean bound but exceed a two-probe cap.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/ProbeBounds.lean",
+          "theorem": "NyeStack.ProbeBounds.line"
+        },
+        {
+          "path": "skills/engineering-mode/references/ProbeBounds.lean",
+          "theorem": "NyeStack.ProbeBounds.combined"
+        },
+        {
+          "path": "skills/engineering-mode/references/ProbeBounds.lean",
+          "theorem": "NyeStack.ProbeBounds.columns"
+        },
+        {
+          "path": "skills/engineering-mode/references/ProbeBounds.lean",
+          "theorem": "NyeStack.ProbeBounds.goodWeight"
+        },
+        {
+          "path": "skills/engineering-mode/references/ProbeBounds.lean",
+          "theorem": "NyeStack.ProbeBounds.expected"
+        },
+        {
+          "path": "skills/engineering-mode/references/ProbeBounds.lean",
+          "theorem": "NyeStack.ProbeBounds.converse"
+        },
+        {
+          "path": "skills/engineering-mode/references/ProbePlans.lean",
+          "theorem": "NyeStack.ProbePlans.upper"
+        },
+        {
+          "path": "skills/engineering-mode/references/ProbePlans.lean",
+          "theorem": "NyeStack.ProbePlans.average"
+        },
+        {
+          "path": "skills/engineering-mode/references/ProbePlans.lean",
+          "theorem": "NyeStack.ProbePlans.sharp"
+        },
+        {
+          "path": "skills/engineering-mode/references/ProbeTree.lean",
+          "theorem": "NyeStack.ProbeTree.limit"
+        },
+        {
+          "path": "skills/engineering-mode/references/ProbeTree.lean",
+          "theorem": "NyeStack.ProbeTree.price"
+        },
+        {
+          "path": "skills/engineering-mode/references/ProbeTree.lean",
+          "theorem": "NyeStack.ProbeTree.hit"
+        },
+        {
+          "path": "skills/engineering-mode/references/Ticks.lean",
+          "theorem": "NyeStack.Ticks.exchange"
+        }
+      ],
+      "requires": [
+        "uniform-finite-seeds",
+        "fixed-input-error",
+        "unit-cost-probes",
+        "zero-or-singleton"
+      ],
+      "topic": "Sharp worst-case and mean probe budgets"
+    },
+    "public-bits": {
+      "application": {
+        "path": "skills/engineering-mode/references/PublicBits.lean",
+        "theorem": "NyeStack.PublicBits.cell"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/PublicBits.lean",
+        "theorem": "NyeStack.PublicBits.privateOnly"
+      },
+      "claim": "Two input pairs yielding the same transcript force their crossed pair into the same fiber. A public leaf has one answer. For n at least two, equality on n symbols needs room for at least n plus one transcripts. A singleton alphabet needs no bits.",
+      "direction": "bound",
+      "goal": "Can this transcript determine the public answer?",
+      "guides": [
+        "prove-communication-bounds"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/PublicBits.lean",
+        "theorem": "NyeStack.PublicBits.rectangular"
+      },
+      "limit": "The prefix determines the next speaker and test. Pad early stops with fixed bits. No randomized lower bound is asserted.",
+      "observable": "For four symbols a three-bit protocol is exact and no two-bit public protocol is exact.",
+      "rejection": "The second party can privately decide from two row bits and its column. That decision uses extra information.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/PublicBits.lean",
+          "theorem": "NyeStack.PublicBits.limit"
+        },
+        {
+          "path": "skills/engineering-mode/references/PublicBits.lean",
+          "theorem": "NyeStack.PublicBits.distinct"
+        },
+        {
+          "path": "skills/engineering-mode/references/PublicBits.lean",
+          "theorem": "NyeStack.PublicBits.lower"
+        },
+        {
+          "path": "skills/engineering-mode/references/PublicBits.lean",
+          "theorem": "NyeStack.PublicBits.row"
+        },
+        {
+          "path": "skills/engineering-mode/references/PublicBits.lean",
+          "theorem": "NyeStack.PublicBits.three"
+        },
+        {
+          "path": "skills/engineering-mode/references/PublicBits.lean",
+          "theorem": "NyeStack.PublicBits.four"
+        },
+        {
+          "path": "skills/engineering-mode/references/BitChannel.lean",
+          "theorem": "NyeStack.BitChannel.both"
+        },
+        {
+          "path": "skills/engineering-mode/references/Hole.lean",
+          "theorem": "NyeStack.Hole.bound"
+        }
+      ],
+      "requires": [
+        "at-least-two-symbols",
+        "product-domain",
+        "deterministic-binary-protocol",
+        "common-depth",
+        "public-output"
+      ],
+      "topic": "Transcript rectangles and public answers"
+    },
+    "residue-sum": {
+      "application": {
+        "path": "skills/engineering-mode/references/BlockError.lean",
+        "theorem": "NyeStack.BlockError.growing"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/BlockError.lean",
+        "theorem": "NyeStack.BlockError.escapes"
+      },
+      "claim": "The deficit in twice the sum relative to length times modulus minus length is the product of the last remainder and its complement. Four times the deficit is at most the modulus squared.",
+      "direction": "bound",
+      "goal": "What happens to the remainder estimate when the modulus moves?",
+      "guides": [
+        "bound-arithmetic-sums"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/BlockError.lean",
+        "theorem": "NyeStack.BlockError.sharp"
+      },
+      "limit": "Natural lengths, natural moduli and the specified summand. Other summands need their own error argument.",
+      "observable": "A modulus twice the positive length gives deficit equal to the length squared.",
+      "rejection": "A constant that suffices at a fixed modulus fails across this family.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/BlockError.lean",
+          "theorem": "NyeStack.BlockError.raw"
+        },
+        {
+          "path": "skills/engineering-mode/references/BlockError.lean",
+          "theorem": "NyeStack.BlockError.gap"
+        },
+        {
+          "path": "skills/engineering-mode/references/BlockError.lean",
+          "theorem": "NyeStack.BlockError.middle"
+        },
+        {
+          "path": "skills/engineering-mode/references/Residue.lean",
+          "theorem": "NyeStack.Residue.step"
+        }
+      ],
+      "requires": [
+        "least-residue",
+        "half-open-sum",
+        "modulus-at-least-two"
+      ],
+      "topic": "Exact boundary term in a periodic sum"
+    },
+    "scan-cost": {
+      "application": {
+        "path": "skills/engineering-mode/references/ScanBill.lean",
+        "theorem": "NyeStack.ScanBill.cap"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/ScanBill.lean",
+        "theorem": "NyeStack.ScanBill.sameEnd"
+      },
+      "claim": "Initial position plus all successful advances equals final position plus the sum of backward restarts. This gives an exact test against a budget.",
+      "direction": "equivalence",
+      "goal": "What does the cursor displacement omit?",
+      "guides": [
+        "derive-amortized-bounds"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/ScanBill.lean",
+        "theorem": "NyeStack.ScanBill.identity"
+      },
+      "limit": "Counts successful advances on a linked trace. Sorting, data movement and other comparisons are separate claims.",
+      "observable": "Two scans from 0 to 15 require 15 and 33 advances.",
+      "rejection": "The same final position can hide work above a claimed limit of 32.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/ScanBill.lean",
+          "theorem": "NyeStack.ScanBill.repeatWork"
+        },
+        {
+          "path": "skills/engineering-mode/references/ScanBill.lean",
+          "theorem": "NyeStack.ScanBill.exactCharge"
+        },
+        {
+          "path": "skills/engineering-mode/references/ScanBill.lean",
+          "theorem": "NyeStack.ScanBill.rescans"
+        },
+        {
+          "path": "skills/engineering-mode/references/ScanBill.lean",
+          "theorem": "NyeStack.ScanBill.ordered"
+        }
+      ],
+      "requires": [
+        "linked-rows",
+        "nonnegative-resets",
+        "cursor-steps"
+      ],
+      "topic": "Advances and backward restarts"
+    },
+    "sieve-boundary": {
+      "application": {
+        "path": "skills/engineering-mode/references/Sieved.lean",
+        "theorem": "NyeStack.Sieved.firstExtra"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Sieved.lean",
+        "theorem": "NyeStack.Sieved.change"
+      },
+      "claim": "For every interval starting at 11 the count after removing multiples of 2, 3, 5 and 7 equals the prime count plus the number of surviving composites.",
+      "direction": "equivalence",
+      "goal": "Which survivor count still equals a prime count?",
+      "guides": [
+        "audit-sieve-arguments"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Sieved.lean",
+        "theorem": "NyeStack.Sieved.law"
+      },
+      "limit": "The theorem proves an exact decomposition. It does not extend a truncation estimate to a different sieve.",
+      "observable": "Ending at 120 gives 26 primes and 26 survivors. Including 121 gives 26 primes and 27 survivors.",
+      "rejection": "The first extra survivor is 11 squared. A prime count cannot keep using the same equality.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Sieved.lean",
+          "theorem": "NyeStack.Sieved.reflect"
+        },
+        {
+          "path": "skills/engineering-mode/references/Sieved.lean",
+          "theorem": "NyeStack.Sieved.survive"
+        },
+        {
+          "path": "skills/engineering-mode/references/Sieved.lean",
+          "theorem": "NyeStack.Sieved.large"
+        },
+        {
+          "path": "skills/engineering-mode/references/Sieved.lean",
+          "theorem": "NyeStack.Sieved.threshold"
+        },
+        {
+          "path": "skills/engineering-mode/references/Sieved.lean",
+          "theorem": "NyeStack.Sieved.account"
+        },
+        {
+          "path": "skills/engineering-mode/references/Sieved.lean",
+          "theorem": "NyeStack.Sieved.before"
+        },
+        {
+          "path": "skills/engineering-mode/references/Sieved.lean",
+          "theorem": "NyeStack.Sieved.endpoint"
+        },
+        {
+          "path": "skills/engineering-mode/references/Sieved.lean",
+          "theorem": "NyeStack.Sieved.unique"
+        },
+        {
+          "path": "skills/engineering-mode/references/PrimeParts.lean",
+          "theorem": "NyeStack.PrimeParts.proper"
+        }
+      ],
+      "requires": [
+        "consecutive-integers",
+        "exact-count",
+        "fixed-exclusions"
+      ],
+      "topic": "Account for composites that survive the sieve"
+    }
+  },
+  "schema": "nyestack.proof-library/1"
+}
