@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -51,7 +52,17 @@ def compare(lean, pack, imports, goals, control, *, extra=(), opening="open NyeS
         try:
             engine.check("Receiver", body, out)
         except Refusal as error:
-            raise ValueError((engine.root / "diagnostic").read_text()[:1200]) from error
+            log = (engine.root / "diagnostic").read_text()
+            match = re.search(r"(?m)^Receiver\.lean:(\d+):\d+: (?:error|warning)", log)
+            at = match.start() if match else 0
+            row = int(match[1]) if match else 0
+            unexpected = re.search(r"(?m)^'Receiver\.check(\d+)' depends on axioms", log)
+            if not match and unexpected:
+                at = unexpected.start()
+                row = len(lines) - 2 * (len(goals) - int(unexpected[1])) + 1
+            source = lines[row-1][:400] if 0 < row <= len(lines) else "Receiver.lean"
+            raise ValueError(f"{source}: receiving proof failed. Compare the program output with the "
+                             f"formal inputs and rerun {Path(sys.argv[0]).name}.\n{log[at:at+1200]}") from error
         for i, (good, bad) in enumerate(control):
             check(good != bad and body.count(good.encode()) == 1, ("control", i, good))
             altered = body.replace(good.encode(), bad.encode())
