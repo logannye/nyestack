@@ -22,7 +22,7 @@ python3 -IB scripts/search.py "$problem" --depth 2 > "$work/term.json" &&
 python3 -IB ../engineering-mode/scripts/science.py formalize-mathematics "$problem" "$work/term.json"
 ```
 
-For a second check with Lean 4.29.1, use the generated term with the existing exporter.
+For a second check with Lean 4.37.1, use the generated term with the existing exporter.
 
 ```sh
 python3 -IB ../formalize-mathematics/scripts/export_lean.py "$problem" "$work/term.json" > "$work/Chain.lean" &&

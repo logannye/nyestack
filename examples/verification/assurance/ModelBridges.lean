@@ -7,6 +7,13 @@ import ObservationPolicy
 namespace NyeStack.Calibration
 open Linear Linear.Examples
 
+section
+-- Construct closed rational literals with denominator one and a checked reduction proof.
+local instance literal0 : OfNat Rat 0 := ⟨{num := 0}⟩
+local instance literal1 : OfNat Rat 1 := ⟨{num := 1}⟩
+local instance literal2 : OfNat Rat 2 := ⟨{num := 2}⟩
+local instance literal6 : OfNat Rat 6 := ⟨{num := 6}⟩
+
 /-- Restrict the survey to total source weight six. The continuous relaxation
     has the same extrema for the first count. The sets of states differ. -/
 def matrix : Matrix Rat 4 2 := fun j =>
@@ -18,6 +25,8 @@ def matrix : Matrix Rat 4 2 := fun j =>
 
 def rhs : Vec Rat 4 := fun i =>
   if i.val < 2 then 0 else if i.val = 2 then 6 else -6
+
+end
 
 def rangeProof : Extremes Rat 4 2 where
   lo := two 3 3

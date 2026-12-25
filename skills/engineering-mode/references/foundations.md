@@ -27,7 +27,7 @@ Use the trusted checkout or the installed `engineering-mode/scripts` directory. 
 
 ```sh
 LIB=skills/engineering-mode/scripts/proof_library.py
-LEAN_BIN="$(ELAN_TOOLCHAIN=leanprover/lean4:v4.29.1 elan which lean)"
+LEAN_BIN="$(ELAN_TOOLCHAIN=leanprover/lean4:v4.37.1 elan which lean)"
 python3 -IB "$LIB" describe --lean "$LEAN_BIN"
 python3 -IB "$LIB" find --query "forward error" --have common-scale
 python3 -IB "$LIB" find --guide design-verified-core --direction construct
@@ -43,7 +43,7 @@ python3 -IB "$LIB" replay semantics compilation synthesis ordered-ports \
   --lean "$LEAN_BIN" --pin "$PROVIDER" --tool-pin "$TOOL_PIN" --trusted-local
 ```
 
-Lean 4.29.1 is the repository target. The same source can be replayed at the supported 4.37.1 pin. Each replay uses its own import directory. It compiles the pinned transitive sources, runs the sibling `leanchecker`, checks each application for a dependency path to the advertised law and requires an empty printed axiom set for each named root. The dependency test establishes a syntactic link. A reviewer must still check the meaning of the target and the objection. The receipt identifies the actual verifier, provider, source digests and checked roots.
+NyeStack and the Engine both target the release in the [environment lock](lean-environment.json). Each replay uses its own import directory. It compiles the pinned transitive sources, runs the sibling `leanchecker`, checks each application for a dependency path to the advertised law and requires an empty printed axiom set for each named root. The dependency test establishes a syntactic link. A reviewer must still check the meaning of the target and the objection. The receipt identifies the actual verifier, provider, source digests and checked roots.
 
 To answer a new question, import the selected source into the recipient environment, supply typed evidence for each premise and check the final application. Keep a changed theory, goal or assumption open until checked again. Use the [Engine reader](engine-read.md) for external answers and the [project evidence path](knowledge.md) for retained outputs. A library replay changes no Engine state, default, permission or project decision.
 

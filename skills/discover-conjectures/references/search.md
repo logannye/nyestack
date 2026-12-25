@@ -22,7 +22,7 @@ Of seven conjunctions up to width two, two minimal rules cover at least two rows
 
 The [challenge](../examples/challenge.json) tests the same two rules. The first fails on 27. The second applies to 11 and 25 and survives both. Neither premise holds for 8. A surviving sufficient condition still leaves necessity open.
 
-For every natural number n, write r = n mod 24. Squaring and reducing gives the same residue for n and r. Divisibility by 2 and by 3 is unchanged because both divide 24. Thus it suffices to check the equivalence on the 24 possible residues. [Square.lean](Square.lean) proves the reduction and checks every residue. Replay with Lean 4.29.1 using `lean -DwarningAsError=true --stdin < references/Square.lean`. The theorem covers natural numbers with exact arithmetic. It makes no claim about machine overflow, the search implementation, other feature meanings or novelty.
+For every natural number n, write r = n mod 24. Squaring and reducing gives the same residue for n and r. Divisibility by 2 and by 3 is unchanged because both divide 24. Thus it suffices to check the equivalence on the 24 possible residues. [Square.lean](Square.lean) proves the reduction and checks every residue. Replay with Lean 4.37.1 using `lean -DwarningAsError=true --stdin < references/Square.lean`. The theorem covers natural numbers with exact arithmetic. It makes no claim about machine overflow, the search implementation, other feature meanings or novelty.
 
 ## Supply a study
 

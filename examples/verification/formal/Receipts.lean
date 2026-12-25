@@ -27,6 +27,7 @@ theorem exact (required : List (Nat × Nat)) (generation digest : Nat) (rows : L
        (∀ item ∈ required, ∃ r ∈ rows, (r.obligation, r.issuer) = item)) ∧
       ∀ r ∈ rows, (((r.obligation, r.issuer) ∈ required ∧ r.generation = generation) ∧
         r.digest = digest) ∧ r.status = 0 := by
+  letI : LawfulBEq Nat := { rfl := Nat.beq_refl _, eq_of_beq := Nat.eq_of_beq_eq_true }
   simp [accept]
 
 theorem complete (required : List (Nat × Nat)) (generation digest : Nat) (rows : List Row)

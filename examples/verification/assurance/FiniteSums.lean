@@ -62,7 +62,7 @@ theorem distinct (n : Nat) : (List.finRange n).Nodup := by
   intro i j hi hj lt e
   have eq := congrArg Fin.val e
   simp [List.getElem_finRange] at eq
-  omega
+  exact (Nat.ne_of_lt lt) eq
 
 section Ordered
 variable [LE R] [LT R] [IsLinearOrder R] [OrderedRing R]

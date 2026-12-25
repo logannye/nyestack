@@ -9,7 +9,7 @@ import tempfile
 
 
 SOURCE = Path(__file__).resolve().parents[1] / "skills/prove-arithmetic-reductions/references/Even.lean"
-COMMIT = "f72c35b3f637c8c6571d353742168ab66cc22c00"
+COMMIT = "6be762c4573d467cf3159beda61a8e74cc269a36"
 ROOTS = ("ErdosStraus.evenIdentity", "ErdosStraus.positiveEven")
 EXPECTED = [f"'{name}' depends on axioms: [propext, Classical.choice, Quot.sound]" for name in ROOTS]
 
@@ -44,8 +44,8 @@ example (k : Nat) (hk : 0 < k) :
 
 def check(lean):
     version = subprocess.check_output([lean, "--version"], timeout=15, text=True)
-    if "version 4.29.1," not in version or f"commit {COMMIT}," not in version:
-        raise ValueError(f"Use Lean 4.29.1 at {COMMIT} to replay Even.lean. Got {version}")
+    if "version 4.37.1," not in version or f"commit {COMMIT}," not in version:
+        raise ValueError(f"Use Lean 4.37.1 at {COMMIT} to replay Even.lean. Got {version}")
     data = SOURCE.read_bytes()
     with tempfile.TemporaryDirectory() as directory:
         def replay(*args, source=None, code=0):
@@ -77,5 +77,5 @@ if __name__ == "__main__":
     parser.add_argument("--lean", type=Path, required=True)
     executable = parser.parse_args().lean
     if not executable.is_absolute():
-        parser.error("Pass an absolute path to the pinned Lean 4.29.1 executable")
+        parser.error("Pass an absolute path to the pinned Lean 4.37.1 executable")
     check(executable)

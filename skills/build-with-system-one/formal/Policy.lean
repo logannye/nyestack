@@ -1,3 +1,6 @@
+-- Exhaustive case splits keep generated matchers independent of choice.
+set_option backward.match.sparseCases false
+
 namespace SystemOne
 
 def eligible (current revision : Nat) (authorized vacant : Bool)
@@ -15,6 +18,7 @@ theorem eligible_exact (current revision : Nat) (authorized vacant : Bool)
     authorized = true ∧ vacant = true ∧ 0 < current ∧ revision = current ∧
     winner ≤ 1 ∧ checked = winner ∧
     ∃ r f, risk = some r ∧ fit = some f ∧ r ≤ 1000 ∧ 9000 ≤ f ∧ f ≤ 10000 := by
+  letI : LawfulBEq Nat := { rfl := Nat.beq_refl _, eq_of_beq := Nat.eq_of_beq_eq_true }
   cases risk <;> cases fit <;> simp [eligible, and_assoc]
 
 example : eligible 1 1 true true 0 0 (some 1000) (some 9000) = true := by decide

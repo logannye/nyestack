@@ -13,8 +13,8 @@ REF = Path(__file__).resolve().parents[1] / "references"
 BASE = "examples/verification/assurance/"
 GROUPS = ("methods", "laws", "applications", "challenges")
 ROLES = {"procedure", "theorem", "mixed", "operations", "search", "judgment", "transfer"}
-LEAN = "f72c35b3f637c8c6571d353742168ab66cc22c00"
-ENGINE_LEAN = "6be762c4573d467cf3159beda61a8e74cc269a36"
+ENVIRONMENT = run_path(str(Path(__file__).resolve().with_name("lean_environment.py")))
+LEAN = ENGINE_LEAN = ENVIRONMENT["COMMIT"]
 SCOPE = "Declaration only. Recheck the receiving goal, assumptions, authority and current inputs."
 
 
@@ -89,21 +89,11 @@ def validate(data, targets):
         exact(row, "module axioms kind shape type_sha256 display engine", symbol)
         require(type(row["module"]) is str and row["module"] in modules, symbol,
                 "Restore the provider of this declaration.")
-        change = row["engine"]
-        require(type(change) is dict and change.keys() <= {"shape", "axioms"}
-                and all(change[k] != row[k] for k in change), symbol,
-                "Record only reviewed differences for this exact Engine toolchain.")
+        require(row["engine"] == {}, symbol,
+                "Remove compiler overrides. The Engine shares the exact statement and axiom profile.")
         require(pin(row["type_sha256"]) and type(row["display"]) is str
                 and row["display"].lstrip("@").startswith(symbol) and row["display"].isprintable(),
                 symbol, "Observe the canonical type and its displayed signature.")
-        if "shape" in change:
-            require(row["kind"] == "definition" and pin(change["shape"]), symbol,
-                    "Check the altered definition and keep the same signature.")
-        if "axioms" in change:
-            axioms = change["axioms"]
-            require(type(axioms) is list and all(k in ("propext", "Quot.sound", "Classical.choice")
-                    for k in axioms) and sorted(set(axioms)) == axioms, symbol,
-                    "Keep exact, reviewed standard axiom sets for both compilers.")
         registered = targets["modules"][modules[row["module"]]["path"]]["exports"]
         require(registered.get(symbol) == {key: row[key] for key in ("kind", "shape", "axioms")}
                 and pin(row["shape"]) and type(row["axioms"]) is list

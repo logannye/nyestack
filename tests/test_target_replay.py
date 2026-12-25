@@ -277,48 +277,5 @@ class TargetTests(unittest.TestCase):
         self.assertNotIn("write", workflow)
 
 
-class CompilerTransitionTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.files = {str(p.relative_to(ROOT)): p.read_bytes() for directory in ("skills", "examples")
-                     for p in (ROOT / directory).rglob("*") if p.name.endswith(FORMAL["FORMAL"])}
-        for path in (*FORMAL["disk_registry"]()[1], TRANSITION["CAPS"]["CONTRACTS"], TRANSITION["TICKET"], TRANSITION["CONTRACT"],
-                     TRANSITION["GATE"]["POLICY"]):
-            cls.files[path] = (ROOT / path).read_bytes()
-
-    def test_parent_and_controller_derived_program(self):
-        files = self.files
-        self.assertEqual(FORMAL["identity"](TARGETS), FORMAL["PARENT_REGISTRY"])
-        self.assertEqual(FORMAL["lean_sources"](files), FORMAL["PARENT_SOURCES"])
-        observer = files[FORMAL["OBSERVER"]]
-        program = FORMAL["inspection_program"]
-        self.assertEqual(program(observer, FORMAL["LEAN"]), observer)
-        self.assertEqual(FORMAL["digest"](program(observer, FORMAL["PORT"])), FORMAL["PORT_OBSERVER"])
-        for source, commit in ((observer + b" ", FORMAL["PORT"]), (observer, "0" * 40)):
-            with self.assertRaisesRegex(ValueError, "NYE-TARGET-01"):
-                program(source, commit)
-
-    def test_version_labels_cannot_switch_the_registry(self):
-        files = self.files
-        trial = dict(TARGETS, lean=FORMAL["PORT"])
-        with self.assertRaisesRegex(ValueError, "complete reviewed"):
-            FORMAL["inventory"](files, trial)
-        for left, right in ((TARGETS, trial), (trial, TARGETS), (TARGETS, dict(trial, lean="0" * 40))):
-            with self.assertRaisesRegex(ValueError, "NYE-POLICY-01"):
-                TRANSITION["lean_port"](files, files, left, right)
-        with self.assertRaisesRegex(ValueError, "protected parent"):
-            FORMAL["select_registry"](ROOT, {INDEX: wire(dict(trial, modules={RESERVE: trial["modules"][RESERVE]}))},
-                                      None)
-
-    def test_freeze_includes_sources_and_local_toolchain(self):
-        files = self.files
-        tampered = {**files, RESERVE: files[RESERVE] + b" "}
-        self.assertNotEqual(FORMAL["lean_sources"](tampered), FORMAL["PARENT_SOURCES"])
-        with self.assertRaisesRegex(ValueError, "parent registry"):
-            TRANSITION["lean_port"](tampered, files, TARGETS, dict(TARGETS, lean=FORMAL["PORT"]))
-        with self.assertRaisesRegex(ValueError, "NYE-POLICY-01"):
-            TRANSITION["authorize"](files, {**files, "lean-toolchain": b"nightly\n"})
-
-
 if __name__ == "__main__":
     unittest.main()

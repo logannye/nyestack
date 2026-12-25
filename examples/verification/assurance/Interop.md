@@ -2,7 +2,7 @@
 
 NyeStack can use the completed Phase 0 calculus directly. The receiver chooses the question, ordered history and permission. It can also construct a new answer, give it to the Engine and read the resulting proof back. The common interface is a typed application in a particular context.
 
-Use a trusted checkout and an independently obtained matching release. The [replay command](README.md#engine-replay) checks all 29 package members and consumes only the combined source and binary fixtures. The separate Engine archive and any personal history stay outside this repository. No network access or Atlas export is needed. Run this locally with Lean 4.37.1. The ordinary repository gate on 4.29.1 covers the public modules. It cannot certify these external applications.
+Use a trusted checkout and an independently obtained matching release. The [replay command](README.md#engine-replay) checks all 29 package members and consumes only the combined source and binary fixtures. The separate Engine archive and any personal history stay outside this repository. No network access or Atlas export is needed. Run this locally with Lean 4.37.1. The repository gate uses the same compiler and covers the public modules. It cannot certify these external applications.
 
 ## What crosses the boundary
 

@@ -6,7 +6,7 @@ Consider a triangle. Can we choose at least two vertices with no edge between th
 
 ## Run the checks
 
-Use a trusted repository checkout, Python 3.10 or later and Elan with Lean 4.29.1 installed. Run the commands at the repository root.
+Use a trusted repository checkout, Python 3.10 or later and Elan with Lean 4.37.1 installed. Run the commands at the repository root.
 
 ```sh
 python3 -IB skills/engineering-mode/scripts/assurance.py list
@@ -92,11 +92,11 @@ python3 -IB examples/verification/assurance/check.py --engine "$ENGINE_ZIP" \
 
 On success the command writes the checked standalone record with owner-only permissions and prints its length and digest in `engine.received`. It refuses an existing path. Preserve the original history, request, fragment and policy alongside the result. This command has no authority to edit a ledger. Check the current history again before an external effect.
 
-### Compiler differences
+### One compiler profile
 
-Both runs check the canonical elaborated types of the same 204 declarations. The [catalog](../../../skills/engineering-mode/references/assurance.json) uses the 4.29.1 displays and fingerprints. Each declaration's `engine` object specifies only the changes for 4.37.1. Type changes are refused. The six changed definition bodies are `CNF.Resolution.replay`, `Cube.check`, `Hitting.Model.value`, `Recipient.run`, `Sensing.Game.possible` and `Support.within`. All six are recursive. The second build adds standard axioms on 69 declarations. The number of axiom-free declarations moves from 63 to 62. A use requiring a smaller trust base must check its own closure.
+The [catalog](../../../skills/engineering-mode/references/assurance.json) fixes one elaborated type, definition fingerprint, displayed signature and axiom set for each of the 204 public names. The Engine uses those same values. A nonempty compiler override fails validation. Of these names, 77 have empty axiom sets.
 
-Type identity does not establish equivalence of changed definitions. Each toolchain recompiles and rechecks the applications independently. The two replays also compare concrete observations against common pinned inputs. The public protected checks use Lean 4.29.1. External compatibility applies to the pinned Phase 0 release only.
+The [typed compatibility checks](continuity.py) replay 15 additional propositions about list indexing, exact selection, route costs and walk evidence, equality tests, rational constants and rounding. They include an intentionally wrong endpoint. Their axiom reports are separate from the public declaration counts. The [migration record](../../../docs/lean-environment.md) specifies the preserved claims and the limits of the comparison.
 
 ## Updating the map
 

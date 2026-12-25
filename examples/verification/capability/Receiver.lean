@@ -1,5 +1,8 @@
 /-! Replay in a receiver-selected calculus. A proof-producing submission needs no trusted solver.
     An import must preserve the actual judgment, even for open terms. -/
+-- Exhaustive case splits keep generated matchers independent of choice.
+set_option backward.match.sparseCases false
+
 namespace NyeStack
 universe u v u' v' u'' v''
 

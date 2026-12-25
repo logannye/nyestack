@@ -5,6 +5,9 @@ import Publication
     supplies serialized ticks. A scoped owner may reconcile an existing
     receipt even after the writer's lease ends. The deduplication marker
     outlives the public lookup window. -/
+-- Exhaustive case splits keep generated matchers independent of choice.
+set_option backward.match.sparseCases false
+
 namespace NyeStack.Recipient
 open Records
 

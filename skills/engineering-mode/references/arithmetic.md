@@ -26,7 +26,7 @@ Use a reviewed checkout and a trusted Lean installation. Supply the independentl
 
 ```sh
 LIB=skills/engineering-mode/scripts/proof_library.py
-LEAN_BIN="$(ELAN_TOOLCHAIN=leanprover/lean4:v4.29.1 elan which lean)"
+LEAN_BIN="$(ELAN_TOOLCHAIN=leanprover/lean4:v4.37.1 elan which lean)"
 python3 -IB "$LIB" show all-moduli future-reading probe-budget
 python3 -IB "$LIB" replay all-moduli future-reading probe-budget --lean "$LEAN_BIN" \
   --pin "$PROVIDER" --tool-pin "$TOOL_PIN" --trusted-local

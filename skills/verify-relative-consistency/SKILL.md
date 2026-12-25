@@ -23,4 +23,4 @@ This checks semantic satisfiability transfer for two Boolean variables. The two 
 
 ## Check the selector assumption
 
-With Lean 4.29.1 run `lean -DwarningAsError=true references/Section.lean` here. [Section.lean](references/Section.lean) assumes a designated element in every fiber and derives a right inverse and its injectivity. An arbitrary reverse injection can fail this law, as the Boolean example shows. The declarations use no axioms. The explicit selector is a hypothesis. Neither the existence of selectors for arbitrary surjections nor a relative consistency result follows.
+With Lean 4.37.1 run `lean -DwarningAsError=true references/Section.lean` here. [Section.lean](references/Section.lean) assumes a designated element in every fiber and derives a right inverse and its injectivity. An arbitrary reverse injection can fail this law, as the Boolean example shows. The declarations use no axioms. The explicit selector is a hypothesis. Neither the existence of selectors for arbitrary surjections nor a relative consistency result follows.

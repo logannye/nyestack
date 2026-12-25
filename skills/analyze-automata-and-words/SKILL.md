@@ -16,7 +16,7 @@ Fix the alphabet, reading order, empty word, transition type, start and acceptin
 
 Run the [example](scripts/example.py) here with `python3 -IB scripts/example.py`. Letter a cycles 0,1,2. Letter b sends 2 to 0 and fixes 0 and 1. The shortest pair words for 01, 02 and 12 are aab, b and ab. No word of length at most three synchronizes all three states. The word baab succeeds.
 
-Replay [ResetRoutes.lean](references/ResetRoutes.lean) with Lean 4.29.1 using `lean -DwarningAsError=true references/ResetRoutes.lean`. This core-only example uses the same table and checks two routes toward a common word.
+Replay [ResetRoutes.lean](references/ResetRoutes.lean) with Lean 4.37.1 using `lean -DwarningAsError=true references/ResetRoutes.lean`. This core-only example uses the same table and checks two routes toward a common word.
 
 - `Synchronization.composePairs` merges the current images of a distinguished state and each additional listed state, spending at most d letters per entry. Determinism preserves earlier merges. With each other state listed once the bound is (n − 1)d. `Three.exampleResult` and `Three.threeStates` show why setting d = n − 1 fails here even though four letters suffice.
 - `Synchronization.fromPotential` requires a natural potential initially within budget. Every prefix that fails to reset must admit a nonempty continuation whose length is paid by the decrease. Constructing such a potential within (n − 1)² for every synchronizing machine remains a separate obligation.

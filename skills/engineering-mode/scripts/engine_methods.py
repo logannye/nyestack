@@ -9,14 +9,14 @@ from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from engine_io import Inputs, MIB, Refusal, Replay, decode, exact, key, natural, pin, regular, require, sha, tools
+from engine_io import ENVIRONMENT, Inputs, MIB, Refusal, Replay, decode, exact, key, natural, pin, regular, require, sha, tools
 from engine_read import provider, SKILLS
 
 SCHEMA = "nyestack.method-record/1"
 STAGE = "nyestack.method-advance/1"
 MODULES = ("PhaseZeroComplete", "Writer", "Method", "Use", "Record")
 REVIEWED = "ef929922725c85f49c846fe19f2652e2a7cb020c6d2c11726542cca026b334e5"
-VERSION = "4.37.1"
+VERSION = ENVIRONMENT["VERSION"]
 LIMIT = 65536
 # The separately qualified object reader needs a larger immutable provider.
 # Neither the previous file proof codec nor the journal's import allowance changes.

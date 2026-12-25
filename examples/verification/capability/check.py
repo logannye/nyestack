@@ -6,16 +6,15 @@ import json
 import os
 from pathlib import Path
 import re
+from runpy import run_path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-PINS = {
-    "4.29.1": "f72c35b3f637c8c6571d353742168ab66cc22c00",
-    "4.37.1": "6be762c4573d467cf3159beda61a8e74cc269a36",
-}
+ENVIRONMENT = run_path(str(ROOT / "skills/engineering-mode/scripts/lean_environment.py"))
+PINS = {ENVIRONMENT["VERSION"]: ENVIRONMENT["COMMIT"]}
 EXTERNAL = {
     "PhaseFour": "7628cf4e7c24b290e5cc1ee05dc03be8b5ae0b796e15d7e694ca243cb4cdd540",
     "Trees": "7b7873250557a3d22453b8c814f0b23dd0414b2ce165c0a006c7ececebe8a127",
@@ -91,12 +90,14 @@ def audit(name, log):
 
 def replay(engine, transfer):
     sources = inputs(engine, transfer)
-    version = "4.37.1" if engine or transfer else "4.29.1"
+    version = ENVIRONMENT["VERSION"]
     env = {k: os.environ[k] for k in ("HOME", "PATH", "ELAN_HOME") if k in os.environ}
     env.update(ELAN_TOOLCHAIN="leanprover/lean4:v" + version, LEAN_PATH=".")
     with TemporaryDirectory(prefix="capability-") as directory:
         root = Path(directory)
         lean = Path(invoke(root, env, "elan", "which", "lean").strip()).resolve(strict=True)
+        ENVIRONMENT["verify"](lean)
+        env.update(HOME=str(root), PATH=str(lean.parent) + os.pathsep + os.defpath, TMPDIR=str(root))
         info = invoke(root, env, lean, "--version").strip()
         require("version " + version + "," in info and "commit " + PINS[version] + "," in info,
                 lean, "Install the exact Lean " + version + " toolchain.")

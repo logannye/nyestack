@@ -27,11 +27,11 @@ def survives : {n : Nat} → Policy m k n → X → Prop
       ∀ y ∈ G.moves x (a (G.observe x)), survives (p (G.observe x)) y
 
 def after (xs : List X) (o : Fin m) (a : Fin (k+1)) :=
-  (xs.filter fun x => G.observe x == o).flatMap fun x => G.moves x a
+  (xs.filter fun x => decide (G.observe x = o)).flatMap fun x => G.moves x a
 
 theorem exactly (xs : List X) (o : Fin m) (a : Fin (k+1)) (y : X) :
     y ∈ G.after xs o a ↔ ∃ x ∈ xs, G.observe x = o ∧ y ∈ G.moves x a := by
-  simp only [after,List.mem_flatMap,List.mem_filter,beq_iff_eq,and_assoc]
+  simp only [after,List.mem_flatMap,List.mem_filter,decide_eq_true_eq,and_assoc]
 
 def possible : Nat → List X → Bool
   | 0,xs => xs.all G.safe

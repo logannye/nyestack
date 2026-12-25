@@ -8,7 +8,7 @@ import subprocess
 
 
 SKILL = Path(__file__).resolve().parents[1] / "skills/design-algorithms"
-COMMIT = "f72c35b3f637c8c6571d353742168ab66cc22c00"
+COMMIT = "6be762c4573d467cf3159beda61a8e74cc269a36"
 CLAIM = "byScore tieScore 0 1 = true"
 STATEMENTS = """
 open Selection
@@ -85,8 +85,8 @@ def main():
         parser.error("Pass the absolute path to the pinned Lean binary")
     lean = args.lean.resolve(strict=True)
     version = subprocess.check_output([lean, "--version"], timeout=15, text=True)
-    if "version 4.29.1," not in version or f"commit {COMMIT}," not in version:
-        raise ValueError(f"Expected Lean 4.29.1 at {COMMIT}, got {version}")
+    if "version 4.37.1," not in version or f"commit {COMMIT}," not in version:
+        raise ValueError(f"Expected Lean 4.37.1 at {COMMIT}, got {version}")
     source = (SKILL / "references/Selection.lean").read_text(encoding="utf-8")
     if source.count("a < b") != 1:
         raise ValueError("Selection.lean must have one tie comparison for this control")

@@ -2,6 +2,9 @@ import Capability
 
 /-! A directed walk supplied as destination vertices, with separate edge IDs.
     Costs are unbounded naturals. No optimality or producer-completeness claim. -/
+-- Exhaustive case splits keep generated matchers independent of choice.
+set_option backward.match.sparseCases false
+
 namespace NyeStack.Route
 
 structure Edge where
@@ -19,13 +22,13 @@ structure Query where
 inductive Walk (g : List Edge) (goal : Nat) : Nat → List Nat → List Nat → Nat → Prop where
   | stop : Walk g goal goal [] [] 0
   | step {i u v n k rest ids}
-      (edge : g[i]? = some ⟨u,v,k⟩) (tail : Walk g goal v rest ids n) :
+      (edge : (g.drop i).head? = some ⟨u,v,k⟩) (tail : Walk g goal v rest ids n) :
       Walk g goal u (v :: rest) (i :: ids) (k+n)
 
 def cost (g : List Edge) (goal u : Nat) : List Nat → List Nat → Option Nat
   | [],[] => if u = goal then some 0 else none
   | v :: rest,i :: ids => do
-    let a ← g[i]?
+    let a ← (g.drop i).head?
     if a.source = u ∧ a.dest = v then
       let tail ← cost g goal v rest ids
       return a.cost + tail
@@ -47,7 +50,7 @@ theorem exactWalk {g : List Edge} {goal u n : Nat} {vs ids : List Nat} :
       cases ids with
       | nil => simp [cost]
       | cons i ids =>
-        cases e : g[i]? with
+        cases e : (g.drop i).head? with
         | none => simp [cost,e]
         | some a =>
           rcases a with ⟨p,q,k⟩

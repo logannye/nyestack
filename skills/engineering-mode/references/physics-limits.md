@@ -48,10 +48,10 @@ The recurrence gives more information. Because the sequence is nondecreasing, \(
 
 ## Formal checks and remaining premises
 
-From the repository root use the absolute path to a Lean 4.29.1 binary.
+From the repository root use the absolute path to a Lean 4.37.1 binary.
 
 ```sh
-python3 -B tests/check_physics_limits.py --lean "$(ELAN_TOOLCHAIN=leanprover/lean4:v4.29.1 elan which lean)"
+python3 -B tests/check_physics_limits.py --lean "$(ELAN_TOOLCHAIN=leanprover/lean4:v4.37.1 elan which lean)"
 ```
 
 - [Flow.lean](../../control-renormalization-flows/references/Flow.lean) proves the rational comparison recurrence for arbitrary step counts. It also proves the box and successive increment bounds for this exact orbit.

@@ -69,7 +69,7 @@ theorem shortest_sound [DecidableEq V] {x : V} {xs : List V}
   | inr e =>
     by_cases bad : xs.length ≤ k
     · exact bad
-    have found := (within_iff g (xs.length - 1) x).mpr ⟨k,by omega,p⟩
+    have found := (within_iff g (xs.length - 1) x).mpr ⟨k,Nat.le_sub_one_of_lt (Nat.lt_of_not_ge bad),p⟩
     simp [found] at e
 
 def impact : Spec where

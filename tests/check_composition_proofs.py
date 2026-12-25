@@ -9,11 +9,12 @@ import subprocess
 
 
 SKILL = Path(__file__).resolve().parents[1] / "skills/compose-guarantees"
-LEAN_COMMIT = "f72c35b3f637c8c6571d353742168ab66cc22c00"
+LEAN_COMMIT = "6be762c4573d467cf3159beda61a8e74cc269a36"
 AXIOMS = {name: {"propext", "Quot.sound"} for name in (
     "rankCertificate_iff", "synchronize", "joint_progress", "circular_witness",
-    "no_rank", "boot_order", "reachable_boot")}
-AXIOMS.update({"fitsBudget_iff": {"propext"}, "memory_within_budget": {"propext"}})
+    "boot_order",)}
+AXIOMS.update({name: {"propext"} for name in (
+    "fitsBudget_iff", "memory_within_budget", "no_rank", "reachable_boot")})
 
 CONTROLS = (
     ("decide (rank d < rank s)", "decide (rank d ≤ rank s)", "rankCertificate waits flat = false"),
@@ -62,8 +63,8 @@ def run(lean, source, code=0):
 
 def check_proofs(lean):
     version = subprocess.check_output([lean, "--version"], text=True, timeout=15).strip()
-    if "version 4.29.1," not in version or f"commit {LEAN_COMMIT}," not in version:
-        raise ValueError(f"Expected Lean 4.29.1 at {LEAN_COMMIT}, got {version}")
+    if "version 4.37.1," not in version or f"commit {LEAN_COMMIT}," not in version:
+        raise ValueError(f"Expected Lean 4.37.1 at {LEAN_COMMIT}, got {version}")
     source = (SKILL / "references/Startup.lean").read_text(encoding="utf-8")
     check_axioms(run(lean, source + EXAMPLES))
     for original, mutation, claim in CONTROLS:

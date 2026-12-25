@@ -19,6 +19,7 @@ def permits (active : Bool) (current proposed : Grant) (time expires : Nat) (spe
 theorem exact (active : Bool) (current proposed : Grant) (time expires : Nat) (spent : Bool) :
     permits active current proposed time expires spent = true ↔
     active = true ∧ current = proposed ∧ time < expires ∧ spent = false := by
+  letI : LawfulBEq Nat := { rfl := Nat.beq_refl _, eq_of_beq := Nat.eq_of_beq_eq_true }
   cases current
   cases proposed
   simp [permits, and_assoc]

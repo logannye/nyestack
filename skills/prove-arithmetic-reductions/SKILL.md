@@ -32,4 +32,4 @@ The reduced class 4 modulo 5 gives 4, 9 and 14 modulo 15. Dividing both sides by
 
 ## A uniform positive even case
 
-With Lean 4.29.1 run `lean -DwarningAsError=true references/Even.lean` here. [Even.lean](references/Even.lean) proves the Erdős–Straus identity for every n = 2k ≥ 2 using k, 2k and 2k as denominators. Check positivity before canceling. Repetition is allowed. The proof uses propext, Classical.choice and Quot.sound. Replacing the last denominator by 3k fails already at k = 1. Odd n require another argument.
+With Lean 4.37.1 run `lean -DwarningAsError=true references/Even.lean` here. [Even.lean](references/Even.lean) proves the Erdős–Straus identity for every n = 2k ≥ 2 using k, 2k and 2k as denominators. Check positivity before canceling. Repetition is allowed. The proof uses propext, Classical.choice and Quot.sound. Replacing the last denominator by 3k fails already at k = 1. Odd n require another argument.

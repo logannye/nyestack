@@ -26,7 +26,7 @@ TLC enumerated this bounded state machine. It abstracts storage transactions as 
 
 ## Replay
 
-From the design bundle directory, set `LEAN_BIN` to the installed Lean 4.29.1 executable, `JAVA_BIN` to a Java 21 executable and `TLA_JAR` to an existing TLA+ Tools 1.7.4 jar. The runner checks the exact Lean build and jar digest shown in the [recorded results](results.json). It downloads nothing. Supply paths to the executables themselves.
+From the design bundle directory, set `LEAN_BIN` to the installed Lean 4.37.1 executable, `JAVA_BIN` to a Java 21 executable and `TLA_JAR` to an existing TLA+ Tools 1.7.4 jar. The runner checks the exact Lean build and jar digest shown in the [recorded results](results.json). It downloads nothing. Supply paths to the executables themselves.
 
 ```sh
 python3 -B formal/replay.py --lean "$LEAN_BIN" --java "$JAVA_BIN" --tla-jar "$TLA_JAR"

@@ -83,8 +83,8 @@ def cases(repo):
 
 def lean_outcomes(binary, root, rows):
     version = subprocess.check_output([binary, "--version"], text=True, timeout=30).strip()
-    if "version 4.29.1," not in version or "f72c35b3f637c8c6571d353742168ab66cc22c00" not in version:
-        raise ValueError(f"expected pinned Lean 4.29.1 at f72c35b3, got {version}")
+    if "version 4.37.1," not in version or "6be762c4573d467cf3159beda61a8e74cc269a36" not in version:
+        raise ValueError(f"expected pinned Lean 4.37.1 at 6be762c4, got {version}")
     definitions = LEAN.read_bytes()
     runner = root / "Compare.lean"
     expressions = []

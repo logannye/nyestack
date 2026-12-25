@@ -21,6 +21,7 @@ theorem permits_exact (p : Plan) (r : Receipt) :
     permits p r = true ↔
       (p.generation = r.generation ∧ p.digest = r.digest) ∧
       ∀ check ∈ p.required, check ∈ r.passed := by
+  letI : LawfulBEq Nat := { rfl := Nat.beq_refl _, eq_of_beq := Nat.eq_of_beq_eq_true }
   simp [permits]
 
 example : permits ⟨2, 22, [1,2,2]⟩ ⟨2, 22, [2,3,1]⟩ = true := by decide

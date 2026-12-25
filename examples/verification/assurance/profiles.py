@@ -1,4 +1,4 @@
-"""Check the same 204 interfaces under two compilers. Keep version-specific obligations separate."""
+"""Compare 204 public interfaces with the protected, common Lean profile."""
 
 from hashlib import sha256
 import json
@@ -7,13 +7,13 @@ import re
 
 HERE = Path(__file__).resolve().parent
 OBSERVER = HERE.parents[2] / "skills/verify-contracts/references/lean/Observer.lean"
-OBSERVER_SHA = "e9e91f1feafa5cc22e44b16806806fbe8ca82b11ec6c2358e44cf3b8004dc1df"
+OBSERVER_SHA = "27cf56b25ada986a89ffa43b108c5a0be96ad6ada32ed8ce95df100875634a70"
 AXIOMS = re.compile(r"^'([^']+)' (?:does not depend on any axioms|depends on axioms: \[([\w., ]+)\])$", re.M)
 
 
 def need(ok, at, fix):
     if not ok:
-        raise ValueError(f"{at}: NYE-A2-08 cross-version use held. {fix} Repeat the two compiler checks.")
+        raise ValueError(f"{at}: NYE-A2-08 interface use held. {fix} Repeat the pinned compiler check.")
 
 
 def digest(data):
@@ -56,22 +56,18 @@ def profile(log, records, names):
     return rows
 
 
-def compare(pins, rows, secondary):
+def compare(pins, rows):
     need(rows.keys() == pins.keys(), "profile", "Restore all declarations before comparison.")
-    for n, row in rows.items():
-        pin = pins[n]
+    for name, row in rows.items():
+        need(pins[name]["engine"] == {}, name, "Remove compiler-specific overrides.")
         for key in ("kind", "type_sha256", "shape", "axioms", "display"):
-            if secondary and key == "display":
-                continue  # The renderer changed. Compare the elaborated type instead.
-            required = pin["engine"].get(key, pin[key]) if secondary else pin[key]
-            need(row[key] == required, n, f"Recheck {key} on this exact toolchain and review its pin.")
+            need(row[key] == pins[name][key], name, f"Recheck {key} on this exact toolchain and review its pin.")
     return dict(declarations=len(pins), axiom_free=sum(not row["axioms"] for row in rows.values()),
-                other_axioms=sum(row["axioms"] != pins[k]["axioms"] for k, row in rows.items()),
-                other_shapes=sum(row["shape"] != pins[k]["shape"] for k, row in rows.items()))
+                other_axioms=0, other_shapes=0)
 
 
-def inspect(tools, root, log, pins, secondary):
-    """Reuse the protected canonicalizer. The legacy internal axiom API differs on the newer Lean."""
+def inspect(tools, root, log, pins):
+    """Compare the elaborated and human-readable signatures with the same protected canonicalizer."""
     raw = OBSERVER.read_bytes()
     need(digest(raw) == OBSERVER_SHA, OBSERVER, "Review the observer before adapting it.")
     # Inspect constants in a new process. Nothing from the release ZIP is run as an observer.
@@ -99,4 +95,4 @@ unsafe def main (args : List String) : IO Unit := do
 """
     (root / "Interfaces.lean").write_text(program)
     records = tools.invoke(root, "--run", "Interfaces.lean", *pins)
-    return compare(pins, profile(log, records, pins), secondary)
+    return compare(pins, profile(log, records, pins))
