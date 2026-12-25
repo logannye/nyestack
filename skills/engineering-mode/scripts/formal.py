@@ -18,6 +18,15 @@ GATE = run_path(str(HERE / "verification_gate.py"))
 TARGETS = "skills/engineering-mode/references/formal-targets.json"
 OBSERVER = "skills/verify-contracts/references/lean/Observer.lean"
 LEAN = "f72c35b3f637c8c6571d353742168ab66cc22c00"
+PORT = "6be762c4573d467cf3159beda61a8e74cc269a36"
+PARENT_REGISTRY = "65d81bb91a0d0c5f1b71664467aa8b6c4acb18169ec42c3ff106a6511b3c0f4d"
+PORT_REGISTRY = "da0f4126a967f90c31629c4732d3f103f4e5413ca3eff4554d5b20f3cac52699"
+PARENT_SOURCES = "c80df023aa535238a711627cfd5be35577902ade660cf0405ea89fe6ee12d584"
+PORT_SOURCES = "bba3d0cf74d52537bee2b239ebffd906712c3e44997484d9b6afed13af9f66ef"
+PARENT_PARTS = "fde5c3086438cb9f128cf6313259e1eb02e76f83c1383201d4b4925dfcaf1fc0"
+PORT_PARTS = "8f76fe9308c381f61b15baf1a8f9bfa9113956b9b0255400483cfdc13b85fef0"
+PARENT_OBSERVER = "e9e91f1feafa5cc22e44b16806806fbe8ca82b11ec6c2358e44cf3b8004dc1df"
+PORT_OBSERVER = "27cf56b25ada986a89ffa43b108c5a0be96ad6ada32ed8ce95df100875634a70"
 JAR = "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
 CORE = frozenset(("propext", "Classical.choice", "Quot.sound"))
 FORMAL = (".lean", ".cfg", ".tla")
@@ -154,11 +163,33 @@ def compare(path, expected, actual):
         check(set(entry["axioms"]) <= set(rule["axioms"]), site, "remove additional trust assumptions")
 
 
+def lean_sources(files):
+    return identity({p: digest(data) for p, data in files.items() if p.endswith(".lean")})
+
+
+def inspection_program(source, commit):
+    """Use only protected bytes. The Lean 4.37 collector runs in CoreM."""
+    if commit == LEAN:
+        return source
+    check(commit == PORT and digest(source) == PARENT_OBSERVER, OBSERVER,
+          "restore the reviewed parent collector before adapting it")
+    adapted = source.replace(
+        b'let (_, assumptions) := ((CollectAxioms.collect n).run env).run {}',
+        'let (assumptions, _) ← (collectAxioms n : CoreM (Array Name)).toIO '
+        '{fileName := "Observe", fileMap := default} {env}'.encode(),
+    ).replace(b'assumptions.axioms.map toString', b'assumptions.map toString')
+    check(digest(adapted) == PORT_OBSERVER, OBSERVER, "restore the exact port of the inspection program")
+    return adapted
+
+
 def inventory(files, targets):
     """Every formal input belongs to one observer, export group, reachable import or finite run."""
     GATE["fields"](targets, COLUMNS, TARGETS)
+    if targets["lean"] == PORT:
+        check(identity(targets) == PORT_REGISTRY and lean_sources(files) == PORT_SOURCES, TARGETS,
+              "restore the complete reviewed Lean 4.37.1 registry and sources before changing compilers")
     check(type(targets["version"]) is int and targets["version"] == 1
-          and targets["lean"] == LEAN and targets["tlc"] == JAR, TARGETS, "restore the reviewed trust policy")
+          and targets["lean"] in (LEAN, PORT) and targets["tlc"] == JAR, TARGETS, "restore the reviewed trust policy")
     check(OBSERVER in files and digest(files[OBSERVER]) == targets["observer"], OBSERVER,
           "restore the reviewed inspection program")
     actual = {key for key in files if key.endswith(FORMAL)}
@@ -236,15 +267,18 @@ def reconcile(expected, observations):
 class Runner:
     """Run only the fixed checker commands. Use a separate, unprivileged OS user in CI."""
 
-    def __init__(self, lean, jar=None, isolated=False):
+    def __init__(self, lean, jar=None, isolated=False, commit=LEAN):
         self.lean = Path(lean).resolve(strict=True)
         self.checker = self.lean.with_name("leanchecker")
         self.java = Path(shutil.which("java") or "/nonexistent").resolve()
         self.jar = Path(jar).resolve(strict=True) if jar else None
         self.isolated = isolated
         self.observer = HERE.parents[2] / OBSERVER
+        self.program = inspection_program(self.observer.read_bytes(), commit)
+        release = "4.29.1" if commit == LEAN else "4.37.1"
         version = subprocess.check_output([self.lean, "--version"], text=True, timeout=15)
-        check(f"commit {LEAN}," in version and "version 4.29.1," in version, lean, "install Lean 4.29.1")
+        check(f"commit {commit}," in version and f"version {release}," in version, lean,
+              f"install Lean {release} for the selected registry")
         if self.jar:
             check(digest(self.jar.read_bytes()) == JAR, self.jar, "install the pinned TLC 1.7.4 archive")
             java = subprocess.check_output([self.java, "-version"], stderr=subprocess.STDOUT, text=True, timeout=15)
@@ -278,7 +312,7 @@ class Runner:
         with self.workspace() as temp:
             root = Path(temp)
             (root / "Spec.lean").write_bytes(data)
-            (root / "Observe.lean").write_bytes(self.observer.read_bytes())
+            (root / "Observe.lean").write_bytes(self.program)
             for name, raw in imports.items():
                 check(re.fullmatch("[A-Z][A-Za-z0-9_]*", name) and name not in ("Spec", "Observe"), path,
                       "use a simple, unique helper module name")
@@ -398,8 +432,8 @@ def main():
     parent = args.base or (os.environ.get("TRUSTED_PARENT") if args.isolated else None)
     targets = select_registry(args.repo, files, parent)
     expected = plan(files, targets, tree, args.run)
-    runner = Runner(args.lean, args.jar, args.isolated)
-    check(digest(runner.observer.read_bytes()) == targets["observer"], OBSERVER, "restore the controller inspection tool")
+    runner = Runner(args.lean, args.jar, args.isolated, targets["lean"])
+    check(digest(runner.program) == targets["observer"], OBSERVER, "restore the controller inspection tool")
     report = replay(files, expected, runner)
     if args.report:
         with args.report.open("x", encoding="utf-8") as out:
