@@ -35,10 +35,8 @@ theorem preserve (better : α → α → Bool) (shard : α → Nat) (xs : List �
   have split : forwarded better shard xs k = (xs.take k).filter send ++ (xs.drop k).filter send := by
     rw [← List.filter_append, List.take_append_drop]
     rfl
-  have enough : k ≤ (xs.take k).length := by
-    rw [List.length_take_of_le size]
-    exact Nat.le_refl _
-  rw [split, retained, List.take_append_of_le_length enough, List.take_take, Nat.min_self]
+  rw [split, retained]
+  exact List.take_left' (List.length_take_of_le size)
 
 /-- Higher score wins. Equal scores prefer lower IDs. -/
 def byScore (score : Nat → Int) (a b : Nat) : Bool :=

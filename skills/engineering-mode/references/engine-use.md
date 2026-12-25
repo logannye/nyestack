@@ -4,10 +4,10 @@ A project may register a specific Git artifact whose Lean declaration consumes a
 
 ## Try the two tests
 
-Run these commands at the repository root with Lean 4.29.1 available. Each test uses a disposable local Git project, a synthetic arithmetic theory and a separate controller ledger. The first admits two derivations, applies one, checks a withdrawal and a reissue, and then revokes the local selection while its alternative remains available. The second stops subprocesses around the SQLite commit, reads back the result independently and compares the registry transition with the Lean rule.
+Run these commands at the repository root with Lean 4.37.1 available. Each test uses a disposable local Git project, a synthetic arithmetic theory and a separate controller ledger. The first admits two derivations, applies one, checks a withdrawal and a reissue, and then revokes the local selection while its alternative remains available. The second stops subprocesses around the SQLite commit, reads back the result independently and compares the registry transition with the Lean rule.
 
 ```bash
-lean="$(ELAN_TOOLCHAIN=leanprover/lean4:v4.29.1 elan which lean)"
+lean="$(ELAN_TOOLCHAIN=leanprover/lean4:v4.37.1 elan which lean)"
 python3 -IB tests/check_engine_use.py --lean "$lean"
 python3 -IB tests/check_project_fence.py --lean "$lean"
 ```

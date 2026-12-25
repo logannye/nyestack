@@ -156,27 +156,29 @@ class TrustTests(unittest.TestCase):
             root = Path(tmp).resolve()
             lean = root / "lean"
             lean.touch()
-            info = f"Lean (version 4.29.1, commit {API['LEAN']}, Release)"
+            info = f"Lean (version 4.37.1, commit {API['LEAN']}, Release)"
             with patch.object(subprocess, "run", return_value=subprocess.CompletedProcess([], 0, info)):
                 with patch.dict(os.environ, {"PATH": str(root / "other")}):
-                    tools = CHECK["Tools"](root, "4.29.1", lean)
+                    with patch.dict(CHECK["ENVIRONMENT"], verify=lambda _: None):
+                        tools = CHECK["Tools"](root, "4.37.1", lean)
             self.assertEqual(tools.checker, root / "leanchecker")
             self.assertEqual(tools.env["PATH"].split(os.pathsep)[0], str(root))
 
-    def test_no_cross_compiler_trust_inheritance(self):
+    def test_one_profile_and_no_trust_overrides(self):
         pins = DATA["declarations"]
-        names = {n.rsplit(".", 1)[-1] for n, pin in pins.items() if "shape" in pin["engine"]}
-        self.assertEqual(names, {"replay", "check", "value", "run", "possible", "within"})
-        for secondary, count, changes in ((False, 63, 0), (True, 62, 69)):
-            actual = {n: dict(row, **(row["engine"] if secondary else {})) for n, row in pins.items()}
-            summary = PROFILES["compare"](pins, actual, secondary)
-            self.assertEqual((summary["axiom_free"], summary["other_axioms"]), (count, changes))
-            with self.assertRaisesRegex(ValueError, "axioms"):
-                PROFILES["compare"](pins, actual, not secondary)
-            for key, wrong in (("shape", "a" * 64), ("type_sha256", "b" * 64), ("axioms", ["sorryAx"])):
-                stale = {**actual, LAW: {**actual[LAW], key: wrong}}
-                with self.assertRaisesRegex(ValueError, "NYE-A2-08"):
-                    PROFILES["compare"](pins, stale, secondary)
+        self.assertEqual(API["LEAN"], API["ENGINE_LEAN"])
+        self.assertEqual(CHECK["VERSIONS"], {"4.37.1": API["LEAN"]})
+        self.assertTrue(all(not pin["engine"] for pin in pins.values()))
+        self.assertEqual(PROFILES["compare"](pins, pins)["axiom_free"], 77)
+        for key, wrong in (("shape", "a" * 64), ("type_sha256", "b" * 64), ("axioms", ["sorryAx"]),
+                           ("display", "different")):
+            stale = {**pins, LAW: {**pins[LAW], key: wrong}}
+            with self.assertRaisesRegex(ValueError, "NYE-A2-08"):
+                PROFILES["compare"](pins, stale)
+        altered = deepcopy(DATA)
+        altered["declarations"][LAW]["engine"] = {"axioms": ["Classical.choice"]}
+        with self.assertRaisesRegex(ValueError, "overrides"):
+            API["validate"](altered, TARGETS)
 
     def test_signature_body_and_observer_coverage(self):
         log = f"@{LAW} : True\n'{LAW}' does not depend on any axioms\n"

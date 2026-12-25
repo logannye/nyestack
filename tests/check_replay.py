@@ -8,7 +8,7 @@ import subprocess
 
 
 SKILL = Path(__file__).resolve().parents[1] / "skills/verify-incremental-computation"
-COMMIT = "f72c35b3f637c8c6571d353742168ab66cc22c00"
+COMMIT = "6be762c4573d467cf3159beda61a8e74cc269a36"
 CLAIM = "advance 0 [2, 1] = 2"
 STATEMENTS = """
 open Replay
@@ -94,13 +94,16 @@ def main():
         parser.error("Pass the absolute path to the pinned Lean binary")
     lean = args.lean.resolve(strict=True)
     version = subprocess.check_output([lean, "--version"], timeout=15, text=True)
-    if "version 4.29.1," not in version or f"commit {COMMIT}," not in version:
-        raise ValueError(f"Expected Lean 4.29.1 at {COMMIT}, got {version}")
+    if "version 4.37.1," not in version or f"commit {COMMIT}," not in version:
+        raise ValueError(f"Expected Lean 4.37.1 at {COMMIT}, got {version}")
     source = (SKILL / "references/Replay.lean").read_text(encoding="utf-8")
     step = "max current incoming"
     if source.count(step) != 1:
         raise ValueError("Replay.lean must have one update step for the replay control")
-    run(lean, source.replace(step, "max incoming current"))
+    # Commute the corresponding conjunct in the induction step of the alternative proof.
+    alternate = source.replace(step, "max incoming current").replace(
+        "    exact and_assoc", "    exact (and_congr and_comm Iff.rfl).trans and_assoc")
+    run(lean, alternate)
     rejection = run(lean, source.replace(step, "if incoming = 0 then current else incoming"), 1)
     if f"proved that the proposition {CLAIM} is false" not in " ".join(rejection.split()):
         raise ValueError(f"The last-arrival rule did not refute {CLAIM}. Review the control.")

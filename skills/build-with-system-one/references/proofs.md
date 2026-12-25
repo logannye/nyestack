@@ -25,7 +25,7 @@ Each correction or revocation maps to its named model action. An accepted append
 
 ## Replay from a NyeStack checkout
 
-Use Python 3.10+, Git, an absolute `LEAN` path for Lean 4.29.1, Java 21 on PATH and `TLA_JAR` pointing to the v1.7.4 release pinned by `.github/workflows/formal-examples.yml`.
+Use Python 3.10+, Git, an absolute `LEAN` path for Lean 4.37.1, Java 21 on PATH and `TLA_JAR` pointing to the v1.7.4 release pinned by `.github/workflows/formal-examples.yml`.
 
 ```sh
 python3 -IB tests/check_system_one_proofs.py --lean "$LEAN" --tla-jar "$TLA_JAR"

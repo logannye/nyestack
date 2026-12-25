@@ -170,6 +170,7 @@ def tool(method):
     if method == "lean":
         formal = run_path(str(HERE / "formal.py"))
         paths.extend([HERE / "formal.py", HERE.parents[2] / formal["OBSERVER"], HERE / "verification_gate.py"])
+        paths.extend([HERE / "lean_environment.py", formal["ENV"]["LOCK"]])
         extras.update(lean=formal["LEAN"], core=sorted(formal["CORE"]))
     if method == "review":
         paths.append(HERE / "worker_delivery.py")

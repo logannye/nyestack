@@ -65,7 +65,7 @@ def branch (v : X → Nat) (x : X) (a : M.Action x) :=
   addOver (d+1) fun i => v (M.next x a i)
 
 def choose (v : X → Nat) (x : X) : M.Action x :=
-  (List.finRange (M.alternatives x+1)).maxOn (M.branch v x) (by simp [List.finRange_succ])
+  (List.finRange (M.alternatives x+1)).maxOn (M.branch v x) (List.ne_nil_of_mem (List.mem_finRange 0))
 
 def value : Nat → X → Nat
   | 0,x => if M.target x then 1 else 0
@@ -150,7 +150,7 @@ end NyeStack.Hitting.Model
 namespace NyeStack.Hitting.Trial
 
 def chain : Model (Fin 4) 3 where
-  target x := x == 2
+  target x := decide (x = 2)
   alternatives x := if x.val = 0 then 1 else 0
   next x a i :=
     match x.val with

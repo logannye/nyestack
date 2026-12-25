@@ -12,7 +12,7 @@ EX = R["EX"] / "ramsey"
 BASE = ROOT / "skills/lift-computational-certificates/references/Ramsey33.lean"
 COUNT = ROOT / "examples/verification/formal/RamseyCounting.lean"
 LARGE = COUNT.with_name("RamseyLarge.lean")
-PIN = "03048ff7b9ad9bde2f2a0b0da2f5b61ed614f0859fcb4653c95860f192befad8"
+PIN = "10f599339c515bf1ccaa4c1a2773920133d11c089174d5d482e3850805571e2a"
 run, require = R["run"], R["require"]
 
 

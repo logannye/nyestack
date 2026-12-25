@@ -70,10 +70,10 @@ theorem circular_witness :
 
 theorem no_rank (r : Service → Nat) : ¬ Earlier waits r := by
   intro h
-  have ac := h 0 2 (by decide)
-  have ba := h 1 0 (by decide)
-  have cb := h 2 1 (by decide)
-  omega
+  have ac := h 0 2 (.head _)
+  have ba := h 1 0 (.head _)
+  have cb := h 2 1 (.head _)
+  exact Nat.lt_irrefl _ (Nat.lt_trans (Nat.lt_trans ac ba) cb)
 
 def boot (s : Service) : List Service := if s = 0 then [] else waits s
 
@@ -88,7 +88,7 @@ theorem reachable_boot :
   refine ⟨fun s t => level s ≤ t, ?_, ?_, ?_⟩
   · exact fun _ _ _ h h' => Nat.le_trans h' h
   · exact fun s t _ => ⟨max t (level s), Nat.le_max_left _ _, Nat.le_max_right _ _⟩
-  · simp [Together, level]
+  · exact fun s _ => Nat.le_of_lt_succ s.isLt
 
 def fitsBudget (bounds : List Nat) (capacity : Nat) : Bool :=
   decide (bounds.sum ≤ capacity)

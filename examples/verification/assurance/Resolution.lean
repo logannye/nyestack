@@ -1,6 +1,9 @@
 import BooleanProblem
 import Capability
 
+-- Exhaustive case splits keep generated matchers independent of choice.
+set_option backward.match.sparseCases false
+
 namespace NyeStack.CNF.Resolution
 
 structure Step where
@@ -30,13 +33,20 @@ theorem soundStep {v : Assignment} (p : Literal) {x y : Clause}
 /-- References are one-based. Appending only after both lookups rejects forward references. -/
 def atIndex (f : Formula) : Nat → Option Clause
   | 0 => none
-  | n+1 => f[n]?
+  | n+1 => (f.drop n).head?
 
 theorem read {v : Assignment} {f : Formula} {i x}
     (h : satisfies v f) (e : atIndex f i = some x) : holds v x := by
   cases i with
   | zero => cases e
-  | succ i => exact h x (List.mem_of_getElem? (i := i) e)
+  | succ i => exact h x (List.mem_of_mem_drop (i := i) (List.mem_of_mem_head? e))
+
+local instance directNatEquality : LawfulBEq Nat where
+  rfl {a} := by
+    induction a with
+    | zero => rfl
+    | succ a ih => exact ih
+  eq_of_beq := Nat.eq_of_beq_eq_true
 
 def replay (f : Formula) : List Step → Bool
   | [] => decide ([] ∈ f)

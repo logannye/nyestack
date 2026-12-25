@@ -18,7 +18,7 @@ def reference (size : Nat) : Prop :=
 example : reference 6 ∧ ∀ n : Nat, n < 6 → ¬ reference n := target
 example : ¬ reference 5 := separates.2
 """
-COMMIT = "f72c35b3f637c8c6571d353742168ab66cc22c00"
+COMMIT = "6be762c4573d467cf3159beda61a8e74cc269a36"
 
 
 def check_search(lean):
@@ -44,8 +44,8 @@ def check_search(lean):
 
 def check(lean):
     version = subprocess.check_output([lean, "--version"], text=True, timeout=15)
-    if "version 4.29.1," not in version or f"commit {COMMIT}," not in version:
-        raise ValueError(f"Use Lean 4.29.1 at {COMMIT}, got {version!r}")
+    if "version 4.37.1," not in version or f"commit {COMMIT}," not in version:
+        raise ValueError(f"Use Lean 4.37.1 at {COMMIT}, got {version!r}")
     check_search(lean)
     source = FILE.read_text(encoding="utf-8")
 
@@ -72,5 +72,5 @@ if __name__ == "__main__":
     parser.add_argument("--lean", type=Path, required=True)
     args = parser.parse_args()
     if not args.lean.is_absolute():
-        parser.error("Pass the absolute path to Lean 4.29.1")
+        parser.error("Pass the absolute path to Lean 4.37.1")
     check(args.lean)

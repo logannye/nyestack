@@ -22,8 +22,7 @@ theorem bound (saved limit : Nat) (events : List Nat) :
     change advance (step saved x) xs ≤ limit ↔ _
     rw [ih]
     simp only [step, Nat.max_le, List.forall_mem_cons]
-    apply Iff.of_eq
-    ac_rfl
+    exact and_assoc
 
 def visible {α : Type} (payload : Nat → Option α) (revision : Nat) : Option (Nat × α) :=
   if revision = 0 then none else (payload revision).map (fun value => (revision, value))

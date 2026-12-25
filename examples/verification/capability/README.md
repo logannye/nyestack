@@ -4,7 +4,7 @@ An agent can propose a term, a program or a counterexample. The consumer decides
 
 ## Replay
 
-Run from a trusted checkout with Python 3.10 or later, Elan and the indicated toolchain installed. The first command compiles the public modules and their five providers under Lean 4.29.1. It uses a fresh directory and asks `leanchecker` to replay each compiled module. The next two commands exercise the actual reservation adapter and command line independently.
+Run from a trusted checkout with Python 3.10 or later, Elan and the indicated toolchain installed. The first command compiles the public modules and their five providers under Lean 4.37.1. It uses a fresh directory and asks `leanchecker` to replay each compiled module. The next two commands exercise the actual reservation adapter and command line independently.
 
 ```sh
 python3 -IB examples/verification/capability/check.py

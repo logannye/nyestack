@@ -7,7 +7,7 @@ import subprocess
 
 
 SKILL = Path(__file__).resolve().parents[1] / "skills/discover-conjectures"
-COMMIT = "f72c35b3f637c8c6571d353742168ab66cc22c00"
+COMMIT = "6be762c4573d467cf3159beda61a8e74cc269a36"
 STATEMENTS = """
 example (n : Nat) : (n * n) % 24 = 1 ↔ n % 2 = 1 ∧ n % 3 ≠ 0 := Square.square_one_iff n
 example : 27 % 10 = 7 ∧ (27 * 27) % 24 ≠ 1 := Square.shortcut_fails
@@ -31,10 +31,10 @@ def main():
     parser.add_argument("--lean", type=Path, required=True)
     lean = parser.parse_args().lean
     if not lean.is_absolute():
-        parser.error("Pass the absolute path to Lean 4.29.1")
+        parser.error("Pass the absolute path to Lean 4.37.1")
     version = subprocess.check_output([lean, "--version"], timeout=15, text=True)
-    if "version 4.29.1," not in version or f"commit {COMMIT}," not in version:
-        raise ValueError(f"Use Lean 4.29.1 at {COMMIT} to replay Square.lean. Got {version}")
+    if "version 4.37.1," not in version or f"commit {COMMIT}," not in version:
+        raise ValueError(f"Use Lean 4.37.1 at {COMMIT} to replay Square.lean. Got {version}")
     source = (SKILL / "references/Square.lean").read_text(encoding="utf-8")
     observations = list(facts())
 

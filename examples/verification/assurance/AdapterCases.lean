@@ -2,6 +2,9 @@ import CommitCuts
 
 /-! Packed test vectors for comparing the public SQLite path with the formal
     transition. Both the reply and independently observed tables are checked. -/
+-- Exhaustive case splits keep generated matchers independent of choice.
+set_option backward.match.sparseCases false
+
 namespace NyeStack.AdapterCases
 open Recipient Recipient.Trial Store Records
 

@@ -72,7 +72,7 @@ class TicketEnrollmentTests(unittest.TestCase):
             if name == "guard":
                 source = (self.repo / "formal/Policy.lean").read_bytes()
                 facts.update({"theorem": "SystemOne.eligible_exact", "statement_sha256": sha256(source).hexdigest(),
-                              "axioms": ["propext", "Quot.sound"], "toolchain": "leanprover/lean4:v4.29.1",
+                              "axioms": ["propext", "Quot.sound"], "toolchain": "leanprover/lean4:v4.37.1",
                               **guard_edits})
             evidence = {**identity, "kind": KINDS[name], "scope": checks[name]["scope"], "facts": facts}
             raw = json.dumps(evidence).encode()

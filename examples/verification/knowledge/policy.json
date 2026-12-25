@@ -8,7 +8,7 @@
         "discipline": "reservation",
         "statement": "A successful single reservation is exactly an inclusive request with conserved capacity.",
         "scope": "pure acceptance and balance, excluding concurrency and storage",
-        "subject_sha256": "17dca1a96eced5f6db5934ae0d0a9d32defb0e838cdb33b6f0cecdbd4c2732ba",
+        "subject_sha256": "521a783c70409a14889949f2116759ad512c34d589da7583ae9bfe9007a13800",
         "context_sha256": "f4542f082770d5d10dda2f62c4046bd46ecc006d8f91ec479550ea690e9029de",
         "variables": [
           "free requested remaining : Nat"
@@ -38,7 +38,7 @@
         "discipline": "reservation",
         "statement": "A batch succeeds exactly when its total fits and the remaining balance plus all requests equals the initial capacity.",
         "scope": "pure acceptance and balance, excluding concurrency and storage",
-        "subject_sha256": "82a6c4742c16ea301103b280c82e3f0ff67a9c73c60fccc4219e490f02c1e702",
+        "subject_sha256": "0e34c60f4a2c9c04bc5dcea1491ef0d2ad123d9ec6ae06bbca9c4af76d0e22cb",
         "context_sha256": "f4542f082770d5d10dda2f62c4046bd46ecc006d8f91ec479550ea690e9029de",
         "variables": [
           "free result : Nat",
@@ -57,12 +57,12 @@
             "declaration": "Batch.exact"
           },
           "pins": {
-            "target": "74c6e663a2759cfd5efd51ea3a924c2c54e1f759222efc3e396cc3bac174d162"
+            "target": "70a2acc2515424753392b9a95daa9774753edeea1e8b2a07eb2d48b9faef7ecf"
           },
           "needs": {
             "single": {
               "relation": "lean-import",
-              "claim_sha256": "9708c955df635f13cc10c9c639402f34e5400d8e4a435741a9f759f2c0170dee",
+              "claim_sha256": "e81d7f5931655cf015d8a1fea478751c230e49daec199fbdd3e2c6ac9ae6072e",
               "module": "Reserve"
             }
           }
@@ -125,7 +125,7 @@
             "batch": {
               "relation": "exact",
               "module": null,
-              "claim_sha256": "2abce3efe6f1371bb6f0a36b978b3efd2ab9415735028e2b94df7f67aa3b79af"
+              "claim_sha256": "4bbeaba12de663d8cff9336c8e0cd4c916c0aca0b36c02bbda7152b848ccc7f3"
             }
           }
         }

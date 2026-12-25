@@ -45,7 +45,7 @@ Use `python3 -IB scripts/assurance.py verify --root "$CHECKOUT"` to compare a tr
 
 ## Walk through a proof and a counterexample
 
-In a trusted NyeStack checkout, set `LEAN_BIN` to the absolute Lean 4.29.1 executable. The following rehearsal runs from a clean scratch directory. It stores a proof of exact single reservation, retrieves it from a fresh process, proves conservation across a batch by induction, replays the result for another consumer and withdraws the original proof. It also retains a counterexample to strict admission, accepts an alternate proof and refuses a definition change.
+In a trusted NyeStack checkout, set `LEAN_BIN` to the absolute Lean 4.37.1 executable. The following rehearsal runs from a clean scratch directory. It stores a proof of exact single reservation, retrieves it from a fresh process, proves conservation across a batch by induction, replays the result for another consumer and withdraws the original proof. It also retains a counterexample to strict admission, accepts an alternate proof and refuses a definition change.
 
 ```sh
 python3 -IB tests/check_evidence_reuse.py --lean "$LEAN_BIN"
@@ -59,7 +59,7 @@ ex=examples/verification/knowledge
 private=$(mktemp -d)
 db="$private/project"
 python3 -IB "$k" init --store "$db" --policy "$ex/policy.json" \
-  --expect-policy eed34fa396a18d57de0fffcda99887b5936fbb32a4a91ecaa390f18249b3d511 > "$private/start"
+  --expect-policy bd7ec9d3ab677c33671e66b7d5f017536e8159e4ab31c47659113983f6dde2dc > "$private/start"
 token=$(python3 -IB -c 'import json,sys; print(json.load(sys.stdin)["token"])' < "$private/start")
 python3 -IB "$k" admit --store "$db" --expect "$token" --goal strict --route direct \
   --task initial --run check-01 --file witness="$ex/witness.json"

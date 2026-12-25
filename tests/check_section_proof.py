@@ -7,7 +7,7 @@ import tempfile
 
 
 SOURCE = Path(__file__).resolve().parents[1] / "skills/verify-relative-consistency/references/Section.lean"
-COMMIT = "f72c35b3f637c8c6571d353742168ab66cc22c00"
+COMMIT = "6be762c4573d467cf3159beda61a8e74cc269a36"
 
 # Use the raw projection and equalities rather than trusting the file's definition of selected.
 REFERENCE = """
@@ -56,8 +56,8 @@ def audit(output):
 
 def check(lean):
     version = subprocess.check_output([lean, "--version"], timeout=15, text=True)
-    if "version 4.29.1," not in version or f"commit {COMMIT}," not in version:
-        raise ValueError(f"Use Lean 4.29.1 at {COMMIT} to replay Section.lean. Got {version}")
+    if "version 4.37.1," not in version or f"commit {COMMIT}," not in version:
+        raise ValueError(f"Use Lean 4.37.1 at {COMMIT} to replay Section.lean. Got {version}")
     source = SOURCE.read_text(encoding="utf-8")
     with tempfile.TemporaryDirectory() as directory:
         text = source + REFERENCE
@@ -92,5 +92,5 @@ if __name__ == "__main__":
     parser.add_argument("--lean", type=Path, required=True)
     binary = parser.parse_args().lean
     if not binary.is_absolute():
-        parser.error("Pass the absolute path to Lean 4.29.1")
+        parser.error("Pass the absolute path to Lean 4.37.1")
     check(binary)

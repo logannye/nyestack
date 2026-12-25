@@ -108,7 +108,7 @@ def checker (test : Bits → Bool) : (countSpec test).Checker where
 namespace Trial
 open CNF CNF.Triangle
 
-def evaluate (xs : Bits) := test (fun i => xs[i-1]?.getD false) formula
+def evaluate (xs : Bits) := test (fun i => (xs.drop (i-1)).head?.getD false) formula
 def shards : Report := .branch (.leaf [false] 0)
   (.branch (.leaf [true,false] 0) (.leaf [true,true] 0))
 

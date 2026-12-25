@@ -19,7 +19,7 @@ If the checker covers sizes only up to a cutoff, keep its conclusion at that sco
 
 Run `python3 -IB scripts/example.py` here. The [enumeration](scripts/example.py) checks all labeled colorings. Twelve on five vertices avoid monochromatic triangles. None on six do. Recoloring the edge (0,4) of the five-cycle with the color of its diagonals creates a monochromatic triangle on (0,2,4).
 
-With a trusted Lean 4.29.1 binary run `lean -DwarningAsError=true references/Ramsey33.lean`. The [proof](references/Ramsey33.lean) reconstructs the lower witness and proves the upper bound by a separate argument about a vertex and its five neighbors. Every undirected edge is read in increasing order. Every coloring extends to that table, with arbitrary entries elsewhere. Allowing repeated vertices makes even the five-vertex assertion trivial. The declaration `separates` proves the distinction.
+With a trusted Lean 4.37.1 binary run `lean -DwarningAsError=true references/Ramsey33.lean`. The [proof](references/Ramsey33.lean) reconstructs the lower witness and proves the upper bound by a separate argument about a vertex and its five neighbors. Every undirected edge is read in increasing order. Every coloring extends to that table, with arbitrary entries elsewhere. Allowing repeated vertices makes even the five-vertex assertion trivial. The declaration `separates` proves the distinction.
 
 Return the exact theorem, data and checker revisions, verified domain, bridge, trust and outstanding assumptions. Keep the independent upper proof distinct from any claim about the Python enumerator.
 

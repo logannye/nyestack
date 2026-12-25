@@ -28,7 +28,7 @@ def profile (env : Environment) (modName : Name) : IO Unit := do
       | .inductInfo _ => "inductive"
       | .recInfo _ => "recursor"
       | .quotInfo _ => "quotient"
-    let (_, assumptions) := ((CollectAxioms.collect n).run env).run {}
+    let (assumptions, _) ← (collectAxioms n : CoreM (Array Name)).toIO {fileName := "Observe", fileMap := default} {env}
     let edges := c.getUsedConstantsAsSet.toList.map toString
     let shape := if kind == "theorem" then "" else
       match c.value? true with
@@ -36,7 +36,7 @@ def profile (env : Environment) (modName : Name) : IO Unit := do
       | none => ""
     IO.println (Json.mkObj [
       ("name", toJson n.toString), ("kind", toJson kind), ("internal", toJson n.isInternal),
-      ("axioms", toJson (assumptions.axioms.map toString)), ("requires", toJson edges),
+      ("axioms", toJson (assumptions.map toString)), ("requires", toJson edges),
       ("signature", toJson (reprStr (c.levelParams, canonical c.type))), ("body", toJson shape)
     ]).compress
 

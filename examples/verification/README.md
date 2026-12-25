@@ -38,7 +38,7 @@ The distributed service and prospective packaging gate have not been deployed.
 
 ## Reuse across tasks
 
-From a trusted checkout, set `LEAN_BIN` to Lean 4.29.1 and `TLA_JAR` to the reviewed TLC 1.7.4 archive, with Java 21 on the path. Use these public rehearsals to inspect the positive result and the exact failure each boundary detects.
+From a trusted checkout, set `LEAN_BIN` to Lean 4.37.1 and `TLA_JAR` to the reviewed TLC 1.7.4 archive, with Java 21 on the path. Use these public rehearsals to inspect the positive result and the exact failure each boundary detects.
 
 ```sh
 python3 -IB tests/check_gate_correspondence.py --lean "$LEAN_BIN"

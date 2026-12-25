@@ -53,8 +53,8 @@ def guard_bits(policy):
 
 def check_lean(lean, policy):
     version = subprocess.check_output([lean, "--version"], timeout=10, text=True)
-    if "version 4.29.1," not in version:
-        raise ValueError(f"Policy.lean: replay with Lean 4.29.1. Got {version}")
+    if "version 4.37.1," not in version or "commit 6be762c4573d467cf3159beda61a8e74cc269a36," not in version:
+        raise ValueError(f"Policy.lean: replay with Lean 4.37.1. Got {version}")
     raw = (FORMAL / "Policy.lean").read_bytes()
     registry = json.loads((SKILL / "examples/enrollment/contracts.json").read_bytes())
     checks = registry["contracts"]["ticket-assignment"]["stages"]["merge"]["checks"]

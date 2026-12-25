@@ -4,6 +4,9 @@ import LawPorts
 /-! A fresh consumer of the frozen prefix checker. Two teams submit one
     simultaneous action each. Utilities are points per slot. 0 reserves,
     1 rushes, 2 calibrates and 3 exits. Staying has gain zero. -/
+-- Exhaustive case splits keep generated matchers independent of choice.
+set_option backward.match.sparseCases false
+
 namespace NyeStack.Observatory
 open Cube Assurance
 
@@ -83,7 +86,7 @@ theorem maxima :
 
 /-- The old action menu hides both profitable exits. Its zero certificate
     cannot be reused with the full menu. -/
-def internalOnly (v : Bits) := (read v).2 != 3 && better utility rush 0 v
+def internalOnly (v : Bits) := decide ((read v).2 ≠ 3) && better utility rush 0 v
 
 theorem omittedExit :
     check internalOnly [] 3 audit = true ∧

@@ -15,7 +15,7 @@ PLANNER = ROOT / "skills/plan-proof-reductions/scripts/plan.py"
 EX = ROOT / "examples/verification/knowledge"
 BASE = ROOT / "skills/verify-contracts/references/lean/Reserve.lean"
 BATCH = ROOT / "examples/verification/formal/Batch.lean"
-PIN = "eed34fa396a18d57de0fffcda99887b5936fbb32a4a91ecaa390f18249b3d511"
+PIN = "bd7ec9d3ab677c33671e66b7d5f017536e8159e4ab31c47659113983f6dde2dc"
 
 
 def require(condition, message):

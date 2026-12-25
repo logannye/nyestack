@@ -2,7 +2,7 @@
 
 Choose a pure decision or algorithm with a caller who can distinguish right from wrong. Write its mathematical statement independently of the implementation and review its definitions and preconditions. Check both allowed and forbidden outcomes. A decision that always rejects can satisfy a theorem that constrains successful calls alone.
 
-[Reserve.lean](lean/Reserve.lean) states exactly when a capacity reservation succeeds and accounts for the balance on success. It quantifies over all natural numbers, including zero and exact-capacity requests. From a scratch directory containing a copy of that file, set `LEAN_BIN` to the absolute path of the installed Lean executable for the chosen toolchain. Using the actual binary keeps a version manager from selecting or downloading a different toolchain when the working directory changes. This example was checked with Lean 4.29.1 and its standard library.
+[Reserve.lean](lean/Reserve.lean) states exactly when a capacity reservation succeeds and accounts for the balance on success. It quantifies over all natural numbers, including zero and exact-capacity requests. From a scratch directory containing a copy of that file, set `LEAN_BIN` to the absolute path of the installed Lean executable for the chosen toolchain. Using the actual binary keeps a version manager from selecting or downloading a different toolchain when the working directory changes. This example was checked with Lean 4.37.1 and its standard library.
 
 ```sh
 "$LEAN_BIN" -DwarningAsError=true Reserve.lean

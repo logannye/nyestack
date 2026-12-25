@@ -1,4 +1,4 @@
-"""Replay the rational proofs, their interface and the three-state example with Lean 4.29.1."""
+"""Replay the rational proofs, their interface and the three-state example with Lean 4.37.1."""
 
 import argparse
 from pathlib import Path
@@ -6,7 +6,7 @@ import subprocess
 
 
 SKILLS = Path(__file__).resolve().parents[1] / "skills"
-COMMIT = "f72c35b3f637c8c6571d353742168ab66cc22c00"
+COMMIT = "6be762c4573d467cf3159beda61a8e74cc269a36"
 FILES = {
     "control-renormalization-flows/references/Flow.lean":
         ("Flow.fixed_envelope", "Flow.transport", "Flow.in_box", "Flow.increments"),
@@ -68,10 +68,10 @@ def main():
     parser.add_argument("--lean", type=Path, required=True)
     lean = parser.parse_args().lean
     if not lean.is_absolute():
-        parser.error("Pass the absolute path to Lean 4.29.1")
+        parser.error("Pass the absolute path to Lean 4.37.1")
     version = subprocess.check_output([lean, "--version"], timeout=15, text=True)
-    if "version 4.29.1," not in version or f"commit {COMMIT}," not in version:
-        parser.error(f"Use Lean 4.29.1 at {COMMIT}. Got {version}")
+    if "version 4.37.1," not in version or f"commit {COMMIT}," not in version:
+        parser.error(f"Use Lean 4.37.1 at {COMMIT}. Got {version}")
 
     def check(source, label, names=(), reject=False):
         p = subprocess.run([lean, "-DwarningAsError=true", "--stdin"], input=source, text=True,

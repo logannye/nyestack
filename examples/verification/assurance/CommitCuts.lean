@@ -3,6 +3,9 @@ import Recipient
 /-! Abstract a single transaction as private writes and one atomic publication.
     The proof covers every prefix of this program. Atomic publication is an
     assumption on the adapter and storage engine. -/
+-- Exhaustive case splits keep generated matchers independent of choice.
+set_option backward.match.sparseCases false
+
 namespace NyeStack.Store
 open Recipient Records
 
@@ -56,8 +59,8 @@ theorem everyCut (old next : Image) (k : Nat) :
   match k with
   | 0 | 1 | 2 | 3 | 4 | 5 | 6 => exact ⟨rfl,rfl⟩
   | n+7 =>
-    have early : ¬ n+7 < 6 := by omega
-    have done : 7 ≤ n+7 := by omega
+    have done : 7 ≤ n+7 := Nat.le_add_left _ _
+    have early : ¬ n+7 < 6 := Nat.not_lt_of_ge (Nat.le_trans (by decide : 6 ≤ 7) done)
     simp [cut,program,recover,perform,early,done]
 
 theorem atomic (s : State) (a : Action) (k : Nat) :
@@ -69,7 +72,8 @@ theorem atomic (s : State) (a : Action) (k : Nat) :
   dsimp only
   rw [h.1,h.2]
   split
-  · exact .inr ⟨rfl,by simp; omega⟩
+  · rename_i lt
+    exact .inr ⟨rfl,decide_eq_false (Nat.not_le_of_lt (Nat.lt_succ_of_lt lt))⟩
   · exact .inl rfl
 
 /-- The independent observation includes the actual indexed rows and

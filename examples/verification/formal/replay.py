@@ -11,7 +11,7 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 JAR = "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
-LEAN_COMMIT = "f72c35b3f637c8c6571d353742168ab66cc22c00"
+LEAN_COMMIT = "6be762c4573d467cf3159beda61a8e74cc269a36"
 
 
 def require(ok, message):
@@ -32,7 +32,7 @@ def run(command, cwd, code):
 def check_lean(lean, wd):
     source = (HERE / "Acceptance.lean").read_text()
     version = run([lean, "--version"], wd, 0)
-    require("version 4.29.1," in version and LEAN_COMMIT in version, version)
+    require("version 4.37.1," in version and LEAN_COMMIT in version, version)
     require(not re.search(r"\b(?:axiom|sorry|admit|unsafe|native_decide)\b", source), "unreviewed proof escape")
     (wd / "Acceptance.lean").write_text(source)
     out = run([lean, "Acceptance.lean"], wd, 0)
@@ -49,7 +49,7 @@ def check_lean(lean, wd):
         out = run([lean, file.name], wd, 1)
         require("error: unsolved goals" in out and "Tactic `decide` proved that the proposition" in out
                 and example in out and "is false" in out, out)
-    return {"version": "4.29.1", "commit": LEAN_COMMIT, "theorem": "NyeStack.permits_exact",
+    return {"version": "4.37.1", "commit": LEAN_COMMIT, "theorem": "NyeStack.permits_exact",
             "axioms": ["propext", "Quot.sound"], "concrete_examples_passed": 4,
             "controls_rejected_with_concrete_counterexample": list(mutations)}
 

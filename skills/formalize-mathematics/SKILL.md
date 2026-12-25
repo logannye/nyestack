@@ -31,7 +31,7 @@ Use the [rule table and countermodel format](references/method.md) for your own 
 
 ## Replay a proof in Lean
 
-The [exporter](scripts/export_lean.py) translates a checked proof to a theorem with explicit propositions and premises. Run from this directory with Python 3.10+ and a trusted Lean 4.29.1 executable. Use a fresh output path.
+The [exporter](scripts/export_lean.py) translates a checked proof to a theorem with explicit propositions and premises. Run from this directory with Python 3.10+ and a trusted Lean 4.37.1 executable. Use a fresh output path.
 
 ```sh
 python3 -IB scripts/export_lean.py examples/problem.json examples/evidence.json > Claim.lean &&

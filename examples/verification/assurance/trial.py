@@ -13,6 +13,24 @@ SKILL = "analyze-strategic-interactions"
 RUNNER = HERE.parents[2] / "skills/engineering-mode/scripts/science.py"
 QUESTION = "71f998e777b8b22c509e03f3b2222b31d8b9ea4d4804f47353954b89d9f03af8"
 ORIGINAL = "e07b94ea93f1721d0709bb072bd1d2b4b6551127fad555026117534d11ce2949"
+# Only these exact ports may stand in for the frozen source identities when reproducing the draw.
+PORTS = {
+    "Accounting.lean": "948903eeefed2a0f5671ec69ccf81238c9d22fbfdeacacd29d3162a108bc6b1b",
+    "AdapterCases.lean": "1404ee4d7434c4b87982dfdc82a737f35eb6f6243ff00113e6d63ae5cecd399f",
+    "ColorCodes.lean": "888ca53a53038ea4eefa7ee3468fd585ef510bbbc19d4e0092c3e76550b66ebb",
+    "CommitCuts.lean": "acf6458a32f39186a96d314cebff21a4e24a14eec4cddda638688466a37f3c94",
+    "Enclosures.lean": "56452dd6e17c3259c08e05cec7ad2a18ef85320e6e4a6dda102987f87aca1ae5",
+    "FiniteSums.lean": "e6f1d02b3ca1fed7500976d2ad5bf6dcac32f6b793bb895af8ef81bc207d4bc3",
+    "LinearBounds.lean": "ab6170b953bb1beda2e7fed9cde010d454f43d96e5377d4f15c75843a560c15b",
+    "ModelBridges.lean": "7608bdbd53e96fad3cd41c58622ebfb0651e43d6142ccdb62eb1c84674e3474d",
+    "ObservationPolicy.lean": "9159c950b1937c3d37950de1ddf084bd48614f750c807c2d42b16af87edee5c9",
+    "PrefixCover.lean": "c27b392aa26b6658e10d6fb37455892ea8c6973f52e07b758e565ec07068750e",
+    "ReachValue.lean": "a5e75615bcd6ee1e302744f37676581222ac55d0784adaf7b46ed15685e04a5d",
+    "Recipient.lean": "2f5a231ccd179ba7d3eeb19b8c376777ec6b321432b29033d3339c2cf7d54102",
+    "Resolution.lean": "ae5e83a04068fe622a7b89ad0837c9638851f38bad6a511a996704158a42e7fc",
+    "RouteProof.lean": "ba117b81fbf9604c2cf2e5dcf9e75858858a75adaf9cf5279834c49ba7899178",
+    "SupportPaths.lean": "7e00ebd865d9c3d7c06294151314a96caa953992387e7a9aab73d4d067cd2e16"
+}
 EMIT = """import FreshConsumer
 open NyeStack.Observatory
 def main : IO Unit := do
@@ -43,6 +61,11 @@ def frozen(directory=HERE):
         if f.name == "FreshConsumer.lean":
             continue
         raw = f.read_bytes()
+        if f.name in PORTS:
+            need(sha256(raw).hexdigest() == PORTS[f.name], f.name,
+                 "Restore the reviewed compiler port before checking the original selection.")
+            files[f.name] = prior["modules"][f.name]
+            continue
         if sha256(raw).hexdigest() != prior["modules"].get(f.name):
             raw += b"\n"
         files[f.name] = sha256(raw).hexdigest()

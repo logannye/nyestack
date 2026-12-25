@@ -168,17 +168,15 @@ end NyeStack.Linear
 
 namespace NyeStack.Linear.Examples
 
+section
+-- Construct closed rational literals with denominator one and a checked reduction proof.
+local instance literal0 : OfNat Rat 0 := ⟨{num := 0}⟩
+local instance literal1 : OfNat Rat 1 := ⟨{num := 1}⟩
+
 def cycleMatrix : Matrix Rat 3 3 := fun i j =>
   if (i.val+2)%3 = j.val then 0 else 1
 def ones : Vec Rat 3 := fun _ => 1
 def half : Vec Rat 3 := fun _ => 1/2
-
-theorem certified :
-    ((checker cycleMatrix ones ones).submit ⟨(3/2 : Rat),trivial⟩ half half).isSome = true :=
-  (Spec.Checker.exact _ _ _ _).mpr (by decide +kernel)
-
-theorem differentDomain : ¬ (∀ i, half i = 0 ∨ half i = 1) ∧
-    verify cycleMatrix ones ones (3/2) half (fun _ => 1/4) = false := by decide +kernel
 
 def two (x y : Rat) : Vec Rat 2 := fun i => if i.val = 0 then x else y
 
@@ -198,6 +196,16 @@ def endpoints : Extremes Rat 4 2 where
   lowerPrice := fun j => if j.val = 0 then 1 else 0
   upperPrice := fun j => if j.val = 1 ∨ j.val = 2 then 1 else 0
 
+def drift : Matrix Rat 2 2 := fun i _ => if i.val = 0 then 1 else -1
+end
+
+theorem certified :
+    ((checker cycleMatrix ones ones).submit ⟨(3/2 : Rat),trivial⟩ half half).isSome = true :=
+  (Spec.Checker.exact _ _ _ _).mpr (by decide +kernel)
+
+theorem differentDomain : ¬ (∀ i, half i = 0 ∨ half i = 1) ∧
+    verify cycleMatrix ones ones (3/2) half (fun _ => 1/4) = false := by decide +kernel
+
 theorem supportCheck : supports strip limits (two 1 0) endpoints = true ∧
     supports strip limits (two 1 1) endpoints = false := by decide +kernel
 
@@ -210,7 +218,6 @@ theorem inverse :
   refine ⟨a,b,by decide +kernel,?_⟩
   simpa only [a,b] using (sharp endpoints supportCheck.1).2.2
 
-def drift : Matrix Rat 2 2 := fun i _ => if i.val = 0 then 1 else -1
 theorem basisAlone :
     (∀ i, total (affine drift (two 0 1) (basis Rat i)) = 1) ∧
     total (affine drift (two 0 1) (two 0 0)) ≠ 0 := by decide +kernel

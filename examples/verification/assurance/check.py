@@ -17,7 +17,9 @@ TRIAL = run_path(str(HERE / "trial.py"))
 OBSERVER = run_path(str(HERE / "observe.py"))
 ENGINE = run_path(str(HERE / "engine.py"))
 PROFILES = run_path(str(HERE / "profiles.py"))
-VERSIONS = {"4.29.1": CAT["LEAN"], "4.37.1": CAT["ENGINE_LEAN"]}
+CONTINUITY = run_path(str(HERE / "continuity.py"))
+ENVIRONMENT = CAT["ENVIRONMENT"]
+VERSIONS = {ENVIRONMENT["VERSION"]: CAT["LEAN"]}
 SECTION = "86827e0ac31d643a4193e53f16b6220dce262477ead470610e61d66cc8fc9145"
 
 
@@ -46,6 +48,8 @@ class Tools:
         if lean is None:
             lean = Path(command(root, self.env, "elan", "which", "lean").strip())
         self.lean = lean.resolve(strict=True)
+        ENVIRONMENT["verify"](self.lean)
+        self.env["HOME"] = str(root)
         self.info = command(root, self.env, self.lean, "--version").strip()
         need("version " + version + "," in self.info and "commit " + VERSIONS[version] + "," in self.info,
              self.lean, "Supply the exact Lean " + version + " release.")
@@ -115,7 +119,7 @@ def joint(tools, root, data, modules):
          "Separate the providers and preserve their shared dependencies.")
     raw = ("\n".join(src) + "\n").encode()
     log = tools.build(root, "Combined", raw)
-    report = PROFILES["inspect"](tools, root, log, declarations, tools.version == "4.37.1")
+    report = PROFILES["inspect"](tools, root, log, declarations)
     return dict(source=digest(raw), observations=digest(log.encode()), **report,
                 impact={k: v["paths"] for k, v in changes.items()})
 
@@ -150,7 +154,7 @@ def replay(args, root):
     data = CAT["catalog"]()
     sources = CAT["verify"](data, ROOT)
     TRIAL["frozen"]()
-    version = args.version or ("4.37.1" if args.engine else "4.29.1")
+    version = args.version or ENVIRONMENT["VERSION"]
     if args.engine:
         provider, fixtures = ENGINE["package"](args.engine)
         sources["PhaseZeroComplete"] = provider
@@ -167,6 +171,7 @@ def replay(args, root):
         if args.engine and name in clients:
             audited[name] = ENGINE["audit"](name, log)
     result["joint"] = joint(tools, root, data, sources)
+    result["continuity"] = CONTINUITY["verify"](tools, root)
     result["control"] = drift(tools, root, sources)
     result["recipient"] = OBSERVER["compare"](tools.emit(root, "Events", OBSERVER["EMIT"]))
     result["transfer"] = TRIAL["compare"](root, tools.emit(root, "Profiles", TRIAL["EMIT"]))
@@ -182,7 +187,7 @@ def replay(args, root):
 def options(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--lean", type=Path, help="Path to the pinned Lean binary, with leanchecker beside it")
-    parser.add_argument("--version", choices=VERSIONS, help="Defaults to 4.29.1 or 4.37.1 with --engine")
+    parser.add_argument("--version", choices=VERSIONS, help="Use the shared Lean release")
     parser.add_argument("--engine", type=Path, help="Pinned Phase 0 release ZIP")
     for name in ("history", "request", "fragment", "result"):
         parser.add_argument("--" + name, type=Path)
@@ -192,8 +197,6 @@ def options(argv=None):
     if len(flags) != len(set(flags)):
         parser.error("supply exactly one value per option, including a single receiving permit")
     args = parser.parse_args(values)
-    if args.engine and args.version not in (None, "4.37.1"):
-        parser.error("use --version 4.37.1 for this Engine release")
     flags = (args.history, args.request, args.fragment, args.permit, args.result)
     if any(flags) and not (args.engine and all(flags)):
         parser.error("supply --engine, --history, --request, --fragment, --permit V G K and a new --result path")

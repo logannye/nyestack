@@ -1,32 +1,18 @@
 {
   "declarations": {
     "NyeStack.Accounting.Trial.fixedRoster": {
-      "axioms": [
-        "propext"
-      ],
-      "display": "NyeStack.Accounting.Trial.fixedRoster : And (Eq.{1} (NyeStack.Accounting.bound NyeStack.Accounting.Trial.plan NyeStack.Accounting.Trial.rows) true) (And (Eq.{1} (List.countP.{0} (NyeStack.Accounting.selected NyeStack.Accounting.Trial.grade) NyeStack.Accounting.Trial.rows) 2) (And (Eq.{1} (NyeStack.Accounting.charge NyeStack.Accounting.Attempt.cents NyeStack.Accounting.Trial.rows) 15) (And (Eq.{1} (NyeStack.Accounting.charge NyeStack.Accounting.Attempt.seconds NyeStack.Accounting.Trial.rows) 105) (And (Eq.{1} (NyeStack.Accounting.eligible NyeStack.Accounting.Trial.grade NyeStack.Accounting.Trial.plan NyeStack.Accounting.Trial.rows) false) (And (Eq.{1} (NyeStack.Accounting.eligible NyeStack.Accounting.Trial.grade (List.take.{0} 2 NyeStack.Accounting.Trial.plan) (List.cons.{0} NyeStack.Accounting.Trial.one (List.cons.{0} NyeStack.Accounting.Trial.two List.nil.{0}))) false) (And (Eq.{1} (NyeStack.Accounting.eligible NyeStack.Accounting.Trial.grade (List.cons.{0} { key := 1, order := List.cons.{0} NyeStack.Accounting.Trial.first List.nil.{0} } List.nil.{0}) (List.cons.{0} (have __src := NyeStack.Accounting.Trial.one; { key := NyeStack.Accounting.Log.key __src, attempts := NyeStack.Accounting.Log.attempts __src, selection := some.{0} 1 }) List.nil.{0})) false) (And (Eq.{1} (NyeStack.Accounting.eligible (fun x x_1 => none.{0}) (List.cons.{0} { key := 1, order := List.cons.{0} NyeStack.Accounting.Trial.first List.nil.{0} } List.nil.{0}) (List.cons.{0} NyeStack.Accounting.Trial.one List.nil.{0})) false) (Eq.{1} (NyeStack.Accounting.bound (List.take.{0} 2 NyeStack.Accounting.Trial.plan) (List.cons.{0} NyeStack.Accounting.Trial.one (List.cons.{0} NyeStack.Accounting.Trial.one List.nil.{0}))) false))))))))",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "propext"
-        ]
-      },
+      "axioms": [],
+      "display": "NyeStack.Accounting.Trial.fixedRoster : Eq.{1} (NyeStack.Accounting.bound NyeStack.Accounting.Trial.plan NyeStack.Accounting.Trial.rows) true ∧ Eq.{1} (List.countP.{0} (NyeStack.Accounting.selected NyeStack.Accounting.Trial.grade) NyeStack.Accounting.Trial.rows) 2 ∧ Eq.{1} (NyeStack.Accounting.charge NyeStack.Accounting.Attempt.cents NyeStack.Accounting.Trial.rows) 15 ∧ Eq.{1} (NyeStack.Accounting.charge NyeStack.Accounting.Attempt.seconds NyeStack.Accounting.Trial.rows) 105 ∧ Eq.{1} (NyeStack.Accounting.eligible NyeStack.Accounting.Trial.grade NyeStack.Accounting.Trial.plan NyeStack.Accounting.Trial.rows) false ∧ Eq.{1} (NyeStack.Accounting.eligible NyeStack.Accounting.Trial.grade (List.take.{0} 2 NyeStack.Accounting.Trial.plan) (List.cons.{0} NyeStack.Accounting.Trial.one (List.cons.{0} NyeStack.Accounting.Trial.two List.nil.{0}))) false ∧ Eq.{1} (NyeStack.Accounting.eligible NyeStack.Accounting.Trial.grade (List.cons.{0} { key := 1, order := List.cons.{0} NyeStack.Accounting.Trial.first List.nil.{0} } List.nil.{0}) (List.cons.{0} (have __src := NyeStack.Accounting.Trial.one; { key := __src.key, attempts := __src.attempts, selection := some.{0} 1 }) List.nil.{0})) false ∧ Eq.{1} (NyeStack.Accounting.eligible (fun x x_1 => none.{0}) (List.cons.{0} { key := 1, order := List.cons.{0} NyeStack.Accounting.Trial.first List.nil.{0} } List.nil.{0}) (List.cons.{0} NyeStack.Accounting.Trial.one List.nil.{0})) false ∧ Eq.{1} (NyeStack.Accounting.bound (List.take.{0} 2 NyeStack.Accounting.Trial.plan) (List.cons.{0} NyeStack.Accounting.Trial.one (List.cons.{0} NyeStack.Accounting.Trial.one List.nil.{0}))) false",
+      "engine": {},
       "kind": "theorem",
       "module": "Accounting",
       "shape": "ecec33c67f9a0167214a1e9ec9afbdff170725e62a5fa6747219fa8376bbb36e",
       "type_sha256": "36b6f79cd61dc5f1c06cf4e438e65f3fa7fc2db168136f8815d5eaf13749f220"
     },
     "NyeStack.Accounting.Trial.gap": {
-      "axioms": [
-        "propext"
-      ],
-      "display": "NyeStack.Accounting.Trial.gap : And (Eq.{1} (NyeStack.Accounting.eligible NyeStack.Accounting.Trial.grade NyeStack.Accounting.Trial.planned NyeStack.Accounting.Trial.puzzles) true) (And (Eq.{1} (List.countP.{0} (fun r => Option.any.{0} (NyeStack.Accounting.correct NyeStack.Accounting.Trial.grade (NyeStack.Accounting.Log.key r)) (List.head?.{0} (NyeStack.Accounting.Log.attempts r))) NyeStack.Accounting.Trial.puzzles) 5) (And (Eq.{1} (List.countP.{0} (NyeStack.Accounting.solved NyeStack.Accounting.Trial.grade) NyeStack.Accounting.Trial.puzzles) 8) (And (Eq.{1} (List.countP.{0} (fun r => List.all.{0} (NyeStack.Accounting.Log.attempts r) (NyeStack.Accounting.correct NyeStack.Accounting.Trial.grade (NyeStack.Accounting.Log.key r))) NyeStack.Accounting.Trial.puzzles) 3) (And (Eq.{1} (List.sum.{0} (List.map.{0, 0} (fun r => List.countP.{0} (NyeStack.Accounting.correct NyeStack.Accounting.Trial.grade (NyeStack.Accounting.Log.key r)) (NyeStack.Accounting.Log.attempts r)) NyeStack.Accounting.Trial.puzzles)) 11) (And (Eq.{1} (List.countP.{0} (NyeStack.Accounting.selected NyeStack.Accounting.Trial.grade) NyeStack.Accounting.Trial.puzzles) 6) (Eq.{1} (NyeStack.Accounting.charge NyeStack.Accounting.Attempt.cents NyeStack.Accounting.Trial.puzzles) 20))))))",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "propext"
-        ]
-      },
+      "axioms": [],
+      "display": "NyeStack.Accounting.Trial.gap : Eq.{1} (NyeStack.Accounting.eligible NyeStack.Accounting.Trial.grade NyeStack.Accounting.Trial.planned NyeStack.Accounting.Trial.puzzles) true ∧ Eq.{1} (List.countP.{0} (fun r => Option.any.{0} (NyeStack.Accounting.correct NyeStack.Accounting.Trial.grade r.key) (List.head?.{0} r.attempts)) NyeStack.Accounting.Trial.puzzles) 5 ∧ Eq.{1} (List.countP.{0} (NyeStack.Accounting.solved NyeStack.Accounting.Trial.grade) NyeStack.Accounting.Trial.puzzles) 8 ∧ Eq.{1} (List.countP.{0} (fun r => List.all.{0} r.attempts (NyeStack.Accounting.correct NyeStack.Accounting.Trial.grade r.key)) NyeStack.Accounting.Trial.puzzles) 3 ∧ Eq.{1} (List.sum.{0} (List.map.{0, 0} (fun r => List.countP.{0} (NyeStack.Accounting.correct NyeStack.Accounting.Trial.grade r.key) r.attempts) NyeStack.Accounting.Trial.puzzles)) 11 ∧ Eq.{1} (List.countP.{0} (NyeStack.Accounting.selected NyeStack.Accounting.Trial.grade) NyeStack.Accounting.Trial.puzzles) 6 ∧ Eq.{1} (NyeStack.Accounting.charge NyeStack.Accounting.Attempt.cents NyeStack.Accounting.Trial.puzzles) 20",
+      "engine": {},
       "kind": "theorem",
       "module": "Accounting",
       "shape": "a069b4959f2e6aa85bb1c9835f3b0ed61aaa17f03fcb3d6a19ef1ec91f089af2",
@@ -46,30 +32,17 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "NyeStack.Accounting.denominators : ∀ (g : NyeStack.Accounting.Grade) {plan : List.{0} NyeStack.Accounting.Case} {rs : List.{0} NyeStack.Accounting.Log}, Eq.{1} (NyeStack.Accounting.bound plan rs) true → And (LE.le.{0} (List.countP.{0} (NyeStack.Accounting.selected g) rs) (List.countP.{0} (NyeStack.Accounting.solved g) rs)) (And (LE.le.{0} (List.countP.{0} (NyeStack.Accounting.solved g) rs) (List.length.{0} plan)) (∀ (x : NyeStack.Accounting.Log), Membership.mem.{0, 0} rs x → ∀ (y : NyeStack.Accounting.Log), Membership.mem.{0, 0} rs y → Eq.{1} (NyeStack.Accounting.Log.key x) (NyeStack.Accounting.Log.key y) → Eq.{1} x y))",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "display": "NyeStack.Accounting.denominators : ∀ (g : NyeStack.Accounting.Grade) {plan : List.{0} NyeStack.Accounting.Case} {rs : List.{0} NyeStack.Accounting.Log}, Eq.{1} (NyeStack.Accounting.bound plan rs) true → LE.le.{0} (List.countP.{0} (NyeStack.Accounting.selected g) rs) (List.countP.{0} (NyeStack.Accounting.solved g) rs) ∧ LE.le.{0} (List.countP.{0} (NyeStack.Accounting.solved g) rs) (List.length.{0} plan) ∧ ∀ (x : NyeStack.Accounting.Log), Membership.mem.{0, 0} rs x → ∀ (y : NyeStack.Accounting.Log), Membership.mem.{0, 0} rs y → Eq.{1} x.key y.key → Eq.{1} x y",
+      "engine": {},
       "kind": "theorem",
       "module": "Accounting",
       "shape": "6f422325009bb77819dd984a4d5a591ad028f60f7f779d7b5014143995e6774a",
       "type_sha256": "be23c5da4e9ada22b3217125762e57c9d2fb4f5309512549154ae25a81160dc0"
     },
     "NyeStack.Accounting.eligible": {
-      "axioms": [
-        "propext"
-      ],
+      "axioms": [],
       "display": "NyeStack.Accounting.eligible : NyeStack.Accounting.Grade → List.{0} NyeStack.Accounting.Case → List.{0} NyeStack.Accounting.Log → Bool",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "propext"
-        ]
-      },
+      "engine": {},
       "kind": "definition",
       "module": "Accounting",
       "shape": "a3d8f7b121d6549dfd8a5b5b49c9641fa3d2a6e1885fb7e49cf8a2b9898f6cde",
@@ -79,7 +52,7 @@
       "axioms": [
         "propext"
       ],
-      "display": "NyeStack.Accounting.everyAttempt : ∀ (cost : NyeStack.Accounting.Attempt → Nat) (r : NyeStack.Accounting.Log) (rs : List.{0} NyeStack.Accounting.Log), Eq.{1} (NyeStack.Accounting.charge cost (List.cons.{0} r rs)) (HAdd.hAdd.{0, 0, 0} (List.sum.{0} (List.map.{0, 0} cost (NyeStack.Accounting.Log.attempts r))) (NyeStack.Accounting.charge cost rs))",
+      "display": "NyeStack.Accounting.everyAttempt : ∀ (cost : NyeStack.Accounting.Attempt → Nat) (r : NyeStack.Accounting.Log) (rs : List.{0} NyeStack.Accounting.Log), Eq.{1} (NyeStack.Accounting.charge cost (List.cons.{0} r rs)) (HAdd.hAdd.{0, 0, 0} (List.sum.{0} (List.map.{0, 0} cost r.attempts)) (NyeStack.Accounting.charge cost rs))",
       "engine": {},
       "kind": "theorem",
       "module": "Accounting",
@@ -90,31 +63,20 @@
       "axioms": [
         "propext"
       ],
-      "display": "@NyeStack.Accounting.exactSelection : ∀ {g : NyeStack.Accounting.Grade} {r : NyeStack.Accounting.Log}, Eq.{1} (NyeStack.Accounting.selected g r) true → Exists.{1} fun i => Exists.{1} fun a => And (Eq.{1} (NyeStack.Accounting.Log.selection r) (some.{0} i)) (And (Eq.{1} (getElem?.{0, 0, 0} (NyeStack.Accounting.Log.attempts r) i) (some.{0} a)) (And (Eq.{1} (Option.isSome.{0} (NyeStack.Accounting.Attempt.result a)) true) (Eq.{1} (g (NyeStack.Accounting.Log.key r) a) (some.{0} true))))",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "propext"
-        ]
-      },
+      "display": "@NyeStack.Accounting.exactSelection : ∀ {g : NyeStack.Accounting.Grade} {r : NyeStack.Accounting.Log}, Eq.{1} (NyeStack.Accounting.selected g r) true → Exists.{1} fun i => Exists.{1} fun a => Eq.{1} r.selection (some.{0} i) ∧ Eq.{1} (List.head?.{0} (List.drop.{0} i r.attempts)) (some.{0} a) ∧ Eq.{1} (Option.isSome.{0} a.result) true ∧ Eq.{1} (g r.key a) (some.{0} true)",
+      "engine": {},
       "kind": "theorem",
       "module": "Accounting",
-      "shape": "4f985632f4d9a793e676b2f65f21991ec8b553b3f45dae503239ee229cff1ccb",
-      "type_sha256": "a04ea2c03aeb62d344dc9870fd3a9a55c66b3ba522874f46eb68a7605ae71124"
+      "shape": "6d21438802e1ecd94defa4c4196bf071c7063804a156c4b0eb8b155f9d5144ab",
+      "type_sha256": "6db02568468792d57e143a0af7f9c824da79618e4b3dbeb2a64e2477750b2986"
     },
     "NyeStack.Accounting.held": {
       "axioms": [
         "Quot.sound",
         "propext"
       ],
-      "display": "@NyeStack.Accounting.held : ∀ {g : NyeStack.Accounting.Grade} {rs : List.{0} NyeStack.Accounting.Log} {r : NyeStack.Accounting.Log} {a : NyeStack.Accounting.Attempt}, Membership.mem.{0, 0} rs r → Membership.mem.{0, 0} (NyeStack.Accounting.Log.attempts r) a → Eq.{1} (NyeStack.Accounting.critical g (NyeStack.Accounting.Log.key r) a) true → ∀ (plan : List.{0} NyeStack.Accounting.Case), Eq.{1} (NyeStack.Accounting.eligible g plan rs) false",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "display": "@NyeStack.Accounting.held : ∀ {g : NyeStack.Accounting.Grade} {rs : List.{0} NyeStack.Accounting.Log} {r : NyeStack.Accounting.Log} {a : NyeStack.Accounting.Attempt}, Membership.mem.{0, 0} rs r → Membership.mem.{0, 0} r.attempts a → Eq.{1} (NyeStack.Accounting.critical g r.key a) true → ∀ (plan : List.{0} NyeStack.Accounting.Case), Eq.{1} (NyeStack.Accounting.eligible g plan rs) false",
+      "engine": {},
       "kind": "theorem",
       "module": "Accounting",
       "shape": "dac32aa018ecf3e361d93bd4b9ea58066f4ba62068f989354891d970365d63b3",
@@ -122,33 +84,19 @@
     },
     "NyeStack.Accounting.retryAdded": {
       "axioms": [
-        "Quot.sound",
         "propext"
       ],
-      "display": "NyeStack.Accounting.retryAdded : ∀ (cost : NyeStack.Accounting.Attempt → Nat) (r : NyeStack.Accounting.Log) (a : NyeStack.Accounting.Attempt) (rs : List.{0} NyeStack.Accounting.Log), Eq.{1} (NyeStack.Accounting.charge cost (List.cons.{0} { key := NyeStack.Accounting.Log.key r, attempts := HAppend.hAppend.{0, 0, 0} (NyeStack.Accounting.Log.attempts r) (List.cons.{0} a List.nil.{0}), selection := NyeStack.Accounting.Log.selection r } rs)) (HAdd.hAdd.{0, 0, 0} (NyeStack.Accounting.charge cost (List.cons.{0} r rs)) (cost a))",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "display": "NyeStack.Accounting.retryAdded : ∀ (cost : NyeStack.Accounting.Attempt → Nat) (r : NyeStack.Accounting.Log) (a : NyeStack.Accounting.Attempt) (rs : List.{0} NyeStack.Accounting.Log), Eq.{1} (NyeStack.Accounting.charge cost (List.cons.{0} { key := r.key, attempts := HAppend.hAppend.{0, 0, 0} r.attempts (List.cons.{0} a List.nil.{0}), selection := r.selection } rs)) (HAdd.hAdd.{0, 0, 0} (NyeStack.Accounting.charge cost (List.cons.{0} r rs)) (cost a))",
+      "engine": {},
       "kind": "theorem",
       "module": "Accounting",
       "shape": "7e2cb4a36de4d597203ffefd59f3dc1d27c471a22d8582f5b68024fb71fc6572",
       "type_sha256": "70b4f736de79e7ad764547c56e7954d2f3acefdbc82da321a00d49f664dd44b8"
     },
     "NyeStack.Accounting.selected": {
-      "axioms": [
-        "propext"
-      ],
+      "axioms": [],
       "display": "NyeStack.Accounting.selected : NyeStack.Accounting.Grade → NyeStack.Accounting.Log → Bool",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "propext"
-        ]
-      },
+      "engine": {},
       "kind": "definition",
       "module": "Accounting",
       "shape": "655e415e1ad6361f5def3708be5ba2a67eadcb36bf6dbcd5d877ed03e8c2cf9e",
@@ -169,7 +117,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "NyeStack.AdapterCases.populated : And (Eq.{1} (List.length.{0} NyeStack.AdapterCases.casesToCheck) 392) (∀ (xs : List.{0} Nat), Membership.mem.{0, 0} NyeStack.AdapterCases.casesToCheck xs → And (LE.le.{0} 1 (List.length.{0} xs)) (LE.le.{0} (List.length.{0} xs) 5))",
+      "display": "NyeStack.AdapterCases.populated : Eq.{1} (List.length.{0} NyeStack.AdapterCases.casesToCheck) 392 ∧ ∀ (xs : List.{0} Nat), Membership.mem.{0, 0} NyeStack.AdapterCases.casesToCheck xs → LE.le.{0} 1 (List.length.{0} xs) ∧ LE.le.{0} (List.length.{0} xs) 5",
       "engine": {},
       "kind": "theorem",
       "module": "AdapterCases",
@@ -187,7 +135,7 @@
     },
     "NyeStack.Assurance.blocked": {
       "axioms": [],
-      "display": "NyeStack.Assurance.blocked : ∀ (r : NyeStack.Assurance.Law) (i : NyeStack.Rule.Slot.{0, 0, 0} r), Not (NyeStack.Rule.need.{0, 0, 0} r i) → Not (∀ (j : NyeStack.Rule.Slot.{0, 0, 0} r), NyeStack.Rule.need.{0, 0, 0} r j)",
+      "display": "NyeStack.Assurance.blocked : ∀ (r : NyeStack.Assurance.Law) (i : NyeStack.Rule.Slot.{0, 0, 0} r), ¬NyeStack.Rule.need.{0, 0, 0} r i → ¬∀ (j : NyeStack.Rule.Slot.{0, 0, 0} r), NyeStack.Rule.need.{0, 0, 0} r j",
       "engine": {},
       "kind": "theorem",
       "module": "LawPorts",
@@ -205,7 +153,7 @@
     },
     "NyeStack.Assurance.needs": {
       "axioms": [],
-      "display": "@NyeStack.Assurance.needs.{u_1, u_2, u_3} : ∀ {S : NyeStack.Spec.{u_1, u_2}} (c : NyeStack.Spec.Checker.{u_1, u_2, u_3} S) (x : NyeStack.Spec.Input.{u_1, u_2} S) (y : NyeStack.Spec.Out.{u_1, u_2} S x) (a : NyeStack.Spec.Checker.Witness.{u_1, u_2, u_3} c x y), Iff (∀ (i : NyeStack.Rule.Slot.{0, 0, 0} (NyeStack.Assurance.validation.{u_1, u_2, u_3} c x y a)), NyeStack.Rule.need.{0, 0, 0} (NyeStack.Assurance.validation.{u_1, u_2, u_3} c x y a) i) (And (NyeStack.Spec.pre.{u_1, u_2} S x) (Eq.{1} (NyeStack.Spec.Checker.test.{u_1, u_2, u_3} c x y a) true))",
+      "display": "@NyeStack.Assurance.needs.{u_1, u_2, u_3} : ∀ {S : NyeStack.Spec.{u_1, u_2}} (c : NyeStack.Spec.Checker.{u_1, u_2, u_3} S) (x : NyeStack.Spec.Input.{u_1, u_2} S) (y : NyeStack.Spec.Out.{u_1, u_2} S x) (a : NyeStack.Spec.Checker.Witness.{u_1, u_2, u_3} c x y), (∀ (i : NyeStack.Rule.Slot.{0, 0, 0} (NyeStack.Assurance.validation.{u_1, u_2, u_3} c x y a)), NyeStack.Rule.need.{0, 0, 0} (NyeStack.Assurance.validation.{u_1, u_2, u_3} c x y a) i) ↔ NyeStack.Spec.pre.{u_1, u_2} S x ∧ Eq.{1} (NyeStack.Spec.Checker.test.{u_1, u_2, u_3} c x y a) true",
       "engine": {},
       "kind": "theorem",
       "module": "LawPorts",
@@ -262,7 +210,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "NyeStack.Bounds.Parabola.tight : And (Eq.{1} (NyeStack.Bounds.Cover.check.{0, 0} (NyeStack.Bounds.supports.{0} 0 (1 / 5)) NyeStack.Bounds.Parabola.halves) false) (Eq.{1} (NyeStack.Bounds.Parabola.area (1 / 2)) (1 / 4))",
+      "display": "NyeStack.Bounds.Parabola.tight : Eq.{1} (NyeStack.Bounds.Cover.check.{0, 0} (NyeStack.Bounds.supports.{0} 0 (1 / 5)) NyeStack.Bounds.Parabola.halves) false ∧ Eq.{1} (NyeStack.Bounds.Parabola.area (1 / 2)) (1 / 4)",
       "engine": {},
       "kind": "theorem",
       "module": "Enclosures",
@@ -283,22 +231,13 @@
       "type_sha256": "af5c291321ad06e5dbe06317348b76ff1e2e89eed490a70d8f87b73534d7aeb3"
     },
     "NyeStack.Bounds.rounding": {
-      "axioms": [
-        "Quot.sound",
-        "propext"
-      ],
-      "display": "NyeStack.Bounds.rounding : And (Eq.{1} (NyeStack.Bounds.verdict.{0} 499 500 500) NyeStack.Bounds.Decision.refine) (And (Eq.{1} (NyeStack.Bounds.verdict.{0} 499 499 500) NyeStack.Bounds.Decision.reject) (Eq.{1} (NyeStack.Bounds.verdict.{0} 500 500 500) NyeStack.Bounds.Decision.accept))",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "axioms": [],
+      "display": "NyeStack.Bounds.rounding : Eq.{1} (NyeStack.Bounds.verdict.{0} 499 500 500) NyeStack.Bounds.Decision.refine ∧ Eq.{1} (NyeStack.Bounds.verdict.{0} 499 499 500) NyeStack.Bounds.Decision.reject ∧ Eq.{1} (NyeStack.Bounds.verdict.{0} 500 500 500) NyeStack.Bounds.Decision.accept",
+      "engine": {},
       "kind": "theorem",
       "module": "Enclosures",
-      "shape": "96f39cde9401f8bb787dea55ab656c91e0dcf6501d0f68612fe039e278c21a10",
-      "type_sha256": "0f451179c303f48954f0461b89ab68cba6405e8596a9786469fe58657e3cb237"
+      "shape": "200e04763c576c4461387427516773bc6adc897dc180d8ca08a02a6443f0d3bc",
+      "type_sha256": "a21fe0b8748444acb0db9e3490c102bbb8b716f56882e87db997542a5d3d5158"
     },
     "NyeStack.Bounds.supports": {
       "axioms": [],
@@ -311,7 +250,7 @@
     },
     "NyeStack.Bounds.threshold": {
       "axioms": [],
-      "display": "@NyeStack.Bounds.threshold.{u_1} : ∀ {R : Type u_1} [inst : LE.{u_1} R] [Std.IsLinearOrder.{u_1} R] [inst_2 : DecidableLE.{u_1} R] {lo hi x : R}, LE.le.{u_1} lo x → LE.le.{u_1} x hi → ∀ (t : R), And (Eq.{1} (NyeStack.Bounds.verdict.{u_1} lo hi t) NyeStack.Bounds.Decision.accept → LE.le.{u_1} t x) (Eq.{1} (NyeStack.Bounds.verdict.{u_1} lo hi t) NyeStack.Bounds.Decision.reject → Not (LE.le.{u_1} t x))",
+      "display": "@NyeStack.Bounds.threshold.{u_1} : ∀ {R : Type u_1} [inst : LE.{u_1} R] [Std.IsLinearOrder.{u_1} R] [inst_2 : DecidableLE.{u_1} R] {lo hi x : R}, LE.le.{u_1} lo x → LE.le.{u_1} x hi → ∀ (t : R), (Eq.{1} (NyeStack.Bounds.verdict.{u_1} lo hi t) NyeStack.Bounds.Decision.accept → LE.le.{u_1} t x) ∧ (Eq.{1} (NyeStack.Bounds.verdict.{u_1} lo hi t) NyeStack.Bounds.Decision.reject → ¬LE.le.{u_1} t x)",
       "engine": {},
       "kind": "theorem",
       "module": "Enclosures",
@@ -342,17 +281,10 @@
     },
     "NyeStack.CNF.Resolution.checker": {
       "axioms": [
-        "Quot.sound",
         "propext"
       ],
       "display": "NyeStack.CNF.Resolution.checker : NyeStack.Spec.Checker.{0, 0, 0} NyeStack.CNF.Resolution.refutation",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "engine": {},
       "kind": "definition",
       "module": "Resolution",
       "shape": "9e97b500cf5c94e34e7de337d0ca6d388b2b953d958806edd445e7d7c143dbdc",
@@ -360,17 +292,10 @@
     },
     "NyeStack.CNF.Resolution.contradiction": {
       "axioms": [
-        "Quot.sound",
         "propext"
       ],
       "display": "NyeStack.CNF.Resolution.contradiction : NyeStack.CNF.Unsat NyeStack.CNF.Triangle.formula",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "engine": {},
       "kind": "theorem",
       "module": "Resolution",
       "shape": "32a5fe82706df057c85c483fd1b43033de32840061b680afbf8bb1e4e26e4964",
@@ -381,14 +306,8 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "NyeStack.CNF.Resolution.independentSet : ∀ (x : NyeStack.CNF.Triangle.Choice), Not (NyeStack.CNF.Triangle.legal x)",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "display": "NyeStack.CNF.Resolution.independentSet : ∀ (x : NyeStack.CNF.Triangle.Choice), ¬NyeStack.CNF.Triangle.legal x",
+      "engine": {},
       "kind": "theorem",
       "module": "Resolution",
       "shape": "81a01e3c9d05aaff94ef58f2a8a6ca4b54bf93c13e2058625bd5921303fe2a3e",
@@ -396,36 +315,21 @@
     },
     "NyeStack.CNF.Resolution.replay": {
       "axioms": [
-        "Quot.sound",
         "propext"
       ],
       "display": "NyeStack.CNF.Resolution.replay : NyeStack.CNF.Formula → List.{0} NyeStack.CNF.Resolution.Step → Bool",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "shape": "cc7361c1d852d4a917c90bca79b8cecbb8a2025abb006c24669b800201b72811"
-      },
+      "engine": {},
       "kind": "definition",
       "module": "Resolution",
-      "shape": "a8a62faf6c4058adba3750b89b3691226491a547fc8171292840c6eb0788e28d",
+      "shape": "cc7361c1d852d4a917c90bca79b8cecbb8a2025abb006c24669b800201b72811",
       "type_sha256": "e8c0d847c5af3af6050051ca1f1ce50d4acc7c4ee36c8ed6a404b13355f51664"
     },
     "NyeStack.CNF.Resolution.sound": {
       "axioms": [
-        "Quot.sound",
         "propext"
       ],
       "display": "@NyeStack.CNF.Resolution.sound : ∀ {f : NyeStack.CNF.Formula} {steps : List.{0} NyeStack.CNF.Resolution.Step}, Eq.{1} (NyeStack.CNF.Resolution.replay f steps) true → NyeStack.CNF.Unsat f",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "engine": {},
       "kind": "theorem",
       "module": "Resolution",
       "shape": "1d54cf0ec6ce8e75fc072de9c1daf5102ce7ca63945ef8383a6aca0676433315",
@@ -433,17 +337,10 @@
     },
     "NyeStack.CNF.Resolution.wrongInput": {
       "axioms": [
-        "Quot.sound",
         "propext"
       ],
-      "display": "NyeStack.CNF.Resolution.wrongInput : And (Eq.{1} (NyeStack.CNF.Resolution.replay NyeStack.CNF.Triangle.relaxed NyeStack.CNF.Resolution.five) false) (And (Eq.{1} (NyeStack.CNF.Resolution.replay NyeStack.CNF.Triangle.formula (List.take.{0} 4 NyeStack.CNF.Resolution.five)) false) (Eq.{1} (NyeStack.CNF.Resolution.replay NyeStack.CNF.Triangle.formula (List.cons.{0} { left := 1, right := 7, pivot := NyeStack.CNF.Triangle.pos 2 } List.nil.{0})) false))",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "display": "NyeStack.CNF.Resolution.wrongInput : Eq.{1} (NyeStack.CNF.Resolution.replay NyeStack.CNF.Triangle.relaxed NyeStack.CNF.Resolution.five) false ∧ Eq.{1} (NyeStack.CNF.Resolution.replay NyeStack.CNF.Triangle.formula (List.take.{0} 4 NyeStack.CNF.Resolution.five)) false ∧ Eq.{1} (NyeStack.CNF.Resolution.replay NyeStack.CNF.Triangle.formula (List.cons.{0} { left := 1, right := 7, pivot := NyeStack.CNF.Triangle.pos 2 } List.nil.{0})) false",
+      "engine": {},
       "kind": "theorem",
       "module": "Resolution",
       "shape": "ad061fc253eb099a217b1a1048f5560ec4ef25018b6505e9262d5429c55633e2",
@@ -451,7 +348,7 @@
     },
     "NyeStack.CNF.exclude": {
       "axioms": [],
-      "display": "@NyeStack.CNF.exclude : ∀ {X : Type} {f : NyeStack.CNF.Formula} (legal : X → Prop) (encode : X → NyeStack.CNF.Assignment), (∀ (x : X), legal x → NyeStack.CNF.satisfies (encode x) f) → NyeStack.CNF.Unsat f → ∀ (x : X), Not (legal x)",
+      "display": "@NyeStack.CNF.exclude : ∀ {X : Type} {f : NyeStack.CNF.Formula} (legal : X → Prop) (encode : X → NyeStack.CNF.Assignment), (∀ (x : X), legal x → NyeStack.CNF.satisfies (encode x) f) → NyeStack.CNF.Unsat f → ∀ (x : X), ¬legal x",
       "engine": {},
       "kind": "theorem",
       "module": "BooleanProblem",
@@ -464,7 +361,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "NyeStack.Calibration.discrete : ∀ (a b : Nat), Eq.{1} (HAdd.hAdd.{0, 0, 0} a b) 6 → Survey.Compatible a b → And (NyeStack.Linear.feasible.{0} NyeStack.Calibration.matrix NyeStack.Calibration.rhs (NyeStack.Linear.Examples.two ↑a ↑b)) (And (LE.le.{0} 3 (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) (NyeStack.Linear.Examples.two ↑a ↑b))) (LE.le.{0} (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) (NyeStack.Linear.Examples.two ↑a ↑b)) 4))",
+      "display": "NyeStack.Calibration.discrete : ∀ (a b : Nat), Eq.{1} (HAdd.hAdd.{0, 0, 0} a b) 6 → Survey.Compatible a b → NyeStack.Linear.feasible.{0} NyeStack.Calibration.matrix NyeStack.Calibration.rhs (NyeStack.Linear.Examples.two ↑a ↑b) ∧ LE.le.{0} 3 (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) (NyeStack.Linear.Examples.two ↑a ↑b)) ∧ LE.le.{0} (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) (NyeStack.Linear.Examples.two ↑a ↑b)) 4",
       "engine": {},
       "kind": "theorem",
       "module": "ModelBridges",
@@ -477,7 +374,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "NyeStack.Calibration.interval : ∀ (x : NyeStack.Linear.Vec.{0} Rat 2), NyeStack.Linear.feasible.{0} NyeStack.Calibration.matrix NyeStack.Calibration.rhs x → And (LE.le.{0} 3 (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) x)) (LE.le.{0} (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) x) 4)",
+      "display": "NyeStack.Calibration.interval : ∀ (x : NyeStack.Linear.Vec.{0} Rat 2), NyeStack.Linear.feasible.{0} NyeStack.Calibration.matrix NyeStack.Calibration.rhs x → LE.le.{0} 3 (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) x) ∧ LE.le.{0} (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) x) 4",
       "engine": {},
       "kind": "theorem",
       "module": "ModelBridges",
@@ -490,7 +387,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "NyeStack.Calibration.strictRelaxation : And (NyeStack.Linear.feasible.{0} NyeStack.Calibration.matrix NyeStack.Calibration.rhs (NyeStack.Linear.Examples.two (7 / 2) (5 / 2))) (And (Ne.{1} (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) (NyeStack.Linear.Examples.two (7 / 2) (5 / 2))) 3) (Ne.{1} (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) (NyeStack.Linear.Examples.two (7 / 2) (5 / 2))) 4))",
+      "display": "NyeStack.Calibration.strictRelaxation : NyeStack.Linear.feasible.{0} NyeStack.Calibration.matrix NyeStack.Calibration.rhs (NyeStack.Linear.Examples.two (7 / 2) (5 / 2)) ∧ Ne.{1} (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) (NyeStack.Linear.Examples.two (7 / 2) (5 / 2))) 3 ∧ Ne.{1} (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) (NyeStack.Linear.Examples.two (7 / 2) (5 / 2))) 4",
       "engine": {},
       "kind": "theorem",
       "module": "ModelBridges",
@@ -502,14 +399,8 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "@NyeStack.ColorCodes.count : ∀ {n : Nat} (xs : List.{0} (NyeStack.ColorCodes.Code n)) (bitTest : NyeStack.ColorCodes.Code n → Bool) (colorTest : NyeStack.ColorCodes.Coloring n → Bool), (∀ (b : NyeStack.ColorCodes.Code n), Iff (Eq.{1} (bitTest b) true) (NyeStack.ColorCodes.mono b)) → (∀ (c : NyeStack.ColorCodes.Coloring n), Iff (Eq.{1} (colorTest c) true) (Triangle (NyeStack.ColorCodes.table c))) → Eq.{1} (List.countP.{0} colorTest (List.map.{0, 0} NyeStack.ColorCodes.decode xs)) (List.countP.{0} bitTest xs)",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "display": "@NyeStack.ColorCodes.count : ∀ {n : Nat} (xs : List.{0} (NyeStack.ColorCodes.Code n)) (bitTest : NyeStack.ColorCodes.Code n → Bool) (colorTest : NyeStack.ColorCodes.Coloring n → Bool), (∀ (b : NyeStack.ColorCodes.Code n), Eq.{1} (bitTest b) true ↔ NyeStack.ColorCodes.mono b) → (∀ (c : NyeStack.ColorCodes.Coloring n), Eq.{1} (colorTest c) true ↔ Triangle (NyeStack.ColorCodes.table c)) → Eq.{1} (List.countP.{0} colorTest (List.map.{0, 0} NyeStack.ColorCodes.decode xs)) (List.countP.{0} bitTest xs)",
+      "engine": {},
       "kind": "theorem",
       "module": "ColorCodes",
       "shape": "08429b68526fe682c7fdd2d014db7af7023969e0b9fadfe4889c15f13cd8cbc3",
@@ -517,17 +408,10 @@
     },
     "NyeStack.ColorCodes.decode": {
       "axioms": [
-        "Quot.sound",
         "propext"
       ],
       "display": "@NyeStack.ColorCodes.decode : {n : Nat} → NyeStack.ColorCodes.Code n → NyeStack.ColorCodes.Coloring n",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "engine": {},
       "kind": "definition",
       "module": "ColorCodes",
       "shape": "627a902c0167973a5dea5f31189f914bbf29281e274ca224366e952d333d9b70",
@@ -535,17 +419,10 @@
     },
     "NyeStack.ColorCodes.encode": {
       "axioms": [
-        "Quot.sound",
         "propext"
       ],
       "display": "@NyeStack.ColorCodes.encode : {n : Nat} → NyeStack.ColorCodes.Coloring n → NyeStack.ColorCodes.Code n",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "engine": {},
       "kind": "definition",
       "module": "ColorCodes",
       "shape": "78fcc6d1880036cc758793f217d876979fb77c9cce9e58116061447dc06aaa71",
@@ -553,17 +430,10 @@
     },
     "NyeStack.ColorCodes.extraBit": {
       "axioms": [
-        "Quot.sound",
         "propext"
       ],
-      "display": "@NyeStack.ColorCodes.extraBit : ∀ {n : Nat} (b : NyeStack.ColorCodes.Code n), And (Ne.{1} (Prod.mk.{0, 0} b false) (Prod.mk.{0, 0} b true)) (Eq.{1} (NyeStack.ColorCodes.decode (Prod.fst.{0, 0} (Prod.mk.{0, 0} b false))) (NyeStack.ColorCodes.decode (Prod.fst.{0, 0} (Prod.mk.{0, 0} b true))))",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "display": "@NyeStack.ColorCodes.extraBit : ∀ {n : Nat} (b : NyeStack.ColorCodes.Code n), Ne.{1} (Prod.mk.{0, 0} b false) (Prod.mk.{0, 0} b true) ∧ Eq.{1} (NyeStack.ColorCodes.decode (Prod.fst.{0, 0} (Prod.mk.{0, 0} b false))) (NyeStack.ColorCodes.decode (Prod.fst.{0, 0} (Prod.mk.{0, 0} b true)))",
+      "engine": {},
       "kind": "theorem",
       "module": "ColorCodes",
       "shape": "7abb978140f20631b8200072854669c6a48b5a6620d6254b308dc28eae936e81",
@@ -574,14 +444,8 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "@NyeStack.ColorCodes.once : ∀ {n : Nat} (c : NyeStack.ColorCodes.Coloring n), Exists.{1} fun b => And (Eq.{1} (NyeStack.ColorCodes.decode b) c) (∀ (d : NyeStack.ColorCodes.Code n), Eq.{1} (NyeStack.ColorCodes.decode d) c → Eq.{1} d b)",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "display": "@NyeStack.ColorCodes.once : ∀ {n : Nat} (c : NyeStack.ColorCodes.Coloring n), Exists.{1} fun b => Eq.{1} (NyeStack.ColorCodes.decode b) c ∧ ∀ (d : NyeStack.ColorCodes.Code n), Eq.{1} (NyeStack.ColorCodes.decode d) c → Eq.{1} d b",
+      "engine": {},
       "kind": "theorem",
       "module": "ColorCodes",
       "shape": "3410d57d6fd19b7d11fd04d04510af59f086086b4421679a526ab43b1310e3c9",
@@ -589,17 +453,10 @@
     },
     "NyeStack.ColorCodes.six": {
       "axioms": [
-        "Quot.sound",
         "propext"
       ],
       "display": "NyeStack.ColorCodes.six : ∀ (b : NyeStack.ColorCodes.Code 6), NyeStack.ColorCodes.mono b",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "engine": {},
       "kind": "theorem",
       "module": "ColorCodes",
       "shape": "807740565f9887c25e19f047cd19799eaa22a6a92b448c2a86bb0bdc9846a1da",
@@ -607,17 +464,10 @@
     },
     "NyeStack.ColorCodes.strict": {
       "axioms": [
-        "Quot.sound",
         "propext"
       ],
-      "display": "@NyeStack.ColorCodes.strict : ∀ {n : Nat} (b : NyeStack.ColorCodes.Code n), Iff (NyeStack.ColorCodes.mono b) (Triangle (NyeStack.ColorCodes.table (NyeStack.ColorCodes.decode b)))",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "display": "@NyeStack.ColorCodes.strict : ∀ {n : Nat} (b : NyeStack.ColorCodes.Code n), NyeStack.ColorCodes.mono b ↔ Triangle (NyeStack.ColorCodes.table (NyeStack.ColorCodes.decode b))",
+      "engine": {},
       "kind": "theorem",
       "module": "ColorCodes",
       "shape": "35b4c60f3105bf5552cd76380cf4a7133854cc9168924e974b6e0671b049535b",
@@ -636,7 +486,7 @@
       "axioms": [
         "propext"
       ],
-      "display": "@NyeStack.Contribution.joint_iff.{u_1, u_2, u_3, u_4} : ∀ {I : Type u_1} {P : I → Type u_2} {Q : I → Type u_3} {R : I → Type u_4} [inst : DecidableEq.{u_1 + 1} I] (goal : I) (assemble : P goal → Q goal → R goal) (left : NyeStack.Contribution.{u_1, u_2} P) (right : NyeStack.Contribution.{u_1, u_3} Q), Iff (Eq.{1} (Option.isSome.{u_4} (NyeStack.Contribution.tryJoin.{u_1, u_2, u_3, u_4} goal assemble left right)) true) (And (Eq.{u_1 + 1} (NyeStack.Contribution.index.{u_1, u_2} left) goal) (Eq.{u_1 + 1} (NyeStack.Contribution.index.{u_1, u_3} right) goal))",
+      "display": "@NyeStack.Contribution.joint_iff.{u_1, u_2, u_3, u_4} : ∀ {I : Type u_1} {P : I → Type u_2} {Q : I → Type u_3} {R : I → Type u_4} [inst : DecidableEq.{u_1 + 1} I] (goal : I) (assemble : P goal → Q goal → R goal) (left : NyeStack.Contribution.{u_1, u_2} P) (right : NyeStack.Contribution.{u_1, u_3} Q), Eq.{1} (Option.isSome.{u_4} (NyeStack.Contribution.tryJoin.{u_1, u_2, u_3, u_4} goal assemble left right)) true ↔ Eq.{u_1 + 1} (NyeStack.Contribution.index.{u_1, u_2} left) goal ∧ Eq.{u_1 + 1} (NyeStack.Contribution.index.{u_1, u_3} right) goal",
       "engine": {},
       "kind": "theorem",
       "module": "Obligations",
@@ -645,7 +495,7 @@
     },
     "NyeStack.Contribution.mismatched": {
       "axioms": [],
-      "display": "NyeStack.Contribution.mismatched : And (Eq.{1} (Option.isSome.{0} (NyeStack.Contribution.pair NyeStack.Contribution.sample)) true) (And (Eq.{1} (Option.isSome.{0} (NyeStack.Contribution.pair { specimen := 5, unit := 1, revision := 1 })) false) (And (Eq.{1} (Option.isSome.{0} (NyeStack.Contribution.pair { specimen := 6, unit := 0, revision := 1 })) false) (Eq.{1} (Option.isSome.{0} (NyeStack.Contribution.pair { specimen := 5, unit := 0, revision := 2 })) false)))",
+      "display": "NyeStack.Contribution.mismatched : Eq.{1} (Option.isSome.{0} (NyeStack.Contribution.pair NyeStack.Contribution.sample)) true ∧ Eq.{1} (Option.isSome.{0} (NyeStack.Contribution.pair { specimen := 5, unit := 1, revision := 1 })) false ∧ Eq.{1} (Option.isSome.{0} (NyeStack.Contribution.pair { specimen := 6, unit := 0, revision := 1 })) false ∧ Eq.{1} (Option.isSome.{0} (NyeStack.Contribution.pair { specimen := 5, unit := 0, revision := 2 })) false",
       "engine": {},
       "kind": "theorem",
       "module": "Obligations",
@@ -684,16 +534,9 @@
       "type_sha256": "cc0b3cdec6583a30ccf7608bdcd8884f6f4963873d979923138a456b308d8f6d"
     },
     "NyeStack.Cube.Trial.controls": {
-      "axioms": [
-        "propext"
-      ],
-      "display": "NyeStack.Cube.Trial.controls : And (Eq.{1} (NyeStack.Cube.check NyeStack.Cube.Trial.evaluate List.nil.{0} 3 NyeStack.Cube.Trial.duplicate) false) (And (Eq.{1} (NyeStack.Cube.check NyeStack.Cube.Trial.evaluate List.nil.{0} 3 (NyeStack.Cube.Report.leaf List.nil.{0} 0)) true) (And (Eq.{1} (NyeStack.Cube.check (fun b => List.headD.{0} b false) List.nil.{0} 3 (NyeStack.Cube.Report.branch (NyeStack.Cube.Report.leaf (List.cons.{0} false List.nil.{0}) 4) (NyeStack.Cube.Report.leaf (List.cons.{0} true List.nil.{0}) 0))) false) (Eq.{1} (NyeStack.Cube.check (fun b => List.headD.{0} b false) List.nil.{0} 3 (NyeStack.Cube.Report.branch (NyeStack.Cube.Report.leaf (List.cons.{0} false List.nil.{0}) 0) (NyeStack.Cube.Report.leaf (List.cons.{0} true List.nil.{0}) 4))) true)))",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "propext"
-        ]
-      },
+      "axioms": [],
+      "display": "NyeStack.Cube.Trial.controls : Eq.{1} (NyeStack.Cube.check NyeStack.Cube.Trial.evaluate List.nil.{0} 3 NyeStack.Cube.Trial.duplicate) false ∧ Eq.{1} (NyeStack.Cube.check NyeStack.Cube.Trial.evaluate List.nil.{0} 3 (NyeStack.Cube.Report.leaf List.nil.{0} 0)) true ∧ Eq.{1} (NyeStack.Cube.check (fun b => List.headD.{0} b false) List.nil.{0} 3 ((NyeStack.Cube.Report.leaf (List.cons.{0} false List.nil.{0}) 4).branch (NyeStack.Cube.Report.leaf (List.cons.{0} true List.nil.{0}) 0))) false ∧ Eq.{1} (NyeStack.Cube.check (fun b => List.headD.{0} b false) List.nil.{0} 3 ((NyeStack.Cube.Report.leaf (List.cons.{0} false List.nil.{0}) 0).branch (NyeStack.Cube.Report.leaf (List.cons.{0} true List.nil.{0}) 4))) true",
+      "engine": {},
       "kind": "theorem",
       "module": "PrefixCover",
       "shape": "66f2525048042798036435ed863157534d8fcb6bb4b5a1aee83a31c3b85ae08f",
@@ -705,7 +548,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "NyeStack.Cube.Trial.independentSet : ∀ (x : NyeStack.CNF.Triangle.Choice), Not (NyeStack.CNF.Triangle.legal x)",
+      "display": "NyeStack.Cube.Trial.independentSet : ∀ (x : NyeStack.CNF.Triangle.Choice), ¬NyeStack.CNF.Triangle.legal x",
       "engine": {},
       "kind": "theorem",
       "module": "PrefixCover",
@@ -715,12 +558,10 @@
     "NyeStack.Cube.check": {
       "axioms": [],
       "display": "NyeStack.Cube.check : (NyeStack.Cube.Bits → Bool) → NyeStack.Cube.Bits → Nat → NyeStack.Cube.Report → Bool",
-      "engine": {
-        "shape": "5abd153d4944d3a49cbcd5a0e118f60052f0765b1be50120e399d60acd936ee0"
-      },
+      "engine": {},
       "kind": "definition",
       "module": "PrefixCover",
-      "shape": "2f4ce56dd895580264315c84239de65e6e60d3e9e372bebedb6ebe9cfbda707a",
+      "shape": "5abd153d4944d3a49cbcd5a0e118f60052f0765b1be50120e399d60acd936ee0",
       "type_sha256": "67e27e01a6f054ff89ebb0d4ce5402eb734df213bfef33a8a176d0237e69670e"
     },
     "NyeStack.Cube.checker": {
@@ -742,7 +583,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "@NyeStack.Cube.exactlyOnce : ∀ {test : NyeStack.Cube.Bits → Bool} {n : Nat} {r : NyeStack.Cube.Report}, Eq.{1} (NyeStack.Cube.check test List.nil.{0} n r) true → And (List.Nodup.{0} (NyeStack.Cube.Report.assigned r n)) (And (∀ (x : NyeStack.Cube.Bits), Iff (Membership.mem.{0, 0} (NyeStack.Cube.Report.assigned r n) x) (Eq.{1} (List.length.{0} x) n)) (Eq.{1} (NyeStack.Cube.Report.total r) (List.countP.{0} test (NyeStack.Cube.words n))))",
+      "display": "@NyeStack.Cube.exactlyOnce : ∀ {test : NyeStack.Cube.Bits → Bool} {n : Nat} {r : NyeStack.Cube.Report}, Eq.{1} (NyeStack.Cube.check test List.nil.{0} n r) true → List.Nodup.{0} (r.assigned n) ∧ (∀ (x : NyeStack.Cube.Bits), Membership.mem.{0, 0} (r.assigned n) x ↔ Eq.{1} (List.length.{0} x) n) ∧ Eq.{1} r.total (List.countP.{0} test (NyeStack.Cube.words n))",
       "engine": {},
       "kind": "theorem",
       "module": "PrefixCover",
@@ -754,7 +595,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "NyeStack.Cube.partition : ∀ (test : NyeStack.Cube.Bits → Bool) (p : NyeStack.Cube.Bits) (n : Nat) (r : NyeStack.Cube.Report), Eq.{1} (NyeStack.Cube.check test p n r) true → And (Eq.{1} (NyeStack.Cube.Report.assigned r n) (NyeStack.Cube.cell p n)) (Eq.{1} (NyeStack.Cube.Report.total r) (List.countP.{0} test (NyeStack.Cube.cell p n)))",
+      "display": "NyeStack.Cube.partition : ∀ (test : NyeStack.Cube.Bits → Bool) (p : NyeStack.Cube.Bits) (n : Nat) (r : NyeStack.Cube.Report), Eq.{1} (NyeStack.Cube.check test p n r) true → Eq.{1} (r.assigned n) (NyeStack.Cube.cell p n) ∧ Eq.{1} r.total (List.countP.{0} test (NyeStack.Cube.cell p n))",
       "engine": {},
       "kind": "theorem",
       "module": "PrefixCover",
@@ -767,7 +608,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "NyeStack.Dirichlet.Trial.attained : And (Eq.{1} (NyeStack.Dirichlet.Trial.errorAt.{0} (1 / 2)) (1 / 40)) (Not (NyeStack.Dirichlet.within.{0} (1 / 41) (NyeStack.Dirichlet.Trial.errorAt.{0} (1 / 2))))",
+      "display": "NyeStack.Dirichlet.Trial.attained : Eq.{1} (NyeStack.Dirichlet.Trial.errorAt.{0} (1 / 2)) (1 / 40) ∧ ¬NyeStack.Dirichlet.within.{0} (1 / 41) (NyeStack.Dirichlet.Trial.errorAt.{0} (1 / 2))",
       "engine": {},
       "kind": "theorem",
       "module": "Dirichlet",
@@ -780,7 +621,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "NyeStack.Dirichlet.Trial.boundary : And (NyeStack.Dirichlet.expansion.{0} 0 1 (fun x => 1) (fun x => 0) fun x => 0) (Not (NyeStack.Dirichlet.within.{0} (NyeStack.Dirichlet.allowance.{0} 0 1 0 0) 1))",
+      "display": "NyeStack.Dirichlet.Trial.boundary : (NyeStack.Dirichlet.expansion.{0} 0 1 (fun x => 1) (fun x => 0) fun x => 0) ∧ ¬NyeStack.Dirichlet.within.{0} (NyeStack.Dirichlet.allowance.{0} 0 1 0 0) 1",
       "engine": {},
       "kind": "theorem",
       "module": "Dirichlet",
@@ -873,14 +714,8 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "@NyeStack.Hitting.Model.exactCeiling.{u_1} : ∀ {X : Type u_1} {d : Nat} (M : NyeStack.Hitting.Model.{u_1} X d) (n : Nat) (x : X) (p q : Nat), Iff (Eq.{1} (NyeStack.Hitting.Model.ceiling.{u_1} M n x p q) true) (And (LT.lt.{0} 0 q) (∀ (policy : NyeStack.Hitting.Model.Policy.{u_1} M), LE.le.{0} (HMul.hMul.{0, 0, 0} (NyeStack.Hitting.Model.score.{u_1} M policy n List.nil.{u_1} x) q) (HMul.hMul.{0, 0, 0} p (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} d 1) n))))",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "display": "@NyeStack.Hitting.Model.exactCeiling.{u_1} : ∀ {X : Type u_1} {d : Nat} (M : NyeStack.Hitting.Model.{u_1} X d) (n : Nat) (x : X) (p q : Nat), Eq.{1} (NyeStack.Hitting.Model.ceiling.{u_1} M n x p q) true ↔ LT.lt.{0} 0 q ∧ ∀ (policy : NyeStack.Hitting.Model.Policy.{u_1} M), LE.le.{0} (HMul.hMul.{0, 0, 0} (NyeStack.Hitting.Model.score.{u_1} M policy n List.nil.{u_1} x) q) (HMul.hMul.{0, 0, 0} p (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} d 1) n))",
+      "engine": {},
       "kind": "theorem",
       "module": "ReachValue",
       "shape": "fca277ea8c44e55794af2088d304dfbed6b6d48a2dd8d05c7f81da624713e604",
@@ -891,14 +726,8 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "@NyeStack.Hitting.Model.maximum.{u_1} : ∀ {X : Type u_1} {d : Nat} (M : NyeStack.Hitting.Model.{u_1} X d) (n : Nat) (x : X), And (LT.lt.{0} 0 (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} d 1) n)) (And (LE.le.{0} (NyeStack.Hitting.Model.value.{u_1} M n x) (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} d 1) n)) (And (Eq.{1} (NyeStack.Hitting.Model.score.{u_1} M (NyeStack.Hitting.Model.greedy.{u_1} M) n List.nil.{u_1} x) (NyeStack.Hitting.Model.value.{u_1} M n x)) (∀ (π : NyeStack.Hitting.Model.Policy.{u_1} M), LE.le.{0} (NyeStack.Hitting.Model.score.{u_1} M π n List.nil.{u_1} x) (NyeStack.Hitting.Model.value.{u_1} M n x))))",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "display": "@NyeStack.Hitting.Model.maximum.{u_1} : ∀ {X : Type u_1} {d : Nat} (M : NyeStack.Hitting.Model.{u_1} X d) (n : Nat) (x : X), LT.lt.{0} 0 (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} d 1) n) ∧ LE.le.{0} (NyeStack.Hitting.Model.value.{u_1} M n x) (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} d 1) n) ∧ Eq.{1} (NyeStack.Hitting.Model.score.{u_1} M (NyeStack.Hitting.Model.greedy.{u_1} M) n List.nil.{u_1} x) (NyeStack.Hitting.Model.value.{u_1} M n x) ∧ ∀ (π : NyeStack.Hitting.Model.Policy.{u_1} M), LE.le.{0} (NyeStack.Hitting.Model.score.{u_1} M π n List.nil.{u_1} x) (NyeStack.Hitting.Model.value.{u_1} M n x)",
+      "engine": {},
       "kind": "theorem",
       "module": "ReachValue",
       "shape": "ec904f2d12f973441226977f612acf1b885b265452b9ea6968872b41b96fc2eb",
@@ -910,13 +739,7 @@
         "propext"
       ],
       "display": "@NyeStack.Hitting.Model.solve.{u_1} : {X : Type u_1} → {d : Nat} → (M : NyeStack.Hitting.Model.{u_1} X d) → NyeStack.Spec.Method.{u_1, u_1} (NyeStack.Hitting.Model.problem.{u_1} M)",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "engine": {},
       "kind": "definition",
       "module": "ReachValue",
       "shape": "357eb096ef2551d3ba8ff4a4ab9a30f7082fb48d9396d9de37c95f42b1492595",
@@ -924,36 +747,21 @@
     },
     "NyeStack.Hitting.Model.value": {
       "axioms": [
-        "Quot.sound",
         "propext"
       ],
       "display": "@NyeStack.Hitting.Model.value.{u_1} : {X : Type u_1} → {d : Nat} → NyeStack.Hitting.Model.{u_1} X d → Nat → X → Nat",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "shape": "c6caec73797cb407891e516c3468eef262092cf7adf94e7e60416099d79f1d25"
-      },
+      "engine": {},
       "kind": "definition",
       "module": "ReachValue",
-      "shape": "6bdd3b55e70e3ca36eae9e37bbec85bcbe2ef570eb1c83c6965812c621f182f0",
+      "shape": "c6caec73797cb407891e516c3468eef262092cf7adf94e7e60416099d79f1d25",
       "type_sha256": "fe7186571c2074e7a059ac6b9b25ec9f701d7e11de86ec20245fbb7fa73bd8aa"
     },
     "NyeStack.Hitting.Trial.horizons": {
       "axioms": [
-        "Quot.sound",
         "propext"
       ],
-      "display": "NyeStack.Hitting.Trial.horizons : And (Eq.{1} (NyeStack.Hitting.Model.value.{0} NyeStack.Hitting.Trial.chain 0 2) 1) (And (Eq.{1} (NyeStack.Hitting.Model.value.{0} NyeStack.Hitting.Trial.chain 1 0) 1) (And (Eq.{1} (NyeStack.Hitting.Model.value.{0} NyeStack.Hitting.Trial.chain 2 0) 12) (And (Eq.{1} (↑(NyeStack.Hitting.Model.greedy.{0} NyeStack.Hitting.Trial.chain 1 List.nil.{0} 0)) 0) (And (Eq.{1} (↑(NyeStack.Hitting.Model.greedy.{0} NyeStack.Hitting.Trial.chain 2 List.nil.{0} 0)) 1) (And (Eq.{1} (NyeStack.Hitting.Model.ceiling.{0} NyeStack.Hitting.Trial.chain 2 0 3 4) true) (And (Eq.{1} (NyeStack.Hitting.Model.ceiling.{0} NyeStack.Hitting.Trial.chain 2 0 2 4) false) (Eq.{1} (NyeStack.Hitting.Model.ceiling.{0} NyeStack.Hitting.Trial.chain 2 0 2 0) false)))))))",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "display": "NyeStack.Hitting.Trial.horizons : Eq.{1} (NyeStack.Hitting.Model.value.{0} NyeStack.Hitting.Trial.chain 0 2) 1 ∧ Eq.{1} (NyeStack.Hitting.Model.value.{0} NyeStack.Hitting.Trial.chain 1 0) 1 ∧ Eq.{1} (NyeStack.Hitting.Model.value.{0} NyeStack.Hitting.Trial.chain 2 0) 12 ∧ Eq.{1} (↑(NyeStack.Hitting.Model.greedy.{0} NyeStack.Hitting.Trial.chain 1 List.nil.{0} 0)) 0 ∧ Eq.{1} (↑(NyeStack.Hitting.Model.greedy.{0} NyeStack.Hitting.Trial.chain 2 List.nil.{0} 0)) 1 ∧ Eq.{1} (NyeStack.Hitting.Model.ceiling.{0} NyeStack.Hitting.Trial.chain 2 0 3 4) true ∧ Eq.{1} (NyeStack.Hitting.Model.ceiling.{0} NyeStack.Hitting.Trial.chain 2 0 2 4) false ∧ Eq.{1} (NyeStack.Hitting.Model.ceiling.{0} NyeStack.Hitting.Trial.chain 2 0 2 0) false",
+      "engine": {},
       "kind": "theorem",
       "module": "ReachValue",
       "shape": "6553fef95962b5fbd847b3b654ac2fc193ef2654082e7c7233d335536b226843",
@@ -963,14 +771,8 @@
       "axioms": [
         "propext"
       ],
-      "display": "NyeStack.Hitting.Trial.recovery : And (Eq.{1} (NyeStack.Hitting.Model.hits.{0} NyeStack.Hitting.Trial.chain (fun x x_1 x_2 => 0) 2 List.nil.{0} 0 (Prod.mk.{0, 0} 0 (Prod.mk.{0, 0} 0 Unit.unit))) true) (Eq.{1} (NyeStack.Hitting.Model.target.{0} NyeStack.Hitting.Trial.chain (NyeStack.Hitting.Model.next.{0} NyeStack.Hitting.Trial.chain (NyeStack.Hitting.Model.next.{0} NyeStack.Hitting.Trial.chain 0 0 0) 0 0)) false)",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "display": "NyeStack.Hitting.Trial.recovery : Eq.{1} (NyeStack.Hitting.Model.hits.{0} NyeStack.Hitting.Trial.chain (fun x x_1 x_2 => 0) 2 List.nil.{0} 0 (Prod.mk.{0, 0} 0 (Prod.mk.{0, 0} 0 ()))) true ∧ Eq.{1} (NyeStack.Hitting.Model.target.{0} NyeStack.Hitting.Trial.chain (NyeStack.Hitting.Model.next.{0} NyeStack.Hitting.Trial.chain (NyeStack.Hitting.Model.next.{0} NyeStack.Hitting.Trial.chain 0 0 0) 0 0)) false",
+      "engine": {},
       "kind": "theorem",
       "module": "ReachValue",
       "shape": "159da09babd88aceed423a07ce6e5d1134564df22337a4df302048d8f089326d",
@@ -1002,7 +804,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "NyeStack.Inventory.exactCheck : ∀ (retry : Bool) (a b : NyeStack.Inventory.Batch), Iff (Eq.{1} (NyeStack.Inventory.check retry a b) true) (NyeStack.Inventory.agrees retry a b)",
+      "display": "NyeStack.Inventory.exactCheck : ∀ (retry : Bool) (a b : NyeStack.Inventory.Batch), Eq.{1} (NyeStack.Inventory.check retry a b) true ↔ NyeStack.Inventory.agrees retry a b",
       "engine": {},
       "kind": "theorem",
       "module": "Inventory",
@@ -1015,7 +817,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "@NyeStack.Inventory.identical : ∀ {retry : Bool} {a b : NyeStack.Inventory.Batch}, Eq.{1} (NyeStack.Inventory.check retry a b) true → ∀ {x y : NyeStack.Inventory.Event}, Membership.mem.{0, 0} (NyeStack.Inventory.Batch.events b) x → Membership.mem.{0, 0} (NyeStack.Inventory.Batch.events b) y → Eq.{1} (NyeStack.Inventory.Event.key x) (NyeStack.Inventory.Event.key y) → Eq.{1} x y",
+      "display": "@NyeStack.Inventory.identical : ∀ {retry : Bool} {a b : NyeStack.Inventory.Batch}, Eq.{1} (NyeStack.Inventory.check retry a b) true → ∀ {x y : NyeStack.Inventory.Event}, Membership.mem.{0, 0} b.events x → Membership.mem.{0, 0} b.events y → Eq.{1} x.key y.key → Eq.{1} x y",
       "engine": {},
       "kind": "theorem",
       "module": "Inventory",
@@ -1024,7 +826,7 @@
     },
     "NyeStack.Inventory.missingDeletion": {
       "axioms": [],
-      "display": "NyeStack.Inventory.missingDeletion : And (Eq.{1} (NyeStack.Inventory.check true NyeStack.Inventory.before { snapshot := 9, events := List.cons.{0} NyeStack.Inventory.update (List.cons.{0} NyeStack.Inventory.update List.nil.{0}) }) false) (And (Eq.{1} (NyeStack.Inventory.check true NyeStack.Inventory.before { snapshot := 9, events := List.cons.{0} NyeStack.Inventory.update (List.cons.{0} (have __src := NyeStack.Inventory.deletion; { key := NyeStack.Inventory.Event.key __src, payload := some.{0} List.nil.{0} }) List.nil.{0}) }) false) (And (Eq.{1} (NyeStack.Inventory.check true NyeStack.Inventory.before { snapshot := 9, events := List.cons.{0} NyeStack.Inventory.update (List.cons.{0} NyeStack.Inventory.deletion (List.cons.{0} (have __src := NyeStack.Inventory.update; { key := NyeStack.Inventory.Event.key __src, payload := some.{0} (List.cons.{0} 1 List.nil.{0}) }) List.nil.{0})) }) false) (And (Eq.{1} (NyeStack.Inventory.check true NyeStack.Inventory.before { snapshot := 10, events := NyeStack.Inventory.Batch.events NyeStack.Inventory.before }) false) (Eq.{1} (NyeStack.Inventory.check true { snapshot := 9, events := List.cons.{0} NyeStack.Inventory.update (List.cons.{0} NyeStack.Inventory.update List.nil.{0}) } { snapshot := 9, events := List.cons.{0} NyeStack.Inventory.update List.nil.{0} }) false))))",
+      "display": "NyeStack.Inventory.missingDeletion : Eq.{1} (NyeStack.Inventory.check true NyeStack.Inventory.before { snapshot := 9, events := List.cons.{0} NyeStack.Inventory.update (List.cons.{0} NyeStack.Inventory.update List.nil.{0}) }) false ∧ Eq.{1} (NyeStack.Inventory.check true NyeStack.Inventory.before { snapshot := 9, events := List.cons.{0} NyeStack.Inventory.update (List.cons.{0} (have __src := NyeStack.Inventory.deletion; { key := __src.key, payload := some.{0} List.nil.{0} }) List.nil.{0}) }) false ∧ Eq.{1} (NyeStack.Inventory.check true NyeStack.Inventory.before { snapshot := 9, events := List.cons.{0} NyeStack.Inventory.update (List.cons.{0} NyeStack.Inventory.deletion (List.cons.{0} (have __src := NyeStack.Inventory.update; { key := __src.key, payload := some.{0} (List.cons.{0} 1 List.nil.{0}) }) List.nil.{0})) }) false ∧ Eq.{1} (NyeStack.Inventory.check true NyeStack.Inventory.before { snapshot := 10, events := NyeStack.Inventory.before.events }) false ∧ Eq.{1} (NyeStack.Inventory.check true { snapshot := 9, events := List.cons.{0} NyeStack.Inventory.update (List.cons.{0} NyeStack.Inventory.update List.nil.{0}) } { snapshot := 9, events := List.cons.{0} NyeStack.Inventory.update List.nil.{0} }) false",
       "engine": {},
       "kind": "theorem",
       "module": "Inventory",
@@ -1033,7 +835,7 @@
     },
     "NyeStack.Inventory.retryPolicy": {
       "axioms": [],
-      "display": "NyeStack.Inventory.retryPolicy : And (Eq.{1} (NyeStack.Inventory.check true NyeStack.Inventory.before { snapshot := 9, events := List.cons.{0} NyeStack.Inventory.deletion (List.cons.{0} NyeStack.Inventory.update (List.cons.{0} NyeStack.Inventory.update List.nil.{0})) }) true) (And (Eq.{1} (NyeStack.Inventory.check false NyeStack.Inventory.before { snapshot := 9, events := List.cons.{0} NyeStack.Inventory.deletion (List.cons.{0} NyeStack.Inventory.update (List.cons.{0} NyeStack.Inventory.update List.nil.{0})) }) false) (And (Eq.{1} (NyeStack.Inventory.check false NyeStack.Inventory.before { snapshot := 9, events := List.cons.{0} NyeStack.Inventory.deletion (List.cons.{0} NyeStack.Inventory.update List.nil.{0}) }) true) (Eq.{1} (NyeStack.Inventory.check true { snapshot := 9, events := List.nil.{0} } { snapshot := 9, events := List.nil.{0} }) true)))",
+      "display": "NyeStack.Inventory.retryPolicy : Eq.{1} (NyeStack.Inventory.check true NyeStack.Inventory.before { snapshot := 9, events := List.cons.{0} NyeStack.Inventory.deletion (List.cons.{0} NyeStack.Inventory.update (List.cons.{0} NyeStack.Inventory.update List.nil.{0})) }) true ∧ Eq.{1} (NyeStack.Inventory.check false NyeStack.Inventory.before { snapshot := 9, events := List.cons.{0} NyeStack.Inventory.deletion (List.cons.{0} NyeStack.Inventory.update (List.cons.{0} NyeStack.Inventory.update List.nil.{0})) }) false ∧ Eq.{1} (NyeStack.Inventory.check false NyeStack.Inventory.before { snapshot := 9, events := List.cons.{0} NyeStack.Inventory.deletion (List.cons.{0} NyeStack.Inventory.update List.nil.{0}) }) true ∧ Eq.{1} (NyeStack.Inventory.check true { snapshot := 9, events := List.nil.{0} } { snapshot := 9, events := List.nil.{0} }) true",
       "engine": {},
       "kind": "theorem",
       "module": "Inventory",
@@ -1044,7 +846,7 @@
       "axioms": [
         "propext"
       ],
-      "display": "@NyeStack.Kernel.Recipe.mem_keys.{u_1, u_2} : ∀ {K : NyeStack.Kernel.{u_1, u_2}} (p : NyeStack.Kernel.Recipe.{u_1, u_2} K) (k : NyeStack.Kernel.Key), Iff (Membership.mem.{0, 0} (NyeStack.Kernel.Recipe.keys.{u_1, u_2} p) k) (NyeStack.Kernel.Recipe.reads.{u_1, u_2} p k)",
+      "display": "@NyeStack.Kernel.Recipe.mem_keys.{u_1, u_2} : ∀ {K : NyeStack.Kernel.{u_1, u_2}} (p : NyeStack.Kernel.Recipe.{u_1, u_2} K) (k : NyeStack.Kernel.Key), Membership.mem.{0, 0} (NyeStack.Kernel.Recipe.keys.{u_1, u_2} p) k ↔ NyeStack.Kernel.Recipe.reads.{u_1, u_2} p k",
       "engine": {},
       "kind": "theorem",
       "module": "CheckedUse",
@@ -1052,16 +854,9 @@
       "type_sha256": "b1be3f870fbb582f9760357cf87db863e8ee6d52dc1626d472853a584e651832"
     },
     "NyeStack.Kernel.Use.accept": {
-      "axioms": [
-        "propext"
-      ],
+      "axioms": [],
       "display": "@NyeStack.Kernel.Use.accept.{u_1, u_2} : {K : NyeStack.Kernel.{u_1, u_2}} → {g : NyeStack.Kernel.Ctx.{u_1, u_2} K} → (q : NyeStack.Kernel.Request.{u_1, u_2} K g) → NyeStack.Kernel.Recipe.{u_1, u_2} K → Option.{u_2} (NyeStack.Kernel.Use.{u_1, u_2} q)",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "propext"
-        ]
-      },
+      "engine": {},
       "kind": "definition",
       "module": "CheckedUse",
       "shape": "38d40b8930dfdb1f26050848a45a3b22f06f8a86cc6a5376d90ac1b275cb1392",
@@ -1081,7 +876,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "@NyeStack.Kernel.Use.current_iff.{u_1, u_2} : ∀ {K : NyeStack.Kernel.{u_1, u_2}} {g : NyeStack.Kernel.Ctx.{u_1, u_2} K} {q : NyeStack.Kernel.Request.{u_1, u_2} K g} [inst : DecidableEq.{u_2 + 1} (NyeStack.Kernel.Tm.{u_1, u_2} K)] (u : NyeStack.Kernel.Use.{u_1, u_2} q) (b : NyeStack.Kernel.Request.{u_1, u_2} K g), Iff (Eq.{1} (NyeStack.Kernel.Use.current.{u_1, u_2} u b) true) (And (Eq.{u_2 + 1} (NyeStack.Kernel.Request.target.{u_1, u_2} q) (NyeStack.Kernel.Request.target.{u_1, u_2} b)) (∀ (k : NyeStack.Kernel.Key), NyeStack.Kernel.Recipe.reads.{u_1, u_2} (NyeStack.Kernel.Use.code.{u_1, u_2} u) k → Eq.{u_2 + 1} (NyeStack.Kernel.Request.view.{u_1, u_2} q k) (NyeStack.Kernel.Request.view.{u_1, u_2} b k)))",
+      "display": "@NyeStack.Kernel.Use.current_iff.{u_1, u_2} : ∀ {K : NyeStack.Kernel.{u_1, u_2}} {g : NyeStack.Kernel.Ctx.{u_1, u_2} K} {q : NyeStack.Kernel.Request.{u_1, u_2} K g} [inst : DecidableEq.{u_2 + 1} (NyeStack.Kernel.Tm.{u_1, u_2} K)] (u : NyeStack.Kernel.Use.{u_1, u_2} q) (b : NyeStack.Kernel.Request.{u_1, u_2} K g), Eq.{1} (NyeStack.Kernel.Use.current.{u_1, u_2} u b) true ↔ Eq.{u_2 + 1} (NyeStack.Kernel.Request.target.{u_1, u_2} q) (NyeStack.Kernel.Request.target.{u_1, u_2} b) ∧ ∀ (k : NyeStack.Kernel.Key), NyeStack.Kernel.Recipe.reads.{u_1, u_2} (NyeStack.Kernel.Use.code.{u_1, u_2} u) k → Eq.{u_2 + 1} (NyeStack.Kernel.Request.view.{u_1, u_2} q k) (NyeStack.Kernel.Request.view.{u_1, u_2} b k)",
       "engine": {},
       "kind": "theorem",
       "module": "CheckedUse",
@@ -1093,12 +888,7 @@
         "propext"
       ],
       "display": "@NyeStack.Kernel.Use.faithful.{u_1, u_2} : ∀ {K : NyeStack.Kernel.{u_1, u_2}} {g : NyeStack.Kernel.Ctx.{u_1, u_2} K} {q : NyeStack.Kernel.Request.{u_1, u_2} K g} (u : NyeStack.Kernel.Use.{u_1, u_2} q), Eq.{u_2 + 1} (NyeStack.Kernel.Recipe.replay.{u_1, u_2} (NyeStack.Kernel.Request.view.{u_1, u_2} q) (NyeStack.Kernel.Use.code.{u_1, u_2} u) (NyeStack.Kernel.Request.target.{u_1, u_2} q)) (some.{u_2} (Subtype.val.{u_2 + 1} (NyeStack.Kernel.Use.answer.{u_1, u_2} u)))",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "propext"
-        ]
-      },
+      "engine": {},
       "kind": "theorem",
       "module": "CheckedUse",
       "shape": "ef30bab3c58c3f750cf7b37b2ba33a63671d1f9220c92869ee63f6dc08ce8012",
@@ -1122,29 +912,16 @@
         "propext"
       ],
       "display": "@NyeStack.Kernel.Use.reuse.{u_1, u_2} : {K : NyeStack.Kernel.{u_1, u_2}} → {g : NyeStack.Kernel.Ctx.{u_1, u_2} K} → {q b : NyeStack.Kernel.Request.{u_1, u_2} K g} → [inst : DecidableEq.{u_2 + 1} (NyeStack.Kernel.Tm.{u_1, u_2} K)] → (u : NyeStack.Kernel.Use.{u_1, u_2} q) → Eq.{1} (NyeStack.Kernel.Use.current.{u_1, u_2} u b) true → NyeStack.Kernel.Use.{u_1, u_2} b",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "engine": {},
       "kind": "definition",
       "module": "CheckedUse",
       "shape": "12c1c3acb01f177baf74c14043eefe07dc73f12a72191df1a3e468b27b5f1220",
       "type_sha256": "10949602474c8802275ed1073eda0eef75d13a01e2f9cc482fb002b2a6ff7df8"
     },
     "NyeStack.Kernel.Use.search": {
-      "axioms": [
-        "propext"
-      ],
+      "axioms": [],
       "display": "@NyeStack.Kernel.Use.search.{u_1, u_2} : {K : NyeStack.Kernel.{u_1, u_2}} → {g : NyeStack.Kernel.Ctx.{u_1, u_2} K} → (q : NyeStack.Kernel.Request.{u_1, u_2} K g) → Nat → List.{u_2} (NyeStack.Kernel.Recipe.{u_1, u_2} K) → NyeStack.Kernel.Use.Response.{u_1, u_2} q",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "propext"
-        ]
-      },
+      "engine": {},
       "kind": "definition",
       "module": "CheckedUse",
       "shape": "8a212ab087c76642d5d2fb1e3b52d66aba1162acecd47db9876a8ced71d476ce",
@@ -1154,13 +931,8 @@
       "axioms": [
         "propext"
       ],
-      "display": "@NyeStack.Kernel.Use.success.{u_1, u_2} : ∀ {K : NyeStack.Kernel.{u_1, u_2}} {g : NyeStack.Kernel.Ctx.{u_1, u_2} K} (q : NyeStack.Kernel.Request.{u_1, u_2} K g) (p : NyeStack.Kernel.Recipe.{u_1, u_2} K), Iff (Eq.{1} (Option.isSome.{u_2} (NyeStack.Kernel.Use.accept.{u_1, u_2} q p)) true) (Exists.{u_2 + 1} fun t => NyeStack.Kernel.Recipe.Derives.{u_1, u_2} (NyeStack.Kernel.Request.view.{u_1, u_2} q) p (NyeStack.Kernel.Request.target.{u_1, u_2} q) t)",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "propext"
-        ]
-      },
+      "display": "@NyeStack.Kernel.Use.success.{u_1, u_2} : ∀ {K : NyeStack.Kernel.{u_1, u_2}} {g : NyeStack.Kernel.Ctx.{u_1, u_2} K} (q : NyeStack.Kernel.Request.{u_1, u_2} K g) (p : NyeStack.Kernel.Recipe.{u_1, u_2} K), Eq.{1} (Option.isSome.{u_2} (NyeStack.Kernel.Use.accept.{u_1, u_2} q p)) true ↔ Exists.{u_2 + 1} fun t => NyeStack.Kernel.Recipe.Derives.{u_1, u_2} (NyeStack.Kernel.Request.view.{u_1, u_2} q) p (NyeStack.Kernel.Request.target.{u_1, u_2} q) t",
+      "engine": {},
       "kind": "theorem",
       "module": "CheckedUse",
       "shape": "890d7128f015074bc526f2f7bf9b32d8e9afb92cfad9e71cd9960ad7b03fa5ea",
@@ -1171,7 +943,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "@NyeStack.Kernel.Use.surviving.{u_1, u_2} : ∀ {K : NyeStack.Kernel.{u_1, u_2}} {g : NyeStack.Kernel.Ctx.{u_1, u_2} K} {q b : NyeStack.Kernel.Request.{u_1, u_2} K g} [inst : DecidableEq.{u_2 + 1} (NyeStack.Kernel.Tm.{u_1, u_2} K)] {x y : NyeStack.Kernel.Use.{u_1, u_2} q}, NyeStack.Kernel.Use.Apart.{u_1, u_2} x y → Eq.{u_2 + 1} (NyeStack.Kernel.Request.target.{u_1, u_2} q) (NyeStack.Kernel.Request.target.{u_1, u_2} b) → (∀ (k : NyeStack.Kernel.Key), Not (NyeStack.Kernel.Recipe.reads.{u_1, u_2} (NyeStack.Kernel.Use.code.{u_1, u_2} x) k) → Eq.{u_2 + 1} (NyeStack.Kernel.Request.view.{u_1, u_2} q k) (NyeStack.Kernel.Request.view.{u_1, u_2} b k)) → Eq.{1} (NyeStack.Kernel.Use.current.{u_1, u_2} y b) true",
+      "display": "@NyeStack.Kernel.Use.surviving.{u_1, u_2} : ∀ {K : NyeStack.Kernel.{u_1, u_2}} {g : NyeStack.Kernel.Ctx.{u_1, u_2} K} {q b : NyeStack.Kernel.Request.{u_1, u_2} K g} [inst : DecidableEq.{u_2 + 1} (NyeStack.Kernel.Tm.{u_1, u_2} K)] {x y : NyeStack.Kernel.Use.{u_1, u_2} q}, NyeStack.Kernel.Use.Apart.{u_1, u_2} x y → Eq.{u_2 + 1} (NyeStack.Kernel.Request.target.{u_1, u_2} q) (NyeStack.Kernel.Request.target.{u_1, u_2} b) → (∀ (k : NyeStack.Kernel.Key), ¬NyeStack.Kernel.Recipe.reads.{u_1, u_2} (NyeStack.Kernel.Use.code.{u_1, u_2} x) k → Eq.{u_2 + 1} (NyeStack.Kernel.Request.view.{u_1, u_2} q k) (NyeStack.Kernel.Request.view.{u_1, u_2} b k)) → Eq.{1} (NyeStack.Kernel.Use.current.{u_1, u_2} y b) true",
       "engine": {},
       "kind": "theorem",
       "module": "CheckedUse",
@@ -1184,7 +956,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "NyeStack.Linear.Examples.basisAlone : And (∀ (i : Fin 2), Eq.{1} (NyeStack.Linear.total.{0} (NyeStack.Linear.affine.{0} NyeStack.Linear.Examples.drift (NyeStack.Linear.Examples.two 0 1) (NyeStack.Linear.basis.{0} Rat i))) 1) (Ne.{1} (NyeStack.Linear.total.{0} (NyeStack.Linear.affine.{0} NyeStack.Linear.Examples.drift (NyeStack.Linear.Examples.two 0 1) (NyeStack.Linear.Examples.two 0 0))) 0)",
+      "display": "NyeStack.Linear.Examples.basisAlone : (∀ (i : Fin 2), Eq.{1} (NyeStack.Linear.total.{0} (NyeStack.Linear.affine.{0} NyeStack.Linear.Examples.drift (NyeStack.Linear.Examples.two 0 1) (NyeStack.Linear.basis.{0} Rat i))) 1) ∧ Ne.{1} (NyeStack.Linear.total.{0} (NyeStack.Linear.affine.{0} NyeStack.Linear.Examples.drift (NyeStack.Linear.Examples.two 0 1) (NyeStack.Linear.Examples.two 0 0))) 0",
       "engine": {},
       "kind": "theorem",
       "module": "LinearBounds",
@@ -1210,7 +982,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "NyeStack.Linear.Examples.differentDomain : And (Not (∀ (i : Fin 3), Or (Eq.{1} (NyeStack.Linear.Examples.half i) 0) (Eq.{1} (NyeStack.Linear.Examples.half i) 1))) (Eq.{1} (NyeStack.Linear.verify.{0} NyeStack.Linear.Examples.cycleMatrix NyeStack.Linear.Examples.ones NyeStack.Linear.Examples.ones (3 / 2) NyeStack.Linear.Examples.half fun x => 1 / 4) false)",
+      "display": "NyeStack.Linear.Examples.differentDomain : (¬∀ (i : Fin 3), Eq.{1} (NyeStack.Linear.Examples.half i) 0 ∨ Eq.{1} (NyeStack.Linear.Examples.half i) 1) ∧ Eq.{1} (NyeStack.Linear.verify.{0} NyeStack.Linear.Examples.cycleMatrix NyeStack.Linear.Examples.ones NyeStack.Linear.Examples.ones (3 / 2) NyeStack.Linear.Examples.half fun x => 1 / 4) false",
       "engine": {},
       "kind": "theorem",
       "module": "LinearBounds",
@@ -1223,7 +995,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "NyeStack.Linear.Examples.inverse : And (Eq.{1} (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) (NyeStack.Linear.Extremes.lo.{0} NyeStack.Linear.Examples.endpoints)) 0) (And (Eq.{1} (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) (NyeStack.Linear.Extremes.hi.{0} NyeStack.Linear.Examples.endpoints)) 1) (And (Eq.{1} (NyeStack.Linear.total.{0} (NyeStack.Linear.Extremes.lo.{0} NyeStack.Linear.Examples.endpoints)) (NyeStack.Linear.total.{0} (NyeStack.Linear.Extremes.hi.{0} NyeStack.Linear.Examples.endpoints))) (∀ (x : NyeStack.Linear.Vec.{0} Rat 2), NyeStack.Linear.feasible.{0} NyeStack.Linear.Examples.strip NyeStack.Linear.Examples.limits x → And (LE.le.{0} 0 (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) x)) (LE.le.{0} (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) x) 1))))",
+      "display": "NyeStack.Linear.Examples.inverse : Eq.{1} (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) (NyeStack.Linear.Extremes.lo.{0} NyeStack.Linear.Examples.endpoints)) 0 ∧ Eq.{1} (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) (NyeStack.Linear.Extremes.hi.{0} NyeStack.Linear.Examples.endpoints)) 1 ∧ Eq.{1} (NyeStack.Linear.total.{0} (NyeStack.Linear.Extremes.lo.{0} NyeStack.Linear.Examples.endpoints)) (NyeStack.Linear.total.{0} (NyeStack.Linear.Extremes.hi.{0} NyeStack.Linear.Examples.endpoints)) ∧ ∀ (x : NyeStack.Linear.Vec.{0} Rat 2), NyeStack.Linear.feasible.{0} NyeStack.Linear.Examples.strip NyeStack.Linear.Examples.limits x → LE.le.{0} 0 (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) x) ∧ LE.le.{0} (NyeStack.Linear.dot.{0} (NyeStack.Linear.Examples.two 1 0) x) 1",
       "engine": {},
       "kind": "theorem",
       "module": "LinearBounds",
@@ -1236,7 +1008,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "NyeStack.Linear.Examples.supportCheck : And (Eq.{1} (NyeStack.Linear.supports.{0} NyeStack.Linear.Examples.strip NyeStack.Linear.Examples.limits (NyeStack.Linear.Examples.two 1 0) NyeStack.Linear.Examples.endpoints) true) (Eq.{1} (NyeStack.Linear.supports.{0} NyeStack.Linear.Examples.strip NyeStack.Linear.Examples.limits (NyeStack.Linear.Examples.two 1 1) NyeStack.Linear.Examples.endpoints) false)",
+      "display": "NyeStack.Linear.Examples.supportCheck : Eq.{1} (NyeStack.Linear.supports.{0} NyeStack.Linear.Examples.strip NyeStack.Linear.Examples.limits (NyeStack.Linear.Examples.two 1 0) NyeStack.Linear.Examples.endpoints) true ∧ Eq.{1} (NyeStack.Linear.supports.{0} NyeStack.Linear.Examples.strip NyeStack.Linear.Examples.limits (NyeStack.Linear.Examples.two 1 1) NyeStack.Linear.Examples.endpoints) false",
       "engine": {},
       "kind": "theorem",
       "module": "LinearBounds",
@@ -1297,7 +1069,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "@NyeStack.Linear.sharp.{u_1} : ∀ {R : Type u_1} {m n : Nat} [inst : Lean.Grind.CommRing.{u_1} R] [inst_1 : LE.{u_1} R] [inst_2 : LT.{u_1} R] [Std.LawfulOrderLT.{u_1} R] [inst_4 : Std.IsLinearOrder.{u_1} R] [Lean.Grind.OrderedRing.{u_1} R] [inst_6 : DecidableEq.{u_1 + 1} R] [inst_7 : DecidableLE.{u_1} R] {A : NyeStack.Linear.Matrix.{u_1} R m n} {b : NyeStack.Linear.Vec.{u_1} R m} {c : NyeStack.Linear.Vec.{u_1} R n} (p : NyeStack.Linear.Extremes.{u_1} R m n), Eq.{1} (NyeStack.Linear.supports.{u_1} A b c p) true → And (NyeStack.Linear.feasible.{u_1} A b (NyeStack.Linear.Extremes.lo.{u_1} p)) (And (NyeStack.Linear.feasible.{u_1} A b (NyeStack.Linear.Extremes.hi.{u_1} p)) (∀ (x : NyeStack.Linear.Vec.{u_1} R n), NyeStack.Linear.feasible.{u_1} A b x → And (LE.le.{u_1} (NyeStack.Linear.dot.{u_1} c (NyeStack.Linear.Extremes.lo.{u_1} p)) (NyeStack.Linear.dot.{u_1} c x)) (LE.le.{u_1} (NyeStack.Linear.dot.{u_1} c x) (NyeStack.Linear.dot.{u_1} c (NyeStack.Linear.Extremes.hi.{u_1} p)))))",
+      "display": "@NyeStack.Linear.sharp.{u_1} : ∀ {R : Type u_1} {m n : Nat} [inst : Lean.Grind.CommRing.{u_1} R] [inst_1 : LE.{u_1} R] [inst_2 : LT.{u_1} R] [Std.LawfulOrderLT.{u_1} R] [inst_4 : Std.IsLinearOrder.{u_1} R] [Lean.Grind.OrderedRing.{u_1} R] [inst_6 : DecidableEq.{u_1 + 1} R] [inst_7 : DecidableLE.{u_1} R] {A : NyeStack.Linear.Matrix.{u_1} R m n} {b : NyeStack.Linear.Vec.{u_1} R m} {c : NyeStack.Linear.Vec.{u_1} R n} (p : NyeStack.Linear.Extremes.{u_1} R m n), Eq.{1} (NyeStack.Linear.supports.{u_1} A b c p) true → NyeStack.Linear.feasible.{u_1} A b (NyeStack.Linear.Extremes.lo.{u_1} p) ∧ NyeStack.Linear.feasible.{u_1} A b (NyeStack.Linear.Extremes.hi.{u_1} p) ∧ ∀ (x : NyeStack.Linear.Vec.{u_1} R n), NyeStack.Linear.feasible.{u_1} A b x → LE.le.{u_1} (NyeStack.Linear.dot.{u_1} c (NyeStack.Linear.Extremes.lo.{u_1} p)) (NyeStack.Linear.dot.{u_1} c x) ∧ LE.le.{u_1} (NyeStack.Linear.dot.{u_1} c x) (NyeStack.Linear.dot.{u_1} c (NyeStack.Linear.Extremes.hi.{u_1} p))",
       "engine": {},
       "kind": "theorem",
       "module": "LinearBounds",
@@ -1340,12 +1112,7 @@
         "propext"
       ],
       "display": "NyeStack.Observatory.better : NyeStack.Observatory.Utility → NyeStack.Observatory.Profile → Nat → NyeStack.Cube.Bits → Bool",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "propext"
-        ]
-      },
+      "engine": {},
       "kind": "definition",
       "module": "FreshConsumer",
       "shape": "191ebb59588adf92680815c1448852955319cef58df14b4c01ceef8dd0a82013",
@@ -1357,7 +1124,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "NyeStack.Observatory.maxima : And (∀ (i : Bool) (a : NyeStack.Observatory.Move), LE.le.{0} (NyeStack.Observatory.gain NyeStack.Observatory.utility NyeStack.Observatory.rush i a) 1) (And (∀ (i : Bool), Eq.{1} (NyeStack.Observatory.gain NyeStack.Observatory.utility NyeStack.Observatory.rush i 3) 1) (And (∀ (i : Bool) (a : NyeStack.Observatory.Move), LE.le.{0} (NyeStack.Observatory.gain NyeStack.Observatory.utility NyeStack.Observatory.coordinate i a) 0) (And (∀ (i : Bool) (a : NyeStack.Observatory.Move), LE.le.{0} (NyeStack.Observatory.gain NyeStack.Observatory.utility NyeStack.Observatory.reserve i a) 1) (∀ (i : Bool), Eq.{1} (NyeStack.Observatory.gain NyeStack.Observatory.utility NyeStack.Observatory.reserve i 1) 1))))",
+      "display": "NyeStack.Observatory.maxima : (∀ (i : Bool) (a : NyeStack.Observatory.Move), LE.le.{0} (NyeStack.Observatory.gain NyeStack.Observatory.utility NyeStack.Observatory.rush i a) 1) ∧ (∀ (i : Bool), Eq.{1} (NyeStack.Observatory.gain NyeStack.Observatory.utility NyeStack.Observatory.rush i 3) 1) ∧ (∀ (i : Bool) (a : NyeStack.Observatory.Move), LE.le.{0} (NyeStack.Observatory.gain NyeStack.Observatory.utility NyeStack.Observatory.coordinate i a) 0) ∧ (∀ (i : Bool) (a : NyeStack.Observatory.Move), LE.le.{0} (NyeStack.Observatory.gain NyeStack.Observatory.utility NyeStack.Observatory.reserve i a) 1) ∧ ∀ (i : Bool), Eq.{1} (NyeStack.Observatory.gain NyeStack.Observatory.utility NyeStack.Observatory.reserve i 1) 1",
       "engine": {},
       "kind": "theorem",
       "module": "FreshConsumer",
@@ -1368,14 +1135,8 @@
       "axioms": [
         "propext"
       ],
-      "display": "NyeStack.Observatory.omittedExit : And (Eq.{1} (NyeStack.Cube.check NyeStack.Observatory.internalOnly List.nil.{0} 3 NyeStack.Observatory.audit) true) (And (Eq.{1} (NyeStack.Cube.check (NyeStack.Observatory.better NyeStack.Observatory.utility NyeStack.Observatory.rush 0) List.nil.{0} 3 NyeStack.Observatory.audit) false) (And (Eq.{1} (NyeStack.Cube.check (NyeStack.Observatory.better NyeStack.Observatory.utility NyeStack.Observatory.rush 0) List.nil.{0} 3 (NyeStack.Cube.Report.branch (NyeStack.Cube.Report.leaf (List.cons.{0} false List.nil.{0}) 1) (NyeStack.Cube.Report.leaf (List.cons.{0} true List.nil.{0}) 1))) true) (And (∀ (i : Bool) (a : NyeStack.Observatory.Move), Ne.{1} a 3 → Eq.{1} (NyeStack.Observatory.gain NyeStack.Observatory.utility NyeStack.Observatory.rush i a) 0) (∀ (i : Bool), LT.lt.{0} (NyeStack.Observatory.score NyeStack.Observatory.utility NyeStack.Observatory.rush i) (NyeStack.Observatory.score NyeStack.Observatory.utility (NyeStack.Observatory.replace NyeStack.Observatory.rush i 3) i)))))",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "display": "NyeStack.Observatory.omittedExit : Eq.{1} (NyeStack.Cube.check NyeStack.Observatory.internalOnly List.nil.{0} 3 NyeStack.Observatory.audit) true ∧ Eq.{1} (NyeStack.Cube.check (NyeStack.Observatory.better NyeStack.Observatory.utility NyeStack.Observatory.rush 0) List.nil.{0} 3 NyeStack.Observatory.audit) false ∧ Eq.{1} (NyeStack.Cube.check (NyeStack.Observatory.better NyeStack.Observatory.utility NyeStack.Observatory.rush 0) List.nil.{0} 3 ((NyeStack.Cube.Report.leaf (List.cons.{0} false List.nil.{0}) 1).branch (NyeStack.Cube.Report.leaf (List.cons.{0} true List.nil.{0}) 1))) true ∧ (∀ (i : Bool) (a : NyeStack.Observatory.Move), Ne.{1} a 3 → Eq.{1} (NyeStack.Observatory.gain NyeStack.Observatory.utility NyeStack.Observatory.rush i a) 0) ∧ ∀ (i : Bool), LT.lt.{0} (NyeStack.Observatory.score NyeStack.Observatory.utility NyeStack.Observatory.rush i) (NyeStack.Observatory.score NyeStack.Observatory.utility (NyeStack.Observatory.replace NyeStack.Observatory.rush i 3) i)",
+      "engine": {},
       "kind": "theorem",
       "module": "FreshConsumer",
       "shape": "5437ec09e9b648b7dfb67d2d05e429a12cd18e0d101f9dfab56569ff2f68d64d",
@@ -1385,7 +1146,7 @@
       "axioms": [
         "propext"
       ],
-      "display": "NyeStack.Observatory.separateObjective : And (∀ (a b : NyeStack.Observatory.Move), LE.le.{0} (NyeStack.Observatory.welfare (Prod.mk.{0, 0} a b)) (NyeStack.Observatory.welfare NyeStack.Observatory.reserve)) (And (Eq.{1} (NyeStack.Observatory.welfare NyeStack.Observatory.reserve) 10) (And (Eq.{1} (NyeStack.Observatory.welfare NyeStack.Observatory.coordinate) 8) (And (Eq.{1} (NyeStack.Observatory.welfare NyeStack.Observatory.rush) 2) (And (∀ (i : Bool), Eq.{1} (NyeStack.Observatory.score NyeStack.Observatory.utility (NyeStack.Observatory.replace NyeStack.Observatory.coordinate i 0) i) (NyeStack.Observatory.score NyeStack.Observatory.utility NyeStack.Observatory.coordinate i)) (And (∀ (i : Bool) (a : NyeStack.Observatory.Move), Ne.{1} a 3 → Eq.{1} (NyeStack.Observatory.gain NyeStack.Observatory.utility NyeStack.Observatory.coordinate i a) 0) (∀ (i : Bool), Eq.{1} (NyeStack.Observatory.gain NyeStack.Observatory.utility NyeStack.Observatory.reserve i 1) 1))))))",
+      "display": "NyeStack.Observatory.separateObjective : (∀ (a b : NyeStack.Observatory.Move), LE.le.{0} (NyeStack.Observatory.welfare (Prod.mk.{0, 0} a b)) (NyeStack.Observatory.welfare NyeStack.Observatory.reserve)) ∧ Eq.{1} (NyeStack.Observatory.welfare NyeStack.Observatory.reserve) 10 ∧ Eq.{1} (NyeStack.Observatory.welfare NyeStack.Observatory.coordinate) 8 ∧ Eq.{1} (NyeStack.Observatory.welfare NyeStack.Observatory.rush) 2 ∧ (∀ (i : Bool), Eq.{1} (NyeStack.Observatory.score NyeStack.Observatory.utility (NyeStack.Observatory.replace NyeStack.Observatory.coordinate i 0) i) (NyeStack.Observatory.score NyeStack.Observatory.utility NyeStack.Observatory.coordinate i)) ∧ (∀ (i : Bool) (a : NyeStack.Observatory.Move), Ne.{1} a 3 → Eq.{1} (NyeStack.Observatory.gain NyeStack.Observatory.utility NyeStack.Observatory.coordinate i a) 0) ∧ ∀ (i : Bool), Eq.{1} (NyeStack.Observatory.gain NyeStack.Observatory.utility NyeStack.Observatory.reserve i 1) 1",
       "engine": {},
       "kind": "theorem",
       "module": "FreshConsumer",
@@ -1411,7 +1172,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "@NyeStack.Observatory.upper : ∀ {u : NyeStack.Observatory.Utility} {x : NyeStack.Observatory.Profile} {limit : Nat} {r : NyeStack.Cube.Report}, Eq.{1} (NyeStack.Cube.check (NyeStack.Observatory.better u x limit) List.nil.{0} 3 r) true → Eq.{1} (NyeStack.Cube.Report.total r) 0 → ∀ (i : Bool) (a : NyeStack.Observatory.Move), LE.le.{0} (NyeStack.Observatory.gain u x i a) limit",
+      "display": "@NyeStack.Observatory.upper : ∀ {u : NyeStack.Observatory.Utility} {x : NyeStack.Observatory.Profile} {limit : Nat} {r : NyeStack.Cube.Report}, Eq.{1} (NyeStack.Cube.check (NyeStack.Observatory.better u x limit) List.nil.{0} 3 r) true → Eq.{1} r.total 0 → ∀ (i : Bool) (a : NyeStack.Observatory.Move), LE.le.{0} (NyeStack.Observatory.gain u x i a) limit",
       "engine": {},
       "kind": "theorem",
       "module": "FreshConsumer",
@@ -1438,7 +1199,7 @@
     },
     "NyeStack.Question.changedDomain": {
       "axioms": [],
-      "display": "NyeStack.Question.changedDomain : Not (NyeStack.Question.Applies.{0} (have __src := NyeStack.Question.shortcut; NyeStack.Question.mk.{0} (fun n => LT.lt.{0} n 20) (NyeStack.Question.premise.{0} __src) (NyeStack.Question.conclusion.{0} __src)) (NyeStack.Question.Exception.input.{0} NyeStack.Question.counter))",
+      "display": "NyeStack.Question.changedDomain : ¬NyeStack.Question.Applies.{0} (have __src := NyeStack.Question.shortcut; NyeStack.Question.mk.{0} (fun n => LT.lt.{0} n 20) (NyeStack.Question.premise.{0} __src) (NyeStack.Question.conclusion.{0} __src)) (NyeStack.Question.Exception.input.{0} NyeStack.Question.counter)",
       "engine": {},
       "kind": "theorem",
       "module": "Obligations",
@@ -1447,7 +1208,7 @@
     },
     "NyeStack.Question.excludes": {
       "axioms": [],
-      "display": "@NyeStack.Question.excludes.{u_1} : ∀ {X : Type u_1} (q : NyeStack.Question.{u_1} X) (ex : NyeStack.Question.Exception.{u_1} q), Not (NyeStack.Question.Claim.{u_1} q)",
+      "display": "@NyeStack.Question.excludes.{u_1} : ∀ {X : Type u_1} (q : NyeStack.Question.{u_1} X) (ex : NyeStack.Question.Exception.{u_1} q), ¬NyeStack.Question.Claim.{u_1} q",
       "engine": {},
       "kind": "theorem",
       "module": "Obligations",
@@ -1456,7 +1217,7 @@
     },
     "NyeStack.Question.noSupport": {
       "axioms": [],
-      "display": "@NyeStack.Question.noSupport.{u_1} : ∀ {X : Type u_1} (q : NyeStack.Question.{u_1} X), (∀ (x : X), Not (NyeStack.Question.Applies.{u_1} q x)) → ∀ (a : NyeStack.Question.Decision.{u_1} q), False",
+      "display": "@NyeStack.Question.noSupport.{u_1} : ∀ {X : Type u_1} (q : NyeStack.Question.{u_1} X), (∀ (x : X), ¬NyeStack.Question.Applies.{u_1} q x) → ∀ (a : NyeStack.Question.Decision.{u_1} q), False",
       "engine": {},
       "kind": "theorem",
       "module": "Obligations",
@@ -1465,7 +1226,7 @@
     },
     "NyeStack.Question.rejected": {
       "axioms": [],
-      "display": "NyeStack.Question.rejected : Not (NyeStack.Question.Claim.{0} NyeStack.Question.shortcut)",
+      "display": "NyeStack.Question.rejected : ¬NyeStack.Question.Claim.{0} NyeStack.Question.shortcut",
       "engine": {},
       "kind": "theorem",
       "module": "Obligations",
@@ -1484,32 +1245,18 @@
       "type_sha256": "5f1e44d43d689ddeb8e2836b13ca0489d81a161b3428e244b2201edc81de7795"
     },
     "NyeStack.Recipient.Trial.reconcileCheck": {
-      "axioms": [
-        "propext"
-      ],
-      "display": "NyeStack.Recipient.Trial.reconcileCheck : And (Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.changed { owner := NyeStack.Recipient.Trial.owner, tick := 3, call := NyeStack.Recipient.Call.status NyeStack.Recipient.Trial.body }) NyeStack.Recipient.Reply.missing) (And (Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.changed (NyeStack.Recipient.Trial.send NyeStack.Recipient.Trial.replacement)) (NyeStack.Recipient.Reply.stored NyeStack.Recipient.Trial.receipt)) (And (Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.saved { owner := NyeStack.Recipient.Trial.owner, tick := 18, call := NyeStack.Recipient.Call.status NyeStack.Recipient.Trial.body }) (NyeStack.Recipient.Reply.known NyeStack.Recipient.Trial.receipt)) (And (Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.saved { owner := NyeStack.Recipient.Trial.owner, tick := 18, call := NyeStack.Recipient.Call.submit (have __src := NyeStack.Recipient.Trial.body; { width := 3, data := NyeStack.Records.Body.data __src }) NyeStack.Recipient.Trial.replacement }) NyeStack.Recipient.Reply.conflict) (And (Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.saved { owner := NyeStack.Recipient.Trial.owner, tick := 19, call := NyeStack.Recipient.Call.submit NyeStack.Recipient.Trial.body NyeStack.Recipient.Trial.first }) NyeStack.Recipient.Reply.unresolved) (Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.saved { owner := NyeStack.Recipient.Trial.owner, tick := 19, call := NyeStack.Recipient.Call.status NyeStack.Recipient.Trial.body }) NyeStack.Recipient.Reply.unresolved)))))",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "propext"
-        ]
-      },
+      "axioms": [],
+      "display": "NyeStack.Recipient.Trial.reconcileCheck : Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.changed { owner := NyeStack.Recipient.Trial.owner, tick := 3, call := NyeStack.Recipient.Call.status NyeStack.Recipient.Trial.body }) NyeStack.Recipient.Reply.missing ∧ Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.changed (NyeStack.Recipient.Trial.send NyeStack.Recipient.Trial.replacement)) (NyeStack.Recipient.Reply.stored NyeStack.Recipient.Trial.receipt) ∧ Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.saved { owner := NyeStack.Recipient.Trial.owner, tick := 18, call := NyeStack.Recipient.Call.status NyeStack.Recipient.Trial.body }) (NyeStack.Recipient.Reply.known NyeStack.Recipient.Trial.receipt) ∧ Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.saved { owner := NyeStack.Recipient.Trial.owner, tick := 18, call := NyeStack.Recipient.Call.submit (have __src := NyeStack.Recipient.Trial.body; { width := 3, data := __src.data }) NyeStack.Recipient.Trial.replacement }) NyeStack.Recipient.Reply.conflict ∧ Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.saved { owner := NyeStack.Recipient.Trial.owner, tick := 19, call := NyeStack.Recipient.Call.submit NyeStack.Recipient.Trial.body NyeStack.Recipient.Trial.first }) NyeStack.Recipient.Reply.unresolved ∧ Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.saved { owner := NyeStack.Recipient.Trial.owner, tick := 19, call := NyeStack.Recipient.Call.status NyeStack.Recipient.Trial.body }) NyeStack.Recipient.Reply.unresolved",
+      "engine": {},
       "kind": "theorem",
       "module": "Recipient",
       "shape": "257823a76c78e57841a85f90670118651b576e274456b501cc2ceb3f76909931",
       "type_sha256": "61dbcddb8714a65b033ff4a3e98c1ca5947284b262b64ba14c6c9e1833e1c001"
     },
     "NyeStack.Recipient.Trial.stale": {
-      "axioms": [
-        "propext"
-      ],
-      "display": "NyeStack.Recipient.Trial.stale : And (Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.changed (NyeStack.Recipient.Trial.send NyeStack.Recipient.Trial.first)) NyeStack.Recipient.Reply.denied) (And (Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.changed { owner := NyeStack.Recipient.Trial.owner, tick := 12, call := NyeStack.Recipient.Call.submit NyeStack.Recipient.Trial.body NyeStack.Recipient.Trial.replacement }) NyeStack.Recipient.Reply.denied) (And (Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.changed { owner := NyeStack.Recipient.Trial.owner, tick := 1, call := NyeStack.Recipient.Call.submit NyeStack.Recipient.Trial.body NyeStack.Recipient.Trial.replacement }) NyeStack.Recipient.Reply.stale) (And (Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.changed { owner := NyeStack.Recipient.Trial.owner, tick := 3, call := NyeStack.Recipient.Call.assign NyeStack.Recipient.Trial.first 40 }) NyeStack.Recipient.Reply.denied) (And (Eq.{1} (NyeStack.Recipient.respond (NyeStack.Recipient.advance NyeStack.Recipient.Trial.changed { owner := NyeStack.Recipient.Trial.owner, tick := 3, call := NyeStack.Recipient.Call.revoke 2 }) (NyeStack.Recipient.Trial.send NyeStack.Recipient.Trial.replacement)) NyeStack.Recipient.Reply.denied) (Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.changed { owner := have __src := NyeStack.Recipient.Trial.owner; { principal := NyeStack.Recipient.Key.principal __src, tenant := 8, resource := NyeStack.Recipient.Key.resource __src, action := NyeStack.Recipient.Key.action __src, job := NyeStack.Recipient.Key.job __src }, tick := 3, call := NyeStack.Recipient.Call.submit NyeStack.Recipient.Trial.body NyeStack.Recipient.Trial.replacement }) NyeStack.Recipient.Reply.denied)))))",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "propext"
-        ]
-      },
+      "axioms": [],
+      "display": "NyeStack.Recipient.Trial.stale : Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.changed (NyeStack.Recipient.Trial.send NyeStack.Recipient.Trial.first)) NyeStack.Recipient.Reply.denied ∧ Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.changed { owner := NyeStack.Recipient.Trial.owner, tick := 12, call := NyeStack.Recipient.Call.submit NyeStack.Recipient.Trial.body NyeStack.Recipient.Trial.replacement }) NyeStack.Recipient.Reply.denied ∧ Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.changed { owner := NyeStack.Recipient.Trial.owner, tick := 1, call := NyeStack.Recipient.Call.submit NyeStack.Recipient.Trial.body NyeStack.Recipient.Trial.replacement }) NyeStack.Recipient.Reply.stale ∧ Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.changed { owner := NyeStack.Recipient.Trial.owner, tick := 3, call := NyeStack.Recipient.Call.assign NyeStack.Recipient.Trial.first 40 }) NyeStack.Recipient.Reply.denied ∧ Eq.{1} (NyeStack.Recipient.respond (NyeStack.Recipient.advance NyeStack.Recipient.Trial.changed { owner := NyeStack.Recipient.Trial.owner, tick := 3, call := NyeStack.Recipient.Call.revoke 2 }) (NyeStack.Recipient.Trial.send NyeStack.Recipient.Trial.replacement)) NyeStack.Recipient.Reply.denied ∧ Eq.{1} (NyeStack.Recipient.respond NyeStack.Recipient.Trial.changed { owner := have __src := NyeStack.Recipient.Trial.owner; { principal := __src.principal, tenant := 8, resource := __src.resource, action := __src.action, job := __src.job }, tick := 3, call := NyeStack.Recipient.Call.submit NyeStack.Recipient.Trial.body NyeStack.Recipient.Trial.replacement }) NyeStack.Recipient.Reply.denied",
+      "engine": {},
       "kind": "theorem",
       "module": "Recipient",
       "shape": "6fb26025d7a0990b92553f79903815b63fe71ae4f933e4f46c52a8086f72d61a",
@@ -1517,7 +1264,7 @@
     },
     "NyeStack.Recipient.assigned": {
       "axioms": [],
-      "display": "@NyeStack.Recipient.assigned : ∀ {s : NyeStack.Recipient.State} {a : NyeStack.Recipient.Action} {w : NyeStack.Recipient.Stamp} {t : Nat}, Eq.{1} (NyeStack.Recipient.Action.call a) (NyeStack.Recipient.Call.assign w t) → Eq.{1} (NyeStack.Recipient.respond s a) NyeStack.Recipient.Reply.assigned → And (LT.lt.{0} (NyeStack.Recipient.Stamp.generation (NyeStack.Recipient.State.writer s)) (NyeStack.Recipient.Stamp.generation w)) (LT.lt.{0} (NyeStack.Recipient.Action.tick a) t)",
+      "display": "@NyeStack.Recipient.assigned : ∀ {s : NyeStack.Recipient.State} {a : NyeStack.Recipient.Action} {w : NyeStack.Recipient.Stamp} {t : Nat}, Eq.{1} a.call (NyeStack.Recipient.Call.assign w t) → Eq.{1} (NyeStack.Recipient.respond s a) NyeStack.Recipient.Reply.assigned → LT.lt.{0} s.writer.generation w.generation ∧ LT.lt.{0} a.tick t",
       "engine": {},
       "kind": "theorem",
       "module": "Recipient",
@@ -1530,7 +1277,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "NyeStack.Recipient.atMostOnce : ∀ (s : NyeStack.Recipient.State) (xs : List.{0} NyeStack.Recipient.Action), And (LE.le.{0} (List.length.{0} (NyeStack.Recipient.effects s xs)) 1) (Eq.{1} (Option.isSome.{0} (NyeStack.Recipient.State.receipt s)) true → Eq.{1} (NyeStack.Recipient.effects s xs) List.nil.{0})",
+      "display": "NyeStack.Recipient.atMostOnce : ∀ (s : NyeStack.Recipient.State) (xs : List.{0} NyeStack.Recipient.Action), LE.le.{0} (List.length.{0} (NyeStack.Recipient.effects s xs)) 1 ∧ (Eq.{1} (Option.isSome.{0} s.receipt) true → Eq.{1} (NyeStack.Recipient.effects s xs) List.nil.{0})",
       "engine": {},
       "kind": "theorem",
       "module": "Recipient",
@@ -1554,7 +1301,7 @@
       "axioms": [
         "propext"
       ],
-      "display": "@NyeStack.Recipient.conflict : ∀ {s : NyeStack.Recipient.State} {r : NyeStack.Recipient.Receipt}, Eq.{1} (NyeStack.Recipient.State.receipt s) (some.{0} r) → ∀ (p : NyeStack.Records.Body) {n : Nat}, Eq.{1} (NyeStack.Records.Body.size p) (some.{0} n) → Ne.{1} p (NyeStack.Recipient.Receipt.body r) → ∀ (t : Nat) (v : NyeStack.Recipient.Stamp), LE.le.{0} (NyeStack.Recipient.State.last s) t → LT.lt.{0} t (HAdd.hAdd.{0, 0, 0} (NyeStack.Recipient.Receipt.tick r) NyeStack.Recipient.window) → Eq.{1} (NyeStack.Recipient.respond s { owner := NyeStack.Recipient.State.owner s, tick := t, call := NyeStack.Recipient.Call.submit p v }) NyeStack.Recipient.Reply.conflict",
+      "display": "@NyeStack.Recipient.conflict : ∀ {s : NyeStack.Recipient.State} {r : NyeStack.Recipient.Receipt}, Eq.{1} s.receipt (some.{0} r) → ∀ (p : NyeStack.Records.Body) {n : Nat}, Eq.{1} p.size (some.{0} n) → Ne.{1} p r.body → ∀ (t : Nat) (v : NyeStack.Recipient.Stamp), LE.le.{0} s.last t → LT.lt.{0} t (HAdd.hAdd.{0, 0, 0} r.tick NyeStack.Recipient.window) → Eq.{1} (NyeStack.Recipient.respond s { owner := s.owner, tick := t, call := NyeStack.Recipient.Call.submit p v }) NyeStack.Recipient.Reply.conflict",
       "engine": {},
       "kind": "theorem",
       "module": "Recipient",
@@ -1578,7 +1325,7 @@
       "axioms": [
         "propext"
       ],
-      "display": "@NyeStack.Recipient.expiry : ∀ {s : NyeStack.Recipient.State} {r : NyeStack.Recipient.Receipt}, Eq.{1} (NyeStack.Recipient.State.receipt s) (some.{0} r) → ∀ (p : NyeStack.Records.Body) {n : Nat}, Eq.{1} (NyeStack.Records.Body.size p) (some.{0} n) → ∀ (t : Nat) (v : NyeStack.Recipient.Stamp), LE.le.{0} (NyeStack.Recipient.State.last s) t → LE.le.{0} (HAdd.hAdd.{0, 0, 0} (NyeStack.Recipient.Receipt.tick r) NyeStack.Recipient.window) t → And (Eq.{1} (NyeStack.Recipient.respond s { owner := NyeStack.Recipient.State.owner s, tick := t, call := NyeStack.Recipient.Call.status p }) NyeStack.Recipient.Reply.unresolved) (Eq.{1} (NyeStack.Recipient.respond s { owner := NyeStack.Recipient.State.owner s, tick := t, call := NyeStack.Recipient.Call.submit p v }) NyeStack.Recipient.Reply.unresolved)",
+      "display": "@NyeStack.Recipient.expiry : ∀ {s : NyeStack.Recipient.State} {r : NyeStack.Recipient.Receipt}, Eq.{1} s.receipt (some.{0} r) → ∀ (p : NyeStack.Records.Body) {n : Nat}, Eq.{1} p.size (some.{0} n) → ∀ (t : Nat) (v : NyeStack.Recipient.Stamp), LE.le.{0} s.last t → LE.le.{0} (HAdd.hAdd.{0, 0, 0} r.tick NyeStack.Recipient.window) t → Eq.{1} (NyeStack.Recipient.respond s { owner := s.owner, tick := t, call := NyeStack.Recipient.Call.status p }) NyeStack.Recipient.Reply.unresolved ∧ Eq.{1} (NyeStack.Recipient.respond s { owner := s.owner, tick := t, call := NyeStack.Recipient.Call.submit p v }) NyeStack.Recipient.Reply.unresolved",
       "engine": {},
       "kind": "theorem",
       "module": "Recipient",
@@ -1591,7 +1338,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "@NyeStack.Recipient.installed : ∀ {s : NyeStack.Recipient.State} {a : NyeStack.Recipient.Action} {r : NyeStack.Recipient.Receipt}, Eq.{1} (NyeStack.Recipient.respond s a) (NyeStack.Recipient.Reply.stored r) → And (Eq.{1} (NyeStack.Recipient.State.receipt (NyeStack.Recipient.advance s a)) (some.{0} r)) (And (Eq.{1} (NyeStack.Recipient.State.owner (NyeStack.Recipient.advance s a)) (NyeStack.Recipient.Receipt.owner r)) (Eq.{1} (NyeStack.Records.Body.size (NyeStack.Recipient.Receipt.body r)) (some.{0} (NyeStack.Recipient.Receipt.count r))))",
+      "display": "@NyeStack.Recipient.installed : ∀ {s : NyeStack.Recipient.State} {a : NyeStack.Recipient.Action} {r : NyeStack.Recipient.Receipt}, Eq.{1} (NyeStack.Recipient.respond s a) (NyeStack.Recipient.Reply.stored r) → Eq.{1} (NyeStack.Recipient.advance s a).receipt (some.{0} r) ∧ Eq.{1} (NyeStack.Recipient.advance s a).owner r.owner ∧ Eq.{1} r.body.size (some.{0} r.count)",
       "engine": {},
       "kind": "theorem",
       "module": "Recipient",
@@ -1604,7 +1351,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "NyeStack.Recipient.ledger : ∀ (s : NyeStack.Recipient.State) (xs : List.{0} NyeStack.Recipient.Action), Eq.{1} (HAppend.hAppend.{0, 0, 0} (Option.toList.{0} (NyeStack.Recipient.State.receipt s)) (List.map.{0, 0} (fun x => Prod.snd.{0, 0} (Prod.snd.{0, 0} x)) (NyeStack.Recipient.effects s xs))) (Option.toList.{0} (NyeStack.Recipient.State.receipt (NyeStack.Recipient.run s xs)))",
+      "display": "NyeStack.Recipient.ledger : ∀ (s : NyeStack.Recipient.State) (xs : List.{0} NyeStack.Recipient.Action), Eq.{1} (HAppend.hAppend.{0, 0, 0} (Option.toList.{0} s.receipt) (List.map.{0, 0} (fun x => Prod.snd.{0, 0} (Prod.snd.{0, 0} x)) (NyeStack.Recipient.effects s xs))) (Option.toList.{0} (NyeStack.Recipient.run s xs).receipt)",
       "engine": {},
       "kind": "theorem",
       "module": "Recipient",
@@ -1617,7 +1364,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "@NyeStack.Recipient.lostReply : ∀ {s : NyeStack.Recipient.State} {a : NyeStack.Recipient.Action} {r : NyeStack.Recipient.Receipt}, Eq.{1} (NyeStack.Recipient.respond s a) (NyeStack.Recipient.Reply.stored r) → ∀ (xs : List.{0} NyeStack.Recipient.Action) (t : Nat) (v : NyeStack.Recipient.Stamp), LE.le.{0} (NyeStack.Recipient.State.last (NyeStack.Recipient.run (NyeStack.Recipient.advance s a) xs)) t → LT.lt.{0} t (HAdd.hAdd.{0, 0, 0} (NyeStack.Recipient.Receipt.tick r) NyeStack.Recipient.window) → have b := NyeStack.Recipient.run (NyeStack.Recipient.advance s a) xs; And (Eq.{1} (NyeStack.Recipient.respond b { owner := NyeStack.Recipient.Receipt.owner r, tick := t, call := NyeStack.Recipient.Call.status (NyeStack.Recipient.Receipt.body r) }) (NyeStack.Recipient.Reply.known r)) (Eq.{1} (NyeStack.Recipient.respond b { owner := NyeStack.Recipient.Receipt.owner r, tick := t, call := NyeStack.Recipient.Call.submit (NyeStack.Recipient.Receipt.body r) v }) (NyeStack.Recipient.Reply.known r))",
+      "display": "@NyeStack.Recipient.lostReply : ∀ {s : NyeStack.Recipient.State} {a : NyeStack.Recipient.Action} {r : NyeStack.Recipient.Receipt}, Eq.{1} (NyeStack.Recipient.respond s a) (NyeStack.Recipient.Reply.stored r) → ∀ (xs : List.{0} NyeStack.Recipient.Action) (t : Nat) (v : NyeStack.Recipient.Stamp), LE.le.{0} (NyeStack.Recipient.run (NyeStack.Recipient.advance s a) xs).last t → LT.lt.{0} t (HAdd.hAdd.{0, 0, 0} r.tick NyeStack.Recipient.window) → have b := NyeStack.Recipient.run (NyeStack.Recipient.advance s a) xs; Eq.{1} (NyeStack.Recipient.respond b { owner := r.owner, tick := t, call := NyeStack.Recipient.Call.status r.body }) (NyeStack.Recipient.Reply.known r) ∧ Eq.{1} (NyeStack.Recipient.respond b { owner := r.owner, tick := t, call := NyeStack.Recipient.Call.submit r.body v }) (NyeStack.Recipient.Reply.known r)",
       "engine": {},
       "kind": "theorem",
       "module": "Recipient",
@@ -1628,13 +1375,8 @@
       "axioms": [
         "propext"
       ],
-      "display": "NyeStack.Recipient.monotone : ∀ (s : NyeStack.Recipient.State) (xs : List.{0} NyeStack.Recipient.Action), LE.le.{0} (NyeStack.Recipient.Stamp.generation (NyeStack.Recipient.State.writer s)) (NyeStack.Recipient.Stamp.generation (NyeStack.Recipient.State.writer (NyeStack.Recipient.run s xs)))",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "propext"
-        ]
-      },
+      "display": "NyeStack.Recipient.monotone : ∀ (s : NyeStack.Recipient.State) (xs : List.{0} NyeStack.Recipient.Action), LE.le.{0} s.writer.generation (NyeStack.Recipient.run s xs).writer.generation",
+      "engine": {},
       "kind": "theorem",
       "module": "Recipient",
       "shape": "87d6700a04846491c9a311b357d21a3f183868a253990db7d3b03222dc37b086",
@@ -1646,7 +1388,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "@NyeStack.Recipient.original : ∀ {s : NyeStack.Recipient.State} {r : NyeStack.Recipient.Receipt}, Eq.{1} (NyeStack.Recipient.State.receipt s) (some.{0} r) → ∀ (xs : List.{0} NyeStack.Recipient.Action), Eq.{1} (NyeStack.Recipient.State.receipt (NyeStack.Recipient.run s xs)) (some.{0} r)",
+      "display": "@NyeStack.Recipient.original : ∀ {s : NyeStack.Recipient.State} {r : NyeStack.Recipient.Receipt}, Eq.{1} s.receipt (some.{0} r) → ∀ (xs : List.{0} NyeStack.Recipient.Action), Eq.{1} (NyeStack.Recipient.run s xs).receipt (some.{0} r)",
       "engine": {},
       "kind": "theorem",
       "module": "Recipient",
@@ -1681,20 +1423,12 @@
       "type_sha256": "91d877d1bc95ca0cfbab3305bf7e479b7789aa4a3c67f7355fbabb760d186607"
     },
     "NyeStack.Recipient.run": {
-      "axioms": [
-        "propext"
-      ],
+      "axioms": [],
       "display": "NyeStack.Recipient.run : NyeStack.Recipient.State → List.{0} NyeStack.Recipient.Action → NyeStack.Recipient.State",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "propext"
-        ],
-        "shape": "71df1b794f531051173527e94c5b030e37d58f74c15b1df09aee3bbb8ae56ead"
-      },
+      "engine": {},
       "kind": "definition",
       "module": "Recipient",
-      "shape": "189f32151e7b370f4dc917499d7ebb15bd947084a432e3a34dc3c4571718a51a",
+      "shape": "71df1b794f531051173527e94c5b030e37d58f74c15b1df09aee3bbb8ae56ead",
       "type_sha256": "552949f692be50e63d66bf92360486ea618a137771df0fddfee01fe60091a7ec"
     },
     "NyeStack.Recipient.staleNeverStores": {
@@ -1703,7 +1437,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "@NyeStack.Recipient.staleNeverStores : ∀ {s : NyeStack.Recipient.State} {v : NyeStack.Recipient.Stamp}, LT.lt.{0} (NyeStack.Recipient.Stamp.generation v) (NyeStack.Recipient.Stamp.generation (NyeStack.Recipient.State.writer s)) → ∀ (xs : List.{0} NyeStack.Recipient.Action) (k : NyeStack.Recipient.Key) (t : Nat) (p : NyeStack.Records.Body) (r : NyeStack.Recipient.Receipt), Ne.{1} (NyeStack.Recipient.respond (NyeStack.Recipient.run s xs) { owner := k, tick := t, call := NyeStack.Recipient.Call.submit p v }) (NyeStack.Recipient.Reply.stored r)",
+      "display": "@NyeStack.Recipient.staleNeverStores : ∀ {s : NyeStack.Recipient.State} {v : NyeStack.Recipient.Stamp}, LT.lt.{0} v.generation s.writer.generation → ∀ (xs : List.{0} NyeStack.Recipient.Action) (k : NyeStack.Recipient.Key) (t : Nat) (p : NyeStack.Records.Body) (r : NyeStack.Recipient.Receipt), Ne.{1} (NyeStack.Recipient.respond (NyeStack.Recipient.run s xs) { owner := k, tick := t, call := NyeStack.Recipient.Call.submit p v }) (NyeStack.Recipient.Reply.stored r)",
       "engine": {},
       "kind": "theorem",
       "module": "Recipient",
@@ -1712,7 +1446,7 @@
     },
     "NyeStack.Records.boundaries": {
       "axioms": [],
-      "display": "NyeStack.Records.boundaries : And (Eq.{1} (NyeStack.Records.decode 0 4 0) (some.{0} 0)) (And (Eq.{1} (NyeStack.Records.decode 8 4 2) (some.{0} 2)) (And (Eq.{1} (NyeStack.Records.decode 9 4 2) none.{0}) (And (Eq.{1} (NyeStack.Records.decode 8 4 1) none.{0}) (And (Eq.{1} (NyeStack.Records.decode 0 0 2) none.{0}) (Eq.{1} (NyeStack.Records.decode (HPow.hPow.{0, 0, 0} 2 64) 4 4096) none.{0})))))",
+      "display": "NyeStack.Records.boundaries : Eq.{1} (NyeStack.Records.decode 0 4 0) (some.{0} 0) ∧ Eq.{1} (NyeStack.Records.decode 8 4 2) (some.{0} 2) ∧ Eq.{1} (NyeStack.Records.decode 9 4 2) none.{0} ∧ Eq.{1} (NyeStack.Records.decode 8 4 1) none.{0} ∧ Eq.{1} (NyeStack.Records.decode 0 0 2) none.{0} ∧ Eq.{1} (NyeStack.Records.decode (HPow.hPow.{0, 0, 0} 2 64) 4 4096) none.{0}",
       "engine": {},
       "kind": "theorem",
       "module": "WireRecords",
@@ -1732,7 +1466,7 @@
       "axioms": [
         "propext"
       ],
-      "display": "NyeStack.Records.exactCount : ∀ (bytes width cap n : Nat), Iff (Eq.{1} (NyeStack.Records.decode bytes width cap) (some.{0} n)) (And (LT.lt.{0} 0 width) (And (LE.le.{0} n cap) (Eq.{1} (HMul.hMul.{0, 0, 0} width n) bytes)))",
+      "display": "NyeStack.Records.exactCount : ∀ (bytes width cap n : Nat), Eq.{1} (NyeStack.Records.decode bytes width cap) (some.{0} n) ↔ LT.lt.{0} 0 width ∧ LE.le.{0} n cap ∧ Eq.{1} (HMul.hMul.{0, 0, 0} width n) bytes",
       "engine": {},
       "kind": "theorem",
       "module": "WireRecords",
@@ -1810,13 +1544,7 @@
         "propext"
       ],
       "display": "NyeStack.Route.admitted : Eq.{1} (Option.isSome.{0} (NyeStack.Spec.Checker.submit.{0, 0, 0} NyeStack.Route.checker (Subtype.mk.{1} (NyeStack.Route.trip 8) trivial) (List.cons.{0} 2 (List.cons.{0} 4 List.nil.{0})) (List.cons.{0} 0 (List.cons.{0} 1 List.nil.{0})))) true",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "engine": {},
       "kind": "theorem",
       "module": "RouteProof",
       "shape": "31859f801ee5c2f651aa0650c4c9e947f766853ed9b64d3e46631edf44f156b0",
@@ -1828,13 +1556,7 @@
         "propext"
       ],
       "display": "NyeStack.Route.checker : NyeStack.Spec.Checker.{0, 0, 0} NyeStack.Route.spec",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "engine": {},
       "kind": "definition",
       "module": "RouteProof",
       "shape": "b90d80338cccf5bbd4a4ab30ae8f6c1d115e05f749e4fa977d096240442314e6",
@@ -1845,14 +1567,8 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "NyeStack.Route.controls : And (Eq.{1} (Option.isSome.{0} (NyeStack.Spec.Checker.submit.{0, 0, 0} NyeStack.Route.checker (Subtype.mk.{1} (NyeStack.Route.trip 7) trivial) (List.cons.{0} 2 (List.cons.{0} 4 List.nil.{0})) (List.cons.{0} 0 (List.cons.{0} 1 List.nil.{0})))) false) (And (Eq.{1} (NyeStack.Route.verify (NyeStack.Route.trip 8) (List.cons.{0} 3 (List.cons.{0} 4 List.nil.{0})) (List.cons.{0} 0 (List.cons.{0} 1 List.nil.{0}))) false) (And (Eq.{1} (NyeStack.Route.verify (NyeStack.Route.trip 8) (List.cons.{0} 2 (List.cons.{0} 4 List.nil.{0})) (List.cons.{0} 0 List.nil.{0})) false) (And (Eq.{1} (NyeStack.Route.verify (NyeStack.Route.trip 8) (List.cons.{0} 2 (List.cons.{0} 4 List.nil.{0})) (List.cons.{0} 0 (List.cons.{0} 2 List.nil.{0}))) false) (And (Eq.{1} (NyeStack.Route.verify (NyeStack.Route.trip 8) (List.cons.{0} 2 (List.cons.{0} 4 List.nil.{0})) (List.cons.{0} 0 (List.cons.{0} 3 List.nil.{0}))) false) (Eq.{1} (NyeStack.Route.verify (NyeStack.Route.trip 8) (List.cons.{0} 2 List.nil.{0}) (List.cons.{0} 0 List.nil.{0})) false)))))",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "display": "NyeStack.Route.controls : Eq.{1} (Option.isSome.{0} (NyeStack.Spec.Checker.submit.{0, 0, 0} NyeStack.Route.checker (Subtype.mk.{1} (NyeStack.Route.trip 7) trivial) (List.cons.{0} 2 (List.cons.{0} 4 List.nil.{0})) (List.cons.{0} 0 (List.cons.{0} 1 List.nil.{0})))) false ∧ Eq.{1} (NyeStack.Route.verify (NyeStack.Route.trip 8) (List.cons.{0} 3 (List.cons.{0} 4 List.nil.{0})) (List.cons.{0} 0 (List.cons.{0} 1 List.nil.{0}))) false ∧ Eq.{1} (NyeStack.Route.verify (NyeStack.Route.trip 8) (List.cons.{0} 2 (List.cons.{0} 4 List.nil.{0})) (List.cons.{0} 0 List.nil.{0})) false ∧ Eq.{1} (NyeStack.Route.verify (NyeStack.Route.trip 8) (List.cons.{0} 2 (List.cons.{0} 4 List.nil.{0})) (List.cons.{0} 0 (List.cons.{0} 2 List.nil.{0}))) false ∧ Eq.{1} (NyeStack.Route.verify (NyeStack.Route.trip 8) (List.cons.{0} 2 (List.cons.{0} 4 List.nil.{0})) (List.cons.{0} 0 (List.cons.{0} 3 List.nil.{0}))) false ∧ Eq.{1} (NyeStack.Route.verify (NyeStack.Route.trip 8) (List.cons.{0} 2 List.nil.{0}) (List.cons.{0} 0 List.nil.{0})) false",
+      "engine": {},
       "kind": "theorem",
       "module": "RouteProof",
       "shape": "4464a0afba18668abd55d609d6b00b3be403cd555ed9d063d2527a2d9c586c76",
@@ -1863,30 +1579,17 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "@NyeStack.Route.exactWalk : ∀ {g : List.{0} NyeStack.Route.Edge} {goal u n : Nat} {vs ids : List.{0} Nat}, Iff (Eq.{1} (NyeStack.Route.cost g goal u vs ids) (some.{0} n)) (NyeStack.Route.Walk g goal u vs ids n)",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "display": "@NyeStack.Route.exactWalk : ∀ {g : List.{0} NyeStack.Route.Edge} {goal u n : Nat} {vs ids : List.{0} Nat}, Eq.{1} (NyeStack.Route.cost g goal u vs ids) (some.{0} n) ↔ NyeStack.Route.Walk g goal u vs ids n",
+      "engine": {},
       "kind": "theorem",
       "module": "RouteProof",
       "shape": "02ca15d47768c5df5026bb29009bc0bce011f4a1ed748e48ecdbec5de17b3aa7",
       "type_sha256": "bbf1eef675ffb9ee78b2f388c066f0f0bded217c16ca008ffcea87800a7addfd"
     },
     "NyeStack.Route.verify": {
-      "axioms": [
-        "propext"
-      ],
+      "axioms": [],
       "display": "NyeStack.Route.verify : NyeStack.Route.Query → List.{0} Nat → List.{0} Nat → Bool",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "propext"
-        ]
-      },
+      "engine": {},
       "kind": "definition",
       "module": "RouteProof",
       "shape": "9295ddc316d2e2417ab650caef9175884cca9778f6f1858e366ca50e9ff02c31",
@@ -1897,14 +1600,8 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "@NyeStack.Sensing.Game.exactly.{u_1} : ∀ {X : Type u_1} {m k : Nat} (G : NyeStack.Sensing.Game.{u_1} X m k) (xs : List.{u_1} X) (o : Fin m) (a : Fin (HAdd.hAdd.{0, 0, 0} k 1)) (y : X), Iff (Membership.mem.{u_1, u_1} (NyeStack.Sensing.Game.after.{u_1} G xs o a) y) (Exists.{u_1 + 1} fun x => And (Membership.mem.{u_1, u_1} xs x) (And (Eq.{1} (NyeStack.Sensing.Game.observe.{u_1} G x) o) (Membership.mem.{u_1, u_1} (NyeStack.Sensing.Game.moves.{u_1} G x a) y)))",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "display": "@NyeStack.Sensing.Game.exactly.{u_1} : ∀ {X : Type u_1} {m k : Nat} (G : NyeStack.Sensing.Game.{u_1} X m k) (xs : List.{u_1} X) (o : Fin m) (a : Fin (HAdd.hAdd.{0, 0, 0} k 1)) (y : X), Membership.mem.{u_1, u_1} (NyeStack.Sensing.Game.after.{u_1} G xs o a) y ↔ Exists.{u_1 + 1} fun x => Membership.mem.{u_1, u_1} xs x ∧ Eq.{1} (NyeStack.Sensing.Game.observe.{u_1} G x) o ∧ Membership.mem.{u_1, u_1} (NyeStack.Sensing.Game.moves.{u_1} G x a) y",
+      "engine": {},
       "kind": "theorem",
       "module": "ObservationPolicy",
       "shape": "5568e5e744c9f8c558c0c0061771ab9b08517e76b97403e9b4cf7bb317410a3d",
@@ -1916,13 +1613,7 @@
         "propext"
       ],
       "display": "@NyeStack.Sensing.Game.necessary.{u_1} : ∀ {X : Type u_1} {m k : Nat} (G : NyeStack.Sensing.Game.{u_1} X m k) {n : Nat} (p : NyeStack.Sensing.Policy m k n) {xs : List.{u_1} X}, (∀ (x : X), Membership.mem.{u_1, u_1} xs x → NyeStack.Sensing.Game.survives.{u_1} G p x) → Eq.{1} (NyeStack.Sensing.Game.possible.{u_1} G n xs) true",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "engine": {},
       "kind": "theorem",
       "module": "ObservationPolicy",
       "shape": "4671b85c341bbf0f12c1ccc74041480ce4a236e21f13f449515537a69b4295d9",
@@ -1933,14 +1624,8 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "@NyeStack.Sensing.Game.obstruction.{u_1} : ∀ {X : Type u_1} {m k : Nat} (G : NyeStack.Sensing.Game.{u_1} X m k) {n : Nat} {xs : List.{u_1} X}, Eq.{1} (NyeStack.Sensing.Game.possible.{u_1} G n xs) false → ∀ (p : NyeStack.Sensing.Policy m k n), Not (∀ (x : X), Membership.mem.{u_1, u_1} xs x → NyeStack.Sensing.Game.survives.{u_1} G p x)",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "display": "@NyeStack.Sensing.Game.obstruction.{u_1} : ∀ {X : Type u_1} {m k : Nat} (G : NyeStack.Sensing.Game.{u_1} X m k) {n : Nat} {xs : List.{u_1} X}, Eq.{1} (NyeStack.Sensing.Game.possible.{u_1} G n xs) false → ∀ (p : NyeStack.Sensing.Policy m k n), ¬∀ (x : X), Membership.mem.{u_1, u_1} xs x → NyeStack.Sensing.Game.survives.{u_1} G p x",
+      "engine": {},
       "kind": "theorem",
       "module": "ObservationPolicy",
       "shape": "6a04aeec1a66618517c61fb44422ade1dc7ae7334660ebcd280768e893be7315",
@@ -1951,14 +1636,8 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "@NyeStack.Sensing.Game.oneStep : ∀ {X : Type} {m k : Nat} (G : NyeStack.Sensing.Game.{0} X m k) (xs : List.{0} X), Iff (Eq.{1} (NyeStack.Sensing.Game.possible.{0} G 1 xs) true) (And (∀ (x : X), Membership.mem.{0, 0} xs x → Eq.{1} (NyeStack.Sensing.Game.safe.{0} G x) true) (Eq.{1} (Regulation.check xs (List.finRange m) (List.finRange (HAdd.hAdd.{0, 0, 0} k 1)) (NyeStack.Sensing.Game.observe.{0} G) (NyeStack.Sensing.Game.permits G)) true))",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "display": "@NyeStack.Sensing.Game.oneStep : ∀ {X : Type} {m k : Nat} (G : NyeStack.Sensing.Game.{0} X m k) (xs : List.{0} X), Eq.{1} (NyeStack.Sensing.Game.possible.{0} G 1 xs) true ↔ (∀ (x : X), Membership.mem.{0, 0} xs x → Eq.{1} (NyeStack.Sensing.Game.safe.{0} G x) true) ∧ Eq.{1} (Regulation.check xs (List.finRange m) (List.finRange (HAdd.hAdd.{0, 0, 0} k 1)) (NyeStack.Sensing.Game.observe.{0} G) G.permits) true",
+      "engine": {},
       "kind": "theorem",
       "module": "ModelBridges",
       "shape": "57616d4428bf989fbf402fb42ab2b337e900d7947361dc096fe601b17ec547c9",
@@ -1967,17 +1646,10 @@
     "NyeStack.Sensing.Game.possible": {
       "axioms": [],
       "display": "@NyeStack.Sensing.Game.possible.{u_1} : {X : Type u_1} → {m k : Nat} → NyeStack.Sensing.Game.{u_1} X m k → Nat → List.{u_1} X → Bool",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "shape": "a39e4db2f2c1e3991683aefb3d6b6cd4b8f565e154e1f73e3aa8fa6e37b7d316"
-      },
+      "engine": {},
       "kind": "definition",
       "module": "ObservationPolicy",
-      "shape": "9c83c1388ee57c165d80665c4adc0b31aa4cd488d9044f01358ad5cfb78f62c1",
+      "shape": "a39e4db2f2c1e3991683aefb3d6b6cd4b8f565e154e1f73e3aa8fa6e37b7d316",
       "type_sha256": "d4c5bf14d09588d3abcbf10085e4f3d349b629a28e6359a30d21f89e2eea6488"
     },
     "NyeStack.Sensing.Game.solve": {
@@ -1986,13 +1658,7 @@
         "propext"
       ],
       "display": "@NyeStack.Sensing.Game.solve.{u_1} : {X : Type u_1} → {m k : Nat} → (G : NyeStack.Sensing.Game.{u_1} X m k) → NyeStack.Spec.Method.{u_1, 0} (NyeStack.Sensing.Game.question.{u_1} G)",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "engine": {},
       "kind": "definition",
       "module": "ObservationPolicy",
       "shape": "ab337f2479cc7d9b312eb79ef2ef4ac8fabd504517b56f536ee62fb900bcd176",
@@ -2004,13 +1670,7 @@
         "propext"
       ],
       "display": "@NyeStack.Sensing.Game.wins.{u_1} : ∀ {X : Type u_1} {m k : Nat} (G : NyeStack.Sensing.Game.{u_1} X m k) {n : Nat} {xs : List.{u_1} X}, Eq.{1} (NyeStack.Sensing.Game.possible.{u_1} G n xs) true → ∀ (x : X), Membership.mem.{u_1, u_1} xs x → NyeStack.Sensing.Game.survives.{u_1} G (NyeStack.Sensing.Game.build.{u_1} G n xs) x",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "engine": {},
       "kind": "theorem",
       "module": "ObservationPolicy",
       "shape": "148c51ad3ba736983185aadb2c59994410758c40888f107cae1ad0e55ce0d12c",
@@ -2021,14 +1681,8 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "NyeStack.Sensing.Trial.allFail : ∀ (p : NyeStack.Sensing.Policy 1 2 1), Not (∀ (x : Fin 5), Membership.mem.{0, 0} (List.cons.{0} 0 (List.cons.{0} 1 (List.cons.{0} 2 List.nil.{0}))) x → NyeStack.Sensing.Game.survives.{0} NyeStack.Sensing.Trial.pairwise p x)",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "display": "NyeStack.Sensing.Trial.allFail : ∀ (p : NyeStack.Sensing.Policy 1 2 1), ¬∀ (x : Fin 5), Membership.mem.{0, 0} (List.cons.{0} 0 (List.cons.{0} 1 (List.cons.{0} 2 List.nil.{0}))) x → NyeStack.Sensing.Game.survives.{0} NyeStack.Sensing.Trial.pairwise p x",
+      "engine": {},
       "kind": "theorem",
       "module": "ObservationPolicy",
       "shape": "b0faab9fca9ebdb0c75c2f5a78039b6807f403e2525bae3f1c116583e387e510",
@@ -2038,14 +1692,8 @@
       "axioms": [
         "propext"
       ],
-      "display": "NyeStack.Sensing.Trial.dispatchCheck : And (Eq.{1} (NyeStack.Sensing.Game.possible.{0} (NyeStack.Sensing.Trial.dispatch false) 1 (List.cons.{0} 0 (List.cons.{0} 1 (List.cons.{0} 2 (List.cons.{0} 3 List.nil.{0}))))) false) (Eq.{1} (NyeStack.Sensing.Game.possible.{0} (NyeStack.Sensing.Trial.dispatch true) 1 (List.cons.{0} 0 (List.cons.{0} 1 (List.cons.{0} 2 (List.cons.{0} 3 List.nil.{0}))))) true)",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "display": "NyeStack.Sensing.Trial.dispatchCheck : Eq.{1} (NyeStack.Sensing.Game.possible.{0} (NyeStack.Sensing.Trial.dispatch false) 1 (List.cons.{0} 0 (List.cons.{0} 1 (List.cons.{0} 2 (List.cons.{0} 3 List.nil.{0}))))) false ∧ Eq.{1} (NyeStack.Sensing.Game.possible.{0} (NyeStack.Sensing.Trial.dispatch true) 1 (List.cons.{0} 0 (List.cons.{0} 1 (List.cons.{0} 2 (List.cons.{0} 3 List.nil.{0}))))) true",
+      "engine": {},
       "kind": "theorem",
       "module": "ObservationPolicy",
       "shape": "1669490ec77f7ad8d40f3b9e6f74e91f56fc35e6d532ac47a9affd6627a737d5",
@@ -2055,14 +1703,8 @@
       "axioms": [
         "propext"
       ],
-      "display": "NyeStack.Sensing.Trial.noCommonAction : And (Eq.{1} (NyeStack.Sensing.Game.possible.{0} NyeStack.Sensing.Trial.pairwise 1 (List.cons.{0} 0 (List.cons.{0} 1 List.nil.{0}))) true) (And (Eq.{1} (NyeStack.Sensing.Game.possible.{0} NyeStack.Sensing.Trial.pairwise 1 (List.cons.{0} 1 (List.cons.{0} 2 List.nil.{0}))) true) (And (Eq.{1} (NyeStack.Sensing.Game.possible.{0} NyeStack.Sensing.Trial.pairwise 1 (List.cons.{0} 0 (List.cons.{0} 2 List.nil.{0}))) true) (Eq.{1} (NyeStack.Sensing.Game.possible.{0} NyeStack.Sensing.Trial.pairwise 1 (List.cons.{0} 0 (List.cons.{0} 1 (List.cons.{0} 2 List.nil.{0})))) false)))",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "display": "NyeStack.Sensing.Trial.noCommonAction : Eq.{1} (NyeStack.Sensing.Game.possible.{0} NyeStack.Sensing.Trial.pairwise 1 (List.cons.{0} 0 (List.cons.{0} 1 List.nil.{0}))) true ∧ Eq.{1} (NyeStack.Sensing.Game.possible.{0} NyeStack.Sensing.Trial.pairwise 1 (List.cons.{0} 1 (List.cons.{0} 2 List.nil.{0}))) true ∧ Eq.{1} (NyeStack.Sensing.Game.possible.{0} NyeStack.Sensing.Trial.pairwise 1 (List.cons.{0} 0 (List.cons.{0} 2 List.nil.{0}))) true ∧ Eq.{1} (NyeStack.Sensing.Game.possible.{0} NyeStack.Sensing.Trial.pairwise 1 (List.cons.{0} 0 (List.cons.{0} 1 (List.cons.{0} 2 List.nil.{0})))) false",
+      "engine": {},
       "kind": "theorem",
       "module": "ObservationPolicy",
       "shape": "d542aebae33defe2785fd63f7a3dbe8fee9d03c2e99790e7fb8dd05124233365",
@@ -2072,30 +1714,17 @@
       "axioms": [
         "propext"
       ],
-      "display": "NyeStack.Sensing.Trial.remembered : And (Eq.{1} (NyeStack.Sensing.Game.possible.{0} (NyeStack.Sensing.Trial.earlySignal true) 2 (List.cons.{0} 0 (List.cons.{0} 1 List.nil.{0}))) true) (And (Eq.{1} (NyeStack.Sensing.Game.possible.{0} (NyeStack.Sensing.Trial.earlySignal true) 1 (List.cons.{0} 2 (List.cons.{0} 3 (List.cons.{0} 4 List.nil.{0})))) false) (And (Eq.{1} (NyeStack.Sensing.Game.possible.{0} (NyeStack.Sensing.Trial.earlySignal false) 1 (List.cons.{0} 0 (List.cons.{0} 1 List.nil.{0}))) true) (Eq.{1} (NyeStack.Sensing.Game.possible.{0} (NyeStack.Sensing.Trial.earlySignal false) 2 (List.cons.{0} 0 (List.cons.{0} 1 List.nil.{0}))) false)))",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "display": "NyeStack.Sensing.Trial.remembered : Eq.{1} (NyeStack.Sensing.Game.possible.{0} (NyeStack.Sensing.Trial.earlySignal true) 2 (List.cons.{0} 0 (List.cons.{0} 1 List.nil.{0}))) true ∧ Eq.{1} (NyeStack.Sensing.Game.possible.{0} (NyeStack.Sensing.Trial.earlySignal true) 1 (List.cons.{0} 2 (List.cons.{0} 3 (List.cons.{0} 4 List.nil.{0})))) false ∧ Eq.{1} (NyeStack.Sensing.Game.possible.{0} (NyeStack.Sensing.Trial.earlySignal false) 1 (List.cons.{0} 0 (List.cons.{0} 1 List.nil.{0}))) true ∧ Eq.{1} (NyeStack.Sensing.Game.possible.{0} (NyeStack.Sensing.Trial.earlySignal false) 2 (List.cons.{0} 0 (List.cons.{0} 1 List.nil.{0}))) false",
+      "engine": {},
       "kind": "theorem",
       "module": "ObservationPolicy",
       "shape": "a257f1b0e0d1931493ca4ff6bc612e4d5116d687c8ce982fc9bef0897ca30a4c",
       "type_sha256": "e2fa8a14a9dda95662188869831047aa41ef2ba465acfedd1231a9dd16c75829"
     },
     "NyeStack.Store.Trial.truncated": {
-      "axioms": [
-        "propext"
-      ],
-      "display": "NyeStack.Store.Trial.truncated : And (Eq.{1} (NyeStack.Store.confirms (NyeStack.Recipient.Trial.send NyeStack.Recipient.Trial.replacement) (NyeStack.Recipient.Reply.stored NyeStack.Recipient.Trial.receipt) (NyeStack.Store.image NyeStack.Recipient.Trial.saved)) true) (And (Eq.{1} (NyeStack.Store.confirms (NyeStack.Recipient.Trial.send NyeStack.Recipient.Trial.replacement) (NyeStack.Recipient.Reply.stored NyeStack.Recipient.Trial.receipt) (have __src := NyeStack.Store.image NyeStack.Recipient.Trial.saved; { control := NyeStack.Store.Image.control __src, payload := NyeStack.Store.Image.payload __src, index := List.take.{0} 2 (NyeStack.Store.rows NyeStack.Recipient.Trial.receipt), effect := NyeStack.Store.Image.effect __src })) false) (And (Eq.{1} (NyeStack.Store.confirms (NyeStack.Recipient.Trial.send NyeStack.Recipient.Trial.replacement) (NyeStack.Recipient.Reply.stored NyeStack.Recipient.Trial.receipt) (have __src := NyeStack.Store.image NyeStack.Recipient.Trial.saved; { control := NyeStack.Store.Image.control __src, payload := none.{0}, index := NyeStack.Store.Image.index __src, effect := NyeStack.Store.Image.effect __src })) false) (Eq.{1} (NyeStack.Store.confirms (NyeStack.Recipient.Trial.send NyeStack.Recipient.Trial.first) (NyeStack.Recipient.Reply.stored NyeStack.Recipient.Trial.receipt) (NyeStack.Store.image NyeStack.Recipient.Trial.saved)) false)))",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "propext"
-        ]
-      },
+      "axioms": [],
+      "display": "NyeStack.Store.Trial.truncated : Eq.{1} (NyeStack.Store.confirms (NyeStack.Recipient.Trial.send NyeStack.Recipient.Trial.replacement) (NyeStack.Recipient.Reply.stored NyeStack.Recipient.Trial.receipt) (NyeStack.Store.image NyeStack.Recipient.Trial.saved)) true ∧ Eq.{1} (NyeStack.Store.confirms (NyeStack.Recipient.Trial.send NyeStack.Recipient.Trial.replacement) (NyeStack.Recipient.Reply.stored NyeStack.Recipient.Trial.receipt) (have __src := NyeStack.Store.image NyeStack.Recipient.Trial.saved; { control := __src.control, payload := __src.payload, index := List.take.{0} 2 (NyeStack.Store.rows NyeStack.Recipient.Trial.receipt), effect := __src.effect })) false ∧ Eq.{1} (NyeStack.Store.confirms (NyeStack.Recipient.Trial.send NyeStack.Recipient.Trial.replacement) (NyeStack.Recipient.Reply.stored NyeStack.Recipient.Trial.receipt) (have __src := NyeStack.Store.image NyeStack.Recipient.Trial.saved; { control := __src.control, payload := none.{0}, index := __src.index, effect := __src.effect })) false ∧ Eq.{1} (NyeStack.Store.confirms (NyeStack.Recipient.Trial.send NyeStack.Recipient.Trial.first) (NyeStack.Recipient.Reply.stored NyeStack.Recipient.Trial.receipt) (NyeStack.Store.image NyeStack.Recipient.Trial.saved)) false",
+      "engine": {},
       "kind": "theorem",
       "module": "CommitCuts",
       "shape": "579a413a70022e7aa39a2176cef58e9a765445b61c1e538b29ec78d5f41f485d",
@@ -2103,17 +1732,10 @@
     },
     "NyeStack.Store.atomic": {
       "axioms": [
-        "Quot.sound",
         "propext"
       ],
-      "display": "NyeStack.Store.atomic : ∀ (s : NyeStack.Recipient.State) (a : NyeStack.Recipient.Action) (k : Nat), have old := NyeStack.Store.image s; have next := NyeStack.Store.image (NyeStack.Recipient.advance s a); have j := NyeStack.Store.cut old next k; Or (Eq.{1} (NyeStack.Store.Journal.durable (NyeStack.Store.recover j)) next) (And (Eq.{1} (NyeStack.Store.Journal.durable (NyeStack.Store.recover j)) old) (Eq.{1} (NyeStack.Store.Journal.ack j) false))",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "display": "NyeStack.Store.atomic : ∀ (s : NyeStack.Recipient.State) (a : NyeStack.Recipient.Action) (k : Nat), have old := NyeStack.Store.image s; have next := NyeStack.Store.image (NyeStack.Recipient.advance s a); have j := NyeStack.Store.cut old next k; Eq.{1} (NyeStack.Store.recover j).durable next ∨ Eq.{1} (NyeStack.Store.recover j).durable old ∧ Eq.{1} j.ack false",
+      "engine": {},
       "kind": "theorem",
       "module": "CommitCuts",
       "shape": "0836a00d50727807453c43217566ecaf47a399c5cb1a1e3f71482d5698f4ac13",
@@ -2133,16 +1755,9 @@
       "type_sha256": "fb3c30545f551188eedc876c6e4c8b6dc7c40eeb3421504f0d5a94faf1359e4c"
     },
     "NyeStack.Store.confirms": {
-      "axioms": [
-        "propext"
-      ],
+      "axioms": [],
       "display": "NyeStack.Store.confirms : NyeStack.Recipient.Action → NyeStack.Recipient.Reply → NyeStack.Store.Image → Bool",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "propext"
-        ]
-      },
+      "engine": {},
       "kind": "definition",
       "module": "CommitCuts",
       "shape": "5375eab76a862c129768ed4b928fc7f77637d02019a5e43b9979b17d6bf35862",
@@ -2159,17 +1774,10 @@
     },
     "NyeStack.Store.everyCut": {
       "axioms": [
-        "Quot.sound",
         "propext"
       ],
-      "display": "NyeStack.Store.everyCut : ∀ (old next : NyeStack.Store.Image) (k : Nat), And (Eq.{1} (NyeStack.Store.Journal.durable (NyeStack.Store.recover (NyeStack.Store.cut old next k))) (ite.{1} (LT.lt.{0} k 6) old next)) (Eq.{1} (NyeStack.Store.Journal.ack (NyeStack.Store.cut old next k)) (decide (LE.le.{0} 7 k)))",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "display": "NyeStack.Store.everyCut : ∀ (old next : NyeStack.Store.Image) (k : Nat), Eq.{1} (NyeStack.Store.recover (NyeStack.Store.cut old next k)).durable (ite.{1} (LT.lt.{0} k 6) old next) ∧ Eq.{1} (NyeStack.Store.cut old next k).ack (decide (LE.le.{0} 7 k))",
+      "engine": {},
       "kind": "theorem",
       "module": "CommitCuts",
       "shape": "510654eaced8e54c168a132454deeece296e8d1b818f1abf42ebdfd44af92d9a",
@@ -2188,13 +1796,8 @@
       "axioms": [
         "propext"
       ],
-      "display": "@NyeStack.Store.readback : ∀ {a : NyeStack.Recipient.Action} {reply : NyeStack.Recipient.Reply} {seen : NyeStack.Store.Image}, Eq.{1} (NyeStack.Store.confirms a reply seen) true → Exists.{1} fun r => And (Eq.{1} reply (NyeStack.Recipient.Reply.stored r)) (And (Eq.{1} (NyeStack.Recipient.Action.call a) (NyeStack.Recipient.Call.submit (NyeStack.Recipient.Receipt.body r) (NyeStack.Recipient.Receipt.writer r))) (And (Eq.{1} (NyeStack.Recipient.Action.owner a) (NyeStack.Recipient.Receipt.owner r)) (And (Eq.{1} (NyeStack.Recipient.Action.tick a) (NyeStack.Recipient.Receipt.tick r)) (And (Eq.{1} (NyeStack.Store.Image.effect seen) (some.{0} r)) (And (Eq.{1} (NyeStack.Store.Image.payload seen) (some.{0} (NyeStack.Recipient.Receipt.body r))) (And (Eq.{1} (NyeStack.Store.Image.index seen) (NyeStack.Store.rows r)) (And (Eq.{1} (List.length.{0} (NyeStack.Store.Image.index seen)) (NyeStack.Recipient.Receipt.count r)) (Eq.{1} (HMul.hMul.{0, 0, 0} (NyeStack.Records.Body.width (NyeStack.Recipient.Receipt.body r)) (NyeStack.Recipient.Receipt.count r)) (List.length.{0} (NyeStack.Records.Body.data (NyeStack.Recipient.Receipt.body r)))))))))))",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "propext"
-        ]
-      },
+      "display": "@NyeStack.Store.readback : ∀ {a : NyeStack.Recipient.Action} {reply : NyeStack.Recipient.Reply} {seen : NyeStack.Store.Image}, Eq.{1} (NyeStack.Store.confirms a reply seen) true → Exists.{1} fun r => Eq.{1} reply (NyeStack.Recipient.Reply.stored r) ∧ Eq.{1} a.call (NyeStack.Recipient.Call.submit r.body r.writer) ∧ Eq.{1} a.owner r.owner ∧ Eq.{1} a.tick r.tick ∧ Eq.{1} seen.effect (some.{0} r) ∧ Eq.{1} seen.payload (some.{0} r.body) ∧ Eq.{1} seen.index (NyeStack.Store.rows r) ∧ Eq.{1} (List.length.{0} seen.index) r.count ∧ Eq.{1} (HMul.hMul.{0, 0, 0} r.body.width r.count) (List.length.{0} r.body.data)",
+      "engine": {},
       "kind": "theorem",
       "module": "CommitCuts",
       "shape": "a026212f80fe9d63b860bb802642be9aa7fadc41239e7244ddfab92d346fbbe8",
@@ -2213,7 +1816,7 @@
       "axioms": [
         "propext"
       ],
-      "display": "NyeStack.Support.Cases.cycle : And (Eq.{1} (NyeStack.Support.closedRegion.{0} (NyeStack.Support.Cases.snapshot 15) (List.cons.{0} 3 List.nil.{0})) true) (And (Eq.{1} (NyeStack.Support.closedRegion.{0} (NyeStack.Support.Cases.snapshot 15) (List.cons.{0} 0 (List.cons.{0} 1 (List.cons.{0} 2 (List.cons.{0} 3 List.nil.{0}))))) false) (And (Eq.{1} (NyeStack.Support.closedRegion.{0} (NyeStack.Support.Cases.snapshot 12) (List.cons.{0} 0 (List.cons.{0} 1 (List.cons.{0} 2 (List.cons.{0} 3 List.nil.{0}))))) true) (Eq.{1} (NyeStack.Support.closedRegion.{0} (NyeStack.Support.Cases.snapshot 12) (List.cons.{0} 0 (List.cons.{0} 1 (List.cons.{0} 3 List.nil.{0})))) false)))",
+      "display": "NyeStack.Support.Cases.cycle : Eq.{1} (NyeStack.Support.closedRegion.{0} (NyeStack.Support.Cases.snapshot 15) (List.cons.{0} 3 List.nil.{0})) true ∧ Eq.{1} (NyeStack.Support.closedRegion.{0} (NyeStack.Support.Cases.snapshot 15) (List.cons.{0} 0 (List.cons.{0} 1 (List.cons.{0} 2 (List.cons.{0} 3 List.nil.{0}))))) false ∧ Eq.{1} (NyeStack.Support.closedRegion.{0} (NyeStack.Support.Cases.snapshot 12) (List.cons.{0} 0 (List.cons.{0} 1 (List.cons.{0} 2 (List.cons.{0} 3 List.nil.{0}))))) true ∧ Eq.{1} (NyeStack.Support.closedRegion.{0} (NyeStack.Support.Cases.snapshot 12) (List.cons.{0} 0 (List.cons.{0} 1 (List.cons.{0} 3 List.nil.{0})))) false",
       "engine": {},
       "kind": "theorem",
       "module": "SupportPaths",
@@ -2224,7 +1827,7 @@
       "axioms": [
         "propext"
       ],
-      "display": "NyeStack.Support.Cases.late : And (Eq.{1} (NyeStack.Support.shortest.{0} (NyeStack.Support.Cases.snapshot 15) 0 (List.cons.{0} 1 (List.cons.{0} 2 List.nil.{0}))) true) (And (Eq.{1} (NyeStack.Support.within.{0} (NyeStack.Support.Cases.snapshot 15) 1 0) false) (Eq.{1} (NyeStack.Support.shortest.{0} (NyeStack.Support.Cases.snapshot 15) 0 (List.cons.{0} 3 (List.cons.{0} 2 List.nil.{0}))) false))",
+      "display": "NyeStack.Support.Cases.late : Eq.{1} (NyeStack.Support.shortest.{0} (NyeStack.Support.Cases.snapshot 15) 0 (List.cons.{0} 1 (List.cons.{0} 2 List.nil.{0}))) true ∧ Eq.{1} (NyeStack.Support.within.{0} (NyeStack.Support.Cases.snapshot 15) 1 0) false ∧ Eq.{1} (NyeStack.Support.shortest.{0} (NyeStack.Support.Cases.snapshot 15) 0 (List.cons.{0} 3 (List.cons.{0} 2 List.nil.{0}))) false",
       "engine": {},
       "kind": "theorem",
       "module": "SupportPaths",
@@ -2245,7 +1848,7 @@
     },
     "NyeStack.Support.Cases.repairWriter": {
       "axioms": [],
-      "display": "NyeStack.Support.Cases.repairWriter : And (Eq.{1} (NyeStack.Support.gaps.{0} (List.cons.{0} 0 (List.cons.{0} 1 (List.cons.{0} 2 List.nil.{0}))) fun w => decide (LT.lt.{0} w 2)) (List.cons.{0} 2 List.nil.{0})) (Eq.{1} (NyeStack.Support.gaps.{0} (List.cons.{0} 0 (List.cons.{0} 1 (List.cons.{0} 2 List.nil.{0}))) fun w => decide (LT.lt.{0} w 3)) List.nil.{0})",
+      "display": "NyeStack.Support.Cases.repairWriter : Eq.{1} (NyeStack.Support.gaps.{0} (List.cons.{0} 0 (List.cons.{0} 1 (List.cons.{0} 2 List.nil.{0}))) fun w => decide (LT.lt.{0} w 2)) (List.cons.{0} 2 List.nil.{0}) ∧ Eq.{1} (NyeStack.Support.gaps.{0} (List.cons.{0} 0 (List.cons.{0} 1 (List.cons.{0} 2 List.nil.{0}))) fun w => decide (LT.lt.{0} w 3)) List.nil.{0}",
       "engine": {},
       "kind": "theorem",
       "module": "SupportPaths",
@@ -2256,7 +1859,7 @@
       "axioms": [
         "propext"
       ],
-      "display": "@NyeStack.Support.admitted_at.{u_1} : ∀ {V : Type u_1} {parents : V → List.{u_1} V} {available : V → Option.{0} Nat} {forbidden : V → Bool} {cutoff : Nat} {keep : V → Prop}, NyeStack.Support.Barrier.{u_1} (NyeStack.Support.exposure.{u_1} parents available forbidden cutoff) keep → ∀ {x : V}, keep x → And (Eq.{1} (forbidden x) false) (Exists.{1} fun t => And (Eq.{1} (available x) (some.{0} t)) (LE.le.{0} t cutoff))",
+      "display": "@NyeStack.Support.admitted_at.{u_1} : ∀ {V : Type u_1} {parents : V → List.{u_1} V} {available : V → Option.{0} Nat} {forbidden : V → Bool} {cutoff : Nat} {keep : V → Prop}, NyeStack.Support.Barrier.{u_1} (NyeStack.Support.exposure.{u_1} parents available forbidden cutoff) keep → ∀ {x : V}, keep x → Eq.{1} (forbidden x) false ∧ Exists.{1} fun t => Eq.{1} (available x) (some.{0} t) ∧ LE.le.{0} t cutoff",
       "engine": {},
       "kind": "theorem",
       "module": "SupportPaths",
@@ -2279,7 +1882,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "@NyeStack.Support.closedRegion_iff.{u_1} : ∀ {V : Type u_1} (g : NyeStack.Support.Graph.{u_1} V) [inst : DecidableEq.{u_1 + 1} V] (region : List.{u_1} V), Iff (Eq.{1} (NyeStack.Support.closedRegion.{u_1} g region) true) (NyeStack.Support.Barrier.{u_1} g fun x => Membership.mem.{u_1, u_1} region x)",
+      "display": "@NyeStack.Support.closedRegion_iff.{u_1} : ∀ {V : Type u_1} (g : NyeStack.Support.Graph.{u_1} V) [inst : DecidableEq.{u_1 + 1} V] (region : List.{u_1} V), Eq.{1} (NyeStack.Support.closedRegion.{u_1} g region) true ↔ NyeStack.Support.Barrier.{u_1} g fun x => Membership.mem.{u_1, u_1} region x",
       "engine": {},
       "kind": "theorem",
       "module": "SupportPaths",
@@ -2292,7 +1895,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "@NyeStack.Support.covered.{u_1} : ∀ {V : Type u_1} (writers : List.{u_1} V) (cleared : V → Bool), Iff (Eq.{u_1 + 1} (NyeStack.Support.gaps.{u_1} writers cleared) List.nil.{u_1}) (∀ (w : V), Membership.mem.{u_1, u_1} writers w → Eq.{1} (cleared w) true)",
+      "display": "@NyeStack.Support.covered.{u_1} : ∀ {V : Type u_1} (writers : List.{u_1} V) (cleared : V → Bool), Eq.{u_1 + 1} (NyeStack.Support.gaps.{u_1} writers cleared) List.nil.{u_1} ↔ ∀ (w : V), Membership.mem.{u_1, u_1} writers w → Eq.{1} (cleared w) true",
       "engine": {},
       "kind": "theorem",
       "module": "SupportPaths",
@@ -2301,7 +1904,7 @@
     },
     "NyeStack.Support.excluded": {
       "axioms": [],
-      "display": "@NyeStack.Support.excluded.{u_1} : ∀ {V : Type u_1} (g : NyeStack.Support.Graph.{u_1} V) {keep : V → Prop}, NyeStack.Support.Barrier.{u_1} g keep → ∀ {x : V} {n : Nat}, NyeStack.Support.Path.{u_1} g x n → Not (keep x)",
+      "display": "@NyeStack.Support.excluded.{u_1} : ∀ {V : Type u_1} (g : NyeStack.Support.Graph.{u_1} V) {keep : V → Prop}, NyeStack.Support.Barrier.{u_1} g keep → ∀ {x : V} {n : Nat}, NyeStack.Support.Path.{u_1} g x n → ¬keep x",
       "engine": {},
       "kind": "theorem",
       "module": "SupportPaths",
@@ -2330,7 +1933,7 @@
       "axioms": [
         "propext"
       ],
-      "display": "@NyeStack.Support.missing_iff.{u_1} : ∀ {V : Type u_1} (writers : List.{u_1} V) (cleared : V → Bool) (w : V), Iff (Membership.mem.{u_1, u_1} (NyeStack.Support.gaps.{u_1} writers cleared) w) (And (Membership.mem.{u_1, u_1} writers w) (Eq.{1} (cleared w) false))",
+      "display": "@NyeStack.Support.missing_iff.{u_1} : ∀ {V : Type u_1} (writers : List.{u_1} V) (cleared : V → Bool) (w : V), Membership.mem.{u_1, u_1} (NyeStack.Support.gaps.{u_1} writers cleared) w ↔ Membership.mem.{u_1, u_1} writers w ∧ Eq.{1} (cleared w) false",
       "engine": {},
       "kind": "theorem",
       "module": "SupportPaths",
@@ -2339,7 +1942,7 @@
     },
     "NyeStack.Support.must_replay": {
       "axioms": [],
-      "display": "@NyeStack.Support.must_replay.{u_1} : ∀ {V : Type u_1} (g : NyeStack.Support.Graph.{u_1} V) {old : V → Prop}, NyeStack.Support.Barrier.{u_1} g old → ∀ {x : V} {n : Nat}, NyeStack.Support.Path.{u_1} g x n → ∀ {fresh : V → Prop}, Or (old x) (fresh x) → fresh x",
+      "display": "@NyeStack.Support.must_replay.{u_1} : ∀ {V : Type u_1} (g : NyeStack.Support.Graph.{u_1} V) {old : V → Prop}, NyeStack.Support.Barrier.{u_1} g old → ∀ {x : V} {n : Nat}, NyeStack.Support.Path.{u_1} g x n → ∀ {fresh : V → Prop}, old x ∨ fresh x → fresh x",
       "engine": {},
       "kind": "theorem",
       "module": "SupportPaths",
@@ -2362,14 +1965,8 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "@NyeStack.Support.shortest_sound.{u_1} : ∀ {V : Type u_1} (g : NyeStack.Support.Graph.{u_1} V) [inst : DecidableEq.{u_1 + 1} V] {x : V} {xs : List.{u_1} V}, Eq.{1} (NyeStack.Support.shortest.{u_1} g x xs) true → And (NyeStack.Support.Path.{u_1} g x (List.length.{u_1} xs)) (∀ (k : Nat), NyeStack.Support.Path.{u_1} g x k → LE.le.{0} (List.length.{u_1} xs) k)",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "display": "@NyeStack.Support.shortest_sound.{u_1} : ∀ {V : Type u_1} (g : NyeStack.Support.Graph.{u_1} V) [inst : DecidableEq.{u_1 + 1} V] {x : V} {xs : List.{u_1} V}, Eq.{1} (NyeStack.Support.shortest.{u_1} g x xs) true → NyeStack.Support.Path.{u_1} g x (List.length.{u_1} xs) ∧ ∀ (k : Nat), NyeStack.Support.Path.{u_1} g x k → LE.le.{0} (List.length.{u_1} xs) k",
+      "engine": {},
       "kind": "theorem",
       "module": "SupportPaths",
       "shape": "d1fc98c860cd0f74ee2fdc6a087df04bac542578f04a324c30be855cdf464f2a",
@@ -2378,12 +1975,10 @@
     "NyeStack.Support.within": {
       "axioms": [],
       "display": "@NyeStack.Support.within.{u_1} : {V : Type u_1} → NyeStack.Support.Graph.{u_1} V → Nat → V → Bool",
-      "engine": {
-        "shape": "4280bbfa88917c77807fab229e0b04cc3123846ed7bfeb7a6446f20f37ccb240"
-      },
+      "engine": {},
       "kind": "definition",
       "module": "SupportPaths",
-      "shape": "7f976335ef1f9c19319a40efcf2102ca2e0c81b0d7eb704c70b178b5829b7d5f",
+      "shape": "4280bbfa88917c77807fab229e0b04cc3123846ed7bfeb7a6446f20f37ccb240",
       "type_sha256": "e880a8b12e955e5fd8aea0039ac74fc49af05d104cb87c15c164f5fddd6f693d"
     },
     "NyeStack.Support.within_iff": {
@@ -2391,7 +1986,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "@NyeStack.Support.within_iff.{u_1} : ∀ {V : Type u_1} (g : NyeStack.Support.Graph.{u_1} V) (budget : Nat) (x : V), Iff (Eq.{1} (NyeStack.Support.within.{u_1} g budget x) true) (Exists.{1} fun n => And (LE.le.{0} n budget) (NyeStack.Support.Path.{u_1} g x n))",
+      "display": "@NyeStack.Support.within_iff.{u_1} : ∀ {V : Type u_1} (g : NyeStack.Support.Graph.{u_1} V) (budget : Nat) (x : V), Eq.{1} (NyeStack.Support.within.{u_1} g budget x) true ↔ Exists.{1} fun n => LE.le.{0} n budget ∧ NyeStack.Support.Path.{u_1} g x n",
       "engine": {},
       "kind": "theorem",
       "module": "SupportPaths",
@@ -2400,17 +1995,10 @@
     },
     "NyeStack.TriangleRules.checkerControl": {
       "axioms": [
-        "Quot.sound",
         "propext"
       ],
-      "display": "NyeStack.TriangleRules.checkerControl : Not (∀ (i : NyeStack.Rule.Slot.{0, 0, 0} (NyeStack.Assurance.validation.{0, 0, 0} NyeStack.CNF.Resolution.checker NyeStack.CNF.Triangle.formula Unit.unit (List.take.{0} 4 NyeStack.CNF.Resolution.five))), NyeStack.Rule.need.{0, 0, 0} (NyeStack.Assurance.validation.{0, 0, 0} NyeStack.CNF.Resolution.checker NyeStack.CNF.Triangle.formula Unit.unit (List.take.{0} 4 NyeStack.CNF.Resolution.five)) i)",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "display": "NyeStack.TriangleRules.checkerControl : ¬∀ (i : NyeStack.Rule.Slot.{0, 0, 0} (NyeStack.Assurance.validation.{0, 0, 0} NyeStack.CNF.Resolution.checker NyeStack.CNF.Triangle.formula () (List.take.{0} 4 NyeStack.CNF.Resolution.five))), NyeStack.Rule.need.{0, 0, 0} (NyeStack.Assurance.validation.{0, 0, 0} NyeStack.CNF.Resolution.checker NyeStack.CNF.Triangle.formula () (List.take.{0} 4 NyeStack.CNF.Resolution.five)) i",
+      "engine": {},
       "kind": "theorem",
       "module": "TriangleRules",
       "shape": "31d1caa1d17d809775f598f2d660017361dd8a0b638f00a9a5234af90dcbd563",
@@ -2447,7 +2035,7 @@
         "Quot.sound",
         "propext"
       ],
-      "display": "NyeStack.TriangleRules.scope : Not (NyeStack.CNF.Unsat NyeStack.CNF.Triangle.relaxed)",
+      "display": "NyeStack.TriangleRules.scope : ¬NyeStack.CNF.Unsat NyeStack.CNF.Triangle.relaxed",
       "engine": {},
       "kind": "theorem",
       "module": "TriangleRules",
@@ -2471,12 +2059,7 @@
         "propext"
       ],
       "display": "NyeStack.UseCases.byCall : NyeStack.Kernel.Use.{0, 0} (NyeStack.UseCases.query 2)",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "propext"
-        ]
-      },
+      "engine": {},
       "kind": "definition",
       "module": "CheckedUse",
       "shape": "5eddafada52f8694bcaf6564a373a915c95437ed4902fec8f4bcb6a5816ac844",
@@ -2486,13 +2069,8 @@
       "axioms": [
         "propext"
       ],
-      "display": "NyeStack.UseCases.drift : And (Eq.{1} (NyeStack.Kernel.Use.current.{0, 0} NyeStack.UseCases.byCall (NyeStack.UseCases.query 4)) false) (And (Eq.{1} (NyeStack.Kernel.Use.current.{0, 0} NyeStack.UseCases.byFact (NyeStack.UseCases.query 4)) true) (And (Eq.{1} (Option.isSome.{0} (NyeStack.Kernel.Use.accept.{0, 0} (NyeStack.UseCases.query 4) (NyeStack.Kernel.Use.code.{0, 0} NyeStack.UseCases.byCall))) false) (Eq.{1} (Option.isSome.{0} (NyeStack.Kernel.Use.accept.{0, 0} (NyeStack.UseCases.query 4) (NyeStack.Kernel.Use.code.{0, 0} NyeStack.UseCases.byFact))) true)))",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "propext"
-        ]
-      },
+      "display": "NyeStack.UseCases.drift : Eq.{1} (NyeStack.Kernel.Use.current.{0, 0} NyeStack.UseCases.byCall (NyeStack.UseCases.query 4)) false ∧ Eq.{1} (NyeStack.Kernel.Use.current.{0, 0} NyeStack.UseCases.byFact (NyeStack.UseCases.query 4)) true ∧ Eq.{1} (Option.isSome.{0} (NyeStack.Kernel.Use.accept.{0, 0} (NyeStack.UseCases.query 4) (NyeStack.Kernel.Use.code.{0, 0} NyeStack.UseCases.byCall))) false ∧ Eq.{1} (Option.isSome.{0} (NyeStack.Kernel.Use.accept.{0, 0} (NyeStack.UseCases.query 4) (NyeStack.Kernel.Use.code.{0, 0} NyeStack.UseCases.byFact))) true",
+      "engine": {},
       "kind": "theorem",
       "module": "CheckedUse",
       "shape": "632abf1796b4aeb67b22d1938469d52078d4f89f00ceafdee9bb26a3971b58bd",
@@ -2503,12 +2081,7 @@
         "propext"
       ],
       "display": "NyeStack.UseCases.exhausted : Eq.{1} (NyeStack.Kernel.Use.search.{0, 0} (NyeStack.UseCases.query 4) 1 (List.cons.{0} (NyeStack.Kernel.Use.code.{0, 0} NyeStack.UseCases.byCall) (List.cons.{0} (NyeStack.Kernel.Use.code.{0, 0} NyeStack.UseCases.byFact) List.nil.{0}))) (NyeStack.Kernel.Use.Response.residual.{0, 0} 1 1)",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "propext"
-        ]
-      },
+      "engine": {},
       "kind": "theorem",
       "module": "CheckedUse",
       "shape": "18d4ea35ed59eede2c4b7072d61d230fa35ef42ce7e6d7e8400b61afb7e7f56e",
@@ -2520,13 +2093,7 @@
         "propext"
       ],
       "display": "NyeStack.UseCases.sameAnswer : Eq.{1} (Subtype.val.{1} (NyeStack.Kernel.Use.answer.{0, 0} NyeStack.UseCases.survivor)) (Subtype.val.{1} (NyeStack.Kernel.Use.answer.{0, 0} NyeStack.UseCases.byCall))",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "engine": {},
       "kind": "theorem",
       "module": "CheckedUse",
       "shape": "35d60aa1e33dcdc4772e80ae21475bb2c4a1fb3b7238b4b6406dea7c2b541958",
@@ -2537,12 +2104,7 @@
         "propext"
       ],
       "display": "NyeStack.UseCases.separate : NyeStack.Kernel.Use.Apart.{0, 0} NyeStack.UseCases.byCall NyeStack.UseCases.byFact",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "propext"
-        ]
-      },
+      "engine": {},
       "kind": "theorem",
       "module": "CheckedUse",
       "shape": "be32890554e75bcb1063bd20f4e893939bc38652d7a1ccba7b4aa9dc69e2d3f7",
@@ -2554,13 +2116,7 @@
         "propext"
       ],
       "display": "NyeStack.UseCases.survivor : NyeStack.Kernel.Use.{0, 0} (NyeStack.UseCases.query 4)",
-      "engine": {
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ]
-      },
+      "engine": {},
       "kind": "definition",
       "module": "CheckedUse",
       "shape": "156a6741baf89d3c2faab1c0271941a77f6a57956ca65e0ddd1a475c0e047c93",
@@ -2586,7 +2142,7 @@
     },
     "NyeStack.Views.Geometry.impossible": {
       "axioms": [],
-      "display": "NyeStack.Views.Geometry.impossible : Not (Exists.{1} fun f => NyeStack.Pilot.Problem.Works (NyeStack.Views.Geometry.decoder false) f)",
+      "display": "NyeStack.Views.Geometry.impossible : ¬Exists.{1} fun f => (NyeStack.Views.Geometry.decoder false).Works f",
       "engine": {},
       "kind": "theorem",
       "module": "Views",
@@ -2595,7 +2151,7 @@
     },
     "NyeStack.Views.Geometry.invalidated": {
       "axioms": [],
-      "display": "NyeStack.Views.Geometry.invalidated : And (Eq.{1} (Option.isSome.{0} (NyeStack.Spec.Checker.submit.{0, 0, 0} (NyeStack.Pilot.Problem.checker (NyeStack.Views.Geometry.decoder false)) (Subtype.mk.{1} Unit.unit trivial) Unit.unit (Prod.mk.{0, 0} NyeStack.Views.Geometry.up NyeStack.Views.Geometry.down))) true) (Eq.{1} (Option.isSome.{0} (NyeStack.Spec.Checker.submit.{0, 0, 0} (NyeStack.Pilot.Problem.checker (NyeStack.Views.Geometry.decoder true)) (Subtype.mk.{1} Unit.unit trivial) Unit.unit (Prod.mk.{0, 0} NyeStack.Views.Geometry.up NyeStack.Views.Geometry.down))) false)",
+      "display": "NyeStack.Views.Geometry.invalidated : Eq.{1} (Option.isSome.{0} (NyeStack.Spec.Checker.submit.{0, 0, 0} (NyeStack.Views.Geometry.decoder false).checker (Subtype.mk.{1} () trivial) () (Prod.mk.{0, 0} NyeStack.Views.Geometry.up NyeStack.Views.Geometry.down))) true ∧ Eq.{1} (Option.isSome.{0} (NyeStack.Spec.Checker.submit.{0, 0, 0} (NyeStack.Views.Geometry.decoder true).checker (Subtype.mk.{1} () trivial) () (Prod.mk.{0, 0} NyeStack.Views.Geometry.up NyeStack.Views.Geometry.down))) false",
       "engine": {},
       "kind": "theorem",
       "module": "Views",
@@ -2604,7 +2160,7 @@
     },
     "NyeStack.Views.Geometry.withSignal": {
       "axioms": [],
-      "display": "NyeStack.Views.Geometry.withSignal : NyeStack.Spec.Method.{0, 0} (NyeStack.Pilot.Problem.repaired (NyeStack.Views.Geometry.decoder true))",
+      "display": "NyeStack.Views.Geometry.withSignal : NyeStack.Spec.Method.{0, 0} (NyeStack.Views.Geometry.decoder true).repaired",
       "engine": {},
       "kind": "definition",
       "module": "Views",
@@ -2615,7 +2171,7 @@
       "axioms": [
         "propext"
       ],
-      "display": "@NyeStack.Views.Machine.allCalls : ∀ {S X E A B : Type} (m : NyeStack.Views.Machine S X E) (saved : S → A) (allowed : X → B), (∀ (s t : S) (x y : X), Eq.{1} (saved s) (saved t) → Eq.{1} (allowed x) (allowed y) → And (Eq.{1} (NyeStack.Views.Machine.send m s x) (NyeStack.Views.Machine.send m t y)) (Eq.{1} (saved (NyeStack.Views.Machine.next m s x)) (saved (NyeStack.Views.Machine.next m t y)))) → ∀ {s t : S} {xs ys : List.{0} X}, Eq.{1} (saved s) (saved t) → Eq.{1} (List.map.{0, 0} allowed xs) (List.map.{0, 0} allowed ys) → And (Eq.{1} (NyeStack.Views.Machine.run m s xs) (NyeStack.Views.Machine.run m t ys)) (Eq.{1} (List.map.{0, 0} List.length.{0} (NyeStack.Views.Machine.run m s xs)) (List.map.{0, 0} List.length.{0} (NyeStack.Views.Machine.run m t ys)))",
+      "display": "@NyeStack.Views.Machine.allCalls : ∀ {S X E A B : Type} (m : NyeStack.Views.Machine S X E) (saved : S → A) (allowed : X → B), (∀ (s t : S) (x y : X), Eq.{1} (saved s) (saved t) → Eq.{1} (allowed x) (allowed y) → Eq.{1} (m.send s x) (m.send t y) ∧ Eq.{1} (saved (m.next s x)) (saved (m.next t y))) → ∀ {s t : S} {xs ys : List.{0} X}, Eq.{1} (saved s) (saved t) → Eq.{1} (List.map.{0, 0} allowed xs) (List.map.{0, 0} allowed ys) → Eq.{1} (m.run s xs) (m.run t ys) ∧ Eq.{1} (List.map.{0, 0} List.length.{0} (m.run s xs)) (List.map.{0, 0} List.length.{0} (m.run t ys))",
       "engine": {},
       "kind": "theorem",
       "module": "Views",
@@ -2624,7 +2180,7 @@
     },
     "NyeStack.Views.Release.controls": {
       "axioms": [],
-      "display": "NyeStack.Views.Release.controls : And (Ne.{1} (NyeStack.Views.Channel.view.{0, 0, 0} (NyeStack.Views.Release.routes false) (Prod.mk.{0, 0} 1 true)) (NyeStack.Views.Channel.view.{0, 0, 0} (NyeStack.Views.Release.routes false) (Prod.mk.{0, 0} 2 true))) (Ne.{1} (NyeStack.Views.Channel.view.{0, 0, 0} (NyeStack.Views.Release.routes true) (Prod.mk.{0, 0} 1 true)) (NyeStack.Views.Channel.view.{0, 0, 0} (NyeStack.Views.Release.routes true) (Prod.mk.{0, 0} 1 false)))",
+      "display": "NyeStack.Views.Release.controls : Ne.{1} (NyeStack.Views.Channel.view.{0, 0, 0} (NyeStack.Views.Release.routes false) (Prod.mk.{0, 0} 1 true)) (NyeStack.Views.Channel.view.{0, 0, 0} (NyeStack.Views.Release.routes false) (Prod.mk.{0, 0} 2 true)) ∧ Ne.{1} (NyeStack.Views.Channel.view.{0, 0, 0} (NyeStack.Views.Release.routes true) (Prod.mk.{0, 0} 1 true)) (NyeStack.Views.Channel.view.{0, 0, 0} (NyeStack.Views.Release.routes true) (Prod.mk.{0, 0} 1 false))",
       "engine": {},
       "kind": "theorem",
       "module": "Views",
@@ -2633,7 +2189,7 @@
     },
     "NyeStack.Views.Release.lengthLeak": {
       "axioms": [],
-      "display": "NyeStack.Views.Release.lengthLeak : And (Eq.{1} (Prod.fst.{0, 0} (NyeStack.Pilot.Problem.want NyeStack.Views.Release.exposed (Prod.mk.{0, 0} 1 true))) (Prod.fst.{0, 0} (NyeStack.Pilot.Problem.want NyeStack.Views.Release.exposed (Prod.mk.{0, 0} 1 false)))) (And (Ne.{1} (List.length.{0} (Prod.snd.{0, 0} (NyeStack.Pilot.Problem.want NyeStack.Views.Release.exposed (Prod.mk.{0, 0} 1 true)))) (List.length.{0} (Prod.snd.{0, 0} (NyeStack.Pilot.Problem.want NyeStack.Views.Release.exposed (Prod.mk.{0, 0} 1 false))))) (Not (Exists.{1} fun f => NyeStack.Pilot.Problem.Works NyeStack.Views.Release.exposed f)))",
+      "display": "NyeStack.Views.Release.lengthLeak : Eq.{1} (Prod.fst.{0, 0} (NyeStack.Views.Release.exposed.want (Prod.mk.{0, 0} 1 true))) (Prod.fst.{0, 0} (NyeStack.Views.Release.exposed.want (Prod.mk.{0, 0} 1 false))) ∧ Ne.{1} (List.length.{0} (Prod.snd.{0, 0} (NyeStack.Views.Release.exposed.want (Prod.mk.{0, 0} 1 true)))) (List.length.{0} (Prod.snd.{0, 0} (NyeStack.Views.Release.exposed.want (Prod.mk.{0, 0} 1 false)))) ∧ ¬Exists.{1} fun f => NyeStack.Views.Release.exposed.Works f",
       "engine": {},
       "kind": "theorem",
       "module": "Views",
@@ -2972,7 +2528,7 @@
       "challenges": [
         "NyeStack.ColorCodes.extraBit"
       ],
-      "guide_sha256": "13124ef8bef5cde43e18f9277a00e09249a2b79834970b4b79b9c5cf5cb3598d",
+      "guide_sha256": "0246308d971c56ad3d937a5593242a8fe17d169bab0d2fd09c175c907f80152a",
       "inputs": "A finite vertex order, one bit per unordered pair and matching triangle tests",
       "laws": [
         "NyeStack.ColorCodes.once",
@@ -3125,7 +2681,7 @@
         "NyeStack.UseCases.exhausted",
         "NyeStack.UseCases.drift"
       ],
-      "guide_sha256": "8441eec13701eec116a5d02ff36ce095779b388b622adce786ad0d708bd26d64",
+      "guide_sha256": "83c312e7c1c2f1c4053710f5cd1247f5f870f0a5ee5940e779b5047ca1c88abc",
       "inputs": "Exact receiver question, allowed catalog, candidate recipes and attempt budget",
       "laws": [
         "NyeStack.Kernel.Use.success",
@@ -3384,7 +2940,7 @@
         "NyeStack.Relative.noTransfer",
         "NyeStack.Relative.mapAlone"
       ],
-      "guide_sha256": "2a9f0eac5dcd7daf5ea6eb7f7756a2cd9223ef78d2a50b3c4db962196a3819a2",
+      "guide_sha256": "b4853209e839e6f21f0eeeb7b13fbe2f2f714b7e5d847b329f45497b4420b062",
       "inputs": "Two explicit calculi, total derivation translation, bottom reflection and base consistency",
       "laws": [
         "NyeStack.Relative.transfer"
@@ -3405,14 +2961,14 @@
         "Inventory"
       ],
       "path": "examples/verification/assurance/Accounting.lean",
-      "sha256": "36c527d8c254bc8b31d7183ea192ea87f1ae94b5d3694ec2617196dcc39f34d7"
+      "sha256": "948903eeefed2a0f5671ec69ccf81238c9d22fbfdeacacd29d3162a108bc6b1b"
     },
     "AdapterCases": {
       "imports": [
         "CommitCuts"
       ],
       "path": "examples/verification/assurance/AdapterCases.lean",
-      "sha256": "5cacf9817eac6e8425b3f2f89a1523bdb8d2a503717eb0d3e8730ef43d0a006c"
+      "sha256": "1404ee4d7434c4b87982dfdc82a737f35eb6f6243ff00113e6d63ae5cecd399f"
     },
     "Applications": {
       "imports": [
@@ -3458,14 +3014,14 @@
         "Ramsey33"
       ],
       "path": "examples/verification/assurance/ColorCodes.lean",
-      "sha256": "45b2fb2162ee7eb557e45de0c0c9208d6ad3b9b9469d111ca6b3ebb33384261c"
+      "sha256": "888ca53a53038ea4eefa7ee3468fd585ef510bbbc19d4e0092c3e76550b66ebb"
     },
     "CommitCuts": {
       "imports": [
         "Recipient"
       ],
       "path": "examples/verification/assurance/CommitCuts.lean",
-      "sha256": "a4f212f79bce2a9e9cedd69fbec5b8472147b5d6b790e5bb2e7d006088384e9b"
+      "sha256": "acf6458a32f39186a96d314cebff21a4e24a14eec4cddda638688466a37f3c94"
     },
     "Controls": {
       "imports": [
@@ -3487,12 +3043,12 @@
         "Capability"
       ],
       "path": "examples/verification/assurance/Enclosures.lean",
-      "sha256": "68aecd67c6de33401bd477a55cf950418baae52ef62a0d3b5964453d7e3bde2a"
+      "sha256": "56452dd6e17c3259c08e05cec7ad2a18ef85320e6e4a6dda102987f87aca1ae5"
     },
     "FiniteSums": {
       "imports": [],
       "path": "examples/verification/assurance/FiniteSums.lean",
-      "sha256": "00ae9acdeb54fb01b191000a5a2dbbc24c446fd871f9ca6f8cbcc4a23b50a90e"
+      "sha256": "e6f1d02b3ca1fed7500976d2ad5bf6dcac32f6b793bb895af8ef81bc207d4bc3"
     },
     "FreshConsumer": {
       "imports": [
@@ -3500,7 +3056,7 @@
         "LawPorts"
       ],
       "path": "examples/verification/assurance/FreshConsumer.lean",
-      "sha256": "43ea5843f1125e0c61d3384bd2ada1d44297afadb5735cb6f1affb7e7f1fb1a9"
+      "sha256": "b572378e562cd2e2cf23c8c39de9bc535b4d40ec04d77f41fb53c82fb8ee6c87"
     },
     "Inventory": {
       "imports": [
@@ -3527,7 +3083,7 @@
         "Capability"
       ],
       "path": "examples/verification/assurance/LinearBounds.lean",
-      "sha256": "1becebcad66808ecae9e862ba37dc4c320d5745ad2c7047f479f57a29fcea8a7"
+      "sha256": "ab6170b953bb1beda2e7fed9cde010d454f43d96e5377d4f15c75843a560c15b"
     },
     "ModelBridges": {
       "imports": [
@@ -3537,7 +3093,7 @@
         "ObservationPolicy"
       ],
       "path": "examples/verification/assurance/ModelBridges.lean",
-      "sha256": "a60b8ec0d8db84e4c6199b5ca0f7e1f0d63ec8b60cdc38aca17f0c212b964fd4"
+      "sha256": "7608bdbd53e96fad3cd41c58622ebfb0651e43d6142ccdb62eb1c84674e3474d"
     },
     "Obligations": {
       "imports": [
@@ -3552,7 +3108,7 @@
         "Capability"
       ],
       "path": "examples/verification/assurance/ObservationPolicy.lean",
-      "sha256": "e378c4cf77c0c17b50df5087e4fbae6daa49e61b62e9e7b6fdebc0631c21b0d4"
+      "sha256": "9159c950b1937c3d37950de1ddf084bd48614f750c807c2d42b16af87edee5c9"
     },
     "Pilot": {
       "imports": [
@@ -3570,7 +3126,7 @@
         "BooleanProblem"
       ],
       "path": "examples/verification/assurance/PrefixCover.lean",
-      "sha256": "7b5a2d18bb47544fec4928ca3b65a658d8c8cc45db71c7c1bb3a5d89ee9c7539"
+      "sha256": "c27b392aa26b6658e10d6fb37455892ea8c6973f52e07b758e565ec07068750e"
     },
     "Projection": {
       "imports": [],
@@ -3580,7 +3136,7 @@
     "Publication": {
       "imports": [],
       "path": "examples/verification/formal/Publication.lean",
-      "sha256": "665fcc9fd030ab9180db694dd6fdcd2507e4330173127a0caebf511b0de9de07"
+      "sha256": "12fd1200c1be19fe2ed82c5909ef7a7c42df0711bc316e91e9be8d0f87885d12"
     },
     "Ramsey33": {
       "imports": [],
@@ -3592,12 +3148,12 @@
         "Capability"
       ],
       "path": "examples/verification/assurance/ReachValue.lean",
-      "sha256": "e170b3fd9381a0cc4959c0c2b40f89aef4b21d7b5bd294bd77c35ccd6fbba342"
+      "sha256": "a5e75615bcd6ee1e302744f37676581222ac55d0784adaf7b46ed15685e04a5d"
     },
     "Receiver": {
       "imports": [],
       "path": "examples/verification/capability/Receiver.lean",
-      "sha256": "39d8ad6d41f62c409383c76332593e1e58255e63b583a7e82b0779824f0051fe"
+      "sha256": "b5da900d31f14b590388a1bdfc55cd6406e7610bbcd3e93f24fc2f889320c1b0"
     },
     "Recipient": {
       "imports": [
@@ -3605,7 +3161,7 @@
         "Publication"
       ],
       "path": "examples/verification/assurance/Recipient.lean",
-      "sha256": "1941734919b07d8c6b494e4bdc5de22af1b68dbaeaf57bd90e01532c6922c880"
+      "sha256": "2f5a231ccd179ba7d3eeb19b8c376777ec6b321432b29033d3339c2cf7d54102"
     },
     "Regulation": {
       "imports": [],
@@ -3615,7 +3171,7 @@
     "Replay": {
       "imports": [],
       "path": "skills/verify-incremental-computation/references/Replay.lean",
-      "sha256": "65c9610624536b6784b8e4d4d4ab19b6bc0deed14db2f5c1f3a0c8f5f2e9036e"
+      "sha256": "44cb0863f81b887e7a2c87962a74fa446899362761c73a9b395e585ba5147eac"
     },
     "Reservation": {
       "imports": [
@@ -3636,14 +3192,14 @@
         "Capability"
       ],
       "path": "examples/verification/assurance/Resolution.lean",
-      "sha256": "e10eda9982cad7bf91ed1ba0132ac6940abcac9c4137836b2391d08cc967fab2"
+      "sha256": "ae5e83a04068fe622a7b89ad0837c9638851f38bad6a511a996704158a42e7fc"
     },
     "RouteProof": {
       "imports": [
         "Capability"
       ],
       "path": "examples/verification/assurance/RouteProof.lean",
-      "sha256": "4b4cbf0944a96d769e5e71287efd28fb4b44875c85d19b10bfe1d90f7d2712cf"
+      "sha256": "ba117b81fbf9604c2cf2e5dcf9e75858858a75adaf9cf5279834c49ba7899178"
     },
     "Square": {
       "imports": [],
@@ -3655,7 +3211,7 @@
         "Capability"
       ],
       "path": "examples/verification/assurance/SupportPaths.lean",
-      "sha256": "7e00b5f26b577072cc3bdc63df6eeeaccb1d5690e2d8c11a8f86d60d9afbc9b3"
+      "sha256": "7e00ebd865d9c3d7c06294151314a96caa953992387e7a9aab73d4d067cd2e16"
     },
     "Survey": {
       "imports": [],

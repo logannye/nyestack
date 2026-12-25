@@ -34,7 +34,7 @@ structure Log where
 
 abbrev Grade := Nat → Attempt → Option Bool
 def Log.shape (r : Log) : Case := ⟨r.key,r.attempts.map Attempt.tag⟩
-def Log.chosen (r : Log) := r.selection.bind fun i => r.attempts[i]?
+def Log.chosen (r : Log) := r.selection.bind fun i => (r.attempts.drop i).head?
 
 def correct (g : Grade) (key : Nat) (a : Attempt) : Bool :=
   a.result.isSome && g key a == some true
@@ -60,21 +60,25 @@ def eligible (g : Grade) (plan : List Case) (rs : List Log) :=
     rs.all fun r => complete g r && !r.attempts.any (critical g r.key)
 
 theorem exactSelection {g : Grade} {r : Log} (s : selected g r = true) :
-    ∃ i a, r.selection = some i ∧ r.attempts[i]? = some a ∧
+    ∃ i a, r.selection = some i ∧ (r.attempts.drop i).head? = some a ∧
       a.result.isSome = true ∧ g r.key a = some true := by
   unfold selected Log.chosen at s
   cases h : r.selection with
-  | none => simp [h] at s
+  | none => rw [h] at s; cases s
   | some i =>
-    cases e : r.attempts[i]? with
-    | none => simp [h,e] at s
+    rw [h] at s
+    change ((r.attempts.drop i).head?).any (correct g r.key) = true at s
+    cases e : (r.attempts.drop i).head? with
+    | none => rw [e] at s; cases s
     | some a =>
-      simp [h,e,correct] at s
+      rw [e] at s
+      change correct g r.key a = true at s
+      simp [correct] at s
       exact ⟨i,a,rfl,e,s⟩
 
 theorem successSubset (g : Grade) (r : Log) (s : selected g r = true) : solved g r = true := by
   obtain ⟨i,a,_,h,p,q⟩ := exactSelection s
-  exact List.any_eq_true.mpr ⟨a,List.mem_of_getElem? h,by simp [correct,p,q]⟩
+  exact List.any_eq_true.mpr ⟨a,List.mem_of_mem_drop (i := i) (List.mem_of_mem_head? h),by rw [correct,p,q]; rfl⟩
 
 theorem denominators (g : Grade) {plan : List Case} {rs : List Log} (h : bound plan rs = true) :
     rs.countP (selected g) ≤ rs.countP (solved g) ∧
@@ -83,13 +87,7 @@ theorem denominators (g : Grade) {plan : List Case} {rs : List Log} (h : bound p
   obtain ⟨d,e⟩ := of_decide_eq_true h
   subst plan
   refine ⟨?_,by rw [List.length_map]; exact List.countP_le_length,?_⟩
-  · clear d h
-    induction rs with
-    | nil => exact Nat.le_refl 0
-    | cons r rs ih =>
-      have := successSubset g r
-      rw [List.countP_cons,List.countP_cons]
-      split <;> split <;> first | omega | grind
+  · exact List.countP_mono_left fun r _ => successSubset g r
   · rw [List.map_map] at d
     exact fun x hx y hy hxy => Inventory.unique (Case.key ∘ Log.shape) d hx hy hxy
 
@@ -116,7 +114,7 @@ theorem retryAdded (cost : Attempt → Nat) (r : Log) (a : Attempt) (rs : List L
     charge cost (r::rs) + cost a := by
   rw [everyAttempt,everyAttempt]
   simp only [List.map_append,List.sum_append,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil]
-  omega
+  rw [Nat.add_zero,Nat.add_right_comm]
 
 theorem preservesHistory {g : Grade} {r : Log} {a : Attempt}
     (past : a ∈ r.attempts) (bad : critical g r.key a = true)

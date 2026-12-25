@@ -1,4 +1,4 @@
-"""Check a Lean 4.29.1 statement, its axiom report and rejected substitutions."""
+"""Check a Lean 4.37.1 statement, its axiom report and rejected substitutions."""
 
 import argparse
 from pathlib import Path
@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 
 
-COMMIT = "f72c35b3f637c8c6571d353742168ab66cc22c00"
+COMMIT = "6be762c4573d467cf3159beda61a8e74cc269a36"
 
 
 def check(lean, path, contract, reports, controls):
@@ -36,8 +36,8 @@ def pinned_lean():
     parser.add_argument("--lean", type=Path, required=True)
     lean = parser.parse_args().lean
     if not lean.is_absolute():
-        parser.error("Pass the absolute path to Lean 4.29.1")
+        parser.error("Pass the absolute path to Lean 4.37.1")
     version = subprocess.check_output([lean, "--version"], text=True, timeout=15)
-    if "version 4.29.1," not in version or f"commit {COMMIT}," not in version:
-        parser.error(f"Use Lean 4.29.1 at {COMMIT}, got {version!r}")
+    if "version 4.37.1," not in version or f"commit {COMMIT}," not in version:
+        parser.error(f"Use Lean 4.37.1 at {COMMIT}, got {version!r}")
     return lean

@@ -1,5 +1,5 @@
 /-
-A calibration exercise for theoretical computer science. Lean 4.29.1, core only.
+A calibration exercise for theoretical computer science. Uses only the pinned Lean core.
 A separate word for each pair can be composed into a common word at a cost.
 The three-state example refutes the same-budget implication. No assertion
 about the optimal general bound follows from this example.
@@ -21,7 +21,7 @@ theorem mergeList {d : Nat} (h : PairBound step d) (q : Q) (xs : List Q) :
     ∃ w : List A, w.length ≤ xs.length * d ∧
       ∀ p ∈ xs, run step p w = run step q w := by
   induction xs with
-  | nil => exact ⟨[], by simp, by simp⟩
+  | nil => exact ⟨[], Nat.zero_le _, fun _ h => nomatch h⟩
   | cons x xs ih =>
     obtain ⟨u, hu, same⟩ := ih
     obtain ⟨v, hv, merge⟩ := h (run step x u) (run step q u)

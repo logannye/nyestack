@@ -37,9 +37,12 @@ Four people sit in a ring. At each step, one person chosen uniformly at random c
 
 All three failures have the same proof. Find two allowed states that look identical to the observer and require different answers. No deterministic decoder can be right on both. [One Lean theorem](examples/verification/capability/Pilot.lean) rules out each proposed decoder. Three separate constructions show how to repair the model. The kinetic example also checks that the old counterexample fails when the permitted velocities change.
 
-Run the public library from the repository root with Python 3.10 or later, Elan and Lean 4.29.1 installed.
+NyeStack and the Epistemic Engine use [one Lean environment](docs/lean-environment.md). The [lock](skills/engineering-mode/references/lean-environment.json) identifies the compiler, checker and bundled libraries. Every imported claim still needs a checked application to the receiving goal.
+
+Run from the repository root with Python 3.10 or later, Elan and the pinned Lean 4.37.1 release installed. Check the distribution before replaying the public library.
 
 ```sh
+python3 -IB skills/engineering-mode/scripts/lean_environment.py check --root . --lean "$(elan which lean)"
 python3 -IB examples/verification/capability/check.py
 ```
 
@@ -96,7 +99,7 @@ The [read-only integration](skills/engineering-mode/references/engine-read.md) c
 
 ```sh
 python3 -IB skills/engineering-mode/scripts/engine_read.py describe
-LEAN_BIN="$(ELAN_TOOLCHAIN=leanprover/lean4:v4.29.1 elan which lean)"
+LEAN_BIN="$(ELAN_TOOLCHAIN=leanprover/lean4:v4.37.1 elan which lean)"
 python3 -IB tests/check_engine_read.py --lean "$LEAN_BIN"
 python3 -IB tests/check_engine_use.py --lean "$LEAN_BIN"
 python3 -IB tests/check_project_fence.py --lean "$LEAN_BIN"

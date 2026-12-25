@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import re
+from runpy import run_path
 import stat
 import subprocess
 import time
@@ -23,10 +24,8 @@ LIMITS = {
     "environment": 128 * MIB,
     "seconds": 360,
 }
-TOOLCHAINS = {
-    "4.29.1": "f72c35b3f637c8c6571d353742168ab66cc22c00",
-    "4.37.1": "6be762c4573d467cf3159beda61a8e74cc269a36",
-}
+ENVIRONMENT = run_path(str(Path(__file__).resolve().with_name("lean_environment.py")))
+TOOLCHAINS = {ENVIRONMENT["VERSION"]: ENVIRONMENT["COMMIT"]}
 
 
 class Refusal(ValueError):
@@ -170,6 +169,10 @@ class Replay:
         return output
 
     def version(self):
+        try:
+            ENVIRONMENT["verify"](self.lean)
+        except (ValueError, OSError) as exc:
+            raise Refusal("lean.version", str(exc)) from exc
         line = self.invoke("lean.version", self.lean, "--version").decode().strip()
         for name, commit in TOOLCHAINS.items():
             if line.startswith(f"Lean (version {name}, ") and line.endswith(f", commit {commit}, Release)"):

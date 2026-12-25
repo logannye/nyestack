@@ -12,7 +12,7 @@ From a trusted source checkout with Python 3.10 or newer, Elan and the pinned Le
 
 ```sh
 reader=skills/engineering-mode/scripts/engine_read.py
-lean="$(ELAN_TOOLCHAIN=leanprover/lean4:v4.29.1 elan which lean)"
+lean="$(ELAN_TOOLCHAIN=leanprover/lean4:v4.37.1 elan which lean)"
 python3 -IB "$reader" describe --lean "$lean"
 demo="$(mktemp -d)/example"
 python3 -IB tests/check_engine_read.py --lean "$lean" --example "$demo"

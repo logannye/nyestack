@@ -27,9 +27,15 @@ theorem threshold [LE R] [IsLinearOrder R] [DecidableLE R] {lo hi x : R}
     · exact ⟨fun e => (by cases e),fun e => by cases e⟩
     · exact ⟨fun e => (by cases e),fun _ h => ‹¬ t ≤ hi› (le_trans h b)⟩
 
+section
+-- Construct closed rational literals with denominator one and a checked reduction proof.
+local instance literal499 : OfNat Rat 499 := ⟨{num := 499}⟩
+local instance literal500 : OfNat Rat 500 := ⟨{num := 500}⟩
+
 theorem rounding :
     verdict (499:Rat) 500 500 = .refine ∧ verdict (499:Rat) 499 500 = .reject ∧
     verdict (500:Rat) 500 500 = .accept := by decide +kernel
+end
 
 /-- The split point is shared by construction. Both incident checks include it. -/
 inductive Cover [LT R] (Cell : R → R → Type v) : R → R → Type (max u v) where

@@ -8,7 +8,7 @@ From a repository checkout with the pinned Lean distribution, run
 
 ```sh
 scripts=skills/engineering-mode/scripts
-lean="$(ELAN_TOOLCHAIN=leanprover/lean4:v4.29.1 elan which lean)"
+lean="$(ELAN_TOOLCHAIN=leanprover/lean4:v4.37.1 elan which lean)"
 export PATH="$(dirname "$lean"):$PATH"
 python3 -IB "$scripts/engine_methods.py" describe
 python3 -IB tests/check_method_work.py --lean "$lean"
