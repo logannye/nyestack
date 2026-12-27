@@ -1,14 +1,16 @@
 # NyeStack
 
-**Machine-verifiable software and scientific discovery with agents.**
+**Agent skills and Lean proofs for cumulative scientific discovery and software engineering.**
 
-[Try it](#try-it) · [Formal capabilities](#formal-capabilities) · [Guide map](examples/verification/assurance/GuideMap.md) · [Install](#install) · [Engineering](#verifiable-coding-and-systems-engineering) · [Research Atlas](#how-discovery-compounds) · [Working with agents](#working-with-agents) · [Skill directory](#skill-directory)
+[Try it](#try-it) · [How discovery compounds](#how-discovery-compounds) · [Roadmap](#research-roadmap) · [Formal capabilities](#formal-capabilities) · [Guide map](examples/verification/assurance/GuideMap.md) · [Install](#install) · [Engineering](#verifiable-coding-and-systems-engineering) · [Working with agents](#working-with-agents) · [Skill directory](#skill-directory)
 
-Can you reconstruct a result after the agent that found it is gone? Can you use it in a different project, where the assumptions have changed?
+How could a theorem proved today find its first application in a field that doesn’t exist yet?
 
-NyeStack is a collection of 215 skills for Codex and Claude Code. The guides help agents choose methods, divide work and check results. The [Lean library](examples/verification/capability/README.md) gives agents a way to declare exactly what a method guarantees and to prove that several steps fit together. The private Research Atlas helps the next investigator find previous proofs, counterexamples and open questions.
+NyeStack is a collection of 215 skills for Codex and Claude Code. Agents use them to divide hard problems into smaller questions, search for proofs and challenge each other’s results. The [Epistemic Engine](#epistemic-engine) gives a precise account of what a proof establishes. The [Research Atlas](#search-in-both-directions) helps agents find where that proof could matter next.
 
-A skill can guide the search without settling the question. A consumer can ask for a proof, a checked certificate, a finite comparison or a measurement. Each kind of evidence supports a different conclusion. Decisions about taste, priorities and permission still belong to people.
+Our goal is a densely connected network of machine-verified knowledge. Imagine one agent proving a lemma, another using it to build a verified algorithm and a third using the algorithm to solve a problem in mathematical physics. The solution suggests a stronger lemma. Every project that used the original can now ask whether the stronger result unlocks something new.
+
+This is the discovery flywheel we want to build. **Every investigation should leave behind something the next one can use**, whether that’s a theorem, a counterexample, a verified procedure or a precise account of what’s still missing.
 
 ## Try it
 
@@ -31,11 +33,80 @@ python3 -IB skills/engineering-mode/scripts/science.py network \
 
 Four people sit in a ring. At each step, one person chosen uniformly at random copies their clockwise neighbor’s vote. Both `1100` and `1010` start with two votes on each side. The probability of agreement within two steps is **1/8** for the first arrangement and **1/4** for the second. Counting neighboring disagreements as well as votes recovers both predictions in a smaller model. [See why that repair fails on a six-person ring](skills/verify-coarse-graining/references/method.md#challenge-the-reduction).
 
+## How discovery compounds
+
+### One proof, three fields
+
+A database engineer, a researcher studying collective behavior and a mathematical physicist all have a reason to ask the same question. **What information can we safely discard?**
+
+If two allowed states look identical after compression but require different answers, no deterministic function of the summary can always recover the answer. [One Lean proof](examples/verification/capability/Pilot.lean#L17-L37) turns any such pair into a proof of impossibility. A search program can propose the pair. A checker backed by that theorem verifies the witness.
+
+| Field | What the summary loses | What the receiving proof establishes |
+|---|---|---|
+| [Database recovery](examples/verification/capability/Pilot.lean#L48-L71) | A missing row and a deleted row look the same until a late update arrives. | Keeping the maximum revision for the key lets replay resume correctly for any sequence of later events. |
+| [Collective behavior](examples/verification/capability/Pilot.lean#L100-L158) | Start with two votes for 1. One of four possible updates leaves a single 1 in the adjacent case, compared with two of four in the alternating case. | Distinguishing adjacent from alternating pairs preserves the counts of paths that reach a single 1 at or before any given step. |
+| [Kinetic theory](examples/verification/capability/Pilot.lean#L73-L98) | Two lists of velocities agree on the count, sum and sum of squares. Their sums of cubes are 0 and 120. | Restrict every velocity to −2 or 2 and the sum of cubes equals four times the sum. The old counterexample fails the new domain check. |
+
+The same proof rules out all three summaries. Each repair needs its own proof. The examples were chosen to illustrate transfer. We want agents to discover connections like these on unfamiliar problems. [Replay the proofs locally](#formal-capabilities).
+
+### The discovery flywheel
+
+1. **Pose a precise question.** A researcher sets the goal, admissible assumptions, evidence standard and budget. Agents use [NyeStack’s planner](skills/engineering-mode/references/decision-routing.md) to select skills and pursue independent approaches in parallel.
+2. **Find the missing idea.** Work backward from the target. Try a [proof reduction](skills/plan-proof-reductions/SKILL.md), [invent an auxiliary lemma](skills/synthesize-auxiliary-lemmas/SKILL.md) or find a counterexample that forces a better definition. Record exactly what would unlock each stalled argument.
+3. **Prove what another agent will rely on.** The [Lean library](examples/verification/capability/README.md) gives each method an explicit contract. Lean checks each proposed proof against its target. A [verified checker](examples/verification/capability/Capability.lean#L21-L35) can also establish a result from a certificate produced by an untrusted solver.
+4. **Connect the result to other problems.** The [Research Atlas](skills/engineering-mode/references/knowledge.md#connect-formal-work-to-the-private-research-atlas) helps agents [search in both directions](skills/engineering-mode/references/discovery.md). A question can find a method. A new method can find questions that have been waiting for it. The hard part is recognizing the match when the two fields share no vocabulary.
+5. **Prove the new application.** Translate the original question, discharge every premise and return the answer in the recipient’s own terms. Keep the [exact dependencies](skills/engineering-mode/references/knowledge.md) so that a correction reopens the affected uses and preserves independent proofs.
+
+A useful theorem can become **new machinery for the agents themselves**. For example, an agent could turn the test above into an algorithm for finding the smallest sufficient summary of a finite system. Prove that the algorithm terminates, preserves the answer and really finds a minimum, and every project with a compatible problem gains a new tool.
+
+### Search in both directions
+
+A database researcher might search for “deletion” and never encounter a result about “flux.” A more useful search asks which states the observation makes indistinguishable and which distinctions the answer needs. The same question arises in [feedback control](skills/verify-regulation/references/Regulation.lean) when two states require incompatible actions.
+
+Four records let the next agent check a proposed connection.
+
+| Part of a proposed use | Question it answers |
+|---|---|
+| Result | What follows, for which inputs, under which assumptions? |
+| Requirement | What exactly does another argument, experiment, or implementation need? |
+| Adapter | How do the definitions, units, witnesses, or versions correspond? What checks that translation? |
+| Use | Which result did this project actually rely on, for what purpose, and what did it verify here? |
+
+This gives agents a way to prioritize new research. If several arguments need the same missing inequality, try proving it once in a form they can all use. If a counterexample breaks the proposed inequality, identify which approaches it rules out and which questions remain open. After a successful application, ask which assumptions you can remove.
+
+### Follow a result into the next project
+
+Color every edge of a complete graph red or blue. Five vertices can avoid a monochromatic triangle. Six force one. A [later Lean proof](examples/verification/formal/RamseyLarge.lean) imports that threshold and proves the criterion for every graph size. The [reuse test](tests/check_math_consumer.py) withdraws the imported proof. A second proof still supports the threshold, but the later argument needs a fresh check against the proof it will actually use.
+
+### What ships here
+
+NyeStack includes the research guides, [proof planner](skills/plan-proof-reductions/references/plan.md), and [replay examples](examples/verification/README.md#reuse-across-tasks). The [project evidence store](skills/engineering-mode/references/knowledge.md) tracks claims, alternative proofs, and dependencies. A project can replay the evidence, [bind it to the exact file and intended use](skills/engineering-mode/references/knowledge.md#bind-an-output-to-a-consumer), and trace which decisions a withdrawal affects.
+
+The owner configures the private Atlas separately. Each project retains the original claims, assumptions, proofs, inputs, tool versions and replay instructions. It records failed approaches and open questions alongside the answers. The Atlas indexes permitted descriptions and points back to the evidence. A promising analogy, a citation and a checked use have different meanings. Installation grants no access to private research. Each receiving project decides what it can rely on.
+
+### Research roadmap
+
+The stages build toward a system that can notice what just became solvable. The linked examples exercise parts of the roadmap today.
+
+| Stage | What another investigator should be able to do |
+|---|---|
+| 0 · Meaning | State the exact question, assumptions and [type of answer](examples/verification/capability/Capability.lean) a machine can check. |
+| 1 · Independent use | [Reconstruct a proof](skills/engineering-mode/references/engine-read.md) in a separate project and use it under that project’s assumptions. |
+| 2 · Composition | [Link methods](examples/verification/capability/Applications.lean) across theories and recover the answer in the original variables. |
+| 3 · Research memory | [Revisit a stalled question](skills/engineering-mode/references/engine-methods.md) when a missing premise arrives. Withdraw a broken proof while keeping valid alternatives. |
+| 4 · Synthesis | Combine a theorem, a certified computation and a [verified program](skills/engineering-mode/references/Extraction.lean) under one end-to-end guarantee. |
+| 5 · Discovery | Invent a concept or algorithm, prove its laws and use it to solve a new problem in another field. |
+| 6 · Federation | Recheck permitted results across independently maintained libraries, proof systems and versions. |
+
+### How will we know it works?
+
+The long-term aim is semi-autonomous research across domains where claims can be stated precisely and verified by machine. We want agents to choose their own intermediate questions, invent concepts, combine previously unrelated results and return new mathematics that other agents can use. People set priorities, control access and judge significance.
+
+A proof about a model establishes what follows from its equations. Whether those equations describe nature is a separate question. A proof of an algorithm covers running software only to the extent that the [connection to the implementation](skills/verify-contracts/SKILL.md) has been established. Novelty and scientific significance need a separate assessment against prior work.
+
+**The test of compounding is what the next investigation can solve.** Compare the full system with a searchable library, a library of checked results and a strong solver working from scratch. Give each the same new questions, permitted inputs, tools and budget. Charge for discovery, verification, storage and corrections. Then [withhold earlier contributions](skills/engineering-mode/references/engine-qualification.md) and allow rediscovery. If a simpler approach still solves the same problems, the network has more connections but has yet to demonstrate an advantage.
+
 ## Formal capabilities
-
-**What information can you safely discard?** A checkpoint can forget a deleted row and accidentally bring it back. Two rings with the same vote count can evolve differently. Two collections of particles with identical measured moments can carry different flux.
-
-All three failures have the same proof. Find two allowed states that look identical to the observer and require different answers. No deterministic decoder can be right on both. [One Lean theorem](examples/verification/capability/Pilot.lean) rules out each proposed decoder. Three separate constructions show how to repair the model. The kinetic example also checks that the old counterexample fails when the permitted velocities change.
 
 NyeStack and the Epistemic Engine use [one Lean environment](docs/lean-environment.md). The [lock](skills/engineering-mode/references/lean-environment.json) identifies the compiler, checker and bundled libraries. Every imported claim still needs a checked application to the receiving goal.
 
@@ -164,45 +235,6 @@ python3 -IB skills/engineering-mode/scripts/try_specialists.py derived-view --in
 - [A refreshed dataset](skills/compose-guarantees/references/systems.md#check-a-derived-view) shows how a cache and a full rebuild can agree when both missed the same correction.
 
 See the [verification examples](examples/verification/README.md) for the Git, SQLite, Lean, and TLA+ exercises. The [project adoption guide](skills/engineering-mode/references/project-adoption.md) explains how to inspect coverage and check an artifact at its destination. NyeStack’s own [enrolled guarantees](.nyestack/guarantees.json) cover Python diagnostics and [source coverage](.nyestack/contracts.json).
-
-## How discovery compounds
-
-The goal is for each investigation to make the next one more capable. Sometimes the most valuable thing a project produces is a way to rule out an entire line of inquiry.
-
-Suppose an agent tries to predict consensus from the vote count and finds the two arrangements [above](#try-it). What should the next agent inherit? The exact counterexample, the extra information that fixed the prediction, and the first case where the fix breaks.
-
-That gives another field a useful test. Imagine a scheduler that sees two jobs waiting and has one spare worker. The queues could be `(2, 0)` or `(0, 2)`. If the worker must go to the busy queue, no rule using only the total can always choose correctly. The same question arises in [feedback control](skills/verify-regulation/references/Regulation.lean). **Can two states look identical to the observer yet require incompatible actions?**
-
-The [Research Atlas workflow](skills/engineering-mode/references/knowledge.md#connect-formal-work-to-the-private-research-atlas) helps agents [find results, compare definitions and trace actual uses](skills/engineering-mode/references/discovery.md) across projects. Each project retains its original proofs, data, and verification records. The Atlas indexes permitted metadata and links back to that evidence. A proof dependency, a citation, and a promising analogy each tell a future agent something different.
-
-### Search in both directions
-
-At the start of a project, look for results that meet an open requirement. At the end, look for open problems that could use the new result. Keep four things explicit whenever you connect the two.
-
-| Part of a proposed use | Question it answers |
-|---|---|
-| Result | What follows, for which inputs, under which assumptions? |
-| Requirement | What exactly does another argument, experiment, or implementation need? |
-| Adapter | How do the definitions, units, witnesses, or versions correspond? What checks that translation? |
-| Use | Which result did this project actually rely on, for what purpose, and what did it verify here? |
-
-This gives agents a way to prioritize new research. If several arguments need the same missing inequality, try proving it once in a form they can all use. If a counterexample breaks the proposed inequality, identify which approaches it rules out and which questions remain open. After a successful application, ask which assumptions you can remove.
-
-### Follow a result into the next project
-
-1. **Search before choosing a method.** Look for the target, the technique, and a case where it failed. Follow promising links to the original evidence. An analogy can suggest a proof strategy.
-2. **Divide the work.** Give agents a shared statement and explicit assumptions. One can search for a proof, another can construct counterexamples, and a third can check whether the statement captures the intended question.
-3. **Check the proposed use.** Establish the earlier result’s hypotheses for the same objects the new argument needs. In Lean, import it, apply it to those objects, and audit its dependencies and axioms under the receiving toolchain. For a computation, independently reproduce the quantity and check the error bounds.
-4. **Preserve the evidence.** Keep machine-readable records of the claim, exact inputs, source hashes, environment, units, parameters, seeds where applicable, criteria, commands, and observed results. Distinguish conjectures, conditional deductions, formal proofs, finite calculations, simulations, and empirical observations.
-5. **Return what you learned.** Register permitted metadata for results, failed approaches, and remaining obligations. Refresh the index and check the entries against the originals. When a premise changes, revisit the uses that depended on it and preserve the history.
-
-**A worked example.** Color every edge of a complete graph red or blue. Five vertices can avoid a monochromatic triangle. Six force one. A [later Lean proof](examples/verification/formal/RamseyLarge.lean) imports that threshold and proves the criterion for every graph size. The [reuse test](tests/check_math_consumer.py) withdraws the imported proof. A second proof still supports the threshold, but the later argument needs a fresh check against the proof it will actually use.
-
-### What ships here
-
-NyeStack includes the research guides, [proof planner](skills/plan-proof-reductions/references/plan.md), and [replay examples](examples/verification/README.md#reuse-across-tasks). The [project evidence store](skills/engineering-mode/references/knowledge.md) tracks claims, alternative proofs, and dependencies. A project can replay the evidence, [bind it to the exact file and intended use](skills/engineering-mode/references/knowledge.md#bind-an-output-to-a-consumer), and trace which decisions a withdrawal affects.
-
-The owner configures the private Atlas separately. Installation grants no access to research data. A search hit grants no permission to transfer evidence. Each receiving project decides what it can rely on.
 
 ## Working with agents
 
