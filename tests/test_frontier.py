@@ -2,10 +2,13 @@
 
 from copy import deepcopy
 from itertools import permutations, product
+import os
 from pathlib import Path
+import shutil
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "skills/engineering-mode/scripts"
 sys.path.insert(0, str(SCRIPTS))
@@ -15,6 +18,24 @@ import frontier_plan as plan
 import frontier_store as store
 import frontier_work as work
 from engine_io import Refusal, encode, key, sha
+
+
+def structural_tools(test):
+    """Supply missing discovery names only for synthetic searches. Any execution fails the test."""
+    missing = [name for name in ("lean", "leanchecker") if not shutil.which(name)]
+    if not missing:
+        return
+    folder = tempfile.TemporaryDirectory()
+    test.addCleanup(folder.cleanup)
+    root = Path(folder.name).resolve()
+    for name in missing:
+        tool = root / name
+        tool.write_text('#!/bin/sh\n: > "$0.invoked"\nexit 99\n', encoding="utf-8")
+        tool.chmod(0o700)
+    test.addCleanup(lambda: test.assertEqual(list(root.glob("*.invoked")), []))
+    search = patch.dict(os.environ, PATH=os.pathsep.join((str(root), os.environ["PATH"])))
+    search.start()
+    test.addCleanup(search.stop)
 
 
 def submit(path, data, parent=None):
@@ -118,11 +139,22 @@ class HandoffTests(unittest.TestCase):
         cls.provider = frontier.installed()
 
     def setUp(self):
+        structural_tools(self)
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.db = Path(folder.name).resolve() / "frontier.db"
         self.data = frontier.example(self.provider)
         self.active = self.data["view"]["current"]
+
+    def test_missing_proof_tools_refuse_the_view_before_writing(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for name in ("python3", "ssh-keygen"):
+                (Path(folder) / name).symlink_to(shutil.which(name))
+            with patch.dict(os.environ, PATH=folder):
+                with self.assertRaisesRegex(Refusal, r"guide\..*Restore the approved guide closure and tools"):
+                    submit(self.db, self.data)
+                self.assertFalse(self.db.exists())
+        self.assertEqual(submit(self.db, self.data)["jobs"], 8)
 
     def test_three_views_and_both_query_directions(self):
         begin = submit(self.db, self.data)

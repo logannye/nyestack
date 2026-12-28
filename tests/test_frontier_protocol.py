@@ -17,7 +17,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from test_frontier import SCRIPTS, frontier, store, work, key, submit, update, encode, Refusal
+from test_frontier import SCRIPTS, frontier, store, work, key, submit, update, encode, Refusal, structural_tools
 
 ENTRY = SCRIPTS / "frontier.py"
 
@@ -42,6 +42,7 @@ class ControllerTests(unittest.TestCase):
         cls.release = frontier.installed()
 
     def setUp(self):
+        structural_tools(self)
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.db = Path(tmp.name).resolve() / "state"
@@ -335,6 +336,7 @@ class ControllerTests(unittest.TestCase):
 
 class ProcessTests(unittest.TestCase):
     def setUp(self):
+        structural_tools(self)
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.directory = Path(tmp.name).resolve()
