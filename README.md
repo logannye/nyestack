@@ -88,6 +88,8 @@ The owner configures the private Atlas separately. Each project retains the orig
 
 The [shared development roadmap](ROADMAP.md) gives the work order, owners and acceptance tests. Protect the formal foundation and independent replay in Phases 0–1. Focus on Phases 2–5. Phase 6 stays on hold.
 
+The [seven transformations](ROADMAP.md#seven-transformations-for-discovery) start with an executable handoff, coordinated workers on many machines and search by mathematical structure. The [development walkthrough](skills/engineering-mode/references/frontier.md) shows how to resume a question, retrieve candidate matches and recover a lost reply under one owner. Its planner checks that `python3`, `ssh-keygen`, `lean` and `leanchecker` are on the controller’s `PATH` even for a synthetic search. Each receiving project still checks the mathematics.
+
 **Build composition and research memory together first.** A result in one project should reopen a waiting question in another. Find it from each of the three maps, [compose the methods](examples/verification/capability/Applications.lean), prove the translation and return a checked answer. Refuse a nearby invalid match. Withdraw a dependency, retain any independent proof and reconstruct the outcome on restart.
 
 Then turn recurring reasoning into [verified procedures](skills/engineering-mode/references/Extraction.lean). Ask agents to invent a law, show its limits and use it on an independently chosen problem in another field.

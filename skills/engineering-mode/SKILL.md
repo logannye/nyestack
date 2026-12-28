@@ -40,6 +40,8 @@ For a formal answer from the Epistemic Engine, use the [read-only receiver](refe
 
 For an unfinished question, [find and apply a method](references/engine-methods.md). Keep every client's goal, constraints, costs and ordered premises. A new method can justify another attempt. Require a checked application to close the question.
 
+For a bounded structural search over approved terms, use the [frontier handoff](references/frontier.md) when available. Keep one project owner, preserve alternatives and check every returned substitution. Relay only authorized fragments to qualified workers. A queue receipt conveys no proof or permission.
+
 For a reusable mathematical rule, [search the proof library](references/foundations.md). Inspect its assumptions, receiving application and counterexample. Replay the law and check its use against the exact project target.
 
 Before reusing earlier work on a deterministic queue, [check the proposed restart](references/transfer.md). Bind the approved view, grants, ordered inputs, complete returns, live support and full charges. Treat the result as scheduling advice.
