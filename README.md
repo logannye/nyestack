@@ -90,6 +90,8 @@ The [shared development roadmap](ROADMAP.md) gives the work order, owners and ac
 
 The [seven transformations](ROADMAP.md#seven-transformations-for-discovery) start with an executable handoff, coordinated workers on many machines and search by mathematical structure. The [development walkthrough](skills/engineering-mode/references/frontier.md) shows how to resume a question, retrieve candidate matches and recover a lost reply under one owner. Its planner checks that `python3`, `ssh-keygen`, `lean` and `leanchecker` are on the controller’s `PATH` even for a synthetic search. Each receiving project still checks the mathematics.
 
+Use the [parallel research workflow](docs/parallel-research.md) for every sprint. Start checking a candidate while other searches continue. Track how long it takes to reach the first verified result and to close the entire loop.
+
 **Build composition and research memory together first.** A result in one project should reopen a waiting question in another. Find it from each of the three maps, [compose the methods](examples/verification/capability/Applications.lean), prove the translation and return a checked answer. Refuse a nearby invalid match. Withdraw a dependency, retain any independent proof and reconstruct the outcome on restart.
 
 Then turn recurring reasoning into [verified procedures](skills/engineering-mode/references/Extraction.lean). Ask agents to invent a law, show its limits and use it on an independently chosen problem in another field.

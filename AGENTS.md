@@ -8,6 +8,8 @@ Use the [common grammar](docs/discovery-charter.md#the-common-grammar) and [rese
 
 Follow the [seven priorities](ROADMAP.md#seven-transformations-for-discovery). Before distributing a structural search, check the [frontier handoff](skills/engineering-mode/references/frontier.md), installed provider, scope, worker grants and limits. Keep one owner per decision and private records local. Recover an uncertain attempt by its original intent. Recheck every proposed match, correspondence and receiving use independently. No roadmap or work receipt grants dispatch or acceptance authority.
 
+For every closed-loop sprint and campaign, follow the [parallel research workflow](docs/parallel-research.md). Run independent work as soon as its inputs are ready. Qualify a complete path, respect shared resource limits, isolate attempts and record why any work must wait. Reconcile all planned outcomes and verify the combined result before closing the loop.
+
 Phases 2–5 are the current focus. Phase 6 stays on hold. Pass the relevant references, precise target, permissions and stopping rule to any authorized worker. Preserve open premises and rejected routes. Report what was checked, where the result now applies and which question can be revisited. The charter sets direction. Project controls and evidence govern authority and claims.
 
 <!-- nyestack:required-begin v1 policy new line 089c4e396842e913b9eb0e91242e41d64c6fb618cae89925afc621b0177a58b8 -->

@@ -86,7 +86,9 @@ Use [P0](#seven-transformations-for-discovery) to attempt the [joint milestone](
 
 ## One research handoff
 
-Start at a domain, a structure or an unresolved obligation. Follow this sequence within the approved scope. These are intellectual functions that one investigator can perform or that a controller can assign to authorized agents. Preserve independent review where required.
+Start at a domain, a structure or an unresolved obligation. One investigator can perform these functions or a controller can assign them to authorized agents. Preserve independent review where required.
+
+**Schedule every sprint and campaign by dependency.** Follow the [parallel research workflow](docs/parallel-research.md). Once a complete path qualifies, fill the available grant with ready work across all five functions. Begin checking each candidate as soon as its own prerequisites pass. Keep one owner for the combined decision and read back the result before reporting closure.
 
 1. **Specify and locate.** Recover the original request, theory and interpretation. State the answer type and acceptance condition before looking at a candidate. Find relevant results, methods, failures and counterexamples in the Atlas. Preserve what was disclosed to the search.
 2. **Abstract and challenge.** Pursue a direct route and structural alternatives. Compare theories without their field labels. Seek a new definition or shared law, strip an assumption, try an incompatible instance and distinguish a missing proof from a proved obstruction. Seek a nontrivial instance or show why none exists.
@@ -102,6 +104,7 @@ Every substantive handoff should answer the following in the project’s existin
 | What connects it? | Structural candidate or checked correspondence, direction, preserved observation, losses, side conditions and exact instances. |
 | What follows? | Judgment and polarity, strength, bound or condition, proof or witness, verifier and precise dependencies by route. |
 | What remains possible? | Residual premises, counterexamples, competing routes, blocked recipients and the next candidate generalization. |
+| What governed throughput? | Granted and peak workers, time to first checked result and closure, retries, waits and the dependency, resource or authority that required each wait. |
 | Who may use it? | Source evidence, recipient, current version of support, purpose, policy, actual checked use and any unresolved authority. |
 
 Keep the project’s existing formats. These questions guide interpretation and review. They add no required fields to an installed protocol.
