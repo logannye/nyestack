@@ -6,6 +6,8 @@ Follow the question through three linked maps of domains, shared structures and 
 
 Use the [common grammar](docs/discovery-charter.md#the-common-grammar) and [research handoff](ROADMAP.md#one-research-handoff). Preserve the exact question, version, context, answer type and proof of acceptance. Record each route’s joint premises, alternatives and missing obligations. Identify what a correspondence preserves and what it loses. Challenge invented concepts without changing trusted axioms. Apply the [shared acceptance cases](ROADMAP.md#tests-every-component-must-agree-on) to changes in these rules.
 
+Follow the [seven priorities](ROADMAP.md#seven-transformations-for-discovery). Before distributing a structural search, check the [frontier handoff](skills/engineering-mode/references/frontier.md), installed provider, scope, worker grants and limits. Keep one owner per decision and private records local. Recover an uncertain attempt by its original intent. Recheck every proposed match, correspondence and receiving use independently. No roadmap or work receipt grants dispatch or acceptance authority.
+
 Phases 2–5 are the current focus. Phase 6 stays on hold. Pass the relevant references, precise target, permissions and stopping rule to any authorized worker. Preserve open premises and rejected routes. Report what was checked, where the result now applies and which question can be revisited. The charter sets direction. Project controls and evidence govern authority and claims.
 
 <!-- nyestack:required-begin v1 policy new line 089c4e396842e913b9eb0e91242e41d64c6fb618cae89925afc621b0177a58b8 -->
