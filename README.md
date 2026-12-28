@@ -2,15 +2,15 @@
 
 **Agent skills and Lean proofs for cumulative scientific discovery and software engineering.**
 
-[Try it](#try-it) · [How discovery compounds](#how-discovery-compounds) · [Roadmap](#research-roadmap) · [Formal capabilities](#formal-capabilities) · [Guide map](examples/verification/assurance/GuideMap.md) · [Install](#install) · [Engineering](#verifiable-coding-and-systems-engineering) · [Working with agents](#working-with-agents) · [Skill directory](#skill-directory)
+[Try it](#try-it) · [Discovery charter](docs/discovery-charter.md) · [How discovery compounds](#how-discovery-compounds) · [Roadmap](#research-roadmap) · [Formal capabilities](#formal-capabilities) · [Guide map](examples/verification/assurance/GuideMap.md) · [Install](#install) · [Engineering](#verifiable-coding-and-systems-engineering) · [Working with agents](#working-with-agents) · [Skill directory](#skill-directory)
 
 How could a theorem proved today find its first application in a field that doesn’t exist yet?
 
 NyeStack is a collection of 215 skills for Codex and Claude Code. Agents use them to divide hard problems into smaller questions, search for proofs and challenge each other’s results. The [Epistemic Engine](#epistemic-engine) gives a precise account of what a proof establishes. The [Research Atlas](#search-in-both-directions) helps agents find where that proof could matter next.
 
-Our goal is a densely connected network of machine-verified knowledge. Imagine one agent proving a lemma, another using it to build a verified algorithm and a third using the algorithm to solve a problem in mathematical physics. The solution suggests a stronger lemma. Every project that used the original can now ask whether the stronger result unlocks something new.
+We want an autonomous reasoning system that can uncover and prove the deep structures, symmetries and laws shared across all formalizable fields. Every investigation should ask what made the result possible, which assumptions can be removed and what a different field could now prove. A counterexample can reveal exactly where a law stops.
 
-This is the discovery flywheel we want to build. **Every investigation should leave behind something the next one can use**, whether that’s a theorem, a counterexample, a verified procedure or a precise account of what’s still missing.
+The [discovery charter](docs/discovery-charter.md) sets the direction for all three components. [Three linked maps](docs/discovery-charter.md#three-maps-of-the-same-knowledge) let a researcher start from a discipline, a shared structure or a missing proof and reach the other two. The [common grammar](docs/discovery-charter.md#the-common-grammar) keeps the meaning of each question fixed while agents try new representations. Explore the [landscape of possible questions](docs/discovery-landscape.md). The fields are examples. The standard for formal knowledge is a machine-checked argument under explicit assumptions.
 
 ## Try it
 
@@ -86,21 +86,15 @@ The owner configures the private Atlas separately. Each project retains the orig
 
 ### Research roadmap
 
-The stages build toward a system that can notice what just became solvable. The linked examples exercise parts of the roadmap today.
+The [shared development roadmap](ROADMAP.md) gives the work order, owners and acceptance tests. Protect the formal foundation and independent replay in Phases 0–1. Focus on Phases 2–5. Phase 6 stays on hold.
 
-| Stage | What another investigator should be able to do |
-|---|---|
-| 0 · Meaning | State the exact question, assumptions and [type of answer](examples/verification/capability/Capability.lean) a machine can check. |
-| 1 · Independent use | [Reconstruct a proof](skills/engineering-mode/references/engine-read.md) in a separate project and use it under that project’s assumptions. |
-| 2 · Composition | [Link methods](examples/verification/capability/Applications.lean) across theories and recover the answer in the original variables. |
-| 3 · Research memory | [Revisit a stalled question](skills/engineering-mode/references/engine-methods.md) when a missing premise arrives. Withdraw a broken proof while keeping valid alternatives. |
-| 4 · Synthesis | Combine a theorem, a certified computation and a [verified program](skills/engineering-mode/references/Extraction.lean) under one end-to-end guarantee. |
-| 5 · Discovery | Invent a concept or algorithm, prove its laws and use it to solve a new problem in another field. |
-| 6 · Federation | Recheck permitted results across independently maintained libraries, proof systems and versions. |
+**Build composition and research memory together first.** A result in one project should reopen a waiting question in another. Find it from each of the three maps, [compose the methods](examples/verification/capability/Applications.lean), prove the translation and return a checked answer. Refuse a nearby invalid match. Withdraw a dependency, retain any independent proof and reconstruct the outcome on restart.
+
+Then turn recurring reasoning into [verified procedures](skills/engineering-mode/references/Extraction.lean). Ask agents to invent a law, show its limits and use it on an independently chosen problem in another field.
 
 ### How will we know it works?
 
-The long-term aim is semi-autonomous research across domains where claims can be stated precisely and verified by machine. We want agents to choose their own intermediate questions, invent concepts, combine previously unrelated results and return new mathematics that other agents can use. People set priorities, control access and judge significance.
+People set the mission, authority, budget and stopping conditions. Within them, agents should choose their own intermediate questions, invent concepts and prove new consequences. Record which connections the agents discovered and which ones people supplied.
 
 A proof about a model establishes what follows from its equations. Whether those equations describe nature is a separate question. A proof of an algorithm covers running software only to the extent that the [connection to the implementation](skills/verify-contracts/SKILL.md) has been established. Novelty and scientific significance need a separate assessment against prior work.
 
@@ -163,6 +157,8 @@ The [inference examples](skills/engineering-mode/references/inference.md) ask wh
 The [arithmetic and computation examples](skills/engineering-mode/references/arithmetic.md) show why the order of quantifiers matters. One polynomial has a root modulo every positive integer and no rational root. A separate proof shows exactly how a coding bound changes when the sender can see the decoder’s private information.
 
 ### Epistemic Engine
+
+The Engine represents the precise question, transformations, derivations and missing premises behind a proposed connection. The Atlas helps find candidates and affected projects. NyeStack organizes the agents that pursue, challenge and check them. Each recipient verifies its own application. The [charter](docs/discovery-charter.md#how-a-connection-becomes-usable) sets out what must travel with it.
 
 Before repeating deterministic work, an agent can [check a proposed restart](skills/engineering-mode/references/transfer.md#check-a-proposed-restart). The check keeps the original order and charges. A complete empty answer differs from a missing one. A withdrawn result reopens the call. The agent still needs separate permission to run it.
 
@@ -237,6 +233,8 @@ python3 -IB skills/engineering-mode/scripts/try_specialists.py derived-view --in
 See the [verification examples](examples/verification/README.md) for the Git, SQLite, Lean, and TLA+ exercises. The [project adoption guide](skills/engineering-mode/references/project-adoption.md) explains how to inspect coverage and check an artifact at its destination. NyeStack’s own [enrolled guarantees](.nyestack/guarantees.json) cover Python diagnostics and [source coverage](.nyestack/contracts.json).
 
 ## Working with agents
+
+For formal discovery, start with the [charter](docs/discovery-charter.md) and [current milestone](ROADMAP.md#first-milestone-across-all-three-components). Ask what other questions the result could answer and what proof is still missing.
 
 You set the direction, decide what would count as success, and judge whether the assumptions make sense. Agents can explore alternatives, implement them, and challenge each other’s results. A verifier checks a specific claim within its stated scope.
 

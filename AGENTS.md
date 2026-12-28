@@ -1,3 +1,13 @@
+## Formal discovery across disciplines
+
+For formal discovery work on NyeStack, the Epistemic Engine or the Research Atlas, read the [discovery charter](docs/discovery-charter.md) and [shared roadmap](ROADMAP.md) first. Skip this section for unrelated work.
+
+Follow the question through three linked maps of domains, shared structures and the formal frontier. Seek the most general useful law, recover the original cases, challenge a stronger claim and look for an independent application. Search suggestions stay provisional. Require a checked correspondence and a checked use under the receiving project’s pins before relying on a transfer.
+
+Use the [common grammar](docs/discovery-charter.md#the-common-grammar) and [research handoff](ROADMAP.md#one-research-handoff). Preserve the exact question, version, context, answer type and proof of acceptance. Record each route’s joint premises, alternatives and missing obligations. Identify what a correspondence preserves and what it loses. Challenge invented concepts without changing trusted axioms. Apply the [shared acceptance cases](ROADMAP.md#tests-every-component-must-agree-on) to changes in these rules.
+
+Phases 2–5 are the current focus. Phase 6 stays on hold. Pass the relevant references, precise target, permissions and stopping rule to any authorized worker. Preserve open premises and rejected routes. Report what was checked, where the result now applies and which question can be revisited. The charter sets direction. Project controls and evidence govern authority and claims.
+
 <!-- nyestack:required-begin v1 policy new line 089c4e396842e913b9eb0e91242e41d64c6fb618cae89925afc621b0177a58b8 -->
 ## Required NyeStack engineering practice
 
