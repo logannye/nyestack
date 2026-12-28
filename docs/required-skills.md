@@ -1,5 +1,7 @@
 # Required skills in an engineering workflow
 
+For work in the formal discovery program, include the [discovery charter](discovery-charter.md) and [current milestone](../ROADMAP.md#first-milestone-across-all-three-components) in the project instructions and any authorized handoff. Keep project-specific text outside the managed block. Check the effective instructions and installed readers in each client. Use the [research handoff](../ROADMAP.md#one-research-handoff) and [acceptance cases](../ROADMAP.md#tests-every-component-must-agree-on) for transfers and changes to the underlying rules. Give a worker the exact question, permitted scope and intended use. Ask for the relevant domains, shared structure and proof state, including a failed transfer or missing premise. Keep the evidence and the decision to rely on it with the receiving project.
+
 The short startup rule applies to the coordinator and each worker. Open the applicable guide and use it before the work it governs, even when the change is easy. Reassess when the task changes. If a required guide is unavailable, leave its obligation open. Working software, verified on the requested revision, is the goal. An instruction or a commit message alone cannot authorize a merge.
 
 ## Turn on the common instructions
