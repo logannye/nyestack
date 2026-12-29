@@ -31,7 +31,7 @@ def checkout(directory, url, rev):
                    directory, "Restore the exact input.")
 
 
-def prepare(root, lean, policy, clients):
+def prepare(root, lean, policy, clients, catalog):
     lock = lean_environment.POLICY["optional"]["mathlib"]
     project = root / "mathlib"
     checkout(project, lock["repo"], lock["commit"])
@@ -45,7 +45,7 @@ def prepare(root, lean, policy, clients):
     assets = replay.sources(root, policy)
     deps = {imp for raw in assets.values() for imp in replay.imports(raw)}
     deps.update(imp for row in clients.values() for imp in row["imports"])
-    deps.update(row[0] for row in replay.catalog().values())
+    deps.update(row[0] for row in catalog.values())
     paths = sorted(imp.replace(".", "/") + ".lean" for imp in deps if imp.startswith("Mathlib."))
     for path in paths:
         replay.require((project / path).is_file(), path, "Resolve the port against the pinned Mathlib tree.")
@@ -60,9 +60,11 @@ def main():
     root.mkdir()
     lean = Path(os.environ["RUNNER_TEMP"]) / "lean-4.37.1-linux/bin/lean"
     lean_environment.verify(lean)
-    policy, clients = replay.tables()
-    prepare(root, lean, policy, clients)
-    results = replay.build(root, lean, root / "fresh", policy, clients)
+    lib = replay.Library()
+    policy, clients = replay.records.table(lib, "sources"), replay.records.table(lib, "clients")
+    prepare(root, lean, policy, clients, replay.records.table(lib, "catalog"))
+    prepared = replay.prepare(lib, root, lean, policy, clients)
+    results = replay.build(lib, root, lean, root / "fresh", prepared, jobs=2)
     (root / "report.json").write_bytes(replay.encode(results))
     print("Verified:", results["modules"].keys())
 

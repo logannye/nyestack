@@ -27,6 +27,8 @@ Optional `--proofs` adds provisional IDs and counts. Observation counts never es
 
 `show NAME --brief` describes the contract and resource checks. **Read every applicable guide in full before its decision**, including confirmed extensions. Use `open NAME` even for guides absent from the client menu. Missing prerequisites block the affected action. Missing result checks keep the conclusion open. Continue independent permitted work.
 
+For a Lean source, typed transfer or withdrawal, use [intake](references/intake.md) after the private Atlas search. Keep the optional library profile separate from core admission.
+
 ## Choose the next check
 
 Apply each matching route. Use the linked decision tables to resolve specific research procedures.

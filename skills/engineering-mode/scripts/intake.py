@@ -1,0 +1,227 @@
+"""Look up typed Lean leads and exact receiving proofs. No downloads, admission or writes."""
+
+from collections import defaultdict
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from engine_io import encode, key
+from engine_removal import closure
+from gate_arguments import GateParser
+from intake_records import Index, SCHEMA, SCOPE, check, names
+import lean_environment
+from proof_catalog import Library
+from proof_explore import optional_index
+import proof_shapes
+
+
+def overview(index):
+    by_project = {k: dict(rev=v["rev"], upstream=v["lean"], compiled=len(v["roots"]),
+                          references=len(v["references"])) for k, v in index.policy["providers"].items()}
+    return dict(questions=len(index.questions), leads=len({r["name"] for r in index.leads.values()}),
+                modules=len(index.imports), external_modules=len(index.policy["modules"]),
+                clients=len(index.clients), exports=len(index.exports), routes=sorted(index.routes),
+                rejected=index.rejections, providers=by_project, receipt=index.receipt,
+                toolchain=lean_environment.POLICY["toolchain"])
+
+
+def source(index, q):
+    module, spelling, line, digest = index.catalog[q]
+    if module.startswith("Mathlib."):
+        lock = lean_environment.POLICY["optional"]["mathlib"]
+        root = lock["repo"].removesuffix(".git") + "/blob/" + lock["commit"] + "/"
+    else:
+        root = "https://github.com/leanprover/lean4/blob/" + lean_environment.COMMIT + "/src/"
+    return dict(module=module, symbol=index.leads[q]["name"], spelling=spelling, line=line, sha256=digest,
+                url=root + module.replace(".", "/") + ".lean#L" + str(line))
+
+
+def question(index, q):
+    check(q in index.questions, "question", "Use one exact theory question ID.")
+    r = index.questions[q]
+    return dict(id=q, subject=r["subject"], question=r["question"], obligation=r["obligation"],
+                structures=r["structures"], guide=r["guide"], source=source(index, q),
+                prior_review=r.get("review", {}).get("status", "open"),
+                related_applications=index.linked.get(q, []), core_methods=sorted(r["links"]),
+                status="source lead", axioms=index.leads[q]["axioms"])
+
+
+def terms(lib, index):
+    """Keep profiles separate even if a name or a term occurs twice."""
+    _, native, _ = proof_shapes.load_projection(lib)
+    for name, row in native.items():
+        yield "core", name, row
+    for name, row in optional_index(lib).items():
+        yield "optional", name, row["signature"]
+    for name, row in index.terms.items():
+        yield "client" if name in index.exports else "source", name, row
+
+
+def associations(index):
+    linked = defaultdict(set)
+    for q, row in index.leads.items():
+        linked[row["name"]].add(q)
+    for route in index.routes.values():
+        for n in route["proofs"]:
+            linked[n].update(route["questions"])
+    return linked
+
+
+def signature(lib, index, which, profile):
+    selected = [(p, sig) for p, n, sig in terms(lib, index)
+                if which == n and (profile is None or profile == p)]
+    check(len(selected) == 1, which, "Choose a unique qualified declaration and its --profile from find.")
+    p, sig = selected[0]
+    output = dict(profile=p, signature=sig)
+    if p == "client":
+        output.update(module=index.origins[which], contract=index.exports[which],
+                      references=index.edges[which], value_references=index.proofs[which])
+    if p == "source":
+        output.update(leads=[source(index, q) for q in sorted(associations(index)[which])])
+    return output
+
+
+def page(index, query, args, rows):
+    check(1 <= args.limit <= 25 and 0 <= args.offset < max(1, len(rows)), "page",
+          "Use 1 to 25 results and an offset from next_offset.")
+    stamp = key([SCHEMA, index.release, query, rows])
+    check(args.snapshot == stamp or (args.offset == 0 and args.snapshot is None), "snapshot",
+          "Restart this exact search at offset 0, then use its --snapshot for continuation.")
+    end = args.offset + args.limit
+    return dict(snapshot=stamp, count=len(rows), items=rows[args.offset:end],
+                next_offset=end if end < len(rows) else None)
+
+
+def find(lib, index, args):
+    from proof_explore import query_shape
+    shape = query_shape(args.conclusion, args.binder, args.symbol)
+    linked, hits = associations(index), []
+    for profile, n, row in terms(lib, index):
+        if args.profile and profile != args.profile:
+            continue
+        if args.name and args.name.casefold() not in n.casefold():
+            continue
+        if not proof_shapes.matches(row, **shape):
+            continue
+        ids = sorted(linked[n]) if profile in ("source", "client") else []
+        if args.structure and not any(args.structure in index.questions[q]["structures"] for q in ids):
+            continue
+        hits.append(dict(profile=profile, name=n, conclusion=proof_shapes.head(row["term"]),
+                         binders=len(row["arguments"]), related=ids))
+    query = ["find", args.profile, args.name, args.structure, args.conclusion, args.binder, args.symbol]
+    return page(index, query, args, sorted(hits, key=lambda x: (x["name"], x["profile"])))
+
+
+def related(index, q, args):
+    check(q in index.questions, "question", "Select one of the pinned theory questions.")
+    lead = index.leads[q]["name"]
+    ref = index.terms[lead]
+    shape = proof_shapes.head(ref["term"])
+    heads = [proof_shapes.head(x["term"]) for x in ref["arguments"]]
+    structures = set(index.questions[q]["structures"])
+    rows = []
+    for i, candidate in index.questions.items():
+        if q == i or (args.cross_domain and q[0] == i[0]):
+            continue
+        n = index.leads[i]["name"]
+        target = index.terms[n]
+        same = shape == proof_shapes.head(target["term"])
+        slots = [[k, a] for k, (a, b) in enumerate(zip(heads, target["arguments"]))
+                 if a == proof_shapes.head(b["term"]) and not a.startswith(("Sort ", "@"))]
+        shared = sorted(structures.intersection(candidate["structures"]))
+        if not shared and not (slots and same):
+            continue
+        rows.append(dict(id=i, symbol=n, shared=shared, same_conclusion_head=same, matching_positions=slots,
+                         obligation=candidate["obligation"], related_applications=index.linked.get(i, [])))
+    rows.sort(key=lambda x: (x["symbol"] != lead, not x["same_conclusion_head"], -len(x["matching_positions"]),
+                             -len(x["shared"]), x["id"]))
+    return dict(source=q, status="comparison candidates", **page(index, ["related", q, args.cross_domain], args, rows))
+
+
+def changes(routes, edges, withdrawn):
+    """Follow every actual reference. Only reviewed witnesses can be alternatives."""
+    touched, _ = closure(withdrawn, [(d, n) for n, deps in edges.items() for d in deps])
+    rows = []
+    for label, r in sorted(routes.items()):
+        alternatives = set(r["proofs"])
+        lost = alternatives & touched
+        stopped = sorted(set(r["challenges"]) & touched)
+        if lost or stopped or not withdrawn:
+            rows.append(dict(route=label, lost=sorted(lost), remaining=sorted(alternatives - lost),
+                             affected_controls=stopped, recheck=r["questions"],
+                             state="held" if stopped or lost == alternatives else "remaining"))
+    return rows
+
+
+def frontier(index, args):
+    known = set(index.edges).union(*(set(deps) for deps in index.edges.values()))
+    check(names(args.withdraw) and names(args.restore) and set(args.restore) <= set(args.withdraw) <= known,
+          "withdraw", "Use distinct observed dependencies and restore only a withdrawn dependency.")
+    removed = set(args.withdraw) - set(args.restore)
+    rows = changes(index.routes, index.edges, removed)
+    return dict(withdrawn=sorted(removed), restored=sorted(args.restore),
+                status="counterfactual within recorded references only",
+                **page(index, ["frontier", args.withdraw, args.restore], args, rows))
+
+
+def parser():
+    cli = GateParser(description=__doc__, allow_abbrev=False)
+    commands = cli.add_subparsers(dest="action", required=True)
+    commands.add_parser("check")
+    commands.add_parser("show").add_argument("question")
+    commands.add_parser("route").add_argument("label")
+    detail = commands.add_parser("type", allow_abbrev=False)
+    detail.add_argument("name")
+    search = commands.add_parser("find", allow_abbrev=False)
+    search.add_argument("--name")
+    search.add_argument("--structure")
+    search.add_argument("--binder", action="append", default=[], metavar="SLOT=HEAD")
+    search.add_argument("--symbol", action="append", default=[])
+    search.add_argument("--conclusion")
+    for command in (detail, search):
+        command.add_argument("--profile", choices=("core", "optional", "source", "client"))
+    nearby = commands.add_parser("related", allow_abbrev=False)
+    nearby.add_argument("question")
+    nearby.add_argument("--cross-domain", action="store_true")
+    impact = commands.add_parser("frontier", allow_abbrev=False)
+    for arg in ("--withdraw", "--restore"):
+        impact.add_argument(arg, action="append", default=[])
+    for command in (search, nearby, impact):
+        command.add_argument("--limit", type=int, default=5)
+        command.add_argument("--offset", type=int, default=0)
+        command.add_argument("--snapshot")
+    return cli
+
+
+def run(lib, args):
+    index = Index(lib)
+    if args.action == "check":
+        return overview(index)
+    if args.action == "show":
+        return question(index, args.question)
+    if args.action == "route":
+        check(args.label in index.routes, "route", "Select a receiving application from intake.py check.")
+        return dict(id=args.label, **index.routes[args.label])
+    if args.action == "find":
+        return find(lib, index, args)
+    if args.action == "type":
+        return signature(lib, index, args.name, args.profile)
+    if args.action == "related":
+        return related(index, args.question, args)
+    return frontier(index, args)
+
+
+def main():
+    cli = parser()
+    args = cli.parse_args()
+    try:
+        lib = Library()
+        result = run(lib, args)
+        lib.recheck()
+        print(encode(dict(schema=SCHEMA, provider=lib.release, authority="none", scope=SCOPE, **result)).decode())
+    except (OSError, ValueError, KeyError, TypeError, RecursionError) as exc:
+        cli.exit(2, f"intake.py: {exc}\n")
+
+
+if __name__ == "__main__":
+    main()

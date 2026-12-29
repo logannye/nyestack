@@ -31,6 +31,9 @@ invertibility condition on the diagonal entries. -/
 theorem spectral_calculus (p : ι → ℝ) (g : ℝ → ℝ) :
     HansenPedersen.cfcR g (op p).toContinuousLinearMap =
       (op (fun i => g (p i))).toContinuousLinearMap := by
+  letI : ContinuousFunctionalCalculus ℝ (ι → ℂ) IsSelfAdjoint :=
+    (IsSelfAdjoint.instIsometricContinuousFunctionalCalculus
+      (A := ι → ℂ)).toContinuousFunctionalCalculus
   let φ := diagonalRep ι
   let z := fun i => algebraMap ℝ ℂ (p i)
   have he : ∀ i, IsSelfAdjoint (z i) :=

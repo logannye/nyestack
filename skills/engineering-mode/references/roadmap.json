@@ -225,6 +225,96 @@
       "goal": "Phase 6 remains on hold.",
       "accept": "Requires separate owner authorization and independent custodians.",
       "inspect": null
+    },
+    "lean-index": {
+      "track": "S1",
+      "status": "implemented",
+      "requires": [
+        "discovery"
+      ],
+      "tools": [
+        "intake.py",
+        "intake_replay.py"
+      ],
+      "checks": [
+        "tests/test_intake.py",
+        "tests/check_intake_host.py"
+      ],
+      "goal": "Locate the exact question, source line, elaborated declaration and residual for every theory ID.",
+      "accept": "Reconcile 165 original questions. Recheck file hashes, named declarations, binder order and axiom closure. Keep discovery separate from proof.",
+      "inspect": "intake.py show M37"
+    },
+    "lean-replay": {
+      "track": "S2",
+      "status": "implemented",
+      "requires": [
+        "lean-index"
+      ],
+      "tools": [
+        "intake.py",
+        "intake_replay.py"
+      ],
+      "checks": [
+        "tests/test_intake.py",
+        "tests/check_intake_host.py"
+      ],
+      "goal": "Rebuild only the dependency closure needed by typed applications in an isolated optional profile.",
+      "accept": "Pin sources, notices, imports, compiler and dependency objects. Replay every enabled module and a joint import. Refuse changed inputs and extra axioms.",
+      "inspect": "intake.py check"
+    },
+    "lean-transfer": {
+      "track": "S3",
+      "status": "implemented",
+      "requires": [
+        "lean-replay"
+      ],
+      "tools": [
+        "intake.py",
+        "intake_replay.py"
+      ],
+      "checks": [
+        "tests/test_intake.py",
+        "tests/check_intake_host.py"
+      ],
+      "goal": "Link native laws to independent receiving uses through explicit typed adapters.",
+      "accept": "Check proof term references across homology, affine rings, traces, programs, stochastic decisions, fixed points and error bounds. Require boundary witnesses.",
+      "inspect": "intake.py route compilation"
+    },
+    "lean-bridges": {
+      "track": "S4",
+      "status": "implemented",
+      "requires": [
+        "lean-transfer"
+      ],
+      "tools": [
+        "intake.py",
+        "intake_replay.py"
+      ],
+      "checks": [
+        "tests/test_intake.py",
+        "tests/check_intake_host.py"
+      ],
+      "goal": "Reconcile representations and test the loss of information across domain boundaries.",
+      "accept": "Preserve infinite values, conditioning, feasibility, signs and exact decoding. Test diagonal spectra, classification, independent samples and continuous relaxations.",
+      "inspect": "intake.py route diagonal-decision"
+    },
+    "lean-reuse": {
+      "track": "S5",
+      "status": "implemented",
+      "requires": [
+        "lean-bridges"
+      ],
+      "tools": [
+        "intake.py",
+        "intake_replay.py"
+      ],
+      "checks": [
+        "tests/test_intake.py",
+        "tests/check_intake_host.py"
+      ],
+      "goal": "Search by ordered type structure and compute which receiving proofs survive withdrawal.",
+      "accept": "Verify two witnesses for one statement, a shared dependency, one-sided removal, restoration and a control. Require separate recipient evidence and approval.",
+      "inspect": "intake.py related M75 --cross-domain"
     }
   }
 }

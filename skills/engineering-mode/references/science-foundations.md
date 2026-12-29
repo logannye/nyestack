@@ -18,6 +18,8 @@ python3 -IB "$S/proof_library.py" explore --theorem NyeStack.UniversalMaps.least
 python3 -IB "$S/proof_library.py" explore --uses NyeStack.TentEnergy.exactEnergy
 ```
 
+For the theory subset use [intake](intake.md) to retrieve an elaborated library declaration, compare typed applications and check dependency changes. The original model assessments retain their scope.
+
 The planner resolves duties, facts, checks and paths first. Its optional `--proofs` result is a search aid. When unavailable, restore the reviewed package and check again. The [question set](research-questions.json) preserves the four source lists and their verbatim example questions. The IDs, fit and anchor flags classify development cases. They say nothing about formal validity. A subject for which only the problem is recorded remains searchable.
 
 The planner can suggest a guide from the same question map, using only your request. A suggestion marked with a question ID shows the uncommon words that prompted the match and whether the guide is specific or adjacent. The current retrieval rule requires at least three words that each appear in at most eight questions, with a clear lead over other matches. A topic match provides no evidence for the theorem and adds no mandatory guide. If the question file is absent or its hash differs, this extra suggestion is unavailable. The ordinary planner still runs.

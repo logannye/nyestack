@@ -1,4 +1,10 @@
 {
+  "IntakeAffineUse": {
+    "imports": [
+      "IntakeFoundations"
+    ],
+    "sha256": "da34a4c28b699c8aac023b28efaf6d15530d2a6deab9a6f73f5636636eb1ef46"
+  },
   "IntakeBridge": {
     "imports": [
       "IntakeFano",
@@ -108,6 +114,13 @@
     ],
     "sha256": "08f6f429ab2e3680f7def6a6eb5986cce24c71aa760d188771a821adbe13140a"
   },
+  "IntakeOrder": {
+    "imports": [
+      "IntakeSymmetry",
+      "Mathlib.Order.FixedPoints"
+    ],
+    "sha256": "8f1ec40703ce96df9b4c19dc47bf014e4904f6e5daa35a4c550cc405edf6f9c8"
+  },
   "IntakePrograms": {
     "imports": [
       "Std.Do.Triple.Basic",
@@ -154,7 +167,7 @@
       "Mathlib.Algebra.Algebra.Spectrum.Pi",
       "Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic"
     ],
-    "sha256": "fa63dfaf27bf79722572b942a80db3d942dea4f5765dffcf0083bf029456df64"
+    "sha256": "3ea6c60b506d3c7735f368d976d750f96922586ac317c02981766fbaa0abe0bb"
   },
   "IntakeSymmetry": {
     "imports": [

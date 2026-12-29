@@ -1,0 +1,709 @@
+{
+  "affine-functions": {
+    "challenges": [
+      "NyeStack.Intake.missingInput",
+      "NyeStack.Intake.forgottenOutput"
+    ],
+    "claim": "The global sections of the spectrum of a commutative ring are isomorphic to that ring.",
+    "limit": "Uses the canonical ring equivalence for affine spectra. Arbitrary schemes and literal equality of types are outside the result.",
+    "proofs": {
+      "IntakeTarget.globalFunctions": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.affineSections",
+          "AlgebraicGeometry.Scheme.ΓSpecIso"
+        ]
+      }
+    },
+    "questions": [
+      "M37"
+    ]
+  },
+  "affine-maps": {
+    "challenges": [
+      "NyeStack.Intake.missingInput",
+      "NyeStack.Intake.forgottenOutput"
+    ],
+    "claim": "Each map of the global section rings comes from exactly one ring map in the indicated direction.",
+    "limit": "Spec and global sections are both contravariant. Two cancellations and naturality are needed.",
+    "proofs": {
+      "IntakeTarget.uniqueMap": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.affineDetectsMaps",
+          "NyeStack.Intake.squareEquality",
+          "NyeStack.Intake.spec_recoverRingMap"
+        ]
+      }
+    },
+    "questions": [
+      "M16",
+      "M37"
+    ]
+  },
+  "agreement": {
+    "challenges": [
+      "IntakeTarget.rejected",
+      "IntakeTarget.spurious"
+    ],
+    "claim": "In the explicit two-issuer model a second committed value agrees with the first.",
+    "limit": "The model has a shared commit state. It supplies no Byzantine fault tolerance, eventual decision or delivery guarantee.",
+    "proofs": {
+      "IntakeTarget.customer": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.Commit.agreement",
+          "NyeStack.Intake.EventCover.traces",
+          "Cslib.LTS.IsSimulation.traces_subset"
+        ]
+      }
+    },
+    "questions": [
+      "C42"
+    ]
+  },
+  "amplification": {
+    "challenges": [
+      "IntakeTarget.marginalsInsufficient",
+      "NyeStack.Intake.ReusedSeed.failedBound"
+    ],
+    "claim": "Independent trials of a randomized decision with the stated success margin amplify by majority.",
+    "limit": "Ties count as failures. No guarantee for adaptive sampling, repeated seeds or an unrelated algorithm cost.",
+    "proofs": {
+      "NyeStack.Intake.threeQuarterMajority": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.majorityAmplification",
+          "NyeStack.Intake.selectedGeneralization"
+        ]
+      }
+    },
+    "questions": [
+      "C14",
+      "M62",
+      "M70"
+    ]
+  },
+  "bit-decision": {
+    "challenges": [
+      "NyeStack.Intake.wrongRule"
+    ],
+    "claim": "On finite side information an error-minimizing deterministic binary rule exists and satisfies the binary entropy bound.",
+    "limit": "The error entropy alone cannot distinguish a rule from its complement. This is a decision bound, not a guarantee of low error.",
+    "proofs": {
+      "NyeStack.Intake.bestBinaryRule": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.binaryFano",
+          "NyeStack.Intake.residualInformation",
+          "NyeStack.Intake.pairInformation"
+        ]
+      }
+    },
+    "questions": [
+      "M65",
+      "M70",
+      "M75"
+    ]
+  },
+  "certified-program": {
+    "challenges": [
+      "NyeStack.Intake.incompleteSignalProof",
+      "NyeStack.Intake.signalPolarityBoundary",
+      "NyeStack.Intake.skippedClearFails"
+    ],
+    "claim": "A checked LRAT witness excludes the bad Boolean case in a two-stage stateful relay.",
+    "limit": "The CNF translation and both stage contracts are explicit. A solver success flag alone supplies neither.",
+    "proofs": {
+      "NyeStack.Intake.relaySignal": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.propagateSignal",
+          "NyeStack.Intake.signalEncoding",
+          "NyeStack.Intake.signalChecked",
+          "Std.Tactic.BVDecide.LRAT.check_sound",
+          "Std.Do.Triple.bind"
+        ]
+      }
+    },
+    "questions": [
+      "C23",
+      "C24",
+      "M79"
+    ]
+  },
+  "circuit-size": {
+    "challenges": [
+      "NyeStack.Intake.CircuitBounds.free_projection",
+      "NyeStack.Intake.CircuitBounds.zero_slack_fails"
+    ],
+    "claim": "For positive slack a uniform exact size improvement by the stated factor fails on some large source circuits even when the target basis can vary.",
+    "limit": "Boolean bounded fan-in and the cited gate-count convention. This existential comparison identifies no hard explicit function or time/space separation.",
+    "proofs": {
+      "NyeStack.Intake.CircuitBounds.no_uniform_shrink": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.CircuitBounds.simultaneous_bounds",
+          "Cslib.Circuits.Boolean.Lupanov.exists_circuit",
+          "Cslib.Circuits.Shannon.exists_hard_function"
+        ]
+      }
+    },
+    "questions": [
+      "C04",
+      "M72"
+    ]
+  },
+  "compilation": {
+    "challenges": [
+      "IntakeTarget.logMatters"
+    ],
+    "claim": "Compilation of the modeled term language preserves every finite invocation history in either direction.",
+    "limit": "Final-result equality alone cannot establish trace equality. No claim about other compilers.",
+    "proofs": {
+      "IntakeTarget.sourceHistory": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.Invocations.histories",
+          "NyeStack.Intake.EventCover.traces",
+          "NyeStack.TraceCompilation.iffTrace",
+          "Cslib.LTS.IsSimulation.traces_subset"
+        ]
+      }
+    },
+    "questions": [
+      "C18",
+      "C20"
+    ]
+  },
+  "conditioning": {
+    "challenges": [
+      "NyeStack.Intake.erasureLoss"
+    ],
+    "claim": "Average conditional entropy never exceeds unconditional entropy and the exact deficit is joint-law KL information.",
+    "limit": "Countable alphabets with measurable singletons and finite ranges. The comparison averages over the conditioning variable. Units are nats.",
+    "proofs": {
+      "NyeStack.Intake.conditioning": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.pairInformation",
+          "NyeStack.Intake.jointInformation_eq",
+          "ProbabilityTheory.condEntropy_le_entropy"
+        ]
+      }
+    },
+    "questions": [
+      "M75",
+      "M65"
+    ]
+  },
+  "connecting-map": {
+    "challenges": [
+      "NyeStack.Intake.forgottenOutput",
+      "NyeStack.Intake.missingInput"
+    ],
+    "claim": "Transfer the vanishing test for a connecting map across a commuting comparison.",
+    "limit": "Requires the specific epimorphism and monomorphism on homology. General commutative squares need not reflect equality.",
+    "proofs": {
+      "NyeStack.Intake.epiIffMonoAfterComparison": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.squareEquality",
+          "NyeStack.Intake.exactWindow"
+        ]
+      }
+    },
+    "questions": [
+      "M17",
+      "M16"
+    ]
+  },
+  "continuous-bound": {
+    "challenges": [
+      "NyeStack.Intake.LinearCertificate.zeroScale"
+    ],
+    "claim": "Exact feasible rational vectors with matching primal and dual objectives certify a real optimum.",
+    "limit": "Both vectors and equality of objectives are required. Weak duality alone gives only a bound.",
+    "proofs": {
+      "NyeStack.Intake.LinearCertificate.realOptimum": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.LinearCertificate.realBound",
+          "NyeStack.Intake.LinearCertificate.embedFeasible",
+          "NyeStack.Intake.LinearCertificate.embedPrices"
+        ]
+      }
+    },
+    "questions": [
+      "M81",
+      "M82"
+    ]
+  },
+  "decode-maps": {
+    "challenges": [
+      "NyeStack.Intake.missingInput"
+    ],
+    "claim": "An existing exact observation task can decode the original map from its action on global sections.",
+    "limit": "This decoder uses small rings. Existence gives no runtime bound or procedure for arbitrary schemes.",
+    "proofs": {
+      "IntakeTarget.decodedMap": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.affineSectionDecoder",
+          "NyeStack.Intake.affineSectionMaps",
+          "NyeStack.Observation.Decoder.valid"
+        ]
+      }
+    },
+    "questions": [
+      "M37",
+      "C20"
+    ]
+  },
+  "diagonal-decision": {
+    "challenges": [
+      "NyeStack.Intake.wrongRule",
+      "NyeStack.Intake.Diagonal.disjoint_infinite"
+    ],
+    "claim": "A prediction error on an arbitrary finite observation bounds the diagonal operator divergence of its joint and product laws from below.",
+    "limit": "The binary labels and their observations are classical. No discrimination guarantee for general quantum measurements.",
+    "proofs": {
+      "NyeStack.Intake.Diagonal.decisionLimit": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.Diagonal.againstProduct",
+          "NyeStack.Intake.Diagonal.umegaki_eq_klDiv",
+          "NyeStack.Intake.binaryFano",
+          "NyeStack.Intake.jointInformation_eq"
+        ]
+      }
+    },
+    "questions": [
+      "M75",
+      "M65",
+      "P29"
+    ]
+  },
+  "diagonal-kl": {
+    "challenges": [
+      "NyeStack.Intake.Diagonal.disjoint_infinite",
+      "NyeStack.Intake.Diagonal.erasure_loss"
+    ],
+    "claim": "On diagonal finite probability states Umegaki divergence agrees with classical KL, including infinity.",
+    "limit": "One common orthonormal basis. No equivalence for arbitrary noncommuting states or other divergence parameters.",
+    "proofs": {
+      "NyeStack.Intake.Diagonal.umegaki_eq_klDiv": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.Diagonal.support_iff",
+          "NyeStack.Intake.Diagonal.traceLog_eq_integral"
+        ]
+      }
+    },
+    "questions": [
+      "M52",
+      "M78",
+      "P29",
+      "M75"
+    ]
+  },
+  "entropy-spectrum": {
+    "challenges": [
+      "NyeStack.Intake.Diagonal.disjoint_infinite"
+    ],
+    "claim": "A finite joint law’s mutual information equals the spectral divergence of the joint law from its product of marginals.",
+    "limit": "Finite support and the indicated natural log convention are explicit. The result compares diagonal states only.",
+    "proofs": {
+      "NyeStack.Intake.Diagonal.classicalInformation": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.jointInformation_eq",
+          "NyeStack.Intake.Diagonal.umegaki_eq_klDiv"
+        ]
+      }
+    },
+    "questions": [
+      "M75",
+      "P29"
+    ]
+  },
+  "generalization": {
+    "challenges": [
+      "NyeStack.Intake.ReusedSeed.failedBound",
+      "NyeStack.Intake.ReusedSeed.dependent"
+    ],
+    "claim": "Uniform one-sided risk bound after selecting a hypothesis using the same data.",
+    "limit": "Finite hypothesis class, measurable bounded losses, common sample law and independence across draws. Matching each marginal alone fails.",
+    "proofs": {
+      "NyeStack.Intake.selectedGeneralization": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.finiteGeneralization",
+          "NyeStack.Intake.finiteSubgaussian",
+          "ProbabilityTheory.HasSubgaussianMGF.measure_sum_ge_le_of_iIndepFun"
+        ]
+      }
+    },
+    "questions": [
+      "M62",
+      "M65",
+      "M70",
+      "C70"
+    ]
+  },
+  "integrality-gap": {
+    "challenges": [
+      "NyeStack.Intake.LinearCertificate.zeroScale"
+    ],
+    "claim": "Triangle packing has continuous optimum 3/2 and binary optimum 1 with the same objective on the embedded feasible set.",
+    "limit": "The continuous certificate cannot witness binary attainment. This does not bound arbitrary relaxation gaps.",
+    "proofs": {
+      "NyeStack.Intake.Triangle.strictGap": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.Triangle.relaxation",
+          "NyeStack.Intake.LinearCertificate.realOptimum",
+          "NyeStack.CyclePacking.optimum"
+        ]
+      }
+    },
+    "questions": [
+      "M81",
+      "M82",
+      "M40"
+    ]
+  },
+  "least-fixed-point": {
+    "challenges": [
+      "NyeStack.Intake.noFixedComplement"
+    ],
+    "claim": "The native predicate construction yields the least fixed point of the state operator on the complete lattice of predicates.",
+    "limit": "The step operator must be monotone. No finite termination bound is required or inferred.",
+    "proofs": {
+      "NyeStack.Intake.leastReachable": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.agreeLeast",
+          "NyeStack.FixedPoints.leastClosed",
+          "OrderHom.isLeast_lfp"
+        ]
+      }
+    },
+    "questions": [
+      "M30",
+      "C22"
+    ]
+  },
+  "linear-contraction": {
+    "challenges": [
+      "NyeStack.Intake.signedMassInsufficient"
+    ],
+    "claim": "Strict row-sum control yields a unique affine fixed point, convergence and an a posteriori error estimate.",
+    "limit": "Finite arrays, strict absolute row bound, sup norm. A signed row sum is insufficient.",
+    "proofs": {
+      "NyeStack.Intake.solveLinear": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.certifyLimit",
+          "NyeStack.Intake.affineRowDist",
+          "ContractingWith.tendsto_iterate_fixedPoint"
+        ]
+      }
+    },
+    "questions": [
+      "M84",
+      "C73"
+    ]
+  },
+  "log-reward": {
+    "challenges": [
+      "NyeStack.Intake.unitDiscountNotUnique"
+    ],
+    "claim": "For one state, discount one half and reward log(3/2), the sup distance from 9/10 to the certified value is at most 1/10.",
+    "limit": "This is a deterministic real-valued enclosure. Sampling and rounding require their own arguments.",
+    "proofs": {
+      "NyeStack.Intake.logBellmanWitness": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.halfLogBellman",
+          "NyeStack.Intake.logRewardEnclosure",
+          "LeanCert.Core.log_three_half_ge"
+        ]
+      }
+    },
+    "questions": [
+      "C73",
+      "C91"
+    ]
+  },
+  "long-exact": {
+    "challenges": [
+      "NyeStack.Intake.forgottenOutput",
+      "NyeStack.Intake.missingInput"
+    ],
+    "claim": "A short exact sequence of natural-number chain complexes gives all adjacent exact windows, the degree-zero endpoint and an epi/mono test.",
+    "limit": "Abelian category, decreasing differential. Endpoint and index convention matter. The controls test cancellation in comparisons.",
+    "proofs": {
+      "NyeStack.Intake.chainLongExact": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.exactWindow",
+          "HomologicalComplex.HomologySequence.composableArrows₅_exact"
+        ]
+      }
+    },
+    "questions": [
+      "M17"
+    ]
+  },
+  "orbit": {
+    "challenges": [
+      "IntakeTarget.noPositionDecoder"
+    ],
+    "claim": "An equivariant action preserves full labeled trace sets after orbit reduction.",
+    "limit": "The observation must ignore representative identity. No unweighted counting formula or liveness result follows.",
+    "proofs": {
+      "IntakeTarget.symmetry": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.OrbitReduction.orbitTraces",
+          "NyeStack.Intake.OrbitReduction.orbitCover",
+          "NyeStack.Intake.EventCover.traces"
+        ]
+      }
+    },
+    "questions": [
+      "M10",
+      "M15",
+      "C42"
+    ]
+  },
+  "processing": {
+    "challenges": [
+      "NyeStack.Intake.erasureLoss",
+      "NyeStack.Intake.preservedWithoutDecoder"
+    ],
+    "claim": "Two independent local Markov kernels cannot raise the paired input information, with real entropy and extended KL reconciled.",
+    "limit": "Product processing on a joint law. No general post-selection or dependent preprocessing bound.",
+    "proofs": {
+      "NyeStack.Intake.finiteInputBound": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.jointInformation_eq",
+          "NyeStack.Intake.processInformation",
+          "InformationTheory.klDiv_comp_right_le"
+        ]
+      }
+    },
+    "questions": [
+      "M75",
+      "M63"
+    ]
+  },
+  "projection": {
+    "challenges": [
+      "NyeStack.Intake.EventCover.missingLift",
+      "NyeStack.Intake.EventCover.spuriousWord"
+    ],
+    "claim": "Reachability after projecting the initial set equals the projection of reachable states.",
+    "limit": "Every abstract transition needs a lift from the current representative. This is stronger than forward simulation.",
+    "proofs": {
+      "NyeStack.Intake.coverLeast": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.agreeLeast",
+          "NyeStack.Intake.EventCover.reached",
+          "NyeStack.InvariantTransfer.transport"
+        ]
+      }
+    },
+    "questions": [
+      "M30",
+      "C22",
+      "C42"
+    ]
+  },
+  "recover-pair": {
+    "challenges": [
+      "NyeStack.Intake.Diagonal.erasure_loss"
+    ],
+    "claim": "A channel preserving a pair under one recovery map preserves their diagonal divergence, even if it is infinite.",
+    "limit": "Recovery must work for both specified probability laws. No claim of a reverse implication or general quantum channel recovery.",
+    "proofs": {
+      "NyeStack.Intake.Diagonal.viaMeasure": {
+        "excludes": [
+          "NyeStack.Intake.Diagonal.viaOrder",
+          "NyeStack.Intake.recovered_eq",
+          "NyeStack.Intake.Diagonal.recovery"
+        ],
+        "requires": [
+          "NyeStack.Intake.Diagonal.umegaki_eq_klDiv",
+          "InformationTheory.klDiv_comp_right_le"
+        ]
+      },
+      "NyeStack.Intake.Diagonal.viaOrder": {
+        "excludes": [
+          "NyeStack.Intake.Diagonal.viaMeasure"
+        ],
+        "requires": [
+          "NyeStack.Intake.Diagonal.recovery",
+          "NyeStack.Intake.recovered_eq",
+          "NyeStack.Intake.Diagonal.data_processing"
+        ]
+      }
+    },
+    "questions": [
+      "M75",
+      "P29",
+      "M63"
+    ]
+  },
+  "recover-signal": {
+    "challenges": [
+      "IntakeTarget.lawInsufficient"
+    ],
+    "claim": "Reversibly relabeling the first bit preserves the joint information.",
+    "limit": "The proof supplies a decoder on every input. Equality for one law does not imply such a decoder.",
+    "proofs": {
+      "IntakeTarget.flipSignal": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.decodedInformation",
+          "NyeStack.Observation.Works"
+        ]
+      }
+    },
+    "questions": [
+      "M75",
+      "C20"
+    ]
+  },
+  "repeated-rows": {
+    "challenges": [
+      "NyeStack.Intake.LinearCertificate.zeroScale"
+    ],
+    "claim": "A scaled nonnegative price list may use a row twice. Its exact integer bound applies to every feasible real point.",
+    "limit": "Check multiplicity and positive scale. A zero scale erases the required inequality.",
+    "proofs": {
+      "IntakeTarget.duplicateRow": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.LinearCertificate.listBound",
+          "NyeStack.Intake.LinearCertificate.pricesFromList"
+        ]
+      }
+    },
+    "questions": [
+      "M81",
+      "M82"
+    ]
+  },
+  "risk-in-kl": {
+    "challenges": [
+      "NyeStack.Intake.wrongRule"
+    ],
+    "claim": "A binary decision on a joint law has the stated lower bound on KL divergence from the product of its marginals.",
+    "limit": "Finite binary signals with the second projection as decision. Error probability uses the original joint law.",
+    "proofs": {
+      "IntakeTarget.jointLaw": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.binaryFano",
+          "NyeStack.Intake.jointInformation_eq"
+        ]
+      }
+    },
+    "questions": [
+      "M75",
+      "M65"
+    ]
+  },
+  "signed-rewards": {
+    "challenges": [
+      "NyeStack.Intake.wrongCornerRejected"
+    ],
+    "claim": "Signed interval arithmetic bounds the value error for a whole family of stochastic problems.",
+    "limit": "The gain may change sign. Multiplying only lower endpoints drops valid rewards. Real containment is separate from machine rounding.",
+    "proofs": {
+      "NyeStack.Intake.signedRewardCertificate": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.bellmanInterval",
+          "NyeStack.Intake.logAffineMem",
+          "NyeStack.Intake.logBracketMem"
+        ]
+      }
+    },
+    "questions": [
+      "C73",
+      "M73",
+      "C91"
+    ]
+  },
+  "spectral-log": {
+    "challenges": [
+      "NyeStack.Intake.Diagonal.trace_without_support_fails"
+    ],
+    "claim": "A bounded-operator functional calculus evaluates the diagonal trace logarithm and yields KL when the support test is retained.",
+    "limit": "The finite-dimensional basis, zero logarithm convention and support branch are essential. No extension to arbitrary operators.",
+    "proofs": {
+      "NyeStack.Intake.Diagonal.cfcDivergence_eq_klDiv": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.Diagonal.spectral_calculus",
+          "NyeStack.Intake.Diagonal.cfcTrace_op",
+          "NyeStack.Intake.Diagonal.umegaki_eq_klDiv"
+        ]
+      }
+    },
+    "questions": [
+      "M52",
+      "M78",
+      "P29"
+    ]
+  },
+  "trajectory": {
+    "challenges": [
+      "NyeStack.Intake.omittedInitialError"
+    ],
+    "claim": "The same logarithm enclosure bounds the separation of two continuous affine trajectories by (exp t − 1)/20 for nonnegative t.",
+    "limit": "The general proof needs derivative, Lipschitz, initial discrepancy and region conditions. This does not certify a time discretization.",
+    "proofs": {
+      "NyeStack.Intake.logTrajectory": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.logDrivenError",
+          "NyeStack.Intake.trajectoryError",
+          "NyeStack.Intake.logRewardEnclosure",
+          "LeanCert.Core.log_three_half_ge"
+        ]
+      }
+    },
+    "questions": [
+      "M57",
+      "M73"
+    ]
+  },
+  "value-iteration": {
+    "challenges": [
+      "NyeStack.Intake.unitDiscountNotUnique",
+      "NyeStack.Intake.signedMassInsufficient"
+    ],
+    "claim": "Finite discounted Bellman iteration converges to its unique fixed point with residual control.",
+    "limit": "Finite states, finite nonempty actions, stochastic transition rows and discount in [0,1). No statistical transition error or floating-point model.",
+    "proofs": {
+      "NyeStack.Intake.solveBellman": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.certifyLimit",
+          "NyeStack.Intake.bellmanContracting",
+          "ContractingWith.tendsto_iterate_fixedPoint"
+        ]
+      }
+    },
+    "questions": [
+      "C73",
+      "M84"
+    ]
+  }
+}
