@@ -205,7 +205,7 @@ def optional_index(lib):
 
 def explore(lib, *, query="", question=None, family=None, structure=None, guide=None, law=None,
             needs=None, direction=None, have=(), limit=5, guides=(), anchors_only=False, offset=0, summary=False,
-            theorem=None, uses=None, conclusion=None, binder=(), symbol=()):
+            theorem=None, uses=None, conclusion=None, binder=(), symbol=(), _all_matches=False):
     from proof_shapes import matches
     require(1 <= limit <= 32 and 0 <= offset <= 4096, "page", "Use limit 1–32 and offset 0–4096.")
     require(len(query) <= 16384 and all(identifier(v) for v in have), "query",
@@ -288,7 +288,10 @@ def explore(lib, *, query="", question=None, family=None, structure=None, guide=
         hits = {k: v for k, v in hits.items() if v >= 200}
     if hits and max(hits.values()) >= 1000:
         hits = {k: v for k, v in hits.items() if v >= 1000}
-    page = ordered(hits, offset + limit)[offset:]
+    # Brief pages advance independently. Rank against all matching questions so
+    # changing a byte cap or a page size never changes the remaining candidates.
+    page = ordered(hits, None if _all_matches else offset + limit)[offset:]
+    cutoff = None if _all_matches else limit
     focused = bool(proposed) and any(hits[i] >= 200 for i in page)
     linked = {k for i in page for k in rows[i]["links"]}
     laws = {}
@@ -308,7 +311,7 @@ def explore(lib, *, query="", question=None, family=None, structure=None, guide=
         missing = [v for v in lib.entries[k]["requires"] if v not in have]
         return (k not in linked, len(missing) if have else 0, -laws[k], k)
 
-    selected = sorted(laws, key=rank)[:limit]
+    selected = sorted(laws, key=rank)[:cutoff]
     suggestions = [k for k, row in lib.entries.items() if set(guides).intersection(row["guides"]) and k not in laws]
     candidates = {}
     reverse = {}
@@ -352,7 +355,7 @@ def explore(lib, *, query="", question=None, family=None, structure=None, guide=
             # application whose wording happens to repeat more of the question.
             detail = 0 if relevance == 1000 and not seek_challenge else score
             scored[name] = (not named, -relevance, mismatch, -detail, roles.index(role), name)
-    chosen = sorted(scored, key=scored.get)[:limit]
+    chosen = sorted(scored, key=scored.get)[:cutoff]
     questions = {i: dict(rows[i], domain=DOMAINS[i[0]], anchor=i in anchors,
                           reference=key([data["source"], i, rows[i]])) for i in page}
     seen = sorted({tag for i in page for tag in rows[i]["structures"]})

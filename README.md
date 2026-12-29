@@ -84,6 +84,19 @@ NyeStack includes the research guides, [proof planner](skills/plan-proof-reducti
 
 The owner configures the private Atlas separately. Each project retains the original claims, assumptions, proofs, inputs, tool versions and replay instructions. It records failed approaches and open questions alongside the answers. The Atlas indexes permitted descriptions and points back to the evidence. A promising analogy, a citation and a checked use have different meanings. Installation grants no access to private research. Each receiving project decides what it can rely on.
 
+### Find the next step
+
+An agent can start with one question, inspect the assumptions behind a candidate and follow its connections to other fields. The first command below returns a bounded preview. The second shows which declarations use a shared law. The third lists open roadmap items whose prerequisites are in place.
+
+```sh
+s=skills/engineering-mode/scripts
+python3 -IB "$s/proof_library.py" explore --question P05 --view brief
+python3 -IB "$s/navigate.py" impact invariant-transfer
+python3 -IB "$s/navigate.py" next
+```
+
+Keep the search snapshot to [expand a single record](skills/engineering-mode/references/machine.md) or continue a list. A connection gives the agent a question to investigate. Only the receiving project can establish that the result applies. Omit `--view brief` for the original full view.
+
 ### Research roadmap
 
 The [shared development roadmap](ROADMAP.md) gives the work order, owners and acceptance tests. Protect the formal foundation and independent replay in Phases 0–1. Focus on Phases 2–5. Phase 6 stays on hold.

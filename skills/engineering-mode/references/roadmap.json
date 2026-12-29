@@ -1,0 +1,230 @@
+{
+  "schema": "nyestack.roadmap/1",
+  "items": {
+    "discovery": {
+      "track": "S1",
+      "status": "implemented",
+      "requires": [],
+      "tools": [
+        "proof_library.py",
+        "route.py",
+        "navigate.py"
+      ],
+      "checks": [
+        "tests/test_proof_brief.py",
+        "tests/test_route_brief.py",
+        "tests/test_navigate.py"
+      ],
+      "goal": "Find a relevant method with a compact first reply.",
+      "accept": "Preserve mandatory duties, candidate identity, limits and residuals. Recover exact records across pages and refuse stale expansion.",
+      "inspect": "proof_library.py explore --question P05 --view brief"
+    },
+    "composition": {
+      "track": "S2",
+      "status": "implemented",
+      "requires": [
+        "discovery"
+      ],
+      "tools": [
+        "route.py",
+        "method_work.py",
+        "investigate.py"
+      ],
+      "checks": [
+        "tests/test_investigate.py",
+        "tests/test_route_brief.py"
+      ],
+      "goal": "Connect a skill contract to the ordered inputs of a method.",
+      "accept": "Show the evidence profile and any missing resources. Keep each variable binding, repeated position, alternative and project decision distinct.",
+      "inspect": "route.py show check-refinement --brief"
+    },
+    "retrieval": {
+      "track": "S3",
+      "status": "implemented",
+      "requires": [
+        "composition"
+      ],
+      "tools": [
+        "navigate.py",
+        "investigate.py",
+        "proof_library.py"
+      ],
+      "checks": [
+        "tests/test_navigate.py",
+        "tests/test_investigate.py"
+      ],
+      "goal": "Find waiting uses and shared gaps in both directions.",
+      "accept": "Reconstruct declared dependencies, distinguish interpretations from references, prioritize distinct recipients and reopen only affected routes.",
+      "inspect": "navigate.py impact invariant-transfer"
+    },
+    "recovery": {
+      "track": "S4",
+      "status": "implemented",
+      "requires": [
+        "composition"
+      ],
+      "tools": [
+        "frontier_batch.py",
+        "frontier.py"
+      ],
+      "checks": [
+        "tests/test_frontier_batch.py",
+        "tests/test_frontier_protocol.py"
+      ],
+      "goal": "Resume bounded parallel structural search on one host.",
+      "accept": "Recover the original batch after lost replies. Reconcile counts and costs against serial execution and reject stale work. Compare compact and full lookups.",
+      "inspect": "frontier.py example"
+    },
+    "discovery-loop": {
+      "track": "S5",
+      "status": "implemented",
+      "requires": [
+        "retrieval",
+        "recovery"
+      ],
+      "tools": [
+        "investigate.py",
+        "proof_library.py"
+      ],
+      "checks": [
+        "tests/test_investigate.py"
+      ],
+      "goal": "Infer recurrent method shapes and challenge proposed reuse.",
+      "accept": "Recover training cases, preserve bindings and ordered ports, test a separate probe and a near miss, and check a reusable proposal against the original inputs. Keep scientific acceptance external.",
+      "inspect": "investigate.py example"
+    },
+    "handoff": {
+      "track": "P0",
+      "status": "open",
+      "requires": [
+        "discovery-loop"
+      ],
+      "tools": [
+        "method_work.py",
+        "engine_use.py",
+        "investigate.py"
+      ],
+      "checks": [
+        "tests/check_science_use.py"
+      ],
+      "goal": "Resume an unsolved premise in a separately defined project.",
+      "accept": "Freeze the receiving question before choosing a supplier. Repeat the precise typed use, reject a false transfer and reconstruct alternatives after withdrawal and restoration.",
+      "inspect": "method_work.py --help"
+    },
+    "swarm": {
+      "track": "P0",
+      "status": "open",
+      "requires": [
+        "recovery"
+      ],
+      "tools": [
+        "frontier_batch.py",
+        "frontier.py"
+      ],
+      "checks": [
+        "tests/test_frontier_protocol.py"
+      ],
+      "goal": "Qualify more than one physical host under a single owner.",
+      "accept": "Require separate grants, then compare two and eight hosts with a serial reference under lost replies, revoked access, budget exhaustion and partitions.",
+      "inspect": "frontier_batch.py plan --help"
+    },
+    "structural-search": {
+      "track": "P0",
+      "status": "open",
+      "requires": [
+        "retrieval"
+      ],
+      "tools": [
+        "proof_library.py",
+        "frontier.py"
+      ],
+      "checks": [
+        "tests/check_science_frontier.py"
+      ],
+      "goal": "Find a real structural supplier and its recipients without a supplied pairing.",
+      "accept": "Use all three readers on the same pinned question. Compare direct work and ordinary search, then check the correspondence and destination use.",
+      "inspect": "proof_library.py handoff --help"
+    },
+    "method-chain": {
+      "track": "P1",
+      "status": "open",
+      "requires": [
+        "handoff",
+        "structural-search"
+      ],
+      "tools": [
+        "method_work.py",
+        "investigate.py"
+      ],
+      "checks": [
+        "tests/check_engine_methods.py"
+      ],
+      "goal": "Check an unfamiliar chain of mathematical methods.",
+      "accept": "Independently discharge joint premises, witnesses, losses and the composite guarantee under recipient pins. Compare direct construction.",
+      "inspect": "method_work.py --help"
+    },
+    "abstraction": {
+      "track": "P1",
+      "status": "open",
+      "requires": [
+        "method-chain"
+      ],
+      "tools": [
+        "proof_library.py",
+        "investigate.py"
+      ],
+      "checks": [
+        "tests/test_investigate.py"
+      ],
+      "goal": "Discover a useful abstraction without supplied examples of its solution.",
+      "accept": "Record supplied hints, recover motivating cases, separate a stronger claim and solve a separately specified problem.",
+      "inspect": "proof_library.py generalize --help"
+    },
+    "scheduling": {
+      "track": "P1",
+      "status": "open",
+      "requires": [
+        "handoff",
+        "structural-search"
+      ],
+      "tools": [
+        "investigate.py",
+        "proof_library.py"
+      ],
+      "checks": [
+        "tests/test_investigate.py"
+      ],
+      "goal": "Schedule live work when independent investigations share a premise.",
+      "accept": "Withdraw the common input, retain independent alternatives and compare repaired uses with clean reconstruction at the same cutoff.",
+      "inspect": "proof_library.py progress --help"
+    },
+    "improvement": {
+      "track": "P2",
+      "status": "open",
+      "requires": [
+        "abstraction",
+        "scheduling"
+      ],
+      "tools": [
+        "engine_qualify.py",
+        "engine_study.py"
+      ],
+      "checks": [
+        "tests/check_engine_study.py"
+      ],
+      "goal": "Show that verified improvements compound across fresh investigations.",
+      "accept": "Connect a general procedure to its implementation. Compare three fresh fields at equal total cost after corrections. Remove each contribution and its dependents separately and preserve independent routes.",
+      "inspect": "engine_qualify.py --help"
+    },
+    "federation": {
+      "track": "hold",
+      "status": "held",
+      "requires": [],
+      "tools": [],
+      "checks": [],
+      "goal": "Phase 6 remains on hold.",
+      "accept": "Requires separate owner authorization and independent custodians.",
+      "inspect": null
+    }
+  }
+}

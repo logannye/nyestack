@@ -6,6 +6,20 @@ The [discovery charter](docs/discovery-charter.md) sets the ambition and the pro
 
 The [common grammar](docs/discovery-charter.md#the-common-grammar) and [versioned objects](docs/discovery-charter.md#one-knowledge-object-across-all-three-maps) are the starting point. Treat a theory’s inference rules, a proposed way to organize its structures and evidence of explanatory power as three different things. Keep the six roles stable as agents invent new concepts.
 
+## Machine interfaces for Phases 2–5
+
+Use [roadmap.json](skills/engineering-mode/references/roadmap.json) for stable IDs, dependencies, scope, checks and next operations. Read [machine.md](skills/engineering-mode/references/machine.md) for command contracts. From the repository run `python3 -IB skills/engineering-mode/scripts/navigate.py next`, then `show ID` or `affected ID`. Track implementation separately from research acceptance.
+
+| Sprint | Implemented interface | Acceptance boundary |
+| --- | --- | --- |
+| S1 · `discovery` | Select from short routing records. Page questions, laws and clients independently. Expand an exact match. | Preserve duties, ordering, limits and recovery across pages. Reject stale inputs. |
+| S2 · `composition` | Query a guide contract and follow one method from a request through ordered ports to compatible requests. | Preserve repeated premises and independent alternatives. A request cannot discharge a port. |
+| S3 · `retrieval` | Walk dependencies in either direction, rank shared gaps and compare successive cuts. | Distinguish registered references, candidate links and active uses. Recheck grants. |
+| S4 · `recovery` | Dispatch a pinned batch on one host, recover lost replies and audit charges. Compare bounded and full retrieval. | Reconcile outcomes with serial work. Keep wider deployment and client cost trials separate. |
+| S5 · `discovery-loop` | Infer typed patterns from current applications, reconstruct the sources and try a distinct case and a near miss. | Record a proposal. Require checked correspondence and independent receiving use before reliance. |
+
+Run `python3 -IB tests/check_machine.py` for the disclosed selector census. Keep compact views opt-in. Before changing defaults, freeze fresh tasks and equal budgets in each supported client. Count all reads, expansions, retries, verification, corrections and losses per accepted result. Require intact duties and independent acceptance. The seven transformations below retain their original exit conditions. Phase 6 stays held.
+
 ## One question through all three maps
 
 Make [the three maps](docs/discovery-charter.md#three-maps-of-the-same-knowledge) navigable in every direction. Keep one identity for each version of a question, structure or proof. A new association can change who discovers it. Only evidence can change what it proves.
