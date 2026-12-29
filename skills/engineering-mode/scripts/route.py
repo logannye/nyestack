@@ -548,6 +548,88 @@ def plan(data, fingerprint, task, *, facts=(), assigned=(), policy=None, paths=(
             "gate_args": [arg for name in order for arg in ("--require", name)]}
 
 
+def select(row, *fields):
+    return {name: row[name] for name in fields}
+
+
+def brief_catalog(result, data, fingerprint, family):
+    """Use exactly the checked catalog, including unavailable specialists outside the requested family."""
+    groups = {name: members for view in result["views"].values() for name, members in view.items()}
+    brief = dict(version=1, view="brief", registry_sha256=fingerprint, unavailable=sorted(result["unavailable"]))
+    if family is None:
+        brief["families"] = {name: len(members) for name, members in groups.items()}
+    elif family in groups:
+        brief["family"] = family
+        brief["cues"] = {name: data["decisions"][name]["cue"] for name in groups[family]}
+    else:
+        raise ValueError("unknown --family. Choose an exact family name from route.py catalog --brief")
+    return brief
+
+
+def resource_issues(capability):
+    """Bound repeated diagnostics while keeping every affected guide visible."""
+    issues = {}
+    for key in ("missing", "changed", "missing_tools"):
+        paths = capability[key]
+        if paths:
+            issues[key] = {"count": len(paths), "first": paths[0]}
+    if capability["actual_sha256"] != capability["closure_sha256"]:
+        issues["closure_mismatch"] = True
+    return issues
+
+
+def brief_plan(result):
+    """Project a checked plan after resolving requirements and optional readers."""
+    brief = select(result, "version", "registry_sha256", "state", "facts", "unapplied_facts",
+                   "required", "ordering", "questions", "gate_args")
+    brief["view"] = "brief"
+    brief["inspect"] = [select(r, "skill", "when", "exclude") for r in result["inspect"]]
+    for row in result["decisions"]:
+        name = row["skill"]
+        if not row["capability"]["ready_for_review"]:
+            brief.setdefault("issues", {})[name] = resource_issues(row["capability"])
+        for fact, ext in row.get("extensions", {}).items():
+            if fact in result["facts"]:
+                brief.setdefault("extensions", {}).setdefault(name, {})[fact] = ext["reference"]
+    if "issues" in brief:
+        brief["repair"] = "Check affected prerequisites with plan --json. Restore matching resources before use."
+    if "proofs" in result:
+        leads = result["proofs"]
+        if leads["status"] == "unavailable":
+            brief["proofs"] = {"status": "unavailable", "reason": (
+                "NYE-MAP-02 Restore the selected release and rerun plan --proofs --json.")}
+        else:
+            brief["proofs"] = select(leads, "status", "scope", "provider", "question_count", "question_order",
+                                     "law_count", "law_order", "client_count", "client_order", "via_guides")
+    if "premises" in result:
+        brief.update(select(result, "evidence_policy", "evidence_tip"))
+        brief["observations"] = {
+            goal: {"exact": len(rows), "open": sum(r["status"] != "available-for-replay" for r in rows)}
+            for goal, rows in result["premises"].items()
+        }
+    return brief
+
+
+def brief_contract(row, fingerprint):
+    """Expose the installed contract without enumerating transitive resources."""
+    cap = row["capability"]
+    contract = select(cap, "subject", "output", "consumer", "assumptions", "consumes", "authority", "excludes",
+                      "requires", "observer", "invalidate_on", "closure_sha256", "actual_sha256", "index_sha256",
+                      "ready_for_review", "inspect_or_replay")
+    if not cap["ready_for_review"]:
+        contract["issues"] = resource_issues(cap)
+    result = select(row, "skill", "when", "evidence", "guide", "guide_sha256", "companions")
+    if "distinguish" in row:
+        result.update(select(row, "family", "exclude", "instead", "distinguish", "reopen"))
+    if "extensions" in row:
+        result["extensions"] = row["extensions"]
+    return dict(result, version=1, view="brief", registry_sha256=fingerprint, capability=contract)
+
+
+def compact(result):
+    print(json.dumps(result, separators=(",", ":"), sort_keys=True))
+
+
 def human(result):
     print(f"Route · {result['state']}  |  {len(result['required'])} required  |  {len(result['inspect'])} to inspect")
     blockers = {e["then"]: [] for e in result["ordering"]}
@@ -606,10 +688,14 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("facts", help="list confirmable facts and their questions")
     menu = commands.add_parser("catalog", help="browse families and identify unavailable procedures")
-    menu.add_argument("--json", action="store_true")
+    shape = menu.add_mutually_exclusive_group()
+    shape.add_argument("--json", action="store_true")
+    shape.add_argument("--brief", action="store_true", help="compact JSON of family sizes or selected cues")
+    menu.add_argument("--family", help="with --brief, list the cues in one named family")
     commands.add_parser("open", help="read one complete procedure with tool and evidence guidance").add_argument("skill")
     show = commands.add_parser("show", help="inspect one decision and its related work")
     show.add_argument("skill")
+    show.add_argument("--brief", action="store_true", help="compact JSON contract without the file inventory")
     p = commands.add_parser("plan", help="combine obligations and rank unconfirmed candidates", allow_abbrev=False)
     p.add_argument("--task", type=Path, help="trusted controller task file")
     p.add_argument("--query", help="trusted task in plain language")
@@ -624,7 +710,10 @@ def main():
     p.add_argument("--goal", action="append", default=[], help="an authorized project goal to resolve for planning")
     p.add_argument("--proofs", action="store_true", help="Add provisional law and question matches after guide selection.")
     p.add_argument("--limit", type=int, default=4, help="cap suggestions only, 0 through 12")
-    p.add_argument("--json", action="store_true", help="include evidence, digests and argument array")
+    output = p.add_mutually_exclusive_group()
+    output.add_argument("--json", action="store_true", help="include evidence, digests and argument array")
+    output.add_argument("--brief", action="store_true",
+                        help="compact JSON for selection only. Read each required guide before acting")
     args = parser.parse_args()
     try:
         data, fingerprint = REG["load"]()
@@ -632,8 +721,12 @@ def main():
             print(json.dumps(data["facts"], indent=2, sort_keys=True))
             return
         if args.command == "catalog":
+            if args.family is not None and not args.brief:
+                raise ValueError("use catalog --brief --family NAME to inspect one family")
             result = catalog(data)
-            if args.json:
+            if args.brief:
+                compact(brief_catalog(result, data, fingerprint, args.family))
+            elif args.json:
                 print(json.dumps(result, indent=2))
             else:
                 for view, groups in result["views"].items():
@@ -651,12 +744,17 @@ def main():
             print(open_guide(data, args.skill))
             return
         if args.command == "show":
-            if args.skill not in data["decisions"]:
+            if args.skill not in data["decisions"] and not (args.brief and args.skill == "engineering-mode"):
                 raise ValueError("choose a specialist from the registry")
             edges = [e for e in data["companions"] if e["source"] == args.skill]
             row = details(data, args.skill, ROOT)
-            print(json.dumps(dict(row, companions=edges, tool_notes=tool_notes(row, ROOT),
-                                  distinguish=data["decisions"][args.skill]["distinguish"]), indent=2))
+            result = dict(row, companions=edges, tool_notes=tool_notes(row, ROOT))
+            if args.skill in data["decisions"]:
+                result["distinguish"] = data["decisions"][args.skill]["distinguish"]
+            if args.brief:
+                compact(brief_contract(result, fingerprint))
+            else:
+                print(json.dumps(result, indent=2))
             return
         if not 0 <= args.limit <= 12:
             raise ValueError("use --limit 0 through 12 for suggestions")
@@ -701,7 +799,9 @@ def main():
                                   for goal in args.goal}
             result["evidence_policy"] = ledger.policy_id
             result["evidence_tip"] = ledger.token
-        if args.json:
+        if args.brief:
+            compact(brief_plan(result))
+        elif args.json:
             print(json.dumps(result, indent=2, sort_keys=True))
         else:
             human(result)

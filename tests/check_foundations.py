@@ -27,11 +27,12 @@ def check(ok, where):
         raise ValueError(f"{where}: foundation evidence is incomplete. Restore the pins and rerun check_foundations.py.")
 
 
-def call(*args, denied=None):
+def call(*args, denied=None, exit_code=1):
     p = subprocess.run([sys.executable, "-IB", SCRIPTS / "proof_library.py", *args],
                        capture_output=True, timeout=410)
     if denied:
-        check(p.returncode == 1 and denied.encode() in p.stderr and not p.stdout, denied)
+        check(p.returncode == exit_code and denied.encode() in p.stderr and not p.stdout,
+              f"expected exit {exit_code} and {denied!r}, got {p.returncode} and {p.stderr[-240:]!r}")
         return None
     check(p.returncode == 0 and not p.stderr, p.stderr[:450])
     return json.loads(p.stdout)
@@ -115,10 +116,13 @@ def verify(lean, checkout):
     check(len(pack["sources"]) == len(pack["modules"]) == 24, "closure")
     call("show", "unknown", denied="entries")
     call("show", NAMES[0], NAMES[0], denied="entries")
-    args = ["replay", *NAMES, "--lean", lean, "--pin", provider, "--tool-pin", tools_pin]
+    replay = ["replay", *NAMES, "--lean", lean]
+    args = [*replay, "--pin", provider, "--tool-pin", tools_pin]
     call(*args, denied="trust")
-    call(*args, "--trusted-local", "--pin", "0" * 64, denied="provider")
-    call(*args, "--trusted-local", "--tool-pin", "0" * 64, denied="tools")
+    call(*replay, "--trusted-local", "--pin", "0" * 64, "--tool-pin", tools_pin, denied="provider")
+    call(*replay, "--trusted-local", "--pin", provider, "--tool-pin", "0" * 64, denied="tools")
+    for flag in ("--pin", "--tool-pin"):
+        call(*args, "--trusted-local", flag, "0" * 64, denied=f"NYE-INPUT-001 repeated {flag}", exit_code=2)
     result = call(*args, "--trusted-local", "--signatures")
     index, declarations, dependencies = load_projection(lib)
     check(result["signatures"] == {k: index[k] for k in NAMES}, "ordered binders")
@@ -136,7 +140,7 @@ def verify(lean, checkout):
     mutations = exercise_data(lib)
     lib.recheck()
     print(json.dumps(dict(entries=len(NAMES), modules=len(pack["sources"]), lean=result["lean"],
-                          roots=len(names), refused=mutations + 6, receipt=digest)))
+                          roots=len(names), refused=mutations + 8, receipt=digest)))
 
 
 if __name__ == "__main__":

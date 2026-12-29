@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from engine_io import Refusal, Replay, TOOLCHAINS, encode, key, sha, tools
+from gate_arguments import GateParser
 import proof_shapes
 from proof_catalog import Library, MODES, SCHEMA, SCOPE, TABLES, lookup, references, require
 
@@ -97,6 +98,13 @@ def run(lib, args):
     if args.action == "explore":
         from proof_explore import explore
         opts = {k: v for k, v in vars(args).items() if k != "action"}
+        if opts.pop("view", "full") == "brief":
+            from proof_brief import present
+            return present(lib, **opts)
+        for option in ("cursor", "expand", "pin", "max_bytes"):
+            if opts.pop(option, None) is not None:
+                raise ValueError(f"--{option.replace('_', '-')}: NYE-BRIEF-01 discovery held. "
+                                 "Rerun proof_library.py explore --view brief with this option.")
         result["discovery"] = explore(lib, **opts)
     elif args.action == "progress":
         from engine_io import MIB, decode
@@ -133,7 +141,7 @@ def run(lib, args):
 
 
 def main():
-    cli = argparse.ArgumentParser(description=__doc__)
+    cli = GateParser(description=__doc__)
     cmd = cli.add_subparsers(dest="action", required=True)
     cmd.add_parser("describe").add_argument("--lean", type=Path)
     find = cmd.add_parser("find")
@@ -142,6 +150,12 @@ def main():
     find.add_argument("--direction", choices=MODES)
     find.add_argument("--have", action="append", default=[], help="Filter missing premise names, without proving them.")
     search = cmd.add_parser("explore", help="Search subject questions, structures and checked interfaces.")
+    search.add_argument("--view", choices=("full", "brief"), default="full",
+                        help="Brief ranks over all matched questions, then pages each candidate stream.")
+    search.add_argument("--cursor", help="Continue one brief stream using its next cursor and the same filters.")
+    search.add_argument("--expand", help="Read one exact question:ID, law:ID or client:ID from a brief search.")
+    search.add_argument("--pin", help="The same brief search's discovery.snapshot, required with --expand.")
+    search.add_argument("--max-bytes", type=int, help="Brief response cap including LF. Default 4096, 1 MiB on expansion.")
     search.add_argument("--theorem", help="Exact core declaration or optional target name.")
     search.add_argument("--uses", help="Core direct references or explicit optional dependency checks.")
     search.add_argument("--conclusion", help="Outer symbol of the elaborated result.")
@@ -181,6 +195,7 @@ def main():
         reader.add_argument("--trusted-local", action="store_true")
     check.add_argument("--signatures", action="store_true", help="Read ordered arguments of all replayed declarations.")
     args = cli.parse_args()
+    vars(args).pop("_supplied", None)
     try:
         library = Library()
         if args.action == "rebuild-signatures":
