@@ -14,6 +14,7 @@ sys.path.insert(0, str(SCRIPTS.resolve()))
 
 from engine_io import Inputs, Refusal, Replay, key, sha, tools  # noqa: E402
 import proof_catalog as catalog  # noqa: E402
+from proof_shapes import load_projection  # noqa: E402
 import proof_library as library  # noqa: E402
 
 NAMES = ("products interpretations fixed-points semantics compilation abstract-interpretation linear-error "
@@ -118,7 +119,13 @@ def verify(lean, checkout):
     call(*args, denied="trust")
     call(*args, "--trusted-local", "--pin", "0" * 64, denied="provider")
     call(*args, "--trusted-local", "--tool-pin", "0" * 64, denied="tools")
-    result = call(*args, "--trusted-local")
+    result = call(*args, "--trusted-local", "--signatures")
+    index, declarations, dependencies = load_projection(lib)
+    check(result["signatures"] == {k: index[k] for k in NAMES}, "ordered binders")
+    check(result["declarations"] == {n: declarations[n] for n in result["roots"]},
+          "ordered declaration signatures")
+    check(result["dependencies"] == {n: dependencies[n] for n in result["roots"]},
+          "direct core references")
     digest = result.pop("receipt")
     check(key(result) == digest and result["provider"] == provider and result["state"] == "replayed"
           and result["modules"] == pack["modules"] and key(result["tools"]) == tools_pin and not result["axioms"]

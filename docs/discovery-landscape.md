@@ -1,5 +1,7 @@
 # A landscape of formalizable questions
 
+Use the [foundations program](foundations.md) to move from a subject to concrete example statements, ordered hypotheses and receiving checks. Keep this broader landscape available for questions beyond the indexed set.
+
 [Discovery charter](discovery-charter.md#three-maps-of-the-same-knowledge) · [Development roadmap](../ROADMAP.md) · [A · Domains](#map-a) · [B · Structures](#map-b) · [C · Formal frontier](#map-c) · [Structural vocabulary](#structural-vocabulary) · [Discovery operations](#ways-to-invent-a-concept)
 
 **An invitation to search.** These are possible lines of inquiry. No entry by itself claims that a problem is open, proved, new or already represented in a library. The lists are deliberately incomplete. Add an unfamiliar field, structure or form of judgment when it clarifies a real problem.

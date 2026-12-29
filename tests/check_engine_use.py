@@ -42,7 +42,7 @@ def freeze(path, obj):
 class Project:
     """An independent Git recipient. All owner approvals are synthetic and local to this fixture."""
 
-    def __init__(self, root, skills, lean, *, engine_lean=None, uniform=False):
+    def __init__(self, root, skills, lean, *, engine_lean=None, uniform=False, endpoint=None):
         self.root = root.resolve()
         self.repo = self.root / "recipient"
         self.store = self.root / "ledger"
@@ -60,10 +60,14 @@ class Project:
         self.file = name + ".lean"
         self.artifact = self.repo / self.file
         path = "examples/verification/engine/" + self.file
-        self.artifact.write_bytes((ROOT / path).read_bytes())
-        self.tip = self.commit()
         targets = run_path(str(self.scripts / "formal.py"))["disk_registry"]()[0]
-        target = targets["modules"][path]
+        if endpoint is None:
+            source, target = (ROOT / path).read_bytes(), targets["modules"][path]
+        else:
+            path = self.file
+            source, target = endpoint
+        self.artifact.write_bytes(source)
+        self.tip = self.commit()
         expected = freeze(root / "target", target)
         declaration = name + ".transfer"
         claim = dict(kind="theorem", discipline="logic", statement="Apply the exact signed premise via " + declaration,

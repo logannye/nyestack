@@ -17,6 +17,12 @@ For a rewriting theorem, compare the [normalization statements](../develop-mathe
 4. **Replay and try to break it.** Use the project's proof assistant for quantified mathematics. Run the [Lean checks](references/method.md#replay-a-lean-theorem) where relevant. For propositional reasoning use the small checker below. Mutate one premise or the conclusion and confirm a concrete obstruction. A failed tactic leaves the statement open.
 5. **Return the exact claim.** Include the original statement, checked declaration, trusted assumptions, revisions, replay instructions, control outcome and any remaining bridge. For an executable implementation also use [verify-contracts](../verify-contracts/SKILL.md). Reopen stale dependencies with [maintain-proofs](../maintain-proofs/SKILL.md).
 
+## Metatheory under binders
+
+For a judgment about a calculus, freeze the syntax, contexts, binder convention, admissible structural rules and operational semantics. Separate object-language derivability, its interpretation and the meta-level induction. In each binder case extend the environment and prove weakening, renaming and capture-avoiding substitution for that extension. Test a term with a free variable under another binder.
+
+[Typed substitution](../engineering-mode/references/TypedSubstitution.lean) transports a typing derivation through a beta step and then an evaluation. This covers M07 and C19 for the specified calculus. [Natural deduction](../engineering-mode/references/Deduction.lean) relates derivability to Boolean validity for M02. [Sequents](../engineering-mode/references/Sequents.lean) gives a cut-free existence theorem for M05 and computes countermodels. Check a valid sequent, a separating valuation and the altered binder. The theorem gives no bound on the length of local cut rewrites. For a usable derivation tree, request data with a checked decoder.
+
 ## Check an implication chain
 
 Install this skill alongside `engineering-mode` from the same release. From this skill directory run

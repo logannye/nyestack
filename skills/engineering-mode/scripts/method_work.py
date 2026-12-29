@@ -74,7 +74,13 @@ def current_rows(snapshot, permit, sig):
 def methods(snapshot, permit, sig):
     result = {}
     for field, row in visible(snapshot["methods"], permit, "methods"):
-        exact(row, "version record guide state conclusion ports profile cost", field)
+        names = "version record guide state conclusion ports profile cost"
+        if "origin" in row:
+            # A typed projection can bind the declaration sources in addition
+            # to the digest of the exact independently reviewed record bytes.
+            pin(row["origin"], field + ".origin")
+            names += " origin"
+        exact(row, names, field)
         require(row["state"] in ("usable", "withdrawn", "opposed", "unknown"), field, "Supply the method status.")
         require(type(row["guide"]) is str and row["guide"], field, "Name a guide from this installation.")
         pin(row["record"], field + ".record")

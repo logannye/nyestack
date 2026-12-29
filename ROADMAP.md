@@ -82,7 +82,31 @@ This is coordinated execution under an existing mandate. **Phase 6 federation st
 
 ## What NyeStack should build next
 
+Use the [foundations program](#foundational-mathematics-across-disciplines) to choose mathematical investments across all seven priorities.
+
 Use [P0](#seven-transformations-for-discovery) to attempt the [joint milestone](#first-milestone-across-all-three-components). If representation blocks a valid candidate, retain the obstruction and improve the representation. If candidates accumulate before replay, improve verification capacity. Compare the [compounding test](#the-decisive-test-of-compounding) with the [existing comparison rules](skills/engineering-mode/references/engine-qualification.md) before a separately authorized evaluation. Check client capability at assignment time. Preserve exposed cases for regression only.
+
+## Foundational mathematics across disciplines
+
+**Keep the decision catalog small. Expand the mathematics an investigator can actually use.** A field name helps find a question. A new field may need only a different representation of an existing law. Give the law one precise statement, make each recipient prove its translation, and keep a nearby failed inference with it. Seek useful symmetry, including maps that preserve an observation in only one direction. Require both directions and the relevant inverse laws before claiming equivalence.
+
+The [foundations program](docs/foundations.md) organizes 320 disclosed research questions around 40 initial anchors. Use the [landscape](docs/discovery-landscape.md) for wider exploration, including domains absent from this collection. Keep subject references in Map A, candidate operations, symmetries and losses in Map B, and actual judgments and residual premises in Map C. A question can use several methods and be known under several names. A second name gives no extra evidence.
+
+| Development order | Shared mathematics to build | First distinguishing tests |
+| --- | --- | --- |
+| P0 · Reuse before expansion | Logic, order and semantics together with computation, algorithms and refinement. Search for a sound abstraction of a concrete transition system. | Use an inductive invariant to bound reachable states in two representations. Break the simulation with an omitted update. Try the reverse inference on a spurious abstract state. |
+| P1 · Foundational prerequisites | Algebra and linear structure, arithmetic and discrete structures, geometry and topology, analysis and operators, probability and information. | Check well-defined quotients, multiplicity, chart compatibility, interchange of limits and dependence. Supply a first counterexample when a premise is dropped. |
+| P1 · Shared scientific methods | Dynamics and control, balance laws and thermodynamics, optimization and variation, numerical and symbolic computation, quantum states and symmetries. | Distinguish finite from asymptotic claims, boundary contributions from internal flux, stationarity from optimality, exact from rounded semantics and trace preservation from positivity. |
+| P2 · Discovery and improvement | Infer abstractions from the structure of several open requests. Recover the inputs, vary the assumptions, then try an independently specified recipient. | Test a new consequence, the cost of discovery and the impact of removing each contribution under the [compounding protocol](#the-decisive-test-of-compounding). |
+
+Apply these priorities through the [seven transformations](#seven-transformations-for-discovery).
+
+1. **Make the same methods available to both clients.** Resolve the actual provider in each installation. Check the indexed resources, the named proof and reader tools, and a real receiving operation before assigning a task. A missing checker keeps that use open.
+2. **Connect planning to proof discovery.** Preserve mandatory guides first. Search from the receiving statement and from the guide separately. Let agents inspect exact premises, direction, lost observations, known challenges and the cost of the remaining work. Keep an unanswered question even on a miss.
+3. **Close one real transfer.** Exercise the [joint milestone](#first-milestone-across-all-three-components) using an independently defined recipient. Hold a direct approach available. Replay the typed application under the recipient's pins. Exercise all [nine acceptance cases](#tests-every-component-must-agree-on) across discovery, use, withdrawal and recovery. Exposed examples are development material.
+4. **Expand through the anchors.** Start with obligations shared by several independent recipients. Record precise targets, hypotheses, available law, missing bridge, attempted use and rejection control. Keep the small [Lean environment](docs/lean-environment.md) intact. Qualify Mathlib and other providers separately, with reviewed licenses, exact imports, a declared axiom budget, a joint application and a failing neighbor. Require a proof of correspondence to cross a prover boundary.
+5. **Turn repeated work into checked methods.** Extend the [proof library](skills/engineering-mode/references/foundations.md) with a law, an application that depends on it and a challenge. Use existing guides for new vocabulary, definitions, adapters and lemmas. Prototype derivation induction and variational arguments inside existing procedures. Introduce a specialist only for a repeated, distinct decision with a separate failure mode, output and evidence of better behavior on independent requests.
+6. **Measure accepted use.** Count the independent obligations closed, false transfers rejected, results still supported after changes, and total cost per accepted result. Track retrieval, replay, application, empirical adequacy, novelty and cumulative benefit separately. Preserve direct wins, inconclusive comparisons and failed hypotheses. Feed high-impact missing lemmas back into the frontier.
 
 ## One research handoff
 
