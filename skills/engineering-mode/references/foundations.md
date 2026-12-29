@@ -2,6 +2,8 @@
 
 Start with a question the receiving project can state and check. Each entry gives a law, an application that depends on that law, and a challenge to a nearby inference. The [table](proof-foundations.json) records the assumptions, observation and limits. The [reader](../scripts/proof_library.py) returns precise paths into the same formal targets checked by the repository.
 
+For a receiving question without a known method name, [search by structure](science-foundations.md). Compare ordered hypotheses and known failures in the [additional core methods](proof-science.json). The [optional clients](advanced-clients.json) use their own dependency and axiom limits.
+
 ## Choose a foundation
 
 | Question | Existing connection | What the new law establishes | Boundary |

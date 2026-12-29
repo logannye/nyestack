@@ -42,13 +42,15 @@ For an unfinished question, [find and apply a method](references/engine-methods.
 
 For a bounded structural search over approved terms, use the [frontier handoff](references/frontier.md) when available. Keep one project owner, preserve alternatives and check every returned substitution. Relay only authorized fragments to qualified workers. A queue receipt conveys no proof or permission.
 
-For a reusable mathematical rule, [search the proof library](references/foundations.md). Inspect its assumptions, receiving application and counterexample. Replay the law and check its use against the exact project target.
+For a reusable mathematical rule, [search the proof library](references/foundations.md). [Find shared structures and open premises](references/science-foundations.md) across disciplines. Inspect its assumptions, receiving application and counterexample. Replay the law and check its use against the exact project target.
 
 Before reusing earlier work on a deterministic queue, [check the proposed restart](references/transfer.md). Bind the approved view, grants, ordered inputs, complete returns, live support and full charges. Treat the result as scheduling advice.
 
 For [dynamics or a finite probability law](references/systems.md), fix the update order, clock, input law and observation. Separate a first hit from the endpoint and persistence.
 
 For a summary or a checkpoint, [prove what can be recovered](references/engine-observation.md). Fix the observable, assumptions, direction, units and horizon before checking the decoder. A change to any of these reopens the claim.
+
+For disclosed development cases, [rehearse a proof series](references/engine-study.md). Test corrections and remove earlier contributions with all downstream hints. Preserve independent alternatives.
 
 Before proposing a change in how formal work is selected, [check the comparison](references/engine-qualification.md). Use a prior plan and independent receipts. Keep the comparison, the right to reuse a proof and the owner's authority to change defaults separate.
 

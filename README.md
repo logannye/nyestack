@@ -141,6 +141,8 @@ The [guide map](examples/verification/assurance/GuideMap.md) connects 33 guides 
 
 Suppose an agent must produce a program for `2x + 1`. The [synthesizer](skills/engineering-mode/references/Synthesis.lean) records an input that rejects each wrong candidate. It accepts an affine program only after proving the equation for every natural input. The [compiler](skills/engineering-mode/references/Extraction.lean) produces five words. The [receiving capability](examples/verification/foundations/SynthesisUse.lean) returns those words with a proof about their execution. Exhausting a smaller list leaves the wider question open.
 
+For a scientific question, [search by field or mathematical structure](docs/foundations.md). Try `python3 -IB skills/engineering-mode/scripts/proof_library.py explore --question M30` or add `--proofs` to a planner request. Inspect which observations survive a translation, then replay the law in its own environment and check a typed use in the destination. The [operating guide](skills/engineering-mode/references/science-foundations.md) also covers finding open premises, trying a generalization and reopening stale applications.
+
 The [proof library](skills/engineering-mode/references/foundations.md) connects twelve mathematical and computational foundations to applications and counterexamples. Search by the conclusion you need, inspect the premises and replay the proof in a clean Lean environment. The installed package includes the pinned example sources.
 
 ```sh

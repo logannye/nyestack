@@ -44,6 +44,9 @@
       "cue": "population outcomes",
       "assets": [
         "check.py"
+      ],
+      "phrases": [
+        "averaging consensus"
       ]
     },
     "analyze-dynamical-systems": {
@@ -76,6 +79,41 @@
       "cue": "stability",
       "assets": [
         "check.py"
+      ],
+      "phrases": [
+        "diffusion destabilizes",
+        "reaction diffusion instability",
+        "homogeneous equilibrium",
+        "frequency mismatch",
+        "coupled oscillators",
+        "biological clocks",
+        "stability criterion",
+        "stable equilibrium",
+        "resident equilibrium",
+        "invasion criterion",
+        "modeled trajectories",
+        "forward invariant",
+        "firing rate equilibrium",
+        "sensitive dependence",
+        "undamped pendulum",
+        "conservation of mechanical energy",
+        "Schrödinger evolution",
+        "preserves state norm",
+        "Lotka Volterra",
+        "conserved quantity",
+        "Kuramoto oscillators",
+        "oscillator phase locking",
+        "relative phase",
+        "Landau Lifshitz Gilbert",
+        "destabilizes an equilibrium",
+        "quadratic Lyapunov",
+        "logistic growth",
+        "contraction mapping",
+        "quadratic stability",
+        "phase locking",
+        "central force",
+        "unitary evolution",
+        "invariant region"
       ]
     },
     "analyze-interaction-networks": {
@@ -152,6 +190,13 @@
       "cue": "Hamiltonian spectra and weights",
       "assets": [
         "spectrum.py"
+      ],
+      "phrases": [
+        "rotational energy levels",
+        "rigid rotor",
+        "Hermite eigenfunction",
+        "harmonic oscillator spectrum",
+        "oscillator spectrum"
       ]
     },
     "analyze-research-evidence": {
@@ -224,6 +269,10 @@
       "cue": "unilateral deviations",
       "assets": [
         "check.py"
+      ],
+      "phrases": [
+        "truthful bidding",
+        "second price auction"
       ]
     },
     "apply-information-theory": {
@@ -246,7 +295,13 @@
       "reopen": "The decoder gains side information omitted from the original channel model.",
       "family": "Develop and test mathematical results",
       "cue": "coding limits",
-      "assets": []
+      "assets": [],
+      "phrases": [
+        "Hamming distance",
+        "binary repetition code",
+        "Shannon entropy",
+        "corrects bit error"
+      ]
     },
     "architect-systems": {
       "distinguish": "Use `map-service-capacity` for sizing a fixed layout, `measure-performance` for a measured gain and `enforce-architecture` to enforce a chosen boundary. Use `compare-designs` to evaluate defined alternatives on a common workload. Use `engineer-databases` for the storage mechanism behind a promise.",
@@ -382,6 +437,10 @@
       "cue": "fermionic signs and sectors",
       "assets": [
         "fermions.py"
+      ],
+      "phrases": [
+        "occupancy of a nuclear shell",
+        "fermion occupancy"
       ]
     },
     "audit-paper-claims": {
@@ -504,12 +563,12 @@
         "optimal solution",
         "dual bound"
       ],
-      "exclude": "Finding any assignment that satisfies the constraints is a feasibility question.",
+      "exclude": "Finding any assignment that satisfies the constraints is a feasibility question. For variations, a stationary point alone supplies no proof of optimality.",
       "instead": [
         "solve-constraints",
         "design-algorithms"
       ],
-      "reopen": "A changed constraint invalidates the incumbent solution or its objective bound.",
+      "reopen": "A changed constraint invalidates the incumbent solution or its objective bound. The objective, feasible set, boundary conditions or admissible perturbations change.",
       "family": "Verify a scientific result",
       "cue": "optimality",
       "assets": [
@@ -525,7 +584,19 @@
         "semidefinite certificate",
         "singular slack matrix",
         "SDP certificate",
-        "positive semidefinite slack"
+        "positive semidefinite slack",
+        "minimum spanning tree",
+        "greedy exchange",
+        "sorted samples",
+        "squared transport distance",
+        "first variation",
+        "Euler Lagrange",
+        "admissible variations",
+        "stationary path",
+        "convex minimum",
+        "primal dual bounds",
+        "spanning tree exchange",
+        "rate optimization"
       ]
     },
     "certify-results": {
@@ -658,7 +729,17 @@
       "reopen": "A new caller relies on an effect order omitted from the comparison.",
       "family": "Carry a guarantee from design into production",
       "cue": "preserve observable behavior",
-      "assets": []
+      "assets": [],
+      "phrases": [
+        "preserves evaluation",
+        "arithmetic semantics",
+        "tiled accelerator",
+        "sequential fold",
+        "exhaustive scoring",
+        "observable behavior",
+        "trace preservation",
+        "observable trace preservation"
+      ]
     },
     "comment-code": {
       "distinguish": "Use `enforce-lint-rules` for new source work and `review-readability` for a confusing path.",
@@ -721,6 +802,16 @@
       "cue": "coupled equations",
       "assets": [
         "check.py"
+      ],
+      "phrases": [
+        "closed reaction network",
+        "stoichiometric conservation",
+        "conserved moiety",
+        "ecosystem reservoirs",
+        "conservation of total carbon",
+        "material region",
+        "closed system balance",
+        "local continuity equation"
       ]
     },
     "compose-guarantees": {
@@ -887,6 +978,17 @@
       "cue": "algorithm choice",
       "assets": [
         "check.py"
+      ],
+      "phrases": [
+        "dynamic programming algorithm",
+        "binary search",
+        "shortest path distances",
+        "consistent heuristic",
+        "merge sort",
+        "Kruskal algorithm",
+        "minimum spanning tree",
+        "Dijkstra algorithm",
+        "greedy shortest paths"
       ]
     },
     "design-concurrency": {
@@ -1347,6 +1449,10 @@
       "cue": "authorization",
       "assets": [
         "check.py"
+      ],
+      "phrases": [
+        "separation of duties",
+        "role assignments"
       ]
     },
     "enforce-lint-rules": {
@@ -1400,7 +1506,13 @@
       "reopen": "A change in data distribution causes the query planner to select a different access path.",
       "family": "Design the change",
       "cue": "slow SQL query plan",
-      "assets": []
+      "assets": [],
+      "phrases": [
+        "inner join",
+        "predicate pushdown",
+        "two phase locking",
+        "conflict serializable"
+      ]
     },
     "establish-continuum-limits": {
       "when": "A continuum limit, Cauchy criterion, subsequence, exchange of limits or uniqueness across regulators needs justification.",
@@ -1550,17 +1662,39 @@
         "verify this proof",
         "proof checker"
       ],
-      "exclude": "Finding a mathematical argument for an open conjecture is a theory development task.",
+      "exclude": "New-theory discovery belongs with `develop-mathematical-theory`. A binder change needs a fresh substitution check.",
       "instead": [
         "develop-mathematical-theory",
         "verify-contracts"
       ],
-      "reopen": "The formal statement adds a hypothesis absent from the intended theorem.",
+      "reopen": "A rule, context, binder, evaluation strategy or theorem assumption changes.",
       "family": "Verify a scientific result",
       "cue": "formal replay",
       "assets": [
         "check.py",
         "export_lean.py"
+      ],
+      "phrases": [
+        "natural deduction",
+        "propositional calculus",
+        "typed lambda calculus",
+        "capture avoiding substitution",
+        "substitution lemma",
+        "type preservation",
+        "subject reduction",
+        "cut elimination",
+        "complete lattice",
+        "Knaster Tarski",
+        "terminal objects",
+        "weak derivative",
+        "counting by bijection",
+        "least fixed point",
+        "compact image",
+        "propositional soundness",
+        "integer partitions",
+        "basis exchange",
+        "uniform continuity",
+        "metric connection"
       ]
     },
     "founder-brief": {
@@ -1672,6 +1806,9 @@
       "cue": "intervention effects",
       "assets": [
         "example.py"
+      ],
+      "phrases": [
+        "conditional adjustment"
       ]
     },
     "identify-quantum-subsystems": {
@@ -2091,6 +2228,17 @@
       "cue": "algebraic identities",
       "assets": [
         "check.py"
+      ],
+      "phrases": [
+        "Michaelis Menten rate",
+        "polynomial normalization",
+        "equilibrium price",
+        "linear demand",
+        "matrix commutator",
+        "Jacobi identity",
+        "Hadamard gate twice",
+        "symbolic differentiator",
+        "symbolic differentiation"
       ]
     },
     "plan-delivery": {
@@ -2257,7 +2405,10 @@
         "subcubic algorithm",
         "conditional lower bound",
         "parameterized complexity",
-        "approximation preserving reduction"
+        "approximation preserving reduction",
+        "deterministic polynomial time",
+        "polynomial space",
+        "polynomial time decision"
       ],
       "extensions": {
         "reduction-chain": "reduction-chains"
@@ -2581,6 +2732,10 @@
       "cue": "feasibility",
       "assets": [
         "check.py"
+      ],
+      "phrases": [
+        "preference cycle",
+        "pairwise majority"
       ]
     },
     "stress-test-generalization": {
@@ -3125,7 +3280,11 @@
       "reopen": "The conditioning data, prior or decision threshold changes.",
       "family": "Develop and test mathematical results",
       "cue": "posterior or predictive calculations",
-      "assets": []
+      "assets": [],
+      "phrases": [
+        "variable elimination",
+        "Bayesian network"
+      ]
     },
     "validate-scientific-ml": {
       "when": "A learned simulator, inverse model or proposed law must agree with the underlying phenomenon.",
@@ -3259,6 +3418,16 @@
       "cue": "model reachability",
       "assets": [
         "check.py"
+      ],
+      "phrases": [
+        "interval analysis",
+        "interval abstraction",
+        "abstract interpretation",
+        "reachable states",
+        "forbidden state",
+        "transition system invariant",
+        "inductive safety invariant",
+        "least fixed point"
       ]
     },
     "verify-contracts": {
@@ -3327,6 +3496,15 @@
       "cue": "solution error",
       "assets": [
         "check.py"
+      ],
+      "phrases": [
+        "integration error",
+        "analog integrator",
+        "Euler method",
+        "global error",
+        "local truncation error",
+        "error propagation",
+        "flow uniqueness"
       ]
     },
     "verify-exhaustive-search": {
@@ -3356,6 +3534,11 @@
       "cue": "finite coverage",
       "assets": [
         "check.py"
+      ],
+      "phrases": [
+        "bounded test generator",
+        "covers every transition",
+        "counting by bijection"
       ]
     },
     "verify-failure-atomicity": {
@@ -3422,6 +3605,10 @@
       "cue": "cached or incremental results",
       "assets": [
         "check.py"
+      ],
+      "phrases": [
+        "streaming aggregation",
+        "batch recomputation"
       ]
     },
     "verify-journey": {
@@ -3479,6 +3666,10 @@
       "cue": "ownership and lifetimes",
       "assets": [
         "check.py"
+      ],
+      "phrases": [
+        "tracing garbage collector",
+        "garbage collection"
       ]
     },
     "verify-numerics": {
@@ -3506,6 +3697,9 @@
       "cue": "numeric fidelity",
       "assets": [
         "check.py"
+      ],
+      "phrases": [
+        "roundoff accumulation"
       ]
     },
     "verify-protocol": {
@@ -3528,7 +3722,12 @@
       "reopen": "A new recovery path lets an earlier owner resume after its lease expires.",
       "family": "Carry a guarantee from design into production",
       "cue": "worker lease expires",
-      "assets": []
+      "assets": [],
+      "phrases": [
+        "concurrent queue",
+        "coordination protocol",
+        "exclusive resource"
+      ]
     },
     "verify-regulation": {
       "when": "Decide whether any policy can keep a system in bounds using only the measurements and actions available by each deadline.",
@@ -3579,6 +3778,10 @@
       "cue": "disturbance bounds",
       "assets": [
         "check.py"
+      ],
+      "phrases": [
+        "bounded tracking error",
+        "robot trajectory"
       ]
     },
     "verify-system-viability": {
@@ -3641,7 +3844,10 @@
       ],
       "family": "Formal physics",
       "cue": "physical models and observables",
-      "assets": []
+      "assets": [],
+      "phrases": [
+        "field energy balance"
+      ]
     },
     "audit-proof-dependencies": {
       "when": "Trace a compiled declaration through definitions, local hypotheses, generated lemmas and foundational axioms.",
@@ -3677,7 +3883,13 @@
       ],
       "family": "Formal physics",
       "cue": "domains and self-adjointness",
-      "assets": []
+      "assets": [],
+      "phrases": [
+        "momentum spectrum",
+        "self adjoint operator",
+        "real spectrum",
+        "self adjoint spectrum"
+      ]
     },
     "verify-stochastic-analysis": {
       "when": "Verify Radon Nikodym densities, stopping arguments, conditional expectations and stochastic integrals.",
@@ -3695,7 +3907,11 @@
       ],
       "family": "Formal physics",
       "cue": "densities and stopping",
-      "assets": []
+      "assets": [],
+      "phrases": [
+        "Itô isometry",
+        "adapted integrands"
+      ]
     },
     "audit-physical-assumptions": {
       "when": "Separate physical postulates, conventions, idealizations and measurement assumptions from mathematical deductions.",
@@ -3714,7 +3930,10 @@
       ],
       "family": "Formal physics",
       "cue": "postulates and measurements",
-      "assets": []
+      "assets": [],
+      "phrases": [
+        "heat and work balance"
+      ]
     },
     "verify-theorem-correspondence": {
       "when": "Compare a formal theorem with an independent scientific statement, including quantifiers, conventions and nested limits.",
@@ -4039,7 +4258,9 @@
       ],
       "phrases": [
         "graph canonization",
-        "graph isomorphism"
+        "graph isomorphism",
+        "subgroup order",
+        "orbit counting"
       ]
     },
     "prove-extremal-bounds": {
@@ -4158,7 +4379,9 @@
         "shortest lattice vector",
         "digit budget",
         "carry constraints",
-        "digit square"
+        "digit square",
+        "primitive Pythagorean triple",
+        "Euclid parametrization"
       ],
       "extensions": {
         "effective-arithmetic": "effective-arithmetic"
@@ -4204,6 +4427,10 @@
       "cue": "arithmetic sums",
       "assets": [
         "example.py"
+      ],
+      "phrases": [
+        "reciprocals of prime numbers",
+        "prime harmonic sum"
       ]
     },
     "bound-diophantine-approximation": {
@@ -4278,7 +4505,17 @@
         "dual theories",
         "dual observables",
         "operator products between theories",
-        "duality between theories"
+        "duality between theories",
+        "homomorphic image",
+        "homomorphism kernel",
+        "module modulo",
+        "momentum and winding",
+        "terminal objects",
+        "rank nullity",
+        "rank plus nullity",
+        "subgroup divides",
+        "linear quotient",
+        "universal property"
       ]
     },
     "decompose-representations": {
@@ -4301,6 +4538,12 @@
       "cue": "representation decomposition",
       "assets": [
         "example.py"
+      ],
+      "phrases": [
+        "magnetic quantum number",
+        "electric dipole transitions",
+        "color symmetry group",
+        "antisymmetric color"
       ]
     },
     "analyze-geometric-fibers": {
@@ -4376,7 +4619,8 @@
         "simple closed curve",
         "curve simplicity",
         "exact coordinates",
-        "construction cost"
+        "construction cost",
+        "distance geometry"
       ],
       "extensions": {
         "geometric-construction": "construction-cost"
@@ -4404,6 +4648,12 @@
       "cue": "topological invariants",
       "assets": [
         "example.py"
+      ],
+      "phrases": [
+        "quantized circulation",
+        "fundamental group",
+        "loop homotopy",
+        "winding number"
       ]
     },
     "justify-analytic-transforms": {
@@ -4426,6 +4676,16 @@
       "cue": "analytic transforms",
       "assets": [
         "example.py"
+      ],
+      "phrases": [
+        "gamma function recurrence",
+        "defining integral",
+        "logarithmic derivative",
+        "canonical partition function",
+        "first variation",
+        "Euler Lagrange",
+        "coordinate change",
+        "interchange of sums"
       ]
     },
     "prove-regularity-estimates": {
@@ -4497,7 +4757,12 @@
         "permutation distribution",
         "expected comparisons",
         "mean cost",
-        "random permutation"
+        "random permutation",
+        "almost sure discovery",
+        "positive exploration bound",
+        "finite union of events",
+        "union bound",
+        "product probability"
       ]
     },
     "analyze-definability": {
@@ -4572,7 +4837,10 @@
         "Skolem problem",
         "branching vector addition",
         "linear logic decidability",
-        "reachability procedure"
+        "reachability procedure",
+        "semantic equivalence",
+        "decides semantic",
+        "pairs of Turing machines"
       ]
     },
     "verify-model-simulations": {
@@ -4637,7 +4905,9 @@
         "quantum circuit",
         "oracle query advantage",
         "quantum access",
-        "amplitude amplification"
+        "amplitude amplification",
+        "single tape Turing machine",
+        "multitape Turing machine"
       ],
       "extensions": {
         "quantum-computation": "quantum-computation"
@@ -4765,6 +5035,12 @@
       "cue": "automata and words",
       "assets": [
         "example.py"
+      ],
+      "phrases": [
+        "chart parser",
+        "context free grammar",
+        "powerset construction",
+        "nondeterministic finite automaton"
       ]
     },
     "derive-graph-decompositions": {
@@ -4801,6 +5077,10 @@
       "cue": "graph decompositions",
       "assets": [
         "example.py"
+      ],
+      "phrases": [
+        "tree edge count",
+        "additive tree metric"
       ]
     },
     "construct-derandomizations": {
@@ -5077,6 +5357,11 @@
       "cue": "measurement tension",
       "assets": [
         "example.py"
+      ],
+      "phrases": [
+        "correlated calibration",
+        "measurement model",
+        "covariance propagation"
       ]
     },
     "validate-ensemble-sampling": {
@@ -5149,6 +5434,9 @@
       "cue": "quantum channels",
       "assets": [
         "example.py"
+      ],
+      "phrases": [
+        "no cloning"
       ]
     },
     "analyze-open-quantum-dynamics": {
@@ -5172,6 +5460,12 @@
       "cue": "open quantum dynamics",
       "assets": [
         "example.py"
+      ],
+      "phrases": [
+        "Lindblad evolution",
+        "trace of a density matrix",
+        "GKSL generator",
+        "trace preservation"
       ]
     },
     "verify-quantum-error-correction": {
@@ -5196,6 +5490,10 @@
       "cue": "quantum error correction",
       "assets": [
         "example.py"
+      ],
+      "phrases": [
+        "qubit repetition code",
+        "single bit flip"
       ]
     },
     "bound-many-body-truncation": {
@@ -5245,7 +5543,10 @@
         "example.py"
       ],
       "phrases": [
-        "hit every orbit"
+        "hit every orbit",
+        "Wilson loop",
+        "gravitational wave",
+        "transverse polarizations"
       ]
     },
     "audit-quantum-symmetries": {
@@ -5269,6 +5570,9 @@
       "cue": "quantum anomalies",
       "assets": [
         "example.py"
+      ],
+      "phrases": [
+        "hypercharge anomaly"
       ]
     },
     "match-effective-theories": {

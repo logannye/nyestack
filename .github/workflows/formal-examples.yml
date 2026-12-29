@@ -14,6 +14,20 @@ on:
       - 'tests/check_observation_cut.py'
       - 'tests/check_observation_bounds.py'
       - 'tests/check_formal_comparison.py'
+      - 'tests/check_engine_study.py'
+      - 'tests/check_science.py'
+      - 'tests/check_science_frontier.py'
+      - 'tests/check_science_use.py'
+      - 'tests/check_foundation_provider.py'
+      - 'tests/test_foundations.py'
+      - 'tests/test_discovery_ranking.py'
+      - 'tests/test_foundation_docs.py'
+      - 'tests/test_optional_replay.py'
+      - 'skills/engineering-mode/scripts/route.py'
+      - 'skills/engineering-mode/scripts/frontier*.py'
+      - 'skills/engineering-mode/references/advanced-*.md'
+      - 'skills/engineering-mode/references/advanced-*.json'
+      - 'skills/engineering-mode/references/research-questions.json'
       - 'tests/check_foundations.py'
       - 'tests/check_discrete.py'
       - 'tests/check_transfer.py'
@@ -217,7 +231,15 @@ jobs:
                 tests/check_engine_read.py 'skills/engineering-mode/scripts/engine_*.py' \
                 tests/check_engine_methods.py tests/check_method_work.py tests/check_ranked_search.py \
                 tests/check_observation_cut.py tests/check_observation_bounds.py \
-                tests/check_formal_comparison.py \
+                tests/check_formal_comparison.py tests/check_engine_study.py \
+                tests/check_science.py tests/check_science_frontier.py \
+                tests/check_science_use.py tests/check_foundation_provider.py \
+                tests/test_foundations.py tests/test_discovery_ranking.py \
+                tests/test_foundation_docs.py \
+                tests/test_optional_replay.py \
+                skills/engineering-mode/scripts/route.py 'skills/engineering-mode/scripts/frontier*.py' \
+                'skills/engineering-mode/references/advanced-*.md' 'skills/engineering-mode/references/advanced-*.json' \
+                skills/engineering-mode/references/research-questions.json \
                 tests/check_foundations.py 'skills/engineering-mode/scripts/proof_*.py' \
                 tests/check_systems.py tests/proof_cases.py \
                 skills/model-agent-interactions \
@@ -349,6 +371,13 @@ jobs:
           lean="$RUNNER_TEMP/lean-4.37.1-linux/bin/lean"
           python3 -IB skills/engineering-mode/scripts/lean_environment.py check --root . --lean "$lean"
           "$lean" --version
+          python3 -IB skills/engineering-mode/scripts/proof_library.py explore --overview > "$RUNNER_TEMP/foundations.json"
+          python3 -IB -m unittest discover -s tests -p test_foundations.py
+          python3 -IB -m unittest discover -s tests -p test_discovery_ranking.py
+          python3 -IB -m unittest discover -s tests -p test_foundation_docs.py
+          python3 -IB -m unittest discover -s tests -p test_optional_replay.py
+          python3 -IB -m unittest discover -s tests -p 'test_frontier*.py'
+          python3 -IB skills/engineering-mode/scripts/proof_optional.py describe > "$RUNNER_TEMP/optional-policy.json"
           java -version
           python3 -B tests/check_formal_examples.py --lean "$lean" --tla-jar "$RUNNER_TEMP/tla2tools.jar"
           python3 -B tests/check_system_one_proofs.py --lean "$lean" --tla-jar "$RUNNER_TEMP/tla2tools.jar"
@@ -384,6 +413,10 @@ jobs:
           bound_pid=$!
           python3 -IB tests/check_formal_comparison.py --lean "$lean" &
           comparison_pid=$!
+          python3 -IB tests/check_engine_study.py --lean "$lean" &
+          study_pid=$!
+          python3 -IB tests/check_science.py --lean "$lean" --checkout &
+          science_pid=$!
           python3 -IB tests/check_foundations.py --lean "$lean" --checkout &
           foundations_pid=$!
           python3 -IB tests/check_discrete.py --lean "$lean" --checkout &
@@ -402,6 +435,8 @@ jobs:
           wait "$cut_pid" || failed=1
           wait "$bound_pid" || failed=1
           wait "$comparison_pid" || failed=1
+          wait "$study_pid" || failed=1
+          wait "$science_pid" || failed=1
           wait "$foundations_pid" || failed=1
           wait "$discrete_pid" || failed=1
           wait "$transfer_pid" || failed=1
@@ -414,6 +449,12 @@ jobs:
           work_pid=$!
           PATH="$(dirname "$lean"):$PATH" python3 -IB tests/check_ranked_search.py --lean "$lean" &
           search_pid=$!
+          python3 -IB tests/check_foundation_provider.py --skills "$PWD/skills" --lean "$lean" &
+          provider_pid=$!
+          PATH="$(dirname "$lean"):$PATH" python3 -IB tests/check_science_frontier.py --lean "$lean" &
+          handoff_pid=$!
+          python3 -IB tests/check_science_use.py --lean "$lean" &
+          receiving_pid=$!
           python3 -IB tests/check_engine_use.py --lean "$lean" &
           application_pid=$!
           python3 -IB tests/check_project_fence.py --lean "$lean" &
@@ -421,6 +462,9 @@ jobs:
           failed=0
           wait "$work_pid" || failed=1
           wait "$search_pid" || failed=1
+          wait "$provider_pid" || failed=1
+          wait "$handoff_pid" || failed=1
+          wait "$receiving_pid" || failed=1
           wait "$application_pid" || failed=1
           wait "$recovery_pid" || failed=1
           test "$failed" = 0

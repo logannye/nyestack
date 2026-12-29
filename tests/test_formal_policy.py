@@ -79,6 +79,23 @@ class FormalPolicyTests(unittest.TestCase):
                  ("tests/check_observation_bounds.py", False, True),
                  ("tests/check_formal_comparison.py", True, True),
                  ("tests/check_formal_comparison.py.txt", False, False),
+                 ("tests/check_engine_study.py", True, True),
+                 ("tests/check_engine_study.py.txt", False, False),
+                 ("tests/check_science.py", True, True),
+                 ("tests/check_science_frontier.py", False, True),
+                 ("tests/check_science_use.py", True, True),
+                 ("tests/check_foundation_provider.py", False, True),
+                 ("tests/test_foundations.py", True, True),
+                 ("tests/test_discovery_ranking.py", False, True),
+                 ("tests/test_foundation_docs.py", False, True),
+                 ("tests/test_optional_replay.py", False, True),
+                 ("skills/engineering-mode/scripts/route.py", True, True),
+                 ("skills/engineering-mode/scripts/frontierinputs.py", False, True),
+                 ("skills/engineering-mode/references/advanced-inputs.md", True, True),
+                 ("skills/engineering-mode/references/advanced-inputs.json", False, True),
+                 ("skills/engineering-mode/references/research-questions.json", True, True),
+                 ("skills/engineering-mode/references/advanced-demo.md.bak", True, False),
+                 ("tests/check_science_use.py.txt", False, False),
                  ("tests/check_foundations.py", True, True),
                  ("tests/check_discrete.py", True, True),
                  ("tests/check_discrete.py.txt", False, False),
@@ -166,6 +183,7 @@ class FormalPolicyTests(unittest.TestCase):
                  ("skills/engineering-mode/references/proof-foundations.json", True, True),
                  ("skills/engineering-mode/references/proof-foundations.json.bak", False, False),
                  ("skills/engineering-mode/scripts/engine_qualify.py", False, True),
+                 ("skills/engineering-mode/scripts/engine_study.py", False, True),
                  ("skills/engineering-mode/scripts/engine_score.py", True, True),
                  ("skills/engineering-mode/scripts/engine_removal.py", False, True),
                  ("skills/engineering-mode/scripts/engine_checkpoint.py", False, True),
@@ -305,6 +323,20 @@ class FormalPolicyTests(unittest.TestCase):
                      "skills/control-renormalization-flows/**", "skills/establish-continuum-limits/**",
                      "skills/test-emergent-geometry/**", "tests/check_physics_limits.py",
                      "skills/design-algorithms/**", "tests/check_selection.py", "skills/compose-guarantees/**", "tests/check_composition_proofs.py",
+                     "tests/check_science.py",
+                     "tests/check_science_frontier.py",
+                     "tests/check_science_use.py",
+                     "tests/check_foundation_provider.py",
+                     "tests/test_foundations.py",
+                     "tests/test_discovery_ranking.py",
+                     "tests/test_foundation_docs.py",
+                     "tests/test_optional_replay.py",
+                     "skills/engineering-mode/scripts/route.py",
+                     "skills/engineering-mode/scripts/frontier*.py",
+                     "skills/engineering-mode/references/advanced-*.md",
+                     "skills/engineering-mode/references/advanced-*.json",
+                     "skills/engineering-mode/references/research-questions.json",
+                     "tests/check_engine_study.py", "skills/engineering-mode/scripts/engine_*.py",
                      "tests/test_composition.py", "tests/test_formal_policy.py"):
             self.assertIn(f"      - '{path}'", push.splitlines())
         self.assertIn("permissions:\n  contents: read\n\njobs:", WORKFLOW)
@@ -327,6 +359,12 @@ class FormalPolicyTests(unittest.TestCase):
         self.assertIn('          python3 -B tests/check_conjectures.py --lean "$lean"', run.splitlines())
         self.assertIn('          python3 -B tests/check_physics_limits.py --lean "$lean"', run.splitlines())
         self.assertIn('          python3 -B tests/check_replay.py --lean "$lean"', run.splitlines())
+        self.assertIn('          python3 -IB tests/check_engine_study.py --lean "$lean" &', run.splitlines())
+        self.assertIn('          wait "$study_pid" || failed=1', run.splitlines())
+        for job in ("science", "provider", "handoff", "receiving"):
+            self.assertIn(f'          wait "${job}_pid" || failed=1', run.splitlines())
+        for program in ("check_science", "check_science_use", "check_science_frontier", "check_foundation_provider"):
+            self.assertIn(f"python3 -IB tests/{program}.py ", run)
 
     def test_unrelated_skip_requires_all_three_exact_ids(self):
         """A stale head, stale base or swapped checkout must fail before any skip receipt is emitted."""

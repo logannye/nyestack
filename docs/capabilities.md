@@ -2,6 +2,8 @@
 
 Start with one promise to a specific consumer and a plausible result the consumer must refuse. Declare the subject, evidence, scope, dependencies and reopening condition before delegating work. The same rules apply to a guide, an adapter, a notebook, a figure, a proof and a generated view. Scratch work stays provisional.
 
+For foundational mathematics, start with the [question and proof maps](foundations.md). A vocabulary extension belongs in the question index. A new theorem belongs with its application and a failure case. The controller already exposes search, structural proposals, local replay and owner history. Use the [operating guide](../skills/engineering-mode/references/science-foundations.md) before proposing a new decision.
+
 ## Find the contract
 
 ```sh

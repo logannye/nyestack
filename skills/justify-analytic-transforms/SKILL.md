@@ -14,6 +14,12 @@ Write the desired identity with all parameters, domains, branches and orders of 
 
 Return a line-by-line list of transformations, justifications, remainder estimates and the domain of the surviving identity in the [mathematics workflow](../engineering-mode/references/mathematics.md). Give parallel workers identical cutoff definitions. Join their bounds only along compatible limits.
 
+## First variation
+
+Name the admissible class before differentiating. Fix which boundaries move, the allowed endpoint values, parameter range, signs and regularity. Derive a neighborhood bound or exact finite expansion for each exchange with an integral. Record the bulk and boundary terms before imposing the test space. Localize with enough independent tests to recover the stated strong or weak equation. Prove sufficiency separately using convexity, a comparison inequality or another justified argument.
+
+Compare [fixed endpoints for M56](../engineering-mode/references/advanced-continuum.md), [surface patches for M46](../engineering-mode/references/advanced-areavariation.md), [refraction and strain for P18 and P66](../engineering-mode/references/advanced-principles.md) and [spacetime faces for P38](../engineering-mode/references/advanced-fieldaction.md). Try a variation that leaves the class, a field with a nonzero face contribution and a stationary nonminimum. Check any domain and physical assumptions with the receiving specialist. Use the [optional replay](../engineering-mode/references/science-foundations.md#inspect-a-richer-profile) for these clients.
+
 ## A double series with a boundary term
 
 In row i ≥ 1 put q^(i−1) in column i and its negative in column i+1. All other entries vanish. Every row sums to zero. Summing over rows first gives 1 in column one and q^(j−1) − q^(j−2) in column j ≥ 2. The first N column sums therefore total q^(N−1).

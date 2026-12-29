@@ -1,0 +1,388 @@
+{
+  "entries": {
+    "arbitrary-meets": {
+      "application": {
+        "path": "skills/engineering-mode/references/UniversalMaps.lean",
+        "theorem": "NyeStack.UniversalMaps.recover"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/UniversalMaps.lean",
+        "theorem": "NyeStack.UniversalMaps.reversal"
+      },
+      "claim": "The infimum of the pre-fixed elements satisfies both fixed-point inequalities. Antisymmetry gives equality.",
+      "direction": "construct",
+      "goal": "Construct the least fixed point of an order-preserving self-map.",
+      "guides": [
+        "formalize-mathematics",
+        "verify-computational-models",
+        "compare-algebraic-structures"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/UniversalMaps.lean",
+        "theorem": "NyeStack.UniversalMaps.least"
+      },
+      "limit": "No iteration bound, convergence metric or effective enumeration follows.",
+      "observable": "Least among all pre-fixed elements. Predicates recover the existing pointwise construction.",
+      "rejection": "Boolean negation reverses the two-point order and has no fixed point.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/UniversalMaps.lean",
+          "theorem": "NyeStack.UniversalMaps.tarski"
+        }
+      ],
+      "requires": [
+        "preorder",
+        "arbitrary-meets",
+        "monotone-map"
+      ],
+      "topic": "Least fixed points by arbitrary meets"
+    },
+    "column-balance": {
+      "application": {
+        "path": "skills/engineering-mode/references/ColumnBalance.lean",
+        "theorem": "NyeStack.ColumnBalance.closed"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/ColumnBalance.lean",
+        "theorem": "NyeStack.ColumnBalance.leak"
+      },
+      "claim": "If every internal column balances, the initial observable plus inputs equals the final observable plus outputs.",
+      "direction": "transport",
+      "goal": "Follow a weighted stock observable through a finite list of transactions.",
+      "guides": [
+        "compose-dynamical-systems",
+        "compare-algebraic-structures",
+        "verify-conservative-discretizations"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/ColumnBalance.lean",
+        "theorem": "NyeStack.ColumnBalance.boundary"
+      },
+      "limit": "Use both sides of the ledger. Supply a full enumeration without repeats for a physical total. The identity does not establish feasibility or a continuum law.",
+      "observable": "Natural amounts on both sides of an equality. Repeated columns count with their multiplicities.",
+      "rejection": "An external input of one unit changes a closed two-reservoir total.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/ColumnBalance.lean",
+          "theorem": "NyeStack.ColumnBalance.carbon"
+        },
+        {
+          "path": "skills/engineering-mode/references/ColumnBalance.lean",
+          "theorem": "NyeStack.ColumnBalance.batch"
+        }
+      ],
+      "requires": [
+        "common-amount-units",
+        "species-index",
+        "column-balance",
+        "complete-ledger",
+        "boundary-ports"
+      ],
+      "topic": "Finite balances and conserved observables"
+    },
+    "cut-elimination": {
+      "application": {
+        "path": "skills/engineering-mode/references/Sequents.lean",
+        "theorem": "NyeStack.Sequents.admissible"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Sequents.lean",
+        "theorem": "NyeStack.Sequents.badPair"
+      },
+      "claim": "Every derivable sequent has a cut-free derivation. Search returns either no counterexample with cut-free provability or a valuation refuting the whole sequent.",
+      "direction": "construct",
+      "goal": "Remove every cut from a classical propositional sequent derivation.",
+      "guides": [
+        "formalize-mathematics",
+        "verify-contracts"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Sequents.lean",
+        "theorem": "NyeStack.Sequents.removeCut"
+      },
+      "limit": "Finite contexts with exchange, weakening and contraction. The reconstruction uses validity and structural recursion on formulas. The program returns a countermodel or none. Proof objects stay in Prop.",
+      "observable": "The same valuation makes every left formula true and every right formula false on an open branch.",
+      "rejection": "A premise on atom zero cannot justify atom one. Search returns a single assignment refuting that sequent even with cut.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Sequents.lean",
+          "theorem": "NyeStack.Sequents.verdict"
+        },
+        {
+          "path": "skills/engineering-mode/references/Sequents.lean",
+          "theorem": "NyeStack.Sequents.sound"
+        },
+        {
+          "path": "skills/engineering-mode/references/Sequents.lean",
+          "theorem": "NyeStack.Sequents.complete"
+        },
+        {
+          "path": "skills/engineering-mode/references/Sequents.lean",
+          "theorem": "NyeStack.Sequents.closed"
+        }
+      ],
+      "requires": [
+        "natural-number-atoms",
+        "finite-sequent",
+        "boolean-valuation",
+        "structural-inclusion"
+      ],
+      "topic": "Cut elimination and countermodel search"
+    },
+    "derivation-soundness": {
+      "application": {
+        "path": "skills/engineering-mode/references/Deduction.lean",
+        "theorem": "NyeStack.Deduction.valid"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/Deduction.lean",
+        "theorem": "NyeStack.Deduction.dropped"
+      },
+      "claim": "Each introduction, elimination and excluded-middle rule preserves truth. A closed proof is valid.",
+      "direction": "transport",
+      "goal": "Carry a derivation under hypotheses to its truth under every satisfying Boolean valuation.",
+      "guides": [
+        "formalize-mathematics",
+        "verify-contracts"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/Deduction.lean",
+        "theorem": "NyeStack.Deduction.sound"
+      },
+      "limit": "No completeness, first-order quantifiers or correspondence to a particular parser.",
+      "observable": "Truth of the conclusion under the same valuation as every open hypothesis.",
+      "rejection": "An atom follows from itself but can be false when the assumption is dropped.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/Deduction.lean",
+          "theorem": "NyeStack.Deduction.boolean"
+        }
+      ],
+      "requires": [
+        "derivation",
+        "valuation",
+        "satisfied-context"
+      ],
+      "topic": "Propositional natural deduction"
+    },
+    "invariant-transfer": {
+      "application": {
+        "path": "examples/verification/foundations/Transfer.lean",
+        "theorem": "NyeStack.Transfer.interval"
+      },
+      "challenge": {
+        "path": "examples/verification/foundations/Transfer.lean",
+        "theorem": "NyeStack.Transfer.extra"
+      },
+      "claim": "A projection preserving starts and every step transfers an inductive target region to every concrete reachable state.",
+      "direction": "transport",
+      "goal": "Prove a concrete safety invariant by checking an abstract transition system.",
+      "guides": [
+        "verify-computational-models",
+        "verify-coarse-graining",
+        "check-refinement"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/InvariantTransfer.lean",
+        "theorem": "NyeStack.InvariantTransfer.transport"
+      },
+      "limit": "A many-to-one projection may lose time, correlations and path multiplicities. Reflection also needs a reverse simulation and a left inverse.",
+      "observable": "A nonnegative bounded integer projection or the two visible bits in a gate model.",
+      "rejection": "Adding one omitted transition reaches the forbidden state and invalidates the proposed simulation.",
+      "related": [
+        {
+          "path": "examples/verification/foundations/Transfer.lean",
+          "theorem": "NyeStack.Transfer.signals"
+        },
+        {
+          "path": "examples/verification/foundations/Transfer.lean",
+          "theorem": "NyeStack.Transfer.exclusion"
+        },
+        {
+          "path": "skills/engineering-mode/references/InvariantTransfer.lean",
+          "theorem": "NyeStack.InvariantTransfer.compose"
+        },
+        {
+          "path": "skills/engineering-mode/references/InvariantTransfer.lean",
+          "theorem": "NyeStack.InvariantTransfer.reflect"
+        },
+        {
+          "path": "skills/engineering-mode/references/InvariantTransfer.lean",
+          "theorem": "NyeStack.InvariantTransfer.lost"
+        },
+        {
+          "path": "skills/engineering-mode/references/InvariantTransfer.lean",
+          "theorem": "NyeStack.InvariantTransfer.trace"
+        },
+        {
+          "path": "skills/engineering-mode/references/InvariantTransfer.lean",
+          "theorem": "NyeStack.InvariantTransfer.startReached"
+        },
+        {
+          "path": "skills/engineering-mode/references/InvariantTransfer.lean",
+          "theorem": "NyeStack.InvariantTransfer.nextReached"
+        }
+      ],
+      "requires": [
+        "initial-inclusion",
+        "forward-step",
+        "safe-start",
+        "inductive-step"
+      ],
+      "topic": "Safety under a forward simulation"
+    },
+    "subset-construction": {
+      "application": {
+        "path": "skills/engineering-mode/references/PowersetMachine.lean",
+        "theorem": "NyeStack.PowersetMachine.equivalent"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/PowersetMachine.lean",
+        "theorem": "NyeStack.PowersetMachine.alternatives"
+      },
+      "claim": "Bit-vector transitions recognize precisely the words with an accepting run, including the empty word.",
+      "direction": "equivalence",
+      "goal": "Build a deterministic word recognizer for a finite nondeterministic automaton.",
+      "guides": [
+        "analyze-automata-and-words",
+        "verify-computational-models"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/PowersetMachine.lean",
+        "theorem": "NyeStack.PowersetMachine.paths"
+      },
+      "limit": "The state set can be exponential. Counting accepting paths or allowing silent moves needs another argument.",
+      "observable": "Existential acceptance after left-to-right reading from the whole set of initial states.",
+      "rejection": "Choosing a single available successor can lose the only accepting branch.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/PowersetMachine.lean",
+          "theorem": "NyeStack.PowersetMachine.append"
+        }
+      ],
+      "requires": [
+        "finite-cover",
+        "transition-relation",
+        "existential-acceptance",
+        "no-silent-moves"
+      ],
+      "topic": "Determinization by subsets"
+    },
+    "terminal-objects": {
+      "application": {
+        "path": "skills/engineering-mode/references/UniversalMaps.lean",
+        "theorem": "NyeStack.UniversalMaps.greatest"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/UniversalMaps.lean",
+        "theorem": "NyeStack.UniversalMaps.weak"
+      },
+      "claim": "The comparison maps are inverse, and every other pair agrees with them.",
+      "direction": "equivalence",
+      "goal": "Identify two objects with unique incoming arrows from every source.",
+      "guides": [
+        "compare-algebraic-structures",
+        "formalize-mathematics"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/UniversalMaps.lean",
+        "theorem": "NyeStack.UniversalMaps.terminal"
+      },
+      "limit": "To infer equality of objects in a thin category, also supply antisymmetry.",
+      "observable": "Both composites and uniqueness in the given arrow spaces.",
+      "rejection": "A one-object system with two endomorphisms has incoming arrows but lacks uniqueness.",
+      "related": [],
+      "requires": [
+        "identity",
+        "composition",
+        "first-terminal",
+        "second-terminal"
+      ],
+      "topic": "Universal arrows to terminal objects"
+    },
+    "trace-compilation": {
+      "application": {
+        "path": "skills/engineering-mode/references/TraceCompilation.lean",
+        "theorem": "NyeStack.TraceCompilation.defined"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/TraceCompilation.lean",
+        "theorem": "NyeStack.TraceCompilation.wrongOrder"
+      },
+      "claim": "For a compiled term, a successful run yields a given value and trace exactly when the source derives that value and the trace records all reads and literals in order.",
+      "direction": "transport",
+      "goal": "Check a compiled program against its source result and sequence of observable effects.",
+      "guides": [
+        "check-refinement",
+        "verify-contracts",
+        "design-verified-core"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/TraceCompilation.lean",
+        "theorem": "NyeStack.TraceCompilation.compiled"
+      },
+      "limit": "This machine has no timing or hardware semantics. Arithmetic events are hidden.",
+      "observable": "The result and ordered list of reads and pushes for arbitrary input and term.",
+      "rejection": "Reversing two pushes can preserve a sum while changing the trace.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/TraceCompilation.lean",
+          "theorem": "NyeStack.TraceCompilation.ordered"
+        },
+        {
+          "path": "skills/engineering-mode/references/TraceCompilation.lean",
+          "theorem": "NyeStack.TraceCompilation.iffTrace"
+        }
+      ],
+      "requires": [
+        "source-derivation",
+        "word-decoder",
+        "ordered-emission"
+      ],
+      "topic": "Trace preservation for a stack compiler"
+    },
+    "typed-substitution": {
+      "application": {
+        "path": "skills/engineering-mode/references/TypedSubstitution.lean",
+        "theorem": "NyeStack.TypedSubstitution.preservation"
+      },
+      "challenge": {
+        "path": "skills/engineering-mode/references/TypedSubstitution.lean",
+        "theorem": "NyeStack.TypedSubstitution.capture"
+      },
+      "claim": "Simultaneous substitution preserves typing under its destination context. Every finite beta reduction preserves the initial type.",
+      "direction": "transport",
+      "goal": "Replace free variables by well-typed terms without capture.",
+      "guides": [
+        "formalize-mathematics",
+        "check-refinement",
+        "verify-theorem-correspondence"
+      ],
+      "law": {
+        "path": "skills/engineering-mode/references/TypedSubstitution.lean",
+        "theorem": "NyeStack.TypedSubstitution.substitution"
+      },
+      "limit": "The evaluator must follow the displayed reduction relation. Progress, normalization and effects need further proof.",
+      "observable": "Simple types of open terms, including reduction under a lambda.",
+      "rejection": "A missing shift would capture a free variable of base type under a binder of function type.",
+      "related": [
+        {
+          "path": "skills/engineering-mode/references/TypedSubstitution.lean",
+          "theorem": "NyeStack.TypedSubstitution.weaken"
+        },
+        {
+          "path": "skills/engineering-mode/references/TypedSubstitution.lean",
+          "theorem": "NyeStack.TypedSubstitution.step"
+        }
+      ],
+      "requires": [
+        "source-typing",
+        "context-map",
+        "lifted-binder",
+        "typed-images"
+      ],
+      "topic": "Binding and type preservation"
+    }
+  },
+  "schema": "nyestack.proof-library/1"
+}

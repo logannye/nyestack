@@ -2,6 +2,8 @@
 
 Start from the receiver. Give its question a stable ID and fix the theory, permitted assumptions, observation, units, direction and error allowance before looking at a candidate. Keep the question even after a failed attempt. A later premise or stronger invariant may solve it.
 
+The [proof library handoff](science-foundations.md#search-with-other-workers) can project an ordered Lean interface into a frontier request. Keep the original terms and all approval records private. A proposed renaming still requires a correspondence proof and receiving check.
+
 ## Try a complete local example
 
 From a repository checkout with the pinned Lean distribution, run
@@ -22,7 +24,7 @@ The first test supplies two questions with one repeated premise each. Both lose 
 
 Use `method_work.py --view VIEW --pin DIGEST --trusted-local --lean LEAN`. Each pin is the lowercase SHA-256 of the **exact file bytes**, approved through an independent path. Treat executable tools, libraries and local views as trusted inputs. Never grant access from a hash supplied by a proposer. Keep views and receipts private.
 
-Build `nyestack.method-work/1` as in `fixture` in `tests/check_method_work.py`.
+Build `nyestack.method-work/1` as in `fixture` in `tests/check_method_work.py`. A [typed handoff](science-foundations.md) adds an optional `origin` SHA-256 to each method body for the ordered declaration sources. Changing it requires a new version. The independent `record` pin still identifies the actual replay object. Earlier readers reject this extended input. Keep the provider pinned throughout a run.
 
 1. Pin the installed provider, Lean and leanchecker. Bind run, consumer, purpose, theory and a numbered sorted signature. Here a sort is a type index. A tree is an array containing a symbol index followed by its children in order. A method variable has fields `variable` and `sort`. Client questions and evidence must be ground.
 2. Supply `current` and optionally `previous` with increasing epoch, nondecreasing planning time, immutable head and acquisition IDs. Provide current gate facts and owner-required guides. Route closure runs before any optional ranking. Recompute it on new facts.

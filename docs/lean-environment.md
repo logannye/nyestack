@@ -23,6 +23,8 @@ The second command compiles sources in a new directory, runs the sibling kernel 
 3. Check a joint import, a typed consumer and a refusal case in the receiving project. Preserve the observed declaration and proof dependencies. Keep prior results under their original identities. Issue fresh evidence after a compiler, dependency, definition or assumption changes.
 4. Keep optional packages out of the active search path. The lock records an optional Mathlib revision and its eight manifest dependencies for future compatibility review. Those pins alone establish no Mathlib replay or approved import. A project needing this extension must check the full closure and its typed clients before activation.
 
+The [optional replay procedure](../skills/engineering-mode/references/science-foundations.md#inspect-a-richer-profile) exercises selected clients against a separately prepared tree. It verifies the clean source pins, license files, complete object inventory and joint import. The caller supplies an independently approved object digest. Keep this receipt scoped to the named client, platform and provider.
+
 ## Migration evidence
 
 The port covers 235 Lean modules. The previous and current observers reported 9,962 and 10,391 declarations respectively. They shared 9,907 names within the same modules. No retained declaration gained an axiom. For 151 names the set shrank. Each registry additionally reserves one equation lemma for `reserve` which the compiler may produce on demand.

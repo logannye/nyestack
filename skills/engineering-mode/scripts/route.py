@@ -15,6 +15,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 CAPS = run_path(str(HERE / "capabilities.py"))
 REG = run_path(str(HERE / "registry.py"))
+CUES = run_path(str(HERE / "research_cues.py"))
+interpretations = CUES["interpretations"]
 GATE = run_path(str(HERE / "skill_gate.py"))
 PARSER = run_path(str(HERE / "gate_arguments.py"))["GateParser"]
 STOP = set("""
@@ -27,12 +29,40 @@ txt integer boolean string explanation field report result requested reply nonbl
 recommend reason number answer label decide explaining response format evidence result share check decision
 must take full none please outside given provided contains information list action form return include
 """.split())
+CONTEXT = set("""
+case change detail example fine first help invitation last library light limit line list look make
+name need new note number ordering person program send short small state step text time use who word write
+""".split())
 MECHANICAL = re.compile(
     r"^(?:(?:please|only|just)\s+)*(?:(?:for [^,]+, )?alphabetize|count (?:the )?(?:exact |uppercase |occurrences|words|letters)"
     r"|(?:fix|correct|change|adjust) (?:only |the |one |a )*(?:capitali[sz]ation|(?:letter|title|sentence) case|spelling|typo)"
     r"|(?:fix|adjust) (?:the )?alignment of (?:the )?[^.!?\n]{1,100}\b(?:heading|caption|title)$"
+    r"|(?:change|replace|edit|update) (?:only )?(?:the |a )?(?:[a-z-]+ ){0,2}(?:greeting|salutation)"
+    r"|replace (?:only )?(?:the )?date (?:in|on|at) (?:the |a )?(?:[a-z-]+ ){0,4}(?:poster|text|notice|heading|title)"
+    r"|(?:put|list|sort) [^.!?\n]{1,90} in alphabetical order"
     r"|replace (?:the |a )?(?:punctuation|slash|comma)"
     r"|change only (?:the )?(?:word|color word|spacing)|return only the (?:sum|number of exact)|devuelve únicamente la primera palabra)\b", re.I)
+# A title or pasted passage can contain a strong technical cue.
+# Filter presentation edits here only. The gate still examines the full task.
+TITLE_EDIT = re.compile(
+    r"^(?:(?:please|only|just) )*(?:in [^.!?,]{1,90}, )?"
+    r"(?:copy|shorten|alphabetize|proofread|copy[- ]?edit|reword|rename|replace|change|capitalize|translate|format) "
+    r"(?:(?:the|this|these|that|a) )?(?:[a-z-]+ ){0,3}(?:titles?|headings?|headlines?|captions?|labels?)\b")
+PERSONAL_COPY = re.compile(
+    r"^(?:(?:please|only|just) )*(?:(?:suggest|give|list|propose|brainstorm|generate) (?:me )?"
+    r"(?:[a-z0-9]+ ){0,3}(?:names|slogans|nicknames) for "
+    r"|(?:write|draft|compose|revise) (?:[a-z-]+ ){0,4}(?:thank[- ]you|birthday|farewell|congratulat\w*) "
+    r"(?:note|letter|message|card|email)\b)")
+EXTRA_ACTION = re.compile(
+    r"\b(?:and (?:then )?|then |also )(?:prove|show|derive|implement|explain|determine|test|"
+    r"analyze|analyse|compute|calculate|investigate|establish|identify|assess|construct|solve)\b")
+FOLLOW_UP = re.compile(
+    r"\b(?:can|could|does|what|if|how|why|must|prove|show|test|check|explain|determine|verify|derive|"
+    r"implement|classify|compare|compute|resolve|identify|assess|measure|establish|whether|also)\b")
+STYLE_ONLY = re.compile(
+    r"(?:please )?(?:(?:rewrite|put) (?:that|this|the) sentence in (?:the )?(?:past|present|future) tense"
+    r"|(?:make|change|convert|put) (?:that|this|it|the (?:title|headline|heading|caption)) (?:to |in )?"
+    r"(?:title|sentence|lower|upper) ?case(?: and (?:keep|preserve|leave) [^.!?]{1,80})?)")
 FORMAT = re.compile(
     r"^(?:(?:read \S+ and )?(?:return|reply with) (?:(?:just|only) )?(?:one|a) json"
     r"|(?:check|answer|output) fields? (?:[\w-]+ )?(?:is|are|must)|preserve|keep|leave|do not|no analysis)\b")
@@ -47,7 +77,7 @@ MODEL_TRANSLATION = re.compile(
 INSTRUCTION = re.compile(r"^(?:read only|read [\w.-]+|lee [\w.-]+|solo lectura|take no (?:external )?action)$", re.I)
 
 
-def tokens(text):
+def tokens(text, *, keep=()):
     """Fold accents and preserve short mathematical expressions for retrieval only."""
     # Keep the intent of this short request without ranking every mention of a proof.
     text = re.sub(r"\bexplain (?:this |the |a |that )?proofs?\b", "proof walkthrough", text, flags=re.I)
@@ -58,8 +88,8 @@ def tokens(text):
     if not text.isascii():
         text = "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
     result = []
-    for word in re.findall(r"[a-z][a-z0-9]+|[0-9]+[a-z]+", text):
-        if word in STOP:
+    for word in re.findall(r"[a-z][a-z0-9]*|[0-9]+[a-z]+", text):
+        if (len(word) == 1 or word in STOP) and word not in keep:
             continue
         if len(word) > 5 and word.endswith("ies"):
             word = word[:-3] + "y"
@@ -69,16 +99,121 @@ def tokens(text):
     return result
 
 
+# Judge the requested operation outside quotation marks. Keep quoted content in
+# an actual verification task, including requests to check a corrected statement.
+PAYLOAD = re.compile(
+    r"""“[^“”]*”|‘[^‘]*?’(?!\w)|«[^«»]*»|"[^"]*"|(?<!\w)'[^'\n]*'(?!\w)|```.*?```|`[^`]*`""", re.S)
+PRESENTATION = re.compile(
+    r"\b(?:copy[- ]?edit|proofread|paraphrase|rephrase|reword|typeset|alphabetize|capitaliz\w*|"
+    r"spelling|punctuation|(?:fix|edit|check|correct|repair|review) (?:only )?(?:the )?grammar|"
+    r"grammatical|misspell\w*|typos?|(?:expand|remove|spell out) (?:the )?contractions?|"
+    r"(?:active|passive) voice|(?:sentence|title|lower|upper) ?case|alphabetical order|"
+    r"(?:duplicate|repeated|extra|missing) (?:words?|spaces?|letters?)|"
+    r"(?:shorten|edit|polish|rewrite|format|reformat|translate) (?:that|this|the|my) "
+    r"(?:quoted |following )?(?:sentence|paragraph|description|prose|passage|text|title|heading|caption|draft|wording)|"
+    r"(?:remove|replace|rewrite|reorder|rename|translate|shorten|format|sort) (?:the )?"
+    r"(?:quote|phrase|word|sentence|label|verb|payload)|"
+    r"grammar (?:in|of) (?:that|the|this) (?:sentence|paragraph|passage)|"
+    r"(?:in|into|as) (?:a |an )?(?:bold|italics?|small caps|bullet(?: point)?|(?:slide )?heading)|"
+    r"split (?:across|over|into) (?:\w+ )?lines|(?:copy|number|indent) (?:the |this |that |following )+"
+    r"(?:sentence|question|exercise|paragraph|payload)|"
+    r"(?:translate|say|render) (?:it|that|this|payload) (?:in|into)|(?:literal |back[- ]?)translation of (?:this|the|that|payload)|"
+    r"(?:need|provide|want|supply|give) (?:[a-z-]+ ){0,3}translation|back[- ]?translation)\b")
+OCCASION = re.compile(
+    r"\b(?:invite (?:a|my|the|our|them)|(?:birthday|congratulatory|thank[- ]you|farewell) "
+    r"(?:gift|note|card|message|letter)|(?:snack|drink|gift|food)s? to (?:bring|take|serve)|"
+    r"(?:draft|write|send|compose) (?:[a-z-]+ ){0,4}(?:invitation|reminder|greeting)|"
+    r"(?:place|time) to meet)\b")
+# A named formal language in a caption does not itself ask for a proof.
+FORMAL_TARGET = re.compile(
+    r"\b(?:translate|render|convert|encode|express|rewrite)\b[^.!?;]{0,160}\b(?:into|to|in) "
+    r"(?:(?:an?|the|executable|formal|typed) )*(?:lean|coq|rocq|isabelle|code|logic|equations?|constraints?)\b")
+REQUEST = re.compile(
+    r"\b(?:prove|disprove|refute|demonstrate|justify|validate|derive|establish|show|test|investigate|"
+    r"formali[sz]e|calculate|compute|estimate|evaluate|diagnose|analy[sz]e|build|implement|"
+    r"decide|determine|solve|construct|classify|compare|measure|audit|explain|assess|simulate|"
+    r"answer|work (?:out|through)|verify|check|identify|confirm|resolve|"
+    r"(?:supply|need|give|provide|want|seek|find|return|report) (?:[a-z-]+ ){0,4}"
+    r"(?:proof|counterexample|justification|derivation|argument|answer|solution|analysis|comparison|measurement))\b"
+    r"|^(?:please |help me )?(?:is|are|do|does|why|will|would|how|what|must|can|could|should|bound|model|find)\b")
+REFERS_BACK = re.compile(
+    r"\b(?:it|this|these|(?:show|explain|check|verify) (?:whether|why)|that (?:claim|question|assertion|statement)|(?:the|my|that) "
+    r"(?:question|claim|assertion|argument|statement|proof|exercise|reasoning|answer|calculation|result))\b")
+EDIT_QUALIFIER = re.compile(
+    r"\b(?:do not|don't|don’t|without|no need to|avoid|skip) (?:also )?"
+    r"(?:check\w*|verify\w*|prov\w*|assess\w*|analy[sz]\w*|chang\w*|evaluat\w*|review\w*|"
+    r"touch\w*|examin\w*|solv\w*|alter\w*|comment\w*)"
+    r"(?: (?:it|the|my|its|this|theorem|claim|argument|math|meaning|result|reasoning|proof|formula|validity|question)){0,5}\b")
+BOUNDARY = re.compile(
+    r"[.!?;]\s+|\b(?:and(?: then)?|then|also|next|separately),?\s+|,\s+(?=please|check|verify|prove)")
+STATED = re.compile(r"\b(?:translate|number|copy|indent)\b.{0,75}\b(?:following|this) "
+                    r"(?:question|exercise|sentence|passage)\b")
+
+
+def requested_parts(task):
+    """Separate work on the text from a request about its content. Preserve quotation offsets."""
+    blank = PAYLOAD.sub(lambda m: " " * len(m[0]), task)
+    if not (PRESENTATION.search(" ".join(PAYLOAD.sub(" payload ", task).split()))
+            or OCCASION.search(blank)):
+        return None
+    selected = []
+    start = 0
+    previous = ""
+    spans = [(m.start(), m.end()) for m in BOUNDARY.finditer(blank)]
+    for end, following in [*spans, (len(task), len(task))]:
+        part = task[start:end].strip()
+        surface = " ".join(blank[start:end].split())
+        surface = re.sub(r"^(?:(?:would|could|can|will) you )?(?:please )?", "", surface)
+        start = following
+        # Treat directives printed in the supplied exercise as data.
+        if STATED.search(surface):
+            surface = re.split(r"[:—]", surface, maxsplit=1)[0]
+        copying = STATED.search(previous) and re.match(r"^(?:how|why|what|does)\b", surface)
+        previous = surface
+        if copying or FORMAT.search(surface) or INSTRUCTION.fullmatch(surface):
+            continue
+        exposed = EDIT_QUALIFIER.sub(" ", surface)
+        exposed = re.sub(r"\b(?:do not|don't|don’t|no need to|avoid|skip|never)\b[^,]*", " ", exposed)
+        exposed = re.sub(r"\b(?:check|verify|correct|review) (?:only )?(?:the )?"
+                         r"(?:grammar|spelling|capitalization|punctuation|wording)\b", " ", exposed)
+        if FORMAL_TARGET.search(surface) or MODEL_TRANSLATION.search(surface):
+            selected.append(part)
+        elif (REQUEST.search(exposed) and not OCCASION.search(exposed)
+              and not re.match(r"^(?:is|are) (?:the )?grammar\b", exposed)):
+            if (REFERS_BACK.search(exposed) or not PAYLOAD.search(task)
+                    or (not PAYLOAD.search(part) and PAYLOAD.search(task[start:]))):
+                return [task]
+            selected.append(part)
+    return selected
+
+
 def search_clauses(task):
     """Avoid routing a mechanical edit from its quoted payload. Keep later independent decisions."""
+    parts = requested_parts(task.casefold())
+    if parts is not None:
+        return parts
     clauses = []
     mechanical = False
+    heading = False
     for clause in GATE["task_clauses"](task.casefold()):
         line = GATE["LIST_MARKER"].sub("", clause.casefold().strip().rstrip(".!?"))
         if not line or INSTRUCTION.fullmatch(line):
             continue
+        if heading:
+            heading = False
+            if re.match(r"^(?:a|an|the) ", line) and not FOLLOW_UP.search(line):
+                continue
         editorial = GATE["EDITORIAL"].search(line) and not MODEL_TRANSLATION.search(line)
-        if editorial or MECHANICAL.search(line):
+        title = TITLE_EDIT.search(line)
+        copy = PERSONAL_COPY.search(line)
+        simple = title or copy
+        if editorial or MECHANICAL.search(line) or (simple and not FOLLOW_UP.search(line[simple.end():])):
+            further = EXTRA_ACTION.search(line)
+            if further:
+                clauses.append(line)
+            elif FORMAL_TARGET.search(line) or (PAYLOAD.search(line) and REQUEST.search(PAYLOAD.sub(" ", line).strip())):
+                clauses.append(line)
+            heading = bool(title) and not further
             mechanical = True
             continue
         if mechanical:
@@ -90,6 +225,8 @@ def search_clauses(task):
         if GATE["requested_names"](line) and re.fullmatch(r"(?:use |apply |[$/])[-a-z0-9]+", line):
             continue
         clauses.append(line)
+    if len(clauses) == 2 and STYLE_ONLY.fullmatch(clauses[1]) and not FOLLOW_UP.search(clauses[0]):
+        return []
     return clauses if clauses or mechanical else [task.strip()]
 
 
@@ -97,12 +234,37 @@ def searchable(task):
     return " ".join(search_clauses(task))
 
 
+def subject_index():
+    """A damaged optional question map cannot prevent ordinary guide selection."""
+    refs = HERE.parent / "references"
+
+    def read(name):
+        path = refs / name
+        if path.is_symlink() or not path.is_file() or path.stat().st_size > 2 * 1024 * 1024:
+            raise ValueError(name)
+        return path.read_bytes()
+
+    try:
+        if refs.is_symlink():
+            return None
+        index = json.loads(read("capability-index.json"))
+        raw = read("research-questions.json")
+        pin = index["resources"]["skills/engineering-mode/references/research-questions.json"]
+        if sha256(raw).hexdigest() == pin:
+            return CUES["subject_terms"](json.loads(raw)["questions"], tokens)
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError):
+        return None
+    return None
+
+
 class Search:
     """Rank the small inventory directly. A cue phrase is stronger than an isolated keyword."""
 
     def __init__(self, data):
+        self.subjects = None
         self.docs = {}
         self.cues = {}
+        self.operations = {}
         self.distinct = {}
         self.specialized = {}
         self.phrases = {}
@@ -122,6 +284,7 @@ class Search:
             self.docs[name] = weights, [p for p in phrases if len(p) > 1]
             # A specialist can extend its scope without ranking for each word of the new topic.
             self.phrases[name] = [tokens(p) for p in row.get("phrases", [])]
+            self.operations[name] = {t.casefold() for t in [row["cue"], *row["terms"], *row.get("phrases", [])]}
             self.distinct[name] = {t for term in [row["cue"], *row["terms"]]
                                    if term.isalnum() for t in tokens(term)}
             freq.update(weights.keys())
@@ -130,6 +293,20 @@ class Search:
     def rank(self, query, exclude, limit, signal="", clauses=()):
         """Reserve room for distinct decisions with strong local cues before filling by overall score."""
         overall = self.matches(query, exclude, signal)
+        # Use only the user's terms. Never let a suggested subject expand policy.
+        words = tokens(query)
+        if len(words) >= 3 and GATE["SYSTEM_ONE_ENTRY"] not in exclude:
+            if self.subjects is None:
+                self.subjects = subject_index() or ({}, {})
+            hint = CUES["subject_hint"](self.subjects, words)
+            if hint and hint[0] in self.docs and hint[0] not in exclude:
+                guide, clue = hint
+                prior = next((v for v in overall if v[0] == guide), (guide, 0, []))
+                overall = [v for v in overall if v[0] != guide]
+                match = guide, prior[1], [clue, *prior[2]]
+                # Keep a strongly recognized procedure ahead of a topical association.
+                stronger = overall and any(term.startswith("possible ") for term in overall[0][2])
+                overall.insert(1 if stronger and not prior[2] else 0, match)
         if len(clauses) < 2:
             return overall[:limit]
         selected = {}
@@ -137,7 +314,7 @@ class Search:
         for clause in clauses[:16]:
             if len(selected) == limit:
                 break
-            if not re.match(r"(?:also |please )?(?:check|verify|compare|review|assess|audit|determine|"
+            if not re.match(r"(?:also |please |first |then )?(?:check|prove|derive|verify|compare|review|assess|audit|determine|"
                             r"measure|can|could|is|will|does|did|should|which|how)\b", clause):
                 continue
             local = self.matches(clause, exclude, "")
@@ -151,6 +328,7 @@ class Search:
         literal = query.casefold().strip().rstrip(".!?")
         words = tokens(query)
         primary = set(words)
+        proposed = interpretations(query)
         words += ["#"] + tokens(signal)
         unique = set(words)
         phrase_text = " " + " ".join(words) + " "
@@ -162,6 +340,9 @@ class Search:
             signals = [" ".join(p) for p in phrases if " " + " ".join(p) + " " in phrase_text]
             exact = [" ".join(p) for p in self.phrases[name] if " " + " ".join(p) + " " in phrase_text]
             signals.extend(exact)
+            inferred = self.operations[name].intersection(proposed)
+            for label in sorted(inferred):
+                signals.append("possible " + label + " (" + ", ".join(proposed[label]["clues"]) + ")")
             # Words such as "tree", "cost", "protocol" and "model" recur in ordinary engineering.
             # Require a technical phrase, an explicit term or the actual catalog question.
             if (name in self.specialized and not signals and literal not in (self.cues[name], self.specialized[name])
@@ -175,6 +356,9 @@ class Search:
             score = sum(weights[t] * self.idf[t] * (1 if t in primary else 0.6) for t in hits)
             if signals or (name in self.specialized and self.distinct[name].intersection(primary)):
                 score += 15
+            if inferred:
+                # Distinct roles offer stronger evidence than a list of disconnected nouns.
+                score += 15 + 4 * max(len(proposed[label]["clues"]) for label in inferred)
             if exact:
                 score += 3 * sum(self.idf.get(t, math.log(1 + len(self.docs))) * (1 if t in primary else 0.6)
                                  for t in set(" ".join(exact).split()) - set(hits))
@@ -182,6 +366,12 @@ class Search:
             if literal == self.cues[name]:
                 score += 15
                 signals = [literal]
+            # Background words and isolated fragments of multiword phrases
+            # should not route an ordinary sentence to a specialist.
+            if not signals and len(primary) > 2 and literal != self.cues[name]:
+                clues = set(hits) - CONTEXT
+                if not clues:
+                    continue
             if score >= 10 and (signals or len(hits) >= 2 or score >= 13):
                 choices.append((name, score, signals or hits))
         choices.sort(key=lambda x: (-x[1], x[0]))
@@ -380,6 +570,22 @@ def human(result):
         print("\nInspect before selecting")
         for row in result["inspect"]:
             print(f"  {row['skill']}  ·  {', '.join(row['matched'][:5])}\n    {row['when']}\n    {row['exclude']}")
+    if "proofs" in result:
+        leads = result["proofs"]
+        print("\nProof discovery · " + leads["status"])
+        if "reason" in leads:
+            print("  " + leads["reason"])
+        for cue, clues in leads.get("interpretations", {}).items():
+            print(f"  Possible operation · {cue} ({', '.join(clues['clues'])})")
+        for name in leads.get("question_order", []):
+            print(f"  {name} · {leads['questions'][name]['question']}")
+        for name in leads.get("law_order", []):
+            print(f"  {name} · {leads['laws'][name]['limit']}")
+        for name in leads.get("client_order", []):
+            option = leads["clients"][name]
+            print(f"  Mathlib · {option['role']} · {name} · {option['scope']}")
+        if "scope" in leads:
+            print(leads["scope"])
     for goal, findings in result.get("premises", {}).items():
         print(f"  {goal} · {len(findings)} previous observations · replay for each new use")
         for item in findings:
@@ -416,6 +622,7 @@ def main():
     p.add_argument("--store", type=Path, help="private controller evidence directory")
     p.add_argument("--expect-policy", help="expected project evidence policy identity")
     p.add_argument("--goal", action="append", default=[], help="an authorized project goal to resolve for planning")
+    p.add_argument("--proofs", action="store_true", help="Add provisional law and question matches after guide selection.")
     p.add_argument("--limit", type=int, default=4, help="cap suggestions only, 0 through 12")
     p.add_argument("--json", action="store_true", help="include evidence, digests and argument array")
     args = parser.parse_args()
@@ -464,6 +671,24 @@ def main():
         report = from_gate(args.requirements) if args.requirements else None
         result = plan(data, fingerprint, task, facts=args.fact, assigned=args.require, policy=args.policy,
                       paths=args.path, report=report, signal=signal, limit=args.limit)
+        if args.proofs:
+            import sys
+            original = sys.path[:]
+            try:
+                # Check the optional reader and its inputs as data before importing it.
+                assets = CAPS["installed"]("engineering-mode", ROOT)
+                changed = assets["missing"] + assets["changed"]
+                if changed or assets["actual_sha256"] != assets["closure_sha256"]:
+                    raise ValueError(changed[0] if changed else "controller resources")
+                sys.path.insert(0, str(HERE))
+                from proof_explore import for_plan
+                result["proofs"] = for_plan(task, result)
+            except (ImportError, SyntaxError, OSError, ValueError, KeyError, TypeError, RecursionError) as exc:
+                result["proofs"] = dict(status="unavailable", reason=(
+                    f"{exc}: NYE-MAP-02 proof search unavailable. Restore the selected release "
+                    "and rerun route.py plan --proofs."))
+            finally:
+                sys.path[:] = original
         if args.store or args.goal or args.expect_policy:
             if not args.store or not args.expect_policy or not args.goal or len(set(args.goal)) != len(args.goal):
                 raise ValueError("use --store, --expect-policy and distinct --goal names from the controller")
