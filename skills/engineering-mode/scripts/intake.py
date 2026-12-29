@@ -10,7 +10,7 @@ from engine_removal import closure
 from gate_arguments import GateParser
 from intake_records import Index, SCHEMA, SCOPE, check, names
 import lean_environment
-from proof_catalog import Library
+from proof_catalog import Library, references
 from proof_explore import optional_index
 import proof_shapes
 
@@ -48,13 +48,19 @@ def question(index, q):
 
 def terms(lib, index):
     """Keep profiles separate even if a name or a term occurs twice."""
+    linked = defaultdict(set)
+    for q, row in index.questions.items():
+        for label in row["links"]:
+            for ref in references(lib.entries[label]):
+                linked[ref["theorem"]].add(q)
     _, native, _ = proof_shapes.load_projection(lib)
     for name, row in native.items():
-        yield "core", name, row
+        yield "core", name, row, sorted(linked[name])
     for name, row in optional_index(lib).items():
-        yield "optional", name, row["signature"]
+        yield "optional", name, row["signature"], sorted(set(row["questions"]) & index.questions.keys())
+    extra = associations(index)
     for name, row in index.terms.items():
-        yield "client" if name in index.exports else "source", name, row
+        yield "client" if name in index.exports else "source", name, row, sorted(extra[name])
 
 
 def associations(index):
@@ -68,16 +74,16 @@ def associations(index):
 
 
 def signature(lib, index, which, profile):
-    selected = [(p, sig) for p, n, sig in terms(lib, index)
+    selected = [(p, sig, ids) for p, n, sig, ids in terms(lib, index)
                 if which == n and (profile is None or profile == p)]
     check(len(selected) == 1, which, "Choose a unique qualified declaration and its --profile from find.")
-    p, sig = selected[0]
-    output = dict(profile=p, signature=sig)
+    p, sig, ids = selected[0]
+    output = dict(profile=p, signature=sig, related=ids)
     if p == "client":
         output.update(module=index.origins[which], contract=index.exports[which],
                       references=index.edges[which], value_references=index.proofs[which])
     if p == "source":
-        output.update(leads=[source(index, q) for q in sorted(associations(index)[which])])
+        output.update(leads=[source(index, q) for q in ids])
     return output
 
 
@@ -95,15 +101,14 @@ def page(index, query, args, rows):
 def find(lib, index, args):
     from proof_explore import query_shape
     shape = query_shape(args.conclusion, args.binder, args.symbol)
-    linked, hits = associations(index), []
-    for profile, n, row in terms(lib, index):
+    hits = []
+    for profile, n, row, ids in terms(lib, index):
         if args.profile and profile != args.profile:
             continue
         if args.name and args.name.casefold() not in n.casefold():
             continue
         if not proof_shapes.matches(row, **shape):
             continue
-        ids = sorted(linked[n]) if profile in ("source", "client") else []
         if args.structure and not any(args.structure in index.questions[q]["structures"] for q in ids):
             continue
         hits.append(dict(profile=profile, name=n, conclusion=proof_shapes.head(row["term"]),

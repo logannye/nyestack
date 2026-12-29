@@ -24,14 +24,14 @@ def diagonalRep (ι : Type*) [Fintype ι] [DecidableEq ι] :
       map_star' := fun z => (Matrix.diagonal_conjTranspose z).symm }
   (Matrix.toEuclideanCLM (n := ι) (𝕜 := ℂ)).toStarAlgHom.comp diag
 
-variable {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- The finite spectral formula for any real function, with no distinctness or
 invertibility condition on the diagonal entries. -/
 theorem spectral_calculus (p : ι → ℝ) (g : ℝ → ℝ) :
     HansenPedersen.cfcR g (op p).toContinuousLinearMap =
       (op (fun i => g (p i))).toContinuousLinearMap := by
-  letI : ContinuousFunctionalCalculus ℝ (ι → ℂ) IsSelfAdjoint :=
+  let : ContinuousFunctionalCalculus ℝ (ι → ℂ) IsSelfAdjoint :=
     (IsSelfAdjoint.instIsometricContinuousFunctionalCalculus
       (A := ι → ℂ)).toContinuousFunctionalCalculus
   let φ := diagonalRep ι
@@ -83,6 +83,8 @@ def cfcDivergence (A B : HansenPedersen.L H) : ℝ≥0∞ :=
   then ENNReal.ofReal (cfcTrace A B) else ∞
 
 end Operators
+
+variable [Nonempty ι]
 
 theorem cfcTrace_op (p q : ι → ℝ) :
     cfcTrace (op p).toContinuousLinearMap (op q).toContinuousLinearMap = traceLog p q := by

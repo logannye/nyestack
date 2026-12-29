@@ -41,4 +41,31 @@ theorem noFixedComplement : ¬ ∃ p : Unit → Prop, (fun x => ¬p x) = p := by
   exact h (e.mp h)
 
 end NyeStack.Intake
+
+namespace NyeStack.Intake
+open InvariantTransfer EventCover
+
+/-- An edge from a different representative cannot be taken from the initial state. -/
+theorem spuriousEndpoint :
+    let p := fun s : Bool × Bool => s = (false, false)
+    let e := fun s : Bool × Bool => fun _ : Unit => fun t : Bool × Bool =>
+      s = (false, true) ∧ t = (true, false)
+    let q := fun s : Bool × Bool => s.1
+    reachable (system (imageEdge q e) (image q p)) true ∧
+    ¬ ∃ x, reachable (system e p) x ∧ q x = true := by
+  intro p e q
+  constructor
+  · refine nextReached _ false true (startReached _ false ?_) ?_
+    · exact ⟨(false, false), rfl, rfl⟩
+    · exact ⟨(), (false, true), (true, false), rfl, ⟨rfl, rfl⟩, rfl⟩
+  · rintro ⟨x, hx, hq⟩
+    have stable : FixedPoints.Sub (FixedPoints.step p (system e p).move p) p := by
+      rintro _ (hy | ⟨_, hz, _, h, _⟩)
+      · exact hy
+      · have bad : (false, false) = (false, true) := Eq.trans (Eq.symm hz) h
+        exact False.elim (Bool.false_ne_true (congrArg Prod.snd bad))
+    have hx' : x = (false, false) := FixedPoints.induct _ p stable x hx
+    exact Bool.false_ne_true ((congrArg q hx').symm.trans hq)
+
+end NyeStack.Intake
 ```

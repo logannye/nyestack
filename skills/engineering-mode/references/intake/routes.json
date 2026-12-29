@@ -67,8 +67,8 @@
       "IntakeTarget.marginalsInsufficient",
       "NyeStack.Intake.ReusedSeed.failedBound"
     ],
-    "claim": "Independent trials of a randomized decision with the stated success margin amplify by majority.",
-    "limit": "Ties count as failures. No guarantee for adaptive sampling, repeated seeds or an unrelated algorithm cost.",
+    "claim": "For n > 0 independent trials with common success probability at least 3/4, majority failure has probability at most exp(−n/8).",
+    "limit": "Ties count as failures. The bound does not imply strict improvement for each extra trial. Repeated seeds can invalidate it.",
     "proofs": {
       "NyeStack.Intake.threeQuarterMajority": {
         "excludes": [],
@@ -265,7 +265,7 @@
       "NyeStack.Intake.wrongRule",
       "NyeStack.Intake.Diagonal.disjoint_infinite"
     ],
-    "claim": "A prediction error on an arbitrary finite observation bounds the diagonal operator divergence of its joint and product laws from below.",
+    "claim": "For binary labels and finite observations, diagonal joint versus product divergence is at least max(0, h(P[label = 1]) − h(P[error])) in nats.",
     "limit": "The binary labels and their observations are classical. No discrimination guarantee for general quantum measurements.",
     "proofs": {
       "NyeStack.Intake.Diagonal.decisionLimit": {
@@ -460,7 +460,7 @@
     "challenges": [
       "IntakeTarget.noPositionDecoder"
     ],
-    "claim": "An equivariant action preserves full labeled trace sets after orbit reduction.",
+    "claim": "An equivariant action preserves finite labeled trace sets after orbit reduction.",
     "limit": "The observation must ignore representative identity. No unweighted counting formula or liveness result follows.",
     "proofs": {
       "IntakeTarget.symmetry": {
@@ -502,6 +502,7 @@
   },
   "projection": {
     "challenges": [
+      "NyeStack.Intake.spuriousEndpoint",
       "NyeStack.Intake.EventCover.missingLift",
       "NyeStack.Intake.EventCover.spuriousWord"
     ],
@@ -582,7 +583,7 @@
     "challenges": [
       "NyeStack.Intake.LinearCertificate.zeroScale"
     ],
-    "claim": "A scaled nonnegative price list may use a row twice. Its exact integer bound applies to every feasible real point.",
+    "claim": "Two copies of an integer constraint with scale four certify the exact rational bound x ≤ 1/2 for every feasible real point.",
     "limit": "Check multiplicity and positive scale. A zero scale erases the required inequality.",
     "proofs": {
       "IntakeTarget.duplicateRow": {
@@ -602,7 +603,7 @@
     "challenges": [
       "NyeStack.Intake.wrongRule"
     ],
-    "claim": "A binary decision on a joint law has the stated lower bound on KL divergence from the product of its marginals.",
+    "claim": "For the two bits, KL divergence from the product of marginals is at least max(0, h(P[first = 1]) − h(P[disagreement])) in nats.",
     "limit": "Finite binary signals with the second projection as decision. Error probability uses the original joint law.",
     "proofs": {
       "IntakeTarget.jointLaw": {
