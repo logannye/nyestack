@@ -79,7 +79,7 @@ theorem solveLinear (b : S → ℝ) (M : S → S → ℝ) {k : ℝ≥0}
     ∃ z, CertifiedLimit (linearStep b M) k z := by
   apply certifyLimit
   refine ⟨hk, LipschitzWith.of_dist_le_mul (fun x y => ?_)⟩
-  refine (dist_pi_le_iff (mul_nonneg k.val_nonneg dist_nonneg)).2 (fun s => ?_)
+  refine (dist_pi_le_iff (mul_nonneg k.coe_nonneg dist_nonneg)).2 (fun s => ?_)
   exact (affineRowDist (b s) (M s) x y).trans (mul_le_mul_of_nonneg_right (rows s) dist_nonneg)
 
 variable {A : Type*} [Fintype A] [Nonempty A]
@@ -104,15 +104,15 @@ theorem bellmanContracting (r : S → A → ℝ) (p : S → A → S → ℝ)
     (hp : ∀ s a t, 0 ≤ p s a t) (mass : ∀ s a, ∑ t, p s a t = 1)
     {γ : ℝ≥0} (hγ : γ < 1) : ContractingWith γ (bellman r p γ) := by
   refine ⟨hγ, LipschitzWith.of_dist_le_mul (fun x y => ?_)⟩
-  refine (dist_pi_le_iff (mul_nonneg γ.val_nonneg dist_nonneg)).2 (fun s => ?_)
+  refine (dist_pi_le_iff (mul_nonneg γ.coe_nonneg dist_nonneg)).2 (fun s => ?_)
   unfold bellman
   refine maxDistLe _ _ fun a => ?_
   have hrow : ∑ t, |p s a t| = 1 :=
     (Finset.sum_congr rfl (fun t _ => abs_of_nonneg (hp s a t))).trans (mass s a)
   have h := affineRowDist 0 (p s a) x y
   simp only [hrow, one_mul, zero_add, Real.dist_eq] at h
-  rw [Real.dist_eq, add_sub_add_left_eq_sub, ← mul_sub, abs_mul, abs_of_nonneg γ.val_nonneg]
-  exact mul_le_mul_of_nonneg_left h γ.val_nonneg
+  rw [Real.dist_eq, add_sub_add_left_eq_sub, ← mul_sub, abs_mul, abs_of_nonneg γ.coe_nonneg]
+  exact mul_le_mul_of_nonneg_left h γ.coe_nonneg
 
 /-- Discounted value iteration converges from every initial vector. -/
 theorem solveBellman (r : S → A → ℝ) (p : S → A → S → ℝ)

@@ -1,4 +1,16 @@
 {
+  "IntakeConcentration": {
+    "imports": [
+      "Mathlib.Probability.Moments.SubGaussian"
+    ],
+    "sha256": "8d14003d845005acc07426c558d975505c6407f08df77ecfdae74b8844e3da5b"
+  },
+  "IntakeConcentrationUse": {
+    "imports": [
+      "IntakeReusedSeed"
+    ],
+    "sha256": "d81a5568cd832b24a7ded5190f356c783d5462fa8008948fe9105e20dd70f130"
+  },
   "IntakeDynamics": {
     "imports": [
       "Contraction",
@@ -11,7 +23,7 @@
       "Mathlib.Data.Fintype.BigOperators",
       "Mathlib.Tactic.NormNum"
     ],
-    "sha256": "6811712d34751cf1068dcc7d70fd8414cff19e4d1f8c4c50a8d15112d8abaac9"
+    "sha256": "c550280479caa6f2c4d43bee8e8514c67591cf84cabe78c11cd888bb622bb9c0"
   },
   "IntakeEntropy": {
     "imports": [
@@ -23,7 +35,7 @@
       "Mathlib.Tactic.Ring",
       "PFR.ForMathlib.Entropy.Basic"
     ],
-    "sha256": "f4623b4e1cbbb8c5a7a35906c646f9d6b6e66a94e0c806d90b69e84426c6edeb"
+    "sha256": "c0331fafb41f2ea64dde12912dd86b8e596d8540c1ae0b3f6282f237c8ab66bd"
   },
   "IntakeFano": {
     "imports": [
@@ -31,7 +43,22 @@
       "Mathlib.Analysis.SpecialFunctions.BinaryEntropy",
       "Mathlib.Data.Set.Finite.Lemmas"
     ],
-    "sha256": "17c05e07c1acf43417e43340330811b77feeed867fce2b73858f72a7779a7d01"
+    "sha256": "6d441367b22de282609f392d23163d771cb408698ac86629758d606fce324a0e"
+  },
+  "IntakeFoundations": {
+    "imports": [
+      "Observation",
+      "Mathlib.Algebra.Homology.HomologySequenceLemmas",
+      "Mathlib.AlgebraicGeometry.Scheme",
+      "Mathlib.CategoryTheory.Types.Basic"
+    ],
+    "sha256": "3a74357adec9ce6f5024cdbb5fa6124763eb5613d70e7c26d565f567632797c6"
+  },
+  "IntakeInformationUse": {
+    "imports": [
+      "IntakeFano"
+    ],
+    "sha256": "6a30fd335f7f64c4799eaaf7b53c6f56b7b59b807e0ea03b9ac08f7c129d709c"
   },
   "IntakeInterval": {
     "imports": [
@@ -40,6 +67,32 @@
       "Mathlib.Tactic.Linarith"
     ],
     "sha256": "08f6f429ab2e3680f7def6a6eb5986cce24c71aa760d188771a821adbe13140a"
+  },
+  "IntakeQuantum": {
+    "imports": [
+      "Quantum.QuantumMechanics.QuantumState",
+      "Mathlib.Analysis.InnerProductSpace.Positive",
+      "Mathlib.Basic.Complex.BigOperators",
+      "Mathlib.InformationTheory.KullbackLeibler.DataProcessing",
+      "Mathlib.LinearAlgebra.Matrix.PosDef",
+      "Mathlib.LinearAlgebra.Trace",
+      "Mathlib.MeasureTheory.Integral.Bochner.SumMeasure",
+      "Mathlib.MeasureTheory.MeasurableSpace.Instances"
+    ],
+    "sha256": "d103cf7189a96761cd553e544d9fa34933b3526ef903a226954bc2a70799549e"
+  },
+  "IntakeReusedSeed": {
+    "imports": [
+      "IntakeConcentration",
+      "Mathlib.Probability.Distributions.Bernoulli"
+    ],
+    "sha256": "d2ef1555c28658a552203ebc21ba9c64a0499d768208f8afb02825a90f37c138"
+  },
+  "IntakeSafetyUse": {
+    "imports": [
+      "IntakeTraces"
+    ],
+    "sha256": "8fdc67d1442ab0b08f022d8a2fb07577fc04b56db3560901227c66811f70dfde"
   },
   "IntakeSymmetry": {
     "imports": [
@@ -54,6 +107,6 @@
       "Cslib.Foundations.Semantics.LTS.TraceEq",
       "Mathlib.GroupTheory.GroupAction.Defs"
     ],
-    "sha256": "f7812fcabe87e572ff8ac4e12d8720313974ccd4442ecac6e072620130d50131"
+    "sha256": "d034f540412d7cd799cbe94a8f84898a8be707a25c7a415d6a290a6e0b5ccdd6"
   }
 }

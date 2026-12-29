@@ -30,11 +30,11 @@ theorem residualInformation [Countable S] [Countable T] [Countable U]
     (code : T → S → U) (recover : ∀ t, Function.Injective (code t)) :
     ENNReal.ofReal (entropy X μ - entropy (fun w => code (Y w) (X w)) μ) ≤
       jointInformation (μ.map fun w => (X w, Y w)) := by
-  haveI : Nonempty S := Nonempty.map X μ.nonempty_of_neZero
-  haveI : Nonempty T := Nonempty.map Y μ.nonempty_of_neZero
+  have : Nonempty S := Nonempty.map X μ.nonempty_of_neZero
+  have : Nonempty T := Nonempty.map Y μ.nonempty_of_neZero
   have hc : Measurable (fun w => code (Y w) (X w)) :=
     (measurable_of_countable (Function.uncurry code)).comp (hY.prodMk hX)
-  haveI : FiniteRange (fun w => code (Y w) (X w)) := by
+  have : FiniteRange (fun w => code (Y w) (X w)) := by
     change FiniteRange (Function.uncurry code ∘ fun w => (Y w, X w))
     infer_instance
   rw [(conditioning μ hX hY).2]

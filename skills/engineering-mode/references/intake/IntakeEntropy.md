@@ -141,8 +141,8 @@ private theorem atomLogRatio (ρ : Measure (α × β)) [IsProbabilityMeasure ρ]
 /-- No full-support assumption. The equality holds on the support of a discrete probability law. -/
 theorem jointInformation_toReal (ρ : Measure (α × β)) [IsProbabilityMeasure ρ]
     [FiniteSupport ρ] : (jointInformation ρ).toReal = measureMutualInfo ρ := by
-  haveI hf : FiniteSupport ρ.fst := finiteSupport_of_comp measurable_fst
-  haveI hs : FiniteSupport ρ.snd := finiteSupport_of_comp measurable_snd
+  have hf : FiniteSupport ρ.fst := finiteSupport_of_comp measurable_fst
+  have hs : FiniteSupport ρ.snd := finiteSupport_of_comp measurable_snd
   have left : ∫ x, Real.log (ρ.fst.real {x}) ∂ρ.fst =
       ∫ z, Real.log (ρ.fst.real {z.1}) ∂ρ :=
     integral_map measurable_fst.aemeasurable

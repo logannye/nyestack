@@ -173,9 +173,9 @@ def target (words : List Nat) (a : Call) (next : List Nat) :=
   next = words ∧ behavior a.1 words = some a.2
 
 theorem compileCover : EventCover compile source target where
-  push t a s h :=
+  push t a _ h :=
     ⟨congrArg compile h.1,(iffTrace a.1 t a.2.1 a.2.2).mpr h.2⟩
-  lift t a words h :=
+  lift t a _ h :=
     ⟨t,⟨rfl,(iffTrace a.1 t a.2.1 a.2.2).mp h.2⟩,h.1.symm⟩
 
 /-- All finite sequences of successful calls, including varying inputs. -/
