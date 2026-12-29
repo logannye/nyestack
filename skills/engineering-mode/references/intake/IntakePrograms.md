@@ -36,7 +36,7 @@ theorem signalEncoding (v : Nat → Bool) (target : Bool) :
 def signalWitness : Array LRAT.IntAction := #[.addEmpty 4 #[3, 2, 1]]
 
 theorem signalChecked : LRAT.check signalWitness (signalCNF false) = true := by
-  decide +kernel
+  decide_cbv
 
 theorem signalPreserved (seen saved : Bool) (on : seen = true)
     (link : seen = false ∨ saved = true) : saved = true := by
@@ -50,7 +50,7 @@ theorem signalPreserved (seen saved : Bool) (on : seen = true)
 /-- Dropping the conflicting clause from the hints leaves the proof unfinished. -/
 theorem incompleteSignalProof :
     LRAT.check #[.addEmpty 4 #[3, 2]] (signalCNF false) = false := by
-  decide +kernel
+  decide_cbv
 
 /-- Reversing the goal polarity admits the all-true assignment. No certificate can
 pass for this mutated target, even with a different list of hints. -/
@@ -67,7 +67,8 @@ variable {σ α β : Type}
 
 /-- Ordinary predicates over one state and the returned value. -/
 def stateTriple (x : StateM σ α) (P : σ → Prop) (R : α → σ → Prop) : Prop :=
-  Triple x (fun s => ULift.up (P s)) (fun a s => ULift.up (R a s), PUnit.unit)
+  Triple (ps := .arg σ .pure) x (fun s => ULift.up (P s))
+    (fun a s => ULift.up (R a s), PUnit.unit)
 
 /-- The contract refers to the actual result and final state of the Lean program. -/
 theorem stateTripleRun (x : StateM σ α) (P : σ → Prop) (R : α → σ → Prop) :
@@ -78,7 +79,9 @@ theorem stateBind (x : StateM σ α) (next : α → StateM σ β)
     {P : σ → Prop} {Q : α → σ → Prop} {R : β → σ → Prop}
     (first : stateTriple x P Q) (second : ∀ a, stateTriple (next a) (Q a) R) :
     stateTriple (x >>= next) P R :=
-  Std.Do.Triple.bind (Q := fun a s => ULift.up (Q a s)) x next first second
+  Std.Do.Triple.bind (m := StateM σ) (ps := .arg σ .pure)
+    (P := fun s => ULift.up (P s)) (Q := fun a s => ULift.up (Q a s))
+    (R := (fun b s => ULift.up (R b s), PUnit.unit)) x next first second
 
 /-- The intermediate relation is carried on the state actually returned by stage one.
 Only the Boolean observations are projected into the certificate. -/

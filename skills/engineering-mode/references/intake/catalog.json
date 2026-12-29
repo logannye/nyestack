@@ -31,15 +31,15 @@
   ],
   "C02": [
     "Mathlib.Computability.NFA",
-    "toDFA",
-    310,
+    "toDFA_correct",
+    316,
     "4485f79fcd6bd665a13e74209818903c8365f17955c9f8ef50b5f7ab721ec27a"
   ],
   "C03": [
-    "Mathlib.Computability.PartrecCode",
-    "eval",
-    458,
-    "f67f40e559f0e39aa76b7aa3b4c6e1addd22d962d0022e3ab7d93fbf6c135381"
+    "Mathlib.Computability.Halting",
+    "rice",
+    32,
+    "100c2cbacceffc9dbadeda2574ec7b243cadd35b15d58092a1f56fb10863d4bb"
   ],
   "C04": [
     "Mathlib.Computability.TuringMachine.Config",
@@ -55,8 +55,8 @@
   ],
   "C06": [
     "Mathlib.Combinatorics.SimpleGraph.DegreeSum",
-    "sum_degrees_eq_twice_card_edges",
-    104,
+    "even_card_odd_degree_vertices",
+    130,
     "ee5d84863bc211dd933e32fb79153693775b8e623dd3c6aed0ee6b6b2cd436bb"
   ],
   "C07": [
@@ -450,10 +450,10 @@
     "c815f1728cac363d48282095998f354c8275572ddacbe8e581169151409980dc"
   ],
   "M03": [
-    "Mathlib.Data.Set.Card",
-    "ncard_powerset",
-    748,
-    "46e0951bec7892c6dd4bbcfa9c7ef28b181a412a534281f41fb7e404bcb5f4f9"
+    "Mathlib.Logic.Function.Basic",
+    "cantor_surjective",
+    376,
+    "83d7c0b3063579082ce8a6ef0f60ebaaa43b0bbbf7530ea5aa3cb69c95ed0ebe"
   ],
   "M04": [
     "Mathlib.ModelTheory.Semantics",
@@ -468,10 +468,10 @@
     "c815f1728cac363d48282095998f354c8275572ddacbe8e581169151409980dc"
   ],
   "M06": [
-    "Mathlib.Computability.PartrecCode",
-    "eval",
-    458,
-    "f67f40e559f0e39aa76b7aa3b4c6e1addd22d962d0022e3ab7d93fbf6c135381"
+    "Mathlib.Computability.Halting",
+    "halting_problem",
+    64,
+    "100c2cbacceffc9dbadeda2574ec7b243cadd35b15d58092a1f56fb10863d4bb"
   ],
   "M07": [
     "Mathlib.ModelTheory.Semantics",
@@ -589,8 +589,8 @@
   ],
   "M26": [
     "Mathlib.NumberTheory.ModularForms.Basic",
-    "ModularForm",
-    80,
+    "mul",
+    319,
     "91efa4fa3d5dda5fc97c4b410b5fe6b10a0d5e6cf06687ad217149cf940c7a26"
   ],
   "M27": [
@@ -607,8 +607,8 @@
   ],
   "M29": [
     "Mathlib.Combinatorics.SimpleGraph.Acyclic",
-    "IsTree",
-    59,
+    "IsTree.card_edgeFinset",
+    295,
     "4769762d5e7fbbb9068f2baa7d89673cb59a1ed5d1629db6f2e7b047de2cee5e"
   ],
   "M30": [
@@ -619,8 +619,8 @@
   ],
   "M31": [
     "Mathlib.Combinatorics.Configuration",
-    "lineCount",
-    173,
+    "card_points",
+    441,
     "e938411639ec60686726104cb9c096ba9d5f7f1b0acc6cce06c6905480248e5a"
   ],
   "M32": [
@@ -631,14 +631,14 @@
   ],
   "M33": [
     "Mathlib.Combinatorics.Matroid.Basic",
-    "IsBase.exchange",
-    395,
+    "IsBase.ncard_eq_ncard_of_isBase",
+    431,
     "77ae0afb880bb9f1d9363da5802abaaf28d81c13ffda9240665fb4e4ddd1d4de"
   ],
   "M34": [
     "Mathlib.GroupTheory.GroupAction.Quotient",
-    "card_orbit_mul_card_stabilizer_eq_card_group",
-    188,
+    "sum_card_fixedBy_eq_card_orbits_mul_card_group",
+    271,
     "e7d5aeaab60c363b43f16781301200092fa1bfbfa7c9545531421b335ec2303d"
   ],
   "M35": [
@@ -661,8 +661,8 @@
   ],
   "M38": [
     "Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita",
-    "isCovariantDerivativeOn_leviCivitaAux",
-    339,
+    "isLeviCivitaConnection_leviCivitaConnection",
+    411,
     "3241c5f294c84613e81929971e290ce0bdb3fe2599da5e5b08ef7198b9a8ab74"
   ],
   "M39": [
@@ -726,10 +726,10 @@
     "71358cbb7d5afd17dfe3f5b15319b190070b38848b6d01b8ab5322c339540d16"
   ],
   "M49": [
-    "Mathlib.Analysis.Complex.CauchyIntegral",
-    "DiffContOnCl.circleIntegral_eq_zero",
-    477,
-    "b63fb587cb6e4ef0321bb42997a1c936a36859b40d8265bbc887482821aa7cc3"
+    "Mathlib.Analysis.Complex.Liouville",
+    "exists_const_forall_eq_of_bounded",
+    128,
+    "8db6b3b80340460ef7eadde42ce64c1bde518a324a8af4ccc1cb0531d46b77a2"
   ],
   "M50": [
     "Mathlib.Analysis.Fourier.AddCircle",
@@ -859,8 +859,8 @@
   ],
   "M71": [
     "Mathlib.Data.List.Sort",
-    "mergeSort_eq_self",
-    347,
+    "pairwise_mergeSort'",
+    339,
     "a57d3a6f408a7040c2ec56bc83798c57abee851a3a7f4f74c7d9f7a1897eb144"
   ],
   "M72": [
@@ -918,10 +918,10 @@
     "5b7e9f91ad7707220a7b229f1a4a51e48d0170f0823ff1a9099b6317d0c83050"
   ],
   "M81": [
-    "Mathlib.Analysis.Convex.Function",
-    "ConvexOn",
+    "Mathlib.Analysis.Convex.Extrema",
+    "IsMinOn.of_isLocalMinOn_of_convexOn",
     58,
-    "5e8849c2d2ee818b97e0c63633daa169201bcfe9b1860d2f680668d0f6f3f22f"
+    "2847df6fe3cfa8fcab30f21ac11e67447301fcb2d0f423e2445316a625d068d0"
   ],
   "M82": [
     "Mathlib.Combinatorics.SimpleGraph.Metric",

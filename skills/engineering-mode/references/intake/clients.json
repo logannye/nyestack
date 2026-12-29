@@ -1,9 +1,24 @@
 {
+  "IntakeBridge": {
+    "imports": [
+      "IntakeFano",
+      "IntakeQuantum"
+    ],
+    "sha256": "f54d47409912218fc3deb8a4af4107087cce3debd081ae8c62c9a19e4bf0293a"
+  },
+  "IntakeCircuits": {
+    "imports": [
+      "Cslib.Computability.Circuit.Shannon",
+      "Cslib.Computability.Circuit.Full",
+      "Cslib.Computability.Circuit.Boolean.Lupanov"
+    ],
+    "sha256": "7825feafdf53aed1862680e217f01f5ced4f27a72186d8495162c47e76f02cb1"
+  },
   "IntakeConcentration": {
     "imports": [
       "Mathlib.Probability.Moments.SubGaussian"
     ],
-    "sha256": "8d14003d845005acc07426c558d975505c6407f08df77ecfdae74b8844e3da5b"
+    "sha256": "aca493e21da3a49dd6b897cc5283a7db4891e797245a2c661878e6c8cf002c60"
   },
   "IntakeConcentrationUse": {
     "imports": [
@@ -22,6 +37,12 @@
       "Mathlib.Tactic.NormNum"
     ],
     "sha256": "64d533c2588a65a221fe594e502a7e47e28f466a8b9387e3a99d8c50dbce264a"
+  },
+  "IntakeConvexUse": {
+    "imports": [
+      "IntakeTriangle"
+    ],
+    "sha256": "183c070d2574ed14bb16c2f7aaa0b7edddbf56990ea82e09e0c4885efca383f4"
   },
   "IntakeDynamics": {
     "imports": [
@@ -70,7 +91,7 @@
     "imports": [
       "IntakeFano"
     ],
-    "sha256": "6a30fd335f7f64c4799eaaf7b53c6f56b7b59b807e0ea03b9ac08f7c129d709c"
+    "sha256": "f85fcbf059fdebc81b64113fa2622ab7106d8a560108b84a06f9acd5ffa18961"
   },
   "IntakeInterval": {
     "imports": [
@@ -85,7 +106,7 @@
       "Std.Do.Triple.Basic",
       "Std.Tactic.BVDecide.LRAT.Checker"
     ],
-    "sha256": "0ac930c8f7f3a314a1a56831cdf846f796ba64917fa6bf94dd4667814cc0c434"
+    "sha256": "38bffe6c66856908a8bbf6c8493c72d8a99bf45f7e8ea43739e5ff9bbf3941b3"
   },
   "IntakeQuantum": {
     "imports": [
@@ -98,7 +119,7 @@
       "Mathlib.MeasureTheory.Integral.Bochner.SumMeasure",
       "Mathlib.MeasureTheory.MeasurableSpace.Instances"
     ],
-    "sha256": "f6665bf2501f9fced60354207342a168e01f2c50c7edf4ed4db3f13e7028e0e6"
+    "sha256": "5430c0abf4582742d70068f2ba4d5dd3402748ee2037355e3aacfedb26c4ba04"
   },
   "IntakeQuantumUse": {
     "imports": [
@@ -133,5 +154,22 @@
       "Mathlib.GroupTheory.GroupAction.Defs"
     ],
     "sha256": "d034f540412d7cd799cbe94a8f84898a8be707a25c7a415d6a290a6e0b5ccdd6"
+  },
+  "IntakeTrajectory": {
+    "imports": [
+      "IntakeInterval",
+      "Mathlib.Analysis.ODE.Gronwall",
+      "Mathlib.Tactic.Ring"
+    ],
+    "sha256": "d2e249cd86201e03a18e01a7749e9b958e1f710def66a6c7224116d4bbf66b93"
+  },
+  "IntakeTriangle": {
+    "imports": [
+      "IntakeConvex",
+      "CyclePacking",
+      "Mathlib.Algebra.BigOperators.Fin",
+      "Mathlib.Tactic.FinCases"
+    ],
+    "sha256": "29e44c4b8afd4677971b5e743293563729ea2ecd56fe7cf27f8aac943f8f2084"
   }
 }

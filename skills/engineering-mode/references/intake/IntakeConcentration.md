@@ -30,7 +30,7 @@ theorem finiteSubgaussian [Fintype H] (μ : Measure Ω) [IsProbabilityMeasure μ
   let bad : H → Set Ω := fun h => {ω | t h ≤ ∑ i, X h i ω}
   calc
     _ ≤ μ.real (⋃ h, bad h) := by
-      apply measureReal_mono
+      refine measureReal_mono ?_ (measure_ne_top μ _)
       rintro ω ⟨h, hw⟩
       exact Set.mem_iUnion.mpr ⟨h, hw⟩
     _ ≤ ∑ h, μ.real (bad h) := measureReal_iUnion_fintype_le bad
@@ -79,7 +79,6 @@ theorem finiteGeneralization [Fintype H] (μ : Measure Ω) [IsProbabilityMeasure
       coe_nnNorm, Real.norm_eq_abs, abs_of_pos hw]
     congr 2
     field_simp
-    <;> ring
 
 /-- A learner can select after observing the sample and additional randomness.
 For an arbitrary selector the estimate is on outer measure. -/

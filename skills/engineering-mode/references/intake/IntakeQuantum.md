@@ -77,13 +77,13 @@ theorem ker_le_iff (p q : ι → ℝ) :
       change (q j : ℂ) * (if j = i then (1 : ℂ) else 0) = 0
       by_cases hj : j = i
       · rw [hj, hi, Complex.ofReal_zero, zero_mul]
-      · rw [if_neg hj, mul_zero]
+      · rw [ite_eq_right hj, mul_zero]
     have hy : op p x = 0 := LinearMap.mem_ker.mp (h (LinearMap.mem_ker.mpr hx))
     have e := congrArg (fun z : EuclideanSpace ℂ ι => z i) hy
     change op p x i = 0 at e
     have hxi : x i = 1 := by
       change (if i = i then (1 : ℂ) else 0) = 1
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
     rw [component, hxi, mul_one] at e
     exact Complex.ofReal_eq_zero.mp e
   · intro h x hx
@@ -114,7 +114,7 @@ theorem traceLog_eq_sum (p q : ι → ℝ) :
     intro x
     apply PiLp.ext
     intro i
-    simp only [Module.End.mul_apply, component, LinearMap.sub_apply, PiLp.sub_apply,
+    simp only [mul_apply_eq_comp, component, LinearMap.sub_apply, PiLp.sub_apply,
       Complex.ofReal_mul, Complex.ofReal_sub, mul_assoc, sub_mul]
   rw [traceLog, product, trace_op, Complex.ofReal_re]
 
@@ -155,7 +155,7 @@ variable [DecidableEq ι]
 
 theorem density : QuantumState.IsDensity (op (atoms μ)) := by
   apply isDensity _ (fun _ => measureReal_nonneg)
-  simp only [atoms, sum_measureReal_singleton, Finset.coe_univ, probReal_univ]
+  simp only [sum_measureReal_singleton, Finset.coe_univ, probReal_univ]
 
 theorem support_iff :
     LinearMap.ker (op (atoms ν)) ≤ LinearMap.ker (op (atoms μ)) ↔ μ ≪ ν :=
@@ -188,10 +188,10 @@ theorem traceLog_nonneg (h : μ ≪ ν) : 0 ≤ traceLog (atoms μ) (atoms ν) :
 theorem umegaki_eq_klDiv : umegaki (atoms μ) (atoms ν) = klDiv μ ν := by
   unfold umegaki
   by_cases h : μ ≪ ν
-  · rw [if_pos ((support_iff μ ν).mpr h), traceLog_eq_integral μ ν h,
+  · rw [ite_eq_left ((support_iff μ ν).mpr h), traceLog_eq_integral μ ν h,
       klDiv_of_ac_of_integrable h Integrable.of_finite, probReal_univ, probReal_univ,
       add_sub_cancel_right]
-  · rw [if_neg (fun e => h ((support_iff μ ν).mp e)), klDiv_of_not_ac h]
+  · rw [ite_eq_right (fun e => h ((support_iff μ ν).mp e)), klDiv_of_not_ac h]
 
 variable {ο : Type*} [MeasurableSpace ο] [Fintype ο] [DecidableEq ο]
   [MeasurableSingletonClass ο] (K : Kernel ι ο) [IsMarkovKernel K]
@@ -219,7 +219,7 @@ theorem disjoint_infinite :
   apply klDiv_of_not_ac
   intro h
   have hz : Measure.dirac false {true} = 0 :=
-    (Measure.dirac_eq_zero_iff_notMem (measurableSet_singleton true)).mpr (by simp)
+    (dirac_eq_zero_iff_notMem (a := false) (measurableSet_singleton true)).mpr (by simp)
   have he := h hz
   rw [Measure.dirac_apply_of_mem (Set.mem_singleton true)] at he
   exact one_ne_zero he

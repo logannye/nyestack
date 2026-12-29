@@ -13,7 +13,7 @@ import formal
 import intake_probe
 import lean_environment
 import proof_optional
-from engine_io import decode, encode, key, sha
+from engine_io import MIB, decode, encode, key, sha
 from gate_arguments import GateParser
 
 REF = HERE.parent / "references"
@@ -101,6 +101,25 @@ def client_sources(clients):
     return sources
 
 
+def compact(raw, name):
+    """Commit both complete fields independently before the 1 MiB declaration parser."""
+    require(len(raw) <= 64 * MIB, name, "Split the module into smaller independently checked units.")
+    header, _, body = raw.partition(b"\n")
+    records = [header]
+    proofs = {}
+    for line in body.splitlines():
+        row = decode(line, name)
+        references = row.pop("valueRefs")
+        require(type(references) is list and set(references) <= set(row["requires"]),
+                row["name"], "Reconcile references in the value with the complete dependency set.")
+        proofs[row["name"]] = sorted(references)
+        for k in ("signature", "body"):
+            require(type(row[k]) is str, name, "Use the existing observer's full elaborated expressions.")
+            row[k] = "sha256:" + sha(row[k].encode())
+        records.append(encode(row))
+    return b"\n".join(records) + b"\n", proofs
+
+
 def dependency_graph(files):
     return {k: [m for m in imports(v) if m in files] for k, v in files.items()}
 
@@ -127,7 +146,12 @@ def build(root, lean, dest, policy, clients, jobs=2):
         source.parent.mkdir(parents=True, exist_ok=True)
         source.write_bytes(data)
     observer = HERE.parents[2] / formal.OBSERVER
-    (dest / "Observe.lean").write_bytes(observer.read_bytes())
+    # Keep the original canonical expression printer and transitive axiom walk.
+    marker = '("signature", toJson'
+    template = observer.read_text()
+    require(template.count(marker) == 1, observer, "Reconcile the value projection with the reviewed observer.")
+    projection = '("valueRefs", toJson ((c.value? true).toList.flatMap fun v => v.getUsedConstantsAsSet.toList.map toString)),'
+    (dest / "Observe.lean").write_text(template.replace(marker, projection + marker))
     env = dict(LEAN_NUM_THREADS="1", HOME=str(dest), TMPDIR=str(dest), LANG="C.UTF-8",
                PATH=str(lean.parent) + os.pathsep + os.defpath, LEAN_PATH=os.pathsep.join([str(dest), *paths]))
 
@@ -148,10 +172,12 @@ def build(root, lean, dest, policy, clients, jobs=2):
         record = dict(sha256=sha(raw[name]), kernel=sha(actual))
         if name in clients:
             observation = command(lean, "-j1", "--run", "Observe.lean", name)
+            observation, proofs = compact(observation, name)
             direct, exports, edges = proof_optional.observation(name, observation)
             require(direct == imports(raw[name]), name, "Match actual imports to the reviewed header.")
-            record.update(exports=exports, edges=edges)
+            record.update(exports=exports, edges=edges, proofs=proofs)
             (dest / (name + ".jsonl")).write_bytes(observation)
+            (dest / (name + ".values.jsonl")).write_bytes(encode(proofs))
         return record
 
     graph = dependency_graph(raw)
@@ -174,6 +200,8 @@ def build(root, lean, dest, policy, clients, jobs=2):
                 pending.remove(name)
     indexed = intake_probe.observe(lean, math, catalog(), dest, command)
     print("Observed source declarations", len(indexed), flush=True)
+    if pending or errors:
+        controls(dest, lean, env, available=outcomes.keys())
     require(not pending and not errors, "modules",
             f"Repair failed sources {sorted(errors)} and blocked imports {sorted(pending)}.")
     reader = proof_optional.Reader(dest, lean)
@@ -190,12 +218,14 @@ def build(root, lean, dest, policy, clients, jobs=2):
             "scope": "Exact applications in this profile only. No independent permission or core admission."}
 
 
-def controls(dest, lean, env):
+def controls(dest, lean, env, *, available=None):
     challenges = decode((INTAKE / "rejections.json").read_bytes(), "rejections.json")
     results = {}
     for name, source in challenges.items():
         require(re.fullmatch(r"[A-Z][a-z]+", name) and type(source) is str, name,
                 "Use one named rejected strengthening.")
+        if available is not None and not set(imports(source.encode())) <= available:
+            continue
         path = dest / f"Reject{name}.lean"
         path.write_text(source)
         run = subprocess.run([lean, "-j1", path.name], cwd=dest, env=env, timeout=300,

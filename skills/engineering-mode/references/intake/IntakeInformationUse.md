@@ -10,7 +10,8 @@ open scoped ENNReal
 theorem IntakeTarget.jointLaw (μ : Measure (Bool × Bool)) [IsProbabilityMeasure μ] :
     ENNReal.ofReal (Real.binEntropy (μ.real {w | w.1 = true}) -
       Real.binEntropy (μ.real {w | w.1 ≠ w.2})) ≤ klDiv μ (μ.fst.prod μ.snd) := by
-  have h := binaryFano μ measurable_fst measurable_snd id
+  have h := binaryFano μ (X := (Prod.fst : Bool × Bool → Bool))
+    (Y := (Prod.snd : Bool × Bool → Bool)) measurable_fst measurable_snd id
   have e : (fun z : Bool × Bool => (z.1,z.2)) = id := rfl
   rw [e, Measure.map_id] at h
   exact h
@@ -19,7 +20,8 @@ theorem IntakeTarget.jointLaw (μ : Measure (Bool × Bool)) [IsProbabilityMeasur
 theorem IntakeTarget.flipSignal (μ : Measure (Bool × Bool)) [IsProbabilityMeasure μ] :
     jointInformation (μ.map fun w => (!w.1, w.2)) =
       jointInformation (μ.map fun w => (w.1, w.2)) := by
-  apply decodedInformation μ measurable_fst measurable_snd (fun _ => True)
+  apply decodedInformation μ (X := (Prod.fst : Bool × Bool → Bool))
+    (Y := (Prod.snd : Bool × Bool → Bool)) measurable_fst measurable_snd (fun _ => True)
     (fun _ => trivial) Bool.not Bool.not
   intro m x _ hx
   change (!x) = m at hx
