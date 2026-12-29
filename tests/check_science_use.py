@@ -7,6 +7,7 @@ application. The exercise confers no live authority or empirical fit.
 
 import argparse
 import json
+import os
 from pathlib import Path
 from runpy import run_path
 import subprocess
@@ -599,12 +600,16 @@ def main():
     parser.add_argument("--skills", type=Path, default=ROOT / "skills")
     args = parser.parse_args()
     skills, lean = args.skills.resolve(strict=True), args.lean.resolve(strict=True)
+    if os.pathsep in str(lean.parent):
+        parser.error(f"--lean: move the toolchain to a directory without {os.pathsep!r} and rerun.")
     FRAMES["startup"](skills)
     with TemporaryDirectory() as tmp:
         root = Path(tmp).resolve()
         build = root / "providers"
         build.mkdir()
         imports = compile_imports(build, lean)
+        # Handoff subprocesses discover both tools by name. Use the pair that checked the imports.
+        os.environ["PATH"] = str(lean.parent) + os.pathsep + os.environ.get("PATH", os.defpath)
         result = run(Project(root, skills, lean, endpoint=(ENDPOINT, TARGET)), imports)
     print(json.dumps(result, sort_keys=True))
 
