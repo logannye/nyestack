@@ -1,0 +1,477 @@
+{
+  "modules": {
+    "Cslib.Foundations.Lint.Basic": [
+      "nearcs",
+      "8ceb03eff8df7ab5134e579749839e0375ed900fbf97bcf04c40f2d486a60507",
+      [
+        "Batteries.Linter.Basic",
+        "Lean.Message"
+      ]
+    ],
+    "Cslib.Foundations.Relation.Defs": [
+      "nearcs",
+      "3420748fe08dc2170f6d623458680a6b480b545362c86015a7edd542685ff702",
+      [
+        "Cslib.Init",
+        "Mathlib.Tactic.Linter.Style"
+      ]
+    ],
+    "Cslib.Foundations.Semantics.LTS.Basic": [
+      "nearcs",
+      "5684b17b7881fabd67cfe1560ec9fc63863c3b2b8f8f4bec79f58ea95a7871cc",
+      [
+        "Cslib.Foundations.Relation.Defs",
+        "Mathlib.Data.Set.Finite.Basic"
+      ]
+    ],
+    "Cslib.Foundations.Semantics.LTS.HasTau": [
+      "nearcs",
+      "4520fe99cf7b5dd82619e12ab155d1bf77c2e1ed4234af1155e576fad547cd80",
+      [
+        "Cslib.Foundations.Semantics.LTS.Relation",
+        "Cslib.Foundations.Semantics.LTS.SetImage"
+      ]
+    ],
+    "Cslib.Foundations.Semantics.LTS.Relation": [
+      "nearcs",
+      "2f7be6b189d5d51614cfd88f569b07f22bad41cd974de4c72f8dce4dc9fabd16",
+      [
+        "Cslib.Foundations.Semantics.LTS.Basic"
+      ]
+    ],
+    "Cslib.Foundations.Semantics.LTS.SetImage": [
+      "nearcs",
+      "64cb1a79750bd0d816c80b138cdbfff82fc8dd93e8b7034e881c226327786aeb",
+      [
+        "Cslib.Foundations.Semantics.LTS.Basic",
+        "Mathlib.Order.SetNotation"
+      ]
+    ],
+    "Cslib.Foundations.Semantics.LTS.Simulation": [
+      "nearcs",
+      "6be4140bafdf93e75af93cecb4e06821de560ecdc2de23ffb7eb6a1e60b0e20b",
+      [
+        "Cslib.Foundations.Semantics.LTS.HasTau"
+      ]
+    ],
+    "Cslib.Foundations.Semantics.LTS.TraceEq": [
+      "nearcs",
+      "77f2073ecad87756bef11392fc0dc8a64c95534b61320c117408410b57347c50",
+      [
+        "Cslib.Foundations.Semantics.LTS.Simulation"
+      ]
+    ],
+    "Cslib.Init": [
+      "nearcs",
+      "7812733107476671016912f51414f4d81d93c642041d4504be6fe48047f2a787",
+      [
+        "Cslib.Foundations.Lint.Basic",
+        "Batteries.Linter.Misc",
+        "Mathlib.Init",
+        "Mathlib.Tactic.AdaptationNote",
+        "Mathlib.Tactic.Common",
+        "Mathlib.Tactic.Lemma",
+        "Mathlib.Tactic.TypeStar",
+        "Cslib.Tactic.GrindAttrs",
+        "Cslib.Tactic.Membership"
+      ]
+    ],
+    "Cslib.Tactic.GrindAttrs": [
+      "nearcs",
+      "039da177090845a88b3a3cc7697f76f33369406a27531cfebfca92518b3b3b9c",
+      [
+        "Lean.Meta.Tactic.Grind.RegisterCommand"
+      ]
+    ],
+    "Cslib.Tactic.Membership": [
+      "nearcs",
+      "2283cdc13637200521411605ad5207049ae6d94da0231c4a854c412b5156c07f",
+      [
+        "Mathlib.Data.Finset.Image",
+        "Mathlib.Data.Finset.Insert",
+        "Mathlib.Data.Finset.SDiff"
+      ]
+    ],
+    "LeanCert.Core.Interval": [
+      "leancert",
+      "c4feff8943381acc6f6838700d17dee7e232f3d1c677c452183a7a874b22b47e",
+      [
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+        "Mathlib.Topology.Order.Basic"
+      ]
+    ],
+    "LeanCert.Core.IntervalRat.Basic": [
+      "leancert",
+      "612c5686bb1cca70c69dc96a3de34908315210096eb1e1b99d0fea573fa4bfd0",
+      [
+        "LeanCert.Core.Interval",
+        "Mathlib.Data.Rat.Cast.Order",
+        "Mathlib.Algebra.Order.Field.Basic"
+      ]
+    ],
+    "LeanCert.Core.LogBounds": [
+      "leancert",
+      "e8647c4d4ed4fc99540b3e1fd0a51a9559a96a5a156a311d94bdd912900d9b19",
+      [
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+        "Mathlib.Analysis.Convex.SpecificFunctions.Basic",
+        "Mathlib.Analysis.Complex.ExponentialBounds"
+      ]
+    ],
+    "PFR.ForMathlib.ConditionalIndependence": [
+      "pfr",
+      "2a0b0094e93e4a9cc790293f0a03997da08e7e88bfe05ea9046b6c8cc4f80cb0",
+      [
+        "Mathlib.Tactic.Finiteness",
+        "PFR.Mathlib.Probability.IdentDistrib",
+        "PFR.ForMathlib.FiniteRange.ConditionalProbability",
+        "PFR.ForMathlib.Pair"
+      ]
+    ],
+    "PFR.ForMathlib.Entropy.Basic": [
+      "pfr",
+      "4d72deb6c4aabb9bb55fc8b4bb600376288673386a3df6a5b0479e77c03760bb",
+      [
+        "PFR.ForMathlib.ConditionalIndependence",
+        "PFR.ForMathlib.Entropy.Kernel.MutualInfo",
+        "PFR.ForMathlib.Uniform",
+        "PFR.Mathlib.Probability.ConditionalProbability"
+      ]
+    ],
+    "PFR.ForMathlib.Entropy.Kernel.Basic": [
+      "pfr",
+      "a118ac7cced6bfd1f170c1dde38ca8fe3da0fa0d55bb6056488fdbc234328642",
+      [
+        "Mathlib.MeasureTheory.Integral.Prod",
+        "PFR.ForMathlib.Entropy.Measure",
+        "PFR.Mathlib.Probability.Kernel.Disintegration"
+      ]
+    ],
+    "PFR.ForMathlib.Entropy.Kernel.MutualInfo": [
+      "pfr",
+      "4b66f604b9afb72e917b2df16213dec4dd1e86d38e64cae60e701f5d06ca1e5c",
+      [
+        "PFR.Mathlib.Probability.Kernel.Composition.Comp",
+        "PFR.ForMathlib.Entropy.Kernel.Basic"
+      ]
+    ],
+    "PFR.ForMathlib.Entropy.Measure": [
+      "pfr",
+      "90b24dfc9f645380ce323dd8e7be4ffc6e9583f1f832d9cf2a4baa14ea704515",
+      [
+        "Mathlib.Analysis.SpecialFunctions.Log.NegMulLog",
+        "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+        "Mathlib.MeasureTheory.Integral.IntegrableOn",
+        "PFR.ForMathlib.FiniteRange.Defs",
+        "PFR.Mathlib.MeasureTheory.MeasurableSpace.Constructions",
+        "PFR.Mathlib.MeasureTheory.Measure.Dirac.Def",
+        "PFR.Mathlib.MeasureTheory.Measure.MeasureSpaceDef",
+        "PFR.Mathlib.MeasureTheory.Measure.Real",
+        "PFR.Mathlib.Probability.UniformOn"
+      ]
+    ],
+    "PFR.ForMathlib.FiniteRange.ConditionalProbability": [
+      "pfr",
+      "cf60a43a4e865df29a6a9f4cd9b3247c227293eaf144b0f50b12065a7304051a",
+      [
+        "Mathlib.Probability.ConditionalProbability",
+        "PFR.ForMathlib.FiniteRange.Defs"
+      ]
+    ],
+    "PFR.ForMathlib.FiniteRange.Defs": [
+      "pfr",
+      "4b3d84345edd8097929ad2f4b8915dc599acf5fcd1ebc71640b036a1cac45512",
+      [
+        "Mathlib.MeasureTheory.Measure.Map"
+      ]
+    ],
+    "PFR.ForMathlib.Pair": [
+      "pfr",
+      "33c2546b8980dba23557144554e519d5825dbaaa964259b0a5ff7f52fb2e31bc",
+      [
+        "Mathlib.Util.Notation3",
+        "Mathlib.Tactic.Basic"
+      ]
+    ],
+    "PFR.ForMathlib.Uniform": [
+      "pfr",
+      "20b1ccd4ee4e09b0a6a94749a484669e4a8550212e35fd141f32d24fef37ec65",
+      [
+        "Mathlib.MeasureTheory.Measure.Real",
+        "Mathlib.Probability.IdentDistrib",
+        "PFR.ForMathlib.FiniteRange.Defs",
+        "PFR.Mathlib.Probability.UniformOn"
+      ]
+    ],
+    "PFR.Mathlib.Data.Set.Card": [
+      "pfr",
+      "b784c0e9c5a8a46c42035df16bb3b40483c145f01a2a3aea99fbc215107d450f",
+      [
+        "Mathlib.Data.Set.Card",
+        "PFR.Mathlib.Data.Set.Insert"
+      ]
+    ],
+    "PFR.Mathlib.Data.Set.Insert": [
+      "pfr",
+      "046509a4e650658ce57d58353b8d29d6dd9df6f2db336dfbf84bc03f29ec9a0c",
+      [
+        "Mathlib.Data.Set.Insert"
+      ]
+    ],
+    "PFR.Mathlib.MeasureTheory.Constructions.Pi": [
+      "pfr",
+      "e3cc6a8198d8de2b0aad1e14583f7d265ed6e8e18d97c4b90ad2a6d69ee2668b",
+      [
+        "Mathlib.MeasureTheory.Constructions.Pi"
+      ]
+    ],
+    "PFR.Mathlib.MeasureTheory.Integral.Lebesgue.Basic": [
+      "pfr",
+      "e38455b6a12e5698b406cdd88e19ac805855de48992529503e45833204d53ffc",
+      [
+        "Mathlib.MeasureTheory.Integral.Lebesgue.Basic"
+      ]
+    ],
+    "PFR.Mathlib.MeasureTheory.Integral.Lebesgue.Countable": [
+      "pfr",
+      "f14a868066adaa633be3768daf06eb0b5de22f78afc5bd9b3488b4fd268c0a09",
+      [
+        "Mathlib.MeasureTheory.Integral.Lebesgue.Countable"
+      ]
+    ],
+    "PFR.Mathlib.MeasureTheory.MeasurableSpace.Constructions": [
+      "pfr",
+      "425794c0e2483f0fd31d380df86ca367ccd3bf64c3971498ec4824170fc371fc",
+      [
+        "Mathlib.MeasureTheory.MeasurableSpace.Constructions"
+      ]
+    ],
+    "PFR.Mathlib.MeasureTheory.Measure.Dirac.Def": [
+      "pfr",
+      "15dccaa138cd4e0116d936781ca7bedaa970f7ac2a62500982e0526c4bad932e",
+      [
+        "Mathlib.MeasureTheory.Measure.Dirac.Def"
+      ]
+    ],
+    "PFR.Mathlib.MeasureTheory.Measure.MeasureSpaceDef": [
+      "pfr",
+      "ee19d453a04cb16bd1f3e84b9a6c73608037224fe45eb280c5474539f4040adf",
+      [
+        "Mathlib.MeasureTheory.Measure.MeasureSpaceDef"
+      ]
+    ],
+    "PFR.Mathlib.MeasureTheory.Measure.Prod": [
+      "pfr",
+      "0d1b6fa2ae60f0d470827b3e12eed114806469b274b2a0cc6d8bd9cd42239bce",
+      [
+        "Mathlib.MeasureTheory.Measure.Prod"
+      ]
+    ],
+    "PFR.Mathlib.MeasureTheory.Measure.Real": [
+      "pfr",
+      "f9dd720a476f7ac710061f1a4080a3ece9bee66cdfb7f88ccdda75074b6c2aac",
+      [
+        "Mathlib.MeasureTheory.Measure.Real",
+        "PFR.Mathlib.MeasureTheory.Measure.Prod"
+      ]
+    ],
+    "PFR.Mathlib.Probability.ConditionalProbability": [
+      "pfr",
+      "8df1659678d67c036ec50a3b103cc5ec3f6062012c9f5b41018d7cf37039a64f",
+      [
+        "Mathlib.Probability.ConditionalProbability"
+      ]
+    ],
+    "PFR.Mathlib.Probability.IdentDistrib": [
+      "pfr",
+      "6936ad778cf274cc86b74899810ab7002b12f1e814397449efb1dc4e82500400",
+      [
+        "Mathlib.Probability.IdentDistrib",
+        "PFR.Mathlib.MeasureTheory.Constructions.Pi",
+        "PFR.Mathlib.Probability.Independence.Basic"
+      ]
+    ],
+    "PFR.Mathlib.Probability.Independence.Basic": [
+      "pfr",
+      "fc33a264a79d4dc4c4eea5dd70aa62b1d3f4cbe51977a176bc7ed056b3881c1c",
+      [
+        "Mathlib.MeasureTheory.Constructions.Pi",
+        "Mathlib.Probability.Independence.Basic",
+        "PFR.Mathlib.Probability.Independence.Kernel.IndepFun"
+      ]
+    ],
+    "PFR.Mathlib.Probability.Independence.Kernel.IndepFun": [
+      "pfr",
+      "9c7ab007778175bd03b7cae7efb210a59aacdc41231488995cea82f509fbf8c3",
+      [
+        "Mathlib.Data.Finset.Pairwise",
+        "Mathlib.Probability.Independence.Kernel.IndepFun",
+        "Mathlib.MeasureTheory.MeasurableSpace.Pi"
+      ]
+    ],
+    "PFR.Mathlib.Probability.Kernel.Composition.Comp": [
+      "pfr",
+      "3bf4ece74c1798c3c694e4f2f8da40a22cccacdb14b933529b7fd510994b3776",
+      [
+        "Mathlib.Probability.Kernel.Composition.Comp",
+        "PFR.Mathlib.Probability.Kernel.Disintegration"
+      ]
+    ],
+    "PFR.Mathlib.Probability.Kernel.Disintegration": [
+      "pfr",
+      "1fddde8b4dd883c47d287f8a709283d19a61095b2cb468ac4bd38092d87e3ef5",
+      [
+        "Mathlib.Probability.Independence.Basic",
+        "Mathlib.Probability.Kernel.Composition.Prod",
+        "Mathlib.Probability.Kernel.CondDistrib",
+        "PFR.Mathlib.MeasureTheory.Integral.Lebesgue.Basic",
+        "PFR.Mathlib.MeasureTheory.Integral.Lebesgue.Countable"
+      ]
+    ],
+    "PFR.Mathlib.Probability.UniformOn": [
+      "pfr",
+      "0f652170b559278ccbbdd10a63ba2450e902d202d098fddb130615fe076ac7e7",
+      [
+        "Mathlib.Probability.UniformOn",
+        "PFR.Mathlib.Data.Set.Card"
+      ]
+    ],
+    "Quantum.QuantumMechanics.OperatorNotation": [
+      "quantum",
+      "83dfd795a216c28e7e89eb2f5252de8ff560cb84603018894663e8e9b2e06587",
+      [
+        "Mathlib.Data.Complex.Basic",
+        "Mathlib.Topology.Algebra.Module.LinearMap"
+      ],
+      "7b1e572b4a1fbd0f429d7d3924a1736236551d3a1e8da0a3fa902224f4de0fa8"
+    ],
+    "Quantum.QuantumMechanics.QuantumState": [
+      "quantum",
+      "385ae39e96107e550b78b02b96d3f58c5bc99fca9eb909f79419f935f082c9c7",
+      [
+        "Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap",
+        "Mathlib.Analysis.InnerProductSpace.StarOrder",
+        "Quantum.QuantumMechanics.OperatorNotation"
+      ]
+    ],
+    "Quantum.TraceInequality.Basic": [
+      "quantum",
+      "877b80fc17fb06b802133ddf5433a95f07908cdac250726d90bfd4006fdc6893",
+      [
+        "Mathlib.Algebra.Star.Unitary",
+        "Mathlib.Analysis.CStarAlgebra.CStarMatrix",
+        "Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic",
+        "Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instances",
+        "Mathlib.Analysis.CStarAlgebra.Matrix",
+        "Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap",
+        "Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric",
+        "Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Pi",
+        "Mathlib.Analysis.Normed.Operator.CompleteCodomain",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Analysis.InnerProductSpace.l2Space",
+        "Mathlib.Analysis.InnerProductSpace.ProdL2",
+        "Mathlib.Analysis.InnerProductSpace.StarOrder",
+        "Mathlib.Analysis.Matrix.Order",
+        "Mathlib.Analysis.Normed.Operator.Basic",
+        "Mathlib.Analysis.Normed.Operator.Prod",
+        "Mathlib.Analysis.Normed.Operator.NormedSpace"
+      ]
+    ]
+  },
+  "ports": {
+    "Quantum.QuantumMechanics.OperatorNotation": {
+      "Mathlib.Topology.Algebra.Module.LinearMap": "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic"
+    }
+  },
+  "providers": {
+    "leancert": {
+      "lean": "4.37.1",
+      "license": "Apache-2.0",
+      "license_sha256": "b6483eb31d324f7ec37b3207046a1a3fd7c56a1d770a71b30b7a96e502f09d59",
+      "manifest": "e2b2a5d3df8575f612fc5c69788fd445d74a0658e40972e02c7808be730c52f3",
+      "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+      "references": {},
+      "repo": "alerad/leancert",
+      "rev": "66fb266a9535758fc14217abc16933aceec08546",
+      "roots": [
+        "LeanCert.Core.IntervalRat.Basic",
+        "LeanCert.Core.LogBounds"
+      ]
+    },
+    "nearcs": {
+      "lean": "4.37.0",
+      "license": "Apache-2.0",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "manifest": "307e39134693361d8e644d0ccf03e38e679c692dafae769d110e38f769dedd2d",
+      "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+      "references": {
+        "Cslib.Computability.Circuit.Boolean.Lupanov": "7680fe7dc0b38b0adc71f6234fb3a0096d2e9fb4e607b4e9dab3e6363737c9f8",
+        "Cslib.Computability.Circuit.Shannon": "c8cd18f02254eb7addce42783e8cf307926e53ae4fcb093cb82862866c5049a5"
+      },
+      "repo": "leanprover/cslib",
+      "rev": "563b555c8d96cd552e9943adf7bf560801c12603",
+      "roots": [
+        "Cslib.Foundations.Semantics.LTS.TraceEq"
+      ]
+    },
+    "packs": {
+      "lean": "4.28.0",
+      "license": "Apache-2.0",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "manifest": "9041e2c06820c91ed8b31108596933b3a5ea434bc49961cda6e8ab91144a9641",
+      "mathlib": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+      "references": {
+        "SpherePacking.CohnElkies.LPBound": "573af0cf31834a1e94ac89fada4f15920cad6fb488aa823d72b078b44b5d3dd7"
+      },
+      "repo": "math-inc/Sphere-Packing-Lean",
+      "rev": "1e98fb493088948ca7bbf47d7faed49cc5b39fc4",
+      "roots": []
+    },
+    "pfr": {
+      "lean": "4.37.1",
+      "license": "Apache-2.0",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "manifest": "85f7db426ed38c4dfec9896725aa4fd4c976bd2061da09faeabc2ef5edca4606",
+      "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+      "references": {},
+      "repo": "teorth/pfr",
+      "rev": "df6249e643f9ac4c0a924db20f5f6e26731576df",
+      "roots": [
+        "PFR.ForMathlib.Entropy.Basic"
+      ]
+    },
+    "quantum": {
+      "lean": "4.29.0-rc6",
+      "license": "Apache-2.0",
+      "license_sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "manifest": "6204b6b425b70c3fb01ba63c8e9cd4befb26b70db170c60d1222db1ad0f337c3",
+      "mathlib": "f156f7abd91ac67adb22bf999e5a71ba22e22e41",
+      "references": {
+        "Quantum.QuantumEntropy.UmegakiDPI.AlphaOneCore": "66f269bf7079fd30edaabe5ab16675b0d5c42108089d04bb4ab77d010757aee1"
+      },
+      "repo": "Hayata-Yamasaki-Group/lean-quantum",
+      "rev": "a1256b75b8df99c8b2112a771f5a470d5e06648e",
+      "roots": [
+        "Quantum.QuantumMechanics.QuantumState",
+        "Quantum.TraceInequality.Basic"
+      ]
+    },
+    "statlib": {
+      "lean": "4.38.0-rc2",
+      "license": "Apache-2.0",
+      "license_sha256": "ac442c62527061d474c69e91838b82f0766f5c442dd9512f0b02ff9aff1b07ea",
+      "manifest": "7cbf146b8a3ffdf889e6dec904dd190c2f000b6e115f350909ffbb363309fb98",
+      "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+      "references": {
+        "Statlib.Divergence.MutualInformation.Basic": "0f1d4975c364b773b906be321dc5149987bf70574bc170b6ac8c4644d3354863",
+        "Statlib.ForMathlib.Probability.Kernel.Composition.Lemmas": "bc6ca3c5a56f9b118f61161c44dad9b3a7781179f5f8d93e58772cc5bbeb04c5",
+        "Statlib.Testing.Fano": "47e0a809222db1ac5ebf17fe4d1bb0760e0af7caa907d77be8971c9f9e541eff"
+      },
+      "repo": "stat-lib/statlib",
+      "rev": "2f95b5d2b171874fe9bf89cf9c003a7c09289fee",
+      "roots": []
+    }
+  },
+  "schema": "nyestack.lean-sources/1"
+}

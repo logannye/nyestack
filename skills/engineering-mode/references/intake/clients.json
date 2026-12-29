@@ -1,0 +1,59 @@
+{
+  "IntakeDynamics": {
+    "imports": [
+      "Contraction",
+      "Mathlib.Topology.MetricSpace.Contracting",
+      "Mathlib.Topology.UniformSpace.Pi",
+      "Mathlib.Topology.UniformSpace.Real",
+      "Mathlib.Algebra.BigOperators.Ring.Finset",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Data.Finset.Lattice.Fold",
+      "Mathlib.Data.Fintype.BigOperators",
+      "Mathlib.Tactic.NormNum"
+    ],
+    "sha256": "6811712d34751cf1068dcc7d70fd8414cff19e4d1f8c4c50a8d15112d8abaac9"
+  },
+  "IntakeEntropy": {
+    "imports": [
+      "Observation",
+      "Mathlib.InformationTheory.KullbackLeibler.DataProcessing",
+      "Mathlib.MeasureTheory.Integral.Bochner.SumMeasure",
+      "Mathlib.MeasureTheory.MeasurableSpace.Instances",
+      "Mathlib.Probability.Kernel.Composition.Lemmas",
+      "Mathlib.Tactic.Ring",
+      "PFR.ForMathlib.Entropy.Basic"
+    ],
+    "sha256": "f4623b4e1cbbb8c5a7a35906c646f9d6b6e66a94e0c806d90b69e84426c6edeb"
+  },
+  "IntakeFano": {
+    "imports": [
+      "IntakeEntropy",
+      "Mathlib.Analysis.SpecialFunctions.BinaryEntropy",
+      "Mathlib.Data.Set.Finite.Lemmas"
+    ],
+    "sha256": "17c05e07c1acf43417e43340330811b77feeed867fce2b73858f72a7779a7d01"
+  },
+  "IntakeInterval": {
+    "imports": [
+      "IntakeDynamics",
+      "LeanCert.Core.LogBounds",
+      "Mathlib.Tactic.Linarith"
+    ],
+    "sha256": "08f6f429ab2e3680f7def6a6eb5986cce24c71aa760d188771a821adbe13140a"
+  },
+  "IntakeSymmetry": {
+    "imports": [
+      "InvariantTransfer"
+    ],
+    "sha256": "f235a24f219df47633eacc9bd53dc673d097e680cd507a6d17cde9bc2bb6cf37"
+  },
+  "IntakeTraces": {
+    "imports": [
+      "IntakeSymmetry",
+      "TraceCompilation",
+      "Cslib.Foundations.Semantics.LTS.TraceEq",
+      "Mathlib.GroupTheory.GroupAction.Defs"
+    ],
+    "sha256": "f7812fcabe87e572ff8ac4e12d8720313974ccd4442ecac6e072620130d50131"
+  }
+}
