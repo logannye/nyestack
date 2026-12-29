@@ -1,5 +1,208 @@
 {
   "modules": {
+    "Cslib.Computability.Circuit.Basic": [
+      "nearcs",
+      "e838c0e75b9f0ee160dd5760cbbc6b6286586c7ebecfa17abb96f39856b5abb3",
+      [
+        "Cslib.Computability.Circuit.Program",
+        "Mathlib.Logic.Function.DependsOn"
+      ]
+    ],
+    "Cslib.Computability.Circuit.Boolean.Basic": [
+      "nearcs",
+      "f9fd5b179c609b2792b8c3e64838237708f4b2f3eb10542e41a3223df8595e27",
+      [
+        "Cslib.Computability.Circuit.Basic",
+        "Mathlib.Tactic.DeriveFintype"
+      ]
+    ],
+    "Cslib.Computability.Circuit.Boolean.Complexity": [
+      "nearcs",
+      "89e0f9e1e9d46dafdf48242dd09abddd210c62ce635d64f2722d9d0ab44a821d",
+      [
+        "Cslib.Computability.Circuit.Boolean.Basic",
+        "Cslib.Computability.Circuit.Complexity",
+        "Cslib.Computability.Circuit.Boolean.LupanovConstruction"
+      ]
+    ],
+    "Cslib.Computability.Circuit.Boolean.Lupanov": [
+      "nearcs",
+      "7680fe7dc0b38b0adc71f6234fb3a0096d2e9fb4e607b4e9dab3e6363737c9f8",
+      [
+        "Cslib.Computability.Circuit.Boolean.Complexity",
+        "Cslib.Foundations.Data.BitString",
+        "Mathlib.Basic.Real.Basic",
+        "Cslib.Computability.Circuit.Boolean.LupanovConstruction",
+        "Cslib.Foundations.Data.Nat.Asymptotics",
+        "Mathlib.Algebra.Order.Archimedean.Real.Basic",
+        "Mathlib.Order.Filter.AtTopBot.Basic"
+      ]
+    ],
+    "Cslib.Computability.Circuit.Boolean.LupanovConstruction": [
+      "nearcs",
+      "00970610b66410f8311550b86764e5726f10b91e46b959d205cf05afe820bc58",
+      [
+        "Cslib.Computability.Circuit.Boolean.Basic",
+        "Cslib.Computability.Circuit.Synthesis",
+        "Cslib.Foundations.Data.BitString",
+        "Cslib.Computability.Circuit.Boolean.Synthesis",
+        "Mathlib.Algebra.BigOperators.Fin"
+      ]
+    ],
+    "Cslib.Computability.Circuit.Boolean.Synthesis": [
+      "nearcs",
+      "11d64f2083b01d9dc5b01bb364d350b48c63a75d8ac346acfd91ff8e087f75f8",
+      [
+        "Cslib.Computability.Circuit.Boolean.Basic",
+        "Cslib.Computability.Circuit.Synthesis",
+        "Cslib.Foundations.Data.BitString",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+      ]
+    ],
+    "Cslib.Computability.Circuit.Complexity": [
+      "nearcs",
+      "fa4116626b4699979ead7e65923610b50d9cab536111b9506021819615527a10",
+      [
+        "Cslib.Computability.Circuit.Synthesis",
+        "Mathlib.Data.ENat.Lattice",
+        "Cslib.Computability.Circuit.Composition"
+      ]
+    ],
+    "Cslib.Computability.Circuit.Composition": [
+      "nearcs",
+      "3470be910dc3e90434961912e1f2c5c1d6e76975d0ee731f6b133c7fee50ae3a",
+      [
+        "Cslib.Computability.Circuit.Basic"
+      ]
+    ],
+    "Cslib.Computability.Circuit.Counting": [
+      "nearcs",
+      "b4aad1d95ab66331b60c0e64e9e2b3b245ef2cd3292a3f7eff6c32bb4a2f5590",
+      [
+        "Cslib.Computability.Circuit.Complexity",
+        "Cslib.Computability.Circuit.Normalization",
+        "Mathlib.Data.Set.Card",
+        "Cslib.Computability.Circuit.Finite",
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Fintype.Perm",
+        "Mathlib.Tactic.Positivity.Basic"
+      ]
+    ],
+    "Cslib.Computability.Circuit.Finite": [
+      "nearcs",
+      "527b2163c26c459a53b408522a41bba486a48962eaaf4bca362de21b5fefcd46",
+      [
+        "Cslib.Computability.Circuit.Program",
+        "Mathlib.Algebra.BigOperators.Finprod",
+        "Mathlib.SetTheory.Cardinal.Finite",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Basic.Finite.Sigma",
+        "Mathlib.Basic.Finite.Sum"
+      ]
+    ],
+    "Cslib.Computability.Circuit.Full": [
+      "nearcs",
+      "5e1b4313d92b7ad17ba50c1426ec59d6190d55d0e1993ae1c7843edf6c81270a",
+      [
+        "Cslib.Computability.Circuit.Simulation",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.SetTheory.Cardinal.Arithmetic"
+      ]
+    ],
+    "Cslib.Computability.Circuit.Homomorphism": [
+      "nearcs",
+      "566142be2969e92d30eaccff72852e34ef385b8bdf972698975920d40edf4edd",
+      [
+        "Cslib.Computability.Circuit.Signature"
+      ]
+    ],
+    "Cslib.Computability.Circuit.Normalization": [
+      "nearcs",
+      "120841ed2a2973da367628744b45be7512f7e193704cfcf59763fd8ec0f150e3",
+      [
+        "Cslib.Computability.Circuit.Basic"
+      ]
+    ],
+    "Cslib.Computability.Circuit.Program": [
+      "nearcs",
+      "021dc142fe7fd5ed6d9e744369c762dcaec8f7b0a96e4b032aeff4d094443816",
+      [
+        "Cslib.Computability.Circuit.Homomorphism",
+        "Cslib.Computability.Circuit.Wire",
+        "Mathlib.Data.Finset.Union"
+      ]
+    ],
+    "Cslib.Computability.Circuit.Shannon": [
+      "nearcs",
+      "c8cd18f02254eb7addce42783e8cf307926e53ae4fcb093cb82862866c5049a5",
+      [
+        "Cslib.Computability.Circuit.Counting",
+        "Mathlib.Topology.MetricSpace.Pseudo.Defs",
+        "Cslib.Computability.Circuit.Finite",
+        "Cslib.Computability.Circuit.Full",
+        "Cslib.Foundations.Data.Nat.Asymptotics",
+        "Cslib.Foundations.Data.Nat.Factorial"
+      ]
+    ],
+    "Cslib.Computability.Circuit.Signature": [
+      "nearcs",
+      "5f108a148398f9a443cdee3401f3e1daa713aa881154bea85cb20bf2e54aab16",
+      [
+        "Cslib.Init"
+      ]
+    ],
+    "Cslib.Computability.Circuit.Simulation": [
+      "nearcs",
+      "6fcf8e9b92812d5fb67a72ce93aea9e1c520450df803edc0ea60e43235f3081d",
+      [
+        "Cslib.Computability.Circuit.Complexity",
+        "Cslib.Computability.Circuit.Composition"
+      ]
+    ],
+    "Cslib.Computability.Circuit.Synthesis": [
+      "nearcs",
+      "db6f54bf3274b5ea4b292cc84956f387ee82e6cab78c84a0dc1870c54e8144ef",
+      [
+        "Cslib.Computability.Circuit.Basic",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Data.Set.Lattice.Bounded"
+      ]
+    ],
+    "Cslib.Computability.Circuit.Wire": [
+      "nearcs",
+      "93faa4f24b4f4bc53aa9224f397c43b73a2b36b63988ffecddcfa753bef6c054",
+      [
+        "Cslib.Init",
+        "Mathlib.Data.Fintype.Sum"
+      ]
+    ],
+    "Cslib.Foundations.Data.BitString": [
+      "nearcs",
+      "6c4d53c19bf738b60a123ee4b4a7c1201e53d146a6c06bd2b0d958e1d7c9fe7d",
+      [
+        "Cslib.Init"
+      ]
+    ],
+    "Cslib.Foundations.Data.Nat.Asymptotics": [
+      "nearcs",
+      "7b5012b25bed326172d21df153283b349f5045880661d33107c03fc846119092",
+      [
+        "Cslib.Init",
+        "Mathlib.Data.Nat.Log",
+        "Mathlib.Order.Filter.AtTopBot.Defs",
+        "Mathlib.Analysis.SpecificLimits.Normed"
+      ]
+    ],
+    "Cslib.Foundations.Data.Nat.Factorial": [
+      "nearcs",
+      "2dbe519bbbe2c654334b98b0711647f5929f9d9695078b58dca9163072349d17",
+      [
+        "Cslib.Init",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic"
+      ]
+    ],
     "Cslib.Foundations.Lint.Basic": [
       "nearcs",
       "8ceb03eff8df7ab5134e579749839e0375ed900fbf97bcf04c40f2d486a60507",
@@ -412,7 +615,9 @@
       "repo": "leanprover/cslib",
       "rev": "563b555c8d96cd552e9943adf7bf560801c12603",
       "roots": [
-        "Cslib.Foundations.Semantics.LTS.TraceEq"
+        "Cslib.Foundations.Semantics.LTS.TraceEq",
+        "Cslib.Computability.Circuit.Shannon",
+        "Cslib.Computability.Circuit.Boolean.Lupanov"
       ]
     },
     "packs": {

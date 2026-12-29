@@ -1,7 +1,6 @@
 """Replay only reviewed Lean clients in an isolated, already prepared profile."""
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
-import hashlib
 import os
 from pathlib import Path
 import re
@@ -11,6 +10,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import formal
+import intake_probe
 import lean_environment
 import proof_optional
 from engine_io import decode, encode, key, sha
@@ -36,6 +36,10 @@ def match(file, digest):
 def imports(raw):
     return re.findall(r"^(?:public |meta |private |protected )*import (?:all )?([^\s,;/]+)",
                       raw.decode(), re.MULTILINE)
+
+
+def catalog():
+    return decode((INTAKE / "catalog.json").read_bytes(), "catalog.json")
 
 
 def tables():
@@ -111,8 +115,9 @@ def build(root, lean, dest, policy, clients, jobs=2):
     raw["Combined"] = "".join(f"import {name}\n" for name in sorted(clients)).encode()
     math = root / "mathlib"
     modules = {"modules": {"Intake": {"imports": sorted({m for data in raw.values()
-                                                          for m in imports(data) if m.startswith("Mathlib.")}),
-                                       "core": dict.fromkeys(local)}},
+                                                          for m in imports(data) if m.startswith("Mathlib.")} |
+                                        {r[0] for r in catalog().values() if r[0].startswith("Mathlib.")}),
+                                       "core": dict.fromkeys([*raw, "SourceIndex"])}},
                "licenses": decode((REF / "advanced-clients.json").read_bytes(), "licenses")["licenses"],
                "lock": lean_environment.LOCK_SHA256}
     paths, objects = proof_optional.environment(math, modules)
@@ -167,8 +172,38 @@ def build(root, lean, dest, policy, clients, jobs=2):
                     errors[name] = str(exc)
                     print(name, str(exc), flush=True)
                 pending.remove(name)
+    indexed = intake_probe.observe(lean, math, catalog(), dest, command)
+    print("Observed source declarations", len(indexed), flush=True)
     require(not pending and not errors, "modules",
             f"Repair failed sources {sorted(errors)} and blocked imports {sorted(pending)}.")
-    return {"schema": "nyestack.lean-replay/1", "profile": key(policy), "clients": key(clients),
+    reader = proof_optional.Reader(dest, lean)
+    reader.env = env
+    names = sorted(n for m in clients for n, r in outcomes[m]["exports"].items()
+                   if r["kind"] == "theorem" and n.startswith(("NyeStack.", "IntakeTarget."))
+                   and not re.search(r"\.eq_[0-9]+$", n))
+    signatures = reader.signatures(names)
+    (dest / "signatures.jsonl").write_bytes(b"\n".join(encode(sig) for sig in signatures.values()))
+    rejections = controls(dest, lean, env)
+    return {"schema": "nyestack.lean-replay/1", "signatures": signatures, "index": indexed,
+            "rejections": rejections, "profile": key(policy), "clients": key(clients),
             "objects": objects, "modules": outcomes, "imports": graph,
             "scope": "Exact applications in this profile only. No independent permission or core admission."}
+
+
+def controls(dest, lean, env):
+    challenges = decode((INTAKE / "rejections.json").read_bytes(), "rejections.json")
+    results = {}
+    for name, source in challenges.items():
+        require(re.fullmatch(r"[A-Z][a-z]+", name) and type(source) is str, name,
+                "Use one named rejected strengthening.")
+        path = dest / f"Reject{name}.lean"
+        path.write_text(source)
+        run = subprocess.run([lean, "-j1", path.name], cwd=dest, env=env, timeout=300,
+                             stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        output = run.stdout.decode(errors="replace")
+        errors = [line for line in output.splitlines() if ": error" in line]
+        require(run.returncode == 1 and len(errors) == 1 and errors[0].startswith(path.name + ":")
+                and "type mismatch" in errors[0].lower(),
+                path.name, f"Require exactly one type mismatch at the intended application, got {output[:800]}.")
+        results[name] = dict(source=sha(source.encode()), diagnostic=sha(run.stdout))
+    return results

@@ -1,0 +1,6 @@
+{
+  "Agreement": "import IntakeSafetyUse\n\nopen NyeStack.Intake NyeStack.Intake.EventCover\n\nexample : [false,true] ∈ (machine Commit.replica).traces (false,none) :=\n  IntakeTarget.accepted\n",
+  "Independence": "import IntakeConcentration\n\nopen MeasureTheory ProbabilityTheory NyeStack.Intake\n\n-- Correct one-dimensional marginals alone do not justify amplification.\nexample {Ω Z : Type*} [MeasurableSpace Ω] [MeasurableSpace Z]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (ν : Measure Z) {n : ℕ}\n    {X : Fin n → Ω → Z} (hn : 0 < n) (hlaw : ∀ i, HasLaw (X i) ν μ)\n    {s : Set Z} (hs : MeasurableSet s) {ε : ℝ}\n    (hε : 0 ≤ ε) (hadv : 1 / 2 + ε ≤ ν.real s) :\n    μ.real {ω | sampleMean X (s.indicator 1) ω ≤ 1 / 2} ≤ Real.exp (-2 * n * ε ^ 2) :=\n  majorityAmplification μ ν hn hlaw hlaw hs hε hadv\n",
+  "Risk": "import IntakeFano\n\nopen MeasureTheory NyeStack.Intake\n\n-- Reversing the equivalence from an error entropy to exact correctness must fail.\nexample (μ : Measure Bool) [IsProbabilityMeasure μ] :\n    μ.real {w | w ≠ !w} = 0 := by\n  exact (wrongRule μ id).1\n",
+  "Support": "import IntakeQuantum\nopen MeasureTheory NyeStack.Intake.Diagonal\nexample : umegaki (atoms (Measure.dirac true)) (atoms (Measure.dirac false)) = 0 := disjoint_infinite\n"
+}

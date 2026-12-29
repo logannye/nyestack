@@ -32,7 +32,7 @@ theorem recovered_eq {A B R : Type*} [PartialOrder R]
 
 namespace Diagonal
 
-local instance qudit (ι : Type*) [Fintype ι] [DecidableEq ι] :
+scoped instance qudit (ι : Type*) [Fintype ι] [DecidableEq ι] :
     QuantumState.Qudit (EuclideanSpace ℂ ι) where
   toNormedAddCommGroup := inferInstance
   toInnerProductSpace := inferInstance
@@ -58,6 +58,7 @@ theorem trace_op (p : ι → ℝ) : QuantumState.Tr (op p) = ((∑ i, p i : ℝ)
 
 theorem isDensity (p : ι → ℝ) (hp : ∀ i, 0 ≤ p i) (ht : (∑ i, p i) = 1) :
     QuantumState.IsDensity (op p) := by
+  unfold QuantumState.IsDensity
   constructor
   · rw [op, Matrix.isPositive_toEuclideanLin_iff, Matrix.posSemidef_diagonal_iff]
     exact fun i => Complex.zero_le_real.mpr (hp i)
@@ -80,7 +81,9 @@ theorem ker_le_iff (p q : ι → ℝ) :
     have hy : op p x = 0 := LinearMap.mem_ker.mp (h (LinearMap.mem_ker.mpr hx))
     have e := congrArg (fun z : EuclideanSpace ℂ ι => z i) hy
     change op p x i = 0 at e
-    have hxi : x i = 1 := if_pos rfl
+    have hxi : x i = 1 := by
+      change (if i = i then (1 : ℂ) else 0) = 1
+      rw [if_pos rfl]
     rw [component, hxi, mul_one] at e
     exact Complex.ofReal_eq_zero.mp e
   · intro h x hx
@@ -200,7 +203,7 @@ theorem data_processing :
 
 /-- One reverse kernel must reconstruct both inputs. No finiteness of divergence is needed. -/
 theorem recovery (R : Kernel ο ι) [IsMarkovKernel R]
-    (hμ : R ∘ₘ K ∘ₘ μ = μ) (hν : R ∘ₘ K ∘ₘ ν = ν) :
+    (hμ : R ∘ₘ (K ∘ₘ μ) = μ) (hν : R ∘ₘ (K ∘ₘ ν) = ν) :
     umegaki (atoms (K ∘ₘ μ)) (atoms (K ∘ₘ ν)) = umegaki (atoms μ) (atoms ν) :=
   recovered_eq (fun x y : Measure ι => umegaki (atoms x) (atoms y))
     (fun x y : Measure ο => umegaki (atoms x) (atoms y))
@@ -221,15 +224,21 @@ theorem disjoint_infinite :
   rw [Measure.dirac_apply_of_mem (Set.mem_singleton true)] at he
   exact one_ne_zero he
 
+abbrev eraseBit : Kernel Bool Bool := Kernel.const Bool (Measure.dirac false)
+
 /-- A constant channel loses all the input divergence, even on a finite alphabet. -/
 theorem erasure_loss :
-    let K := Kernel.const Bool (Measure.dirac false)
-    umegaki (atoms (K ∘ₘ Measure.dirac true)) (atoms (K ∘ₘ Measure.dirac false)) <
+    umegaki (atoms (eraseBit ∘ₘ Measure.dirac true)) (atoms (eraseBit ∘ₘ Measure.dirac false)) <
       umegaki (atoms (Measure.dirac true)) (atoms (Measure.dirac false)) := by
-  dsimp only
-  rw [disjoint_infinite, umegaki_eq_klDiv, Measure.const_comp, Measure.const_comp,
-    measure_univ, measure_univ, one_smul, klDiv_self]
+  have he (b : Bool) : eraseBit ∘ₘ Measure.dirac b = Measure.dirac false := by
+    rw [eraseBit, Measure.const_comp, measure_univ, one_smul]
+  rw [he true, he false, disjoint_infinite, umegaki_eq_klDiv, klDiv_self]
   exact ENNReal.zero_lt_top
+
+theorem erasure_no_recovery (R : Kernel Bool Bool) [IsMarkovKernel R] :
+    ¬ (R ∘ₘ (eraseBit ∘ₘ Measure.dirac true) = Measure.dirac true ∧
+      R ∘ₘ (eraseBit ∘ₘ Measure.dirac false) = Measure.dirac false) :=
+  fun h => erasure_loss.ne (recovery (Measure.dirac true) (Measure.dirac false) eraseBit R h.1 h.2)
 
 end Diagonal
 end NyeStack.Intake

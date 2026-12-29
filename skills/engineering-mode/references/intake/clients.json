@@ -11,6 +11,18 @@
     ],
     "sha256": "d81a5568cd832b24a7ded5190f356c783d5462fa8008948fe9105e20dd70f130"
   },
+  "IntakeConvex": {
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Field",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Data.Rat.BigOperators",
+      "Mathlib.Data.Rat.Cast.Order",
+      "Mathlib.Data.Real.Basic",
+      "Mathlib.Order.Bounds.Defs",
+      "Mathlib.Tactic.NormNum"
+    ],
+    "sha256": "64d533c2588a65a221fe594e502a7e47e28f466a8b9387e3a99d8c50dbce264a"
+  },
   "IntakeDynamics": {
     "imports": [
       "Contraction",
@@ -68,6 +80,13 @@
     ],
     "sha256": "08f6f429ab2e3680f7def6a6eb5986cce24c71aa760d188771a821adbe13140a"
   },
+  "IntakePrograms": {
+    "imports": [
+      "Std.Do.Triple.Basic",
+      "Std.Tactic.BVDecide.LRAT.Checker"
+    ],
+    "sha256": "0ac930c8f7f3a314a1a56831cdf846f796ba64917fa6bf94dd4667814cc0c434"
+  },
   "IntakeQuantum": {
     "imports": [
       "Quantum.QuantumMechanics.QuantumState",
@@ -79,7 +98,13 @@
       "Mathlib.MeasureTheory.Integral.Bochner.SumMeasure",
       "Mathlib.MeasureTheory.MeasurableSpace.Instances"
     ],
-    "sha256": "d103cf7189a96761cd553e544d9fa34933b3526ef903a226954bc2a70799549e"
+    "sha256": "f6665bf2501f9fced60354207342a168e01f2c50c7edf4ed4db3f13e7028e0e6"
+  },
+  "IntakeQuantumUse": {
+    "imports": [
+      "IntakeQuantum"
+    ],
+    "sha256": "0ebafca70c78d8eb30ad283ebc06bc96cc54a02dabda5121b98fbab0e4f25720"
   },
   "IntakeReusedSeed": {
     "imports": [

@@ -1,8 +1,6 @@
 """Prepare the public optional Lean profile on an empty, unprivileged CI runner."""
 
 from concurrent.futures import ThreadPoolExecutor
-import hashlib
-import json
 import os
 from pathlib import Path
 import re
@@ -47,6 +45,7 @@ def prepare(root, lean, policy, clients):
     assets = replay.sources(root, policy)
     deps = {imp for raw in assets.values() for imp in replay.imports(raw)}
     deps.update(imp for row in clients.values() for imp in row["imports"])
+    deps.update(row[0] for row in replay.catalog().values())
     paths = sorted(imp.replace(".", "/") + ".lean" for imp in deps if imp.startswith("Mathlib."))
     for path in paths:
         replay.require((project / path).is_file(), path, "Resolve the port against the pinned Mathlib tree.")
