@@ -64,6 +64,7 @@ def main():
     policy, clients = replay.records.table(lib, "sources"), replay.records.table(lib, "clients")
     prepare(root, lean, policy, clients, replay.records.table(lib, "catalog"))
     prepared = replay.prepare(lib, root, lean, policy, clients)
+    print("Reviewed inventory candidate", replay.key(prepared[2]), flush=True)
     results = replay.build(lib, root, lean, root / "fresh", prepared, jobs=2)
     (root / "report.json").write_bytes(replay.encode(results))
     print("Verified:", results["modules"].keys())

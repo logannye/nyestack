@@ -9,7 +9,7 @@ import intake_probe
 import lean_environment
 import proof_optional
 import proof_shapes
-from engine_io import encode, key, sha
+from engine_io import key, sha
 from proof_catalog import REF, identifier
 from proof_explore import validate
 
@@ -99,7 +99,8 @@ def project(report):
 
 
 def compare(lib, report):
-    for name, value in project(report).items():
+    projected = project(report)
+    for name, value in projected.items():
         expected = table(lib, name)
         for k in sorted(value.keys() | expected.keys()):
             if expected.get(k) != value.get(k):
@@ -110,7 +111,7 @@ def compare(lib, report):
                     where += "/" + diff[0]
                 check(False, where, "Review changed terms, proofs and every affected receiver before updating pins.")
         check(value == expected, name, "Restore every reviewed declaration and control.")
-    return key(project(report))
+    return key(projected)
 
 
 def import_lines(raw):

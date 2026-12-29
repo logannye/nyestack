@@ -235,6 +235,12 @@ def controls(lib, dest, lean, env, *, available=None):
     return results
 
 
+def check_objects(objects, expected):
+    actual = key(objects)
+    require(actual == expected, "objects",
+            f"Inventory {actual} differs from the approved pin. Check the Mathlib package and object set independently.")
+
+
 def run(lib, args):
     require(args.trusted_local and args.pin == lib.release, "provider",
             "Review the installation, source checkouts, toolchain and build objects, then supply the approved pin.")
@@ -245,8 +251,7 @@ def run(lib, args):
                   state="inventory", release=release, objects=objects, objects_pin=key(objects),
                   expected=index.receipt, scope=records.SCOPE)
     if args.action == "replay":
-        require(args.objects_pin == key(objects), "objects",
-                "Verify the inventory independently and supply that exact digest.")
+        check_objects(objects, args.objects_pin)
         scratch = args.scratch
         require(scratch.is_absolute() and scratch.resolve(strict=True) == scratch and scratch.is_dir()
                 and os.pathsep not in str(scratch) and not scratch.is_relative_to(args.root)

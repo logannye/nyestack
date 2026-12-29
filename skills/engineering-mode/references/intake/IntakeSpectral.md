@@ -84,8 +84,6 @@ def cfcDivergence (A B : HansenPedersen.L H) : ℝ≥0∞ :=
 
 end Operators
 
-variable [Nonempty ι]
-
 theorem cfcTrace_op (p q : ι → ℝ) :
     cfcTrace (op p).toContinuousLinearMap (op q).toContinuousLinearMap = traceLog p q := by
   rewrite [cfcTrace, log_op, log_op, traceLog]

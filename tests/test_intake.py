@@ -117,6 +117,13 @@ class IntakeSources(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "NYE-INTAKE-02"):
                 replay.rejection("RejectRisk.lean", source, result, text)
 
+    def test_object_inventory_is_separate_from_portable_results(self):
+        inventory = dict(lock="a" * 64, members=5, objects="b" * 64)
+        replay.check_objects(inventory, key(inventory))
+        for field, drift in (("objects", "c" * 64), ("lock", "d" * 64), ("members", 6)):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "objects: NYE-INTAKE-02"):
+                replay.check_objects(dict(inventory, **{field: drift}), key(inventory))
+
     def test_pinned_offline_boundary(self):
         call("replay", "--root", ".", "--lean", "/invalid", "--pin", "untrusted", "--trusted-local",
              "--objects-pin", "unknown", "--scratch", ".", program="intake_replay.py", reject="NYE-INTAKE-02")
