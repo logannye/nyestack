@@ -1,19 +1,22 @@
 {
-  "from": "a5b8b65d5887f8a7f9b96e303ecadfff8edeeaa1829e577761ed815074c4bff6",
+  "from": "9da60637d80e3c65b1cb2b8518db9ba479799622b3c7a00f1a53b93600c7770d",
   "paths": [
+    ".github/workflows/lean-intake.yml",
     "skills/engineering-mode/references/capabilities.json",
-    "skills/engineering-mode/scripts/frontier_batch.py",
-    "skills/engineering-mode/scripts/investigate.py",
-    "skills/engineering-mode/scripts/navigate.py",
-    "skills/engineering-mode/scripts/proof_brief.py",
-    "skills/engineering-mode/scripts/proof_explore.py",
-    "skills/engineering-mode/scripts/proof_library.py",
-    "skills/engineering-mode/scripts/route.py",
-    "tests/check_foundations.py",
-    "tests/check_machine.py"
+    "skills/engineering-mode/references/intake/catalog.json",
+    "skills/engineering-mode/references/intake/clients.json",
+    "skills/engineering-mode/references/intake/receipts.json",
+    "skills/engineering-mode/references/intake/rejections.json",
+    "skills/engineering-mode/references/intake/routes.json",
+    "skills/engineering-mode/references/intake/sources.json",
+    "skills/engineering-mode/scripts/intake.py",
+    "skills/engineering-mode/scripts/intake_probe.py",
+    "skills/engineering-mode/scripts/intake_records.py",
+    "skills/engineering-mode/scripts/intake_replay.py",
+    "tests/check_intake_host.py"
   ],
-  "reason": "Preserve strict duplicate rejection in compact discovery and replay. Exercise wrong provider and tool pins independently and require both duplicate refusals. Include the same reviewed navigation, composition, recovery and structural discovery interfaces.",
+  "reason": "Review the isolated Lean intake, pinned sources and receipts, type-aware lookup and hosted replay. Keep the existing core compiler, trust anchors and proof obligations.",
   "successor_sha256": "7c14b314dc2131a862d74ba1c0fdd023b2cec39ef561f727931befe0fa17bbed",
-  "to": "9da60637d80e3c65b1cb2b8518db9ba479799622b3c7a00f1a53b93600c7770d",
+  "to": "e04c1274baa8d6f9babd44e359a30ae79a438d5bb12d8177ea14aef01ae01eb2",
   "version": 1
 }
