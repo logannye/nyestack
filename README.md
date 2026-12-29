@@ -119,6 +119,8 @@ A proof about a model establishes what follows from its equations. Whether those
 
 ## Formal capabilities
 
+The [Lean intake guide](skills/engineering-mode/references/intake.md) connects 165 foundational questions to pinned library declarations. Search by type, inspect a proof’s actual dependencies, or withdraw a premise to see which applications still have support. The examples include a common trace argument for compilers and replicated decisions, and a link from entropy to diagonal quantum states. Source matches remain leads until a receiving proof checks them.
+
 NyeStack and the Epistemic Engine use [one Lean environment](docs/lean-environment.md). The [lock](skills/engineering-mode/references/lean-environment.json) identifies the compiler, checker and bundled libraries. Every imported claim still needs a checked application to the receiving goal.
 
 Run from the repository root with Python 3.10 or later, Elan and the pinned Lean 4.37.1 release installed. Check the distribution before replaying the public library.
