@@ -10,6 +10,9 @@ on:
       - 'skills/verify-contracts/references/lean/Observer.lean'
       - 'tests/test_intake.py'
       - 'tests/check_intake_host.py'
+      - 'tests/check_target_controls.py'
+      - 'skills/verify-contracts/references/lean/Reserve.lean'
+      - 'lean-toolchain'
   push:
     branches: [main, check-lean-intake]
     paths:
@@ -21,6 +24,9 @@ on:
       - 'skills/verify-contracts/references/lean/Observer.lean'
       - 'tests/test_intake.py'
       - 'tests/check_intake_host.py'
+      - 'tests/check_target_controls.py'
+      - 'skills/verify-contracts/references/lean/Reserve.lean'
+      - 'lean-toolchain'
 permissions:
   contents: read
 jobs:
@@ -48,6 +54,10 @@ jobs:
           MATHLIB_NO_CACHE_ON_UPDATE: "1"
           LEAN_NUM_THREADS: "2"
           GIT_TERMINAL_PROMPT: "0"
+      - name: Challenge the observer and exercise the receiving interface
+        run: |
+          python3 -IB tests/check_target_controls.py --lean "$RUNNER_TEMP/lean-4.37.1-linux/bin/lean"
+          python3 -IB -m unittest discover -s tests -p test_intake.py -v
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:

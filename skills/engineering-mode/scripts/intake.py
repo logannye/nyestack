@@ -1,6 +1,6 @@
 """Look up typed Lean leads and exact receiving proofs. No downloads, admission or writes."""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 import sys
 
@@ -8,15 +8,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from engine_io import encode, key
 from engine_removal import closure
 from gate_arguments import GateParser
-from intake_records import Index, SCHEMA, SCOPE, check, names
+from intake_records import Index, PREFIX, SCHEMA, SCOPE, check, client_text, compact, names, order
 import lean_environment
-from proof_catalog import Library, references
+from proof_catalog import Library, REF as REFERENCE, references
 from proof_explore import optional_index
+from proof_optional import dependencies
 import proof_shapes
 
 
 def overview(index):
-    by_project = {k: dict(rev=v["rev"], upstream=v["lean"], compiled=len(v["roots"]),
+    compiled = Counter(spec[0] for spec in index.policy["modules"].values())
+    by_project = {k: dict(rev=v["rev"], upstream=v["lean"], compiled=compiled[k], roots=len(v["roots"]),
                           references=len(v["references"])) for k, v in index.policy["providers"].items()}
     return dict(questions=len(index.questions), leads=len({r["name"] for r in index.leads.values()}),
                 modules=len(index.imports), external_modules=len(index.policy["modules"]),
@@ -73,11 +75,36 @@ def associations(index):
     return linked
 
 
-def signature(lib, index, which, profile):
+def module(lib, index, name, include):
+    """Materialize one checked receiver on demand. Keep its entire source closure addressable."""
+    check(name in index.clients, name, "Use the receiving module from type --profile client.")
+    required = dependencies(index.imports, name)
+    sequence = order({n: index.imports[n] for n in sorted(required)})
+    plan = []
+    for n in sequence:
+        if n in index.clients:
+            source = dict(client=PREFIX + n + ".md")
+        elif n in index.policy["modules"]:
+            owner, original = index.policy["modules"][n][:2]
+            source = dict(upstream=owner, original=original, port=index.policy["ports"].get(n, {}))
+        else:
+            source = dict(native=REFERENCE + n + ".lean")
+        plan.append(dict(module=n, sha256=index.digests[n], **source))
+    result = dict(module=name, build_order=plan, direct=index.clients[name]["imports"],
+                  source_lock=PREFIX + "sources.json", environment=lean_environment.LOCK_SHA256,
+                  notices=[PREFIX + "Apache-2.0.txt"], replay=index.receipt)
+    if include:
+        result["source"] = client_text(name, index.clients[name], lib.asset(PREFIX + name + ".md")).decode()
+    return result
+
+
+def signature(lib, index, which, profile, expand=False):
     selected = [(p, sig, ids) for p, n, sig, ids in terms(lib, index)
                 if which == n and (profile is None or profile == p)]
     check(len(selected) == 1, which, "Choose a unique qualified declaration and its --profile from find.")
     p, sig, ids = selected[0]
+    if not expand:
+        sig = dict(sig, term=compact(sig["term"]))
     output = dict(profile=p, signature=sig, related=ids)
     if p == "client":
         output.update(module=index.origins[which], contract=index.exports[which],
@@ -175,8 +202,12 @@ def parser():
     commands.add_parser("check")
     commands.add_parser("show").add_argument("question")
     commands.add_parser("route").add_argument("label")
+    material = commands.add_parser("module", allow_abbrev=False)
+    material.add_argument("module")
+    material.add_argument("--source", action="store_true")
     detail = commands.add_parser("type", allow_abbrev=False)
     detail.add_argument("name")
+    detail.add_argument("--expand", action="store_true")
     search = commands.add_parser("find", allow_abbrev=False)
     search.add_argument("--name")
     search.add_argument("--structure")
@@ -209,8 +240,10 @@ def run(lib, args):
         return dict(id=args.label, **index.routes[args.label])
     if args.action == "find":
         return find(lib, index, args)
+    if args.action == "module":
+        return module(lib, index, args.module, args.source)
     if args.action == "type":
-        return signature(lib, index, args.name, args.profile)
+        return signature(lib, index, args.name, args.profile, args.expand)
     if args.action == "related":
         return related(index, args.question, args)
     return frontier(index, args)

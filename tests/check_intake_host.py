@@ -9,10 +9,11 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 MODE = ROOT / "skills/engineering-mode"
-REF = MODE / "references"
 sys.path.insert(0, str(MODE / "scripts"))
 import lean_environment
 import intake_replay as replay
+
+LINUX_OBJECTS = "1632742ae9269ca0e28c782216fa0396f09d5e41da54e12e8229731f59a1311c"
 
 
 def run(*args, cwd):
@@ -61,13 +62,16 @@ def main():
     lean = Path(os.environ["RUNNER_TEMP"]) / "lean-4.37.1-linux/bin/lean"
     lean_environment.verify(lean)
     lib = replay.Library()
-    policy, clients = replay.records.table(lib, "sources"), replay.records.table(lib, "clients")
-    prepare(root, lean, policy, clients, replay.records.table(lib, "catalog"))
-    prepared = replay.prepare(lib, root, lean, policy, clients)
-    print("Reviewed inventory candidate", replay.key(prepared[2]), flush=True)
+    index = replay.records.Index(lib)
+    prepare(root, lean, index.policy, index.clients, index.catalog)
+    prepared = replay.prepare(lib, root, lean, index.policy, index.clients)
+    replay.check_objects(prepared[2], LINUX_OBJECTS)
     results = replay.build(lib, root, lean, root / "fresh", prepared, jobs=2)
     (root / "report.json").write_bytes(replay.encode(results))
-    print("Verified:", results["modules"].keys())
+    verified = replay.records.compare(lib, results)
+    lib.recheck()
+    print("Verified", verified, "modules", len(results["modules"]), "source IDs", len(results["index"]),
+          "clients", len(index.clients), "applications", len(index.routes), "rejections", len(results["rejections"]))
 
 
 if __name__ == "__main__":

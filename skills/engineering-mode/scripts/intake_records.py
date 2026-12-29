@@ -9,7 +9,7 @@ import intake_probe
 import lean_environment
 import proof_optional
 import proof_shapes
-from engine_io import key, sha
+from engine_io import MIB, encode, key, sha
 from proof_catalog import REF, identifier
 from proof_explore import validate
 
@@ -29,8 +29,64 @@ def names(seq):
     return type(seq) is list and all(type(v) is str and v for v in seq) and len(seq) == len(set(seq))
 
 
+def compact(term):
+    """Use a local table for repeated application trees. Negative integers refer to earlier lists."""
+    if not isinstance(term, list) or len(encode(term)) <= 16384:
+        return term
+    nodes, refs = [], {}
+
+    def intern(value):
+        if type(value) is not list:
+            return value
+        node = tuple(map(intern, value))
+        if node not in refs:
+            nodes.append(list(node))
+            refs[node] = -len(nodes)
+        return refs[node]
+
+    intern(term)
+    return {"nodes": nodes}
+
+
+def expand(term, site, budget):
+    if type(term) is not dict:
+        return term
+    check(set(term) == {"nodes"} and type(term["nodes"]) is list and term["nodes"], site,
+          "Use the ordered node table from the checked telescope.")
+    table, sizes = [], []
+    for i, row in enumerate(term["nodes"]):
+        here = f"{site}/nodes/{i}"
+        check(type(row) is list and 0 < len(row) <= 2048, here, "Restore a nonempty subterm.")
+        node, size = [], len(row) + 1
+        for item in row:
+            check(type(item) in (str, int), here, "Use only constants, argument positions or references.")
+            if type(item) is int and item < 0:
+                j = -item - 1
+                check(j < i, here, "Reference a strictly earlier node.")
+                node.append(table[j])
+                size += sizes[j]
+            else:
+                node.append(item)
+                size += len(encode(item))
+        check(size <= min(MIB, budget), here, "Reduce the expanded telescope or split the source.")
+        table.append(node)
+        sizes.append(size)
+    return table[-1]
+
+
 def table(lib, name):
-    return lib.table("intake/" + name + ".json")
+    rows = lib.table("intake/" + name + ".json")
+    if name != "terms":
+        return rows
+    result, budget = {}, 8 * MIB
+    for n, sig in rows.items():
+        site = "terms.json/" + n
+        term = expand(sig["term"], site, budget)
+        check(compact(term) == sig["term"], site, "Restore the canonical telescope from replay.")
+        result[n] = dict(sig, term=term)
+        budget -= len(encode(result[n]))
+        check(budget >= 0, site, "Split the checked term profile.")
+    return result
 
 
 def validate_sources(policy):
@@ -241,6 +297,7 @@ class Index:
         self.clients = table(lib, "clients")
         digests, imports = verify_files(lib, self.policy, self.clients)
         self.imports = imports
+        self.digests = digests
         receipt = table(lib, "receipts")
         self.terms = table(lib, "terms")
         self.leads = receipt["leads"]

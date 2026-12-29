@@ -20,6 +20,20 @@ Use [roadmap.json](skills/engineering-mode/references/roadmap.json) for stable I
 
 Run `python3 -IB tests/check_machine.py` for the disclosed selector census. Keep compact views opt-in. Before changing defaults, freeze fresh tasks and equal budgets in each supported client. Count all reads, expansions, retries, verification, corrections and losses per accepted result. Require intact duties and independent acceptance. The seven transformations below retain their original exit conditions. Phase 6 stays held.
 
+## Lean intake across the three maps
+
+The [optional Lean profile](skills/engineering-mode/references/intake.md) connects the original questions to typed library declarations and tested receiving proofs. Use the existing engineering entry point. No new skill, default dependency or Engine permission is required for lookup.
+
+| Sprint | Read with navigate.py show | Evidence to preserve |
+| --- | --- | --- |
+| 1 | lean-index | Original theory IDs, public declaration locations, ordered binders, exact terms and assumptions |
+| 2 | lean-replay | Reviewed dependency closures, licenses, port boundaries, isolated builds and fresh kernel checks |
+| 3 | lean-transfer | Existing laws used by typed consumers, including compiler histories, consensus and certified recurrence bounds |
+| 4 | lean-bridges | Conditional entropy, diagonal spectra and decision risk, interval enclosures, exact witnesses and rejected strengthenings |
+| 5 | lean-reuse | Shared reference paths, independently checkable alternatives, withdrawal and restoration under one frozen profile |
+
+The examples are disclosed development cases. The prospective cross-project test below stays open. Admit a new use only after the receiving project checks its own correspondence, replay and authority. Defer the Fourier packing port until a second application proves the global sign and normalization requirements.
+
 ## One question through all three maps
 
 Make [the three maps](docs/discovery-charter.md#three-maps-of-the-same-knowledge) navigable in every direction. Keep one identity for each version of a question, structure or proof. A new association can change who discovers it. Only evidence can change what it proves.

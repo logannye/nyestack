@@ -124,6 +124,15 @@ class IntakeSources(unittest.TestCase):
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, "objects: NYE-INTAKE-02"):
                 replay.check_objects(dict(inventory, **{field: drift}), key(inventory))
 
+    def test_compact_terms_have_bounded_backward_references(self):
+        tree = ["Eq", *([["sample", 0, "$0", "repeated value"]] * 700)]
+        folded = records.compact(tree)
+        self.assertEqual(len(folded["nodes"]), 2)
+        self.assertEqual(tree, records.expand(folded, "example", 65536))
+        for invalid in ([[-1]], [[-2], ["x"]], [[]], [["x"]] + [[-i, -i] for i in range(1, 40)]):
+            with self.assertRaisesRegex(ValueError, "NYE-INTAKE-01"):
+                records.expand({"nodes": invalid}, "example", 65536)
+
     def test_pinned_offline_boundary(self):
         call("replay", "--root", ".", "--lean", "/invalid", "--pin", "untrusted", "--trusted-local",
              "--objects-pin", "unknown", "--scratch", ".", program="intake_replay.py", reject="NYE-INTAKE-02")
@@ -142,6 +151,8 @@ class PublicIntake(unittest.TestCase):
         self.assertEqual(status["questions"], 165)
         self.assertGreaterEqual(status["leads"], 120)
         self.assertEqual(status["external_modules"], 65)
+        self.assertEqual(sum(v["compiled"] for v in status["providers"].values()), status["external_modules"])
+        self.assertEqual(status["providers"]["packs"]["compiled"], 0)
         self.assertEqual(len(status["rejected"]), 5)
         self.assertEqual(status["clients"], len(raw("intake/clients.json")))
         m = call("show", "M55")
@@ -151,6 +162,28 @@ class PublicIntake(unittest.TestCase):
         self.assertIn("long-exact", call("show", "M17")["related_applications"])
         call("show", "M000", reject="NYE-INTAKE-01")
         self.assertTrue(call("route", "recover-pair")["limit"])
+
+    def test_receiving_module_can_be_recovered_in_dependency_order(self):
+        law = "NyeStack.Intake.Diagonal.spectral_calculus"
+        short = call("type", law, "--profile", "client")["signature"]
+        full = call("type", law, "--profile", "client", "--expand")["signature"]
+        self.assertEqual(short["term"], records.compact(full["term"]))
+        self.assertEqual(full, self.index.terms[law])
+        data = call("module", "IntakeSpectral", "--source")
+        self.assertEqual(data["build_order"][-1]["module"], "IntakeSpectral")
+        self.assertEqual(sha(data["source"].encode()), data["build_order"][-1]["sha256"])
+        self.assertEqual(data["direct"], raw("intake/clients.json")["IntakeSpectral"]["imports"])
+        staged = set()
+        for item in data["build_order"]:
+            name = item["module"]
+            self.assertTrue(set(self.index.imports[name]) <= staged)
+            self.assertNotIn(name, staged)
+            staged.add(name)
+        self.assertIn("IntakeQuantum", staged)
+        self.assertNotIn("IntakePrograms", staged)
+        self.assertTrue(any(r.get("port") for r in data["build_order"]))
+        self.assertNotIn("source", call("module", "IntakeOrder"))
+        call("module", "../other", "--source", reject="NYE-INTAKE-01")
 
     def test_signature_and_structure_filters(self):
         for profile, term, q in (("source", "Real.Gamma_add_one", "M55"),
@@ -168,7 +201,7 @@ class PublicIntake(unittest.TestCase):
                 self.assertIn(term, [h["name"] for h in hits["items"]])
         self.assertEqual(call("find", "--name", "NyeStack.Intake.conditioning", "--binder", "500=Fake")["count"], 0)
         call("find", "--name", "A", "--name", "B", reject="NYE-INPUT-001")
-        call("find", "--binder", "-2=Eq", reject="argument --binder")
+        call("find", "--binder=-2=Eq", reject="zero-based SLOT=HEAD")
         call("find", "--limit", "26", reject="NYE-INTAKE-01")
 
     def test_pages_and_cross_domain_results(self):
