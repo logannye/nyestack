@@ -127,6 +127,7 @@ def dependency_graph(files):
 def build(root, lean, dest, policy, clients, jobs=2):
     """Rebuild the locked external slice and check local uses in a clean combined import."""
     lean_environment.verify(lean)
+    pinned = catalog()
     foreign = sources(root, policy)
     local = client_sources(clients)
     require(not local.keys() & foreign.keys(), "modules", "Remove any use of a reserved provider name.")
@@ -135,7 +136,7 @@ def build(root, lean, dest, policy, clients, jobs=2):
     math = root / "mathlib"
     modules = {"modules": {"Intake": {"imports": sorted({m for data in raw.values()
                                                           for m in imports(data) if m.startswith("Mathlib.")} |
-                                        {r[0] for r in catalog().values() if r[0].startswith("Mathlib.")}),
+                                        {r[0] for r in pinned.values() if r[0].startswith("Mathlib.")}),
                                        "core": dict.fromkeys([*raw, "SourceIndex"])}},
                "licenses": decode((REF / "advanced-clients.json").read_bytes(), "licenses")["licenses"],
                "lock": lean_environment.LOCK_SHA256}
@@ -198,7 +199,7 @@ def build(root, lean, dest, policy, clients, jobs=2):
                     errors[name] = str(exc)
                     print(name, str(exc), flush=True)
                 pending.remove(name)
-    indexed = intake_probe.observe(lean, math, catalog(), dest, command)
+    indexed = intake_probe.observe(lean, math, pinned, dest, command)
     print("Observed source declarations", len(indexed), flush=True)
     if pending or errors:
         controls(dest, lean, env, available=outcomes.keys())
@@ -212,7 +213,7 @@ def build(root, lean, dest, policy, clients, jobs=2):
     signatures = reader.signatures(names)
     (dest / "signatures.jsonl").write_bytes(b"\n".join(encode(sig) for sig in signatures.values()))
     rejections = controls(dest, lean, env)
-    return {"schema": "nyestack.lean-replay/1", "signatures": signatures, "index": indexed,
+    return {"schema": "nyestack.lean-replay/1", "signatures": signatures, "index": indexed, "catalog": key(pinned),
             "rejections": rejections, "profile": key(policy), "clients": key(clients),
             "objects": objects, "modules": outcomes, "imports": graph,
             "scope": "Exact applications in this profile only. No independent permission or core admission."}

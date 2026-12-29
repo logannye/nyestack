@@ -4,7 +4,7 @@
       "IntakeFano",
       "IntakeQuantum"
     ],
-    "sha256": "f54d47409912218fc3deb8a4af4107087cce3debd081ae8c62c9a19e4bf0293a"
+    "sha256": "c9c3c8bfe5fe10919f2354d90b9c3af6e8472372f1aaa97e7b5d8d1a1ee0bb68"
   },
   "IntakeCircuits": {
     "imports": [
@@ -32,11 +32,11 @@
       "Mathlib.Algebra.Order.BigOperators.Group.Finset",
       "Mathlib.Data.Rat.BigOperators",
       "Mathlib.Data.Rat.Cast.Order",
-      "Mathlib.Data.Real.Basic",
+      "Mathlib.Basic.Real.Basic",
       "Mathlib.Order.Bounds.Defs",
       "Mathlib.Tactic.NormNum"
     ],
-    "sha256": "64d533c2588a65a221fe594e502a7e47e28f466a8b9387e3a99d8c50dbce264a"
+    "sha256": "d41c929098f8662da8667062fe7fc42aca59e3e870e60a613a551ad5b41fb611"
   },
   "IntakeConvexUse": {
     "imports": [
@@ -57,6 +57,13 @@
       "Mathlib.Tactic.NormNum"
     ],
     "sha256": "c550280479caa6f2c4d43bee8e8514c67591cf84cabe78c11cd888bb622bb9c0"
+  },
+  "IntakeEnclosure": {
+    "imports": [
+      "IntakeInterval",
+      "LeanCert.Core.IntervalRat.Basic"
+    ],
+    "sha256": "549e53fe5ffb800fe20034192637369fa386c3f0c66a6b302d629ff20d032a1e"
   },
   "IntakeEntropy": {
     "imports": [
@@ -91,7 +98,7 @@
     "imports": [
       "IntakeFano"
     ],
-    "sha256": "f85fcbf059fdebc81b64113fa2622ab7106d8a560108b84a06f9acd5ffa18961"
+    "sha256": "02dbccce3a8d6b4f220141c23c6bcd730f070916ea7b2c42ce7c11d38090eaf0"
   },
   "IntakeInterval": {
     "imports": [
@@ -140,6 +147,15 @@
     ],
     "sha256": "8fdc67d1442ab0b08f022d8a2fb07577fc04b56db3560901227c66811f70dfde"
   },
+  "IntakeSpectral": {
+    "imports": [
+      "IntakeQuantum",
+      "Quantum.TraceInequality.Basic",
+      "Mathlib.Algebra.Algebra.Spectrum.Pi",
+      "Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic"
+    ],
+    "sha256": "fa63dfaf27bf79722572b942a80db3d942dea4f5765dffcf0083bf029456df64"
+  },
   "IntakeSymmetry": {
     "imports": [
       "InvariantTransfer"
@@ -161,7 +177,7 @@
       "Mathlib.Analysis.ODE.Gronwall",
       "Mathlib.Tactic.Ring"
     ],
-    "sha256": "d2e249cd86201e03a18e01a7749e9b958e1f710def66a6c7224116d4bbf66b93"
+    "sha256": "3b236cd624f6cfc5a326d2f8fc7a601ac6b1ac0028efb240775c529497603bef"
   },
   "IntakeTriangle": {
     "imports": [
@@ -170,6 +186,6 @@
       "Mathlib.Algebra.BigOperators.Fin",
       "Mathlib.Tactic.FinCases"
     ],
-    "sha256": "29e44c4b8afd4677971b5e743293563729ea2ecd56fe7cf27f8aac943f8f2084"
+    "sha256": "718a08627481df2a6503a30cfe10c00c67717807a88f1258ea96119e293d7689"
   }
 }

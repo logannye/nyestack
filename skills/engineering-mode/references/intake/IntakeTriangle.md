@@ -34,11 +34,11 @@ theorem fractional : IsGreatest continuous (3 / 2) := by
   have hp : Feasible edge (fun _ => 1) (fun _ => 1 / 2) := by
     refine ⟨fun _ => by norm_num, fun i => ?_⟩
     rw [Fin.sum_univ_three]
-    fin_cases i <;> decide
+    fin_cases i <;> norm_num [edge]
   have hd : Prices edge (fun _ => 1) (fun _ => 1 / 2) := by
     refine ⟨fun _ => by norm_num, fun j => ?_⟩
     rw [Fin.sum_univ_three]
-    fin_cases j <;> decide
+    fin_cases j <;> norm_num [edge]
   have h := realOptimum hp hd (v := 3 / 2)
     (by norm_num [Fin.sum_univ_three]) (by norm_num [Fin.sum_univ_three])
   simpa [continuous] using h

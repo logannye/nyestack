@@ -3,30 +3,24 @@ on:
   pull_request:
     paths:
       - '.github/workflows/lean-intake.yml'
-      - 'skills/engineering-mode/references/intake/**'
+      - 'skills/engineering-mode/scripts/**'
       - 'skills/engineering-mode/references/*.lean'
-      - 'skills/engineering-mode/references/lean-environment.json'
-      - 'skills/engineering-mode/references/advanced-clients.json'
-      - 'skills/engineering-mode/scripts/intake*.py'
-      - 'skills/engineering-mode/scripts/lean_environment.py'
-      - 'skills/engineering-mode/scripts/proof_optional.py'
-      - 'skills/engineering-mode/scripts/formal.py'
+      - 'skills/engineering-mode/references/*.json'
+      - 'skills/engineering-mode/references/intake/**'
       - 'skills/verify-contracts/references/lean/Observer.lean'
-      - 'tests/intake_host.py'
+      - 'tests/test_intake.py'
+      - 'tests/check_intake_host.py'
   push:
     branches: [main, check-lean-intake]
     paths:
       - '.github/workflows/lean-intake.yml'
-      - 'skills/engineering-mode/references/intake/**'
+      - 'skills/engineering-mode/scripts/**'
       - 'skills/engineering-mode/references/*.lean'
-      - 'skills/engineering-mode/references/lean-environment.json'
-      - 'skills/engineering-mode/references/advanced-clients.json'
-      - 'skills/engineering-mode/scripts/intake*.py'
-      - 'skills/engineering-mode/scripts/lean_environment.py'
-      - 'skills/engineering-mode/scripts/proof_optional.py'
-      - 'skills/engineering-mode/scripts/formal.py'
+      - 'skills/engineering-mode/references/*.json'
+      - 'skills/engineering-mode/references/intake/**'
       - 'skills/verify-contracts/references/lean/Observer.lean'
-      - 'tests/intake_host.py'
+      - 'tests/test_intake.py'
+      - 'tests/check_intake_host.py'
 permissions:
   contents: read
 jobs:
@@ -49,7 +43,7 @@ jobs:
           tar --zstd -xf lean.tar.zst
           echo "$RUNNER_TEMP/lean-4.37.1-linux/bin" >> "$GITHUB_PATH"
       - name: Rebuild selected sources, check proof terms and replay the joint client
-        run: python3 -IB -u tests/intake_host.py
+        run: python3 -IB -u tests/check_intake_host.py
         env:
           MATHLIB_NO_CACHE_ON_UPDATE: "1"
           LEAN_NUM_THREADS: "2"

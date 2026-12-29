@@ -84,7 +84,7 @@ theorem logTrajectory (t : ℝ) (ht : 0 ≤ t) :
     _ ≤ gronwallBound 0 1 (1 / 20) t := by
       simpa only [NNReal.coe_one, zero_add, sub_zero] using h
     _ = (Real.exp t - 1) / 20 := by
-      rw [gronwallBound_of_K_ne_0 one_ne_zero, one_mul]
+      simp only [gronwallBound_of_K_ne_0 one_ne_zero, one_mul]
       ring
 
 /-- Even exact solutions of the same equation can differ at the initial time. -/

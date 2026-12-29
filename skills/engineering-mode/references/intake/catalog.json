@@ -1,21 +1,21 @@
 {
   "B77": [
     "Mathlib.Combinatorics.SimpleGraph.Acyclic",
-    "IsTree",
-    59,
+    "IsTree.existsUnique_path",
+    262,
     "4769762d5e7fbbb9068f2baa7d89673cb59a1ed5d1629db6f2e7b047de2cee5e"
   ],
   "B94": [
     "Mathlib.Probability.Distributions.Binomial",
-    "binomial",
-    59,
+    "binomial_real_singleton",
+    86,
     "7a4ce6a4792f81b348738519509758c9d8a7f2f970e4035dc94ceee901462496"
   ],
   "B95": [
-    "Mathlib.Combinatorics.SimpleGraph.Metric",
-    "dist",
-    213,
-    "7858ec1c965da0d2d21990fd275b6b6fcc334bba307a911c53c07ac61c9b4b3f"
+    "Mathlib.Data.Finset.Max",
+    "exists_max_image",
+    389,
+    "e45365d40477649bd71154a14a93cf8c02ae0bba6e7d1b42a904e1f081db7998"
   ],
   "B96": [
     "Mathlib.Analysis.ODE.Gronwall",
@@ -24,10 +24,10 @@
     "ca8051c33cd78304d9fa5c3501d4692e9f3769f476ad3e3ce4e6c709f4d0818a"
   ],
   "C01": [
-    "Mathlib.Computability.TuringMachine.Config",
-    "step",
-    505,
-    "49be613a8e4733846c15e859156e1a354ac2fbc6933c985ef82bba20b20c83c5"
+    "Mathlib.Computability.TuringMachine.StackTuringMachine",
+    "tr_respects",
+    687,
+    "e2329d76f426a55bbf3171ba5e40651c4404e2b7caaa62bdfa4b9d814aeb1b6a"
   ],
   "C02": [
     "Mathlib.Computability.NFA",
@@ -42,10 +42,10 @@
     "100c2cbacceffc9dbadeda2574ec7b243cadd35b15d58092a1f56fb10863d4bb"
   ],
   "C04": [
-    "Mathlib.Computability.TuringMachine.Config",
-    "step",
-    505,
-    "49be613a8e4733846c15e859156e1a354ac2fbc6933c985ef82bba20b20c83c5"
+    "Mathlib.Computability.TuringMachine.Computable",
+    "TM2ComputableInPolyTime",
+    174,
+    "3553393400688b11ea8043a1e984f3ddf10d5bc33a168d102b29b1397ce53ffd"
   ],
   "C05": [
     "Mathlib.ModelTheory.Semantics",
@@ -72,10 +72,10 @@
     "3648e503160f3ea0a7829189e4fb1540386f8e0963c1caeb048435dfa03557bc"
   ],
   "C09": [
-    "Mathlib.Data.List.Sort",
-    "mergeSort_eq_self",
-    347,
-    "a57d3a6f408a7040c2ec56bc83798c57abee851a3a7f4f74c7d9f7a1897eb144"
+    "Init.Data.Array.BinSearch",
+    "binSearchAux",
+    22,
+    "c9a332cdc8d9c24013c9223d86f00c37a83596fe468e637903c1acba9ca0a10c"
   ],
   "C10": [
     "Std.Data.DTreeMap.Internal.Balancing",
@@ -84,22 +84,22 @@
     "97c98a7db9f71115825d4e8f0f7562fd99f22853f9dc4d8053c4ad08f11e9747"
   ],
   "C11": [
-    "Mathlib.Combinatorics.SimpleGraph.Metric",
-    "dist",
-    213,
-    "7858ec1c965da0d2d21990fd275b6b6fcc334bba307a911c53c07ac61c9b4b3f"
+    "Mathlib.Combinatorics.SimpleGraph.Walk.Operations",
+    "edges_append",
+    479,
+    "5dcc7501e0d69892d1c5efc6f099f6c93c3ad3b911f2b9e40df4ccad6effd059"
   ],
   "C12": [
-    "Mathlib.Data.List.Infix",
-    "infix_insert",
-    352,
-    "64024605bc277b3f2721aa4c983b86eac9be812488d3be593c4f0313202e762f"
+    "Init.Data.List.Sublist",
+    "infix_append",
+    671,
+    "21989b3207dc70b9097d04587d73562445f1444c72cc1bf377dd9852f6e64d6e"
   ],
   "C13": [
-    "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
-    "det",
-    65,
-    "277685b714319d668eb786e76610c1b603c671bdae022820170ee151a39cb474"
+    "Mathlib.LinearAlgebra.Orientation",
+    "orientation_eq_iff_det_pos",
+    243,
+    "1427641af54c4ffd8583c402e1f5ba01189117663bb6142a7a76047873af73c3"
   ],
   "C14": [
     "Mathlib.Probability.Distributions.Uniform",
@@ -121,14 +121,14 @@
   ],
   "C17": [
     "Mathlib.Computability.StateTransition",
-    "Reaches",
-    41,
+    "tr_eval",
+    198,
     "0d2b8602e04680c56d8d6e513540e7b8c91087e16677ff2baf397acee967166b"
   ],
   "C18": [
     "Mathlib.Computability.StateTransition",
-    "Reaches",
-    41,
+    "tr_eval",
+    198,
     "0d2b8602e04680c56d8d6e513540e7b8c91087e16677ff2baf397acee967166b"
   ],
   "C19": [
@@ -139,20 +139,20 @@
   ],
   "C20": [
     "Mathlib.Computability.StateTransition",
-    "Reaches",
-    41,
+    "tr_eval",
+    198,
     "0d2b8602e04680c56d8d6e513540e7b8c91087e16677ff2baf397acee967166b"
   ],
   "C21": [
-    "Mathlib.Computability.StateTransition",
-    "Reaches",
-    41,
-    "0d2b8602e04680c56d8d6e513540e7b8c91087e16677ff2baf397acee967166b"
+    "Mathlib.Logic.Relation",
+    "ReflTransGen",
+    384,
+    "73aacff228478a4159d62b54c946dc3552814e478e78bb155a62fcc2229110d2"
   ],
   "C22": [
     "Mathlib.Order.GaloisConnection.Defs",
-    "monotone_l_comp_u",
-    87,
+    "le_u_l",
+    80,
     "994d134674f3ad36cdd2bb04d2f8d350dd3d092d45fac0037a0c42f0b6b54902"
   ],
   "C23": [
@@ -162,15 +162,15 @@
     "7aea1fe3901a9b2a2c93abf3f8867d6e9045183ff01a4c8a7c3378b3720ae702"
   ],
   "C24": [
-    "Mathlib.Computability.StateTransition",
-    "Reaches",
-    41,
-    "0d2b8602e04680c56d8d6e513540e7b8c91087e16677ff2baf397acee967166b"
+    "Mathlib.Logic.Relation",
+    "ReflTransGen",
+    384,
+    "73aacff228478a4159d62b54c946dc3552814e478e78bb155a62fcc2229110d2"
   ],
   "C27": [
     "Mathlib.Computability.StateTransition",
-    "Reaches",
-    41,
+    "EvalsToInTime",
+    268,
     "0d2b8602e04680c56d8d6e513540e7b8c91087e16677ff2baf397acee967166b"
   ],
   "C29": [
@@ -180,15 +180,15 @@
     "78819c95308f58689538d85b333641066a75e9427ac641900093c3b401500316"
   ],
   "C31": [
-    "Init.Data.BitVec.Lemmas",
-    "add_def",
-    3798,
-    "8bb48303275f53e1ce1122033211a478b668ab346632053b4f453cc7332ec66d"
+    "Init.Data.BitVec.Bitblast",
+    "adc_spec",
+    298,
+    "2eeec02c07db37be1ed8f4b829d67e0a425fe7c5875135e8ad7a7841b5d147d0"
   ],
   "C32": [
     "Mathlib.Computability.StateTransition",
-    "Reaches",
-    41,
+    "tr_reaches",
+    171,
     "0d2b8602e04680c56d8d6e513540e7b8c91087e16677ff2baf397acee967166b"
   ],
   "C33": [
@@ -216,10 +216,10 @@
     "5bf44f87076d9f73faa4fbd0f464b6ad5c247401d9f022813ae9b6472611fedb"
   ],
   "C39": [
-    "Mathlib.Computability.StateTransition",
-    "Reaches",
-    41,
-    "0d2b8602e04680c56d8d6e513540e7b8c91087e16677ff2baf397acee967166b"
+    "Mathlib.Logic.Relation",
+    "ReflTransGen",
+    384,
+    "73aacff228478a4159d62b54c946dc3552814e478e78bb155a62fcc2229110d2"
   ],
   "C40": [
     "Init.Data.List.Lemmas",
@@ -228,28 +228,28 @@
     "20dcbe6fc43aaffbc6f9d7d198ee84ff1a889f56075e26d9f81e69b5bee095a3"
   ],
   "C41": [
-    "Mathlib.Computability.StateTransition",
-    "Reaches",
-    41,
-    "0d2b8602e04680c56d8d6e513540e7b8c91087e16677ff2baf397acee967166b"
+    "Mathlib.Logic.Relation",
+    "ReflTransGen",
+    384,
+    "73aacff228478a4159d62b54c946dc3552814e478e78bb155a62fcc2229110d2"
   ],
   "C42": [
-    "Mathlib.Computability.StateTransition",
-    "Reaches",
-    41,
-    "0d2b8602e04680c56d8d6e513540e7b8c91087e16677ff2baf397acee967166b"
+    "Mathlib.Logic.Relation",
+    "ReflTransGen",
+    384,
+    "73aacff228478a4159d62b54c946dc3552814e478e78bb155a62fcc2229110d2"
   ],
   "C43": [
-    "Mathlib.Computability.StateTransition",
-    "Reaches",
-    41,
-    "0d2b8602e04680c56d8d6e513540e7b8c91087e16677ff2baf397acee967166b"
+    "Mathlib.Logic.Relation",
+    "ReflTransGen",
+    384,
+    "73aacff228478a4159d62b54c946dc3552814e478e78bb155a62fcc2229110d2"
   ],
   "C44": [
-    "Mathlib.Combinatorics.SimpleGraph.Paths",
-    "IsPath",
-    66,
-    "1dca0d4a5608001b1f146abe776a01572d01f9e507275592766f2c3120fbd824"
+    "Mathlib.Logic.Relation",
+    "TransGen.lift",
+    688,
+    "73aacff228478a4159d62b54c946dc3552814e478e78bb155a62fcc2229110d2"
   ],
   "C46": [
     "Mathlib.Data.Set.Basic",
@@ -265,8 +265,8 @@
   ],
   "C49": [
     "Init.Data.Array.Lemmas",
-    "getElem_pop",
-    229,
+    "getElem_eq_iff",
+    168,
     "6cdf27c4894d90bc75f1231f289ebc00f4a8e3868633eaa97447699bcccee1bb"
   ],
   "C50": [
@@ -276,28 +276,28 @@
     "5bf44f87076d9f73faa4fbd0f464b6ad5c247401d9f022813ae9b6472611fedb"
   ],
   "C51": [
-    "Mathlib.Computability.StateTransition",
-    "Reaches",
-    41,
-    "0d2b8602e04680c56d8d6e513540e7b8c91087e16677ff2baf397acee967166b"
+    "Mathlib.Logic.Relation",
+    "ReflTransGen",
+    384,
+    "73aacff228478a4159d62b54c946dc3552814e478e78bb155a62fcc2229110d2"
   ],
   "C52": [
-    "Mathlib.InformationTheory.KullbackLeibler.DataProcessing",
-    "klDiv_comp_right_le",
-    187,
-    "36e4c7e65c849bfc159933be77820f626083101f161e007ccb31276b180eac35"
+    "Mathlib.Probability.Kernel.Composition.MeasureCompProd",
+    "compProd_apply",
+    63,
+    "ad996c7d43628357ff61ca3509287e0d789c0768ccd27ab4267d023b3396a423"
   ],
   "C54": [
-    "Mathlib.Data.Multiset.Count",
-    "count",
-    124,
-    "a4fdc699da4668bc8a397963587545a8022bb7db82bd9e6d3e1f2f897e9a304e"
+    "Mathlib.Data.Multiset.Bind",
+    "bind_filterMap",
+    213,
+    "0dcdcfc1eb9044638a6834f971decd6376f33ce87b47e6691a22c7c0b26c6fcf"
   ],
   "C55": [
-    "Mathlib.Computability.StateTransition",
-    "Reaches",
-    41,
-    "0d2b8602e04680c56d8d6e513540e7b8c91087e16677ff2baf397acee967166b"
+    "Mathlib.Logic.Relation",
+    "ReflTransGen",
+    384,
+    "73aacff228478a4159d62b54c946dc3552814e478e78bb155a62fcc2229110d2"
   ],
   "C56": [
     "Init.Data.List.Lemmas",
@@ -313,15 +313,15 @@
   ],
   "C58": [
     "Mathlib.Data.List.Sort",
-    "mergeSort_eq_self",
-    347,
+    "Perm.eq_of_sortedLE",
+    645,
     "a57d3a6f408a7040c2ec56bc83798c57abee851a3a7f4f74c7d9f7a1897eb144"
   ],
   "C59": [
-    "Mathlib.Topology.MetricSpace.Pseudo.Defs",
-    "dist_triangle",
-    216,
-    "66997d1561b1000e3f1c6dd814a9e81a04074e9d5288c92ce41f89d8740f4441"
+    "Mathlib.Data.Finset.Max",
+    "exists_max_image",
+    389,
+    "e45365d40477649bd71154a14a93cf8c02ae0bba6e7d1b42a904e1f081db7998"
   ],
   "C60": [
     "Mathlib.ModelTheory.Semantics",
@@ -336,22 +336,22 @@
     "fd992ff3f56056b50960a5792d7ace70627d21f0f5ce195ae20c108c5622ce0b"
   ],
   "C63": [
-    "Mathlib.Probability.ConditionalProbability",
-    "cond_eq_inv_mul_cond_mul",
-    284,
-    "083d7422c37b6807702b701d3839cf8589a3c172ae7d2d8bfe51b6b3645b46e3"
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "mul_sum",
+    62,
+    "6f9802cae2aec968d8aa181341f5c893e76979e3dde8487fa03d76a740c8dda9"
   ],
   "C64": [
-    "Mathlib.Combinatorics.SimpleGraph.Metric",
-    "dist",
-    213,
-    "7858ec1c965da0d2d21990fd275b6b6fcc334bba307a911c53c07ac61c9b4b3f"
+    "Mathlib.Combinatorics.SimpleGraph.Walk.Operations",
+    "edges_append",
+    479,
+    "5dcc7501e0d69892d1c5efc6f099f6c93c3ad3b911f2b9e40df4ccad6effd059"
   ],
   "C65": [
-    "Mathlib.Computability.StateTransition",
-    "Reaches",
-    41,
-    "0d2b8602e04680c56d8d6e513540e7b8c91087e16677ff2baf397acee967166b"
+    "Mathlib.Logic.Relation",
+    "ReflTransGen",
+    384,
+    "73aacff228478a4159d62b54c946dc3552814e478e78bb155a62fcc2229110d2"
   ],
   "C69": [
     "Mathlib.Analysis.Convex.Jensen",
@@ -372,15 +372,15 @@
     "a1eeb49413f970075a0b6a59da409b2103c5755c0a5b8551430bed056e6834bd"
   ],
   "C72": [
-    "Mathlib.GroupTheory.GroupAction.Quotient",
-    "card_orbit_mul_card_stabilizer_eq_card_group",
-    188,
-    "e7d5aeaab60c363b43f16781301200092fa1bfbfa7c9545531421b335ec2303d"
+    "Mathlib.RepresentationTheory.Invariants",
+    "averageMap_invariant",
+    134,
+    "99506860b6b986cc3b1bfa1d354f5f6c5e63843ee256e59f182550db99b9db45"
   ],
   "C73": [
     "Mathlib.Topology.MetricSpace.Contracting",
-    "dist_fixedPoint_le",
-    293,
+    "tendsto_iterate_fixedPoint",
+    309,
     "6d0589ef16f791a81774d674d4e5195ee21a29b5b70a1989b3a1b9230c2345f0"
   ],
   "C74": [
@@ -402,27 +402,27 @@
     "1473d48d596ee1d36766ada393820eb28872f3c19c26e48f481bf9bb37666725"
   ],
   "C78": [
-    "Mathlib.Analysis.Calculus.FDeriv.Comp",
-    "fderiv_comp",
-    168,
-    "a1eeb49413f970075a0b6a59da409b2103c5755c0a5b8551430bed056e6834bd"
+    "Mathlib.Analysis.Calculus.FDeriv.Add",
+    "fderiv_sum",
+    449,
+    "a5a5810d71f00936409e6ce5c8d96556672799b077b127a02be12c3037c54860"
   ],
   "C80": [
-    "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
-    "det",
-    65,
-    "277685b714319d668eb786e76610c1b603c671bdae022820170ee151a39cb474"
+    "Mathlib.LinearAlgebra.Orientation",
+    "orientation_eq_iff_det_pos",
+    243,
+    "1427641af54c4ffd8583c402e1f5ba01189117663bb6142a7a76047873af73c3"
   ],
   "C81": [
-    "Mathlib.Analysis.Fourier.ZMod",
-    "dft",
-    90,
-    "1473d48d596ee1d36766ada393820eb28872f3c19c26e48f481bf9bb37666725"
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "sum_mul",
+    59,
+    "6f9802cae2aec968d8aa181341f5c893e76979e3dde8487fa03d76a740c8dda9"
   ],
   "C82": [
     "Mathlib.Computability.Encoding",
-    "Encoding.encode_injective",
-    51,
+    "Encoding",
+    41,
     "1a56bbba636a71d1286c12a811a6ef1bdab6342aa6122f72cf0f40f9ea50a8b6"
   ],
   "C91": [
@@ -432,10 +432,10 @@
     "8f0a56372daff1314cf3da0a17b62f1cb8d19e3d6a7867a5869f2f3979ab8c74"
   ],
   "C92": [
-    "Mathlib.Algebra.Polynomial.Derivative",
-    "derivative",
-    51,
-    "fcabc3fff0008937d2b6d1744b8503ada8e2b4225a68a18523c4bfe37d0bbd63"
+    "Mathlib.Algebra.MvPolynomial.Eval",
+    "eval₂Hom",
+    160,
+    "ffdd89dfc400dbd0db877b92297ceb4c7bd452ef941c9326ac565a79caf76fa5"
   ],
   "C94": [
     "Mathlib.Combinatorics.SimpleGraph.Acyclic",
@@ -457,8 +457,8 @@
   ],
   "M04": [
     "Mathlib.ModelTheory.Semantics",
-    "realize_relabelEquiv",
-    490,
+    "realize_sentence",
+    1018,
     "c815f1728cac363d48282095998f354c8275572ddacbe8e581169151409980dc"
   ],
   "M05": [
@@ -480,10 +480,10 @@
     "c815f1728cac363d48282095998f354c8275572ddacbe8e581169151409980dc"
   ],
   "M08": [
-    "Mathlib.Algebra.FreeAlgebra",
-    "lift",
-    372,
-    "aad99c33fb55539805ee43cbc5f894e252f197359c7f4fe53a1473eeb37b82c8"
+    "Mathlib.ModelTheory.Semantics",
+    "HomClass.realize_term",
+    232,
+    "c815f1728cac363d48282095998f354c8275572ddacbe8e581169151409980dc"
   ],
   "M09": [
     "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
@@ -511,8 +511,8 @@
   ],
   "M13": [
     "Mathlib.FieldTheory.Galois.Basic",
-    "fixedField",
-    206,
+    "intermediateFieldEquivSubgroup",
+    370,
     "666b36c48bcfc3f645eaf7bfca03b906d131974ea309e823891581504b992bab"
   ],
   "M14": [
@@ -528,16 +528,16 @@
     "0360c591dbdedbe808a883c1a548662381d6b6371120888e17ee8e6d298865b7"
   ],
   "M16": [
-    "Mathlib.CategoryTheory.Yoneda",
-    "yonedaEquiv",
-    722,
-    "8fefce66edd413985ef20cbc783963032692ea60a298a8b64cfa34251dd49b1b"
+    "Mathlib.CategoryTheory.Limits.Shapes.IsTerminal",
+    "IsTerminal.uniqueUpToIso",
+    146,
+    "e0f2fc0c26cf251504840fb59f12ce9ec7a005322ae71acce5ef89275989f570"
   ],
   "M17": [
-    "Mathlib.Algebra.Homology.HomologySequence",
-    "homology_exact₁",
-    292,
-    "a930094dd754c53bcb4016b521645477bd3a90fb4aad30d64727e428bb389071"
+    "Mathlib.Algebra.Homology.HomologySequenceLemmas",
+    "composableArrows₅_exact",
+    81,
+    "2a0d27c6f4391f46330e6264f51b01384bff916207c3b663f0edf0dd441122ae"
   ],
   "M18": [
     "Mathlib.GroupTheory.MonoidLocalization.GrothendieckGroup",
@@ -577,15 +577,15 @@
   ],
   "M24": [
     "Mathlib.Combinatorics.Enumerative.Partition.Glaisher",
-    "card_restricted_eq_card_countRestricted",
-    156,
+    "card_odds_eq_card_distincts",
+    161,
     "b4d84d9076746bf4e7e87ce8624832f2e2cf4c80784ec695b6be96cd8bc545a9"
   ],
   "M25": [
-    "Mathlib.Combinatorics.Enumerative.Partition.Glaisher",
-    "card_restricted_eq_card_countRestricted",
-    156,
-    "b4d84d9076746bf4e7e87ce8624832f2e2cf4c80784ec695b6be96cd8bc545a9"
+    "Mathlib.Combinatorics.Enumerative.Partition.Basic",
+    "partitionWithPartEquiv",
+    236,
+    "5aba98f4845e739652c9aa3e09544b8b875f5432acdb621de7a832be9678f92f"
   ],
   "M26": [
     "Mathlib.NumberTheory.ModularForms.Basic",
@@ -594,16 +594,16 @@
     "91efa4fa3d5dda5fc97c4b410b5fe6b10a0d5e6cf06687ad217149cf940c7a26"
   ],
   "M27": [
-    "Mathlib.Combinatorics.Enumerative.Catalan.Basic",
-    "catalan",
-    55,
-    "242a92d55c6b0718449533ad348dad452bd5a714fecc99422890878a8e85dcb8"
+    "Mathlib.Combinatorics.Enumerative.DyckWord",
+    "card_dyckWord_semilength_eq_catalan",
+    552,
+    "9b5b9e272e3827a8e5f0f7baf9f9f2fb1be53abdb6a3404f6f9ca59e22793d31"
   ],
   "M28": [
-    "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex",
-    "Coloring",
-    73,
-    "255f6d56451005b24218d320596f312a220552b3a0ed8c889cc22e54302937cd"
+    "Mathlib.Combinatorics.SimpleGraph.Coloring.EdgeLabeling",
+    "TopEdgeLabeling",
+    71,
+    "b11fc23d4ebfa20c248d49fdcbac605b0da25eeee1c75702c5e4e3abfefad869"
   ],
   "M29": [
     "Mathlib.Combinatorics.SimpleGraph.Acyclic",
@@ -613,8 +613,8 @@
   ],
   "M30": [
     "Mathlib.Order.FixedPoints",
-    "isFixedPt_lfp",
-    77,
+    "isLeast_lfp",
+    88,
     "fd992ff3f56056b50960a5792d7ace70627d21f0f5ce195ae20c108c5622ce0b"
   ],
   "M31": [
@@ -648,21 +648,21 @@
     "7324e3b03b72681c5f9186b4271e7cf546acc20a5263848ff6e51fc236884d20"
   ],
   "M36": [
-    "Mathlib.LinearAlgebra.AffineSpace.AffineEquiv",
-    "linearHom",
-    359,
-    "4e287a9eaece264e6328a739e30d8334534e58c2f9484ce35db37327f0f3695b"
+    "Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic",
+    "parallel_iff_direction_eq_and_eq_bot_iff_eq_bot",
+    980,
+    "542c5f54ff62cb5762a7d13f7c5886e977c07f673477e403dda38a38391bf579"
   ],
   "M37": [
     "Mathlib.AlgebraicGeometry.Spec",
-    "toSpecΓ",
-    278,
+    "LocallyRingedSpace.SpecΓIdentity",
+    298,
     "4ce986882153f11ae60dc98eb35c5c952d1e2f901d7a40de83dadf1a07362aff"
   ],
   "M38": [
     "Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita",
-    "isLeviCivitaConnection_leviCivitaConnection",
-    411,
+    "IsLeviCivitaConnection.uniqueness",
+    258,
     "3241c5f294c84613e81929971e290ce0bdb3fe2599da5e5b08ef7198b9a8ab74"
   ],
   "M39": [
@@ -696,10 +696,10 @@
     "c159890f24dd90d36273cf723f3bfec7467b1d71ca76673c35069bec3a467ac1"
   ],
   "M44": [
-    "Mathlib.Geometry.Manifold.ContMDiff.Basic",
-    "contMDiff_id",
-    154,
-    "3da19eef6f67424c2fa075e3ce8c301bf7ec03d4b1929ad90ce1dfebef5d7b90"
+    "Mathlib.Geometry.Manifold.Submersion",
+    "IsSubmersionAt",
+    178,
+    "46b2adb66ca6495f27e82b9d2350c0ff912e381ec9c5bedcbad9ad789f168427"
   ],
   "M45": [
     "Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic",
@@ -733,8 +733,8 @@
   ],
   "M50": [
     "Mathlib.Analysis.Fourier.AddCircle",
-    "fourierBasis",
-    416,
+    "tsum_sq_fourierCoeff",
+    458,
     "136c90c8def649c5bd1b9f6f907f0b6081f1702b972ed6775c5b29899e96f844"
   ],
   "M51": [
@@ -745,8 +745,8 @@
   ],
   "M52": [
     "Mathlib.Analysis.CStarAlgebra.Spectrum",
-    "spectrum_eq",
-    258,
+    "IsSelfAdjoint.im_eq_zero_of_mem_spectrum",
+    199,
     "c2773c39ab84b07b930ce809b07ab926c0b137c3ae18779423c4258512c0d90b"
   ],
   "M53": [
@@ -764,7 +764,7 @@
   "M55": [
     "Mathlib.Analysis.SpecialFunctions.Gamma.Basic",
     "Gamma_add_one",
-    315,
+    413,
     "9b302973d35ba37091900792d31378b547de60ecb1b38069a8b685742078df4d"
   ],
   "M56": [
@@ -774,10 +774,10 @@
     "79dc90570ed17e36dc64bcefe1ba1f5e44711652d37490fc8305e65c8170982b"
   ],
   "M57": [
-    "Mathlib.Analysis.ODE.Gronwall",
-    "dist_le_of_trajectories_ODE",
-    235,
-    "ca8051c33cd78304d9fa5c3501d4692e9f3769f476ad3e3ce4e6c709f4d0818a"
+    "Mathlib.Analysis.ODE.ExistUnique",
+    "ODE_solution_unique_univ",
+    344,
+    "a8df0c14c09bc3e4841ea3fb7f2bc9f91b1ff6f7f47f5e9e46f69a9035f8b80c"
   ],
   "M58": [
     "Mathlib.MeasureTheory.Integral.DivergenceTheorem",
@@ -786,16 +786,16 @@
     "878ec5c22c5f9fcf8e6d3dfb6822d63d7e62ea6aee064ae62f976879b0c2a1fa"
   ],
   "M59": [
-    "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic",
-    "map_smul_of_tower",
-    251,
-    "27553b5907966428c336b19b48220dab056bf461244306638a701a4e27593187"
+    "Mathlib.Topology.Instances.RealVectorSpace",
+    "toRealLinearMap",
+    38,
+    "2c4525de7bd1f931d075bd152563a80d738acd33cb24dc0cd80d4f419c543e25"
   ],
   "M60": [
-    "Mathlib.Dynamics.TopologicalEntropy.NetEntropy",
-    "IsDynNetIn",
-    77,
-    "3e0ea1ec79bb7223d33585e79b95f85e8f7f5fa13a32cd2632d33bb303d4a6ae"
+    "Mathlib.Topology.MetricSpace.PiNat",
+    "dist_eq_of_ne",
+    271,
+    "12bd6ae8ad6737a8b9e42d9b50415b9cbdcb6d90406d71ea376c4dab44283db6"
   ],
   "M61": [
     "Mathlib.Dynamics.BirkhoffSum.Average",
@@ -810,10 +810,10 @@
     "bc3098140da0d93ec996d179e4cfb0ec0fe73cbff1a6d14cbaef744c4d347c33"
   ],
   "M63": [
-    "Mathlib.Probability.Kernel.Composition.Comp",
-    "comp_assoc",
-    145,
-    "2994ca487e7a605f180d930540f16345261aa86080d8e78a4d8434cb9c118668"
+    "Mathlib.Probability.Kernel.Invariance",
+    "Invariant",
+    40,
+    "dafc649797308ee29796cf19e5606c2248b5efaa3a21645ece5e6f12a4d70975"
   ],
   "M64": [
     "Mathlib.Probability.BrownianMotion.Basic",
@@ -828,10 +828,10 @@
     "ffd414e56b8cbd175480f3bedb567652dd2d2415eeb1f7ab2c5763d456ce3f77"
   ],
   "M66": [
-    "Mathlib.Analysis.SpecialFunctions.Gamma.Beta",
-    "betaIntegral",
-    61,
-    "9142514ab7d97a8140b88ca6a750866f4dba110afa6bb076b925ee490bda1313"
+    "Mathlib.Probability.Distributions.Beta",
+    "betaPDF_of_pos_lt_one",
+    78,
+    "98f46b2b9c3b4cb7183209712bf171a9a3ad30e5f6b1ab0daabe17811b851fee"
   ],
   "M67": [
     "Mathlib.Probability.Distributions.Uniform",
@@ -864,10 +864,10 @@
     "a57d3a6f408a7040c2ec56bc83798c57abee851a3a7f4f74c7d9f7a1897eb144"
   ],
   "M72": [
-    "Mathlib.Computability.TuringMachine.Config",
-    "step",
-    505,
-    "49be613a8e4733846c15e859156e1a354ac2fbc6933c985ef82bba20b20c83c5"
+    "Mathlib.Computability.TuringMachine.Computable",
+    "TM2ComputableInPolyTime",
+    174,
+    "3553393400688b11ea8043a1e984f3ddf10d5bc33a168d102b29b1397ce53ffd"
   ],
   "M73": [
     "Mathlib.Analysis.ODE.Gronwall",
@@ -876,10 +876,10 @@
     "ca8051c33cd78304d9fa5c3501d4692e9f3769f476ad3e3ce4e6c709f4d0818a"
   ],
   "M74": [
-    "Mathlib.Algebra.Polynomial.Derivative",
-    "derivative",
-    51,
-    "fcabc3fff0008937d2b6d1744b8503ada8e2b4225a68a18523c4bfe37d0bbd63"
+    "Mathlib.Analysis.Calculus.Deriv.Polynomial",
+    "hasDerivAt",
+    68,
+    "25dd350016bbe74a0334576447dbb3c87550bfe22713c0ceba3165882e026d88"
   ],
   "M75": [
     "Mathlib.InformationTheory.KullbackLeibler.DataProcessing",
@@ -924,10 +924,10 @@
     "2847df6fe3cfa8fcab30f21ac11e67447301fcb2d0f423e2445316a625d068d0"
   ],
   "M82": [
-    "Mathlib.Combinatorics.SimpleGraph.Metric",
-    "dist",
-    213,
-    "7858ec1c965da0d2d21990fd275b6b6fcc334bba307a911c53c07ac61c9b4b3f"
+    "Mathlib.Combinatorics.SimpleGraph.Acyclic",
+    "Connected.maximal_le_isAcyclic_iff_isTree",
+    424,
+    "4769762d5e7fbbb9068f2baa7d89673cb59a1ed5d1629db6f2e7b047de2cee5e"
   ],
   "M84": [
     "Mathlib.Analysis.InnerProductSpace.Spectrum",
@@ -942,10 +942,10 @@
     "e45365d40477649bd71154a14a93cf8c02ae0bba6e7d1b42a904e1f081db7998"
   ],
   "M86": [
-    "Mathlib.Analysis.Convex.Jensen",
-    "ConvexOn.map_sum_le",
-    67,
-    "d30cc6bdfa1c0bd7822c0d9f100951286af2e84fdc4a073fa2f66ba3dc85d65c"
+    "Mathlib.Algebra.Order.Rearrangement",
+    "Monovary.sum_mul_comp_perm_le_sum_mul",
+    442,
+    "eb10581c2eeaea205f6413736936a0fd9261e43c1ad5e22e1007e999586c7fab"
   ],
   "P02": [
     "Mathlib.Analysis.Calculus.DifferentialForm.Basic",

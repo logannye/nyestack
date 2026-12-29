@@ -31,8 +31,9 @@ theorem decisionLimit (ρ : Measure (Bool × T)) [IsProbabilityMeasure ρ] (pred
       Real.binEntropy (ρ.real {w | w.1 ≠ predict w.2})) ≤
       umegaki (atoms ρ) (atoms (ρ.fst.prod ρ.snd)) := by
   rw [againstProduct]
-  have h := binaryFano ρ (X := (Prod.fst : Bool × T → Bool))
-    (Y := (Prod.snd : Bool × T → T)) measurable_fst measurable_snd predict
+  have pairFano (X : Bool × T → Bool) (Y : Bool × T → T) (hX : Measurable X) (hY : Measurable Y) :=
+    binaryFano ρ hX hY predict
+  have h := pairFano Prod.fst Prod.snd measurable_fst measurable_snd
   have e : (fun w : Bool × T => (w.1, w.2)) = id := rfl
   rw [e, Measure.map_id] at h
   exact h
