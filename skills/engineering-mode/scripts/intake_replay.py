@@ -141,6 +141,43 @@ def kernel_line(name, actual, modules):
     return sha(expected)
 
 
+def write_observer(lib, dest):
+    observer = formal.OBSERVER
+    # Keep the original canonical expression printer and transitive axiom walk.
+    marker = '("signature", toJson'
+    template = lib.asset(observer).decode()
+    require(template.count(marker) == 1, observer, "Reconcile the value projection with the reviewed observer.")
+    projection = '("valueRefs", toJson ((c.value? true).toList.flatMap fun v => v.getUsedConstantsAsSet.toList.map toString)),'
+    (dest / "Observe.lean").write_text(template.replace(marker, projection + marker))
+
+
+def run_graph(graph, jobs, compile_one):
+    """Submit only ready modules. Keep failed imports and their blocked consumers distinct."""
+    outcomes, errors = {}, {}
+    schedule = TopologicalSorter(graph)
+    schedule.prepare()
+    ready, tasks = [], {}
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        while True:
+            ready.extend(sorted(schedule.get_ready()))
+            while ready and len(tasks) < jobs:
+                name = ready.pop(0)
+                tasks[pool.submit(compile_one, name)] = name
+            if not tasks:
+                break
+            for task in wait(tasks, return_when=FIRST_COMPLETED).done:
+                name = tasks.pop(task)
+                try:
+                    outcomes[name] = task.result()
+                    schedule.done(name)
+                    print("Replayed", name, flush=True, file=sys.stderr)
+                except (ValueError, OSError, subprocess.SubprocessError) as exc:
+                    errors[name] = str(exc)
+                    print(name, str(exc), flush=True, file=sys.stderr)
+    pending = graph.keys() - outcomes.keys() - errors.keys()
+    return outcomes, errors, pending
+
+
 def build(lib, root, lean, dest, prepared, jobs=1):
     """Check the whole candidate against one immutable set of independently reviewed inputs."""
     policy, clients = records.table(lib, "sources"), records.table(lib, "clients")
@@ -154,13 +191,7 @@ def build(lib, root, lean, dest, prepared, jobs=1):
         source = dest / lean_file(name)
         source.parent.mkdir(parents=True, exist_ok=True)
         source.write_bytes(data)
-    observer = formal.OBSERVER
-    # Keep the original canonical expression printer and transitive axiom walk.
-    marker = '("signature", toJson'
-    template = lib.asset(observer).decode()
-    require(template.count(marker) == 1, observer, "Reconcile the value projection with the reviewed observer.")
-    projection = '("valueRefs", toJson ((c.value? true).toList.flatMap fun v => v.getUsedConstantsAsSet.toList.map toString)),'
-    (dest / "Observe.lean").write_text(template.replace(marker, projection + marker))
+    write_observer(lib, dest)
     env = dict(LEAN_NUM_THREADS="1", HOME=str(dest), TMPDIR=str(dest), LANG="C.UTF-8",
                PATH=str(lean.parent) + os.pathsep + os.defpath, LEAN_PATH=os.pathsep.join([str(dest), *paths]))
 
@@ -188,28 +219,7 @@ def build(lib, root, lean, dest, prepared, jobs=1):
             (dest / (name + ".values.jsonl")).write_bytes(encode(proofs))
         return record
 
-    outcomes, errors = {}, {}
-    schedule = TopologicalSorter(graph)
-    schedule.prepare()
-    ready, tasks = [], {}
-    with ThreadPoolExecutor(max_workers=jobs) as pool:
-        while True:
-            ready.extend(sorted(schedule.get_ready()))
-            while ready and len(tasks) < jobs:
-                name = ready.pop(0)
-                tasks[pool.submit(compile_one, name)] = name
-            if not tasks:
-                break
-            for task in wait(tasks, return_when=FIRST_COMPLETED).done:
-                name = tasks.pop(task)
-                try:
-                    outcomes[name] = task.result()
-                    schedule.done(name)
-                    print("Replayed", name, flush=True, file=sys.stderr)
-                except (ValueError, OSError, subprocess.SubprocessError) as exc:
-                    errors[name] = str(exc)
-                    print(name, str(exc), flush=True, file=sys.stderr)
-    pending = raw.keys() - outcomes.keys() - errors.keys()
+    outcomes, errors, pending = run_graph(graph, jobs, compile_one)
     indexed = intake_probe.observe(lean, math, pinned, dest, command)
     print("Observed source declarations", len(indexed), flush=True, file=sys.stderr)
     if pending or errors:
@@ -244,7 +254,10 @@ def rejection(filename, source, code, raw):
 
 
 def controls(lib, dest, lean, env, *, available=None):
-    challenges = records.table(lib, "rejections")
+    return check_controls(records.table(lib, "rejections"), dest, lean, env, available=available)
+
+
+def check_controls(challenges, dest, lean, env, *, available=None):
     results = {}
     for name, source in challenges.items():
         require(re.fullmatch(r"[A-Z][a-z]+", name) and type(source) is str, name,
