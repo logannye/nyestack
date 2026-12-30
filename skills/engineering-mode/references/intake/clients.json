@@ -5,12 +5,27 @@
     ],
     "sha256": "da34a4c28b699c8aac023b28efaf6d15530d2a6deab9a6f73f5636636eb1ef46"
   },
+  "IntakeBranching": {
+    "imports": [
+      "IntakeTraces",
+      "IntakeObservation",
+      "Cslib.Foundations.Semantics.LTS.Bisimulation"
+    ],
+    "sha256": "368ea03e3626fd745a14e63ddd7df251845b921b507826a344e1ca8e7e1998e4"
+  },
   "IntakeBridge": {
     "imports": [
       "IntakeFano",
       "IntakeQuantum"
     ],
     "sha256": "c9c3c8bfe5fe10919f2354d90b9c3af6e8472372f1aaa97e7b5d8d1a1ee0bb68"
+  },
+  "IntakeChannel": {
+    "imports": [
+      "IntakeRisk",
+      "Mathlib.Probability.ProbabilityMassFunction.Monad"
+    ],
+    "sha256": "6bec7d1ddbadda8a55c5fb0a41ae392ac2e26f1d11fffb7681b94fe44b6d5108"
   },
   "IntakeCircuits": {
     "imports": [
@@ -114,6 +129,21 @@
     ],
     "sha256": "08f6f429ab2e3680f7def6a6eb5986cce24c71aa760d188771a821adbe13140a"
   },
+  "IntakeMotion": {
+    "imports": [
+      "Physlib.ClassicalMechanics.DampedHarmonicOscillator.Basic",
+      "Stability",
+      "Mathlib.LinearAlgebra.Matrix.Notation",
+      "Mathlib.Tactic.FinCases"
+    ],
+    "sha256": "695a4a2939eaa447f30cbc4b957e227e5a3b8efb731d90b1adcbb704c0e4d599"
+  },
+  "IntakeObservation": {
+    "imports": [
+      "Mathlib.CategoryTheory.Category.Preorder"
+    ],
+    "sha256": "246088157afdeeda0a705b5a23388c5c86b60b110f8af7e6fcc534d7d97c8753"
+  },
   "IntakeOrder": {
     "imports": [
       "IntakeSymmetry",
@@ -121,12 +151,44 @@
     ],
     "sha256": "366149e7164bb1a9c0edcdf39df825cbcaecb4024237c0521475cc1558d30b74"
   },
+  "IntakeOscillator": {
+    "imports": [
+      "Physlib.QuantumMechanics.HarmonicOscillator.OneDimension.Completeness",
+      "Oscillator",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Analysis.Fourier.LpSpace",
+      "Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff"
+    ],
+    "sha256": "4450f8965fb5de39b8cfc58f2bf7e05aebf811324e1572cbeada5265bbede80f"
+  },
+  "IntakePolynomial": {
+    "imports": [
+      "SOS.Mathlib.Verifier",
+      "Stability",
+      "Mathlib.LinearAlgebra.Matrix.Notation",
+      "Mathlib.Tactic.FinCases"
+    ],
+    "sha256": "8f9c15da4ac4b68d2cd0370caa14d99b6653e9cf0f5e05cd9034acb4742c2051"
+  },
   "IntakePrograms": {
     "imports": [
       "Std.Do.Triple.Basic",
       "Std.Tactic.BVDecide.LRAT.Checker"
     ],
     "sha256": "38bffe6c66856908a8bbf6c8493c72d8a99bf45f7e8ea43739e5ff9bbf3941b3"
+  },
+  "IntakePullback": {
+    "imports": [
+      "Mathlib.Analysis.Calculus.Gradient.Basic",
+      "Mathlib.Analysis.InnerProductSpace.Calculus",
+      "Mathlib.Analysis.Calculus.Deriv.Add",
+      "Mathlib.Analysis.Calculus.Deriv.Mul",
+      "Mathlib.Analysis.Calculus.Deriv.Pow",
+      "Mathlib.Analysis.Calculus.FDeriv.Mul",
+      "Mathlib.Analysis.InnerProductSpace.Adjoint",
+      "Mathlib.Tactic.Ring"
+    ],
+    "sha256": "8e418ebcd264d957d86df7b0d63423888b1bdffba67505b2ece77b679b54f028"
   },
   "IntakeQuantum": {
     "imports": [
@@ -147,6 +209,21 @@
     ],
     "sha256": "0ebafca70c78d8eb30ad283ebc06bc96cc54a02dabda5121b98fbab0e4f25720"
   },
+  "IntakeRecovery": {
+    "imports": [
+      "IntakeChannel",
+      "LeanPool.LeanInfoTheory.Shannon.SemanticBridge.Sufficiency.KL",
+      "Mathlib.Probability.ProbabilityMassFunction.Constructions"
+    ],
+    "sha256": "7035592e82391030c7a8c2caefbcf9d792b9371da213134330bf7db96c82cb68"
+  },
+  "IntakeReduction": {
+    "imports": [
+      "Mathlib.Order.GaloisConnection.Basic",
+      "Mathlib.Topology.MetricSpace.Lipschitz"
+    ],
+    "sha256": "ef5c6dd69ce5df81775ec6bda8fcbc2c5211a87a865fe5383a1d305a10e7b7f3"
+  },
   "IntakeReusedSeed": {
     "imports": [
       "IntakeConcentration",
@@ -154,11 +231,35 @@
     ],
     "sha256": "d2ef1555c28658a552203ebc21ba9c64a0499d768208f8afb02825a90f37c138"
   },
+  "IntakeReverseAD": {
+    "imports": [
+      "IntakePullback",
+      "NumLeanAD.AD.HasRevFDeriv.Lambda"
+    ],
+    "sha256": "1671faa540bdf98537f27746542c57a661eca3eb29dee06d89878f081f6209be"
+  },
+  "IntakeRisk": {
+    "imports": [
+      "IntakeObservation",
+      "IntakeBridge",
+      "Mathlib.CategoryTheory.Comma.Over.Basic",
+      "Mathlib.Probability.Decision.Risk.Basic",
+      "Mathlib.Probability.Distributions.Bernoulli",
+      "Mathlib.Probability.Kernel.Category.Stoch"
+    ],
+    "sha256": "1c2fcf38391a54d47a1765e988381bdf2fc1bf6bad6abff11f6cedb84499d5c9"
+  },
   "IntakeSafetyUse": {
     "imports": [
       "IntakeTraces"
     ],
     "sha256": "8fdc67d1442ab0b08f022d8a2fb07577fc04b56db3560901227c66811f70dfde"
+  },
+  "IntakeScalarReward": {
+    "imports": [
+      "IntakeEnclosure"
+    ],
+    "sha256": "52a9cb15867419822892a301fd3a971616e046bd6bbeca024205ce982fb160ed"
   },
   "IntakeSpectral": {
     "imports": [
@@ -168,6 +269,13 @@
       "Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic"
     ],
     "sha256": "4bb59d7c10c5c933175b2def972c83702d4f13e3c278b033a2c8ea773c03587e"
+  },
+  "IntakeStopped": {
+    "imports": [
+      "IntakeRecovery",
+      "Statlib.Testing.Sequential.KLDiv"
+    ],
+    "sha256": "88e6b3850156af0b6b77221a8623d01898ca3ec9a3388f6612db9c178b84ce51"
   },
   "IntakeSymmetry": {
     "imports": [
@@ -191,6 +299,14 @@
       "Mathlib.Tactic.Ring"
     ],
     "sha256": "3b236cd624f6cfc5a326d2f8fc7a601ac6b1ac0028efb240775c529497603bef"
+  },
+  "IntakeTransport": {
+    "imports": [
+      "IntakeMotion",
+      "Dyn",
+      "Mathlib.CategoryTheory.Types.Basic"
+    ],
+    "sha256": "9cd581d7d183f5e422710db9549b6242eb7a42e00f2a4bb9542202be080b236b"
   },
   "IntakeTriangle": {
     "imports": [

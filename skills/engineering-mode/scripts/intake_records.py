@@ -17,6 +17,7 @@ PREFIX = REF + "intake/"
 SCHEMA = "nyestack.intake/1"
 NAME = re.compile(r"[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)*")
 NATIVE = {"Std", "Lean", "Init", "Mathlib", "Batteries"}
+NO_MATHLIB = {"hexarith", "hexbasic", "hexmodarith", "hexmvpoly", "hexpoly"}
 SCOPE = "Source and proof leads only. Check the exact project application and authorization separately."
 
 
@@ -91,40 +92,76 @@ def table(lib, name):
 
 def validate_sources(policy):
     check(set(policy) == {"schema", "providers", "modules", "ports"}
-          and policy["schema"] == "nyestack.lean-sources/1", "sources.json", "Use the pinned intake schema.")
+          and policy["schema"] == "nyestack.lean-sources/2", "sources.json", "Use the pinned intake schema.")
     providers, modules, ports = (policy[k] for k in ("providers", "modules", "ports"))
     check(providers and modules and ports.keys() <= modules.keys(), "sources.json",
           "Register all ports against their original module.")
-    reached = set()
+    required = set()
     for owner, spec in providers.items():
         check(re.fullmatch("[a-z]+", owner) and re.fullmatch(r"[-\w.]+/[-\w.]+", spec["repo"])
-              and set(spec) == set("repo rev license lean mathlib license_sha256 manifest roots references".split())
-              and all(re.fullmatch("[a-f0-9]{40}", spec[k]) for k in ("rev", "mathlib"))
+              and set(spec) == set("repo rev license lean mathlib license_sha256 manifest roots references notices".split())
+              and re.fullmatch("[a-f0-9]{40}", spec["rev"])
+              and (spec["mathlib"] is None if owner in NO_MATHLIB else
+                   type(spec["mathlib"]) is str and re.fullmatch("[a-f0-9]{40}", spec["mathlib"]))
               and re.fullmatch(r"\d+\.\d+\.\d+(-rc\d+)?", spec["lean"]) and spec["license"] == "Apache-2.0"
               and names(spec["roots"]) and (spec["references"] or spec["roots"])
               and all(NAME.fullmatch(m) for m in spec["references"])
+              and set(spec["notices"]) == ({"NOTICE", "NOTICE.extra.yml"} if owner == "pool" else set())
               and all(proof_optional.digest(h) for h in
-                      (spec["license_sha256"], spec["manifest"], *spec["references"].values())), owner,
-              "Pin upstream code, license, manifest, release, Mathlib and the imported or inspected targets.")
-        todo = list(spec["roots"])
-        while todo:
-            m = todo.pop()
-            check(m in modules and NAME.fullmatch(m), m, "Include the full source closure.")
-            row = modules[m]
-            check(type(row) is list and len(row) == 3 + int(m in ports) and row[0] == owner
-                  and proof_optional.digest(row[1]) and names(row[2]) and all(NAME.fullmatch(n) for n in row[2]), m,
-                  "Use one owner, source digest and direct import list per module.")
-            if m in reached:
+                      (spec["license_sha256"], spec["manifest"], *spec["references"].values(), *spec["notices"].values())),
+              owner, "Pin upstream code, license, notices, manifest, release and imported or inspected targets.")
+        for m in spec["roots"]:
+            check(m in modules and modules[m][0] == owner, m, "Connect each supplier root to its own pinned source.")
+            required.add(m)
+    for m, row in modules.items():
+        check(NAME.fullmatch(m) and m.split(".")[0] not in NATIVE and type(row) is list
+              and len(row) == 3 + int(m in ports) and row[0] in providers
+              and proof_optional.digest(row[1]) and type(row[2]) is list
+              and all(type(n) is str and NAME.fullmatch(n) for n in row[2]), m,
+              "Use one owner, source digest and ordered imports. Preserve repeated public and private imports.")
+        for dep in row[2]:
+            if dep.split(".")[0] in NATIVE:
                 continue
-            reached.add(m)
-            if m in ports:
-                check(proof_optional.digest(row[3]) and ports[m] and row[3] != row[1]
-                      and all(old in row[2] and new.startswith("Mathlib.") and NAME.fullmatch(new)
-                              for old, new in ports[m].items()), m,
-                      "Record both hashes and replace only reviewed source imports.")
-            todo.extend(i for i in row[2] if i.split(".")[0] not in NATIVE)
+            check(dep in modules, f"{m}/{dep}", "Include the full source closure.")
+            upstream = modules[dep][0]
+            check(upstream == row[0] or dep in providers[upstream]["roots"], f"{m}/{dep}",
+                  "Register each cross-package dependency as an explicit supplier root.")
+        if m in ports:
+            check(proof_optional.digest(row[3]) and row[3] != row[1] and type(ports[m]) is list and ports[m],
+                  m, "Record the original and changed hashes and reviewed edits.")
+            last = 0
+            for edit in ports[m]:
+                check(type(edit) is list and len(edit) == 3 and type(edit[0]) is int and edit[0] > last
+                      and edit[1] != edit[2] and all(type(lines) is list and lines and
+                      all(type(s) is str and "\n" not in s and "\r" not in s for s in lines) for lines in edit[1:]),
+                      m, "Record disjoint, ordered source ranges with the original and replacement lines.")
+                last = edit[0] + len(edit[1]) - 1
+    graph = {m: [n for n in v[2] if n in modules] for m, v in modules.items()}
+    order(graph)
+    reached = {n for m in required for n in proof_optional.dependencies(graph, m)}
     check(reached == modules.keys(), "sources.json", "Remove unreachable supplier modules.")
-    order({m: [n for n in v[2] if n in modules] for m, v in modules.items()})
+
+
+def migrate(raw, module, edits):
+    """Apply exact hunks to the pinned originals. Offsets always refer to original lines."""
+    if not edits:
+        return raw
+    lines = raw.decode().split("\n")
+    for line, before, after in reversed(edits):
+        start = line - 1
+        check(lines[start:start + len(before)] == before, f"{module}:{line}",
+              "Restore the original lines before applying this port.")
+        lines[start:start + len(before)] = after
+    return "\n".join(lines).encode()
+
+
+def native_text(lib, name, advanced):
+    if name in advanced:
+        resource = REF + "advanced-" + name.lower() + ".md"
+        return proof_optional.unpack(lib.asset(resource), advanced[name], name)
+    path = REF + name + ".lean"
+    check(path in lib.modules, path, "Restore this existing native proof and its audited contract.")
+    return lib.source(path)
 
 
 def order(graph):
@@ -171,8 +208,35 @@ def compare(lib, report):
 
 
 def import_lines(raw):
-    return re.findall(r"^(?:public |meta |private |protected )*import (?:all )?([^\s,;/]+)",
-                      raw.decode(), re.MULTILINE)
+    """Read the reviewed import header only, preserving order and import multiplicity."""
+    text = raw.decode()
+    clean = []
+    depth = 0
+    for line in text.splitlines():
+        part, start = "", 0
+        for match in re.finditer(r"/-|-\/|--", line):
+            if not depth:
+                part += line[start:match.start()]
+                if match.group() == "--":
+                    start = len(line)
+                    break
+            if match.group() == "/-":
+                depth += 1
+            elif depth and match.group() == "-/":
+                depth -= 1
+            start = match.end()
+        if not depth:
+            part += line[start:]
+        part = part.strip()
+        if not part or part == "module":
+            continue
+        if clean and clean[-1].endswith("import"):
+            clean[-1] += " " + part
+        elif re.match(r"^(?:(?:public|meta|private|protected)\s+)*import(?:\s|$)", part):
+            clean.append(part)
+        else:
+            break
+    return [line.split()[-1] for line in clean]
 
 
 def client_text(name, row, data):
@@ -196,6 +260,7 @@ def verify_files(lib, policy, clients):
     expected = {PREFIX + m + ".md" for m in clients}
     check(expected == {p for p in lib.resources if p.startswith(PREFIX + "Intake") and p.endswith(".md")},
           "clients.json", "Register every receiving module, including the consumers.")
+    advanced = proof_optional.profile(lib)["modules"]
     todo = list(clients)
     while todo:
         m = todo.pop()
@@ -206,15 +271,13 @@ def verify_files(lib, policy, clients):
         if m in clients:
             raw = client_text(m, clients[m], lib.asset(PREFIX + m + ".md"))
         else:
-            path = REF + m + ".lean"
-            check(path in lib.modules, path, "Restore this existing native proof and its audited contract.")
-            raw = lib.source(path)
+            raw = native_text(lib, m, advanced)
         deps = import_lines(raw)
         files[m] = (sha(raw), deps)
         todo.extend(n for n in deps if n.split(".")[0] not in NATIVE)
     joint = "".join(f"import {name}\n" for name in sorted(clients)).encode()
     files["Combined"] = (sha(joint), sorted(clients))
-    imports = {m: [n for n in deps if n in files] for m, (_, deps) in files.items()}
+    imports = {m: list(dict.fromkeys(n for n in deps if n in files)) for m, (_, deps) in files.items()}
     order(imports)
     check(proof_optional.dependencies(imports, "Combined") == files.keys(), "Combined",
           "Connect every compiled module to an actual receiver or retain it only as a reference.")

@@ -81,12 +81,15 @@ def module(lib, index, name, include):
     required = dependencies(index.imports, name)
     sequence = order({n: index.imports[n] for n in sorted(required)})
     plan = []
+    advanced = lib.table("advanced-clients.json")["modules"]
     for n in sequence:
         if n in index.clients:
             source = dict(client=PREFIX + n + ".md")
         elif n in index.policy["modules"]:
             owner, original = index.policy["modules"][n][:2]
             source = dict(upstream=owner, original=original, port=index.policy["ports"].get(n, {}))
+        elif n in advanced:
+            source = dict(optional=REFERENCE + "advanced-" + n.lower() + ".md")
         else:
             source = dict(native=REFERENCE + n + ".lean")
         plan.append(dict(module=n, sha256=index.digests[n], **source))

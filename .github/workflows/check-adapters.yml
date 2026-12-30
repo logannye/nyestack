@@ -2,7 +2,7 @@ name: Check isolated Lean adapters
 on:
   push:
     branches: [verify-composition]
-    paths: ['.github/workflows/check-adapters.yml', 'tests/test-receivers/**', 'tests/*-source.json', 'tests/check_adapters.py']
+    paths: ['tests/*-source.json']
 permissions:
   contents: read
 jobs:

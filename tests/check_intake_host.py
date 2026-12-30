@@ -13,7 +13,7 @@ sys.path.insert(0, str(MODE / "scripts"))
 import lean_environment
 import intake_replay as replay
 
-LINUX_OBJECTS = "1632742ae9269ca0e28c782216fa0396f09d5e41da54e12e8229731f59a1311c"
+LINUX_OBJECTS = "PENDING"
 
 
 def run(*args, cwd):
@@ -26,7 +26,14 @@ def checkout(directory, url, rev):
     directory.mkdir(parents=True, exist_ok=False)
     run("git", "init", "-q", cwd=directory)
     run("git", "remote", "add", "origin", url, cwd=directory)
-    run("git", "fetch", "-q", "--depth=1", "--no-tags", "origin", rev, cwd=directory)
+    folders = {"pool": "LeanPool/LeanInfoTheory", "formalgen": "lean"}
+    flags = []
+    if directory.name in folders:
+        run("git", "config", "remote.origin.promisor", "true", cwd=directory)
+        run("git", "config", "remote.origin.partialclonefilter", "blob:none", cwd=directory)
+        run("git", "sparse-checkout", "set", "--cone", folders[directory.name], cwd=directory)
+        flags.append("--filter=blob:none")
+    run("git", "fetch", "-q", "--depth=1", "--no-tags", *flags, "origin", rev, cwd=directory)
     run("git", "checkout", "--detach", "-q", rev, cwd=directory)
     replay.require(subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=directory).decode().strip() == rev,
                    directory, "Restore the exact input.")
@@ -51,7 +58,10 @@ def prepare(root, lean, policy, clients, catalog):
     for path in paths:
         replay.require((project / path).is_file(), path, "Resolve the port against the pinned Mathlib tree.")
     print("Mathlib direct inputs", len(paths), flush=True)
-    run(lean.with_name("lake"), "exe", "cache", "get", *paths, cwd=project)
+    extras = sorted(m for m in deps if m.startswith("Batteries."))
+    run(lean.with_name("lake"), "exe", "cache", "get", *paths, *extras, cwd=project)
+    if extras:
+        run(lean.with_name("lake"), "build", *extras, cwd=project)
 
 
 def main():
@@ -62,16 +72,15 @@ def main():
     lean = Path(os.environ["RUNNER_TEMP"]) / "lean-4.37.1-linux/bin/lean"
     lean_environment.verify(lean)
     lib = replay.Library()
-    index = replay.records.Index(lib)
-    prepare(root, lean, index.policy, index.clients, index.catalog)
-    prepared = replay.prepare(lib, root, lean, index.policy, index.clients)
-    replay.check_objects(prepared[2], LINUX_OBJECTS)
-    results = replay.build(lib, root, lean, root / "fresh", prepared, jobs=2)
+    # This branch measures the hosted object inventory. It cannot attest acceptance.
+    policy, clients, catalog = [replay.records.table(lib, k) for k in ("sources", "clients", "catalog")]
+    prepare(root, lean, policy, clients, catalog)
+    prepared = replay.prepare(lib, root, lean, policy, clients)
+    print("Hosted inventory", replay.key(prepared[2]), flush=True)
+    results = replay.build(lib, root, lean, root / "fresh", prepared, jobs=4)
     (root / "report.json").write_bytes(replay.encode(results))
-    verified = replay.records.compare(lib, results)
     lib.recheck()
-    print("Verified", verified, "modules", len(results["modules"]), "source IDs", len(results["index"]),
-          "clients", len(index.clients), "applications", len(index.routes), "rejections", len(results["rejections"]))
+    print("Observed", len(results["modules"]), len(results["index"]), len(results["rejections"]))
 
 
 if __name__ == "__main__":

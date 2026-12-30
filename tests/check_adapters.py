@@ -108,7 +108,7 @@ def main(kind):
     needed = set()
     for m, (name, pin) in sources.items():
         src = replay.lean_file(m)
-        raw = replay.match(roots[name] / src, pin)
+        raw = replay.match(roots[name] / (src + ".txt" if name == "local" else src), pin)
         (dest / src).parent.mkdir(exist_ok=True, parents=True)
         (dest / src).write_bytes(raw)
         deps = imports(raw)
