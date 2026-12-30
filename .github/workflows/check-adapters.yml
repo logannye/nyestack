@@ -1,0 +1,43 @@
+name: Check isolated Lean adapters
+on:
+  push:
+    branches: [verify-composition]
+    paths: ['.github/workflows/check-adapters.yml', 'tests/test-receivers/**', 'tests/*-source.json', 'tests/check_adapters.py']
+permissions:
+  contents: read
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [nn, rs]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Prepare pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 2 --max-time 240 -o lean.tar.zst \
+            https://github.com/leanprover/lean4/releases/download/v4.37.1/lean-4.37.1-linux.tar.zst
+          echo 'dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.37.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Check the application
+        run: python3 -IB -u tests/check_adapters.py "${{ matrix.model }}"
+        env:
+          MATHLIB_NO_CACHE_ON_UPDATE: "1"
+          GIT_TERMINAL_PROMPT: "0"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: check-${{ matrix.model }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/audit/
+          if-no-files-found: warn
+          retention-days: 7
