@@ -82,7 +82,7 @@ theorem rustRelax (p : Bool) (prior src edge : Option U32) :
         have spec := U32.checked_add_bv_spec x y
         rw [U32.max_eq] at spec
         simp only [relax.relax, ite_true, Aeneas.Std.lift]
-        rw [bind_tc_eq, bind_ok]
+        rw [Aeneas.Std.bind_ok]
         cases add : U32.checked_add x y with
         | none =>
           rw [add] at spec
