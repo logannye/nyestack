@@ -32,7 +32,7 @@ jobs:
           export PATH="$PWD:$PATH"
           rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component rust-src,rustc-dev,llvm-tools
           rustc -Vv | tee "$stage/compiler.txt"
-          charon --version
+          sha256sum charon charon-driver aeneas | tee "$stage/translators.txt"
           cd "$GITHUB_WORKSPACE/tests/relax"
           rustc --edition 2021 --crate-name relax --crate-type lib -D warnings src/lib.rs -o "$RUNNER_TEMP/librelax.rlib"
           rustc --edition 2021 --test -D warnings --extern "relax=$RUNNER_TEMP/librelax.rlib" check.rs -o "$RUNNER_TEMP/test"
