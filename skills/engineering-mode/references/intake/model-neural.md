@@ -27,16 +27,17 @@ def rewardRows (I : IntervalRat) : CROWNQuery.Inequalities 1 where
 to its only column. -/
 theorem rewardRows_mem (I : IntervalRat) (y : Tensor ℝ [1])
     (h : (rewardRows I).Holds y) : y.getScalar 0 ∈ I := by
-  have row (i : Fin 2) :
-      ((Rational.realTensor (rewardRows I).rows.weight).contract y _ _ [2] .matvec +
-        Rational.realTensor (rewardRows I).rows.bias).getScalar i ≤ 0 :=
-    h i
+  have row (w : Tensor ℚ [2, 1]) (b : Tensor ℚ [2]) (i : Fin 2)
+      (bound : ((Rational.realTensor w).contract y _ _ [2] .matvec +
+        Rational.realTensor b).getScalar i ≤ 0) :
+      (w.get2 i 0 : ℝ) * y.getScalar 0 + (b.getScalar i : ℝ) ≤ 0 := by
+    simp only [Tensor.getScalar_add, Tensor.getScalar_contract_matvec_eq_sum,
+      Fin.sum_univ_one, realTensor_get2, realTensor_getScalar] at bound
+    exact bound
   have entry (i : Fin 2) :
       ((if i = 0 then (-1 : ℚ) else 1 : ℚ) : ℝ) * y.getScalar 0 +
         ((if i = 0 then I.lo else -I.hi : ℚ) : ℝ) ≤ 0 := by
-    have hr := row i
-    rw [congrFun (Tensor.getScalar_add _ _) i, Tensor.getScalar_contract_matvec_eq_sum,
-      Fin.sum_univ_one, realTensor_get2, realTensor_getScalar] at hr
+    have hr := row (rewardRows I).rows.weight (rewardRows I).rows.bias i (h i)
     simp only [rewardRows, Tensor.get2_eq_getScalar_unstack, Tensor.unstack_stackLeading,
       Tensor.getScalar_ofFn] at hr
     exact hr
