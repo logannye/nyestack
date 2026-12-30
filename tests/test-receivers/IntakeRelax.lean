@@ -81,7 +81,8 @@ theorem rustRelax (p : Bool) (prior src edge : Option U32) :
       | some y =>
         have spec := U32.checked_add_bv_spec x y
         rw [U32.max_eq] at spec
-        simp only [relax.relax, ite_true, Aeneas.Std.lift, bind_tc_ok]
+        simp only [relax.relax, ite_true, Aeneas.Std.lift]
+        rw [bind_tc_eq, bind_ok]
         cases add : U32.checked_add x y with
         | none =>
           rw [add] at spec
@@ -90,15 +91,17 @@ theorem rustRelax (p : Bool) (prior src edge : Option U32) :
           rw [add] at spec
           obtain ⟨bound, sum, _⟩ := spec
           cases prior with
-          | none => exact updated bound sum (some z) (min_eq_right le_top).symm
+          | none => exact updated (old := none) bound sum (some z) (min_eq_right le_top).symm
           | some v =>
             by_cases lt : v < z
-            · simp only [ite_pos lt]
+            · simp only [ite_eq_left lt]
               have small := (UScalar.lt_equiv v z).mp lt
-              exact updated bound sum (some v) (min_eq_left (WithTop.coe_le_coe.mpr small.le)).symm
-            · simp only [ite_neg lt]
+              exact updated (old := some v) bound sum (some v)
+                (min_eq_left (WithTop.coe_le_coe.mpr small.le)).symm
+            · simp only [ite_eq_right lt]
               have big := le_of_not_gt (mt (UScalar.lt_equiv v z).mpr lt)
-              exact updated bound sum (some z) (min_eq_right (WithTop.coe_le_coe.mpr big)).symm
+              exact updated (old := some v) bound sum (some z)
+                (min_eq_right (WithTop.coe_le_coe.mpr big)).symm
 
 theorem rustRelaxOverflow (p : Bool) (prior src edge : Option U32) :
     relax.relax p prior src edge = Result.ok relax.Update.Overflow ↔
@@ -110,8 +113,10 @@ theorem rustRelaxOverflow (p : Bool) (prior src edge : Option U32) :
 /-- The caller only needs a sum bound on pending, fully present edges. -/
 theorem rustRelaxRefines {V : Type*} [DecidableEq V] (g : V → V → Option U32)
     (rest : List V) (d : V → Option U32) (u v : V)
-    (fits : ∀ x y, v ∈ rest → d u = some x → g u v = some y → x.val + y.val ≤ 4294967295) :
-    ∃ out, relax.relax (decide (v ∈ rest)) (d v) (d u) (g u v) = Result.ok (relax.Update.Value out) ∧
+    (fits : ∀ x y, v ∈ rest → d u = some x → g u v = some y →
+      x.val + y.val ≤ 4294967295) :
+    ∃ out, relax.relax (decide (v ∈ rest)) (d v) (d u) (g u v) =
+        Result.ok (relax.Update.Value out) ∧
       decode UScalar.val out = Shortest.relax (fun i j => decode UScalar.val (g i j))
         rest (fun i => decode UScalar.val (d i)) u v ∧
       decode UScalar.val out ≤ decode UScalar.val (d v) := by
@@ -126,7 +131,7 @@ abbrev oneWord : U32 := ⟨BitVec.ofNat 32 1⟩
 theorem finiteMax :
     decode UScalar.val (some largest) = (↑(4294967295 : ℕ) : WithTop ℕ) ∧
     decode UScalar.val (some largest) ≠ decode UScalar.val (none : Option U32) :=
-  ⟨rfl, WithTop.coe_ne_top _⟩
+  ⟨rfl, WithTop.coe_ne_top⟩
 
 /-- Even an old zero cost does not suppress the overflow result. -/
 theorem wrapRejected (prior : Option U32) :
