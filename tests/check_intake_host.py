@@ -39,7 +39,7 @@ def checkout(directory, url, rev):
                    directory, "Restore the exact input.")
 
 
-def prepare(root, lean, policy, clients, catalog):
+def prepare(lib, root, lean, policy, clients, catalog):
     lock = lean_environment.POLICY["optional"]["mathlib"]
     project = root / "mathlib"
     checkout(project, lock["repo"], lock["commit"])
@@ -53,6 +53,10 @@ def prepare(root, lean, policy, clients, catalog):
     assets = replay.sources(root, policy)
     deps = {imp for raw in assets.values() for imp in replay.imports(raw)}
     deps.update(imp for row in clients.values() for imp in row["imports"])
+    digests, _ = replay.records.verify_files(lib, policy, clients)
+    advanced = replay.proof_optional.profile(lib)["modules"]
+    for name in digests.keys() - assets.keys() - clients.keys() - {"Combined"}:
+        deps.update(replay.imports(replay.records.native_text(lib, name, advanced)))
     deps.update(row[0] for row in catalog.values())
     paths = sorted(imp.replace(".", "/") + ".lean" for imp in deps if imp.startswith("Mathlib."))
     for path in paths:
@@ -74,7 +78,7 @@ def main():
     lib = replay.Library()
     # This branch measures the hosted object inventory. It cannot attest acceptance.
     policy, clients, catalog = [replay.records.table(lib, k) for k in ("sources", "clients", "catalog")]
-    prepare(root, lean, policy, clients, catalog)
+    prepare(lib, root, lean, policy, clients, catalog)
     prepared = replay.prepare(lib, root, lean, policy, clients)
     print("Hosted inventory", replay.key(prepared[2]), flush=True)
     results = replay.build(lib, root, lean, root / "fresh", prepared, jobs=4)
