@@ -113,17 +113,20 @@ def main(kind):
         (dest / src).write_bytes(raw)
         deps = imports(raw)
         graph[m] = [n for n in deps if n in sources]
-        needed.update(n for n in deps if n.startswith("Mathlib."))
+        needed.update(n for n in deps if n.startswith(("Mathlib.", "Batteries.", "Aesop")))
     math = base / "mathlib"
-    run(compiler.with_name("lake"), "exe", "cache", "get", *(replay.lean_file(m) for m in sorted(needed)), cwd=math)
+    run(compiler.with_name("lake"), "exe", "cache", "get", *sorted(needed), cwd=math)
+    extras = sorted(m for m in needed if m.startswith(("Batteries.", "Aesop")))
+    if extras:
+        run(compiler.with_name("lake"), "build", *extras, cwd=math)
     run("df", "-h", ".", cwd=dest)
     paths = [math, *(math / ".lake/packages" / k for k in sorted(lock["packages"]))]
     env = {"LEAN_PATH": os.pathsep.join([str(dest), *(str(p / ".lake/build/lib/lean") for p in paths)]),
            "LEAN_NUM_THREADS": "1", "HOME": str(dest), "LANG": "C.UTF-8", "TMPDIR": str(dest),
            "PATH": str(compiler.parent) + os.pathsep + os.defpath}
     compile_all(dest, out, compiler, env, graph, sources)
-    focus = "IntakeNeural" if kind == "nn" else "Relax"
-    statements = ["NyeStack.Intake.neuralBellman", "NyeStack.Intake.reluBellman"] if kind == "nn" else ["relax.relax"]
+    focus = "IntakeNeural" if kind == "nn" else "IntakeRelax"
+    statements = ["NyeStack.Intake.neuralBellman", "NyeStack.Intake.reluBellman"] if kind == "nn" else ["NyeStack.Intake.Relaxation.rustRelaxRefines", "NyeStack.Intake.Relaxation.rustRelaxOverflow"]
     probe = "import " + focus + "\n" + "".join("#print axioms " + n + "\n" for n in statements)
     (dest / "Confirm.lean").write_text(probe)
     for args in ([compiler, "-j1", "Confirm.lean"], [compiler.with_name("leanchecker"), "-v", "--fresh", focus]):
