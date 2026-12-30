@@ -1,0 +1,141 @@
+name: Check optional Lean models
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/lean-models.yml'
+      - 'lean-toolchain'
+      - 'skills/engineering-mode/references/intake/**'
+      - 'skills/engineering-mode/references/advanced-*.md'
+      - 'skills/engineering-mode/references/advanced-clients.json'
+      - 'skills/engineering-mode/references/Contraction.lean'
+      - 'skills/engineering-mode/references/lean-environment.json'
+      - 'skills/engineering-mode/scripts/lean_environment.py'
+      - 'skills/engineering-mode/scripts/intake*.py'
+      - 'skills/engineering-mode/scripts/proof_*.py'
+      - 'skills/engineering-mode/scripts/formal.py'
+      - 'skills/verify-contracts/references/lean/Observer.lean'
+      - 'tests/relax/**'
+      - 'tests/test_extraction.py'
+      - 'tests/test_intake*.py'
+      - 'tests/check_intake*.py'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/lean-models.yml'
+      - 'lean-toolchain'
+      - 'skills/engineering-mode/references/intake/**'
+      - 'skills/engineering-mode/references/advanced-*.md'
+      - 'skills/engineering-mode/references/advanced-clients.json'
+      - 'skills/engineering-mode/references/Contraction.lean'
+      - 'skills/engineering-mode/references/lean-environment.json'
+      - 'skills/engineering-mode/scripts/lean_environment.py'
+      - 'skills/engineering-mode/scripts/intake*.py'
+      - 'skills/engineering-mode/scripts/proof_*.py'
+      - 'skills/engineering-mode/scripts/formal.py'
+      - 'skills/verify-contracts/references/lean/Observer.lean'
+      - 'tests/relax/**'
+      - 'tests/test_extraction.py'
+      - 'tests/test_intake*.py'
+      - 'tests/check_intake*.py'
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Extract the distance update
+        working-directory: tests/relax
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          export RUSTUP_TOOLCHAIN=nightly-2026-11-25
+          stage="$RUNNER_TEMP/result"
+          mkdir "$stage" "$RUNNER_TEMP/translators"
+          cd "$RUNNER_TEMP/translators"
+          tag=nightly-2026.12.25-e70d34e
+          curl -fsSL --max-time 180 --retry 2 -o release.tgz \
+            "https://github.com/AeneasVerif/aeneas/releases/download/$tag/aeneas-linux-x86_64.tar.gz"
+          echo '502229a28cd1fe4fc271c33c68d1ef92234e277473235d4925d3a2143160bb6a  release.tgz' | sha256sum -c -
+          tar -xzf release.tgz
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component rust-src,rustc-dev,llvm-tools
+          cd "$GITHUB_WORKSPACE"
+          python3 -IB -m unittest discover -s tests -p test_extraction.py -v
+          python3 -IB tests/relax/verify.py extract "$RUNNER_TEMP/translators" "$stage"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: refinement-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          retention-days: 7
+  neural:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Prepare pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 2 --max-time 240 -o lean.tar.zst \
+            https://github.com/leanprover/lean4/releases/download/v4.37.1/lean-4.37.1-linux.tar.zst
+          echo 'dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.37.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Check the application
+        run: python3 -IB -u tests/check_intake_models.py "neural"
+        env:
+          MATHLIB_NO_CACHE_ON_UPDATE: "1"
+          GIT_TERMINAL_PROMPT: "0"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: check-neural-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/audit/
+          if-no-files-found: error
+          retention-days: 7
+  relax:
+    needs: extract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: refinement-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/result
+      - name: Prepare pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 2 --max-time 240 -o lean.tar.zst \
+            https://github.com/leanprover/lean4/releases/download/v4.37.1/lean-4.37.1-linux.tar.zst
+          echo 'dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.37.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Check the application
+        run: python3 -IB -u tests/check_intake_models.py "relax"
+        env:
+          MATHLIB_NO_CACHE_ON_UPDATE: "1"
+          GIT_TERMINAL_PROMPT: "0"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: check-relax-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/audit/
+          if-no-files-found: error
+          retention-days: 7

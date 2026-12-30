@@ -211,6 +211,14 @@
         "Lean.Message"
       ]
     ],
+    "Cslib.Foundations.Order.FixedPoints": [
+      "nearcs",
+      "3c9d62bc05f5f79d45e7dff2744c8bf028aa0b6f12b10e57c8baf513392a5256",
+      [
+        "Cslib.Init",
+        "Mathlib.Order.FixedPoints"
+      ]
+    ],
     "Cslib.Foundations.Relation.Defs": [
       "nearcs",
       "3420748fe08dc2170f6d623458680a6b480b545362c86015a7edd542685ff702",
@@ -219,12 +227,30 @@
         "Mathlib.Tactic.Linter.Style"
       ]
     ],
+    "Cslib.Foundations.Relation.Domain": [
+      "nearcs",
+      "c28b3481e64e386c4dce8bf4db6311206ac85d643799bba810c23e2cb4ad3012",
+      [
+        "Cslib.Foundations.Relation.Defs"
+      ]
+    ],
     "Cslib.Foundations.Semantics.LTS.Basic": [
       "nearcs",
       "5684b17b7881fabd67cfe1560ec9fc63863c3b2b8f8f4bec79f58ea95a7871cc",
       [
         "Cslib.Foundations.Relation.Defs",
         "Mathlib.Data.Set.Finite.Basic"
+      ]
+    ],
+    "Cslib.Foundations.Semantics.LTS.Bisimulation": [
+      "nearcs",
+      "d35f4421d1b2ac58f803f0043d260a1fff62e686fa557504f3e56c4ad7913501",
+      [
+        "Cslib.Foundations.Semantics.LTS.TraceEq",
+        "Mathlib.SetTheory.Ordinal.FixedPointApproximants",
+        "Cslib.Foundations.Order.FixedPoints",
+        "Cslib.Foundations.Relation.Domain",
+        "Mathlib.Data.Fintype.Order"
       ]
     ],
     "Cslib.Foundations.Semantics.LTS.HasTau": [
@@ -295,6 +321,459 @@
         "Mathlib.Data.Finset.SDiff"
       ]
     ],
+    "Dyn": [
+      "formalgen",
+      "ecb248d93233f8cd74d5df0fd1aa0d6e4d31834400e4d307a390e704c6ec50a1",
+      [
+        "Prelude",
+        "Mathlib.CategoryTheory.Category.Basic"
+      ],
+      "884908e414398ebd364e32406bf04f637637fc6e4f096857c69f6ee89bf2a5aa"
+    ],
+    "HexArith.ExtGcd": [
+      "hexarith",
+      "797171f1c3200bdab35859ae33fadfae95cfc784204f37c5807ba9f3c01e244a",
+      []
+    ],
+    "HexArith.Nat.ModArith": [
+      "hexarith",
+      "6b2d45ae4484cd864447360c51361f15525300d3b6d73e74c7bb40220304b8d1",
+      []
+    ],
+    "HexArith.UInt64.Wide": [
+      "hexarith",
+      "91718b2b005886f59d8ea48615d9ecbefab0b6bc2db96e7b35c0e5fe2d55a1d2",
+      [
+        "Std"
+      ]
+    ],
+    "HexBasic.ArrayDecEq": [
+      "hexbasic",
+      "6ebc4dcb2e7f26ff9731b83cf9b0d16b6b293f1f44558ba516726ccdb3820af9",
+      [
+        "Std"
+      ]
+    ],
+    "HexBasic.Fold": [
+      "hexbasic",
+      "2b18666881681f513dbc6dd745309ae6a2397f0a28038793fc8b6c8fca356aad",
+      [
+        "Std"
+      ]
+    ],
+    "HexBasic.List": [
+      "hexbasic",
+      "8a58906b3a24dc8d7a643ab63f7cefd2f0d482b88a7cc7767e151d9df19e54b7",
+      [
+        "HexBasic.ListShim"
+      ]
+    ],
+    "HexBasic.List.Nodup": [
+      "hexbasic",
+      "d1676ed161d5783d8b554b7fb6c7af1ae28e52979c7dcadfb538c353b00d15fd",
+      [
+        "Std"
+      ]
+    ],
+    "HexBasic.ListShim": [
+      "hexbasic",
+      "d46b7ef8cb3509bc39beb44f9b20f861e0405148fa216730b63ca50bf11678f5",
+      [
+        "HexBasic.List.Nodup"
+      ]
+    ],
+    "HexBasic.OfFn": [
+      "hexbasic",
+      "63cd87f7e128845c403e44d17b97a26c504637fda9ce34839b1f0ea4148ac7eb",
+      [
+        "Std"
+      ]
+    ],
+    "HexModArith.Residue": [
+      "hexmodarith",
+      "8543f9acc6c1ff44bc1255ccf3e62585dcd38d64077c42b069a5f801b4bc4956",
+      [
+        "HexArith.ExtGcd",
+        "HexArith.Nat.ModArith",
+        "HexArith.UInt64.Wide"
+      ]
+    ],
+    "HexModArith.Ring": [
+      "hexmodarith",
+      "8e84a97e79bda26cf8d128d7dc77681ada6c6055045f68ec363c2286df847393",
+      [
+        "Init.Grind.Ring.Basic",
+        "HexModArith.Residue"
+      ]
+    ],
+    "HexMvPoly": [
+      "hexmvpoly",
+      "fb57c1fc4a745432e07043da745fd323950068d47c2fda6ce9ae90815197937b",
+      [
+        "HexMvPoly.Mono",
+        "HexMvPoly.BlockOrder",
+        "HexMvPoly.Basic",
+        "HexMvPoly.DenseMul",
+        "HexMvPoly.Operations",
+        "HexMvPoly.Query",
+        "HexMvPoly.Eval",
+        "HexMvPoly.Structural",
+        "HexMvPoly.Recursive",
+        "HexMvPoly.Ring",
+        "HexMvPoly.Heap",
+        "HexMvPoly.HeapMul",
+        "HexMvPoly.HeapDiv",
+        "HexMvPoly.Kernel",
+        "HexMvPoly.KernelMap",
+        "HexMvPoly.KernelResidue",
+        "HexMvPoly.KernelResidue.Denote"
+      ]
+    ],
+    "HexMvPoly.Basic": [
+      "hexmvpoly",
+      "0106ca53a2d0815d3ab78c6d85e5816817b514ca27fe394e680213cd2eab10d6",
+      [
+        "HexBasic.ListShim",
+        "HexMvPoly.Mono",
+        "HexMvPoly.Terms"
+      ]
+    ],
+    "HexMvPoly.BlockOrder": [
+      "hexmvpoly",
+      "0a28f0100421ff9d70997f8a844b4e51c851081ee04fe43794dee03d41223f53",
+      [
+        "HexMvPoly.Mono"
+      ]
+    ],
+    "HexMvPoly.DenseMul": [
+      "hexmvpoly",
+      "ef8dc1ca8f40be325454741ea4ce0e48a9265f4d79609f7a11f2a072c353ab89",
+      [
+        "HexMvPoly.Basic"
+      ]
+    ],
+    "HexMvPoly.Eval": [
+      "hexmvpoly",
+      "3d8303449496b8d99cd2e74b6309e80d6397f81e13243d36c21635ae8f525222",
+      [
+        "HexBasic.Fold",
+        "HexMvPoly.Query"
+      ]
+    ],
+    "HexMvPoly.Heap": [
+      "hexmvpoly",
+      "7a7f2af2ccee44180b47c205dbd4c6358d4c95d8a13dc3b2b4952c3f24651bb1",
+      [
+        "Init"
+      ]
+    ],
+    "HexMvPoly.HeapDiv": [
+      "hexmvpoly",
+      "6694e1399a0f31b30a86b1905ffb736c4133e52951cb716f0f662b4718921a4f",
+      [
+        "HexMvPoly.Heap",
+        "HexMvPoly.Query",
+        "HexMvPoly.Ring"
+      ]
+    ],
+    "HexMvPoly.HeapMul": [
+      "hexmvpoly",
+      "6682398c08a0ca531291123c4d75ba40a51d10b3ee79542f1b9d0136fe9232a3",
+      [
+        "HexMvPoly.DenseMul"
+      ]
+    ],
+    "HexMvPoly.Kernel": [
+      "hexmvpoly",
+      "107e9dcabb4abd8d77b15750988149732e9725cd7b5ce45a3e8511398e938cff",
+      [
+        "HexBasic.Fold",
+        "HexMvPoly.Ring",
+        "HexMvPoly.Structural"
+      ]
+    ],
+    "HexMvPoly.KernelMap": [
+      "hexmvpoly",
+      "afe0fadace39acf245ad945349c77783e320d7732b2deab74ffc9adf274430b6",
+      [
+        "HexMvPoly.Kernel"
+      ]
+    ],
+    "HexMvPoly.KernelResidue": [
+      "hexmvpoly",
+      "470628ab1bcd9032b1e9e59976b71052553813926cf8aba860d0cebe02a3f1e8",
+      [
+        "HexMvPoly.KernelMap"
+      ]
+    ],
+    "HexMvPoly.KernelResidue.Denote": [
+      "hexmvpoly",
+      "82a237588cc25c818d340e06d09cb8bf8993f9c92a5819dafb4b8cbccee11588",
+      [
+        "HexMvPoly.KernelResidue",
+        "HexModArith.Ring"
+      ]
+    ],
+    "HexMvPoly.Mono": [
+      "hexmvpoly",
+      "eacec977412acb8eaeb6117c6b589489876f63bee962f4dd53f65fea0c16b9c4",
+      [
+        "HexBasic.Fold",
+        "HexBasic.List",
+        "HexBasic.ArrayDecEq",
+        "HexBasic.OfFn"
+      ]
+    ],
+    "HexMvPoly.Operations": [
+      "hexmvpoly",
+      "d100ec40bd5fdcbea7e755fad4d5f574f7a4df6d276d035f766f98881633b991",
+      [
+        "HexBasic.Fold",
+        "HexBasic.List",
+        "HexMvPoly.Basic",
+        "HexMvPoly.DenseMul",
+        "HexMvPoly.HeapMul"
+      ]
+    ],
+    "HexMvPoly.Query": [
+      "hexmvpoly",
+      "f04afe804d0bdef9ce372fe49fcccc4c434783ac7b0081d9a4f9c5170f064e1d",
+      [
+        "HexMvPoly.Operations"
+      ]
+    ],
+    "HexMvPoly.Recursive": [
+      "hexmvpoly",
+      "9a81ce8f81be9d35dfb26be81d96ad797c52fa8fc8bcfeb28a5b05200617e413",
+      [
+        "HexBasic.Fold",
+        "HexMvPoly.Structural",
+        "HexPoly"
+      ]
+    ],
+    "HexMvPoly.Ring": [
+      "hexmvpoly",
+      "552ab319dde036cd6533414bdb498972abf71622fc0544235aa4477bb64bc909",
+      [
+        "HexMvPoly.Operations"
+      ]
+    ],
+    "HexMvPoly.Structural": [
+      "hexmvpoly",
+      "7e976bd6198af0d473b65d8f9205ecfefdeb4b51a57734ae3829c5121febd0d8",
+      [
+        "HexBasic.Fold",
+        "HexMvPoly.Eval"
+      ]
+    ],
+    "HexMvPoly.Terms": [
+      "hexmvpoly",
+      "5feb1c11aa1e8160d8d1997a53035673692c0249c283c0a23c69e9f4a6e9d80e",
+      [
+        "HexMvPoly.Mono"
+      ]
+    ],
+    "HexPoly": [
+      "hexpoly",
+      "40051cb353aa8f2049ee8ac4f3eb8ecbd37d5f6343bc51203b6f4b125e3ccef4",
+      [
+        "HexPoly.Dense",
+        "HexPoly.Euclid",
+        "HexPoly.Lcm",
+        "HexPoly.Field",
+        "HexPoly.Coprime",
+        "HexPoly.Instances",
+        "HexPoly.Monic",
+        "HexPoly.Operations",
+        "HexPoly.Interpret",
+        "HexPoly.PseudoDiv",
+        "HexPoly.PseudoGcd",
+        "HexPoly.PseudoInterpret",
+        "HexPoly.Tick"
+      ]
+    ],
+    "HexPoly.Coprime": [
+      "hexpoly",
+      "474bd098214ed1c9ef5538b77e8d1a5a1b0b8e286392c0b5d5111913cfca5e29",
+      [
+        "HexPoly.Field"
+      ]
+    ],
+    "HexPoly.Dense": [
+      "hexpoly",
+      "7e73d0d99b86c723c34ab478ccd7b962e19577b0a0da6c7abfb0028e6a366eb0",
+      [
+        "Std"
+      ]
+    ],
+    "HexPoly.Euclid": [
+      "hexpoly",
+      "9464b8af020de02dfef2d58331c9141d0462a0ce86d9c9420479d9604fb55799",
+      [
+        "Init.Grind.Ring.Basic",
+        "Init.Data.List.Lemmas",
+        "HexPoly.Operations",
+        "HexPoly.Euclid.Content",
+        "HexPoly.Euclid.DivGcd",
+        "HexPoly.Euclid.MulRing",
+        "HexPoly.Euclid.Reconstruction",
+        "HexPoly.Euclid.EvalMul",
+        "HexPoly.Euclid.EvalMul",
+        "HexPoly.Euclid.MonicUnique",
+        "HexPoly.Euclid.Content"
+      ]
+    ],
+    "HexPoly.Euclid.Content": [
+      "hexpoly",
+      "a22708beb7c4ab19b31397d07116ef419e037ed69a29d60742bd990f53518954",
+      [
+        "Init.Grind.Ring.Basic",
+        "Init.Data.List.Lemmas",
+        "HexPoly.Operations",
+        "HexPoly.Euclid.Reconstruction",
+        "HexPoly.Euclid.DivGcd",
+        "HexPoly.Euclid.MulRing",
+        "HexPoly.Euclid.Reconstruction"
+      ]
+    ],
+    "HexPoly.Euclid.DivGcd": [
+      "hexpoly",
+      "d56dbe5cf69e9abe58436486e4b3870afe1a07650d62aa2a36af0e528b73f149",
+      [
+        "Init.Grind.Ring.Basic",
+        "Init.Data.List.Lemmas",
+        "HexPoly.Operations"
+      ]
+    ],
+    "HexPoly.Euclid.EvalMul": [
+      "hexpoly",
+      "5d3d3298f143257ee49b6c4c99afeb8c70c6231840b937f70e267fd6cba969b5",
+      [
+        "Init.Grind.Ring.Basic",
+        "Init.Data.List.Lemmas",
+        "HexPoly.Operations",
+        "HexPoly.Euclid.MulRing",
+        "HexPoly.Euclid.Reconstruction",
+        "HexPoly.Operations",
+        "HexPoly.Euclid.MulRing",
+        "HexPoly.Euclid.Reconstruction"
+      ]
+    ],
+    "HexPoly.Euclid.MonicUnique": [
+      "hexpoly",
+      "b459d3db21dd6eeae12b34cd0e44fc609f77881d51960a1f2fd19f401001459b",
+      [
+        "HexPoly.Euclid.DivGcd",
+        "HexPoly.Euclid.Reconstruction"
+      ]
+    ],
+    "HexPoly.Euclid.MulRing": [
+      "hexpoly",
+      "4e6e7bf52fca3a5b9f5ebc703c6f8a6923b3628759653797f8bf9ca92b68a744",
+      [
+        "Init.Grind.Ring.Basic",
+        "Init.Data.List.Lemmas",
+        "HexPoly.Operations",
+        "HexPoly.Euclid.DivGcd",
+        "HexPoly.Euclid.DivGcd"
+      ]
+    ],
+    "HexPoly.Euclid.Reconstruction": [
+      "hexpoly",
+      "528737ffe53931f488d3381b0fc7ac32aeac9533f777e2a33f7d1f77074624fc",
+      [
+        "Init.Grind.Ring.Basic",
+        "Init.Data.List.Lemmas",
+        "HexPoly.Operations",
+        "HexPoly.Euclid.MulRing",
+        "HexPoly.Euclid.DivGcd",
+        "HexPoly.Euclid.MulRing"
+      ]
+    ],
+    "HexPoly.Field": [
+      "hexpoly",
+      "92fb1c28ac3a90db2b295e687743b5f57e88b677bf53c14a29104d5bd3b9a650",
+      [
+        "HexPoly.Euclid",
+        "HexPoly.Instances",
+        "HexPoly.Monic"
+      ]
+    ],
+    "HexPoly.Instances": [
+      "hexpoly",
+      "5556090c3f6f1a9e4b29da59a5416f3dba55ed2f958c0d47c57d9b066c27f7f9",
+      [
+        "HexPoly.Euclid.Reconstruction"
+      ]
+    ],
+    "HexPoly.Interpret": [
+      "hexpoly",
+      "8a6fa001cafa78c0c610f7577306fef457c70070bdfe079e11c0c43dc554d1bd",
+      [
+        "HexPoly.Euclid.DivGcd",
+        "HexPoly.Lcm",
+        "HexPoly.Instances",
+        "Init.Data.Zero",
+        "HexPoly.Dense"
+      ]
+    ],
+    "HexPoly.Lcm": [
+      "hexpoly",
+      "7a4df92652d683ce4e2213cc6949a5954de3a10f0623895fa171941fe7b3956a",
+      [
+        "HexPoly.Euclid"
+      ]
+    ],
+    "HexPoly.Monic": [
+      "hexpoly",
+      "89fa2249746c84dee9ad2cf762123ec0c8e6a69182bbaf90ed838c7d667a8a32",
+      [
+        "HexPoly.Lcm"
+      ]
+    ],
+    "HexPoly.Operations": [
+      "hexpoly",
+      "a047be14d53efce98c4b348890520b5c37b9be3869c1f7a2ec3107367002f37b",
+      [
+        "HexPoly.Dense",
+        "Init.Data.Array.Lemmas"
+      ]
+    ],
+    "HexPoly.PseudoDiv": [
+      "hexpoly",
+      "379f8cd699847db6e9648e5341be10f23a315ed83b733d33e192029e6f574a6e",
+      [
+        "HexPoly.Euclid",
+        "HexPoly.Instances",
+        "HexPoly.Dense",
+        "HexPoly.Instances",
+        "HexPoly.Euclid.MulRing"
+      ]
+    ],
+    "HexPoly.PseudoGcd": [
+      "hexpoly",
+      "56583fa5dacfb5235b0de78f497a06f82e65c15740269e7b66506b16e7f87ea2",
+      [
+        "HexPoly.PseudoDiv"
+      ]
+    ],
+    "HexPoly.PseudoInterpret": [
+      "hexpoly",
+      "0a7f26680ef0cfa75bb4978d1a9210afb26970adfedb6063c00bb3f2f8272355",
+      [
+        "HexPoly.PseudoGcd",
+        "HexPoly.Interpret",
+        "Init.Data.Zero"
+      ]
+    ],
+    "HexPoly.Tick": [
+      "hexpoly",
+      "0db086e6ee6e500e4fc497abc14260409da98ae4db4281dc40de9ef027d3fe18",
+      [
+        "HexPoly.Euclid.DivGcd",
+        "HexPoly.Euclid.DivGcd"
+      ]
+    ],
     "LeanCert.Core.Interval": [
       "leancert",
       "c4feff8943381acc6f6838700d17dee7e232f3d1c677c452183a7a874b22b47e",
@@ -320,6 +799,222 @@
         "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
         "Mathlib.Analysis.Convex.SpecificFunctions.Basic",
         "Mathlib.Analysis.Complex.ExponentialBounds"
+      ]
+    ],
+    "LeanPool.LeanInfoTheory.Probability.Finite": [
+      "pool",
+      "ec9e03ec703b90543cf8098c8567ca092a629b0e91d3dd2a153e5e8c5693ee5b",
+      [
+        "Mathlib.Basic.ENNReal.BigOperators",
+        "Mathlib.Basic.ENNReal.Real",
+        "Mathlib.Probability.ProbabilityMassFunction.Basic",
+        "Mathlib.Probability.ProbabilityMassFunction.Constructions"
+      ]
+    ],
+    "LeanPool.LeanInfoTheory.Probability.FiniteChannel": [
+      "pool",
+      "43bf23e4ee7f2eb191cc4225bf6ff7ffa482364f5bfde38727680a539040baac",
+      [
+        "LeanPool.LeanInfoTheory.Probability.Finite"
+      ]
+    ],
+    "LeanPool.LeanInfoTheory.Shannon.Entropy": [
+      "pool",
+      "47e8cf7880736bf390d0ef35058e673154caabcaf5266ff1c91400a8d4b66ab8",
+      [
+        "LeanPool.LeanInfoTheory.Probability.Finite",
+        "Mathlib.Analysis.SpecialFunctions.Log.NegMulLog"
+      ]
+    ],
+    "LeanPool.LeanInfoTheory.Shannon.InfoMeasures": [
+      "pool",
+      "cae03801d5568481702648d534f3101e3e55e99a2a482b011c57f78f64ee1215",
+      [
+        "LeanPool.LeanInfoTheory.Shannon.Entropy"
+      ]
+    ],
+    "LeanPool.LeanInfoTheory.Shannon.SemanticBridge.Conditional": [
+      "pool",
+      "553d0dd536c88e9a7408058bf8be42fa0c0e5f46feac3a9f99656b6000e5bdb9",
+      [
+        "LeanPool.LeanInfoTheory.Shannon.InfoMeasures"
+      ]
+    ],
+    "LeanPool.LeanInfoTheory.Shannon.SemanticBridge.DataProcessing": [
+      "pool",
+      "58901caef0748261b6dd52b7a8475d1e0de6e0d1bf043ea18de5fce372cd67e6",
+      [
+        "LeanPool.LeanInfoTheory.Shannon.SemanticBridge.Sufficiency",
+        "Mathlib.InformationTheory.KullbackLeibler.ChainRule",
+        "Mathlib.Probability.Kernel.CompProdEqIff"
+      ]
+    ],
+    "LeanPool.LeanInfoTheory.Shannon.SemanticBridge.FiniteSums": [
+      "pool",
+      "d64990956a732d4dd0d2c0637c588753a9ae0e019b831e63e6f1f21a417a95a0",
+      [
+        "LeanPool.LeanInfoTheory.Shannon.InfoMeasures"
+      ]
+    ],
+    "LeanPool.LeanInfoTheory.Shannon.SemanticBridge.Independence": [
+      "pool",
+      "0df13dfc07a6525653fefbad9a7bbf73308cfc9d4eb7e1d8bc949e5af18aca1f",
+      [
+        "LeanPool.LeanInfoTheory.Shannon.SemanticBridge.Theorems",
+        "Mathlib.Probability.Independence.Basic"
+      ]
+    ],
+    "LeanPool.LeanInfoTheory.Shannon.SemanticBridge.KL": [
+      "pool",
+      "a0ab53270b6eaa396cf17f3c4dede9e33fa2c39c62fbd829522485c6674cda35",
+      [
+        "LeanPool.LeanInfoTheory.Shannon.SemanticBridge.Conditional",
+        "LeanPool.LeanInfoTheory.Shannon.SemanticBridge.FiniteSums",
+        "LeanPool.LeanInfoTheory.Shannon.SemanticBridge.Product",
+        "Mathlib.InformationTheory.KullbackLeibler.Basic",
+        "Mathlib.Probability.Distributions.Uniform",
+        "Mathlib.Probability.ProbabilityMassFunction.Integrals"
+      ]
+    ],
+    "LeanPool.LeanInfoTheory.Shannon.SemanticBridge.Markov": [
+      "pool",
+      "b1fc58e4f6ba3e80282dafef52d2d63ec91742bbc1baa1723a2125b7fd7ec2d9",
+      [
+        "LeanPool.LeanInfoTheory.Probability.FiniteChannel",
+        "LeanPool.LeanInfoTheory.Shannon.SemanticBridge.Independence"
+      ]
+    ],
+    "LeanPool.LeanInfoTheory.Shannon.SemanticBridge.Product": [
+      "pool",
+      "cf9c2e1a65db054db36de30c2413e4939dc293809fb0b04f630a221a6efb1085",
+      [
+        "LeanPool.LeanInfoTheory.Shannon.InfoMeasures",
+        "Mathlib.MeasureTheory.Measure.Prod"
+      ]
+    ],
+    "LeanPool.LeanInfoTheory.Shannon.SemanticBridge.Sufficiency": [
+      "pool",
+      "f808a1d05d479d10c950eec8bb4a5004cea0761c28ae5eb8e03df7db21ef331a",
+      [
+        "LeanPool.LeanInfoTheory.Shannon.SemanticBridge.Markov"
+      ]
+    ],
+    "LeanPool.LeanInfoTheory.Shannon.SemanticBridge.Sufficiency.KL": [
+      "pool",
+      "da84922b45df344a2fc2acb74ce1fa7751cf47a1e10f760a101067c8d8aafe38",
+      [
+        "LeanPool.LeanInfoTheory.Shannon.SemanticBridge.DataProcessing"
+      ]
+    ],
+    "LeanPool.LeanInfoTheory.Shannon.SemanticBridge.Theorems": [
+      "pool",
+      "4cacca0d36d865dbdbfc475e4af08a4e49a48806c0219a6d11cb56c6e268aed9",
+      [
+        "LeanPool.LeanInfoTheory.Shannon.SemanticBridge.KL"
+      ]
+    ],
+    "NumLean.Mathlib.AdjointSpace.Adjoint": [
+      "numlean",
+      "6c578bd8c5132be640607183892b53640493118bc470ea45482653c56d9ea8a1",
+      [
+        "NumLean.Mathlib.AdjointSpace.Basic",
+        "Mathlib.Analysis.InnerProductSpace.Adjoint"
+      ]
+    ],
+    "NumLean.Mathlib.AdjointSpace.Basic": [
+      "numlean",
+      "b479d8afd8a3cd44cb6eee981c800237bbc6970d8a307ab8c40b25c9a73c164a",
+      [
+        "Mathlib.Analysis.InnerProductSpace.Calculus",
+        "Mathlib.Analysis.InnerProductSpace.ProdL2",
+        "NumLean.Mathlib.Analysis.InnerProductSpace.ProdPi"
+      ]
+    ],
+    "NumLean.Mathlib.Analysis.InnerProductSpace.ProdPi": [
+      "numlean",
+      "61eef69003b48fb50a4f8e65319febfb701d59dea9ab400815a766b6dc8f73c0",
+      [
+        "Mathlib.Analysis.InnerProductSpace.Basic"
+      ]
+    ],
+    "NumLeanAD.AD.HasRevFDeriv.Basic": [
+      "numleanad",
+      "cea5f57bc1a05a42b3fc59a3ab5fa98fd027b62fb6d3aa0acc70c645964bcc7d",
+      [
+        "Mathlib.Analysis.Calculus.FDeriv.Basic",
+        "Mathlib.Analysis.Calculus.FDeriv.Prod",
+        "NumLeanAD.Mathlib.AdjointSpace.Adjoint",
+        "NumLeanAD.Meta.Notation.LetPrime",
+        "NumLeanAD.Analysis.IsContinuousLinearMap",
+        "NumLeanAD.Mathlib.Data.Fin.Foldl",
+        "Mathlib.Analysis.Calculus.FDeriv.Add",
+        "Mathlib.Analysis.Calculus.FDeriv.Mul",
+        "Mathlib.Analysis.Calculus.Deriv.Inv",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+        "NumLeanAD.Meta.Tactic.DataSynth.Rule",
+        "NumLeanAD.Meta.Tactic.DataSynth.Attr"
+      ]
+    ],
+    "NumLeanAD.AD.HasRevFDeriv.Decomposition": [
+      "numleanad",
+      "26020607a272fdea421443183ae954ff1b412689d75b5f064b9a99e2742aa17e",
+      [
+        "NumLeanAD.AD.HasRevFDeriv.Basic"
+      ]
+    ],
+    "NumLeanAD.AD.HasRevFDeriv.Lambda": [
+      "numleanad",
+      "273c61d5b19b7ec062cf4aca3770458c13794baf15a7203995568b3ff41a2bc5",
+      [
+        "NumLeanAD.AD.HasRevFDeriv.Basic",
+        "NumLeanAD.AD.HasRevFDeriv.Decomposition",
+        "NumLeanAD.Meta.Tactic.DataSynth.Attr"
+      ]
+    ],
+    "NumLeanAD.Analysis.IsContinuousLinearMap": [
+      "numleanad",
+      "674685d9b357ced5533ddc808e78650045c341542ce3503485df6ddf4d418ecb",
+      [
+        "Mathlib.Topology.Algebra.Module.Basic",
+        "Mathlib.Topology.UniformSpace.Pi"
+      ]
+    ],
+    "NumLeanAD.Mathlib.AdjointSpace.Adjoint": [
+      "numleanad",
+      "783ce04d0a806104c3457bba8e9b7ec433ed101178543f18bd315a443b16edd1",
+      [
+        "NumLean.Mathlib.AdjointSpace.Adjoint",
+        "Mathlib.Topology.Algebra.Module.FiniteDimension"
+      ]
+    ],
+    "NumLeanAD.Mathlib.Data.Fin.Foldl": [
+      "numleanad",
+      "f49aae29156f4090faf34d5499f08f27827e7bf9441d966ef0a564d67a43dd3d",
+      [
+        "Mathlib.Algebra.BigOperators.Fin"
+      ]
+    ],
+    "NumLeanAD.Meta.Notation.LetPrime": [
+      "numleanad",
+      "d6362afaa9a0bedaf31a9d96bf4a1318a42654e8810f3482100d2af536fb62cd",
+      [
+        "Lean"
+      ]
+    ],
+    "NumLeanAD.Meta.Tactic.DataSynth.Attr": [
+      "numleanad",
+      "7aafeacd24c8c2c8462022452bda76eae5616b6d48ca1031c996105791fb344f",
+      [
+        "Lean",
+        "NumLeanAD.Meta.Tactic.DataSynth.Rule"
+      ]
+    ],
+    "NumLeanAD.Meta.Tactic.DataSynth.Rule": [
+      "numleanad",
+      "2338fab5f973c20ed07d57e1ad1ffe87aa27a5f4ab11572df176fd12df6a9dbc",
+      [
+        "Lean"
       ]
     ],
     "PFR.ForMathlib.ConditionalIndependence": [
@@ -540,12 +1235,508 @@
         "PFR.Mathlib.Data.Set.Card"
       ]
     ],
+    "Physlib.ClassicalMechanics.ConfigurationSpace.Basic": [
+      "physlib",
+      "6665fca4145885d537496b135bdb2fa665dd235fa3c8cabbd8740414e1911245",
+      [
+        "Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary"
+      ]
+    ],
+    "Physlib.ClassicalMechanics.DampedHarmonicOscillator.Basic": [
+      "physlib",
+      "f153639efd50cd39dcffde77cca966dc685f71cf5519a550abf3317b8bc76210",
+      [
+        "Physlib.ClassicalMechanics.HarmonicOscillator.Basic"
+      ]
+    ],
+    "Physlib.ClassicalMechanics.EulerLagrange": [
+      "physlib",
+      "5380d1f2c01992e84a0a8977d103870eb55fe13f90d0e31e8ff512c90a839984",
+      [
+        "Physlib.ClassicalMechanics.Lagrangian.Basic",
+        "Physlib.Mathematics.VariationalCalculus.HasVarGradient",
+        "Physlib.SpaceAndTime.Time.Derivatives"
+      ]
+    ],
+    "Physlib.ClassicalMechanics.HamiltonianMechanics.Basic": [
+      "physlib",
+      "a39a8331c7cdb5ad998bd44971440ac01eaef15905a2c063070ee35068661b0f",
+      [
+        "Physlib.ClassicalMechanics.PhaseSpace.Basic",
+        "Physlib.SpaceAndTime.Time.Basic"
+      ]
+    ],
+    "Physlib.ClassicalMechanics.HamiltonianMechanics.HamiltonsEquations": [
+      "physlib",
+      "6b83b26867ec35ab95c6a1e1c57323e442cd7808154aa01f48d6cdb3fe9215e4",
+      [
+        "Physlib.Mathematics.VariationalCalculus.HasVarGradient",
+        "Physlib.SpaceAndTime.Time.Derivatives"
+      ]
+    ],
+    "Physlib.ClassicalMechanics.HarmonicOscillator.Basic": [
+      "physlib",
+      "093dc55323197af6f0df179963f92810d52794a21c1fbdfebe596ff99b55abed",
+      [
+        "Physlib.ClassicalMechanics.EulerLagrange",
+        "Physlib.ClassicalMechanics.HamiltonianMechanics.Basic",
+        "Physlib.ClassicalMechanics.HamiltonianMechanics.HamiltonsEquations",
+        "Physlib.Mathematics.Calculus.Gradient",
+        "Mathlib.Algebra.Order.Archimedean.Real.Hom"
+      ]
+    ],
+    "Physlib.ClassicalMechanics.Lagrangian.Basic": [
+      "physlib",
+      "ec49a06b55bbaaf9f977c4140ce3595072492fcf50b540143de1a8a4c26cfb90",
+      [
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+        "Mathlib.Geometry.Manifold.Algebra.Monoid",
+        "Physlib.ClassicalMechanics.ConfigurationSpace.Basic",
+        "Physlib.Meta.TODO.Basic",
+        "Physlib.SpaceAndTime.Time.ManifoldCurves"
+      ]
+    ],
+    "Physlib.ClassicalMechanics.PhaseSpace.Basic": [
+      "physlib",
+      "e1ad6c8404070656305288e38e3d002c125f2456a7fd4e9c9eb4b184f1ea3e40",
+      [
+        "Mathlib.Analysis.InnerProductSpace.Dual",
+        "Mathlib.Geometry.Manifold.VectorBundle.Hom",
+        "Physlib.ClassicalMechanics.ConfigurationSpace.Basic"
+      ]
+    ],
+    "Physlib.Mathematics.Calculus.AdjFDeriv": [
+      "physlib",
+      "09e706697f08cf72b468568e28a7bb600a3afd5a0744fc748852053a02ef9672",
+      [
+        "Mathlib.Analysis.Calculus.Gradient.Basic",
+        "Physlib.Mathematics.ForMathlib.FDerivCurry",
+        "Physlib.Mathematics.InnerProductSpace.Adjoint",
+        "Physlib.Mathematics.InnerProductSpace.Calculus"
+      ]
+    ],
+    "Physlib.Mathematics.Calculus.Divergence": [
+      "physlib",
+      "9da79631a0d7e04c61dc86a32ad1cfa5717245f62ffc70edbd21c958f09e72ac",
+      [
+        "Mathlib.LinearAlgebra.Trace",
+        "Physlib.Mathematics.Calculus.AdjFDeriv",
+        "Physlib.SpaceAndTime.Space.Derivatives.Div"
+      ]
+    ],
+    "Physlib.Mathematics.Calculus.Gradient": [
+      "physlib",
+      "7bda3465660d7626190625bcff6aab6f60b9323d9bff5d9627d5565ff4ff95b2",
+      [
+        "Mathlib.Analysis.Calculus.Gradient.Basic",
+        "Mathlib.Analysis.InnerProductSpace.Calculus"
+      ]
+    ],
+    "Physlib.Mathematics.Distribution.PowMul": [
+      "physlib",
+      "d870a8bf268eb5934bf42b70a75f3fdb77a022c54457ac40d45a14591f144569",
+      [
+        "Mathlib.Analysis.Distribution.SchwartzSpace.Basic",
+        "Mathlib.Analysis.Calculus.ContDiff.Bounds"
+      ]
+    ],
+    "Physlib.Mathematics.Distribution.TemperedDistribution": [
+      "physlib",
+      "79f849cb4e5a27f082d452ba4fdc31cd877eae615b81c1f9ad5750f3546c6894",
+      [
+        "Mathlib.Analysis.Distribution.TemperedDistribution",
+        "Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic"
+      ]
+    ],
+    "Physlib.Mathematics.ForMathlib.FDerivCurry": [
+      "physlib",
+      "12da545a009d45def096a7c1bb2c89443cdde4d5ab482bfbaec92b07146a241c",
+      [
+        "Mathlib.Analysis.Calculus.FDeriv.Symmetric"
+      ]
+    ],
+    "Physlib.Mathematics.ForMathlib.HasTemperateGrowth": [
+      "physlib",
+      "a806a5e22bbf3beb3277600bf40a61b7af198615cf5f8b5d7b3b20068201d707",
+      [
+        "Mathlib.Analysis.Distribution.SchwartzSpace.Basic"
+      ]
+    ],
+    "Physlib.Mathematics.ForMathlib.Integration.Basic": [
+      "physlib",
+      "e7ef5ebc3ed9297d75463af5b38467f500e9e7da50e329c8a5a3e99fdcf245cb",
+      [
+        "Mathlib.Analysis.SpecialFunctions.Gamma.Basic",
+        "Mathlib.Data.Nat.Factorial.DoubleFactorial"
+      ]
+    ],
+    "Physlib.Mathematics.InnerProductSpace.Adjoint": [
+      "physlib",
+      "c102bf8de7698db3ef48e0dc7fd9b13c5ae0070a70bdefe56a58129416d5f678",
+      [
+        "Physlib.Mathematics.InnerProductSpace.Basic",
+        "Mathlib.Analysis.InnerProductSpace.Adjoint"
+      ]
+    ],
+    "Physlib.Mathematics.InnerProductSpace.Basic": [
+      "physlib",
+      "29f4d022b58f70ac9cccab4ffade6ed8560b018d701f926f16153d1db77579ec",
+      [
+        "Mathlib.Analysis.InnerProductSpace.Calculus",
+        "Mathlib.Analysis.InnerProductSpace.ProdL2"
+      ]
+    ],
+    "Physlib.Mathematics.InnerProductSpace.Calculus": [
+      "physlib",
+      "846a83aec4c5a0ea5e0b9848a190ebacc026b314f2905f2899fa7aed82c0b3f9",
+      [
+        "Physlib.Mathematics.InnerProductSpace.Basic"
+      ]
+    ],
+    "Physlib.Mathematics.SpecialFunctions.PhysHermite": [
+      "physlib",
+      "9e672fd9feabafb66a792c5756ad18bfe00a270c46764795f218eef364c3f45d",
+      [
+        "Mathlib.Analysis.Calculus.Deriv.Polynomial",
+        "Mathlib.Analysis.Calculus.ContDiff.Polynomial",
+        "Mathlib.Analysis.Distribution.TemperateGrowth",
+        "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Series",
+        "Mathlib.Tactic.Cases",
+        "Mathlib.Topology.Algebra.Polynomial"
+      ]
+    ],
+    "Physlib.Mathematics.VariationalCalculus.Basic": [
+      "physlib",
+      "f5fe048e65886ed3a60c9cf71c7b15eb215650a6d2508d8ed79e9df175184da7",
+      [
+        "Physlib.Mathematics.VariationalCalculus.IsTestFunction"
+      ]
+    ],
+    "Physlib.Mathematics.VariationalCalculus.HasVarAdjDeriv": [
+      "physlib",
+      "7b1c91844cf2dd91b7436e5cfbb33a8f9a179519adfc4d6b3508f31ae67e36ec",
+      [
+        "Physlib.Mathematics.VariationalCalculus.HasVarAdjoint"
+      ]
+    ],
+    "Physlib.Mathematics.VariationalCalculus.HasVarAdjoint": [
+      "physlib",
+      "568e1e2ddccbea5ab4e66d3bb6fe1179f02afcc2c6752e4ed01af93a3ec8d7c1",
+      [
+        "Physlib.Mathematics.VariationalCalculus.IsLocalizedfunctionTransform",
+        "Physlib.Mathematics.VariationalCalculus.Basic"
+      ]
+    ],
+    "Physlib.Mathematics.VariationalCalculus.HasVarGradient": [
+      "physlib",
+      "46c778f7c4b2d358a5015bc44ee2eaf3ccc46c5def245ad8004847b9953749ef",
+      [
+        "Physlib.Mathematics.VariationalCalculus.HasVarAdjDeriv"
+      ]
+    ],
+    "Physlib.Mathematics.VariationalCalculus.IsLocalizedfunctionTransform": [
+      "physlib",
+      "ce83239fc51d118a19971e347a8320a5462bfbb6cf0f7be933e77a3901069407",
+      [
+        "Physlib.SpaceAndTime.Space.Derivatives.Div",
+        "Physlib.Mathematics.Calculus.AdjFDeriv"
+      ]
+    ],
+    "Physlib.Mathematics.VariationalCalculus.IsTestFunction": [
+      "physlib",
+      "c1617d958c66be2d0708ee881784b0b7c0e680f996b3c2573d43a2ede6af27a0",
+      [
+        "Physlib.Mathematics.Calculus.Divergence",
+        "Mathlib.Topology.ContinuousMap.CompactlySupported"
+      ]
+    ],
+    "Physlib.Meta.TODO.Basic": [
+      "physlib",
+      "c3573489aa20e7820c28adac7c0f506df89fe4ae75057135654d882e0f07706d",
+      [
+        "Lean.Elab.Command",
+        "Lean.Exception"
+      ]
+    ],
+    "Physlib.QuantumMechanics.HarmonicOscillator.OneDimension.Basic": [
+      "physlib",
+      "7fa7bf955ab025cfbc64a83c47e3a6fe4cd451fdfd1c87391675dacae8b7fb4b",
+      [
+        "Physlib.QuantumMechanics.Operators.OneDimension.Parity",
+        "Physlib.QuantumMechanics.Operators.OneDimension.Momentum",
+        "Physlib.QuantumMechanics.Operators.OneDimension.Position"
+      ]
+    ],
+    "Physlib.QuantumMechanics.HarmonicOscillator.OneDimension.Completeness": [
+      "physlib",
+      "16da6429c9bc382f43324a70fe54d692680706d76396ff6439227522598d6d57",
+      [
+        "Mathlib.Topology.MetricSpace.CauSeqFilter",
+        "Physlib.QuantumMechanics.HarmonicOscillator.OneDimension.Eigenfunction",
+        "Physlib.QuantumMechanics.HilbertSpaces.OneDimension.Gaussians"
+      ]
+    ],
+    "Physlib.QuantumMechanics.HarmonicOscillator.OneDimension.Eigenfunction": [
+      "physlib",
+      "56b45dddd72f999f5d448a4464c21521241a89edfbd2954c35aae9a134028406",
+      [
+        "Physlib.QuantumMechanics.HarmonicOscillator.OneDimension.Basic",
+        "Physlib.Mathematics.SpecialFunctions.PhysHermite"
+      ]
+    ],
+    "Physlib.QuantumMechanics.HilbertSpaces.OneDimension.Basic": [
+      "physlib",
+      "9d302d9ba0a42b45f1876914afe620553ebd7f1ea5d1f55578049ceb95a81f1e",
+      [
+        "Mathlib.Analysis.InnerProductSpace.Dual",
+        "Mathlib.MeasureTheory.Function.L2Space",
+        "Mathlib.MeasureTheory.Measure.Haar.OfBasis",
+        "Physlib.Meta.TODO.Basic"
+      ]
+    ],
+    "Physlib.QuantumMechanics.HilbertSpaces.OneDimension.Gaussians": [
+      "physlib",
+      "5065b03763d5a6a4a50fd58bcea782f91cb82f23b3c504732e25d07b4a4ed1f1",
+      [
+        "Physlib.QuantumMechanics.HilbertSpaces.OneDimension.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral"
+      ]
+    ],
+    "Physlib.QuantumMechanics.HilbertSpaces.OneDimension.PlaneWaves": [
+      "physlib",
+      "987d8afadcf93b783631dbf03594607b7fe5e403674e341a79d05886770e62c1",
+      [
+        "Mathlib.Analysis.Distribution.TemperedDistribution"
+      ]
+    ],
+    "Physlib.QuantumMechanics.HilbertSpaces.OneDimension.PositionStates": [
+      "physlib",
+      "d204ffcfbeabb4b0be78d24596e628eb866255a0905af7aa1f4a66b936f884b8",
+      [
+        "Mathlib.Analysis.Distribution.TemperedDistribution"
+      ]
+    ],
+    "Physlib.QuantumMechanics.HilbertSpaces.OneDimension.SchwartzSubmodule": [
+      "physlib",
+      "fbf92a5d1a7b53f6430962769d8aea4e7f645023c56e5f378502fc6321689c6d",
+      [
+        "Physlib.QuantumMechanics.HilbertSpaces.OneDimension.Basic",
+        "Mathlib.Analysis.Distribution.SchwartzSpace.Basic"
+      ]
+    ],
+    "Physlib.QuantumMechanics.Operators.OneDimension.Momentum": [
+      "physlib",
+      "64cbcf4d4c362683dca670d33229b49d2e9d6624c0ca62728c91bd6e87977320",
+      [
+        "Mathlib.Analysis.Calculus.FDeriv.Star",
+        "Physlib.QuantumMechanics.Operators.OneDimension.Unbounded",
+        "Physlib.QuantumMechanics.HilbertSpaces.OneDimension.SchwartzSubmodule",
+        "Physlib.QuantumMechanics.PlanckConstant",
+        "Physlib.QuantumMechanics.HilbertSpaces.OneDimension.PlaneWaves"
+      ]
+    ],
+    "Physlib.QuantumMechanics.Operators.OneDimension.Parity": [
+      "physlib",
+      "97a6a2e87cbdd3b667e8a50ddab0766e0216cf1ef8680340c5f95024a048621e",
+      [
+        "Physlib.QuantumMechanics.HilbertSpaces.OneDimension.SchwartzSubmodule",
+        "Physlib.QuantumMechanics.Operators.OneDimension.Unbounded",
+        "Mathlib.MeasureTheory.Measure.Haar.Unique",
+        "Mathlib.Analysis.Calculus.ContDiff.Operations"
+      ]
+    ],
+    "Physlib.QuantumMechanics.Operators.OneDimension.Position": [
+      "physlib",
+      "f38b56b52bb851e99327de34d5ee69f7d5301cf7b5142833bda6498fe4d84c9c",
+      [
+        "Physlib.QuantumMechanics.HilbertSpaces.OneDimension.PositionStates",
+        "Physlib.QuantumMechanics.Operators.OneDimension.Unbounded",
+        "Physlib.Mathematics.Distribution.PowMul",
+        "Physlib.QuantumMechanics.HilbertSpaces.OneDimension.SchwartzSubmodule"
+      ]
+    ],
+    "Physlib.QuantumMechanics.Operators.OneDimension.Unbounded": [
+      "physlib",
+      "0d458a47014cf421f3f0da09cb6bdad2ce7b4f3300a65fc18f27094671df89a9",
+      [
+        "Physlib.QuantumMechanics.HilbertSpaces.OneDimension.Basic"
+      ]
+    ],
+    "Physlib.QuantumMechanics.PlanckConstant": [
+      "physlib",
+      "eb6927d5c28bcfb77c078eed52dc2794295a38560db4b20acee3886c938a149a",
+      [
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic"
+      ]
+    ],
+    "Physlib.Relativity.Tensors.RealTensor.Vector.Basic": [
+      "physlib",
+      "b96ebe51c987f0b433db073890da513dfe48e9c3a65e0dcfece057a5ce47a40f",
+      [
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Geometry.Manifold.IsManifold.Basic"
+      ]
+    ],
+    "Physlib.SpaceAndTime.Space.Basic": [
+      "physlib",
+      "e48b1ba3c6f2340e1bc8f610934e391d00763e1ec78087f30711909140291ab2",
+      [
+        "Mathlib.Geometry.Manifold.Instances.Real"
+      ]
+    ],
+    "Physlib.SpaceAndTime.Space.Derivatives.Basic": [
+      "physlib",
+      "7dcd8d21b842faab5c6a1c0a12173954443b55f6bd083ac098e700945026bf98",
+      [
+        "Mathlib.Analysis.Calculus.FDeriv.Symmetric",
+        "Physlib.Mathematics.Distribution.TemperedDistribution",
+        "Physlib.Relativity.Tensors.RealTensor.Vector.Basic",
+        "Physlib.SpaceAndTime.Space.Module",
+        "Physlib.Mathematics.ForMathlib.HasTemperateGrowth",
+        "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace"
+      ]
+    ],
+    "Physlib.SpaceAndTime.Space.Derivatives.Div": [
+      "physlib",
+      "aa1f5207d64dbfdd2f204d7503579cd703df5d5f8e078f1413f3022066da632a",
+      [
+        "Physlib.SpaceAndTime.Space.Derivatives.Grad",
+        "Physlib.SpaceAndTime.Space.DistOfFunction"
+      ]
+    ],
+    "Physlib.SpaceAndTime.Space.Derivatives.Grad": [
+      "physlib",
+      "eea0576fad0e0b53726ba340255893dbbf88d2d6b07d921a5984738d3ad37a34",
+      [
+        "Physlib.SpaceAndTime.Space.Derivatives.Basic",
+        "Physlib.SpaceAndTime.Space.IsDistBounded",
+        "Mathlib.Analysis.Calculus.Gradient.Basic"
+      ]
+    ],
+    "Physlib.SpaceAndTime.Space.DistOfFunction": [
+      "physlib",
+      "20e8b5247326499e9857edf5a33b2029eb5e178481351e0fb02c86138aaf45dc",
+      [
+        "Physlib.SpaceAndTime.Space.IsDistBounded",
+        "Physlib.SpaceAndTime.Space.Derivatives.Basic",
+        "Mathlib.MeasureTheory.SpecificCodomains.WithLp"
+      ]
+    ],
+    "Physlib.SpaceAndTime.Space.Integrals.Basic": [
+      "physlib",
+      "15542a2aa0ca37e0d8365bc7f1ac66b71e5f9adde54732768810def89ed812a5",
+      [
+        "Physlib.Mathematics.ForMathlib.Integration.Basic",
+        "Physlib.SpaceAndTime.Space.Module",
+        "Mathlib.MeasureTheory.Constructions.HaarToSphere",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls"
+      ]
+    ],
+    "Physlib.SpaceAndTime.Space.Integrals.RadialAngularMeasure": [
+      "physlib",
+      "173cd41dc6d6b452898fe7854559b89f353665c9b46e6ef90b993de69a3697b8",
+      [
+        "Physlib.SpaceAndTime.Space.Integrals.Basic"
+      ]
+    ],
+    "Physlib.SpaceAndTime.Space.IsDistBounded": [
+      "physlib",
+      "c796ac4d9e96c0e8a3da873f3a333355bcf6c0093eae019b4c71c31741fdce66",
+      [
+        "Physlib.SpaceAndTime.Space.Integrals.RadialAngularMeasure",
+        "Physlib.SpaceAndTime.Time.InnerProductSpace",
+        "Physlib.Relativity.Tensors.RealTensor.Vector.Basic",
+        "Mathlib.Analysis.Distribution.SchwartzSpace.Deriv"
+      ]
+    ],
+    "Physlib.SpaceAndTime.Space.Module": [
+      "physlib",
+      "f5515029083bd20d689f0a5f8362b391c82c314a08b4791d895cc31b27969172",
+      [
+        "Physlib.Meta.TODO.Basic",
+        "Physlib.SpaceAndTime.Space.Origin",
+        "Mathlib.Analysis.Distribution.TemperateGrowth",
+        "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
+        "Mathlib.Analysis.Calculus.ContDiff.WithLp"
+      ]
+    ],
+    "Physlib.SpaceAndTime.Space.Origin": [
+      "physlib",
+      "b426fd7ace0d0c3f9b9ee9f5b7e8f55ba912eadfe825bb80e77af7de7271ba7b",
+      [
+        "Physlib.SpaceAndTime.Space.Basic"
+      ]
+    ],
+    "Physlib.SpaceAndTime.Time.Basic": [
+      "physlib",
+      "d184fac1c8b42ec0d324212a85e0ab100172062131ea1aea40b04d6992ba2160",
+      [
+        "Mathlib.Geometry.Manifold.ContMDiff.Atlas"
+      ]
+    ],
+    "Physlib.SpaceAndTime.Time.Derivatives": [
+      "physlib",
+      "7bce6f21dc3f0569ca848bb59d3f6469356f64d07481ab6869af796d67e373e5",
+      [
+        "Physlib.Relativity.Tensors.RealTensor.Vector.Basic",
+        "Physlib.SpaceAndTime.Space.Module",
+        "Physlib.SpaceAndTime.Time.InnerProductSpace",
+        "Mathlib.Analysis.Calculus.Deriv.Inv",
+        "Mathlib.Analysis.Calculus.MeanValue",
+        "Mathlib.Analysis.InnerProductSpace.Calculus",
+        "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace"
+      ]
+    ],
+    "Physlib.SpaceAndTime.Time.InnerProductSpace": [
+      "physlib",
+      "31a4612b338e68726f1f3a20226e74f962fb02edbac8f7802096274f5e79b6de",
+      [
+        "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
+        "Physlib.SpaceAndTime.Time.Basic"
+      ]
+    ],
+    "Physlib.SpaceAndTime.Time.ManifoldCurves": [
+      "physlib",
+      "62b3978f3d363d5ea4d1e02ee4f589ffc914d3da4814bf336d88d153b18de480",
+      [
+        "Mathlib.Analysis.Calculus.Deriv.Shift",
+        "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace",
+        "Mathlib.Geometry.Manifold.MFDeriv.Basic",
+        "Physlib.SpaceAndTime.Time.Basic"
+      ]
+    ],
+    "Prelude": [
+      "formalgen",
+      "feddc3f630808c3c56435276628c8d3ab093aebcacedb59b352ead93c8d7226b",
+      [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Analysis.Calculus.Deriv.Basic",
+        "Mathlib.Analysis.Calculus.Deriv.Add",
+        "Mathlib.Analysis.Calculus.Deriv.Mul",
+        "Mathlib.Analysis.Calculus.Deriv.Inv",
+        "Mathlib.Analysis.Calculus.Deriv.Pow",
+        "Mathlib.Analysis.Calculus.Deriv.Prod",
+        "Mathlib.Analysis.Calculus.FDeriv.Add",
+        "Mathlib.Analysis.Calculus.FDeriv.Mul",
+        "Mathlib.Analysis.Calculus.FDeriv.Prod",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+        "Mathlib.Analysis.Real.Pi.Bounds"
+      ],
+      "83a04479339cfc7afb1f50a212657865e00f1547a0b22e4d1aa52bdff6f8af02"
+    ],
     "Quantum.QuantumMechanics.OperatorNotation": [
       "quantum",
       "83dfd795a216c28e7e89eb2f5252de8ff560cb84603018894663e8e9b2e06587",
       [
         "Mathlib.Data.Complex.Basic",
-        "Mathlib.Topology.Algebra.Module.LinearMap"
+        "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic"
       ],
       "7b1e572b4a1fbd0f429d7d3924a1736236551d3a1e8da0a3fa902224f4de0fa8"
     ],
@@ -580,20 +1771,338 @@
         "Mathlib.Analysis.Normed.Operator.Prod",
         "Mathlib.Analysis.Normed.Operator.NormedSpace"
       ]
+    ],
+    "SOS.Certificate": [
+      "sos",
+      "3de44c830bd8ae777c057323fc759ca9d390553d68c2e66744e7c5c42b824f82",
+      [
+        "SOS.Raw",
+        "SOS.Polynomial"
+      ]
+    ],
+    "SOS.Core": [
+      "sos",
+      "66408ed9f68db1a9e94c4cdc10ebe808640008afa6f5513df91afe0a11ff8a31",
+      [
+        "SOS.Certificate"
+      ]
+    ],
+    "SOS.Mathlib.Certificate": [
+      "sos",
+      "a12b325c867ea653a59bb913755e07442052ce3255ce125b73de19cd4ab4ba48",
+      [
+        "SOS.Core",
+        "Mathlib.Data.Rat.Cast.Defs"
+      ]
+    ],
+    "SOS.Mathlib.Polynomial": [
+      "sos",
+      "70038852f583a82fa8231dec8075c57fbb37de82fd5d892df523e8776df1186b",
+      [
+        "SOS.Core",
+        "Mathlib.Algebra.MvPolynomial.Basic",
+        "Mathlib.Algebra.MvPolynomial.CommRing",
+        "Mathlib.Algebra.Algebra.Rat",
+        "Mathlib.Basic.Real.Basic"
+      ]
+    ],
+    "SOS.Mathlib.Raw": [
+      "sos",
+      "02b688ff64ef1b469bfa358d8a1310e635672c3a5b2a92138df74b9acd5e8a8c",
+      [
+        "SOS.Core",
+        "Mathlib.Basic.Real.Basic"
+      ]
+    ],
+    "SOS.Mathlib.Verifier": [
+      "sos",
+      "6483f432103d880f44ca808d5c81bcbdcdaae8680eb30ef47c7ff062da7b2eb3",
+      [
+        "SOS.Mathlib.Certificate",
+        "SOS.Mathlib.Raw",
+        "SOS.Mathlib.Polynomial",
+        "Mathlib.Basic.Real.Basic",
+        "Mathlib.Data.List.GetD",
+        "Mathlib.Algebra.Order.Ring.Defs",
+        "Mathlib.Tactic.Linarith"
+      ]
+    ],
+    "SOS.Polynomial": [
+      "sos",
+      "2604f4eaf33ae9c2f1481e659ea56cdea670a6b0506279f15623952c7f00bd86",
+      [
+        "HexMvPoly"
+      ]
+    ],
+    "SOS.Raw": [
+      "sos",
+      "ed12ccf386f23dc5f7a2dda0ee576f88346a5266ebed8f31782838d8a927b092",
+      []
+    ],
+    "Statlib.ForMathlib.InformationTheory.KullbackLeibler.DataProcessing": [
+      "statlib",
+      "200f23142296d7b16acd15ef63ab2b745e468b658170fccc7af5dbdd0775d3de",
+      [
+        "Mathlib.InformationTheory.KullbackLeibler.DataProcessing"
+      ]
+    ],
+    "Statlib.ForMathlib.MeasureTheory.Constructions.Pi": [
+      "statlib",
+      "c2be7d27fdfb72eebbf2f16f8e720d2998b0ee83041c100c16e3f36e736cee59",
+      [
+        "Mathlib.MeasureTheory.Constructions.Pi"
+      ]
+    ],
+    "Statlib.ForMathlib.MeasureTheory.Integral.Layercake": [
+      "statlib",
+      "d3e61b27b1265c233803220d3277722a3a52c3240077819a20931a1206b9004d",
+      [
+        "Mathlib.MeasureTheory.Function.Floor",
+        "Mathlib.MeasureTheory.Integral.Bochner.Basic"
+      ]
+    ],
+    "Statlib.ForMathlib.MeasureTheory.Integral.Pi": [
+      "statlib",
+      "62deb2ca2125b48ed174bbe339795cd06be6f03c3c8d3715160fb252bcaf4773",
+      [
+        "Mathlib.MeasureTheory.Integral.Pi"
+      ]
+    ],
+    "Statlib.ForMathlib.MeasureTheory.Measure.Decomposition.RNDerivProd": [
+      "statlib",
+      "60502f6709ec9efca6dbe893cd339f20a8bf00fb3549447fcb33b433b2e7e657",
+      [
+        "Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym",
+        "Statlib.ForMathlib.MeasureTheory.Constructions.Pi",
+        "Statlib.ForMathlib.MeasureTheory.Integral.Pi"
+      ]
+    ],
+    "Statlib.ForMathlib.MeasureTheory.Measure.Decomposition.RNDerivTrim": [
+      "statlib",
+      "fcb507e6a77907285c106b1dc5243e9626bbe5b9e69da0f52bef314eebff830c",
+      [
+        "Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym",
+        "Statlib.ForMathlib.MeasureTheory.Measure.Trim"
+      ]
+    ],
+    "Statlib.ForMathlib.MeasureTheory.Measure.Trim": [
+      "statlib",
+      "bc05c553de1df70b1ff43fd9ae563c92dd982c9345ae0fd1c4a912868b43f3cf",
+      [
+        "Mathlib.MeasureTheory.Measure.Trim",
+        "Mathlib.MeasureTheory.Measure.Typeclasses.Probability"
+      ]
+    ],
+    "Statlib.ForMathlib.Probability.Process.Filtration": [
+      "statlib",
+      "5e5543928e08606baeeae2b8ab4eaa4022e4024f27fb1c1f40d2dc278007e5e0",
+      [
+        "Mathlib.Probability.Process.Filtration"
+      ]
+    ],
+    "Statlib.ForMathlib.Probability.Process.Stopping": [
+      "statlib",
+      "756cfc17fa1194ce41660a62acf7ed543f5b29a8c3338d04805f2064df638b06",
+      [
+        "Mathlib.Probability.Process.Stopping"
+      ]
+    ],
+    "Statlib.ForMathlib.Probability.ProductMeasure": [
+      "statlib",
+      "e6a73f289bcb353c967f95a52d85aaf4615250afe7d181859858fb65898d31e4",
+      [
+        "Mathlib.Probability.ProductMeasure"
+      ]
+    ],
+    "Statlib.Testing.Sequential.Basic": [
+      "statlib",
+      "e80a1b5b870c7cbbb49327058e25e02a5bbc3901f40a11abe59e57387cfe44a0",
+      [
+        "Mathlib.MeasureTheory.Measure.LogLikelihoodRatio",
+        "Mathlib.Probability.ProductMeasure",
+        "Statlib.ForMathlib.MeasureTheory.Measure.Decomposition.RNDerivProd",
+        "Statlib.ForMathlib.MeasureTheory.Measure.Decomposition.RNDerivTrim",
+        "Statlib.ForMathlib.MeasureTheory.Measure.Trim",
+        "Statlib.ForMathlib.Probability.Process.Filtration",
+        "Statlib.ForMathlib.Probability.Process.Stopping",
+        "Statlib.ForMathlib.Probability.ProductMeasure"
+      ]
+    ],
+    "Statlib.Testing.Sequential.KLDiv": [
+      "statlib",
+      "dbec5f5a6efe8bd22ef2da73bf1bc8417b73dab3d24697e7d96575bd5b91f443",
+      [
+        "Statlib.ForMathlib.InformationTheory.KullbackLeibler.DataProcessing",
+        "Statlib.Testing.Sequential.Basic",
+        "Statlib.Testing.Sequential.Wald"
+      ]
+    ],
+    "Statlib.Testing.Sequential.Wald": [
+      "statlib",
+      "139b2b9a34715cb1a9c2a1bafc4fddf2b1e16a0230be1c45aeba4c767f1dc5bc",
+      [
+        "Mathlib.Probability.Independence.InfinitePi",
+        "Mathlib.Probability.Independence.Integration",
+        "Statlib.ForMathlib.MeasureTheory.Integral.Layercake",
+        "Statlib.ForMathlib.Probability.Process.Stopping",
+        "Statlib.ForMathlib.Probability.ProductMeasure"
+      ]
     ]
   },
   "ports": {
-    "Quantum.QuantumMechanics.OperatorNotation": {
-      "Mathlib.Topology.Algebra.Module.LinearMap": "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic"
-    }
+    "Dyn": [
+      [
+        32,
+        [
+          "  simpa only [a.commutes] using (a.deriv (x t) (hd t)).comp_hasDerivAt t h"
+        ],
+        [
+          "  rw [← a.commutes _ (hd t)]",
+          "  exact (a.deriv (x t) (hd t)).comp_hasDerivAt t h"
+        ]
+      ],
+      [
+        122,
+        [
+          "noncomputable def DynObjC.tensor (S T : DynObjC) : DynObjC := ⟨S.n + T.n, S.m + T.m, fun x e => Fin.append (S.f (tensorLeft _ _ x) (tensorLeft _ _ e)) (T.f (tensorRight _ _ x) (tensorRight _ _ e)), fun x => S.dom (tensorLeft _ _ x) ∧ T.dom (tensorRight _ _ x)⟩"
+        ],
+        [
+          "noncomputable abbrev DynObjC.tensor (S T : DynObjC) : DynObjC := ⟨S.n + T.n, S.m + T.m, fun x e => Fin.append (S.f (tensorLeft _ _ x) (tensorLeft _ _ e)) (T.f (tensorRight _ _ x) (tensorRight _ _ e)), fun x => S.dom (tensorLeft _ _ x) ∧ T.dom (tensorRight _ _ x)⟩"
+        ]
+      ],
+      [
+        136,
+        [
+          "    · simpa [DynObjC.tensor, tensorLeft, tensorRight] using congrFun (a.commutes _ hx.1 (tensorLeft _ _ e)) j",
+          "    · simpa [DynObjC.tensor, tensorLeft, tensorRight] using congrFun (b.commutes _ hx.2 (tensorRight _ _ e)) j"
+        ],
+        [
+          "    · simpa [DynObjC.tensor, tensorLeft, tensorRight] using! congrFun (a.commutes _ hx.1 (tensorLeft _ _ e)) j",
+          "    · simpa [DynObjC.tensor, tensorLeft, tensorRight] using! congrFun (b.commutes _ hx.2 (tensorRight _ _ e)) j"
+        ]
+      ]
+    ],
+    "Prelude": [
+      [
+        18,
+        [
+          "import Mathlib.Data.Real.Pi.Bounds"
+        ],
+        [
+          "import Mathlib.Analysis.Real.Pi.Bounds"
+        ]
+      ]
+    ],
+    "Quantum.QuantumMechanics.OperatorNotation": [
+      [
+        8,
+        [
+          "import Mathlib.Topology.Algebra.Module.LinearMap"
+        ],
+        [
+          "import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic"
+        ]
+      ]
+    ]
   },
   "providers": {
+    "formalgen": {
+      "lean": "4.12.0",
+      "license": "Apache-2.0",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "manifest": "facec8f86b1473e5180832d52b6f55c348f340c17dcada6ec6d4d333d79dc18a",
+      "mathlib": "809c3fb3b5c8f5d7dace56e200b426187516535a",
+      "notices": {},
+      "references": {},
+      "repo": "lamm-mit/FormalGen",
+      "rev": "270a09927bb91dbad93856980f4d0db177644c81",
+      "roots": [
+        "Dyn"
+      ]
+    },
+    "hexarith": {
+      "lean": "4.37.0",
+      "license": "Apache-2.0",
+      "license_sha256": "3c4b5e97aa50ecdd1cd93afae7b7a5ddcb7e79f1b965921ddf3d1d49a46ecd7b",
+      "manifest": "4e25224cf19de44e54fb1f472332abbd0287947203845dda9878f6448b942df8",
+      "mathlib": null,
+      "notices": {},
+      "references": {},
+      "repo": "leanprover/hex-arith",
+      "rev": "a7bd1f33a36566c72287f23e7167966520e2b04a",
+      "roots": [
+        "HexArith.ExtGcd",
+        "HexArith.Nat.ModArith",
+        "HexArith.UInt64.Wide"
+      ]
+    },
+    "hexbasic": {
+      "lean": "4.37.0",
+      "license": "Apache-2.0",
+      "license_sha256": "3c4b5e97aa50ecdd1cd93afae7b7a5ddcb7e79f1b965921ddf3d1d49a46ecd7b",
+      "manifest": "374d80c152b000b50915103c61bd98b35d6d2cb4f897685fb46d78dfa06b5849",
+      "mathlib": null,
+      "notices": {},
+      "references": {},
+      "repo": "leanprover/hex-basic",
+      "rev": "04b0fc67ef2a8a14455a79c45da2a659858b86a3",
+      "roots": [
+        "HexBasic.ArrayDecEq",
+        "HexBasic.Fold",
+        "HexBasic.List",
+        "HexBasic.ListShim",
+        "HexBasic.OfFn"
+      ]
+    },
+    "hexmodarith": {
+      "lean": "4.37.0",
+      "license": "Apache-2.0",
+      "license_sha256": "3c4b5e97aa50ecdd1cd93afae7b7a5ddcb7e79f1b965921ddf3d1d49a46ecd7b",
+      "manifest": "6e7e7434ce51adf2ffc0e7ee3ff49d2e088a50ec9e6892e330a5ec3e24e34924",
+      "mathlib": null,
+      "notices": {},
+      "references": {},
+      "repo": "leanprover/hex-mod-arith",
+      "rev": "a76b158c22c5699069b932653f23fc7aff527a1c",
+      "roots": [
+        "HexModArith.Ring"
+      ]
+    },
+    "hexmvpoly": {
+      "lean": "4.37.0",
+      "license": "Apache-2.0",
+      "license_sha256": "3c4b5e97aa50ecdd1cd93afae7b7a5ddcb7e79f1b965921ddf3d1d49a46ecd7b",
+      "manifest": "f55646a89ad8f490e2ac9ac73d36e9fd54811aa155c1e77f5389194090388622",
+      "mathlib": null,
+      "notices": {},
+      "references": {},
+      "repo": "leanprover/hex-mv-poly",
+      "rev": "1eeb937aa5c69faa1b2f3ed1affe75dd2be11dca",
+      "roots": [
+        "HexMvPoly"
+      ]
+    },
+    "hexpoly": {
+      "lean": "4.37.0",
+      "license": "Apache-2.0",
+      "license_sha256": "3c4b5e97aa50ecdd1cd93afae7b7a5ddcb7e79f1b965921ddf3d1d49a46ecd7b",
+      "manifest": "2d24ba6f3f30fb876e0548c0cf747c2abfaa5a923c496704bddf8217376f77c8",
+      "mathlib": null,
+      "notices": {},
+      "references": {},
+      "repo": "leanprover/hex-poly",
+      "rev": "975c7dc5bfc6e70e5af8fda84cabc7dba3c2b627",
+      "roots": [
+        "HexPoly"
+      ]
+    },
     "leancert": {
       "lean": "4.37.1",
       "license": "Apache-2.0",
       "license_sha256": "b6483eb31d324f7ec37b3207046a1a3fd7c56a1d770a71b30b7a96e502f09d59",
       "manifest": "e2b2a5d3df8575f612fc5c69788fd445d74a0658e40972e02c7808be730c52f3",
       "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+      "notices": {},
       "references": {},
       "repo": "alerad/leancert",
       "rev": "66fb266a9535758fc14217abc16933aceec08546",
@@ -603,21 +2112,52 @@
       ]
     },
     "nearcs": {
-      "lean": "4.37.0",
+      "lean": "4.37.1",
       "license": "Apache-2.0",
       "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
-      "manifest": "307e39134693361d8e644d0ccf03e38e679c692dafae769d110e38f769dedd2d",
-      "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+      "manifest": "a6ed1dee1cf11ed035631375064493e24626eaddcc81861c2b95b17635315aa2",
+      "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+      "notices": {},
       "references": {
         "Cslib.Computability.Circuit.Boolean.Lupanov": "7680fe7dc0b38b0adc71f6234fb3a0096d2e9fb4e607b4e9dab3e6363737c9f8",
         "Cslib.Computability.Circuit.Shannon": "c8cd18f02254eb7addce42783e8cf307926e53ae4fcb093cb82862866c5049a5"
       },
       "repo": "leanprover/cslib",
-      "rev": "563b555c8d96cd552e9943adf7bf560801c12603",
+      "rev": "96d264a41f1584f752bfc3f1542e13349eed8526",
       "roots": [
-        "Cslib.Foundations.Semantics.LTS.TraceEq",
+        "Cslib.Computability.Circuit.Boolean.Lupanov",
+        "Cslib.Computability.Circuit.Full",
         "Cslib.Computability.Circuit.Shannon",
-        "Cslib.Computability.Circuit.Boolean.Lupanov"
+        "Cslib.Foundations.Semantics.LTS.Bisimulation",
+        "Cslib.Foundations.Semantics.LTS.TraceEq"
+      ]
+    },
+    "numlean": {
+      "lean": "4.37.0-rc2",
+      "license": "Apache-2.0",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "manifest": "a73ca19b3ad464b0d0aa78b9fd9d79a48d95e91797dc264fb391defc9c0919e1",
+      "mathlib": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+      "notices": {},
+      "references": {},
+      "repo": "scilean/NumLean",
+      "rev": "bbb874c0b6c2b7708c1158f7f0dfa04b5c4fbb90",
+      "roots": [
+        "NumLean.Mathlib.AdjointSpace.Adjoint"
+      ]
+    },
+    "numleanad": {
+      "lean": "4.37.0-rc2",
+      "license": "Apache-2.0",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "manifest": "8280b602f438c656a5a17b29a2352f63fe1b92278140a390100d591c7bfc2e57",
+      "mathlib": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+      "notices": {},
+      "references": {},
+      "repo": "scilean/NumLeanAD",
+      "rev": "03f8477e0a99fe973ae4e5e2e2696a3fcca9bfd0",
+      "roots": [
+        "NumLeanAD.AD.HasRevFDeriv.Lambda"
       ]
     },
     "packs": {
@@ -626,6 +2166,7 @@
       "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
       "manifest": "9041e2c06820c91ed8b31108596933b3a5ea434bc49961cda6e8ab91144a9641",
       "mathlib": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+      "notices": {},
       "references": {
         "SpherePacking.CohnElkies.LPBound": "573af0cf31834a1e94ac89fada4f15920cad6fb488aa823d72b078b44b5d3dd7"
       },
@@ -639,11 +2180,44 @@
       "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
       "manifest": "85f7db426ed38c4dfec9896725aa4fd4c976bd2061da09faeabc2ef5edca4606",
       "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+      "notices": {},
       "references": {},
       "repo": "teorth/pfr",
       "rev": "df6249e643f9ac4c0a924db20f5f6e26731576df",
       "roots": [
         "PFR.ForMathlib.Entropy.Basic"
+      ]
+    },
+    "physlib": {
+      "lean": "4.37.1",
+      "license": "Apache-2.0",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "manifest": "3578a9709c7d4f4f2c45e39cc5cccc3040b6eef7e0e2474b8f2d048aab767f7c",
+      "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+      "notices": {},
+      "references": {},
+      "repo": "leanprover-community/physlib",
+      "rev": "4509749d8045756834e28886bab1a46fa0771516",
+      "roots": [
+        "Physlib.ClassicalMechanics.DampedHarmonicOscillator.Basic",
+        "Physlib.QuantumMechanics.HarmonicOscillator.OneDimension.Completeness"
+      ]
+    },
+    "pool": {
+      "lean": "4.36.0",
+      "license": "Apache-2.0",
+      "license_sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c",
+      "manifest": "2ad84197d15a05e61c7db2fae71f1d423c15aab1712b500e97fc7a459f6f208b",
+      "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "notices": {
+        "NOTICE": "45bf459bdbe075b08efd4790e5e101cc64cb652378fb62f939571876e2f2d101",
+        "NOTICE.extra.yml": "f539fe1721b7f0a81fec3feb8f6bc9530b3aeaff40138e1d1753a45d959495b7"
+      },
+      "references": {},
+      "repo": "LeanPool/lean-pool",
+      "rev": "4f82eb743c301b39ec5e78b1d8860497b2e22cb0",
+      "roots": [
+        "LeanPool.LeanInfoTheory.Shannon.SemanticBridge.Sufficiency.KL"
       ]
     },
     "quantum": {
@@ -652,6 +2226,7 @@
       "license_sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
       "manifest": "6204b6b425b70c3fb01ba63c8e9cd4befb26b70db170c60d1222db1ad0f337c3",
       "mathlib": "f156f7abd91ac67adb22bf999e5a71ba22e22e41",
+      "notices": {},
       "references": {
         "Quantum.QuantumEntropy.UmegakiDPI.AlphaOneCore": "66f269bf7079fd30edaabe5ab16675b0d5c42108089d04bb4ab77d010757aee1"
       },
@@ -662,12 +2237,27 @@
         "Quantum.TraceInequality.Basic"
       ]
     },
+    "sos": {
+      "lean": "4.37.1",
+      "license": "Apache-2.0",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "manifest": "542a0f22425738a308593e812a704641bd2fbc0b9ad7f9d64906733d60b55ac7",
+      "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+      "notices": {},
+      "references": {},
+      "repo": "leanprover/sos",
+      "rev": "3e218819b96ed88d7dd53ea2021a5562368c7f16",
+      "roots": [
+        "SOS.Mathlib.Verifier"
+      ]
+    },
     "statlib": {
       "lean": "4.38.0-rc2",
       "license": "Apache-2.0",
       "license_sha256": "ac442c62527061d474c69e91838b82f0766f5c442dd9512f0b02ff9aff1b07ea",
       "manifest": "7cbf146b8a3ffdf889e6dec904dd190c2f000b6e115f350909ffbb363309fb98",
       "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+      "notices": {},
       "references": {
         "Statlib.Divergence.MutualInformation.Basic": "0f1d4975c364b773b906be321dc5149987bf70574bc170b6ac8c4644d3354863",
         "Statlib.ForMathlib.Probability.Kernel.Composition.Lemmas": "bc6ca3c5a56f9b118f61161c44dad9b3a7781179f5f8d93e58772cc5bbeb04c5",
@@ -675,8 +2265,10 @@
       },
       "repo": "stat-lib/statlib",
       "rev": "2f95b5d2b171874fe9bf89cf9c003a7c09289fee",
-      "roots": []
+      "roots": [
+        "Statlib.Testing.Sequential.KLDiv"
+      ]
     }
   },
-  "schema": "nyestack.lean-sources/1"
+  "schema": "nyestack.lean-sources/2"
 }

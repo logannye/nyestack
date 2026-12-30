@@ -18,7 +18,7 @@ python3 -IB "$S/proof_library.py" explore --theorem NyeStack.UniversalMaps.least
 python3 -IB "$S/proof_library.py" explore --uses NyeStack.TentEnergy.exactEnergy
 ```
 
-For the theory subset use [intake](intake.md) to retrieve an elaborated library declaration, compare typed applications and check dependency changes. The original model assessments retain their scope.
+For the theory subset use [intake](intake.md). Query an original ID, match an observation and its units, then select a proof and its ordered witness contract. Resume missing premises only under identical pins. Test an application in its destination and withdraw changed suppliers before reuse. The original model assessments retain their scope.
 
 The planner resolves duties, facts, checks and paths first. Its optional `--proofs` result is a search aid. When unavailable, restore the reviewed package and check again. The [question set](research-questions.json) preserves the four source lists and their verbatim example questions. The IDs, fit and anchor flags classify development cases. They say nothing about formal validity. A subject for which only the problem is recorded remains searchable.
 

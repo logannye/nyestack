@@ -1,6 +1,7 @@
 """Replay only reviewed Lean clients in an isolated, already prepared profile."""
 
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from graphlib import TopologicalSorter
 import os
 from pathlib import Path
 import re
@@ -14,7 +15,7 @@ import formal
 import intake_probe
 import intake_records as records
 from intake_records import import_lines as imports
-from proof_catalog import Library, REF as REFERENCE
+from proof_catalog import Library
 import lean_environment
 import proof_optional
 from engine_io import MIB, decode, encode, key, sha
@@ -56,21 +57,29 @@ def sources(root, policy):
                 not proof_optional.git(base, "status", "--porcelain", "--ignore-submodules=none"),
                 base, "Use the clean, pinned checkout from the named upstream.")
         match(base / "LICENSE", provider["license_sha256"])
-        manifest = decode(match(base / "lake-manifest.json", provider["manifest"]), name)
-        require([x["rev"] for x in manifest["packages"] if x["name"] == "mathlib"] == [provider["mathlib"]]
-                and (base / "lean-toolchain").read_text().strip() == "leanprover/lean4:v" + provider["lean"],
+        for title, pin in provider["notices"].items():
+            match(base / title, pin)
+        project = base / "lean" if name == "formalgen" else base
+        manifest = decode(match(project / "lake-manifest.json", provider["manifest"]), name)
+        rows = manifest["packages"]
+        expected = [] if provider["mathlib"] is None else [provider["mathlib"]]
+        require([x["rev"] for x in rows if x["name"] == "mathlib"] == expected
+                and (project / "lean-toolchain").read_text().strip() == "leanprover/lean4:v" + provider["lean"],
                 name, "Restore the provider version and declare any port separately.")
+        for dep in rows:
+            if dep["name"].lower() in policy["providers"]:
+                target = policy["providers"][dep["name"].lower()]
+                require(dep["rev"] == target["rev"] and
+                        dep["url"].removesuffix(".git") == "https://github.com/" + target["repo"], name,
+                        "Reconcile the exact revision of each shared provider before compiling.")
         for module, expected in provider["references"].items():
-            match(base / lean_file(module), expected)
+            match(project / lean_file(module), expected)
     for module, row in policy["modules"].items():
         owner, digest, deps = row[:3]
-        file = root / owner / lean_file(module)
-        raw = match(file, digest)
-        require(imports(raw) == deps, file, "Check every original direct dependency in source order.")
-        for old, new in policy["ports"].get(module, {}).items():
-            line = f"import {old}\n".encode()
-            require(raw.count(line) == 1, file, "Recheck the renamed import.")
-            raw = raw.replace(line, f"import {new}\n".encode())
+        base = root / owner
+        file = (base / "lean" if owner == "formalgen" else base) / lean_file(module)
+        raw = records.migrate(match(file, digest), module, policy["ports"].get(module))
+        require(imports(raw) == deps, file, "Check every migrated direct dependency in source order.")
         require(sha(raw) == (row[3] if len(row) == 4 else digest), file, "Check the resulting source pin.")
         result[module] = raw
     return result
@@ -102,12 +111,13 @@ def prepare(lib, root, lean, policy, clients):
     digests, graph = records.verify_files(lib, policy, clients)
     pinned = records.table(lib, "catalog")
     foreign = sources(root, policy)
+    advanced = proof_optional.profile(lib)["modules"]
     raw = dict(foreign)
     for m in digests.keys() - foreign.keys() - {"Combined"}:
         if m in clients:
             raw[m] = records.client_text(m, clients[m], lib.asset(records.PREFIX + m + ".md"))
         else:
-            raw[m] = lib.source(REFERENCE + lean_file(m))
+            raw[m] = records.native_text(lib, m, advanced)
     raw["Combined"] = "".join(f"import {name}\n" for name in sorted(clients)).encode()
     require({m: sha(b) for m, b in raw.items()} == digests, root, "Reconcile every reconstructed source.")
     math = root / "mathlib"
@@ -119,6 +129,53 @@ def prepare(lib, root, lean, policy, clients):
               "licenses": lib.table("advanced-clients.json")["licenses"], "lock": lean_environment.LOCK_SHA256}
     paths, objects = proof_optional.environment(math, config)
     return release, paths, objects, raw, graph, pinned
+
+
+def kernel_line(name, actual, modules):
+    """Lean also replays already built children of a namespace. Require the target exactly once."""
+    expected = f"replaying {name}\n".encode()
+    lines = actual.splitlines(keepends=True)
+    allowed = {f"replaying {n}\n".encode() for n in modules if n == name or n.startswith(name + ".")}
+    require(lines.count(expected) == 1 and len(lines) == len(set(lines)) and set(lines) <= allowed,
+            name, "Reconcile the target and every nested module in the kernel transcript.")
+    return sha(expected)
+
+
+def write_observer(lib, dest):
+    observer = formal.OBSERVER
+    # Keep the original canonical expression printer and transitive axiom walk.
+    marker = '("signature", toJson'
+    template = lib.asset(observer).decode()
+    require(template.count(marker) == 1, observer, "Reconcile the value projection with the reviewed observer.")
+    projection = '("valueRefs", toJson ((c.value? true).toList.flatMap fun v => v.getUsedConstantsAsSet.toList.map toString)),'
+    (dest / "Observe.lean").write_text(template.replace(marker, projection + marker))
+
+
+def run_graph(graph, jobs, compile_one):
+    """Submit only ready modules. Keep failed imports and their blocked consumers distinct."""
+    outcomes, errors = {}, {}
+    schedule = TopologicalSorter(graph)
+    schedule.prepare()
+    ready, tasks = [], {}
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        while True:
+            ready.extend(sorted(schedule.get_ready()))
+            while ready and len(tasks) < jobs:
+                name = ready.pop(0)
+                tasks[pool.submit(compile_one, name)] = name
+            if not tasks:
+                break
+            for task in wait(tasks, return_when=FIRST_COMPLETED).done:
+                name = tasks.pop(task)
+                try:
+                    outcomes[name] = task.result()
+                    schedule.done(name)
+                    print("Replayed", name, flush=True, file=sys.stderr)
+                except (ValueError, OSError, subprocess.SubprocessError) as exc:
+                    errors[name] = str(exc)
+                    print(name, str(exc), flush=True, file=sys.stderr)
+    pending = graph.keys() - outcomes.keys() - errors.keys()
+    return outcomes, errors, pending
 
 
 def build(lib, root, lean, dest, prepared, jobs=1):
@@ -134,13 +191,7 @@ def build(lib, root, lean, dest, prepared, jobs=1):
         source = dest / lean_file(name)
         source.parent.mkdir(parents=True, exist_ok=True)
         source.write_bytes(data)
-    observer = formal.OBSERVER
-    # Keep the original canonical expression printer and transitive axiom walk.
-    marker = '("signature", toJson'
-    template = lib.asset(observer).decode()
-    require(template.count(marker) == 1, observer, "Reconcile the value projection with the reviewed observer.")
-    projection = '("valueRefs", toJson ((c.value? true).toList.flatMap fun v => v.getUsedConstantsAsSet.toList.map toString)),'
-    (dest / "Observe.lean").write_text(template.replace(marker, projection + marker))
+    write_observer(lib, dest)
     env = dict(LEAN_NUM_THREADS="1", HOME=str(dest), TMPDIR=str(dest), LANG="C.UTF-8",
                PATH=str(lean.parent) + os.pathsep + os.defpath, LEAN_PATH=os.pathsep.join([str(dest), *paths]))
 
@@ -157,8 +208,7 @@ def build(lib, root, lean, dest, prepared, jobs=1):
         if result:
             print(name, result[:1200].decode(errors="replace"), flush=True, file=sys.stderr)
         actual = command(lean.with_name("leanchecker"), "-v", name)
-        require(actual.strip() == f"replaying {name}".encode(), name, "Check the kernel replay transcript.")
-        record = dict(sha256=sha(raw[name]), kernel=sha(actual))
+        record = dict(sha256=sha(raw[name]), kernel=kernel_line(name, actual, raw))
         if name in clients:
             observation = command(lean, "-j1", "--run", "Observe.lean", name)
             observation, proofs = compact(observation, name)
@@ -169,23 +219,7 @@ def build(lib, root, lean, dest, prepared, jobs=1):
             (dest / (name + ".values.jsonl")).write_bytes(encode(proofs))
         return record
 
-    outcomes, errors = {}, {}
-    pending = set(raw)
-    with ThreadPoolExecutor(max_workers=jobs) as pool:
-        while pending:
-            batch = sorted(m for m in pending if set(graph[m]) <= outcomes.keys())
-            if not batch:
-                break
-            tasks = {pool.submit(compile_one, m): m for m in batch}
-            for task in as_completed(tasks):
-                name = tasks[task]
-                try:
-                    outcomes[name] = task.result()
-                    print("Replayed", name, flush=True, file=sys.stderr)
-                except (ValueError, OSError, subprocess.SubprocessError) as exc:
-                    errors[name] = str(exc)
-                    print(name, str(exc), flush=True, file=sys.stderr)
-                pending.remove(name)
+    outcomes, errors, pending = run_graph(graph, jobs, compile_one)
     indexed = intake_probe.observe(lean, math, pinned, dest, command)
     print("Observed source declarations", len(indexed), flush=True, file=sys.stderr)
     if pending or errors:
@@ -220,7 +254,10 @@ def rejection(filename, source, code, raw):
 
 
 def controls(lib, dest, lean, env, *, available=None):
-    challenges = records.table(lib, "rejections")
+    return check_controls(records.table(lib, "rejections"), dest, lean, env, available=available)
+
+
+def check_controls(challenges, dest, lean, env, *, available=None):
     results = {}
     for name, source in challenges.items():
         require(re.fullmatch(r"[A-Z][a-z]+", name) and type(source) is str, name,

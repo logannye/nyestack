@@ -234,15 +234,22 @@
       ],
       "tools": [
         "intake.py",
-        "intake_replay.py"
+        "intake_replay.py",
+        "intake_pool.py",
+        "intake_transfer.py",
+        "intake_opportunities.py"
       ],
       "checks": [
         "tests/test_intake.py",
-        "tests/check_intake_host.py"
+        "tests/check_intake_host.py",
+        "tests/test_intake_pool.py",
+        "tests/test_intake_transfer.py",
+        "tests/test_intake_opportunities.py",
+        "tests/check_intake_receiver.py"
       ],
-      "goal": "Locate the exact question, source line, elaborated declaration and residual for every theory ID.",
-      "accept": "Reconcile 165 original questions. Recheck file hashes, named declarations, binder order and axiom closure. Keep discovery separate from proof.",
-      "inspect": "intake.py show M37"
+      "goal": "Bind 165 original question IDs to typed declarations. Search local metadata, compatibility, transfer direction, observation and costs.",
+      "accept": "Verify binder order, shared witnesses and axiom closure. Resume one named missing premise after restart. Refuse incompatible contexts and preserve separate migration dispositions.",
+      "inspect": "intake.py opportunity"
     },
     "lean-replay": {
       "track": "S2",
@@ -252,15 +259,17 @@
       ],
       "tools": [
         "intake.py",
-        "intake_replay.py"
+        "intake_replay.py",
+        "intake_opportunities.py"
       ],
       "checks": [
         "tests/test_intake.py",
-        "tests/check_intake_host.py"
+        "tests/check_intake_host.py",
+        "tests/test_intake_opportunities.py"
       ],
-      "goal": "Rebuild only the dependency closure needed by typed applications in an isolated optional profile.",
-      "accept": "Pin sources, notices, imports, compiler and dependency objects. Replay every enabled module and a joint import. Refuse changed inputs and extra axioms.",
-      "inspect": "intake.py check"
+      "goal": "Rebuild versioned sources on shared pins. Require licenses, clean closures, fresh kernel replay, joint import and typed applications.",
+      "accept": "Distinguish a common branching successor from independent trace witnesses. Check polynomial certificates separately. Rebuild after input drift. Record original and receiving versions without inheriting authority.",
+      "inspect": "intake.py route branching"
     },
     "lean-transfer": {
       "track": "S3",
@@ -270,15 +279,18 @@
       ],
       "tools": [
         "intake.py",
-        "intake_replay.py"
+        "intake_replay.py",
+        "intake_transfer.py"
       ],
       "checks": [
         "tests/test_intake.py",
-        "tests/check_intake_host.py"
+        "tests/check_intake_host.py",
+        "tests/test_intake_transfer.py",
+        "tests/check_intake_receiver.py"
       ],
-      "goal": "Link native laws to independent receiving uses through explicit typed adapters.",
-      "accept": "Check proof term references across homology, affine rings, traces, programs, stochastic decisions, fixed points and error bounds. Require boundary witnesses.",
-      "inspect": "intake.py route compilation"
+      "goal": "Transfer accepted answers along typed maps. Compare ordered observations and finite and measurable statistical experiments.",
+      "accept": "Recover two rows by one decoder. Recheck decision risks, diagonal divergence and stopped evidence. Reject mixture-only recovery, unsupported infinite equality and mismatched clocks. Preserve noncommuting cases as separate obligations.",
+      "inspect": "intake.py contract binary-recovery"
     },
     "lean-bridges": {
       "track": "S4",
@@ -288,15 +300,20 @@
       ],
       "tools": [
         "intake.py",
-        "intake_replay.py"
+        "intake_replay.py",
+        "intake_models.py",
+        "intake_opportunities.py"
       ],
       "checks": [
         "tests/test_intake.py",
-        "tests/check_intake_host.py"
+        "tests/check_intake_host.py",
+        "tests/test_intake_models.py",
+        "tests/test_extraction.py",
+        "tests/check_intake_models.py"
       ],
-      "goal": "Reconcile representations and test the loss of information across domain boundaries.",
-      "accept": "Preserve infinite values, conditioning, feasibility, signs and exact decoding. Test diagonal spectra, classification, independent samples and continuous relaxations.",
-      "inspect": "intake.py route diagonal-decision"
+      "goal": "Apply explicit error, trajectory, spectral and derivative laws. Replay the network and extracted Rust applications independently.",
+      "accept": "Qualify only the stated models. Require fixed activation and parameter semantics, input coverage, discount and conditional arithmetic. Check isolated pins, typed uses, axiom ceilings, rejection controls and hosted extraction.",
+      "inspect": "intake.py opportunity controlled-motion"
     },
     "lean-reuse": {
       "track": "S5",
@@ -306,15 +323,18 @@
       ],
       "tools": [
         "intake.py",
-        "intake_replay.py"
+        "intake_replay.py",
+        "intake_transfer.py"
       ],
       "checks": [
         "tests/test_intake.py",
-        "tests/check_intake_host.py"
+        "tests/check_intake_host.py",
+        "tests/test_intake_transfer.py",
+        "tests/check_intake_receiver.py"
       ],
-      "goal": "Search by ordered type structure and compute which receiving proofs survive withdrawal.",
-      "accept": "Verify two witnesses for one statement, a shared dependency, one-sided removal, restoration and a control. Require separate recipient evidence and approval.",
-      "inspect": "intake.py related M75 --cross-domain"
+      "goal": "Trace alternatives and shared dependencies. Recheck independent uses after correction and restart.",
+      "accept": "Withdraw one proof, a shared module and final support. Check alternatives and restoration. Compare independent tasks with and without selected contributions. Count new uses separately from aliases, proof variants and performance claims.",
+      "inspect": "intake.py frontier --route trace-alternatives"
     }
   }
 }
