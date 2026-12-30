@@ -1,0 +1,837 @@
+{
+  "lock": "0348f2f839f938887f184d782f6186946bd43d403e8f09a3ec38bfa58a4c9786",
+  "receipt": "eccf255de23b53ae31a26555333ede015f2a1711790066b848ca73eba50b7147",
+  "routes_sha256": "d1852a0abd5a13aff801f366c2c31fac061402d58a9d34328e252757e68b55fd",
+  "methods": ["answer-transport", "ordered-observation", "predicate-adjunction", "serial-error"],
+  "pilots": {
+    "branching": {
+      "sprint": 2,
+      "state": "scoped",
+      "questions": ["C20", "C22"],
+      "sources": ["cslib"],
+      "routes": ["branching", "branch-flag", "trace-alternatives", "deterministic-branch", "process-observation"],
+      "target": "Use forward and backward simulations on the same graph for bisimulation, finite words and a shared choice in the flag example.",
+      "limit": "Independent simulations can preserve words without a common successor. The converse from words needs deterministic systems."
+    },
+    "risk": {
+      "sprint": 3,
+      "state": "scoped",
+      "questions": ["M75", "M65"],
+      "sources": ["mathlib", "pool"],
+      "routes": ["decision-risk", "noise-redraw", "risk-divergence"],
+      "target": "For arrows both ways in Under Θ over Stoch, compare nonnegative losses at each prior and in minimax risk. Drop and redraw a fair bit.",
+      "limit": "Preserve the whole experiment. Redrawing restores laws without a global inverse. The divergence comparison uses finite diagonal states."
+    },
+    "sufficiency": {
+      "sprint": 3,
+      "state": "scoped",
+      "questions": ["M75", "P29"],
+      "sources": ["pool", "mathlib"],
+      "routes": ["binary-recovery", "binary-decisions", "channel-transport", "family-recovery", "factorized-decision"],
+      "target": "Use directed support inclusion and finite KL preservation to recover both joint laws and rows with one decoder. Compare the covering-mixture and finite Fisher–Neyman routes.",
+      "limit": "Keep countability and measurable singleton assumptions for kernels. Check finite factors or coverage of every row. Unrelated decoders and infinite equality do not suffice."
+    },
+    "stopped-information": {
+      "sprint": 3,
+      "state": "scoped",
+      "questions": ["M70", "M75"],
+      "sources": ["statlib"],
+      "routes": ["stopped-information", "stopped-comparison", "stopped-decisions"],
+      "target": "At a natural stopping time use iid divergence on the prefix filtration. A deterministic index n counts n+1 observations.",
+      "limit": "Stopping at zero still observes one draw. Compare binary clocks only at equal finite expected counts under the first laws with the support guard."
+    },
+    "controlled-motion": {
+      "sprint": 4,
+      "state": "scoped",
+      "questions": ["M84"],
+      "sources": ["physlib", "formalgen"],
+      "routes": ["oscillator-motion", "oscillator-initial-data", "motion-transport", "path-evaluation", "sign-symmetry"],
+      "target": "Translate C² solutions to full phase flow in fixed units. Use positive mass, stiffness and damping for strict quadratic loss. Transport the input and state under a dynamics morphism.",
+      "limit": "Plain energy loss vanishes at a turning point. Position alone loses velocity. A projected flow can hide unstable modes."
+    },
+    "oscillator-completeness": {
+      "sprint": 4,
+      "state": "scoped",
+      "questions": ["M50"],
+      "sources": ["physlib", "mathlib"],
+      "routes": ["oscillator-completeness", "oscillator-expansion"],
+      "target": "Extend the P25 model to dense span and real L² reconstruction on the line. Match integral and L² Fourier transforms on their common domain and use the √2 Hermite scale.",
+      "limit": "M50 is a related Fourier question about periodic functions. Neither its normalization nor self-adjointness follows from this expansion. Degree two separates the unscaled conventions.",
+      "model_question": "P25"
+    },
+    "neural-reward": {
+      "sprint": 4,
+      "state": "separate-profile",
+      "questions": ["C73"],
+      "sources": ["torchlean", "floatlib", "leancert"],
+      "routes": ["certified-reward", "two-action-reward"],
+      "target": "Require a passing scalar CROWN query with fixed weights, tensor order and both output inequalities for rational bounds [L,U]. Cover every finite state-action input and identify the reward. For nonempty actions, stochastic rows and 0 ≤ γ < 1, prove sup distance from (L+U)/(2(1−γ)) at most (U−L)/(2(1−γ)).",
+      "limit": "The linked affine ReLU case is independent. Test missing coverage and unit discount. Any altered weight or feature order requires a new correspondence check. Floating execution, policy quality and generalization remain open.",
+      "model": "IntakeNeural",
+      "profile": "neural",
+      "model_target": "NyeStack.Intake.neuralBellman"
+    },
+    "reverse-mode": {
+      "sprint": 4,
+      "state": "scoped",
+      "questions": ["C71"],
+      "sources": ["numleanad", "numlean_ad", "torchlean", "mathlib", "scilean", "numlean_science", "legacy_scilean"],
+      "routes": ["parameter-pullback", "reverse-scalar", "saved-activation", "least-squares-adjoint"],
+      "target": "Match NumLeanAD composition to Mathlib adjoints at the actual activation. Check smooth real parameter gradients, two scalar squarings and least squares.",
+      "limit": "Input gradients do not certify parameter gradients. Reject reversed composition and ordinary ReLU differentiation at zero. TorchLean tensor conversion and the SciLean consumer remain open."
+    },
+    "implementation": {
+      "sprint": 4,
+      "state": "separate-profile",
+      "questions": ["C11"],
+      "sources": ["aeneas"],
+      "routes": [],
+      "target": "Bind Rust source, Charon, LLBC, generated Lean and external models. Compare one step to NyeStack.Shortest.relax and relaxLe on WithTop ℕ. Require x + y ≤ 4294967295 only on pending updates with both costs present. Characterize overflow separately.",
+      "limit": "Keep absence distinct from finite u32::MAX. Reject wrapping MAX+1 and unapproved axioms. Front end, translation, u32 semantics and compiler remain trusted. No full Dijkstra or runtime claim.",
+      "model": "IntakeRelax",
+      "profile": "relax",
+      "model_target": "NyeStack.Intake.Relaxation.rustRelaxRefines"
+    }
+  },
+  "opportunities": {
+    "decision-risk": {
+      "sprint": 3,
+      "state": "scoped",
+      "questions": ["M65", "M66", "M75", "C63"],
+      "sources": ["mathlib", "pool"],
+      "routes": ["decision-risk", "noise-redraw", "factorized-decision", "risk-divergence"],
+      "target": "Compare Bayes and minimax risks under mutual postprocessing of one experiment, including the finite factorization case.",
+      "limit": "Recovery must work across the family. One restored prior mixture is insufficient. Posterior equalities need their almost-everywhere scope."
+    },
+    "polynomial-certificates": {
+      "sprint": 2,
+      "state": "scoped",
+      "questions": ["M81", "M84", "M56"],
+      "sources": ["sos"],
+      "routes": ["polynomial-stability", "polynomial-shear", "polynomial-minimum"],
+      "target": "Use rational sum-of-squares certificates for strict quadratic decrease and a separate constrained minimum of 69 at (1,1,2).",
+      "limit": "Both margins must be strictly positive. Identity dynamics refute decay from nonincrease. A missing certificate is inconclusive."
+    },
+    "tree-persistence": {
+      "sprint": 4,
+      "state": "follow-up",
+      "questions": ["M29", "M80", "M82", "C11"],
+      "sources": ["tda"],
+      "routes": [],
+      "target": "Match ordered Kruskal inputs to a finite connected simple graph. Prove both optimal-value inequalities for nonnegative edge weights and track threshold merges.",
+      "limit": "Allow ties. Prove edge correspondence without merging parallel edges. Higher homology requires a different bridge."
+    },
+    "quantum-recovery": {
+      "sprint": 3,
+      "state": "follow-up",
+      "questions": ["P29", "M52", "M75", "M78"],
+      "sources": ["ergodic_theory", "quantum"],
+      "routes": ["diagonal-kl", "recover-pair", "binary-recovery"],
+      "target": "Port a Kraus-channel Petz theorem with support inclusion. Match adjoints, log convention and off-support completion, then test a noncommuting input.",
+      "limit": "The listed cases are classical or diagonal. Equal infinite divergence alone cannot force recovery. No-cloning remains independent."
+    },
+    "branching": {
+      "sprint": 2,
+      "state": "scoped",
+      "questions": ["C18", "C20", "C22", "C41", "C42"],
+      "sources": ["cslib", "cslib_prior"],
+      "routes": ["compilation", "branching", "branch-flag", "deterministic-branch", "trace-alternatives"],
+      "target": "Lift an event cover to choice at a shared successor. A replicated protocol would require its own cover.",
+      "limit": "Finite histories alone can lose branch structure. The trace converse needs determinism. Termination, liveness and linearizability stay separate."
+    },
+    "inverse-entropy": {
+      "sprint": 4,
+      "state": "follow-up",
+      "questions": ["M24", "M32", "M75"],
+      "sources": ["pfr"],
+      "routes": [],
+      "target": "Extend finite binary entropy to small entropic Ruzsa distance and uniform subgroup laws. Check zero distance and certify additive-triple density separately.",
+      "limit": "Approximate agreement need not give equality of laws, global affine agreement or efficient extraction."
+    },
+    "path-laws": {
+      "sprint": 3,
+      "state": "follow-up",
+      "questions": ["M63", "C73", "M84"],
+      "sources": ["mathlib"],
+      "routes": ["value-iteration"],
+      "target": "Build the history-dependent path measure, choose an attaining policy and prove integrability and exchange of expectation with the discounted sum.",
+      "limit": "A Bellman fixed point alone gives no path representation. First passage depends on previous visits."
+    },
+    "sequential": {
+      "sprint": 3,
+      "state": "scoped",
+      "questions": ["M64", "M65", "M70", "M75", "C14"],
+      "sources": ["statlib"],
+      "routes": ["stopped-information", "stopped-comparison", "stopped-decisions"],
+      "target": "Use stopped iid KL with the prefix filtration and count the initial sample. Bound a measurable decision on stopped paths in a separate step.",
+      "limit": "Verify stopping and independence. Matched finite expected counts are needed for cancellation. Preserve the fixed-sample Jensen–Shannon question separately."
+    },
+    "binomial": {
+      "sprint": 2,
+      "state": "follow-up",
+      "questions": ["B94", "M65", "M70"],
+      "sources": ["englib"],
+      "routes": [],
+      "target": "Invert the two binomial tails and prove nominal Clopper–Pearson coverage over every count, including zero and all successes.",
+      "limit": "A rational fixed-count rejection cannot certify coverage of the random interval or optional selection."
+    },
+    "weak-evolution": {
+      "sprint": 4,
+      "state": "deferred",
+      "questions": ["M48", "M56", "M58", "P97"],
+      "sources": ["pde"],
+      "routes": [],
+      "target": "After license review, identify the heat solution space, initial trace and boundary class. Subtract two solutions, then use continuity to recover pointwise equality.",
+      "limit": "Almost-everywhere equality alone is insufficient. Variable coefficients require new hypotheses and waves require a different estimate."
+    },
+    "ergodic": {
+      "sprint": 4,
+      "state": "follow-up",
+      "questions": ["M60", "M61", "M75", "M84"],
+      "sources": ["ergodic_theory"],
+      "routes": [],
+      "target": "Start with ergodic probability averages. Recheck the doubling example and supply log-norm integrability for an independent random matrix product.",
+      "limit": "Almost-everywhere exponents need not imply uniform contraction. Keep the entropy comparison in its commutative setting."
+    },
+    "proof-provenance": {
+      "sprint": 5,
+      "state": "reference",
+      "questions": ["C54", "C56", "C60"],
+      "sources": ["provenance"],
+      "routes": [],
+      "target": "Compare finite positive annotation homomorphisms with withdrawal and restoration under joint premises and alternative proofs.",
+      "limit": "Preserve repeated slots and shared dependencies. Cycles, signed judgments, independence and authorization require other evidence."
+    },
+    "roundoff": {
+      "sprint": 4,
+      "state": "comparison",
+      "questions": ["C91", "M73", "C40"],
+      "sources": ["ieee754", "floatlib"],
+      "routes": ["signed-rewards"],
+      "target": "Match the five-input compensated sum to its own schedule. Prove a separate sequential addition bound for the propagation theorem.",
+      "limit": "Real enclosure alone leaves the format, rounding, exceptional inputs, compiler transformations and hardware unverified."
+    },
+    "linear-certificates": {
+      "sprint": 4,
+      "state": "comparison",
+      "questions": ["M81", "M82", "C15"],
+      "sources": ["lp_verify", "cvxlean"],
+      "routes": ["continuous-bound", "integrality-gap"],
+      "target": "Recover variables from normalized rational LPs and check infeasibility and unboundedness separately. Compare the direction of each CvxLean transformation.",
+      "limit": "Matching primal and dual values handle a different case. A relaxation bound need not be attained by a binary solution."
+    },
+    "quartets": {
+      "sprint": 4,
+      "state": "deferred",
+      "questions": ["B77", "C94", "M29"],
+      "sources": ["bandelt_dress"],
+      "routes": [],
+      "target": "Fix an independent receiver. Match a finite tree representation and prove invariance under common relabeling for distinct labels.",
+      "limit": "Quartet distance bounds do not reconstruct a unique tree from a metric."
+    },
+    "pinned-library": {
+      "sprint": 1,
+      "state": "follow-up",
+      "questions": ["M11", "M50", "M51", "M58"],
+      "sources": ["mathlib"],
+      "routes": [],
+      "target": "Test the quotient-to-range map, normalized-circle Parseval, bounded inverse and coercive form interfaces independently under the shared pins.",
+      "limit": "Algebraic bijectivity alone cannot ensure a continuous inverse. Match Haar normalization and boundary assumptions explicitly."
+    },
+    "literature-index": {
+      "sprint": 1,
+      "state": "reference",
+      "questions": [],
+      "sources": ["formal_papers"],
+      "routes": [],
+      "target": "Identify small attributed declaration closures. Test a clean candidate and reject a dependency on an extra axiom.",
+      "limit": "Search hits carry no proof status. A source index cannot settle the receiving obligation."
+    }
+  },
+  "versions": {
+    "pool": {
+      "repo": "LeanPool/lean-pool",
+      "commit": "4f82eb743c301b39ec5e78b1d8860497b2e22cb0",
+      "lean": "4.36.0",
+      "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "license": "Apache-2.0",
+      "extra_pins": {
+        "TauCeti": "aa3cfad1274c06cff25f2b58848498b3c3f68d0f"
+      },
+      "files": [
+        "README.md#L17-L30",
+        "README.md#L54-L59",
+        "LeanPool/LeanInfoTheory/Imports.lean#L70-L71",
+        "LeanPool/LeanInfoTheory/Shannon/SemanticBridge/Sufficiency.lean#L262-L272",
+        "LeanPool/LeanInfoTheory/Shannon/SemanticBridge/Sufficiency/KL.lean#L84-L106",
+        "LeanPool/LeanInfoTheory/Shannon/SemanticBridge/Sufficiency/KL.lean#L249-L277",
+        "LeanPool/LeanInfoTheory/Shannon/SemanticBridge/Sufficiency.lean#L719-L730",
+        "LeanPool/CencovPetz/SufficientStatistic.lean#L104-L112",
+        "lake-manifest.json",
+        "lean-toolchain",
+        "LICENSE",
+        "NOTICE",
+        "NOTICE.extra.yml"
+      ],
+      "provider": "pool",
+      "role": "slice",
+      "note": "Use the LeanInfoTheory sufficiency closure. Follow attribution and notices per file. Exclude exercises. Review any TauCeti dependency and Fisher contraction separately."
+    },
+    "cslib": {
+      "repo": "leanprover/cslib",
+      "commit": "96d264a41f1584f752bfc3f1542e13349eed8526",
+      "lean": "4.37.1",
+      "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+      "license": "Apache-2.0",
+      "files": [
+        "Cslib/Foundations/Semantics/LTS/Bisimulation.lean#L92-L101",
+        "Cslib/Foundations/Semantics/LTS/Bisimulation.lean#L726-L759",
+        "Cslib/Foundations/Semantics/LTS/Bisimulation.lean#L823-L838",
+        "lake-manifest.json",
+        "lean-toolchain",
+        "LICENSE"
+      ],
+      "provider": "nearcs",
+      "role": "slice",
+      "note": "Use the 4.37.1 tag for event covers and bisimulation. Recheck existing circuit and trace clients."
+    },
+    "aeneas": {
+      "repo": "AeneasVerif/aeneas",
+      "commit": "5a1b6eb7abc81e3ec82724c23a4b027d5b7c0a91",
+      "lean": "4.37.1",
+      "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+      "license": "Apache-2.0",
+      "extra_pins": {
+        "Charon": "bea3fcc27f625ee05ffe2a1acd1d761e8d2f32b9"
+      },
+      "files": [
+        "charon-pin#L1-L2",
+        "README.md#L82-L120",
+        "README.md#L122-L159",
+        "backends/lean/Aeneas/Std/Core/Panic.lean#L6-L13",
+        "backends/lean/Aeneas/Std/Core/Pin.lean#L6-L13",
+        "backends/lean/lake-manifest.json",
+        "backends/lean/lean-toolchain",
+        "LICENSE.md"
+      ],
+      "role": "separate",
+      "note": "Pin the Lean backend with the Charon revision in charon-pin. Audit generated code, modeled externals and the actual axiom closure."
+    },
+    "physlib": {
+      "repo": "leanprover-community/physlib",
+      "commit": "4509749d8045756834e28886bab1a46fa0771516",
+      "lean": "4.37.1",
+      "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+      "license": "Apache-2.0",
+      "files": [
+        "Physlib/ClassicalMechanics/DampedHarmonicOscillator/Basic.lean#L159-L191",
+        "Physlib/QuantumMechanics/HarmonicOscillator/OneDimension/Completeness.lean#L447-L456",
+        "Physlib/Mathematics/SpecialFunctions/PhysHermite.lean#L57-L66",
+        "lake-manifest.json",
+        "lean-toolchain",
+        "LICENSE"
+      ],
+      "provider": "physlib",
+      "role": "slice",
+      "note": "Use the Englib manifest revision. Audit classical mechanics and spectral completeness as separate imports."
+    },
+    "formalgen": {
+      "repo": "lamm-mit/FormalGen",
+      "commit": "270a09927bb91dbad93856980f4d0db177644c81",
+      "lean": "4.12.0",
+      "mathlib": "809c3fb3b5c8f5d7dace56e200b426187516535a",
+      "license": "Apache-2.0",
+      "files": [
+        "docs/verification.md#L1-L24",
+        "lean/Static.lean#L9-L35",
+        "lean/Dyn.lean#L16-L32",
+        "lean/Dyn.lean#L86-L118",
+        "benchmark/cases/README.md#L1-L8",
+        "lean/lake-manifest.json",
+        "lean/lean-toolchain",
+        "LICENSE"
+      ],
+      "provider": "formalgen",
+      "role": "slice",
+      "note": "Port the dynamics morphism and its dependencies. Preserve domains, shared parameters, inputs and derivatives. Static laws and empirical fit stay separate."
+    },
+    "statlib": {
+      "repo": "stat-lib/statlib",
+      "commit": "2f95b5d2b171874fe9bf89cf9c003a7c09289fee",
+      "lean": "4.38.0-rc2",
+      "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+      "license": "Apache-2.0",
+      "extra_pins": {
+        "subverso": "ce893b9042128037e2d3c0158b9567fab9fae268"
+      },
+      "files": [
+        "Statlib/Testing/Sequential/KLDiv.lean#L97-L110",
+        "Statlib/Testing/Fano.lean#L67-L78",
+        "lake-manifest.json",
+        "lean-toolchain",
+        "LICENSE",
+        "Statlib/Testing/SampleComplexityBounds.lean#L74-L102"
+      ],
+      "provider": "statlib",
+      "role": "slice",
+      "note": "Port stopped KL separately from the namespaced joint information adaptation. Review divergence type, log base, zero mass and overlap with Mathlib."
+    },
+    "cslib_tip": {
+      "repo": "leanprover/cslib",
+      "commit": "d71c08053db092d20366deb8ea5a710a04f8cfc2",
+      "lean": "4.38.0-rc2",
+      "mathlib": "9dc978a03e61da9d7e24175a80d4b7accef4bcbd",
+      "license": "Apache-2.0",
+      "files": ["lake-manifest.json", "lean-toolchain", "LICENSE"],
+      "role": "comparison",
+      "note": "The inspected release candidate changes the compiler and library pins. Prefer cslib."
+    },
+    "aeneas_tip": {
+      "repo": "AeneasVerif/aeneas",
+      "commit": "f06cd91e15348b9f52dd41a932ba96f5c3cfbb95",
+      "lean": "4.38.0-rc2",
+      "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+      "license": "Apache-2.0",
+      "files": ["backends/lean/lake-manifest.json", "backends/lean/lean-toolchain", "LICENSE.md"],
+      "role": "comparison",
+      "note": "The later backend needs another compiler and library. Keep its generated terms isolated."
+    },
+    "physlib_tip": {
+      "repo": "leanprover-community/physlib",
+      "commit": "cd4d4e0bf5056da7e13cb1b739535c4a08d4cb39",
+      "lean": "4.37.1",
+      "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+      "license": "Apache-2.0",
+      "files": ["lake-manifest.json", "lean-toolchain", "LICENSE"],
+      "role": "comparison",
+      "note": "Matching package versions leave source and client equivalence open."
+    },
+    "torchlean": {
+      "repo": "lean-dojo/TorchLean",
+      "commit": "4da8d63bb7072b85f0b76188a965ed9668245e76",
+      "lean": "4.37.0",
+      "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+      "license": "MIT",
+      "extra_pins": {
+        "«doc-gen4»": "550c927b5a24a4dc90b3d9e496132fd92986ccf8",
+        "floatlib": "1f57cff33a33aceea760e09002b1166733c25356",
+        "leansqlite": "fe21fb8a3baa933605fbf827719237b7ab8191dc",
+        "UnicodeBasic": "101d02cd841273aa3eb0103e9507813a7c99a0ab",
+        "BibtexQuery": "f58251eee72364516c2aaae837beefced1efd360",
+        "MD4Lean": "1651a1ae9f51979811c934203503a2c383c79d3e"
+      },
+      "files": [
+        "TorchLean/Verify/Certificate/CROWNQuery.lean#L438-L465",
+        "README.md#L419-L430",
+        "docs/TRUST_BOUNDARIES.md#L8-L17",
+        "lake-manifest.json",
+        "lean-toolchain",
+        "LICENSE",
+        "CITATION.cff"
+      ],
+      "role": "separate",
+      "note": "CROWN certificates concern a fixed real forward pass. Require both output rows and input coverage. Imported weights, tensor layout, rounding and execution each need a bridge."
+    },
+    "floatlib": {
+      "repo": "lean-dojo/FloatLib",
+      "commit": "1f57cff33a33aceea760e09002b1166733c25356",
+      "lean": "4.37.0",
+      "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+      "license": "MIT",
+      "files": ["README.md#L5-L13", "lake-manifest.json", "lean-toolchain", "LICENSE"],
+      "role": "separate",
+      "note": "TorchLean uses this dependency. Operation error bounds remain a separate comparison. Compare with sequential addition under the same format, rounding, exceptional values and schedule. PDEAtlas pins a different revision."
+    },
+    "numleanad": {
+      "repo": "scilean/NumLeanAD",
+      "commit": "03f8477e0a99fe973ae4e5e2e2696a3fcca9bfd0",
+      "lean": "4.37.0-rc2",
+      "mathlib": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+      "license": "Apache-2.0",
+      "extra_pins": {
+        "NumLean": "bbb874c0b6c2b7708c1158f7f0dfa04b5c4fbb90"
+      },
+      "files": [
+        "NumLeanAD/AD/HasRevFDeriv/Basic.lean#L50-L60",
+        "NumLeanAD/AD/HasRevFDeriv/Lambda.lean#L46-L66",
+        "Tests/NumLeanADNumLeanTests/NotationTest.lean#L96-L118",
+        "lake-manifest.json",
+        "lean-toolchain",
+        "LICENSE"
+      ],
+      "provider": "numleanad",
+      "role": "slice",
+      "note": "Compare value and reverse derivative at a common activation with the Mathlib adjoint. Each new operator or tensor conversion needs a proof."
+    },
+    "numlean_ad": {
+      "repo": "scilean/NumLean",
+      "commit": "bbb874c0b6c2b7708c1158f7f0dfa04b5c4fbb90",
+      "lean": "4.37.0-rc2",
+      "mathlib": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+      "license": "Apache-2.0",
+      "files": ["README.md#L1-L7", "lake-manifest.json", "lean-toolchain", "LICENSE"],
+      "provider": "numlean",
+      "role": "slice",
+      "note": "Adjoint support pinned by NumLeanAD. Reconcile the different SciLean revision before sharing definitions."
+    },
+    "scilean": {
+      "repo": "scilean/SciLean",
+      "commit": "ed6cc845fc5fcc94f4c592868ea86fea4f94b2c3",
+      "lean": "4.37.0-rc2",
+      "mathlib": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+      "license": "Apache-2.0",
+      "extra_pins": {
+        "NumLean": "1163ea8676ec5d88cf1b14af1abc073c6ff6801c"
+      },
+      "files": ["README.md#L1-L19", "lake-manifest.json", "lean-toolchain", "LICENSE"],
+      "role": "follow-up",
+      "note": "After NumLean reconciliation, select a numerical algorithm and prove an error contract. An exact pullback supplies no rounding guarantee."
+    },
+    "numlean_science": {
+      "repo": "scilean/NumLean",
+      "commit": "1163ea8676ec5d88cf1b14af1abc073c6ff6801c",
+      "lean": "4.37.0-rc2",
+      "mathlib": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+      "license": "Apache-2.0",
+      "files": ["lake-manifest.json", "lean-toolchain", "LICENSE"],
+      "role": "comparison",
+      "note": "SciLean selects a different NumLean commit despite matching compiler and Mathlib. Choose one revision and replay both consumers."
+    },
+    "legacy_scilean": {
+      "repo": "lecopivo/SciLean",
+      "commit": "587126a7fa3ae36eedf92b4e997bbd9046f99397",
+      "lean": "4.28.0-rc1",
+      "mathlib": "5352afccd6866369be9de43f5b7ec47203555f44",
+      "license": "Apache-2.0",
+      "extra_pins": {
+        "leanblas": "926cd897a7d2f403d6a0e2c5600adcf573e22b42"
+      },
+      "files": ["README.md#L1-L8", "lake-manifest.json", "lean-toolchain", "LICENSE"],
+      "role": "reference",
+      "note": "Keep the older LeanBLAS environment isolated. Follow the successor projects for new work."
+    },
+    "cvxlean": {
+      "repo": "verified-optimization/CvxLean",
+      "commit": "c62c2f292c6420f31a12e738ebebdfed50f6f840",
+      "lean": "4.8.0-rc1",
+      "mathlib": "efad919b6687484ee26ac7c65a29c972d2112b8d",
+      "license": "Apache-2.0",
+      "extra_pins": {
+        "std": "3025cb124492b423070f20cf0a70636f757d117f"
+      },
+      "files": ["README.md#L1-L11", "lake-manifest.json", "lean-toolchain", "LICENSE"],
+      "role": "reference",
+      "note": "Compare equivalence, reduction and relaxation as transformations. Recover original feasible witnesses and separately check solver certificates."
+    },
+    "provenance": {
+      "repo": "PierreSenellart/provenance-lean",
+      "commit": "e129074e768f217dda611fda43fb47741d868af1",
+      "lean": "4.36.0",
+      "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "license": "MIT",
+      "extra_pins": {
+        "«descriptive-complexity»": "214dd414d0303cabd57caeefcbef1fa2866244fc"
+      },
+      "files": ["Provenance/QueryAnnotatedDatabaseHom.lean#L292-L314", "lake-manifest.json", "lean-toolchain", "LICENSE"],
+      "role": "reference",
+      "note": "Positive finite annotations are a candidate support model. Repeated dependencies and permission decisions require separate treatment."
+    },
+    "englib": {
+      "repo": "englib-community/Englib",
+      "commit": "525acf92b1c5122e3a70a85d884be117dc4d8fc8",
+      "lean": "4.37.1",
+      "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+      "license": "Apache-2.0",
+      "extra_pins": {
+        "Physlib": "4509749d8045756834e28886bab1a46fa0771516"
+      },
+      "files": ["Englib/Core/Statistics/Binomial.lean#L297-L333", "lake-manifest.json", "lean-toolchain", "LICENSE"],
+      "role": "follow-up",
+      "note": "Check the actual binomial dependency closure. A Physlib manifest entry alone supplies no import edge."
+    },
+    "formal_papers": {
+      "repo": "google-deepmind/formal-papers",
+      "commit": "829bf655c57354b315b04986a4be2a6d4e7388a4",
+      "lean": "4.37.0",
+      "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+      "license": "Apache-2.0",
+      "extra_pins": {
+        "TauCeti": "8da081f38942c3b2b4930ac863f772106d6ef9d8"
+      },
+      "files": ["README.md#L1-L16", "lake-manifest.json", "lean-toolchain", "LICENSE"],
+      "role": "reference",
+      "note": "Use Formal Papers and PaperLib for discovery only. Reject proofs depending on undeclared or project-specific axioms. Audit the distinct TauCeti revision."
+    },
+    "pde": {
+      "repo": "lean-dojo/PDEAtlas",
+      "commit": "214af299c1321427e04441c92d96e1a242f38920",
+      "lean": "4.37.0",
+      "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+      "license": "Apache-2.0 with 42 exclusions. Inspect NOTICE and the entire import closure.",
+      "extra_pins": {
+        "SymLean": "7cf58b8f07d1ecc87f8a13dc2e25d1b1deb05d47",
+        "floatlib": "fdbbf09499c5693bbbdb49c3d3e32ec414521a89"
+      },
+      "files": [
+        "PDE/Parabolic/Heat/Variational/MeasurableUniqueness.lean#L56-L76",
+        "NOTICE#L1-L15",
+        "lake-manifest.json",
+        "lean-toolchain",
+        "LICENSE"
+      ],
+      "role": "deferred",
+      "note": "Check all 42 exclusions in the notice before selecting files or imports. Avoid umbrella imports and reconcile FloatLib first if needed."
+    },
+    "mathlib": {
+      "repo": "leanprover-community/mathlib4",
+      "commit": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+      "lean": "4.37.1",
+      "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+      "license": "Apache-2.0",
+      "files": [
+        "Mathlib/Probability/Decision/Risk/Basic.lean#L242-L274",
+        "Mathlib/Probability/Kernel/Posterior.lean#L178-L194",
+        "Mathlib/Probability/Kernel/IonescuTulcea/Traj.lean#L762-L792",
+        "Mathlib/LinearAlgebra/Isomorphisms.lean#L39-L47",
+        "Mathlib/Analysis/Fourier/AddCircle.lean#L453-L462",
+        "Mathlib/Analysis/InnerProductSpace/LaxMilgram.lean#L100-L116",
+        "lake-manifest.json",
+        "lean-toolchain",
+        "LICENSE",
+        "Mathlib/Probability/Kernel/Category/Stoch.lean#L68-L111",
+        "Mathlib/Probability/Kernel/Category/SFinKer.lean#L57-L76",
+        "Mathlib/Analysis/Calculus/FDeriv/Comp.lean#L168-L172",
+        "Mathlib/Analysis/InnerProductSpace/Adjoint.lean#L136-L140",
+        "Mathlib/CategoryTheory/NatTrans.lean#L58-L72",
+        "Mathlib/CategoryTheory/Adjunction/Basic.lean#L116-L139",
+        "Mathlib/CategoryTheory/Monoidal/Category.lean#L167-L181",
+        "Mathlib/CategoryTheory/Equivalence.lean#L88-L99",
+        "Mathlib/Probability/Decision/Risk/Basic.lean#L240-L274",
+        "Mathlib/CategoryTheory/Comma/Over/Basic.lean#L42-L88",
+        "Mathlib/CategoryTheory/Category/Preorder.lean#L68-L85",
+        "Mathlib/CategoryTheory/Functor/Basic.lean#L45-L54",
+        "Mathlib/Analysis/Fourier/LpSpace.lean#L89-L102"
+      ],
+      "role": "shared",
+      "note": "Optional library at the shared revision and eight package pins. Keep the core dependency list empty."
+    },
+    "cslib_prior": {
+      "repo": "leanprover/cslib",
+      "commit": "563b555c8d96cd552e9943adf7bf560801c12603",
+      "lean": "4.37.0",
+      "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+      "license": "Apache-2.0",
+      "files": [
+        "Cslib/Foundations/Semantics/LTS/Bisimulation.lean#L726-L760",
+        "Cslib/Foundations/Semantics/LTS/Termination.lean#L55-L86",
+        "lake-manifest.json",
+        "lean-toolchain",
+        "LICENSE"
+      ],
+      "role": "superseded",
+      "note": "Earlier trace and circuit baseline. Packaging changed at the selected tag. Recheck bisimulation independently of termination."
+    },
+    "lp_verify": {
+      "repo": "leanprover/lp-verify",
+      "commit": "56a1a4ad85f388a83b8f0ed2aed3cc7528117de3",
+      "lean": "4.38.0-rc2",
+      "mathlib": null,
+      "license": "Apache-2.0",
+      "extra_pins": {
+        "LPCore": "e4fee1520c35548854cff01f7a803dc6e72ab42a"
+      },
+      "files": ["LPVerify/Driver.lean#L19-L56", "lake-manifest.json", "lean-toolchain", "LICENSE"],
+      "role": "follow-up",
+      "note": "Port the verifier with LPCore. Prove certificate interpretation and recovery of the normalized variables."
+    },
+    "sos": {
+      "repo": "leanprover/sos",
+      "commit": "3e218819b96ed88d7dd53ea2021a5562368c7f16",
+      "lean": "4.37.1",
+      "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+      "license": "Apache-2.0",
+      "extra_pins": {
+        "HexMvPoly": "1eeb937aa5c69faa1b2f3ed1affe75dd2be11dca",
+        "HexModArith": "a76b158c22c5699069b932653f23fc7aff527a1c",
+        "HexPoly": "975c7dc5bfc6e70e5af8fda84cabc7dba3c2b627",
+        "HexBasic": "04b0fc67ef2a8a14455a79c45da2a659858b86a3",
+        "HexArith": "a7bd1f33a36566c72287f23e7167966520e2b04a"
+      },
+      "files": ["SOS/Mathlib/Verifier.lean#L233-L266", "README.md#L81-L100", "lake-manifest.json", "lean-toolchain", "LICENSE"],
+      "provider": "sos",
+      "role": "slice",
+      "note": "Use verifier soundness on the exact rational certificates and all five pinned polynomial dependencies. A failed search has no mathematical polarity."
+    },
+    "ergodic_theory": {
+      "repo": "marcmorningstar/lean4-ergodic-theory",
+      "commit": "ae16fa3851e3ff46b64d05e3a2639662ece39863",
+      "lean": "4.36.0",
+      "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "license": "Apache-2.0",
+      "extra_pins": {
+        "checkdecls": "3d425859e73fcfbef85b9638c2a91708ef4a22d4"
+      },
+      "files": [
+        "OperatorEntropy/Petz/Compression.lean#L363-L377",
+        "ErgodicTheory/Ergodic/Birkhoff.lean#L774-L785",
+        "ErgodicTheory/Lyapunov/Singular/Oseledets.lean#L379-L397",
+        "ErgodicTheory/Quantum/ClassicalUpperBound.lean#L595-L606",
+        "ErgodicTheory/Examples/Rokhlin/DoublingAlickiFannes.lean#L23-L33",
+        "lake-manifest.json",
+        "lean-toolchain",
+        "LICENSE"
+      ],
+      "role": "follow-up",
+      "note": "Check the finite Petz and long-run growth imports independently after porting. Neither branch qualifies the other."
+    },
+    "bandelt_dress": {
+      "repo": "pachterlab/P_2026_Bandelt-Dress",
+      "commit": "9bb5e7c789707f6464f00da5473348019d4da8d3",
+      "lean": "4.32.2",
+      "mathlib": "905b95818eb32af7874a58b427f50c1711a5e96c",
+      "license": "BSD-2-Clause",
+      "files": ["BandeltDress/GraphMain.lean#L48-L63", "README.md#L76-L96", "lake-manifest.json", "lean-toolchain", "LICENSE"],
+      "role": "deferred",
+      "note": "Await an independent tree comparison requirement. Keep the BSD notice and reconcile label restrictions."
+    },
+    "pfr": {
+      "repo": "teorth/pfr",
+      "commit": "df6249e643f9ac4c0a924db20f5f6e26731576df",
+      "lean": "4.37.1",
+      "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+      "license": "Apache-2.0",
+      "extra_pins": {
+        "AddCombi": "45451662b1cd9025568346f73728a1faf4953ec7",
+        "checkdecls": "3d425859e73fcfbef85b9638c2a91708ef4a22d4"
+      },
+      "files": ["PFR/EntropyPFR.lean#L51-L60", "PFR/ApproxHomPFR.lean#L32-L42", "lake-manifest.json", "lean-toolchain", "LICENSE"],
+      "provider": "pfr",
+      "role": "slice",
+      "note": "The entropy subset is distinct from the proposed inverse and approximate homomorphism imports. Audit AddCombi where needed."
+    },
+    "ieee754": {
+      "repo": "tunnellm/lean-ieee754",
+      "commit": "0307b363b7927fcbccd122e4fa1562e5a02d7605",
+      "lean": "4.33.1",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "license": "Apache-2.0",
+      "extra_pins": {
+        "«numerical-adapters»": "0307b363b7927fcbccd122e4fa1562e5a02d7605"
+      },
+      "files": [
+        "examples/consumer/Examples/CompensatedSum.lean#L16-L29",
+        "README.md#L86-L97",
+        "lake-manifest.json",
+        "lean-toolchain",
+        "LICENSE"
+      ],
+      "role": "follow-up",
+      "note": "The numerical adapters are a path dependency of this checkout. Compare the compensated schedule with a separately proved sequential bound."
+    },
+    "tda": {
+      "repo": "uda-lab/tda-lib",
+      "commit": "0ded1644492079232c54eedee254fc7b10247b6e",
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "license": "Apache-2.0",
+      "files": [
+        "TDA/Simplicial/GraphKruskalMST.lean#L340-L373",
+        "TDA/Simplicial/GraphKruskalBarcode.lean#L264-L275",
+        "TDA/Simplicial/GraphComponentH0Inclusion.lean#L30-L45",
+        "lake-manifest.json",
+        "lean-toolchain",
+        "LICENSE"
+      ],
+      "role": "follow-up",
+      "note": "Port the finite simple graph construction. Prove the representation change before comparing persistence and spanning tree costs."
+    },
+    "hexarith": {
+      "repo": "leanprover/hex-arith",
+      "commit": "a7bd1f33a36566c72287f23e7167966520e2b04a",
+      "lean": "4.37.0",
+      "mathlib": null,
+      "license": "Apache-2.0",
+      "files": ["HexArith/ExtGcd.lean", "lake-manifest.json", "lean-toolchain", "LICENSE"],
+      "provider": "hexarith",
+      "role": "slice",
+      "note": "SOS dependency with its own upstream Lean pin. Rebuild the selected roots under the shared lock."
+    },
+    "hexbasic": {
+      "repo": "leanprover/hex-basic",
+      "commit": "04b0fc67ef2a8a14455a79c45da2a659858b86a3",
+      "lean": "4.37.0",
+      "mathlib": null,
+      "license": "Apache-2.0",
+      "files": ["HexBasic/ArrayDecEq.lean", "lake-manifest.json", "lean-toolchain", "LICENSE"],
+      "provider": "hexbasic",
+      "role": "slice",
+      "note": "SOS dependency with its own upstream Lean pin. Rebuild the selected roots under the shared lock."
+    },
+    "hexmodarith": {
+      "repo": "leanprover/hex-mod-arith",
+      "commit": "a76b158c22c5699069b932653f23fc7aff527a1c",
+      "lean": "4.37.0",
+      "mathlib": null,
+      "license": "Apache-2.0",
+      "files": ["HexModArith/Ring.lean", "lake-manifest.json", "lean-toolchain", "LICENSE"],
+      "provider": "hexmodarith",
+      "role": "slice",
+      "note": "SOS dependency with its own upstream Lean pin. Rebuild the selected roots under the shared lock."
+    },
+    "hexmvpoly": {
+      "repo": "leanprover/hex-mv-poly",
+      "commit": "1eeb937aa5c69faa1b2f3ed1affe75dd2be11dca",
+      "lean": "4.37.0",
+      "mathlib": null,
+      "license": "Apache-2.0",
+      "files": ["HexMvPoly.lean", "lake-manifest.json", "lean-toolchain", "LICENSE"],
+      "provider": "hexmvpoly",
+      "role": "slice",
+      "note": "SOS dependency with its own upstream Lean pin. Rebuild the selected roots under the shared lock."
+    },
+    "hexpoly": {
+      "repo": "leanprover/hex-poly",
+      "commit": "975c7dc5bfc6e70e5af8fda84cabc7dba3c2b627",
+      "lean": "4.37.0",
+      "mathlib": null,
+      "license": "Apache-2.0",
+      "files": ["HexPoly.lean", "lake-manifest.json", "lean-toolchain", "LICENSE"],
+      "provider": "hexpoly",
+      "role": "slice",
+      "note": "SOS dependency with its own upstream Lean pin. Rebuild the selected roots under the shared lock."
+    },
+    "leancert": {
+      "repo": "alerad/leancert",
+      "commit": "66fb266a9535758fc14217abc16933aceec08546",
+      "lean": "4.37.1",
+      "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+      "license": "Apache-2.0",
+      "files": ["LeanCert/Core/IntervalRat/Basic.lean", "lake-manifest.json", "lean-toolchain", "LICENSE", "CITATION.cff"],
+      "provider": "leancert",
+      "role": "slice",
+      "note": "Rational intervals and logarithm enclosures apply to exact real evaluation."
+    },
+    "packs": {
+      "repo": "math-inc/Sphere-Packing-Lean",
+      "commit": "1e98fb493088948ca7bbf47d7faed49cc5b39fc4",
+      "lean": "4.28.0",
+      "mathlib": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+      "license": "Apache-2.0",
+      "files": ["SpherePacking/CohnElkies/LPBound.lean", "lake-manifest.json", "lean-toolchain", "LICENSE"],
+      "provider": "packs",
+      "role": "reference",
+      "note": "Await a second consumer, compatible port and proofs of global signs, normalization and regularity. Sampled values cannot supply them."
+    },
+    "quantum": {
+      "repo": "Hayata-Yamasaki-Group/lean-quantum",
+      "commit": "a1256b75b8df99c8b2112a771f5a470d5e06648e",
+      "lean": "4.29.0-rc6",
+      "mathlib": "f156f7abd91ac67adb22bf999e5a71ba22e22e41",
+      "license": "Apache-2.0",
+      "files": ["Quantum/QuantumMechanics/QuantumState.lean", "lake-manifest.json", "lean-toolchain", "LICENSE"],
+      "provider": "quantum",
+      "role": "slice",
+      "note": "Retain the finite diagonal state comparison. A reference to a larger entropy development supplies no general recovery theorem."
+    }
+  }
+}

@@ -62,9 +62,12 @@ class IntakeSources(unittest.TestCase):
     def test_closed_suppliers(self):
         policy = raw("intake/sources.json")
         records.validate_sources(policy)
-        self.assertEqual(set(policy["providers"]), {"pfr", "quantum", "statlib", "nearcs", "leancert", "packs"})
+        self.assertEqual(set(policy["providers"]), {
+            "pfr", "quantum", "statlib", "nearcs", "leancert", "packs", "pool", "physlib", "formalgen",
+            "numlean", "numleanad", "sos", "hexarith", "hexbasic", "hexmodarith", "hexmvpoly", "hexpoly"
+        })
         self.assertFalse(policy["providers"]["packs"]["roots"])
-        self.assertFalse(policy["providers"]["statlib"]["roots"])
+        self.assertIn("Statlib.Testing.Sequential.KLDiv", policy["providers"]["statlib"]["roots"])
         for edit in ("hole", "orphan", "cycle", "license", "port"):
             changed = deepcopy(policy)
             target = changed["providers"]["nearcs"]["roots"][0]
@@ -146,14 +149,35 @@ class PublicIntake(unittest.TestCase):
         cls.lib = Library()
         cls.index = records.Index(cls.lib)
 
+    def test_source_notices(self):
+        providers = {}
+        for policy in ("sources", "model-relax", "model-neural"):
+            providers.update(raw("intake/" + policy + ".json")["providers"])
+        records.validate_notices(self.lib, providers)
+        data = self.lib.asset(records.SOURCE_NOTICES)
+        original = self.lib.asset
+        nested = records.COINDUCTIVE
+        with patch.object(self.lib, "asset", side_effect=lambda path:
+                          original(path) + b"\n" if path == nested else original(path)), self.assertRaisesRegex(
+                ValueError, "Coinductive-BSD-3-Clause.txt: NYE-INTAKE-01"):
+            records.validate_notices(self.lib, providers)
+        for owner, src, dst in (("torchlean", b"2026 TorchLean", b"2026 FloatLib"),
+                                ("aeneas", b"~~~text aeneas ", b"~~~text "),
+                                ("floatlib", b"~~~text floatlib", b"~~~text torchlean")):
+            with self.subTest(owner=owner), patch.object(
+                self.lib, "asset", side_effect=lambda name:
+                    data.replace(src, dst) if name == records.SOURCE_NOTICES else original(name)
+            ), self.assertRaisesRegex(ValueError, "source-notices.md/.*NYE-INTAKE-01"):
+                records.validate_notices(self.lib, providers)
+
     def test_declarations_and_sources_have_different_status(self):
         status = call("check")
         self.assertEqual(status["questions"], 165)
         self.assertGreaterEqual(status["leads"], 120)
-        self.assertEqual(status["external_modules"], 65)
+        self.assertEqual(status["external_modules"], 222)
         self.assertEqual(sum(v["compiled"] for v in status["providers"].values()), status["external_modules"])
         self.assertEqual(status["providers"]["packs"]["compiled"], 0)
-        self.assertEqual(len(status["rejected"]), 5)
+        self.assertEqual(len(status["rejected"]), 20)
         self.assertEqual(status["clients"], len(raw("intake/clients.json")))
         m = call("show", "M55")
         self.assertEqual(m["source"]["symbol"], "Real.Gamma_add_one")

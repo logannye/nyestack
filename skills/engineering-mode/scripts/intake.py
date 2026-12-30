@@ -8,7 +8,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from engine_io import encode, key
 from engine_removal import closure
 from gate_arguments import GateParser
-from intake_records import Index, PREFIX, SCHEMA, SCOPE, check, client_text, compact, names, order
+from intake_records import Index, PREFIX, SCHEMA, SCOPE, SOURCE_NOTICES, check, client_text, compact, names, order
+import intake_models
+import intake_opportunities
+import intake_transfer
 import lean_environment
 from proof_catalog import Library, REF as REFERENCE, references
 from proof_explore import optional_index
@@ -81,18 +84,26 @@ def module(lib, index, name, include):
     required = dependencies(index.imports, name)
     sequence = order({n: index.imports[n] for n in sorted(required)})
     plan = []
+    advanced = lib.table("advanced-clients.json")["modules"]
     for n in sequence:
         if n in index.clients:
             source = dict(client=PREFIX + n + ".md")
         elif n in index.policy["modules"]:
             owner, original = index.policy["modules"][n][:2]
             source = dict(upstream=owner, original=original, port=index.policy["ports"].get(n, {}))
+        elif n in advanced:
+            source = dict(optional=REFERENCE + "advanced-" + n.lower() + ".md")
         else:
             source = dict(native=REFERENCE + n + ".lean")
         plan.append(dict(module=n, sha256=index.digests[n], **source))
     result = dict(module=name, build_order=plan, direct=index.clients[name]["imports"],
                   source_lock=PREFIX + "sources.json", environment=lean_environment.LOCK_SHA256,
-                  notices=[PREFIX + "Apache-2.0.txt"], replay=index.receipt)
+                  notices=[PREFIX + "Apache-2.0.txt", SOURCE_NOTICES], replay=index.receipt,
+                  providers={k: dict(repo=spec["repo"], rev=spec["rev"], license=spec["license"],
+                                     license_sha256=spec["license_sha256"], notices=spec["notices"],
+                                     original_manifest=spec["manifest"], original_lean=spec["lean"])
+                             for k, spec in index.policy["providers"].items()
+                             if any(index.policy["modules"].get(m, [None])[0] == k for m in required)})
     if include:
         result["source"] = client_text(name, index.clients[name], lib.asset(PREFIX + name + ".md")).decode()
     return result
@@ -170,7 +181,7 @@ def related(index, q, args):
     return dict(source=q, status="comparison candidates", **page(index, ["related", q, args.cross_domain], args, rows))
 
 
-def changes(routes, edges, withdrawn):
+def changes(routes, edges, withdrawn, *, include_all=False):
     """Follow every actual reference. Only reviewed witnesses can be alternatives."""
     touched, _ = closure(withdrawn, [(d, n) for n, deps in edges.items() for d in deps])
     rows = []
@@ -178,7 +189,7 @@ def changes(routes, edges, withdrawn):
         alternatives = set(r["proofs"])
         lost = alternatives & touched
         stopped = sorted(set(r["challenges"]) & touched)
-        if lost or stopped or not withdrawn:
+        if include_all or lost or stopped or not withdrawn:
             rows.append(dict(route=label, lost=sorted(lost), remaining=sorted(alternatives - lost),
                              affected_controls=stopped, recheck=r["questions"],
                              state="held" if stopped or lost == alternatives else "remaining"))
@@ -190,10 +201,22 @@ def frontier(index, args):
     check(names(args.withdraw) and names(args.restore) and set(args.restore) <= set(args.withdraw) <= known,
           "withdraw", "Use distinct observed dependencies and restore only a withdrawn dependency.")
     removed = set(args.withdraw) - set(args.restore)
-    rows = changes(index.routes, index.edges, removed)
+    off, restored = args.withdraw_module, args.restore_module
+    check(names(off) and names(restored) and set(restored) <= set(off) <= index.imports.keys(), "withdraw-module",
+          "Use exact module names. Only restore a module that was withdrawn in this scenario.")
+    frontier_modules = set(off) - set(restored)
+    blocked, _ = closure(frontier_modules, [(d, m) for m, deps in index.imports.items() for d in deps])
+    unavailable = {name for name, module in index.origins.items() if module in blocked}
+    selected = args.route
+    check(selected is None or selected in index.routes, "route", "Select one registered receiving application.")
+    routes = index.routes if selected is None else {selected: index.routes[selected]}
+    rows = changes(routes, index.edges, removed | unavailable, include_all=selected is not None)
+    events = ["frontier", args.withdraw, args.restore, off, restored, selected]
     return dict(withdrawn=sorted(removed), restored=sorted(args.restore),
+                withdrawn_modules=sorted(frontier_modules), restored_modules=sorted(restored),
+                blocked_receivers=sorted(set(index.clients) & blocked), receipt=index.receipt,
                 status="counterfactual within recorded references only",
-                **page(index, ["frontier", args.withdraw, args.restore], args, rows))
+                **page(index, events, args, rows))
 
 
 def parser():
@@ -202,6 +225,10 @@ def parser():
     commands.add_parser("check")
     commands.add_parser("show").add_argument("question")
     commands.add_parser("route").add_argument("label")
+    commands.add_parser("opportunity", allow_abbrev=False).add_argument("key", nargs="?")
+    model = commands.add_parser("model", allow_abbrev=False)
+    model.add_argument("name", choices=tuple(sorted(intake_models.MODELS)))
+    model.add_argument("--source", action="store_true")
     material = commands.add_parser("module", allow_abbrev=False)
     material.add_argument("module")
     material.add_argument("--source", action="store_true")
@@ -220,9 +247,11 @@ def parser():
     nearby.add_argument("question")
     nearby.add_argument("--cross-domain", action="store_true")
     impact = commands.add_parser("frontier", allow_abbrev=False)
-    for arg in ("--withdraw", "--restore"):
+    impact.add_argument("--route")
+    for arg in ("--withdraw", "--restore", "--withdraw-module", "--restore-module"):
         impact.add_argument(arg, action="append", default=[])
-    for command in (search, nearby, impact):
+    matcher = intake_transfer.commands(commands)
+    for command in (search, nearby, impact, matcher):
         command.add_argument("--limit", type=int, default=5)
         command.add_argument("--offset", type=int, default=0)
         command.add_argument("--snapshot")
@@ -231,6 +260,20 @@ def parser():
 
 def run(lib, args):
     index = Index(lib)
+    cards = intake_transfer.validate(lib, index)
+    if args.action == "opportunity":
+        return intake_opportunities.query(intake_opportunities.validate(lib, index), args.key)
+    if args.action == "model":
+        return intake_models.lookup(lib, args.name, args.source)
+    if args.action == "match":
+        query, rows = intake_transfer.select(index, cards, args)
+        return dict(status="candidate applications", **page(index, query, args, rows))
+    if args.action in ("contract", "handoff"):
+        spec = intake_transfer.describe(index, cards, args.label, args.via)
+        if args.action == "contract":
+            return spec
+        previous = intake_transfer.resume(sys.stdin.buffer) if args.resume else None
+        return intake_transfer.handoff(index, spec, args.context, args.bind, previous)
     if args.action == "check":
         return overview(index)
     if args.action == "show":

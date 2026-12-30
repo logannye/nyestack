@@ -119,7 +119,9 @@ A proof about a model establishes what follows from its equations. Whether those
 
 ## Formal capabilities
 
-The [Lean intake guide](skills/engineering-mode/references/intake.md) connects 165 foundational questions to pinned library declarations. Search by type, inspect a proof’s actual dependencies, or withdraw a premise to see which applications still have support. The examples include a common trace argument for compilers and replicated decisions, and a link from entropy to diagonal quantum states. Source matches remain leads until a receiving proof checks them.
+The [Lean intake guide](skills/engineering-mode/references/intake.md) connects 165 foundational questions to pinned library declarations. Search by the observation a map preserves, inspect a proof’s dependencies, or resume a question with its missing hypotheses intact. Withdrawing a premise shows which proofs need another check.
+
+For example, two statistical experiments can recover one another without recovering each individual sample. Their decision risks still agree. NyeStack checks the common decoder, derives the risk equalities and tests a tempting shortcut that fails when both divergences are infinite. A separate search result can suggest where to try this argument next. Each new application needs its own receiving proof.
 
 NyeStack and the Epistemic Engine use [one Lean environment](docs/lean-environment.md). The [lock](skills/engineering-mode/references/lean-environment.json) identifies the compiler, checker and bundled libraries. Every imported claim still needs a checked application to the receiving goal.
 

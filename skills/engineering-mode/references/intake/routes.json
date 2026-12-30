@@ -84,6 +84,68 @@
       "M70"
     ]
   },
+  "answer-transport": {
+    "challenges": [
+      "NyeStack.Intake.Requirement.insufficient",
+      "NyeStack.Intake.Requirement.noCommonWitness"
+    ],
+    "claim": "A decoder respecting the acceptance predicate carries any accepted answer back along a reduction.",
+    "limit": "Soundness transports positive witnesses. Failure at the supplier need not refute the receiving question.",
+    "proofs": {
+      "NyeStack.Intake.Requirement.transport": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.Requirement.Reduction.decode",
+          "NyeStack.Intake.Requirement.Reduction.sound"
+        ]
+      }
+    },
+    "questions": [
+      "C22"
+    ]
+  },
+  "binary-decisions": {
+    "challenges": [
+      "NyeStack.Intake.Experiment.infiniteAgreement"
+    ],
+    "claim": "Equality of finite directed KL for two rows suffices for both decision risks and diagonal quantum divergence.",
+    "limit": "Requires the directed support guard and a single channel acting on both rows.",
+    "proofs": {
+      "NyeStack.Intake.Mass.binaryConsequences": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.Mass.binaryRecovery",
+          "NyeStack.Intake.Mass.preservedWithDivergence",
+          "NyeStack.Intake.riskAndDivergence",
+          "NyeStack.Intake.Diagonal.viaMeasure"
+        ]
+      }
+    },
+    "questions": [
+      "M75",
+      "P29"
+    ]
+  },
+  "binary-recovery": {
+    "challenges": [
+      "NyeStack.Intake.Experiment.infiniteAgreement"
+    ],
+    "claim": "Under support inclusion equality of directed KL after a finite channel gives a common decoder for both joint laws and both marginal rows.",
+    "limit": "The same decoder must work twice. Equal infinite divergences alone can mask information loss.",
+    "proofs": {
+      "NyeStack.Intake.Mass.binaryRecovery": {
+        "excludes": [],
+        "requires": [
+          "LeanInfoTheory.Shannon.klDiv_channel_eq_iff_exists_common_recovery",
+          "NyeStack.Intake.Mass.rowOfJoint"
+        ]
+      }
+    },
+    "questions": [
+      "M75",
+      "P29"
+    ]
+  },
   "bit-decision": {
     "challenges": [
       "NyeStack.Intake.wrongRule"
@@ -104,6 +166,50 @@
       "M65",
       "M70",
       "M75"
+    ]
+  },
+  "branch-flag": {
+    "challenges": [
+      "NyeStack.Intake.EventCover.nondeterministic"
+    ],
+    "claim": "The flagged implementation realizes a common choice through an event cover.",
+    "limit": "This is an instance of the branch condition. A general converse for finite traces fails.",
+    "proofs": {
+      "NyeStack.Intake.EventCover.flagChoice": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.EventCover.flagCover",
+          "NyeStack.Intake.EventCover.reflectsChoice"
+        ]
+      }
+    },
+    "questions": [
+      "C20",
+      "C22"
+    ]
+  },
+  "branching": {
+    "challenges": [
+      "NyeStack.Intake.EventCover.nondeterministic"
+    ],
+    "claim": "The graph of an event cover preserves and reflects two possible continuations from the same successor.",
+    "limit": "Both continuations must share the derivative. No claim concerns termination or infinite runs.",
+    "proofs": {
+      "NyeStack.Intake.EventCover.reflectsChoice": {
+        "excludes": [
+          "NyeStack.Intake.EventCover.traces"
+        ],
+        "requires": [
+          "NyeStack.Intake.EventCover.branching",
+          "NyeStack.Intake.EventCover.forward",
+          "NyeStack.Intake.EventCover.backward",
+          "Cslib.LTS.IsBisimulation.isSimulation_iff"
+        ]
+      }
+    },
+    "questions": [
+      "C20",
+      "C22"
     ]
   },
   "certified-program": {
@@ -130,6 +236,49 @@
       "C23",
       "C24",
       "M79"
+    ]
+  },
+  "certified-reward": {
+    "challenges": [
+      "NyeStack.Intake.ScalarQuery.changedWeight",
+      "NyeStack.Intake.ScalarQuery.omitAction",
+      "NyeStack.Intake.ScalarQuery.wrongIndex",
+      "NyeStack.Intake.ScalarQuery.unitDiscountFails"
+    ],
+    "claim": "A verified rational interval covering the scalar ReLU reward gives a discounted optimal-value enclosure.",
+    "limit": "Requires the exact weights, complete input coverage, stochastic rows and a strictly subunit nonnegative discount. Computation is over reals.",
+    "proofs": {
+      "NyeStack.Intake.ScalarQuery.discounted": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.ScalarQuery.onBox",
+          "NyeStack.Intake.bellmanInterval"
+        ]
+      }
+    },
+    "questions": [
+      "C73"
+    ]
+  },
+  "channel-transport": {
+    "challenges": [
+      "NyeStack.Intake.Experiment.mixtureOnly"
+    ],
+    "claim": "A single PMF decoder exists exactly when a single kernel decoder restores the corresponding family.",
+    "limit": "Transport uses the stated countability and measurable singleton hypotheses in each direction.",
+    "proofs": {
+      "NyeStack.Intake.Mass.hasRecovery_iff": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.Mass.recovery_iff",
+          "NyeStack.Intake.Mass.compose",
+          "NyeStack.Intake.Mass.faithful"
+        ]
+      }
+    },
+    "questions": [
+      "M75",
+      "P29"
     ]
   },
   "circuit-size": {
@@ -239,6 +388,29 @@
       "M82"
     ]
   },
+  "decision-risk": {
+    "challenges": [
+      "NyeStack.Intake.Experiment.guessingCost",
+      "NyeStack.Intake.Experiment.mixtureOnly"
+    ],
+    "claim": "Two postprocessings between experiments over the same parameter preserve Bayes risk for each prior and minimax risk for every fixed nonnegative loss.",
+    "limit": "The commuting triangles hold on the family. Recovery of a single mixture does not suffice.",
+    "proofs": {
+      "NyeStack.Intake.Experiment.equivalentRisks": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.mutualValue",
+          "NyeStack.Intake.Experiment.bayes",
+          "NyeStack.Intake.Experiment.minimax",
+          "NyeStack.Intake.Experiment.process"
+        ]
+      }
+    },
+    "questions": [
+      "M75",
+      "M65"
+    ]
+  },
   "decode-maps": {
     "challenges": [
       "NyeStack.Intake.missingInput"
@@ -258,6 +430,25 @@
     "questions": [
       "M37",
       "C20"
+    ]
+  },
+  "deterministic-branch": {
+    "challenges": [
+      "NyeStack.Intake.EventCover.nondeterministic"
+    ],
+    "claim": "For two deterministic systems trace equality suffices for bisimilarity.",
+    "limit": "Both determinism instances are required. Nondeterminism invalidates the unrestricted converse.",
+    "proofs": {
+      "NyeStack.Intake.EventCover.deterministic": {
+        "excludes": [],
+        "requires": [
+          "Cslib.LTS.Bisimilarity.deterministic_traceEq_bisim"
+        ]
+      }
+    },
+    "questions": [
+      "C20",
+      "C22"
     ]
   },
   "diagonal-decision": {
@@ -327,6 +518,51 @@
       "P29"
     ]
   },
+  "factorized-decision": {
+    "challenges": [
+      "NyeStack.Intake.Experiment.guessingCost"
+    ],
+    "claim": "A Fisher–Neyman factorization for a finite experiment transfers both decision risks to its statistic.",
+    "limit": "Both factors satisfy the stated finiteness conditions. This route does not assume a KL equality.",
+    "proofs": {
+      "NyeStack.Intake.Mass.factorizedRisks": {
+        "excludes": [
+          "NyeStack.Intake.Mass.sufficient_iff_covered_kl"
+        ],
+        "requires": [
+          "LeanInfoTheory.Shannon.isSufficientStatistic_iff_exists_fisherNeymanFactorization",
+          "NyeStack.Intake.Mass.recover_rows",
+          "NyeStack.Intake.Mass.preserved"
+        ]
+      }
+    },
+    "questions": [
+      "M75",
+      "M65"
+    ]
+  },
+  "family-recovery": {
+    "challenges": [
+      "NyeStack.Intake.Mass.uncovered",
+      "NyeStack.Intake.Experiment.mixtureOnly"
+    ],
+    "claim": "A covering mixture turns the family of KL equalities into a single posterior decoder and equality of the two risks.",
+    "limit": "The comparison mixture must cover every row. The decision prior may be different.",
+    "proofs": {
+      "NyeStack.Intake.Mass.coveredRisks": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.Mass.sufficient_iff_covered_kl",
+          "NyeStack.Intake.Mass.recover_rows",
+          "NyeStack.Intake.Mass.preserved"
+        ]
+      }
+    },
+    "questions": [
+      "M75",
+      "M65"
+    ]
+  },
   "generalization": {
     "challenges": [
       "NyeStack.Intake.ReusedSeed.failedBound",
@@ -394,6 +630,28 @@
       "C22"
     ]
   },
+  "least-squares-adjoint": {
+    "challenges": [
+      "NyeStack.Intake.inputIsNotParameter",
+      "NyeStack.Intake.reluKink"
+    ],
+    "claim": "A differentiable layer followed by a squared residual loss has the stated adjoint parameter gradient.",
+    "limit": "A derivative at the input alone cannot certify a derivative with respect to a different parameter.",
+    "proofs": {
+      "NyeStack.Intake.leastSquaresGradient": {
+        "excludes": [
+          "NyeStack.Intake.reverseAgreement"
+        ],
+        "requires": [
+          "NyeStack.Intake.layerGradient",
+          "fderiv_comp"
+        ]
+      }
+    },
+    "questions": [
+      "C71"
+    ]
+  },
   "linear-contraction": {
     "challenges": [
       "NyeStack.Intake.signedMassInsufficient"
@@ -456,6 +714,49 @@
       "M17"
     ]
   },
+  "motion-transport": {
+    "challenges": [
+      "NyeStack.Intake.Motion.positionAlone"
+    ],
+    "claim": "A trajectory of the smooth physical oscillator maps to the linear target flow from the transported initial state.",
+    "limit": "A valid dynamics morphism must transport the input too. Position alone does not determine velocity.",
+    "proofs": {
+      "NyeStack.Intake.Transport.phaseTransport": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.Transport.flowPush",
+          "NyeStack.Intake.Motion.phaseDerivative",
+          "FormalGen.DynMorC.sim",
+          "NyeStack.Stability.flowUnique"
+        ]
+      }
+    },
+    "questions": [
+      "M84"
+    ]
+  },
+  "noise-redraw": {
+    "challenges": [
+      "NyeStack.Intake.Experiment.mixtureOnly",
+      "NyeStack.Intake.Experiment.guessingCost"
+    ],
+    "claim": "Dropping and redrawing an independent fair bit preserves both risks even though the projection has no global left inverse.",
+    "limit": "Randomization restores the experiment. It cannot reconstruct the individual discarded bit.",
+    "proofs": {
+      "NyeStack.Intake.Experiment.noisyLabel": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.Experiment.dropAdded",
+          "NyeStack.Intake.Experiment.noLeftInverse",
+          "NyeStack.Intake.riskRecovered"
+        ]
+      }
+    },
+    "questions": [
+      "M75",
+      "M65"
+    ]
+  },
   "orbit": {
     "challenges": [
       "IntakeTarget.noPositionDecoder"
@@ -476,6 +777,287 @@
       "M10",
       "M15",
       "C42"
+    ]
+  },
+  "ordered-observation": {
+    "challenges": [
+      "NyeStack.Intake.constantScoreGap"
+    ],
+    "claim": "A functor into a partial order takes objects with arrows in both directions to equal values.",
+    "limit": "The two arrows are data. Equality of values need not supply either arrow or inverse equations.",
+    "proofs": {
+      "NyeStack.Intake.mutualValue": {
+        "excludes": [],
+        "requires": [
+          "le_antisymm"
+        ]
+      }
+    },
+    "questions": [
+      "C20",
+      "M75"
+    ]
+  },
+  "oscillator-completeness": {
+    "challenges": [
+      "NyeStack.Intake.Modes.wrongScale"
+    ],
+    "claim": "Nonzero eigenvectors of the real classical differential graph at energies n + 1/2 have dense linear span in real L².",
+    "limit": "The real and complex eigenfunctions require both a change of scale and a normalization. The result does not establish closedness or self-adjointness of the operator.",
+    "proofs": {
+      "NyeStack.Intake.Modes.graphComplete": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.Modes.levelsComplete",
+          "NyeStack.Oscillator.genuine",
+          "NyeStack.Oscillator.finiteEnergy",
+          "NyeStack.Intake.Modes.hermiteScale",
+          "NyeStack.Intake.Modes.projectDense",
+          "NyeStack.Intake.Modes.integralNorm",
+          "NyeStack.Intake.Modes.integralFourier",
+          "QuantumMechanics.OneDimension.HarmonicOscillator.eigenfunction_completeness",
+          "MeasureTheory.Lp.fourier_toTemperedDistribution_eq"
+        ]
+      }
+    },
+    "questions": [
+      "M50"
+    ]
+  },
+  "oscillator-expansion": {
+    "challenges": [
+      "NyeStack.Intake.Modes.wrongScale"
+    ],
+    "claim": "Every real L² signal on the line is the norm-convergent sum of its coefficients against normalized Hermite modes times those modes.",
+    "limit": "Lebesgue measure, real inner product, convergence in L² only. The comparison with Physlib uses length √2.",
+    "proofs": {
+      "NyeStack.Intake.Modes.reconstruction": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.Modes.realOrthonormal",
+          "NyeStack.Intake.Modes.unitComplete",
+          "NyeStack.Intake.Modes.unitCorrespondence",
+          "NyeStack.Intake.Modes.integralFourier",
+          "QuantumMechanics.OneDimension.HarmonicOscillator.eigenfunction_orthonormal",
+          "QuantumMechanics.OneDimension.HarmonicOscillator.eigenfunction_completeness",
+          "HilbertBasis.hasSum_repr"
+        ]
+      }
+    },
+    "questions": [
+      "M50"
+    ]
+  },
+  "oscillator-initial-data": {
+    "challenges": [
+      "NyeStack.Intake.Motion.positionAlone",
+      "NyeStack.Intake.Motion.undamped"
+    ],
+    "claim": "Every real initial position and velocity is realized by a smooth global trajectory, even at zero damping.",
+    "limit": "No convergence is inferred for the undamped flow.",
+    "proofs": {
+      "NyeStack.Intake.Motion.realize": {
+        "excludes": [
+          "NyeStack.Intake.Motion.asymptotic"
+        ],
+        "requires": [
+          "NyeStack.Intake.Motion.velocity",
+          "NyeStack.Intake.Motion.smoothFlow",
+          "Time.deriv_comp_toRealCLE_of_hasDerivAt",
+          "NyeStack.Stability.flowDerivative",
+          "NyeStack.Stability.flowStart"
+        ]
+      }
+    },
+    "questions": [
+      "M84"
+    ]
+  },
+  "oscillator-motion": {
+    "challenges": [
+      "NyeStack.Intake.Motion.undamped",
+      "NyeStack.Intake.Motion.turningPoint",
+      "NyeStack.Intake.Motion.zeroEnergyRate",
+      "NyeStack.Intake.Motion.positionAlone"
+    ],
+    "claim": "Every C² Physlib solution agrees with the full phase flow. With positive damping the equilibrium is Lyapunov stable and every solution converges to it.",
+    "limit": "Positive mass and stiffness, fixed time and length units. The ordinary energy derivative can vanish at a nonzero turning state. Position alone cannot determine the velocity.",
+    "proofs": {
+      "NyeStack.Intake.Motion.asymptotic": {
+        "excludes": [
+          "NyeStack.Intake.Motion.atRest"
+        ],
+        "requires": [
+          "NyeStack.Intake.Motion.phaseFlow",
+          "NyeStack.Intake.Motion.phaseDerivative",
+          "Time.hasDerivAt_comp_toRealCLE_symm",
+          "ClassicalMechanics.DampedHarmonicOscillator.acceleration_eq_of_equationOfMotion",
+          "NyeStack.Stability.flowUnique",
+          "NyeStack.Intake.Motion.metricPositive",
+          "NyeStack.Intake.Motion.strictLoss",
+          "NyeStack.Stability.continuousMatrix"
+        ]
+      }
+    },
+    "questions": [
+      "M84"
+    ]
+  },
+  "parameter-pullback": {
+    "challenges": [
+      "NyeStack.Intake.orderMatters",
+      "NyeStack.Intake.reluKink"
+    ],
+    "claim": "Reverse composition gives the adjoint derivative in reverse order at the actual activation.",
+    "limit": "Requires differentiability and the stated inner product structures. A kink at zero needs another rule.",
+    "proofs": {
+      "NyeStack.Intake.reverseAgreement": {
+        "excludes": [],
+        "requires": [
+          "NumLeanAD.HasRevFDeriv.comp_rule",
+          "NyeStack.Intake.PullbackAt.thenLayer",
+          "NyeStack.Intake.realReverseAt",
+          "ContinuousLinearMap.adjoint_comp",
+          "fderiv_comp"
+        ]
+      }
+    },
+    "questions": [
+      "C71"
+    ]
+  },
+  "path-evaluation": {
+    "challenges": [
+      "NyeStack.Intake.Motion.positionAlone"
+    ],
+    "claim": "Transporting any admissible path then evaluating at a fixed time agrees with mapping the evaluated state.",
+    "limit": "This square concerns supplied trajectories and morphisms satisfying the domain and derivative conditions.",
+    "proofs": {
+      "NyeStack.Intake.Transport.square": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.Transport.observe",
+          "NyeStack.Intake.Transport.solutions",
+          "NyeStack.Intake.Transport.states"
+        ]
+      }
+    },
+    "questions": [
+      "M84"
+    ]
+  },
+  "polynomial-minimum": {
+    "challenges": [
+      "NyeStack.Intake.Squares.droppedConstraints",
+      "NyeStack.Intake.Squares.reversedConstraint"
+    ],
+    "claim": "The minimum of (x-9)²+y²+z² under y ≥ x² and z = x+y is 69, uniquely attained at (1,1,2). The excess cost bounds squared distance to the minimizer.",
+    "limit": "An exact global certificate for this constrained problem. Omitting either constraint changes the bound. Failed witness checks alone are inconclusive.",
+    "proofs": {
+      "NyeStack.Intake.Squares.minimum": {
+        "excludes": [
+          "NyeStack.Intake.Squares.stable"
+        ],
+        "requires": [
+          "NyeStack.Intake.Squares.boundOn",
+          "SOS.sos_sound",
+          "NyeStack.Intake.Squares.costCheck",
+          "NyeStack.Intake.Squares.growth",
+          "NyeStack.Intake.Squares.ofGrowth"
+        ]
+      }
+    },
+    "questions": [
+      "M81"
+    ]
+  },
+  "polynomial-shear": {
+    "challenges": [
+      "NyeStack.Intake.Squares.identityFailure",
+      "NyeStack.Intake.Squares.initialGrowth"
+    ],
+    "claim": "The shear with diagonal 1/2 and upper-right entry 1 is stable and globally attractive despite possible initial sup norm growth.",
+    "limit": "This is a discrete update with the certified weight diag(2,8), using a margin of 1/2 on each quadratic form.",
+    "proofs": {
+      "NyeStack.Intake.Squares.shearStable": {
+        "excludes": [
+          "NyeStack.Intake.Squares.minimum"
+        ],
+        "requires": [
+          "NyeStack.Intake.Squares.stable",
+          "NyeStack.Intake.Squares.valueMargin",
+          "NyeStack.Intake.Squares.valueCheck",
+          "NyeStack.Intake.Squares.lossMargin",
+          "NyeStack.Intake.Squares.lossCheck",
+          "SOS.sos_sound",
+          "NyeStack.Stability.oneStep",
+          "NyeStack.Stability.discreteMatrix"
+        ]
+      }
+    },
+    "questions": [
+      "M84"
+    ]
+  },
+  "polynomial-stability": {
+    "challenges": [
+      "NyeStack.Intake.Squares.identityFailure",
+      "NyeStack.Intake.Squares.initialGrowth"
+    ],
+    "claim": "Rational certificates for a positive quadratic margin and a positive one-step decrease margin imply Lyapunov stability and global attraction for real finite-dimensional synchronous updates.",
+    "limit": "Both slacks must represent the stated quadratic forms everywhere. Plain nonincrease permits identity dynamics.",
+    "proofs": {
+      "NyeStack.Intake.Squares.stable": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.Squares.Margin.bound",
+          "NyeStack.Intake.Squares.Margin.posDef",
+          "SOS.sos_sound",
+          "NyeStack.Stability.discreteMatrix"
+        ]
+      }
+    },
+    "questions": [
+      "M84"
+    ]
+  },
+  "predicate-adjunction": {
+    "challenges": [
+      "NyeStack.Intake.closingGap"
+    ],
+    "claim": "Image is left adjoint to preimage for predicates ordered by inclusion.",
+    "limit": "The unit is an inclusion. A many-to-one observation can introduce spurious states on return.",
+    "proofs": {
+      "NyeStack.Intake.predicateTransport": {
+        "excludes": [],
+        "requires": [
+          "Set.image_subset_iff"
+        ]
+      }
+    },
+    "questions": [
+      "C22"
+    ]
+  },
+  "process-observation": {
+    "challenges": [
+      "NyeStack.Intake.constantScoreGap",
+      "NyeStack.Intake.EventCover.nondeterministic"
+    ],
+    "claim": "Mutual simulations of pointed processes give equality of their languages via order preservation.",
+    "limit": "Equality concerns languages. The graph relation used for branch reflection is extra structure.",
+    "proofs": {
+      "NyeStack.Intake.PointedProcess.equalWords": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.mutualValue",
+          "NyeStack.Intake.PointedProcess.words"
+        ]
+      }
+    },
+    "questions": [
+      "C20",
+      "M75"
     ]
   },
   "processing": {
@@ -599,6 +1181,49 @@
       "M82"
     ]
   },
+  "reverse-scalar": {
+    "challenges": [
+      "NyeStack.Intake.inputIsNotParameter",
+      "NyeStack.Intake.orderMatters"
+    ],
+    "claim": "The reverse pass on two successive real squarings computes the parameter gradient using the saved first output.",
+    "limit": "The scalar cotangent seed is one. Reusing the original input at both layers changes the expression.",
+    "proofs": {
+      "NyeStack.Intake.quarticReverse": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.squareReverse",
+          "NyeStack.Intake.reverseParameter",
+          "NyeStack.Intake.reverseAgreement",
+          "NyeStack.Intake.PullbackAt.scalar"
+        ]
+      }
+    },
+    "questions": [
+      "C71"
+    ]
+  },
+  "risk-divergence": {
+    "challenges": [
+      "NyeStack.Intake.Experiment.infiniteAgreement",
+      "NyeStack.Intake.Experiment.mixtureOnly"
+    ],
+    "claim": "A common Markov decoder on the experiment preserves the decision risks and every pairwise diagonal divergence.",
+    "limit": "The divergence identity is for finite diagonal states and is silent about noncommuting states.",
+    "proofs": {
+      "NyeStack.Intake.riskAndDivergence": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.riskRecovered",
+          "NyeStack.Intake.Diagonal.viaMeasure"
+        ]
+      }
+    },
+    "questions": [
+      "M75",
+      "P29"
+    ]
+  },
   "risk-in-kl": {
     "challenges": [
       "NyeStack.Intake.wrongRule"
@@ -617,6 +1242,69 @@
     "questions": [
       "M75",
       "M65"
+    ]
+  },
+  "saved-activation": {
+    "challenges": [
+      "NyeStack.Intake.inputIsNotParameter",
+      "NyeStack.Intake.reluKink"
+    ],
+    "claim": "Scaling a fixed input by a trainable weight and then squaring uses the actual scaled input in the gradient.",
+    "limit": "The gradient is taken with respect to the weight. The input is held fixed.",
+    "proofs": {
+      "NyeStack.Intake.savedActivation": {
+        "excludes": [
+          "NyeStack.Intake.reverseAgreement"
+        ],
+        "requires": [
+          "NyeStack.Intake.PullbackAt.thenLayer",
+          "NyeStack.Intake.oneWeight",
+          "NyeStack.Intake.PullbackAt.scalar"
+        ]
+      }
+    },
+    "questions": [
+      "C71"
+    ]
+  },
+  "serial-error": {
+    "challenges": [
+      "NyeStack.Intake.closingGap"
+    ],
+    "claim": "Composing two approximations bounds the final error by the second gain times the first error plus the second error.",
+    "limit": "Both intermediate values must lie in the gain domain. The two metrics and the point of evaluation remain explicit.",
+    "proofs": {
+      "NyeStack.Intake.serialError": {
+        "excludes": [],
+        "requires": [
+          "dist_triangle",
+          "LipschitzOnWith.dist_le_mul"
+        ]
+      }
+    },
+    "questions": [
+      "M84",
+      "C71"
+    ]
+  },
+  "sign-symmetry": {
+    "challenges": [
+      "NyeStack.Intake.Motion.positionAlone"
+    ],
+    "claim": "Negating a solution of a homogeneous linear flow gives the solution from the negated initial state.",
+    "limit": "The initial state changes too. The sign map supplies a two-sided symmetry for this family.",
+    "proofs": {
+      "NyeStack.Intake.Transport.reverseSolution": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.Transport.flowPush",
+          "NyeStack.Intake.Transport.reversal",
+          "NyeStack.Stability.flowStart"
+        ]
+      }
+    },
+    "questions": [
+      "M84"
     ]
   },
   "signed-rewards": {
@@ -663,6 +1351,108 @@
       "P29"
     ]
   },
+  "stopped-comparison": {
+    "challenges": [
+      "NyeStack.Intake.Stopped.zero_not_empty",
+      "NyeStack.Intake.Experiment.infiniteAgreement"
+    ],
+    "claim": "Two valid iid stopping rules with equal finite expected observation counts test sufficiency of a supported binary channel.",
+    "limit": "The conclusion is about the original one-step channel. Unmatched clocks can change the comparison.",
+    "proofs": {
+      "NyeStack.Intake.Stopped.binaryMatched": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.Stopped.matched",
+          "NyeStack.Intake.Stopped.firstIncluded",
+          "NyeStack.Intake.Stopped.information",
+          "LeanInfoTheory.Shannon.isSufficientChannel_iff_klDiv_eq_bool"
+        ]
+      }
+    },
+    "questions": [
+      "M70",
+      "M75"
+    ]
+  },
+  "stopped-decisions": {
+    "challenges": [
+      "NyeStack.Intake.Stopped.zero_not_empty",
+      "NyeStack.Intake.Mass.uncovered"
+    ],
+    "claim": "Equality of stopped information against a covering mixture certifies the one-step Bayes and minimax risks.",
+    "limit": "The reference mixture, decision prior and common deterministic stopping index are independent inputs.",
+    "proofs": {
+      "NyeStack.Intake.Stopped.decisionCertificate": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.Stopped.familyAt",
+          "NyeStack.Intake.Mass.sufficient_iff_covered_kl",
+          "NyeStack.Intake.Stopped.information",
+          "NyeStack.Intake.Mass.recover_rows",
+          "NyeStack.Intake.Mass.preserved"
+        ]
+      }
+    },
+    "questions": [
+      "M70",
+      "M75"
+    ]
+  },
+  "stopped-information": {
+    "challenges": [
+      "NyeStack.Intake.Stopped.zero_not_empty"
+    ],
+    "claim": "The KL divergence at a deterministic stopping index n is the one-step divergence multiplied by n + 1.",
+    "limit": "The first iid observation is coordinate zero. Changing the filtration or the sampling law requires a new proof.",
+    "proofs": {
+      "NyeStack.Intake.Stopped.fixed_eq": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.Stopped.information",
+          "ProbabilityTheory.klDiv_trim_stoppingTime"
+        ]
+      }
+    },
+    "questions": [
+      "M70",
+      "M75"
+    ]
+  },
+  "trace-alternatives": {
+    "challenges": [
+      "NyeStack.Intake.EventCover.nondeterministic"
+    ],
+    "claim": "Two simulations on one graph preserve the set of finite traces from every mapped state.",
+    "limit": "Trace equality alone need not preserve the choice of a shared successor.",
+    "proofs": {
+      "NyeStack.Intake.EventCover.traces": {
+        "excludes": [
+          "NyeStack.Intake.EventCover.branching",
+          "NyeStack.Intake.EventCover.wordsViaBranching"
+        ],
+        "requires": [
+          "NyeStack.Intake.EventCover.forward",
+          "NyeStack.Intake.EventCover.backward",
+          "Cslib.LTS.IsSimulation.traces_subset"
+        ]
+      },
+      "NyeStack.Intake.EventCover.wordsViaBranching": {
+        "excludes": [
+          "NyeStack.Intake.EventCover.traces"
+        ],
+        "requires": [
+          "NyeStack.Intake.EventCover.branching",
+          "Cslib.LTS.IsBisimulation.traceEq",
+          "NyeStack.Intake.EventCover.forward",
+          "NyeStack.Intake.EventCover.backward"
+        ]
+      }
+    },
+    "questions": [
+      "C20",
+      "C22"
+    ]
+  },
   "trajectory": {
     "challenges": [
       "NyeStack.Intake.omittedInitialError"
@@ -683,6 +1473,26 @@
     "questions": [
       "M57",
       "M73"
+    ]
+  },
+  "two-action-reward": {
+    "challenges": [
+      "NyeStack.Intake.ScalarQuery.changedWeight",
+      "NyeStack.Intake.ScalarQuery.wrongIndex"
+    ],
+    "claim": "The two-action realization checks both scalar endpoints and supplies a discounted value bound.",
+    "limit": "The result concerns the fixed scalar model and its stated encoding only.",
+    "proofs": {
+      "NyeStack.Intake.ScalarQuery.halfDiscounted": {
+        "excludes": [],
+        "requires": [
+          "NyeStack.Intake.ScalarQuery.discounted",
+          "NyeStack.Intake.ScalarQuery.reluAccepted"
+        ]
+      }
+    },
+    "questions": [
+      "C73"
     ]
   },
   "value-iteration": {

@@ -1,0 +1,55 @@
+import Combined
+
+open MeasureTheory ProbabilityTheory NyeStack.Intake Experiment
+open scoped ENNReal
+
+namespace Receiving
+noncomputable section
+
+theorem retainedNoise (ℓ : Bool → Bool → ℝ≥0∞) (ξ : Measure Bool) :
+    bayesRisk ℓ (Mass.kernel (fun t => (addBit t).toPMF)) ξ =
+      bayesRisk ℓ (Mass.kernel (fun t => (addBit t).toPMF.map Prod.fst)) ξ := by
+  let p := fun t => (addBit t).toPMF
+  let g : Bool → Bool → ℝ≥0∞ := fun t b => Measure.dirac t {b}
+  let h : Bool × Bool → ℝ≥0∞ := fun a => fair {a.2}
+  have hg (t b : Bool) : g t b ≠ ⊤ := measure_ne_top _ _
+  have hh (a : Bool × Bool) : h a ≠ ⊤ := measure_ne_top _ _
+  have f (t : Bool) (a : Bool × Bool) : p t a = g t a.1 * h a := by
+    obtain ⟨b,c⟩ := a
+    change addBit t {(b,c)} = Measure.dirac t {b} * fair {c}
+    rw [addBit, ← Set.singleton_prod_singleton, Kernel.prod_apply_prod, Kernel.id_apply,
+      Kernel.const_apply]
+  exact (Mass.factorizedRisks p Prod.fst g h hg hh f ℓ ξ).1
+
+theorem stoppedUse (model W : Bool → PMF Bool)
+    (supp : (model false).support ⊆ (model true).support)
+    (h : Stopped.fixed ((model false).bind W).toMeasure ((model true).bind W).toMeasure 0 =
+      Stopped.fixed (model false).toMeasure (model true).toMeasure 0) :
+    minimaxRisk bitError (Mass.kernel model) = minimaxRisk bitError
+      (Mass.kernel fun t => (model t).bind W) :=
+  (Mass.binaryConsequences model W supp
+    ((Stopped.fixed_iff _ _ _ _ 0).mp h) bitError fair).1.2
+
+def rows (t : Bool) : PMF Bool := PMF.pure (!t)
+
+def lossy (x : Bool) : PMF Bool := (blend x).toPMF
+
+theorem divergence :
+    InformationTheory.klDiv ((rows false).bind lossy).toMeasure ((rows true).bind lossy).toMeasure =
+    InformationTheory.klDiv (rows false).toMeasure (rows true).toMeasure := by
+  simp only [rows, PMF.pure_bind, lossy, Measure.toPMF_toMeasure, PMF.toMeasure_pure]
+  exact infiniteAgreement.2.1
+
+theorem noSupport : ¬ (rows false).support ⊆ (rows true).support := by
+  simp [rows]
+
+theorem allowed (model : Bool → PMF Bool) (w : Bool → PMF Bool)
+    (support : (model false).support ⊆ (model true).support)
+    (e : InformationTheory.klDiv ((model false).bind w).toMeasure ((model true).bind w).toMeasure =
+      InformationTheory.klDiv (model false).toMeasure (model true).toMeasure) :
+    ∃ r : Bool → PMF Bool, ∀ b, ((model b).bind w).bind r = model b := by
+  obtain ⟨r, hr⟩ := Mass.binaryRecovery model w support e
+  exact ⟨r, fun b => (hr b).2⟩
+
+end
+end Receiving

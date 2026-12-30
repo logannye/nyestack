@@ -22,17 +22,19 @@ Run `python3 -IB tests/check_machine.py` for the disclosed selector census. Keep
 
 ## Lean intake across the three maps
 
-The [optional Lean profile](skills/engineering-mode/references/intake.md) connects the original questions to typed library declarations and tested receiving proofs. Use the existing engineering entry point. No new skill, default dependency or Engine permission is required for lookup.
+Use the [interoperability profile](skills/engineering-mode/references/intake.md) from engineering-mode. Preserve A’s 165 theory IDs, B’s typed maps and C’s versioned premises, alternatives and open questions. Pin the recipient and source separately. Retain the original declaration and the application that uses it. No core imports, new skills, admission rights or federation.
 
-| Sprint | Read with navigate.py show | Evidence to preserve |
+| Sprint | navigate.py show | Acceptance and recovery |
 | --- | --- | --- |
-| 1 | lean-index | Original theory IDs, public declaration locations, ordered binders, exact terms and assumptions |
-| 2 | lean-replay | Reviewed dependency closures, licenses, port boundaries, isolated builds and fresh kernel checks |
-| 3 | lean-transfer | Existing laws used by typed consumers, including compiler histories, consensus and certified recurrence bounds |
-| 4 | lean-bridges | Conditional entropy, diagonal spectra and decision risk, interval enclosures, exact witnesses and rejected strengthenings |
-| 5 | lean-reuse | Shared reference paths, independently checkable alternatives, withdrawal and restoration under one frozen profile |
+| 1 | lean-index | Inspect public metadata locally. Deduplicate versions without merging permissions. Check ordered observations. Resume a real waiting question, with incompatible units and witnesses refused. |
+| 2 | lean-replay | Rebuild selected closures on the shared lock. Review imports, ports, licenses, axioms and joint use. Check common branching for EventCover, plus an independent polynomial certificate. Reject a trace-only substitution. |
+| 3 | lean-transfer | Compare statistical experiments in both directions. Use one recovery channel for both rows, two risks and diagonal divergence. Check support and the stopping clock. Keep mixtures and noncommuting states separate. |
+| 4 | lean-bridges | Check model-specific applications in mechanics, transport, spectral expansion, adjoints and bounds. Isolate the network and generated implementation profiles. Require fresh kernels, extraction evidence where relevant and nearby failures. |
+| 5 | lean-reuse | Withdraw a supplier, test surviving proofs, withdraw final support and restore from clean inputs. Reopen the exact request. Compare fresh direct, assisted and contribution-removal trials under equal budgets. |
 
-The examples are disclosed development cases. The prospective cross-project test below stays open. Admit a new use only after the receiving project checks its own correspondence, replay and authority. Defer the Fourier packing port until a second application proves the global sign and normalization requirements.
+Use `intake.py opportunity` for the disposition of each pilot and follow-up. Check each limit before using a result. Reopen consumers on a lock, assumption, proof or authority change. Retain historical evidence privately. Admit a new use only after its receiving project checks correspondence, replay and authority.
+
+Treat public examples as development cases. A checked application or an ablation tie cannot establish a discovery advantage. The prospective cross-project test below stays open. Keep the Fourier packing port deferred until a second application supplies global signs and normalization.
 
 ## One question through all three maps
 
