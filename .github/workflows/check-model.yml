@@ -32,7 +32,7 @@ jobs:
           export PATH="$PWD:$PATH"
           rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component rust-src,rustc-dev,llvm-tools
           rustc -Vv | tee "$stage/compiler.txt"
-          ./charon --version | tee "$stage/charon.txt"
+          ./charon --help | tee "$stage/charon.txt"
           cargo -Vv | tee "$stage/cargo.txt"
           sha256sum "$(rustup which rustc)" "$(rustup which cargo)" "$(rustc --print sysroot)"/lib/librustc_driver-*.so | tee "$stage/rust-tools.txt"
           sha256sum charon charon-driver aeneas | tee "$stage/translators.txt"
