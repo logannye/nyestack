@@ -40,7 +40,7 @@ def imports(b):
     while True:
         updated = re.sub(r"(?s)/-(?:(?!/-|-/).)*?-/", " ", text)
         if text == updated:
-            return replay.imports(text.encode())
+            return re.findall(r"(?m)^\s*(?:(?:private|public|meta|all)\s+)*import\s+(?:all\s+)?([\w.]+)", text)
         text = updated
 
 
