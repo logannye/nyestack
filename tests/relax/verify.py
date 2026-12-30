@@ -190,6 +190,8 @@ def extract(tools: Path, stage: Path) -> dict:
             "extract", "use the pinned toolchain on hosted Linux x64")
     identity = run_identity(os.environ)
     temp = Path(os.environ["RUNNER_TEMP"])
+    require(HERE == Path(os.environ["GITHUB_WORKSPACE"]) / "tests/relax",
+            "tests/relax", "compile the checked source at its original workspace path")
     require(tools.parent == temp and stage.parent == temp and tools != stage,
             "extract", "use separate directories under RUNNER_TEMP")
     stage.mkdir(exist_ok=True)
@@ -203,22 +205,27 @@ def extract(tools: Path, stage: Path) -> dict:
         "CARGO_NET_OFFLINE": "true", "CARGO_BUILD_JOBS": "1",
     }
     check_tools(tools, sysroot, env, policy)
+    # The reference binary pins depend on the build paths. Isolate only Cargo.
+    rustc = sysroot / "bin/rustc"
+    lib, test = temp / "librelax.rlib", temp / "test"
+    require(not any(os.path.lexists(p) for p in (lib, test)),
+            "RUNNER_TEMP", "expected fresh librelax.rlib and test output paths")
+    command(HERE, env, rustc, "--edition", "2021", "--crate-name", "relax", "--crate-type", "lib",
+            "-D", "warnings", "src/lib.rs", "-o", lib)
+    check_files(temp, {lib.name: policy["binaries"][lib.name]})
+    command(HERE, env, rustc, "--edition", "2021", "--test", "-D", "warnings",
+            "--extern", f"relax={lib}", "check.rs", "-o", test)
+    check_files(temp, policy["binaries"])
+    report = command(HERE, env, test, "--exact", "compare_widened", "--test-threads=1")
+    require(b"test compare_widened ... ok" in report and b"1 passed; 0 failed; 0 ignored" in report,
+            "check.rs", "the widened comparison did not run and pass")
+    check_files(HERE, policy["sources"])
     with tempfile.TemporaryDirectory(dir=temp) as directory:
         work = Path(directory)
         (work / "src").mkdir()
         for name in policy["sources"]:
             (work / name).write_bytes((HERE / name).read_bytes())
         check_files(work, policy["sources"])
-        rustc = sysroot / "bin/rustc"
-        lib, test = work / "librelax.rlib", work / "test"
-        command(work, env, rustc, "--edition", "2021", "--crate-name", "relax", "--crate-type", "lib",
-                "-D", "warnings", "src/lib.rs", "-o", lib)
-        command(work, env, rustc, "--edition", "2021", "--test", "-D", "warnings",
-                "--extern", f"relax={lib}", "check.rs", "-o", test)
-        check_files(work, policy["binaries"])
-        report = command(work, env, test, "--exact", "compare_widened", "--test-threads=1")
-        require(b"test compare_widened ... ok" in report and b"1 passed; 0 failed; 0 ignored" in report,
-                "check.rs", "the widened comparison did not run and pass")
         command(work, env, tools / "charon", "cargo", "--preset=aeneas")
         check_llbc(work / "relax.llbc", policy)
         (stage / "relax.llbc").write_bytes((work / "relax.llbc").read_bytes())

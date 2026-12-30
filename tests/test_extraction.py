@@ -48,6 +48,7 @@ class Extraction(unittest.TestCase):
         self.sysroot = self.root / ".rustup/toolchains" / (self.toolchain + "-" + self.rust["target"])
         self.env = {
             "HOME": str(self.root), "RUNNER_TEMP": str(self.root), "RUSTUP_TOOLCHAIN": self.toolchain,
+            "GITHUB_WORKSPACE": str(self.root),
             "GITHUB_ACTIONS": "true", "RUNNER_ENVIRONMENT": "github-hosted",
             "RUNNER_OS": "Linux", "RUNNER_ARCH": "X64", "GITHUB_REPOSITORY": "example/repo",
             "GITHUB_SHA": "f" * 40, "GITHUB_RUN_ID": "7", "GITHUB_RUN_ATTEMPT": "1",
@@ -93,11 +94,15 @@ class Extraction(unittest.TestCase):
             return ("aeneas " + self.tr["tag"]).encode()
         if exe.name == "rustc":
             self.assertEqual(args[-2], "-o")
+            self.assertEqual(cwd, self.here)
+            self.assertEqual(args[-1], self.root / ("test" if "--test" in args else "librelax.rlib"))
             write(args[-1], args[-1].name.encode())
         elif exe.name == "test":
             self.assertEqual(args[:2], ("--exact", "compare_widened"))
             return self.outcome
         elif args == ("cargo", "--preset=aeneas"):
+            self.assertNotEqual(cwd, self.here)
+            self.assertEqual((cwd / "src/lib.rs").read_bytes(), (self.here / "src/lib.rs").read_bytes())
             write(cwd / "relax.llbc", self.llbc)
         elif args == ("-backend", "lean", "relax.llbc"):
             write(cwd / "Relax.lean", b"fixture")
@@ -207,6 +212,16 @@ class Extraction(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "check.rs"):
             self.extract()
         self.assertFalse((self.stage / "receipt.json").exists())
+
+    def test_wrong_workspace_and_stale_binary(self):
+        with patch.dict(self.env, GITHUB_WORKSPACE=str(self.root / "other")):
+            with self.assertRaisesRegex(ValueError, "original workspace"):
+                self.extract()
+        stale = self.root / "test"
+        write(stale, b"existing")
+        with self.assertRaisesRegex(ValueError, "fresh librelax"):
+            self.extract()
+        self.assertEqual(stale.read_bytes(), b"existing")
 
     def test_external_model_drift(self):
         root = self.root / "backend"
