@@ -213,22 +213,23 @@ def import_lines(raw):
     clean = []
     depth = 0
     for line in text.splitlines():
-        part, start = "", 0
-        for match in re.finditer(r"/-|-\/|--", line):
-            if not depth:
-                part += line[start:match.start()]
-                if match.group() == "--":
-                    start = len(line)
-                    break
-            if match.group() == "/-":
+        tokens, pos = [], 0
+        while pos < len(line):
+            if line.startswith("/-", pos):
                 depth += 1
-            elif depth and match.group() == "-/":
+                tokens.append(" ")
+                pos += 2
+            elif depth and line.startswith("-/", pos):
                 depth -= 1
-            start = match.end()
-        if not depth:
-            part += line[start:]
-        part = part.strip()
-        if not part or part == "module":
+                pos += 2
+            elif not depth and line.startswith("--", pos):
+                break
+            else:
+                if not depth:
+                    tokens.append(line[pos])
+                pos += 1
+        part = "".join(tokens).strip()
+        if not part or part in {"module", "prelude"}:
             continue
         if clean and clean[-1].endswith("import"):
             clean[-1] += " " + part
@@ -370,7 +371,8 @@ class Index:
               and receipt["catalog"] == key(self.catalog) and receipt["clients"] == key(self.clients) and receipt["lock"] == lean_environment.LOCK_SHA256
               and receipt["imports"] == imports and digests.keys() == receipt["modules"].keys()
               and self.questions.keys() == self.leads.keys() and receipt["signatures"] == key(self.terms)
-              and set(rejects) == {"Risk", "Support", "Agreement", "Feasibility", "Independence"}
+              and set(rejects) == set("Activation Agreement Balance Branching Converse Damping Feasibility Hermite Identity "
+                                      "Inclusion Independence Prior Recovery Reverse Risk Seed Sign Support Weight Zero".split())
               and receipt["rejections"].keys() == rejects.keys()
               and all(r["source"] == sha(rejects[n].encode()) and proof_optional.digest(r["diagnostic"])
                       and r["location"].startswith(f"Reject{n}.lean:{len(rejects[n].rstrip().splitlines())}:")
