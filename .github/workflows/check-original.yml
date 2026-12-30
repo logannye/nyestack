@@ -1,0 +1,49 @@
+name: Compare original proof environments
+on:
+  push:
+    branches: [verify-composition]
+    paths: ['.github/workflows/check-original.yml', 'tests/check_original.py', 'tests/originals/**']
+permissions:
+  contents: read
+jobs:
+  upstream:
+    strategy:
+      fail-fast: false
+      matrix:
+        release: [neural, polynomial, statlib, ad, formalgen, quantum, information]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Replay original inputs in their own profile
+        env:
+          RELEASE: ${{ matrix.release }}
+          MATHLIB_NO_CACHE_ON_UPDATE: "1"
+          GIT_TERMINAL_PROMPT: "0"
+          LEAN_NUM_THREADS: "2"
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          data="tests/originals/$RELEASE.json"
+          version="$(jq -er .compiler "$data")"
+          digest="$(jq -er .digest "$data")"
+          (
+            cd "$RUNNER_TEMP"
+            curl -fsSL --retry 2 --max-time 300 -o lean.tar.zst \
+              "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst"
+            echo "$digest  lean.tar.zst" | sha256sum -c -
+            tar --zstd -xf lean.tar.zst
+            rm lean.tar.zst
+          )
+          export PATH="$RUNNER_TEMP/lean-$version-linux/bin:$PATH"
+          python3 -IB -u tests/check_original.py "$RELEASE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: origin-${{ matrix.release }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/audit/
+          if-no-files-found: warn
+          retention-days: 7
