@@ -1,22 +1,32 @@
 {
-  "from": "9da60637d80e3c65b1cb2b8518db9ba479799622b3c7a00f1a53b93600c7770d",
+  "from": "e04c1274baa8d6f9babd44e359a30ae79a438d5bb12d8177ea14aef01ae01eb2",
   "paths": [
     ".github/workflows/lean-intake.yml",
+    ".github/workflows/lean-models.yml",
     "skills/engineering-mode/references/capabilities.json",
-    "skills/engineering-mode/references/intake/catalog.json",
     "skills/engineering-mode/references/intake/clients.json",
+    "skills/engineering-mode/references/intake/migrations.json",
+    "skills/engineering-mode/references/intake/model-neural.json",
+    "skills/engineering-mode/references/intake/model-relax.json",
+    "skills/engineering-mode/references/intake/opportunities.json",
     "skills/engineering-mode/references/intake/receipts.json",
     "skills/engineering-mode/references/intake/rejections.json",
     "skills/engineering-mode/references/intake/routes.json",
     "skills/engineering-mode/references/intake/sources.json",
+    "skills/engineering-mode/references/intake/transfers.json",
     "skills/engineering-mode/scripts/intake.py",
-    "skills/engineering-mode/scripts/intake_probe.py",
+    "skills/engineering-mode/scripts/intake_models.py",
+    "skills/engineering-mode/scripts/intake_opportunities.py",
+    "skills/engineering-mode/scripts/intake_pool.py",
     "skills/engineering-mode/scripts/intake_records.py",
     "skills/engineering-mode/scripts/intake_replay.py",
-    "tests/check_intake_host.py"
+    "skills/engineering-mode/scripts/intake_transfer.py",
+    "tests/check_intake_host.py",
+    "tests/check_intake_models.py",
+    "tests/check_intake_receiver.py"
   ],
-  "reason": "Review the isolated Lean intake, pinned sources and receipts, type-aware lookup and hosted replay. Keep the existing core compiler, trust anchors and proof obligations.",
+  "reason": "Review the Lean interoperability profile, typed transfer and restart checks, isolated models and hosted replay. Retain the existing core, trust policy and original questions.",
   "successor_sha256": "7c14b314dc2131a862d74ba1c0fdd023b2cec39ef561f727931befe0fa17bbed",
-  "to": "e04c1274baa8d6f9babd44e359a30ae79a438d5bb12d8177ea14aef01ae01eb2",
+  "to": "80a2dc2d116d856a53dd78b9066a7b5941dfb72112ba6e2a2481f9ee6516032f",
   "version": 1
 }
