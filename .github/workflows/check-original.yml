@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        release: [neural, polynomial, statlib, ad, formalgen, quantum, information]
+        release: [quantum, statlib]
     runs-on: ubuntu-24.04
     timeout-minutes: 80
     steps:

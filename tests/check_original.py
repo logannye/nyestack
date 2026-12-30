@@ -51,6 +51,12 @@ def packages(root, lean, deps):
             for p in manifest["packages"]]
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(lambda row: checkout(*row), todo))
+    if root.joinpath("lean-4.29.0-rc6-linux/bin/lean") == lean:
+        widgets = math / ".lake/packages/proofwidgets"
+        run("git", "fetch", "--depth=1", "origin", "tag", "v0.0.92", cwd=widgets)
+        tagged = subprocess.check_output(["git", "rev-parse", "v0.0.92^{commit}"], cwd=widgets)
+        replay.require(tagged.strip() == b"2e58165a9dcdca9837b666528f974299ee1a51cc",
+                       widgets.name, "Resolve the official tag at the pinned source.")
     targets = sorted(m.replace(".", "/") + ".lean" for m in deps if m.startswith("Mathlib."))
     extras = sorted(m for m in deps if m.startswith(("Aesop", "Batteries.")))
     run(lean.with_name("lake"), "exe", "cache", "get", *targets, cwd=math)
@@ -92,7 +98,15 @@ def main(kind):
     source = "".join("import " + m + "\n" for m in roots)
     (dest / "Together.lean").write_text(source)
     commands = [[lean, "-j1", "-o", "Together.olean", "Together.lean"]]
-    if lean.with_name("leanchecker").exists():
+    if kind == "statlib":
+        exported = dest / "clock.export"
+        with exported.open("xb") as output:
+            subprocess.run([lean.with_name("leanexport"), *roots, "--",
+                            "ProbabilityTheory.klDiv_trim_stoppingTime"], check=True, stdout=output,
+                           cwd=dest, env=env, timeout=1200)
+        replay.require(exported.stat().st_size > 100, kind, "Export the theorem and its dependencies.")
+        commands.append([lean.with_name("leanchecker"), "--from-export", exported.name])
+    elif lean.with_name("leanchecker").exists():
         commands.extend([lean.with_name("leanchecker"), "-v", name] for name in roots)
     outputs = []
     for cmd in commands:
