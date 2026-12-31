@@ -335,6 +335,104 @@
       "goal": "Trace alternatives and shared dependencies. Recheck independent uses after correction and restart.",
       "accept": "Withdraw one proof, a shared module and final support. Check alternatives and restoration. Compare independent tasks with and without selected contributions. Count new uses separately from aliases, proof variants and performance claims.",
       "inspect": "intake.py frontier --route trace-alternatives"
+    },
+    "proof-states": {
+      "track": "S1",
+      "status": "implemented",
+      "requires": [
+        "lean-replay",
+        "recovery"
+      ],
+      "tools": [
+        "discovery.py"
+      ],
+      "checks": [
+        "tests/test_discovery_search.py",
+        "tests/test_discovery_controls.py",
+        "tests/check_discovery.py"
+      ],
+      "goal": "Observe and revisit bounded Lean branches in the receiving context.",
+      "accept": "Restore the first blocked transition and every charge. Replay in a new environment. Compare disclosed controls and reject an uncalibrated panel. Preserve the direct alternative.",
+      "inspect": "discovery.py example search"
+    },
+    "typed-application": {
+      "track": "S2",
+      "status": "implemented",
+      "requires": [
+        "proof-states",
+        "lean-transfer",
+        "composition"
+      ],
+      "tools": [
+        "discovery.py"
+      ],
+      "checks": [
+        "tests/test_discovery_search.py",
+        "tests/test_discovery_transfer.py",
+        "tests/check_discovery.py"
+      ],
+      "goal": "Compose dependent premises, witnesses and directed return maps.",
+      "accept": "Recover an application with the shared witness. Verify the kernel, transitive axioms, value dependencies and a receiving use. Refuse an incorrect binding and a changed target.",
+      "inspect": "discovery.py example transfer"
+    },
+    "research-memory": {
+      "track": "S3",
+      "status": "implemented",
+      "requires": [
+        "typed-application",
+        "retrieval"
+      ],
+      "tools": [
+        "discovery.py"
+      ],
+      "checks": [
+        "tests/test_discovery_index.py",
+        "tests/test_discovery_transfer.py",
+        "tests/test_discovery_memory.py",
+        "tests/check_discovery.py"
+      ],
+      "goal": "Reconsider stalled recipients under new and withdrawn evidence.",
+      "accept": "Reconcile the same cut from scratch. Preserve active alternatives, propagate invalidations and charge repair once per shared premise. Require current authority and a fresh use.",
+      "inspect": "discovery.py example memory"
+    },
+    "abstraction-search": {
+      "track": "S4",
+      "status": "implemented",
+      "requires": [
+        "typed-application",
+        "discovery-loop"
+      ],
+      "tools": [
+        "discovery.py"
+      ],
+      "checks": [
+        "tests/test_discovery_synthesis.py",
+        "tests/test_discovery_render.py",
+        "tests/test_discovery_procedure.py",
+        "tests/check_discovery.py"
+      ],
+      "goal": "Generalize aligned subgoals and test the limits of each conjecture.",
+      "accept": "Recover original cases and a different receiving use. Seek separating inputs for weakened premises and recheck refutations. Validate the supported executable chain procedure separately.",
+      "inspect": "discovery.py example render"
+    },
+    "compounding-study": {
+      "track": "S5",
+      "status": "implemented",
+      "requires": [
+        "research-memory",
+        "abstraction-search"
+      ],
+      "tools": [
+        "discovery.py"
+      ],
+      "checks": [
+        "tests/test_discovery_study.py",
+        "tests/test_discovery_pilot.py",
+        "tests/check_discovery.py"
+      ],
+      "goal": "Measure a corrected multi-generation effect against the best simpler policy.",
+      "accept": "Repeat matched withdrawals with equal fallback. Test recovery, ties, failures, exposure, costs and corrections. Require new independent sealed evidence before claiming a discovery advantage.",
+      "inspect": "discovery.py example pilot"
     }
   }
 }

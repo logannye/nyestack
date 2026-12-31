@@ -110,6 +110,20 @@ Use the [nine cases](#tests-every-component-must-agree-on) as the shared compati
 
 This is coordinated execution under an existing mandate. **Phase 6 federation stays on hold.** No milestone authorizes disclosure, deployment, external writes or a new evaluation.
 
+## Adaptive discovery in Phases 2–5
+
+Use [discovery.py](skills/engineering-mode/scripts/discovery.py) with the [discovery contracts](skills/engineering-mode/references/discovery.md). Keep the question, proof environment, declared substitutions and authority separate from search observations. These operations implement parts of the seven transformations. Scientific acceptance remains case-specific.
+
+| Order | Stable ID | Input → result | Reopen when |
+| --- | --- | --- | --- |
+| 1 | `proof-states` | Reviewed question → ordered goals, branch costs, stopping reason, replay | Target, context, execution policy or budget changes |
+| 2 | `typed-application` | Checked premises → joint proof or explicit residuals, typed receiver and refusal | Source, decoder, witness, obligations or pin changes |
+| 3 | `research-memory` | Versioned offers and needs → affected recipients, alternatives, shared repair estimates | Grant, support, applicability or cost changes |
+| 4 | `abstraction-search` | Aligned fragments → proposed law, counterexamples, recoveries and a supported procedure | Scope, interpretations, assumptions or receiving use changes |
+| 5 | `compounding-study` | Frozen policies → paired outcomes with correction, withdrawals and recovery | Exposure, split, independent reader, costs, policy or evaluation unit changes |
+
+Treat the disclosed pilot as a test of the instrument. For new evidence first establish usable control difficulty on separate development families. Freeze independent recipients and budget, then measure corrected advantage against direct, static and one-generation policies. Require targeted loss with matched controls, paid rediscovery and independent replication. Do not promote a proof count, retrieval hit or synthetic win to a discovery claim. Phase 6 remains held.
+
 ## What NyeStack should build next
 
 Use the [foundations program](#foundational-mathematics-across-disciplines) to choose mathematical investments across all seven priorities.
