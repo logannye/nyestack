@@ -14,6 +14,7 @@ import lean_environment
 import intake_replay as replay
 sys.path.insert(0, str(ROOT / "tests"))
 import check_intake_receiver
+import check_discovery
 
 LINUX_OBJECTS = "60bbc6eee5d3135a44ce04021301703c7c44cdbd0054d1b444d90b4ef77aa160"
 
@@ -87,6 +88,7 @@ def main():
     verified = replay.records.compare(lib, results)
     receiving = check_intake_receiver.check(lib, lean, root / "fresh", prepared[1])
     (root / "receiving.json").write_bytes(replay.encode(receiving))
+    check_discovery.check_math(lean, root / "mathlib", prepared[2]["objects"])
     lib.recheck()
     print("Verified", verified, "modules", len(results["modules"]), "source IDs", len(results["index"]),
           "clients", len(index.clients), "applications", len(index.routes), "rejections", len(results["rejections"]))

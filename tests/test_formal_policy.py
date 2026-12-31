@@ -87,6 +87,10 @@ class FormalPolicyTests(unittest.TestCase):
                  ("tests/check_foundation_provider.py", False, True),
                  ("tests/test_foundations.py", True, True),
                  ("tests/test_discovery_ranking.py", False, True),
+                 ("tests/test_discovery_study.py", True, True),
+                 ("tests/check_discovery.py", True, True),
+                 ("skills/engineering-mode/scripts/discovery_probe.py", False, True),
+                 ("skills/engineering-mode/references/discovery-lattice.md", False, True),
                  ("tests/test_foundation_docs.py", False, True),
                  ("tests/test_optional_replay.py", False, True),
                  ("skills/engineering-mode/scripts/route.py", True, True),
@@ -328,7 +332,9 @@ class FormalPolicyTests(unittest.TestCase):
                      "tests/check_science_use.py",
                      "tests/check_foundation_provider.py",
                      "tests/test_foundations.py",
-                     "tests/test_discovery_ranking.py",
+                     "tests/test_discovery*.py", "tests/check_discovery.py",
+                     "skills/engineering-mode/scripts/discovery*.py",
+                     "skills/engineering-mode/references/discovery-lattice.md",
                      "tests/test_foundation_docs.py",
                      "tests/test_optional_replay.py",
                      "skills/engineering-mode/scripts/route.py",
@@ -343,6 +349,8 @@ class FormalPolicyTests(unittest.TestCase):
         run = WORKFLOW.rsplit("if: steps.scope.outputs.required == 'true'", 1)[1]
         self.assertIn('          python3 -B tests/check_system_one_proofs.py --lean "$lean" '
                       '--tla-jar "$RUNNER_TEMP/tla2tools.jar"', run.splitlines())
+        self.assertIn('          python3 -IB tests/check_discovery.py --lean "$lean"', run.splitlines())
+        self.assertIn("          python3 -IB -m unittest discover -s tests -p 'test_discovery*.py'", run.splitlines())
         for name in ("math_proofs", "section_proof", "even_proof", "tcs_proofs"):
             self.assertIn(f'          python3 -B tests/check_{name}.py --lean "$lean"', run.splitlines())
         for name in ("test_system_one_proofs.py", "test_system_one_enrollment.py"):
